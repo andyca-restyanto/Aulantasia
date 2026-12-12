@@ -16,6 +16,8 @@ var team: Team = Team.PARTY
 var slot: int = 0
 var current_hp: int = 0
 var weapon_attack: int = 0
+## Peluang menangkis serangan fisik (0-1), dari perlengkapan.
+var block_chance: float = 0.0
 ## Jangkauan senjata: `S`, `M`, atau `L`.
 var weapon_range: String = ""
 
@@ -25,6 +27,8 @@ var spell_charges: Array[int] = []
 var max_spell_charges: Array[int] = []
 
 var _stats: Dictionary[String, int] = {}
+## Rune yang terpasang, urut slot, tanpa slot kosong dan tanpa duplikat.
+var _rune_ids: Array[String] = []
 var _spells: Array[Dictionary] = []
 var _locked_spells: Array[Dictionary] = []
 
@@ -32,13 +36,21 @@ var _locked_spells: Array[Dictionary] = []
 @onready var _stagger_label: Label3D = %StaggerLabel
 
 
-## Panggil setelah unit masuk scene tree. HP, rune, dan spell charge
+## Panggil setelah unit masuk scene tree. HP, rune, spell charge, senjata, dan perlengkapan
 ## diambil dari state karakter di GameState.
 func setup_party_member(character_id: String, formation_slot: int) -> void:
 	_setup(character_id, DataManager.get_character(character_id), Team.PARTY, formation_slot)
 	var state: GameState.CharacterState = GameState.get_character_state(character_id)
 	if state != null:
+		var data: Dictionary = DataManager.get_character(character_id)
+		_stats = GearRules.get_total_stats(data, state.equipped_gear)
+		block_chance = GearRules.get_block_chance(state.equipped_gear)
+		weapon_attack = WeaponForge.get_attack(data, state.weapon_level)
 		current_hp = state.current_hp
+		for slot_name: String in RuneRules.SLOTS:
+			var rune_id: String = state.equipped_runes[slot_name]
+			if not rune_id.is_empty() and not _rune_ids.has(rune_id):
+				_rune_ids.append(rune_id)
 		_spells = GameState.get_equipped_spells(state)
 		_locked_spells = GameState.get_locked_spells(state)
 		spell_charges = state.spell_charges.duplicate()
@@ -69,6 +81,10 @@ func is_alive() -> bool:
 	return current_hp > 0
 
 
+func get_rune_ids() -> Array[String]:
+	return _rune_ids
+
+
 func get_spells() -> Array[Dictionary]:
 	return _spells
 
@@ -88,7 +104,7 @@ func spend_charge(spell: Dictionary) -> void:
 
 
 func apply_result(result: DamageCalculator.HitResult) -> void:
-	if result.is_miss:
+	if result.is_miss or result.is_blocked:
 		return
 	var change: int = result.amount if result.is_heal else -result.amount
 	current_hp = clampi(current_hp + change, 0, get_max_hp())

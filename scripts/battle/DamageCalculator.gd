@@ -10,6 +10,7 @@ class HitResult extends RefCounted:
 	var is_heal: bool = false
 	var is_critical: bool = false
 	var is_miss: bool = false
+	var is_blocked: bool = false
 
 
 ## S: baris depan ke baris depan. M: baris mana pun ke baris depan. L: bebas.
@@ -26,7 +27,8 @@ static func is_in_range(
 	return false
 
 
-## Serangan senjata: PWR + serangan senjata melawan DEF. Bisa meleset (SKL vs SPD) dan kritis (LCK).
+## Serangan senjata: PWR + serangan senjata melawan DEF. Bisa meleset (SKL vs SPD),
+## ditangkis (peluang Block target), dan kritis (LCK).
 static func calculate_attack(
 		attacker: BattleUnit, target: BattleUnit, rng: RandomNumberGenerator) -> HitResult:
 	var rules: Dictionary = DataManager.get_entry("battle_rules", "accuracy")
@@ -40,6 +42,11 @@ static func calculate_attack(
 		miss.target = target
 		miss.is_miss = true
 		return miss
+	if target.block_chance > 0.0 and rng.randf() < target.block_chance:
+		var blocked: HitResult = HitResult.new()
+		blocked.target = target
+		blocked.is_blocked = true
+		return blocked
 
 	var power: float = get_attack_power(attacker)
 	var critical_chance: float = (
@@ -99,6 +106,8 @@ static func _calculate_damage(
 	var rules: Dictionary = DataManager.get_entry("battle_rules", "damage")
 	var damage: float = power - (
 		target.get_stat(defense_stat) * DataManager.read_float(rules, "defense_factor", 1.0))
+	# Zirah setebal apa pun tetap meloloskan sebagian kekuatan serangan.
+	damage = maxf(damage, power * DataManager.read_float(rules, "minimum_power_ratio", 0.0))
 	var variance: float = DataManager.read_float(rules, "variance", 0.0)
 	damage *= rng.randf_range(1.0 - variance, 1.0 + variance)
 	if target.is_defending:

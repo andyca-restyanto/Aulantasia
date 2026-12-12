@@ -73,6 +73,26 @@ signal firmament_tablet_requested
 @warning_ignore("unused_signal")
 signal firmament_tablet_closed
 
+## Minta BlacksmithUI dibuka (aksi dialog `open_blacksmith`).
+@warning_ignore("unused_signal")
+signal blacksmith_requested
+
+## Minta ShopUI dibuka dengan isi `shop` milik NPC di `npcs.json` (aksi dialog `open_shop`).
+@warning_ignore("unused_signal")
+signal shop_requested(npc_id: String)
+
+## Dipancarkan saat perlengkapan di sebuah slot karakter berubah; `item_id` kosong = dilepas.
+@warning_ignore("unused_signal")
+signal gear_equipped(character_id: String, slot_name: String, item_id: String)
+
+## Dipancarkan setelah senjata seorang karakter naik level tempa.
+@warning_ignore("unused_signal")
+signal weapon_forged(character_id: String, weapon_level: int)
+
+## Dipancarkan saat jumlah uang party berubah.
+@warning_ignore("unused_signal")
+signal potch_changed(amount: int)
+
 ## Dipancarkan setelah semua unit ditempatkan di BattleArena.
 @warning_ignore("unused_signal")
 signal battle_started(encounter_id: String)

@@ -871,7 +871,7 @@
         {
           "node_id": "start",
           "speaker_id": "npc_tavern_keeper",
-          "speaker_name": "Pemilik Kedai",
+          "speaker_name": "Barnaby",
           "emotion": "neutral",
           "portrait_side": "right",
           "text": "Selamat datang di The Rusty Anchor. Birnya asam, supnya encer, dan aku tidak melihat wajah siapa pun.",
@@ -898,7 +898,7 @@
         {
           "node_id": "ask_direct",
           "speaker_id": "npc_tavern_keeper",
-          "speaker_name": "Pemilik Kedai",
+          "speaker_name": "Barnaby",
           "emotion": "surprised",
           "portrait_side": "right",
           "text": "Sst! Pelankan suaramu. Dinding di sini lebih banyak telinganya daripada kucing pelabuhan.",
@@ -907,7 +907,7 @@
         {
           "node_id": "buy_soup",
           "speaker_id": "npc_tavern_keeper",
-          "speaker_name": "Pemilik Kedai",
+          "speaker_name": "Barnaby",
           "emotion": "happy",
           "portrait_side": "right",
           "text": "Hah! Sudah lama tidak ada tamu yang mentraktirku sup buatanku sendiri. Duduklah lebih dekat.",
@@ -916,7 +916,7 @@
         {
           "node_id": "envoy",
           "speaker_id": "npc_tavern_keeper",
-          "speaker_name": "Pemilik Kedai",
+          "speaker_name": "Barnaby",
           "emotion": "neutral",
           "portrait_side": "right",
           "text": "Tiga malam lalu seorang utusan ibu kota mabuk di meja itu. Dia menangis. Katanya Raja Zepharion tidak sakit tua. Beliau diracun, sedikit demi sedikit.",
@@ -934,7 +934,7 @@
         {
           "node_id": "council",
           "speaker_id": "npc_tavern_keeper",
-          "speaker_name": "Pemilik Kedai",
+          "speaker_name": "Barnaby",
           "emotion": "neutral",
           "portrait_side": "right",
           "text": "Oleh orang-orang yang menunjuk para pencicip itu. Dewan Bangsawan. Esok paginya utusan itu hilang, dan kamarnya sudah disapu bersih.",
@@ -961,7 +961,7 @@
         {
           "node_id": "innkeeper_tip",
           "speaker_id": "npc_tavern_keeper",
-          "speaker_name": "Pemilik Kedai",
+          "speaker_name": "Barnaby",
           "emotion": "neutral",
           "portrait_side": "right",
           "text": "Aku tidak bilang apa-apa, kalian tidak dengar apa-apa. Kalau butuh tabib, cari Mira di klinik darurat. Dia kenal semua orang di dermaga.",
@@ -2580,7 +2580,7 @@
         {
           "node_id": "start",
           "speaker_id": "npc_village_elder",
-          "speaker_name": "Kepala Desa",
+          "speaker_name": "Tetua Desa",
           "emotion": "neutral",
           "portrait_side": "right",
           "text": "Balai desa ini lebih tua dari kerajaan mana pun. Di ruang bawahnya ada peti yang bahkan aku tidak berani membukanya.",
@@ -2589,7 +2589,7 @@
         {
           "node_id": "more",
           "speaker_id": "npc_village_elder",
-          "speaker_name": "Kepala Desa",
+          "speaker_name": "Tetua Desa",
           "emotion": "neutral",
           "portrait_side": "right",
           "text": "Kakekku bilang, peti itu bernyanyi bila orang yang tepat mendekat. Aku sendiri hanya pernah mendengar tikus.",
@@ -2661,14 +2661,18 @@
         {
           "node_id": "start",
           "speaker_id": "npc_tavern_keeper",
-          "speaker_name": "Pemilik Kedai",
+          "speaker_name": "Barnaby",
           "emotion": "neutral",
           "portrait_side": "right",
-          "text": "Ada kamar di atas. Kasurnya keras, tapi pintunya bisa dikunci. Mau istirahat?",
+          "text": "Ada kamar di atas, dan sedikit barang di bawah meja. Jangan tanya asalnya. Mau yang mana?",
           "choices": [
             {
               "label": "Istirahat.",
               "next_node": "rested"
+            },
+            {
+              "label": "Lihat barang dagangan.",
+              "next_node": "shop"
             },
             {
               "label": "Nanti saja.",
@@ -2689,9 +2693,21 @@
           "next_node": null
         },
         {
+          "node_id": "shop",
+          "speaker_id": "npc_tavern_keeper",
+          "speaker_name": "Barnaby",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Bicaralah pelan, dan bayar tunai. Zepharion menyita apa pun yang terlihat seperti perlengkapan.",
+          "actions": [
+            { "type": "open_shop", "npc_id": "npc_tavern_keeper" }
+          ],
+          "next_node": null
+        },
+        {
           "node_id": "later",
           "speaker_id": "npc_tavern_keeper",
-          "speaker_name": "Pemilik Kedai",
+          "speaker_name": "Barnaby",
           "emotion": "neutral",
           "portrait_side": "right",
           "text": "Terserah. Supnya tetap encer kapan pun kau kembali.",
@@ -2740,6 +2756,190 @@
           "emotion": "happy",
           "portrait_side": "right",
           "text": "Kalian menyelamatkan kami! Bengkel Darian ada di timur. Hati-hati, Kapten itu ke sana dengan wajah merah padam.",
+          "next_node": null
+        }
+      ]
+    },
+    "field_brindle_darian_forge": {
+      "trigger_condition": {
+        "required_flag": "darian_joined"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "char_07",
+          "speaker_name": "Darian",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Tungkunya masih panas, dan kali ini menyala untuk kita. Senjata kalian tidak perlu diganti, cukup ditempa ulang.",
+          "choices": [
+            {
+              "label": "Tempa senjata.",
+              "next_node": "forge"
+            },
+            {
+              "label": "Nanti saja.",
+              "next_node": "later"
+            }
+          ]
+        },
+        {
+          "node_id": "forge",
+          "speaker_id": "char_07",
+          "speaker_name": "Darian",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Taruh di landasan. Besi biasa ada batasnya. Kalau menemukan Rune-Ore mentah di sekitar tambang, bawa kemari.",
+          "actions": [
+            { "type": "open_blacksmith" }
+          ],
+          "next_node": null
+        },
+        {
+          "node_id": "later",
+          "speaker_id": "char_07",
+          "speaker_name": "Darian",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Jangan terlalu lama. Tungku dan tentara sama-sama tidak suka menunggu.",
+          "next_node": null
+        }
+      ]
+    },
+    "field_brindle_darian_last": {
+      "trigger_condition": {
+        "required_flag": "soul_cannon_blueprint_found"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "char_07",
+          "speaker_name": "Darian",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Obor mereka makin dekat! Kalau ada yang mau ditempa, sekarang. Satu ayunan, lalu kita lari!",
+          "choices": [
+            {
+              "label": "Tempa senjata.",
+              "next_node": "forge"
+            },
+            {
+              "label": "Nanti saja.",
+              "next_node": "later"
+            }
+          ]
+        },
+        {
+          "node_id": "forge",
+          "speaker_id": "char_07",
+          "speaker_name": "Darian",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Pegang yang kuat. Aku tidak akan sempat mengulanginya.",
+          "actions": [
+            { "type": "open_blacksmith" }
+          ],
+          "next_node": null
+        },
+        {
+          "node_id": "later",
+          "speaker_id": "char_07",
+          "speaker_name": "Darian",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Bagus. Simpan napasmu untuk jembatan itu.",
+          "next_node": null
+        }
+      ]
+    },
+    "field_brindle_assistant": {
+      "trigger_condition": {
+        "required_flag": "brindle_hostages_freed"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_forge_assistant",
+          "speaker_name": "Asisten Bengkel",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "Kapten ada di dalam bersama Guru. Jangan masuk dengan baju seperti itu. Aku menyembunyikan beberapa perlengkapan di gudang.",
+          "choices": [
+            {
+              "label": "Lihat perlengkapan.",
+              "next_node": "shop"
+            },
+            {
+              "label": "Nanti saja.",
+              "next_node": "later"
+            }
+          ]
+        },
+        {
+          "node_id": "shop",
+          "speaker_id": "npc_forge_assistant",
+          "speaker_name": "Asisten Bengkel",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Semuanya buatan Guru. Aku jual murah. Yang tertinggal pasti dilebur jadi meriam.",
+          "actions": [
+            { "type": "open_shop", "npc_id": "npc_forge_assistant" }
+          ],
+          "next_node": null
+        },
+        {
+          "node_id": "later",
+          "speaker_id": "npc_forge_assistant",
+          "speaker_name": "Asisten Bengkel",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "Kalau begitu, cepatlah. Ia menghitung laras, dan jumlahnya kurang satu. Guru sengaja.",
+          "next_node": null
+        }
+      ]
+    },
+    "field_brindle_assistant_free": {
+      "trigger_condition": {
+        "required_flag": "darian_joined"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_forge_assistant",
+          "speaker_name": "Asisten Bengkel",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Guru ikut kalian? Bagus. Ia terlalu tua untuk bersembunyi. Ambil perlengkapan sebelum aku mengungsi.",
+          "choices": [
+            {
+              "label": "Lihat perlengkapan.",
+              "next_node": "shop"
+            },
+            {
+              "label": "Nanti saja.",
+              "next_node": "later"
+            }
+          ]
+        },
+        {
+          "node_id": "shop",
+          "speaker_id": "npc_forge_assistant",
+          "speaker_name": "Asisten Bengkel",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Pilih cepat. Aku hanya bisa memikul sisanya.",
+          "actions": [
+            { "type": "open_shop", "npc_id": "npc_forge_assistant" }
+          ],
+          "next_node": null
+        },
+        {
+          "node_id": "later",
+          "speaker_id": "npc_forge_assistant",
+          "speaker_name": "Asisten Bengkel",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Jaga Guru. Ia lupa makan kalau sedang menempa.",
           "next_node": null
         }
       ]

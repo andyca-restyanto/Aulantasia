@@ -1,6 +1,7 @@
 class_name PartyMenu
 extends CanvasLayer
-## Menu formasi: menukar posisi Front/Back Row dan karakter cadangan.
+## Menu party: menukar posisi Front/Back Row dan karakter cadangan, serta memasang
+## perlengkapan lewat GearPanel.
 ##
 ## Dibuka dengan aksi input `open_menu` di field; permainan dijeda selama menu terbuka.
 ## Cara pakai: pilih satu anggota, lalu pilih tujuannya. Formasi disimpan di GameState.
@@ -16,7 +17,11 @@ var _is_in_dialogue: bool = false
 ## Menu disembunyikan sementara karena FirmamentTabletUI sedang terbuka di atasnya.
 var _is_waiting_for_tablet: bool = false
 
+@onready var _page: Control = %Page
+@onready var _gear_panel: GearPanel = %GearPanel
+@onready var _gear_button: Button = %GearButton
 @onready var _title_label: Label = %TitleLabel
+@onready var _potch_label: Label = %PotchLabel
 @onready var _save_load_panel: SaveLoadPanel = %SaveLoadPanel
 @onready var _tablet_button: Button = %TabletButton
 @onready var _close_button: Button = %CloseButton
@@ -31,6 +36,7 @@ var _is_waiting_for_tablet: bool = false
 @onready var _hint_label: Label = %HintLabel
 @onready var _detail_name_label: Label = %DetailNameLabel
 @onready var _detail_stats_label: Label = %DetailStatsLabel
+@onready var _detail_rune_label: Label = %DetailRuneLabel
 @onready var _detail_range_label: Label = %DetailRangeLabel
 
 
@@ -42,6 +48,7 @@ func _ready() -> void:
 	_front_label.text = _get_text("front_row")
 	_back_label.text = _get_text("back_row")
 	_reserve_empty_label.text = _get_text("reserve_empty")
+	_gear_button.text = _get_text("gear")
 	_send_to_reserve_button.text = _get_text("send_to_reserve")
 	for slot: int in GameState.PARTY_SIZE:
 		_slot_cards.append(
@@ -49,6 +56,8 @@ func _ready() -> void:
 
 	_tablet_button.pressed.connect(_on_tablet_button_pressed)
 	_close_button.pressed.connect(close)
+	_gear_button.pressed.connect(_on_gear_button_pressed)
+	_gear_panel.closed.connect(_on_gear_panel_closed)
 	_send_to_reserve_button.pressed.connect(_on_send_to_reserve_button_pressed)
 	EventBus.party_changed.connect(_on_event_bus_party_changed)
 	EventBus.dialogue_started.connect(_on_event_bus_dialogue_started)
@@ -87,6 +96,7 @@ func open() -> bool:
 	_tablet_button.disabled = not EventBus.firmament_tablet_requested.has_connections()
 	_select(null)
 	_refresh()
+	_potch_label.text = _get_text("potch").format({"amount": GameState.potch})
 	_save_load_panel.refresh()
 	show()
 	_slot_cards[0].grab_focus()
@@ -136,6 +146,7 @@ func _select(card: PartyMemberCard) -> void:
 	if _selected != null:
 		_selected.set_selected(false)
 	_selected = card
+	_gear_button.disabled = card == null
 	# Anggota aktif terakhir tidak boleh dikeluarkan dari party.
 	_send_to_reserve_button.disabled = (
 		card == null
@@ -162,6 +173,7 @@ func _show_detail(card: PartyMemberCard) -> void:
 	if card.character_id == GameState.EMPTY_SLOT:
 		_detail_name_label.text = _get_text("empty_slot")
 		_detail_stats_label.text = ""
+		_detail_rune_label.text = ""
 		_detail_range_label.text = ""
 		return
 	var data: Dictionary = DataManager.get_character(card.character_id)
@@ -170,16 +182,45 @@ func _show_detail(card: PartyMemberCard) -> void:
 	if not title.is_empty():
 		_detail_name_label.text += "  -  " + title
 
-	var stats: Dictionary = DataManager.read_dict(data, "base_stats")
-	var stat_names: Dictionary = DataManager.get_entry("menu_text", "stats")
+	var gear: Dictionary[String, String] = (
+		GameState.get_character_state(card.character_id).equipped_gear)
+	var stats: Dictionary[String, int] = GearRules.get_total_stats(data, gear)
 	var parts: PackedStringArray = []
-	for stat: String in stat_names:
-		parts.append("%s %d" % [
-			DataManager.read_string(stat_names, stat, stat), DataManager.read_int(stats, stat, 0)])
+	for stat: String in stats:
+		parts.append("%s %d" % [GearText.get_stat_name(stat), stats[stat]])
+	var block_chance: float = GearRules.get_block_chance(gear)
+	if block_chance > 0.0:
+		parts.append("%s %s" % [
+			GearText.get_block_name(), GearText.format_percent(block_chance)])
 	_detail_stats_label.text = "     ".join(parts)
+	_detail_rune_label.text = _describe_runes(card.character_id)
 	_detail_range_label.text = DataManager.read_string(
 		DataManager.get_entry("menu_text", "ranges"),
 		DataManager.read_string(DataManager.read_dict(data, "weapon"), "range", ""), "")
+
+
+## Spell charge dan isi ketiga slot Rune, termasuk slot yang belum terbuka.
+func _describe_runes(character_id: String) -> String:
+	var texts: Dictionary = DataManager.get_entry("menu_text", "runes")
+	var slot_names: Dictionary = DataManager.read_dict(texts, "slots")
+	var state: GameState.CharacterState = GameState.get_character_state(character_id)
+	var parts: PackedStringArray = [DataManager.read_string(texts, "charges", "").format({
+		"charges": "/".join(PackedStringArray(state.spell_charges.map(str)))})]
+	for slot_name: String in RuneRules.SLOTS:
+		var rune_id: String = state.equipped_runes[slot_name]
+		var rune_text: String = DataManager.read_string(texts, "empty", "")
+		if not GameState.is_rune_slot_unlocked(character_id, slot_name):
+			rune_text = DataManager.read_string(texts, "slot_locked", "").format({
+				"level": RuneRules.get_slot_unlock_level(
+					DataManager.get_character(character_id), slot_name)})
+		elif not rune_id.is_empty():
+			rune_text = DataManager.read_string(DataManager.get_rune(rune_id), "name", rune_id)
+			if RuneRules.is_rune_locked(rune_id):
+				rune_text = DataManager.read_string(texts, "rune_locked", "").format(
+					{"name": rune_text})
+		parts.append(DataManager.read_string(texts, "slot", "").format({
+			"slot": DataManager.read_string(slot_names, slot_name, slot_name), "rune": rune_text}))
+	return "     ".join(parts)
 
 
 func _get_text(key: String) -> String:
@@ -206,6 +247,19 @@ func _on_send_to_reserve_button_pressed() -> void:
 	var card: PartyMemberCard = _selected
 	_select(null)
 	GameState.clear_party_slot(card.slot)
+	card.grab_focus()
+
+
+## Kartu tetap terpilih agar fokus bisa kembali kepadanya setelah GearPanel ditutup.
+func _on_gear_button_pressed() -> void:
+	_page.hide()
+	_gear_panel.open(_selected.character_id)
+
+
+func _on_gear_panel_closed() -> void:
+	var card: PartyMemberCard = _selected
+	_select(null)
+	_page.show()
 	card.grab_focus()
 
 

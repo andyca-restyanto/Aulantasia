@@ -9,6 +9,9 @@ extends CanvasLayer
 const STATUS_PANEL_SCENE: PackedScene = preload("res://scenes/ui/BattleStatusPanel.tscn")
 ## Tinggi penanda di atas kaki unit, dalam unit dunia.
 const CURSOR_HEIGHT: float = 1.05
+## Judul kelompok spell (nama Rune).
+const HEADER_COLOR: Color = Color(0.98, 0.83, 0.5)
+const HEADER_FONT_SIZE: int = 22
 
 var _turn_manager: TurnManager
 var _request: BattleRequest
@@ -74,6 +77,11 @@ func setup(
 		panel.setup(unit)
 
 
+## Menambahkan uang hadiah ke pesan kemenangan.
+func show_potch_reward(amount: int) -> void:
+	_message_label.text += " " + _get_text("messages", "potch_reward").format({"amount": amount})
+
+
 ## Menambahkan nama item hadiah ke pesan kemenangan.
 func show_reward(item_id: String) -> void:
 	_message_label.text += " " + _get_text("messages", "reward").format({
@@ -91,7 +99,7 @@ func _show_commands() -> void:
 
 	_set_enabled(_attack_button, not _turn_manager.get_attack_targets(_actor).is_empty())
 	_set_enabled(_rune_button, _actor.get_spells().any(_actor.can_cast))
-	_set_enabled(_item_button, not GameState.get_owned_item_ids(GameState.CATEGORY_CONSUMABLE).is_empty())
+	_set_enabled(_item_button, not GameState.get_battle_item_ids().is_empty())
 	_set_enabled(_unite_button, not _turn_manager.get_available_unites(_actor).is_empty())
 	_command_panel.show()
 	if _attack_button.disabled:
@@ -100,32 +108,51 @@ func _show_commands() -> void:
 		_attack_button.grab_focus()
 
 
+## Spell dikelompokkan per Rune, urut slot. Semua spell selevel memakai jatah charge yang sama.
 func _show_spells() -> void:
 	_open_options(_show_commands)
-	for spell: Dictionary in _actor.get_spells():
-		var level: int = DataManager.read_int(spell, "spell_level", 1)
-		var label: String = _get_text("labels", "spell_option").format({
-			"level": level,
-			"name": DataManager.read_string(spell, "name", ""),
-			"charges": _actor.spell_charges[level - 1],
-			"max_charges": _actor.max_spell_charges[level - 1],
-		})
-		_add_data_option(
-			label, BattleAction.Type.RUNE, spell, _show_spells, _actor.can_cast(spell))
-	for spell: Dictionary in _actor.get_locked_spells():
+	for rune_id: String in _actor.get_rune_ids():
+		var rune: Dictionary = DataManager.get_rune(rune_id)
+		var spells: Array = DataManager.read_array(rune, "spells")
+		if spells.is_empty():
+			continue
+		_add_header(DataManager.read_string(rune, "name", rune_id))
+		for spell: Dictionary in spells:
+			_add_spell_option(spell)
+	_focus_first_option()
+
+
+func _add_spell_option(spell: Dictionary) -> void:
+	var level: int = DataManager.read_int(spell, "spell_level", 1)
+	var spell_name: String = DataManager.read_string(spell, "name", "")
+	if _actor.get_locked_spells().has(spell):
 		_add_option(_get_text("labels", "locked_spell_option").format({
-			"level": DataManager.read_int(spell, "spell_level", 1),
-			"name": DataManager.read_string(spell, "name", ""),
+			"level": level,
+			"name": spell_name,
 			"requirement": _describe_unlock_condition(
 				DataManager.read_dict(spell, "unlock_condition")),
 		}), false)
-	_focus_first_option()
+		return
+	_add_data_option(_get_text("labels", "spell_option").format({
+		"level": level,
+		"name": spell_name,
+		"charges": _actor.spell_charges[level - 1],
+		"max_charges": _actor.max_spell_charges[level - 1],
+	}), BattleAction.Type.RUNE, spell, _show_spells, _actor.can_cast(spell))
+
+
+func _add_header(text: String) -> void:
+	var label: Label = Label.new()
+	label.text = text
+	label.add_theme_color_override("font_color", HEADER_COLOR)
+	label.add_theme_font_size_override("font_size", HEADER_FONT_SIZE)
+	_options.add_child(label)
 
 
 func _show_items() -> void:
 	_open_options(_show_commands)
-	for item_id: String in GameState.get_owned_item_ids(GameState.CATEGORY_CONSUMABLE):
-		var item: Dictionary = DataManager.get_entry("items", item_id)
+	for item_id: String in GameState.get_battle_item_ids():
+		var item: Dictionary = DataManager.get_item(item_id)
 		var label: String = _get_text("labels", "item_option").format({
 			"name": DataManager.read_string(item, "name", item_id),
 			"count": GameState.get_item_count(item_id),
@@ -255,6 +282,8 @@ func _describe_action(
 		var result_key: String = "damage"
 		if result.is_miss:
 			result_key = "miss"
+		elif result.is_blocked:
+			result_key = "block"
 		elif result.is_heal:
 			result_key = "heal"
 		parts.append(_get_text("messages", result_key).format({

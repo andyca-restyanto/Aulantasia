@@ -8,6 +8,8 @@ extends Node
 ## - `{"world_map": {...}}`: object langsung tanpa pembungkus
 ## Data di sini dikunci read-only; state runtime disimpan di GameState.
 
+## Tabel semua item: consumable, item kunci, dan perlengkapan.
+const ITEM_TABLE: String = "items_equip"
 const DATA_DIR: String = "res://data/json/"
 
 var _tables: Dictionary[String, Dictionary] = {}
@@ -72,7 +74,7 @@ func get_actor(actor_id: String) -> Dictionary:
 
 
 func get_item(item_id: String) -> Dictionary:
-	return get_entry("items", item_id)
+	return get_entry(ITEM_TABLE, item_id)
 
 
 func get_encounter(encounter_id: String) -> Dictionary:

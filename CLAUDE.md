@@ -44,7 +44,7 @@ res://
 │   ├── sprites/        # Sprite sheet karakter & musuh (format: {char_id}_sheet.png)
 │   └── textures/       # Tekstur lantai, dinding, dan environment HD-2D
 ├── data/
-│   └── json/           # Database murni game (characters.json, runes.json, dialogue.json, items.json, unites.json, dll.)
+│   └── json/           # Database murni game (characters.json, runes.json, dialogue.json, items_equip.json, unites.json, dll.)
 ├── scenes/
 │   ├── battle/         # BattleArena.tscn, BattleUnit.tscn
 │   ├── castle/         # CastleHQ.tscn & ruangan fasilitas

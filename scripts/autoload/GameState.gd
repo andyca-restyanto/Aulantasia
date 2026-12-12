@@ -1,6 +1,6 @@
 extends Node
 ## State runtime permainan: flag cerita, roster karakter yang direkrut, Gema Cakrawala,
-## formasi party, dan inventori. Juga menyimpan dan memuatnya dari `SAVE_PATH`.
+## formasi party, inventori, dan uang. Juga menyimpan dan memuatnya dari `SAVE_PATH`.
 ##
 ## Data statis dibaca dari DataManager (harus terdaftar lebih dulu di autoload).
 ## Setiap perubahan diumumkan lewat EventBus.
@@ -10,11 +10,10 @@ const PARTY_SIZE: int = 6
 const FRONT_ROW_SIZE: int = 3
 const EMPTY_SLOT: String = ""
 const STARTING_LEVEL: int = 1
-## Spell dibagi menjadi level 1-4, masing-masing dengan jatah charge sendiri.
-const SPELL_LEVEL_COUNT: int = 4
-## Nilai `category` di `items.json`.
+## Nilai `category` di `items_equip.json`.
 const CATEGORY_CONSUMABLE: String = "consumable"
 const CATEGORY_KEY: String = "key"
+const CATEGORY_EQUIPMENT: String = "equipment"
 
 const SAVE_PATH: String = "user://savegame.json"
 ## Naikkan bila bentuk simpanan berubah; simpanan versi lain ditolak.
@@ -26,13 +25,16 @@ class CharacterState extends RefCounted:
 	var character_id: String = ""
 	var level: int = STARTING_LEVEL
 	var current_hp: int = 0
+	## Level tempa; nama dan ATK senjata dihitung `WeaponForge` dari nilai ini.
 	var weapon_level: int = 1
-	## Nama slot (`head`, `right_hand`, `left_hand`) -> ID rune, `""` jika kosong.
+	## Nama slot (`RuneRules.SLOTS`) -> ID rune, `""` jika kosong.
 	var equipped_runes: Dictionary[String, String] = {}
-	## Sisa spell charge; indeks 0 = spell level 1.
+	## Nama slot (`GearRules.SLOTS`) -> ID item, `""` jika kosong.
+	var equipped_gear: Dictionary[String, String] = {}
+	## Hanya ksatria bersenjata satu tangan; lihat `GearRules.can_equip_shield()`.
+	var can_equip_shield: bool = false
+	## Sisa spell charge; indeks 0 = spell level 1. Batasnya dari `get_max_spell_charges()`.
 	var spell_charges: Array[int] = []
-	## Batas charge saat terakhir dihitung, untuk mendeteksi spell yang baru terbuka.
-	var max_spell_charges: Array[int] = []
 
 
 ## Anggota party aktif (maksimal `PARTY_SIZE`) tanpa slot kosong, urut dari slot 0.
@@ -63,10 +65,18 @@ var key_items: Array[String]:
 ## Nomor chapter terakhir yang tamat; 0 di awal permainan.
 var completed_chapter: int = 0
 
+## Uang party. Hanya untuk dibaca; ubah lewat `add_potch()`/`spend_potch()`.
+var potch: int:
+	get:
+		return _potch
+
 var _flags: Dictionary[String, bool] = {}
 var _roster: Dictionary[String, CharacterState] = {}
 var _party_slots: Array[String] = []
 var _item_counts: Dictionary[String, int] = {}
+var _potch: int = 0
+## Rune yang dimiliki party tetapi tidak sedang dipasang: ID rune -> jumlah.
+var _rune_stash: Dictionary[String, int] = {}
 
 
 func _ready() -> void:
@@ -78,8 +88,10 @@ func start_new_game() -> void:
 	_flags.clear()
 	_roster.clear()
 	_item_counts.clear()
+	_rune_stash.clear()
+	_set_potch(0)
 	completed_chapter = 0
-	for item_id: String in DataManager.get_ids("items"):
+	for item_id: String in DataManager.get_ids(DataManager.ITEM_TABLE):
 		_item_counts[item_id] = DataManager.read_int(
 			DataManager.get_item(item_id), "starting_quantity", 0)
 	_party_slots.resize(PARTY_SIZE)
@@ -107,6 +119,7 @@ func save_game() -> bool:
 			"current_hp": state.current_hp,
 			"weapon_level": state.weapon_level,
 			"equipped_runes": state.equipped_runes,
+			"equipped_gear": state.equipped_gear,
 			"spell_charges": state.spell_charges,
 		}
 	var data: Dictionary = {
@@ -116,6 +129,8 @@ func save_game() -> bool:
 		"flags": _flags,
 		"party_slots": _party_slots,
 		"items": _item_counts,
+		"potch": _potch,
+		"rune_stash": _rune_stash,
 		"roster": roster,
 	}
 	# Ditulis ke file sementara dulu agar simpanan lama tetap utuh bila penulisan gagal.
@@ -145,10 +160,19 @@ func load_game() -> bool:
 
 	var saved_items: Dictionary = data["items"]
 	_item_counts.clear()
-	for item_id: String in DataManager.get_ids("items"):
+	for item_id: String in DataManager.get_ids(DataManager.ITEM_TABLE):
 		_item_counts[item_id] = (
 			DataManager.read_int(saved_items, item_id, 0) if saved_items.has(item_id) else 0)
 
+	# Simpanan dari sebelum ada Potch tidak punya kunci ini.
+	_set_potch(DataManager.read_int(data, "potch", 0) if data.has("potch") else 0)
+	_rune_stash.clear()
+	# Simpanan dari sebelum ada simpanan Rune tidak punya kunci ini.
+	if data.has("rune_stash"):
+		var saved_runes: Dictionary = DataManager.read_dict(data, "rune_stash")
+		for rune_id: String in saved_runes:
+			if DataManager.has_entry("runes", rune_id):
+				_rune_stash[rune_id] = DataManager.read_int(saved_runes, rune_id, 0)
 	_restore_roster(data["roster"])
 	var saved_slots: Array = data["party_slots"]
 	for slot: int in PARTY_SIZE:
@@ -209,17 +233,25 @@ func _restore_roster(saved_roster: Dictionary) -> void:
 			var rune_id: String = DataManager.read_optional_string(saved_runes, slot_name)
 			state.equipped_runes[slot_name] = (
 				rune_id if DataManager.has_entry("runes", rune_id) else "")
-		_roster[character_id] = state
-	# Batas charge bergantung pada jumlah Gema, jadi dihitung setelah roster lengkap.
-	for character_id: String in _roster:
-		var state: CharacterState = _roster[character_id]
-		var saved_charges: Array = DataManager.read_array(
-			DataManager.read_dict(saved_roster, character_id), "spell_charges")
-		state.max_spell_charges = get_max_spell_charges(state)
-		for index: int in SPELL_LEVEL_COUNT:
+		# Simpanan dari sebelum ada perlengkapan tidak punya kunci ini.
+		if saved.has("equipped_gear"):
+			_restore_gear(state, DataManager.read_dict(saved, "equipped_gear"))
+		var saved_charges: Array = DataManager.read_array(saved, "spell_charges")
+		for index: int in state.spell_charges.size():
 			var charge: Variant = saved_charges[index] if index < saved_charges.size() else 0.0
-			state.spell_charges[index] = clampi(
-				int(charge as float) if charge is float else 0, 0, state.max_spell_charges[index])
+			state.spell_charges[index] = int(charge as float) if charge is float else 0
+		_clamp_spell_charges(state)
+		_roster[character_id] = state
+
+
+func _restore_gear(state: CharacterState, saved_gear: Dictionary) -> void:
+	var data: Dictionary = DataManager.get_character(state.character_id)
+	for slot_name: String in GearRules.SLOTS:
+		var item_id: String = DataManager.read_optional_string(saved_gear, slot_name)
+		var is_usable: bool = (
+			DataManager.has_entry(DataManager.ITEM_TABLE, item_id)
+			and GearRules.can_equip(data, DataManager.get_item(item_id), slot_name))
+		state.equipped_gear[slot_name] = item_id if is_usable else ""
 
 
 # --- Flag cerita ---
@@ -232,7 +264,6 @@ func set_flag(flag_name: String, value: bool = true) -> void:
 	if get_flag(flag_name) == value:
 		return
 	_flags[flag_name] = value
-	_refresh_spell_charges()
 	EventBus.flag_changed.emit(flag_name, value)
 
 
@@ -265,7 +296,6 @@ func recruit_character(character_id: String) -> bool:
 		return false
 
 	_roster[character_id] = _create_character_state(character_id, data)
-	_refresh_spell_charges()
 	EventBus.character_recruited.emit(character_id)
 	var empty_slot: int = _party_slots.find(EMPTY_SLOT)
 	if empty_slot != -1:
@@ -273,39 +303,76 @@ func recruit_character(character_id: String) -> bool:
 	return true
 
 
-## Memasang rune ke slot karakter; `rune_id` kosong = melepas. Charge spell barunya langsung penuh.
+## Jumlah Rune di simpanan party (tidak termasuk yang sedang dipasang).
+func get_stashed_rune_count(rune_id: String) -> int:
+	return _rune_stash.get(rune_id, 0)
+
+
+func add_rune(rune_id: String) -> void:
+	if not DataManager.has_entry("runes", rune_id):
+		push_warning("GameState: rune '%s' tidak dikenal." % rune_id)
+		return
+	_rune_stash[rune_id] = get_stashed_rune_count(rune_id) + 1
+
+
+func is_rune_slot_unlocked(character_id: String, slot_name: String) -> bool:
+	var state: CharacterState = get_character_state(character_id)
+	return state != null and RuneRules.is_slot_unlocked(
+		DataManager.get_character(character_id), slot_name, state.level)
+
+
+## Memasang Rune dari simpanan party; `rune_id` kosong = melepas. Rune lama masuk simpanan.
+## Mengembalikan `false` tanpa mengubah apa pun jika slotnya belum terbuka, Rune lamanya
+## terkunci, atau Rune barunya tidak ada di simpanan.
 func equip_rune(character_id: String, slot_name: String, rune_id: String) -> bool:
 	var state: CharacterState = get_character_state(character_id)
 	if state == null or not state.equipped_runes.has(slot_name):
 		push_warning("GameState: '%s' tidak punya slot rune '%s'." % [character_id, slot_name])
 		return false
-	if not rune_id.is_empty() and not DataManager.has_entry("runes", rune_id):
-		push_warning("GameState: rune '%s' tidak dikenal." % rune_id)
+	var old_rune_id: String = state.equipped_runes[slot_name]
+	if rune_id == old_rune_id:
+		return true
+	if (
+			not is_rune_slot_unlocked(character_id, slot_name)
+			or RuneRules.is_rune_locked(old_rune_id)):
 		return false
+	if not rune_id.is_empty():
+		if get_stashed_rune_count(rune_id) <= 0:
+			return false
+		_rune_stash[rune_id] -= 1
 	state.equipped_runes[slot_name] = rune_id
-	_refresh_spell_charges()
+	if not old_rune_id.is_empty():
+		add_rune(old_rune_id)
 	EventBus.rune_equipped.emit(character_id, slot_name, rune_id)
 	return true
 
 
 ## Memulihkan HP dan spell charge semua karakter yang direkrut, termasuk cadangan.
+## Dipakai aksi dialog `heal_all_party` (penginapan, api unggun, dan event cerita).
 func heal_all_party() -> void:
 	for character_id: String in _roster:
-		var state: CharacterState = _roster[character_id]
-		state.current_hp = _get_max_hp(character_id)
+		_roster[character_id].current_hp = _get_max_hp(character_id)
+	restore_all_charges()
+
+
+## Mengisi penuh spell charge semua karakter yang direkrut, termasuk cadangan.
+func restore_all_charges() -> void:
+	for state: CharacterState in _roster.values():
 		state.spell_charges = get_max_spell_charges(state)
 
 
-## Charge maksimum per level spell: jumlah `max_charges` semua spell level itu
-## dari rune yang terpasang. Indeks 0 = spell level 1.
+## Batas charge per level spell dari MGC (termasuk perlengkapan) dan level karakter.
+## Indeks 0 = spell level 1.
 func get_max_spell_charges(state: CharacterState) -> Array[int]:
-	var max_charges: Array[int] = []
-	max_charges.resize(SPELL_LEVEL_COUNT)
-	max_charges.fill(0)
-	for spell: Dictionary in get_equipped_spells(state):
-		max_charges[DataManager.read_int(spell, "spell_level", 1) - 1] += DataManager.read_int(
-			spell, "max_charges", 0)
-	return max_charges
+	var stats: Dictionary[String, int] = GearRules.get_total_stats(
+		DataManager.get_character(state.character_id), state.equipped_gear)
+	return RuneRules.get_max_charges(stats["mgc"], state.level)
+
+
+func _clamp_spell_charges(state: CharacterState) -> void:
+	var max_charges: Array[int] = get_max_spell_charges(state)
+	for index: int in max_charges.size():
+		state.spell_charges[index] = clampi(state.spell_charges[index], 0, max_charges[index])
 
 
 ## Entri spell yang sudah terbuka dari semua rune yang terpasang
@@ -322,13 +389,17 @@ func get_locked_spells(state: CharacterState) -> Array[Dictionary]:
 
 func _get_rune_spells(state: CharacterState) -> Array[Dictionary]:
 	var spells: Array[Dictionary] = []
-	for rune_id: String in state.equipped_runes.values():
-		if rune_id.is_empty():
+	var rune_ids: Array[String] = []
+	for slot_name: String in RuneRules.SLOTS:
+		var rune_id: String = state.equipped_runes[slot_name]
+		# Rune yang sama di dua slot tidak menggandakan daftar spell.
+		if rune_id.is_empty() or rune_ids.has(rune_id):
 			continue
+		rune_ids.append(rune_id)
 		for spell: Variant in DataManager.read_array(DataManager.get_rune(rune_id), "spells"):
 			var spell_data: Dictionary = spell if spell is Dictionary else {}
 			var level: int = DataManager.read_int(spell_data, "spell_level", 0)
-			if level < 1 or level > SPELL_LEVEL_COUNT:
+			if level < 1 or level > RuneRules.SPELL_LEVEL_COUNT:
 				push_warning("GameState: spell_level %d di rune '%s' tidak valid." % [level, rune_id])
 				continue
 			spells.append(spell_data)
@@ -351,8 +422,15 @@ func get_owned_item_ids(category: String) -> Array[String]:
 					DataManager.get_item(item_id), "category", "") == category))
 
 
+## Consumable yang dimiliki dan boleh dipakai saat bertarung (`usable_in` berisi `battle`).
+func get_battle_item_ids() -> Array[String]:
+	return get_owned_item_ids(CATEGORY_CONSUMABLE).filter(
+		func(item_id: String) -> bool:
+			return DataManager.read_array(DataManager.get_item(item_id), "usable_in").has("battle"))
+
+
 func add_item(item_id: String, amount: int = 1) -> void:
-	if amount <= 0 or not DataManager.has_entry("items", item_id):
+	if amount <= 0 or not DataManager.has_entry(DataManager.ITEM_TABLE, item_id):
 		push_warning("GameState: tidak bisa menambah %d item '%s'." % [amount, item_id])
 		return
 	_set_item_count(item_id, get_item_count(item_id) + amount)
@@ -363,6 +441,81 @@ func remove_item(item_id: String, amount: int = 1) -> bool:
 	if amount <= 0 or get_item_count(item_id) < amount:
 		return false
 	_set_item_count(item_id, get_item_count(item_id) - amount)
+	return true
+
+
+func add_potch(amount: int) -> void:
+	if amount > 0:
+		_set_potch(_potch + amount)
+
+
+## Mengembalikan `false` tanpa mengubah apa pun jika uangnya kurang.
+func spend_potch(amount: int) -> bool:
+	if amount < 0 or _potch < amount:
+		return false
+	_set_potch(_potch - amount)
+	return true
+
+
+## Membeli satu item seharga `buy_price`. Mengembalikan `false` jika uangnya kurang.
+func buy_item(item_id: String) -> bool:
+	if not spend_potch(DataManager.read_int(DataManager.get_item(item_id), "buy_price", 0)):
+		return false
+	add_item(item_id)
+	return true
+
+
+## Menjual satu item dari inventori seharga `sell_price`.
+func sell_item(item_id: String) -> bool:
+	if not remove_item(item_id):
+		return false
+	add_potch(DataManager.read_int(DataManager.get_item(item_id), "sell_price", 0))
+	return true
+
+
+# --- Perlengkapan ---
+
+## Memasang perlengkapan dari inventori; `item_id` kosong = melepas. Item lama kembali
+## ke inventori. Mengembalikan `false` tanpa mengubah apa pun jika tidak bisa dipakai.
+func equip_gear(character_id: String, slot_name: String, item_id: String) -> bool:
+	var state: CharacterState = get_character_state(character_id)
+	if state == null or not state.equipped_gear.has(slot_name):
+		push_warning("GameState: '%s' tidak punya slot perlengkapan '%s'." % [
+			character_id, slot_name])
+		return false
+	var old_item_id: String = state.equipped_gear[slot_name]
+	if item_id == old_item_id:
+		return true
+	if not item_id.is_empty():
+		if not GearRules.can_equip(
+				DataManager.get_character(character_id), DataManager.get_item(item_id), slot_name):
+			return false
+		if not remove_item(item_id):
+			return false
+	state.equipped_gear[slot_name] = item_id
+	if not old_item_id.is_empty():
+		add_item(old_item_id)
+	# Bonus MGC bisa mengubah batas charge; memasangnya tidak mengisi ulang charge.
+	_clamp_spell_charges(state)
+	EventBus.gear_equipped.emit(character_id, slot_name, item_id)
+	return true
+
+
+# --- Senjata ---
+
+## Menaikkan level tempa senjata satu tingkat dan membayar biayanya.
+## Mengembalikan `false` tanpa mengubah apa pun jika syaratnya belum terpenuhi.
+func forge_weapon(character_id: String) -> bool:
+	var state: CharacterState = get_character_state(character_id)
+	if state == null or WeaponForge.get_status(state.weapon_level) != WeaponForge.Status.READY:
+		return false
+	var next_level: int = state.weapon_level + 1
+	var materials: Dictionary[String, int] = WeaponForge.get_material_costs(next_level)
+	spend_potch(WeaponForge.get_potch_cost(next_level))
+	for item_id: String in materials:
+		remove_item(item_id, materials[item_id])
+	state.weapon_level = next_level
+	EventBus.weapon_forged.emit(character_id, next_level)
 	return true
 
 
@@ -461,6 +614,11 @@ func apply_dialogue_actions(node: Dictionary) -> void:
 			push_warning("GameState: aksi dialog harus berupa object.")
 
 
+func _set_potch(amount: int) -> void:
+	_potch = amount
+	EventBus.potch_changed.emit(amount)
+
+
 func _set_item_count(item_id: String, count: int) -> void:
 	_item_counts[item_id] = count
 	EventBus.item_count_changed.emit(item_id, count)
@@ -484,10 +642,17 @@ func _apply_action(action: Dictionary) -> void:
 			if not remove_item(item_id, DataManager.read_int(action, "amount", 1)):
 				push_warning("GameState: item '%s' tidak cukup untuk aksi dialog." % item_id)
 		"equip_rune":
-			equip_rune(
-				DataManager.read_string(action, "target_id", ""),
-				DataManager.read_string(action, "slot", ""),
-				DataManager.read_string(action, "rune_id", ""))
+			# Rune pemberian cerita masuk simpanan dulu, lalu langsung dipasang.
+			var rune_id: String = DataManager.read_string(action, "rune_id", "")
+			add_rune(rune_id)
+			if not equip_rune(
+					DataManager.read_string(action, "target_id", ""),
+					DataManager.read_string(action, "slot", ""), rune_id):
+				push_warning("GameState: rune '%s' tidak bisa dipasang aksi dialog." % rune_id)
+		"open_blacksmith":
+			EventBus.blacksmith_requested.emit()
+		"open_shop":
+			EventBus.shop_requested.emit(DataManager.read_string(action, "npc_id", ""))
 		"heal_all_party":
 			heal_all_party()
 		"change_scene":
@@ -520,17 +685,6 @@ func is_spell_unlocked(spell: Dictionary) -> bool:
 	return false
 
 
-## Menyesuaikan charge setelah rune, flag, atau jumlah Gema berubah:
-## spell yang baru terbuka mulai dengan charge penuh, sisa charge lain tidak berubah.
-func _refresh_spell_charges() -> void:
-	for state: CharacterState in _roster.values():
-		var new_max: Array[int] = get_max_spell_charges(state)
-		for index: int in SPELL_LEVEL_COUNT:
-			var gained: int = maxi(0, new_max[index] - state.max_spell_charges[index])
-			state.spell_charges[index] = mini(state.spell_charges[index] + gained, new_max[index])
-		state.max_spell_charges = new_max
-
-
 func _get_max_hp(character_id: String) -> int:
 	return DataManager.read_int(
 		DataManager.read_dict(DataManager.get_character(character_id), "base_stats"), "hp", 1)
@@ -558,9 +712,12 @@ func _create_character_state(character_id: String, data: Dictionary) -> Characte
 	state.current_hp = _get_max_hp(character_id)
 	state.weapon_level = DataManager.read_int(DataManager.read_dict(data, "weapon"), "level", 1)
 	var rune_slots: Dictionary = DataManager.read_dict(data, "rune_slots")
-	for slot_name: String in rune_slots:
+	for slot_name: String in RuneRules.SLOTS:
 		state.equipped_runes[slot_name] = DataManager.read_optional_string(
 			DataManager.read_dict(rune_slots, slot_name), "equipped_rune_id")
-	state.max_spell_charges = get_max_spell_charges(state)
-	state.spell_charges = state.max_spell_charges.duplicate()
+	var gear: Dictionary = DataManager.read_dict(data, "equipped_gear")
+	for slot_name: String in GearRules.SLOTS:
+		state.equipped_gear[slot_name] = DataManager.read_optional_string(gear, slot_name)
+	state.can_equip_shield = GearRules.can_equip_shield(data)
+	state.spell_charges = get_max_spell_charges(state)
 	return state

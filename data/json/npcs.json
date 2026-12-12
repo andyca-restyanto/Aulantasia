@@ -1,21 +1,47 @@
 {
   "npcs": [
     {
-      "id": "npc_sari",
-      "name": "Bu Sari",
-      "field_sprite": {
-        "frame_size": 128,
-        "walk_frames": 4,
-        "anim_fps": 8,
-        "placeholder_color": "#c98f5a"
-      },
-      "assets": {
-        "sprite_sheet": "res://assets/sprites/npc_sari_sheet.png"
-      }
-    },
-    {
       "id": "npc_village_elder",
-      "name": "Kepala Desa",
+      "name": "Tetua Desa",
+      "role": "Pemimpin desa dan penjaga arsip",
+      "town": "Desa Ishwara",
+      "sprite_id": "npc_village_elder",
+      "placements": [
+        {
+          "scene_path": "res://scenes/world/IshwaraPeaceful.tscn",
+          "position": [
+            3.4,
+            0,
+            -1
+          ],
+          "facing": "down",
+          "condition": {}
+        },
+        {
+          "scene_path": "res://scenes/world/IshwaraGate.tscn",
+          "position": [
+            14.2,
+            0,
+            4.5
+          ],
+          "facing": "left",
+          "condition": {
+            "required_flag": "ishwara_house_saved"
+          }
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {
+            "required_flag": "ishwara_house_saved"
+          },
+          "text": "Arsip bisa kutulis ulang, Nak. Kalian tidak. Bukit timur masih aman, jadi berhentilah mencemaskan orang tua dan larilah ke utara!"
+        },
+        {
+          "condition": {},
+          "dialogue_id": "field_ishwara_elder"
+        }
+      ],
       "field_sprite": {
         "frame_size": 128,
         "walk_frames": 4,
@@ -27,8 +53,185 @@
       }
     },
     {
+      "id": "npc_farmer",
+      "name": "Petani",
+      "role": "Petani gandum",
+      "town": "Desa Ishwara",
+      "sprite_id": "npc_farmer",
+      "placements": [
+        {
+          "scene_path": "res://scenes/world/IshwaraPeaceful.tscn",
+          "position": [
+            -4.6,
+            0,
+            7.2
+          ],
+          "facing": "down",
+          "condition": {}
+        },
+        {
+          "scene_path": "res://scenes/world/IshwaraGate.tscn",
+          "position": [
+            2.8,
+            0,
+            9.4
+          ],
+          "facing": "down",
+          "condition": {
+            "required_flag": "ch01_ishwara_attacked"
+          }
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {
+            "required_flag": "soren_joined"
+          },
+          "text": "Istriku sudah di bukit timur. Kalau kau ke utara, tutup lumbungku. Aku tahu itu bodoh, tapi tolong tutup."
+        },
+        {
+          "condition": {
+            "required_flag": "ch01_ishwara_attacked"
+          },
+          "text": "Ladangku... Dua puluh musim kutanam, habis dalam satu malam. Jangan pandangi aku begitu, Raiden. Lari!"
+        },
+        {
+          "condition": {
+            "required_flag": "ch01_morning_started"
+          },
+          "text": "Burung-burung tidak turun ke ladang pagi ini. Biasanya aku yang mengusir mereka. Sekarang malah aku yang kehilangan."
+        },
+        {
+          "condition": {},
+          "text": "Pagi, Raiden. Yumi mencarimu. Kali ini jangan sembunyi di lumbungku."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#7f9a4a"
+      },
+      "assets": {
+        "sprite_sheet": "res://assets/sprites/npc_farmer_sheet.png"
+      }
+    },
+    {
+      "id": "npc_gate_guard",
+      "name": "Penjaga Pos",
+      "role": "Penjaga pos utara",
+      "town": "Desa Ishwara",
+      "sprite_id": "npc_gate_guard",
+      "placements": [
+        {
+          "scene_path": "res://scenes/world/IshwaraPeaceful.tscn",
+          "position": [
+            10.4,
+            0,
+            -6.4
+          ],
+          "facing": "left",
+          "condition": {}
+        },
+        {
+          "scene_path": "res://scenes/world/IshwaraGate.tscn",
+          "position": [
+            -2.6,
+            0,
+            -5.6
+          ],
+          "facing": "right",
+          "condition": {
+            "required_flag": "ch01_ishwara_attacked"
+          }
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {
+            "required_flag": "soren_joined"
+          },
+          "text": "Pergilah dengan Soren. Pos ini kecil, tapi aku masih bisa membuat mereka mengira ada sepuluh orang di sini."
+        },
+        {
+          "condition": {
+            "required_flag": "ch01_ishwara_attacked"
+          },
+          "text": "Mereka memadamkan obor sebelum menyerang. Itu bukan perampok, Raiden. Itu tentara. Gerbangnya di depan, cepat!"
+        },
+        {
+          "condition": {},
+          "text": "Soren belum turun dari menara sejak subuh. Katanya ada debu di perbatasan. Kubilang itu domba. Ia tidak tertawa."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#5f7285"
+      },
+      "assets": {
+        "sprite_sheet": "res://assets/sprites/npc_gate_guard_sheet.png"
+      }
+    },
+    {
+      "id": "npc_sari",
+      "name": "Bu Sari",
+      "role": "Pembuat roti",
+      "town": "Desa Ishwara",
+      "sprite_id": "npc_sari",
+      "placements": [
+        {
+          "scene_path": "res://scenes/world/IshwaraPeaceful.tscn",
+          "position": [
+            -5.6,
+            0,
+            3.1
+          ],
+          "facing": "down",
+          "condition": {}
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {},
+          "dialogue_id": "field_ishwara_sari"
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#c98f5a"
+      },
+      "assets": {
+        "sprite_sheet": "res://assets/sprites/npc_sari_sheet.png"
+      }
+    },
+    {
       "id": "npc_village_child",
       "name": "Anak Desa",
+      "role": "Anak desa",
+      "town": "Desa Ishwara",
+      "sprite_id": "npc_village_child",
+      "placements": [
+        {
+          "scene_path": "res://scenes/world/IshwaraPeaceful.tscn",
+          "position": [
+            4,
+            0,
+            4.6
+          ],
+          "facing": "left",
+          "condition": {}
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {},
+          "dialogue_id": "field_ishwara_child"
+        }
+      ],
       "field_sprite": {
         "frame_size": 128,
         "walk_frames": 4,
@@ -40,21 +243,52 @@
       }
     },
     {
-      "id": "npc_fisherman",
-      "name": "Nelayan Tua",
-      "field_sprite": {
-        "frame_size": 128,
-        "walk_frames": 4,
-        "anim_fps": 8,
-        "placeholder_color": "#5a7a99"
-      },
-      "assets": {
-        "sprite_sheet": "res://assets/sprites/npc_fisherman_sheet.png"
-      }
-    },
-    {
       "id": "npc_tavern_keeper",
-      "name": "Pemilik Kedai",
+      "name": "Barnaby",
+      "role": "Pemilik kedai The Rusty Anchor",
+      "town": "Pelabuhan Oakhaven",
+      "sprite_id": "npc_tavern_keeper",
+      "placements": [
+        {
+          "scene_path": "res://scenes/world/OakhavenPort.tscn",
+          "position": [
+            -5,
+            0,
+            -3.4
+          ],
+          "facing": "down",
+          "condition": {}
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {
+            "required_flag": "tavern_intel_heard"
+          },
+          "dialogue_id": "field_oakhaven_rest"
+        },
+        {
+          "condition": {
+            "required_flag": "oakhaven_curfew_seen"
+          },
+          "dialogue_id": "ev04c_tavern_whispers"
+        },
+        {
+          "condition": {},
+          "text": "Kedai tutup sampai patroli di alun-alun selesai berteriak. Masuklah kalau mereka sudah bosan."
+        }
+      ],
+      "shop": {
+        "name": "The Rusty Anchor",
+        "item_ids": [
+          "healing_herb",
+          "item_healing_incense",
+          "bandana",
+          "tunic",
+          "wooden_clogs",
+          "wooden_shield"
+        ]
+      },
       "field_sprite": {
         "frame_size": 128,
         "walk_frames": 4,
@@ -66,21 +300,81 @@
       }
     },
     {
-      "id": "npc_refugee_child",
-      "name": "Anak Pengungsi",
+      "id": "npc_fisherman",
+      "name": "Nelayan Tua",
+      "role": "Nelayan",
+      "town": "Pelabuhan Oakhaven",
+      "sprite_id": "npc_fisherman",
+      "placements": [
+        {
+          "scene_path": "res://scenes/world/OakhavenPort.tscn",
+          "position": [
+            -6.4,
+            0,
+            2.4
+          ],
+          "facing": "down",
+          "condition": {}
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {
+            "required_flag": "vesper_joined"
+          },
+          "text": "Kabut turun malam ini. Kabut yang bagus, kata orang-orang Vesper. Aku tidak melihat kapal apa pun, tentu saja."
+        },
+        {
+          "condition": {
+            "required_flag": "oakhaven_curfew_seen"
+          },
+          "dialogue_id": "field_oakhaven_fisherman"
+        },
+        {
+          "condition": {},
+          "text": "Jaringku disita. Katanya bisa dipakai menyelundupkan orang. Padahal ikan saja sering lolos."
+        }
+      ],
       "field_sprite": {
         "frame_size": 128,
         "walk_frames": 4,
         "anim_fps": 8,
-        "placeholder_color": "#b8a07a"
+        "placeholder_color": "#5a7a99"
       },
       "assets": {
-        "sprite_sheet": "res://assets/sprites/npc_refugee_child_sheet.png"
+        "sprite_sheet": "res://assets/sprites/npc_fisherman_sheet.png"
       }
     },
     {
       "id": "npc_refugee",
       "name": "Pengungsi",
+      "role": "Pengungsi dari utara",
+      "town": "Pelabuhan Oakhaven",
+      "sprite_id": "npc_refugee",
+      "placements": [
+        {
+          "scene_path": "res://scenes/world/OakhavenPort.tscn",
+          "position": [
+            6.2,
+            0,
+            -4
+          ],
+          "facing": "right",
+          "condition": {}
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {
+            "required_flag": "mira_joined"
+          },
+          "text": "Tabib Mira pergi bersama kalian? Syukurlah. Orang yang menjahit luka orang lain juga perlu ada yang menjaga."
+        },
+        {
+          "condition": {},
+          "dialogue_id": "field_oakhaven_refugee"
+        }
+      ],
       "field_sprite": {
         "frame_size": 128,
         "walk_frames": 4,
@@ -92,8 +386,222 @@
       }
     },
     {
+      "id": "npc_refugee_child",
+      "name": "Anak Pengungsi",
+      "role": "Anak pengungsi",
+      "town": "Pelabuhan Oakhaven",
+      "sprite_id": "npc_refugee_child",
+      "placements": [
+        {
+          "scene_path": "res://scenes/world/OakhavenPort.tscn",
+          "position": [
+            -7,
+            0,
+            9
+          ],
+          "facing": "up",
+          "condition": {
+            "required_flag": "tavern_intel_heard",
+            "blocked_by_flag": "oakhaven_canal_event_done"
+          }
+        },
+        {
+          "scene_path": "res://scenes/world/OakhavenPort.tscn",
+          "position": [
+            4.6,
+            0,
+            -4.6
+          ],
+          "facing": "down",
+          "condition": {
+            "required_flag": "saved_oakhaven_child"
+          }
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {
+            "required_flag": "saved_oakhaven_child"
+          },
+          "text": "Liontinnya masih Kakak simpan? Aku sudah bisa berenang sedikit. Di bak cuci."
+        },
+        {
+          "condition": {},
+          "text": "Tolong! Arusnya...!"
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#b8a07a"
+      },
+      "assets": {
+        "sprite_sheet": "res://assets/sprites/npc_refugee_child_sheet.png"
+      }
+    },
+    {
+      "id": "npc_dock_guard",
+      "name": "Penjaga Dermaga",
+      "role": "Penjaga dermaga setempat",
+      "town": "Pelabuhan Oakhaven",
+      "sprite_id": "npc_dock_guard",
+      "placements": [
+        {
+          "scene_path": "res://scenes/world/OakhavenPort.tscn",
+          "position": [
+            13.2,
+            0,
+            -0.2
+          ],
+          "facing": "left",
+          "condition": {}
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {
+            "required_flag": "vesper_joined"
+          },
+          "text": "Kalau ada yang bertanya, malam ini aku menjaga dermaga barat. Semoga anginnya baik."
+        },
+        {
+          "condition": {
+            "required_flag": "oakhaven_dock_cleared"
+          },
+          "text": "Penjaga di pos timur mendadak sepi. Aku tidak bertanya kenapa, dan kau tidak perlu menjelaskan."
+        },
+        {
+          "condition": {
+            "required_flag": "mira_joined"
+          },
+          "text": "Pos timur dipegang orang Zepharion sekarang. Kami yang lahir di sini cuma boleh menghitung peti. Dari jauh."
+        },
+        {
+          "condition": {},
+          "text": "Dermaga ditutup. Bukan perintahku. Aku hanya yang kebagian mengatakannya."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#4f6f6a"
+      },
+      "assets": {
+        "sprite_sheet": "res://assets/sprites/npc_dock_guard_sheet.png"
+      }
+    },
+    {
+      "id": "npc_mine_foreman",
+      "name": "Mandor Tambang",
+      "role": "Mandor tambang Brindle",
+      "town": "Desa Tambang Brindle",
+      "sprite_id": "npc_mine_foreman",
+      "placements": [
+        {
+          "scene_path": "res://scenes/world/BrindleMineTown.tscn",
+          "position": [
+            4.6,
+            0,
+            6
+          ],
+          "facing": "down",
+          "condition": {
+            "required_flag": "brindle_hostages_freed"
+          }
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {
+            "required_flag": "soul_cannon_blueprint_found"
+          },
+          "text": "Semua penambang sudah kuhitung. Lengkap, untuk pertama kalinya dalam dua tahun. Lari ke tebing barat, biar kami runtuhkan terowongannya."
+        },
+        {
+          "condition": {
+            "required_flag": "darian_joined"
+          },
+          "text": "Barak di utara itu tempat Kapten menyimpan petinya. Kami yang memikulnya, dan kami dilarang bertanya isinya."
+        },
+        {
+          "condition": {},
+          "text": "Dua tahun kami menggali Rune-Ore untuk mereka. Yang masuk shift malam sering tidak keluar lagi. Tolong Darian dulu. Ia di bengkel."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#9c5f2e"
+      },
+      "assets": {
+        "sprite_sheet": "res://assets/sprites/npc_mine_foreman_sheet.png"
+      }
+    },
+    {
       "id": "npc_miner",
       "name": "Penambang",
+      "role": "Penambang Brindle",
+      "town": "Desa Tambang Brindle",
+      "sprite_id": "npc_miner",
+      "placements": [
+        {
+          "scene_path": "res://scenes/world/BrindleMineTown.tscn",
+          "position": [
+            -2,
+            0,
+            6.6
+          ],
+          "facing": "left",
+          "condition": {
+            "blocked_by_flag": "brindle_hostages_freed"
+          }
+        },
+        {
+          "scene_path": "res://scenes/world/BrindleMineTown.tscn",
+          "position": [
+            -1.6,
+            0,
+            5.6
+          ],
+          "facing": "down",
+          "condition": {
+            "required_flag": "brindle_hostages_freed"
+          }
+        },
+        {
+          "scene_path": "res://scenes/world/BrindleMineTown.tscn",
+          "position": [
+            3.4,
+            0,
+            10.2
+          ],
+          "facing": "up",
+          "condition": {
+            "required_flag": "brindle_hostages_freed"
+          }
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {
+            "required_flag": "north_fallen"
+          },
+          "text": "Obor sebanyak itu belum pernah kulihat. Kami lewat terowongan lama. Kalian jangan ikut, atapnya cuma kenal kami."
+        },
+        {
+          "condition": {
+            "required_flag": "brindle_hostages_freed"
+          },
+          "dialogue_id": "field_brindle_miner"
+        },
+        {
+          "condition": {},
+          "text": "Jangan mendekat! Peledaknya sungguhan!"
+        }
+      ],
       "field_sprite": {
         "frame_size": 128,
         "walk_frames": 4,
@@ -102,6 +610,61 @@
       },
       "assets": {
         "sprite_sheet": "res://assets/sprites/npc_miner_sheet.png"
+      }
+    },
+    {
+      "id": "npc_forge_assistant",
+      "name": "Asisten Bengkel",
+      "role": "Murid Darian",
+      "town": "Desa Tambang Brindle",
+      "sprite_id": "npc_forge_assistant",
+      "placements": [
+        {
+          "scene_path": "res://scenes/world/BrindleMineTown.tscn",
+          "position": [
+            3.2,
+            0,
+            0.4
+          ],
+          "facing": "right",
+          "condition": {
+            "required_flag": "brindle_hostages_freed"
+          }
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {
+            "required_flag": "darian_joined"
+          },
+          "dialogue_id": "field_brindle_assistant_free"
+        },
+        {
+          "condition": {},
+          "dialogue_id": "field_brindle_assistant"
+        }
+      ],
+      "shop": {
+        "name": "Gudang Bengkel Brindle",
+        "item_ids": [
+          "healing_herb",
+          "mega_medicine",
+          "leather_cap",
+          "iron_helm",
+          "leather_armor",
+          "chain_mail",
+          "leather_boots",
+          "iron_shield"
+        ]
+      },
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#c76b35"
+      },
+      "assets": {
+        "sprite_sheet": "res://assets/sprites/npc_forge_assistant_sheet.png"
       }
     }
   ]

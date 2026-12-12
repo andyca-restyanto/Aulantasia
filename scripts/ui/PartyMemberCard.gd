@@ -53,7 +53,7 @@ func show_character(new_character_id: String) -> void:
 			"max": DataManager.read_int(DataManager.read_dict(data, "base_stats"), "hp", 1)}),
 	]
 	_weapon_label.text = DataManager.read_string(texts, "weapon", "").format({
-		"name": DataManager.read_string(weapon, "name", ""), "range": weapon_range})
+		"name": WeaponForge.get_weapon_name(data, state.weapon_level), "range": weapon_range})
 	# Peringatan bila dari baris ini senjatanya tidak mencapai baris depan musuh sekalipun.
 	_range_warning.visible = slot != RESERVE and not DamageCalculator.is_in_range(
 		weapon_range, GameState.is_front_row(slot), true)

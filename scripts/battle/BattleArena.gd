@@ -86,6 +86,15 @@ func _number_duplicate_enemies() -> void:
 			name_counts[base_name] = name_counts.get(base_name, 0) + 1
 
 
+## Jumlah `potch` semua musuh di pertarungan ini, dari `monsters.json`.
+func _get_potch_reward() -> int:
+	var total: int = 0
+	for unit: BattleUnit in _enemy_units:
+		if DataManager.has_entry("monsters", unit.unit_id):
+			total += DataManager.read_int(DataManager.get_entry("monsters", unit.unit_id), "potch", 0)
+	return total
+
+
 func _spawn_unit(slots: Node3D, slot: int) -> BattleUnit:
 	var unit: BattleUnit = BATTLE_UNIT_SCENE.instantiate()
 	slots.get_child(slot).add_child(unit)
@@ -109,7 +118,8 @@ func _apply_floor_texture(path: String) -> void:
 	_floor.material_override = material
 
 
-## Setelah menang: menyalakan `victory_flag` encounter (opsional) dan memberi hadiah batas ronde.
+## Setelah menang: menyalakan `victory_flag` encounter (opsional), lalu memberi Potch
+## dan hadiah batas ronde.
 func _on_event_bus_battle_finished(is_victory: bool) -> void:
 	if not is_victory:
 		return
@@ -117,6 +127,10 @@ func _on_event_bus_battle_finished(is_victory: bool) -> void:
 		DataManager.get_encounter(encounter_id), "victory_flag")
 	if not victory_flag.is_empty():
 		GameState.set_flag(victory_flag)
+	var potch: int = _get_potch_reward()
+	if potch > 0:
+		GameState.add_potch(potch)
+		_hud.show_potch_reward(potch)
 	if _turn_manager.is_limit_reward_available():
 		GameState.add_item(_request.on_win_in_limit_item)
 		_hud.show_reward(_request.on_win_in_limit_item)

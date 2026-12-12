@@ -1,0 +1,57 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/ItemPickup.gd" id="1_itempickup"]
+[ext_resource type="Material" path="res://assets/textures/mat_rock.tres" id="2_mat_rock"]
+[ext_resource type="Material" path="res://assets/textures/mat_crystal.tres" id="3_mat_crystal"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_1"]
+radius = 0.8
+
+[sub_resource type="SphereMesh" id="SphereMesh_2"]
+material = ExtResource("2_mat_rock")
+radius = 0.22
+height = 0.28
+radial_segments = 10
+rings = 5
+
+[sub_resource type="PrismMesh" id="PrismMesh_3"]
+material = ExtResource("3_mat_crystal")
+size = Vector3(0.14, 0.42, 0.14)
+
+[node name="RuneOrePickup" type="Area3D"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_itempickup")
+item_id = "raw_rune_ore"
+amount = 2
+prompt_key = "take"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = SubResource("SphereShape3D_1")
+
+[node name="Rock" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+mesh = SubResource("SphereMesh_2")
+
+[node name="Shard" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9511, -0.309, 0, 0.309, 0.9511, 0, 0.26, 0.12)
+mesh = SubResource("PrismMesh_3")
+cast_shadow = 0
+
+[node name="Shard2" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.5, 0.2676, 0.8236, 0, 0.9511, -0.309, -0.866, -0.1545, -0.4755, 0.1036, 0.26, -0.0606)
+mesh = SubResource("PrismMesh_3")
+cast_shadow = 0
+
+[node name="Shard3" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.5, -0.2676, -0.8236, 0, 0.9511, -0.309, 0.866, -0.1545, -0.4755, -0.1046, 0.26, -0.0588)
+mesh = SubResource("PrismMesh_3")
+cast_shadow = 0
+
+[node name="Glow" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0.2)
+light_color = Color(0.4118, 0.7843, 1, 1)
+light_energy = 1.1
+omni_range = 2.5
