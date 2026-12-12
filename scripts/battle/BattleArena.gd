@@ -76,10 +76,16 @@ func _spawn_enemies(enemy_slots: Array) -> void:
 	_number_duplicate_enemies()
 
 
-## Musuh pertarungan acak berlevel acak sesuai zonanya; musuh cerita memakai level dasarnya.
+## Musuh pertarungan acak berlevel acak sesuai zonanya. Musuh cerita memakai level dari
+## `enemy_levels` di `encounters.json`, atau level dasarnya bila tidak disebut.
 func _get_enemy_level(enemy_id: String) -> int:
 	var monster: Dictionary = DataManager.get_enemy(enemy_id)
 	if _request.enemy_slots.is_empty():
+		var encounter: Dictionary = DataManager.get_encounter(encounter_id)
+		if encounter.has("enemy_levels"):
+			var levels: Dictionary = DataManager.read_dict(encounter, "enemy_levels")
+			if levels.has(enemy_id):
+				return DataManager.read_int(levels, enemy_id, 1)
 		return MonsterRules.get_base_level(monster)
 	return MonsterRules.get_random_level(monster)
 

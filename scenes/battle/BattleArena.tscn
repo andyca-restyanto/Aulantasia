@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" path="res://scenes/world/props/Tree.tscn" id="4_tree"]
 [ext_resource type="Script" path="res://scripts/battle/TurnManager.gd" id="5_turn_manager"]
 [ext_resource type="PackedScene" path="res://scenes/ui/BattleHUD.tscn" id="6_hud"]
+[ext_resource type="Script" path="res://scripts/battle/UniteCinematic.gd" id="7_unite_cinematic"]
 
 [sub_resource type="Environment" id="Environment_battle"]
 background_mode = 1
@@ -155,9 +156,16 @@ attributes = SubResource("CameraAttributesPractical_dof")
 current = true
 fov = 35.0
 
-[node name="TurnManager" type="Node" parent="."]
+[node name="UniteCinematic" type="Node3D" parent="." node_paths=PackedStringArray("camera_rig", "sun", "world_environment")]
+script = ExtResource("7_unite_cinematic")
+camera_rig = NodePath("../CameraRig")
+sun = NodePath("../Sun")
+world_environment = NodePath("../WorldEnvironment")
+
+[node name="TurnManager" type="Node" parent="." node_paths=PackedStringArray("unite_cinematic")]
 unique_name_in_owner = true
 script = ExtResource("5_turn_manager")
+unite_cinematic = NodePath("../UniteCinematic")
 
 [node name="BattleHUD" parent="." instance=ExtResource("6_hud")]
 unique_name_in_owner = true

@@ -125,6 +125,10 @@ signal battle_command_selected(action: BattleAction)
 @warning_ignore("unused_signal")
 signal battle_action_resolved(action: BattleAction, results: Array[DamageCalculator.HitResult])
 
+## Dipancarkan TurnManager saat animasi Resonansi Cakrawala dimulai, sebelum damage-nya kena.
+@warning_ignore("unused_signal")
+signal battle_unite_started(action: BattleAction)
+
 ## Dipancarkan saat HP atau spell charge sebuah unit berubah.
 @warning_ignore("unused_signal")
 signal battle_unit_changed(unit: BattleUnit)

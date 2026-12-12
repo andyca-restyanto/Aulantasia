@@ -22,7 +22,10 @@
 [ext_resource type="PackedScene" path="res://scenes/world/props/Rock.tscn" id="20_rock"]
 [ext_resource type="PackedScene" path="res://scenes/world/NPC.tscn" id="21_npc"]
 [ext_resource type="Script" path="res://scripts/world/StoryTrigger.gd" id="22_storytrigger"]
-[ext_resource type="Script" path="res://scripts/world/DuskTransition.gd" id="23_dusktransition"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Campfire.tscn" id="23_campfire"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/FeastTable.tscn" id="24_feasttable"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Stool.tscn" id="25_stool"]
+[ext_resource type="Script" path="res://scripts/world/LightTransition.gd" id="26_lighttransition"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -64,7 +67,7 @@ size = Vector2(2.4, 18)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_8"]
 material = ExtResource("4_mat_cobble")
-size = Vector2(7, 5)
+size = Vector2(8, 6)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_9"]
 material = ExtResource("3_mat_dirt")
@@ -95,10 +98,10 @@ material = ExtResource("3_mat_dirt")
 size = Vector2(9.4, 1.2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_16"]
-size = Vector3(1, 2, 1)
+size = Vector3(5, 2, 1.6)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_17"]
-size = Vector3(5, 2, 1.6)
+size = Vector3(3.4, 1.6, 3.4)
 
 [node name="IshwaraPeaceful" instance=ExtResource("1_fieldbase")]
 map_id = "ishwara_peaceful"
@@ -160,7 +163,7 @@ mesh = SubResource("PlaneMesh_7")
 cast_shadow = 0
 
 [node name="Square" type="MeshInstance3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.014, 2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.014, 2.5)
 mesh = SubResource("PlaneMesh_8")
 cast_shadow = 0
 
@@ -224,7 +227,7 @@ cast_shadow = 0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, 2.9)
 
 [node name="Well" parent="Props" instance=ExtResource("12_well")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 2.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0, 0.6)
 
 [node name="Stall" parent="Props" instance=ExtResource("13_stall")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, 5.2, 0, 8.6)
@@ -555,18 +558,16 @@ transform = Transform3D(-0.9499, 0, 0.7971, 0, 1.24, 0, -0.7971, 0, -0.9499, 13.
 [node name="Rock" parent="Props" instance=ExtResource("20_rock")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.9, 0, -4)
 
-[node name="Yumi" parent="Actors" instance=ExtResource("21_npc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.6, 0, 4.6)
-npc_id = "char_02"
-dialogue_ids = Array[String](["ev00_ishwara_morning"])
-facing = 2
-blocked_by_flag = "ch01_morning_started"
+[node name="RaidenHouseDoor" parent="Actors" instance=ExtResource("9_doorportal3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.8, 0, 2.56)
+target_scene_path = "res://scenes/world/RaidenHouseInterior.tscn"
+spawn_id = "from_village"
 
 [node name="Soren" parent="Actors" instance=ExtResource("21_npc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.6, 0, -11.6)
 npc_id = "char_03"
-dialogue_ids = Array[String](["ev00_ishwara_sunset_trigger"])
-blocked_by_flag = "ishwara_prologue_done"
+dialogue_ids = Array[String](["ev00_ishwara_sunset_trigger", "ev00b_soren_sparring"])
+blocked_by_flag = "soren_sparring_done"
 
 [node name="InnDoor" parent="Actors" instance=ExtResource("9_doorportal3d")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.7, 0, 2.56)
@@ -575,6 +576,7 @@ target_scene_path = "res://scenes/world/interiors/IshwaraInn.tscn"
 [node name="SariShopDoor" parent="Actors" instance=ExtResource("9_doorportal3d")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 0, 2.06)
 target_scene_path = "res://scenes/world/interiors/IshwaraSariShop.tscn"
+blocked_by_flag = "soren_sparring_done"
 
 [node name="FarmerHouseDoor" parent="Actors" instance=ExtResource("9_doorportal3d")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.8, 0, -6.44)
@@ -595,18 +597,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0.01, -6.85)
 mesh = SubResource("PlaneMesh_15")
 cast_shadow = 0
 
-[node name="MorningTrigger" type="Area3D" parent="Story"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0, 5)
-collision_layer = 0
-monitorable = false
-script = ExtResource("22_storytrigger")
-dialogue_id = "ev00_ishwara_morning"
-triggers_on_map_entered = true
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/MorningTrigger"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-shape = SubResource("BoxShape3D_16")
-
 [node name="SunsetTrigger" type="Area3D" parent="Story"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -9.4)
 collision_layer = 0
@@ -616,10 +606,55 @@ dialogue_id = "ev00_ishwara_sunset_trigger"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Story/SunsetTrigger"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_16")
+
+[node name="Bonfire" parent="Actors" instance=ExtResource("21_npc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 2.9)
+dialogue_ids = Array[String](["ev00c_harvest_banquet"])
+required_flag = "soren_sparring_done"
+prompt_key = "banquet"
+
+[node name="Campfire" parent="Actors/Bonfire" instance=ExtResource("23_campfire")]
+transform = Transform3D(1.9, 0, 0, 0, 1.9, 0, 0, 0, 1.9, 0, 0, 0)
+
+[node name="FireReach" type="CollisionShape3D" parent="Actors/Bonfire"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
 shape = SubResource("BoxShape3D_17")
 
-[node name="DuskTransition" type="Node" parent="." node_paths=PackedStringArray("sun", "world_environment")]
-script = ExtResource("23_dusktransition")
-trigger_dialogue_id = "ev00_ishwara_sunset_trigger"
+[node name="FeastTable" parent="Actors/Bonfire" instance=ExtResource("24_feasttable")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -2.6, 0, 1.8)
+
+[node name="FeastTable2" parent="Actors/Bonfire" instance=ExtResource("24_feasttable")]
+transform = Transform3D(0.9903, 0, 0.1392, 0, 1, 0, -0.1392, 0, 0.9903, 4.1, 0, -1.5)
+
+[node name="Stool" parent="Actors/Bonfire" instance=ExtResource("25_stool")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0.9)
+
+[node name="Stool2" parent="Actors/Bonfire" instance=ExtResource("25_stool")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 0, 1.7)
+
+[node name="Stool3" parent="Actors/Bonfire" instance=ExtResource("25_stool")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7, 0, 0.7)
+
+[node name="FeastSoren" parent="Actors" instance=ExtResource("21_npc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 1.2)
+npc_id = "char_03"
+required_flag = "soren_sparring_done"
+
+[node name="FeastYumi" parent="Actors" instance=ExtResource("21_npc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0, 1.3)
+npc_id = "char_02"
+required_flag = "soren_sparring_done"
+
+[node name="LightTransition" type="Node" parent="." node_paths=PackedStringArray("sun", "world_environment")]
+script = ExtResource("26_lighttransition")
+trigger_flag = "soren_sparring_done"
 sun = NodePath("../Sun")
 world_environment = NodePath("../WorldEnvironment")
+sun_color = Color(0.6549, 0.6039, 0.8784, 1)
+sun_energy = 0.5
+background_color = Color(0.1725, 0.1647, 0.2824, 1)
+ambient_color = Color(0.4784, 0.4706, 0.7059, 1)
+ambient_energy = 0.5
+fog_color = Color(0.4157, 0.3922, 0.5647, 1)
+fog_density = 0.01

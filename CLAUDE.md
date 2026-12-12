@@ -29,6 +29,8 @@
     - Semua anggota harus ada di party aktif, masih hidup, dan giliran rekannya di ronde itu ikut terpakai.
     - Pembukaan segel Sovereign Crest Rune mengikuti jumlah Gema yang terkumpul (lihat tabel di atas).
   - **Simpan hanya di penginapan:** Pemain menyimpan lewat GuestLedger atau setelah menginap (`InnUI.gd`). Menu party dan layar akhir chapter hanya bisa memuat. Tarif dan penjaganya ada di `inn` pada `shops.json`.
+  - **Awal permainan:** Game baru dimulai di `scenes/world/RaidenHouseInterior.tscn` (`run/main_scene`). Urutan prolog: rumah Raiden, pos jaga Soren, latihan tanding, pesta panen, lalu `IshwaraGate.tscn`. Perubahan cahaya map (siang ke malam, malam ke pagi) mengikuti flag cerita lewat `LightTransition.gd`.
+  - **Gaya dialog:** Percakapan sehari-hari yang santai ("aku/kamu", "nggak", "kok", "sih"), kalimat pendek, tidak puitis. Pejabat Zepharion memakai "kau/tidak". Kael tetap memakai "tidak".
   - **Toko desa:** Tiap desa punya `item_shop`, `armor_shop`, `rune_shop`, dan `inn` di `shops.json`. Penjaganya dipasang lewat `town_id` dan `facility_id` (`FacilityNPC.gd`), dan toko dibuka dengan `EventBus.shop_requested`. Fasilitas Ishwara hanya ada di `IshwaraPeaceful.tscn`.
 
 ## 2. Visual & Resolution Standards
@@ -54,5 +56,5 @@ res://
 │   └── world/          # Peta field (mewarisi FieldBase.tscn), NPC.tscn, ItemPickup.tscn, HouseInterior.tscn, ShopInterior.tscn, dan InnInterior.tscn (template rumah, toko, dan penginapan; turunannya di interiors/), dan props/
 └── scripts/
     ├── autoload/       # Singleton: GameState.gd, DataManager.gd, AudioManager.gd, EventBus.gd, SceneFlow.gd (pindah scene & pertarungan)
-    ├── battle/         # TurnManager.gd, DamageCalculator.gd, UniteSystem.gd (Resonansi Cakrawala), BattleEffect.gd, FloatingText.gd
+    ├── battle/         # TurnManager.gd, DamageCalculator.gd, UniteSystem.gd (Resonansi Cakrawala), UniteCinematic.gd & ResonanceBeam.gd (animasi Resonansi), BattleEffect.gd, FloatingText.gd
     └── world/          # PlayerController3D.gd, NPCInteractable.gd, StoryTrigger.gd, DialogueActor.gd, MapExit.gd, EncounterManager.gd, NPCSpawner.gd, DoorPortal3D.gd, RandomLootChest.gd, FacilityNPC.gd, ShopkeeperNPC.gd, InnkeeperNPC.gd, GuestLedger.gd

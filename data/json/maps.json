@@ -7,30 +7,68 @@
       4.0
     ]
   },
+  "ishwara_raiden_house": {
+    "display_name": "Rumah Raiden",
+    "bgm": "village_peaceful",
+    "player_spawn": [
+      -1.6,
+      0,
+      -0.4
+    ],
+    "spawns": {
+      "from_village": [
+        0,
+        0,
+        1.9
+      ]
+    },
+    "objectives": [
+      {
+        "text": "Keluar dan temui Soren di pos jaga utara.",
+        "condition": {
+          "required_flag": "ch01_morning_started",
+          "blocked_by_flag": "soren_post_visited"
+        }
+      }
+    ]
+  },
   "ishwara_peaceful": {
     "display_name": "Desa Ishwara",
     "bgm": "village_peaceful",
     "player_spawn": [
-      -11,
+      -12.8,
       0,
-      5
+      3.5
     ],
     "objectives": [
       {
-        "text": "Bangun dan temui Yumi.",
+        "text": "Keliling desa, lalu temui Soren di pos jaga utara.",
         "condition": {
-          "blocked_by_flag": "ch01_morning_started"
+          "required_flag": "ch01_morning_started",
+          "blocked_by_flag": "soren_post_visited"
         }
       },
       {
-        "text": "Jelajahi desa, lalu temui Soren di pos jaga utara.",
+        "text": "Bicara lagi dengan Soren kalau sudah siap latihan tanding.",
         "condition": {
-          "required_flag": "ch01_morning_started",
+          "required_flag": "soren_post_visited",
+          "blocked_by_flag": "soren_sparring_done"
+        }
+      },
+      {
+        "text": "Pesta panen sudah mulai! Duduk di dekat api unggun di alun-alun.",
+        "condition": {
+          "required_flag": "soren_sparring_done",
           "blocked_by_flag": "ishwara_prologue_done"
         }
       }
     ],
     "spawns": {
+      "from_raiden_house": [
+        -12.8,
+        0,
+        3.5
+      ],
       "from_sari_shop": [
         -5.8,
         0,
@@ -99,7 +137,7 @@
     "player_spawn": [
       0,
       0,
-      17
+      37
     ],
     "spawns": {
       "from_oakhaven": [
@@ -115,8 +153,22 @@
     },
     "objectives": [
       {
-        "text": "Susuri jalur hutan ke utara.",
+        "text": "Kabur ke utara sebelum pasukan Zepharion menyusul.",
         "condition": {
+          "blocked_by_flag": "forest_camp_rested"
+        }
+      },
+      {
+        "text": "Seberangi jembatan sungai di utara.",
+        "condition": {
+          "required_flag": "forest_camp_rested",
+          "blocked_by_flag": "bridge_ambush_cleared"
+        }
+      },
+      {
+        "text": "Susul perwira bertombak yang lari ke utara.",
+        "condition": {
+          "required_flag": "bridge_ambush_cleared",
           "blocked_by_flag": "kael_joined"
         }
       },

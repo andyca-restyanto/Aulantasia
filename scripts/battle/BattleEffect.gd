@@ -19,6 +19,12 @@ static func spawn(
 	return effect
 
 
+## Warna dari `battle_effects.json`; putih bila kuncinya tidak ada (mis. rune tanpa elemen).
+static func get_color(section: String, key: String) -> Color:
+	var colors: Dictionary = DataManager.get_entry("battle_effects", section)
+	return DataManager.read_color(colors, key, Color.WHITE) if colors.has(key) else Color.WHITE
+
+
 func _ready() -> void:
 	_animation_player.animation_finished.connect(_on_animation_player_animation_finished)
 	_animation_player.play(ANIMATION_NAME)

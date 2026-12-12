@@ -10,7 +10,12 @@ extends Node3D
 @export var target_offset: Vector3 = Vector3(0.0, 0.5, 0.0)
 @export_range(10.0, 80.0, 0.5, "suffix:°") var tilt_degrees: float = 35.0
 ## 13.5 pada FOV 35 membuat sprite 128 px tampil mendekati 1:1 di viewport 1080p.
-@export_range(4.0, 60.0, 0.5) var distance: float = 13.5
+@export_range(4.0, 60.0, 0.5) var distance: float = 13.5:
+	set(value):
+		distance = value
+		if is_node_ready():
+			_apply_camera_pose()
+			_apply_depth_of_field()
 @export_range(10.0, 75.0, 0.5, "suffix:°") var fov_degrees: float = 35.0
 ## 0 = langsung menempel tanpa smoothing.
 @export_range(0.0, 30.0, 0.1) var follow_smoothing: float = 6.0

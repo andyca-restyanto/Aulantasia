@@ -48,6 +48,7 @@ func _ready() -> void:
 	_defend_button.pressed.connect(_on_defend_button_pressed)
 	_unite_button.pressed.connect(_show_unites)
 	EventBus.battle_turn_started.connect(_on_event_bus_battle_turn_started)
+	EventBus.battle_unite_started.connect(_on_event_bus_battle_unite_started)
 	EventBus.battle_action_resolved.connect(_on_event_bus_battle_action_resolved)
 	EventBus.battle_finished.connect(_on_event_bus_battle_finished)
 	EventBus.character_leveled_up.connect(_on_event_bus_character_leveled_up)
@@ -328,6 +329,11 @@ func _on_event_bus_battle_turn_started(unit: BattleUnit) -> void:
 	_turn_order_label.text = "   |   ".join(parts)
 	if unit.team == BattleUnit.Team.PARTY:
 		_show_commands()
+
+
+func _on_event_bus_battle_unite_started(action: BattleAction) -> void:
+	_message_label.text = _get_text("messages", "unite").format({
+		"name": DataManager.read_string(action.data, "name", "")})
 
 
 func _on_event_bus_battle_action_resolved(

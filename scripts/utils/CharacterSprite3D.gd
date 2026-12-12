@@ -15,10 +15,14 @@ const OCTANT_TO_FACING: Array[Facing] = [
 ]
 ## Skala dunia: 1 unit 3D = 128 px sprite (satu frame standar).
 const WORLD_PIXEL_SIZE: float = 1.0 / 128.0
+## Satu putaran animasi jalan = dua langkah (kaki kiri dan kanan).
+const STEPS_PER_CYCLE: float = 2.0
 
 var _walk_frames: int = 1
 var _anim_fps: float = 0.0
 var _anim_time: float = 0.0
+## Tinggi pusat sprite saat berdiri, agar kaki menapak di origin.
+var _stand_height: float = 0.0
 
 
 ## Oktan terdekat (0-7) dari arah di layar.
@@ -49,8 +53,8 @@ func setup(data: Dictionary) -> void:
 	hframes = _walk_frames
 	vframes = DIRECTION_ROWS
 	pixel_size = WORLD_PIXEL_SIZE
-	# Sprite di-center; naikkan setengah tinggi frame agar kaki menapak di origin.
-	position.y = frame_size * WORLD_PIXEL_SIZE * 0.5
+	_stand_height = frame_size * WORLD_PIXEL_SIZE * 0.5
+	reset_stride()
 
 
 func show_idle(facing: Facing) -> void:
@@ -66,3 +70,19 @@ func show_step(facing: Facing) -> void:
 func advance_walk(facing: Facing, delta: float) -> void:
 	_anim_time += delta * _anim_fps
 	frame = int(facing) * _walk_frames + int(_anim_time) % _walk_frames
+
+
+## Ayunan langkah mengikuti animasi jalan: badan terangkat `bob_height` di tengah langkah, lalu
+## memendek dan melebar sebesar `squash` (0-1) saat kaki menapak. Kaki tetap di tanah.
+func apply_stride(bob_height: float, squash: float) -> void:
+	var step_phase: float = _anim_time / _walk_frames * STEPS_PER_CYCLE
+	var lift: float = absf(sin(step_phase * PI))
+	# 1 saat menapak, -1 di puncak langkah.
+	var weight: float = 1.0 - 2.0 * lift
+	scale = Vector3(1.0 + squash * weight, 1.0 - squash * weight, 1.0)
+	position.y = _stand_height * scale.y + bob_height * lift
+
+
+func reset_stride() -> void:
+	scale = Vector3.ONE
+	position.y = _stand_height

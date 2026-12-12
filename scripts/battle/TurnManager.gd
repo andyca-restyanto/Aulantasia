@@ -9,8 +9,25 @@ extends Node
 ## Aturan khusus dari BattleRequest juga diterapkan di sini: batas ronde untuk hadiah
 ## dan debuff awal musuh (`debuffs` di `battle_rules.json`).
 
+## Pukulan beruntun tiap anggota Resonansi sebelum pukulan penutup bersama.
+const UNITE_STRIKES_PER_MEMBER: int = 3
+const UNITE_CHARGE_SECONDS: float = 0.35
+const UNITE_DASH_SECONDS: float = 0.26
+const UNITE_STRIKE_SECONDS: float = 0.13
+## Ancang-ancang sebelum pukulan penutup, dan lama angka totalnya dibiarkan terbaca.
+const UNITE_FINISH_SECONDS: float = 0.22
+const UNITE_TOTAL_SECONDS: float = 0.9
+const UNITE_RING_RADIUS: float = 0.85
+## Putaran posisi di sekeliling target tiap pukulan, agar anggota menyilang dari segala arah.
+const UNITE_STRIKE_ANGLE: float = TAU * 0.4
+const UNITE_STRIKE_SHAKE: float = 0.05
+const UNITE_FINISH_SHAKE: float = 0.2
+const UNITE_FINISH_SHAKE_SECONDS: float = 0.55
+
 ## Jeda setelah animasi tiap aksi agar pesannya sempat terbaca.
 @export_range(0.0, 5.0, 0.1) var action_delay_seconds: float = 0.7
+## Panggung untuk animasi Resonansi Cakrawala.
+@export var unite_cinematic: UniteCinematic
 
 var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 ## Ronde yang sedang berjalan, mulai dari 1; 0 sebelum pertarungan dimulai.
@@ -182,57 +199,120 @@ func _choose_enemy_action(enemy: BattleUnit) -> BattleAction:
 
 ## Membayar biaya aksi, memainkan animasinya, dan menerapkan efeknya tepat saat aksinya kena.
 func _perform_action(action: BattleAction) -> void:
-	var unite_members: Array[BattleUnit] = []
+	if action.type == BattleAction.Type.UNITE:
+		await _perform_unite(action)
+		return
 	match action.type:
 		BattleAction.Type.RUNE:
 			action.actor.spend_charge(action.data)
 		BattleAction.Type.ITEM:
 			GameState.remove_item(DataManager.read_string(action.data, "id", ""))
-		BattleAction.Type.UNITE:
-			unite_members = UniteSystem.get_members(action.data, _party)
-			for member: BattleUnit in unite_members:
-				member.is_defending = false
-				_waiting_units.erase(member)
 
 	var targets: Array[BattleUnit] = []
 	if action.type != BattleAction.Type.DEFEND:
 		targets = _get_affected_units(action)
-	var partners: Array[BattleUnit] = unite_members.filter(
-		func(member: BattleUnit) -> bool: return member != action.actor)
-	# Rekan Resonansi bergerak bersamaan dengan pemimpinnya; lama ancang-ancangnya sama.
-	for index: int in partners.size():
-		partners[index].play_windup(action, targets, _get_partner_offset(index))
 	await action.actor.play_windup(action, targets)
 
 	if action.type == BattleAction.Type.DEFEND:
 		action.actor.is_defending = true
 	var results: Array[DamageCalculator.HitResult] = []
 	for target: BattleUnit in targets:
-		var result: DamageCalculator.HitResult = _calculate_result(action, target, unite_members)
+		var result: DamageCalculator.HitResult = _calculate_result(action, target)
 		if result != null:
 			target.apply_result(result)
 			results.append(result)
 	EventBus.battle_action_resolved.emit(action, results)
 
-	for partner: BattleUnit in partners:
-		partner.play_recovery()
 	await action.actor.play_recovery()
 
 
-## Rekan berdiri bergantian di kanan dan kiri pemimpin Resonansi.
-func _get_partner_offset(index: int) -> float:
-	var side: float = 1.0 if index % 2 == 0 else -1.0
-	return side * BattleUnit.UNITE_SPACING * ceilf((index + 1) / 2.0)
+## Resonansi Cakrawala: arena meredup, berkas cahaya menghubungkan anggota, semuanya melesat
+## serempak dan memukul beruntun, lalu damage diterapkan sekaligus di pukulan penutup.
+func _perform_unite(action: BattleAction) -> void:
+	var members: Array[BattleUnit] = UniteSystem.get_members(action.data, _party)
+	for member: BattleUnit in members:
+		member.is_defending = false
+		_waiting_units.erase(member)
+	var targets: Array[BattleUnit] = _get_affected_units(action)
+	var power_multiplier: float = DataManager.read_float(action.data, "power_multiplier", 1.0)
+	var results: Array[DamageCalculator.HitResult] = []
+	var total: int = 0
+	for target: BattleUnit in targets:
+		results.append(DamageCalculator.calculate_unite(members, power_multiplier, target, rng))
+		total += results.back().amount
+	EventBus.battle_unite_started.emit(action)
+
+	await unite_cinematic.begin(members)
+	for member: BattleUnit in members:
+		member.play_resonance_charge()
+	await unite_cinematic.link_members(members)
+	await get_tree().create_timer(UNITE_CHARGE_SECONDS).timeout
+
+	var focus: Vector3 = UniteCinematic.get_center(targets)
+	unite_cinematic.follow_to(focus, UNITE_DASH_SECONDS)
+	_surround(members, focus, UNITE_DASH_SECONDS)
+	await get_tree().create_timer(UNITE_DASH_SECONDS).timeout
+	var strike_count: int = await _strike_in_turns(members, results)
+
+	unite_cinematic.cut_links()
+	_surround(members, focus, UNITE_FINISH_SECONDS)
+	await get_tree().create_timer(UNITE_FINISH_SECONDS).timeout
+	for index: int in maxi(members.size(), targets.size()):
+		members[index % members.size()].play_resonance_strike(
+			targets[index % targets.size()], index < targets.size(), index % 2 == 1)
+	for result: DamageCalculator.HitResult in results:
+		result.target.apply_result(result, false)
+	unite_cinematic.shake(UNITE_FINISH_SHAKE, UNITE_FINISH_SHAKE_SECONDS)
+	unite_cinematic.show_total(focus, total, strike_count + 1)
+	EventBus.battle_action_resolved.emit(action, results)
+	await get_tree().create_timer(UNITE_TOTAL_SECONDS).timeout
+
+	for member: BattleUnit in members:
+		member.play_recovery()
+	await unite_cinematic.end()
+
+
+## Semua anggota melesat serempak ke sisi `center` yang menghadap mereka.
+func _surround(members: Array[BattleUnit], center: Vector3, seconds: float) -> void:
+	var origin: Vector3 = UniteCinematic.get_center(members)
+	var side: Vector3 = origin - center
+	var base_angle: float = atan2(side.z, side.x)
+	for index: int in members.size():
+		var spread: float = (index - (members.size() - 1) * 0.5) * PI / members.size()
+		members[index].dash_to(center + _get_ring_point(base_angle + spread), seconds)
+
+
+## Anggota bergantian memukul, tebasan diselingi sihir. Damage tiap target dibagi rata ke
+## pukulan yang mengenainya. Mengembalikan jumlah pukulan.
+func _strike_in_turns(
+		members: Array[BattleUnit], results: Array[DamageCalculator.HitResult]) -> int:
+	var strike_count: int = maxi(members.size() * UNITE_STRIKES_PER_MEMBER, results.size())
+	for strike: int in strike_count:
+		var result: DamageCalculator.HitResult = results[strike % results.size()]
+		var member: BattleUnit = members[strike % members.size()]
+		member.dash_to(
+			result.target.global_position + _get_ring_point(strike * UNITE_STRIKE_ANGLE),
+			UNITE_STRIKE_SECONDS * 0.5)
+		await get_tree().create_timer(UNITE_STRIKE_SECONDS * 0.5).timeout
+		member.play_resonance_strike(result.target, strike % 3 == 2, strike % 2 == 1)
+		# Selisih pembagian masuk ke pukulan-pukulan awal.
+		var hits_on_target: int = ceili(float(strike_count - strike % results.size()) / results.size())
+		var hit_index: int = floori(float(strike) / results.size())
+		result.target.flinch(
+			floori(float(result.amount + hits_on_target - 1 - hit_index) / hits_on_target))
+		unite_cinematic.shake(UNITE_STRIKE_SHAKE, UNITE_STRIKE_SECONDS)
+		await get_tree().create_timer(UNITE_STRIKE_SECONDS * 0.5).timeout
+	return strike_count
+
+
+func _get_ring_point(angle: float) -> Vector3:
+	return Vector3(cos(angle), 0.0, sin(angle)) * UNITE_RING_RADIUS
 
 
 func _calculate_result(
-		action: BattleAction, target: BattleUnit,
-		unite_members: Array[BattleUnit]) -> DamageCalculator.HitResult:
+		action: BattleAction, target: BattleUnit) -> DamageCalculator.HitResult:
 	if action.type == BattleAction.Type.ATTACK:
 		return DamageCalculator.calculate_attack(action.actor, target, rng)
-	if action.type == BattleAction.Type.UNITE:
-		return DamageCalculator.calculate_unite(
-			unite_members, DataManager.read_float(action.data, "power_multiplier", 1.0), target, rng)
 
 	var effect_type: String = DataManager.read_string(action.data, "effect_type", "")
 	if action.type == BattleAction.Type.ITEM and effect_type == "heal":

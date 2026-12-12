@@ -1,0 +1,105 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/textures/mat_planks.tres" id="1_mat_planks"]
+[ext_resource type="Material" path="res://assets/textures/mat_wood.tres" id="2_mat_wood"]
+[ext_resource type="Material" path="res://assets/textures/mat_cloth_cream.tres" id="3_mat_cloth_cream"]
+[ext_resource type="Material" path="res://assets/textures/mat_iron.tres" id="4_mat_iron"]
+[ext_resource type="Material" path="res://assets/textures/mat_gold.tres" id="5_mat_gold"]
+[ext_resource type="Material" path="res://assets/textures/mat_hay.tres" id="6_mat_hay"]
+[ext_resource type="Material" path="res://assets/textures/mat_dirt.tres" id="7_mat_dirt"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_1"]
+material = ExtResource("1_mat_planks")
+size = Vector3(2.2, 0.08, 0.9)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2"]
+material = ExtResource("2_mat_wood")
+size = Vector3(0.1, 0.6, 0.7)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3"]
+material = ExtResource("3_mat_cloth_cream")
+size = Vector3(0.7, 0.02, 0.92)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_4"]
+material = ExtResource("4_mat_iron")
+top_radius = 0.24
+bottom_radius = 0.18
+height = 0.28
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_5"]
+material = ExtResource("5_mat_gold")
+top_radius = 0.2
+bottom_radius = 0.2
+height = 0.02
+radial_segments = 12
+
+[sub_resource type="SphereMesh" id="SphereMesh_6"]
+material = ExtResource("6_mat_hay")
+radius = 0.2
+height = 0.3
+radial_segments = 10
+rings = 5
+
+[sub_resource type="SphereMesh" id="SphereMesh_7"]
+material = ExtResource("6_mat_hay")
+radius = 0.15
+height = 0.22
+radial_segments = 10
+rings = 5
+
+[sub_resource type="SphereMesh" id="SphereMesh_8"]
+material = ExtResource("7_mat_dirt")
+radius = 0.14
+height = 0.16
+radial_segments = 10
+rings = 5
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_9"]
+size = Vector3(2.2, 0.8, 0.9)
+
+[node name="FeastTable" type="StaticBody3D"]
+
+[node name="Top" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.62, 0)
+mesh = SubResource("BoxMesh_1")
+
+[node name="LegA" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, 0.3, 0)
+mesh = SubResource("BoxMesh_2")
+
+[node name="LegB" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 0.3, 0)
+mesh = SubResource("BoxMesh_2")
+
+[node name="Cloth" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.67, 0)
+mesh = SubResource("BoxMesh_3")
+
+[node name="Pot" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+mesh = SubResource("CylinderMesh_4")
+
+[node name="Soup" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.935, 0)
+mesh = SubResource("CylinderMesh_5")
+
+[node name="PumpkinA" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 0.8, 0)
+mesh = SubResource("SphereMesh_6")
+
+[node name="PumpkinB" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42, 0.76, 0.25)
+mesh = SubResource("SphereMesh_7")
+
+[node name="Bread" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0.72, 0)
+mesh = SubResource("SphereMesh_8")
+
+[node name="BreadB" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.82, 0.72, 0.2)
+mesh = SubResource("SphereMesh_8")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = SubResource("BoxShape3D_9")

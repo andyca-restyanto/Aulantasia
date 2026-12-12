@@ -1,0 +1,75 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/HouseInterior.tscn" id="1_houseinterior"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Bed.tscn" id="2_bed"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Hearth.tscn" id="3_hearth"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Shelf.tscn" id="4_shelf"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Table.tscn" id="5_table"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Stool.tscn" id="6_stool"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Sack.tscn" id="7_sack"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Crate.tscn" id="8_crate"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/ArmorStand.tscn" id="9_armorstand"]
+[ext_resource type="PackedScene" path="res://scenes/world/NPC.tscn" id="10_npc"]
+[ext_resource type="Script" path="res://scripts/world/StoryTrigger.gd" id="11_storytrigger"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1"]
+size = Vector3(1, 2, 1)
+
+[node name="RaidenHouseInterior" instance=ExtResource("1_houseinterior")]
+map_id = "ishwara_raiden_house"
+
+[node name="Bed" parent="Props" instance=ExtResource("2_bed")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 0, -1.7)
+
+[node name="Hearth" parent="Props" instance=ExtResource("3_hearth")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0, -2.6)
+
+[node name="Shelf" parent="Props" instance=ExtResource("4_shelf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0, -2.7)
+
+[node name="Table" parent="Props" instance=ExtResource("5_table")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9, 0, -0.6)
+
+[node name="Stool" parent="Props" instance=ExtResource("6_stool")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9, 0, -0.2)
+
+[node name="Stool2" parent="Props" instance=ExtResource("6_stool")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 0, 0)
+
+[node name="Sack" parent="Props" instance=ExtResource("7_sack")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 1.9)
+
+[node name="Crate" parent="Props" instance=ExtResource("8_crate")]
+transform = Transform3D(0.9781, 0, 0.2079, 0, 1, 0, -0.2079, 0, 0.9781, -4, 0, 1.8)
+
+[node name="ArmorStand" parent="Props" instance=ExtResource("9_armorstand")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 0, -2.5)
+
+[node name="LootChest" parent="."]
+chest_id = "ishwara_raiden_house"
+
+[node name="ExitDoor" parent="."]
+target_scene_path = "res://scenes/world/IshwaraPeaceful.tscn"
+spawn_id = "from_raiden_house"
+
+[node name="Actors" type="Node3D" parent="."]
+
+[node name="Story" type="Node3D" parent="."]
+
+[node name="Yumi" parent="Actors" instance=ExtResource("10_npc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0, -0.7)
+npc_id = "char_02"
+facing = 2
+blocked_by_flag = "ch01_morning_started"
+
+[node name="MorningTrigger" type="Area3D" parent="Story"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0, -0.4)
+collision_layer = 0
+monitorable = false
+script = ExtResource("11_storytrigger")
+dialogue_id = "ev00_ishwara_morning"
+triggers_on_map_entered = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/MorningTrigger"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_1")

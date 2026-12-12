@@ -8,11 +8,12 @@ static func get_maximum_level() -> int:
 	return DataManager.read_int(_get_rules(), "maximum_level", 1)
 
 
-## EXP yang dibutuhkan untuk naik dari `level` ke level berikutnya.
+## EXP yang dibutuhkan untuk naik dari `level` ke level berikutnya:
+## `experience_base` * level ^ `experience_exponent`.
 static func get_experience_to_next(level: int) -> int:
 	var rules: Dictionary = _get_rules()
-	return maxi(1, DataManager.read_int(rules, "first_level_experience", 1)
-		+ DataManager.read_int(rules, "experience_increase_per_level", 0) * (level - 1))
+	return maxi(1, int(DataManager.read_float(rules, "experience_base", 1.0)
+		* pow(level, DataManager.read_float(rules, "experience_exponent", 1.0))))
 
 
 ## `base_stats` karakter adalah nilainya di Lv 1; tiap level menambah persentase tetap darinya.

@@ -12,7 +12,9 @@
           "area": "interior",
           "spawn_point": "ResidentSpawn",
           "facing": "down",
-          "condition": {}
+          "condition": {
+            "blocked_by_flag": "soren_sparring_done"
+          }
         },
         {
           "scene_path": "res://scenes/world/IshwaraGate.tscn",
@@ -26,6 +28,19 @@
           "condition": {
             "required_flag": "ishwara_house_saved"
           }
+        },
+        {
+          "scene_path": "res://scenes/world/IshwaraPeaceful.tscn",
+          "area": "exterior",
+          "position": [
+            -0.9,
+            0,
+            2.3
+          ],
+          "facing": "right",
+          "condition": {
+            "required_flag": "soren_sparring_done"
+          }
         }
       ],
       "dialogues": [
@@ -33,13 +48,19 @@
           "condition": {
             "required_flag": "ishwara_house_saved"
           },
-          "text": "Arsip bisa kutulis ulang, Nak. Kalian tidak. Bukit timur masih aman, jadi berhentilah mencemaskan orang tua dan larilah ke utara!"
+          "text": "Buku bisa kutulis lagi, Nak. Kalau kalian, nggak bisa. Sudah, jangan mikirin kakek-kakek. Lari ke utara!"
         },
         {
           "condition": {
             "required_flag": "ch01_ishwara_attacked"
           },
-          "text": "Biarkan rak itu! Yang mereka cari bukan arsipku, melainkan peti di balai desa. Jangan sampai kau ada di dekatnya saat mereka tiba."
+          "text": "Sudah, raknya biarin! Yang mereka cari itu peti di balai desa. Kamu jangan sampai ada di dekatnya, ya!"
+        },
+        {
+          "condition": {
+            "required_flag": "soren_sparring_done"
+          },
+          "text": "Sini, duduk dekat api. Encok Kakek saja langsung sembuh kalau ada pesta."
         },
         {
           "condition": {},
@@ -81,7 +102,22 @@
           "area": "interior",
           "spawn_point": "ResidentSpawn",
           "facing": "down",
-          "condition": {}
+          "condition": {
+            "blocked_by_flag": "soren_sparring_done"
+          }
+        },
+        {
+          "scene_path": "res://scenes/world/IshwaraPeaceful.tscn",
+          "area": "exterior",
+          "position": [
+            2.9,
+            0,
+            2.3
+          ],
+          "facing": "left",
+          "condition": {
+            "required_flag": "soren_sparring_done"
+          }
         }
       ],
       "dialogues": [
@@ -89,23 +125,29 @@
           "condition": {
             "required_flag": "soren_joined"
           },
-          "text": "Istriku sudah di bukit timur. Kalau kau ke utara, tutup lumbungku. Aku tahu itu bodoh, tapi tolong tutup."
+          "text": "Istriku sudah di bukit timur. Kalau kalian lewat lumbungku, tolong tutup pintunya. Iya, aku tahu itu konyol."
         },
         {
           "condition": {
             "required_flag": "ch01_ishwara_attacked"
           },
-          "text": "Ladangku... Dua puluh musim kutanam, habis dalam satu malam. Jangan pandangi aku begitu, Raiden. Lari!"
+          "text": "Ladangku... Dua puluh tahun, habis semalam. Sudah, jangan lihatin aku begitu, Raiden. Lari!"
+        },
+        {
+          "condition": {
+            "required_flag": "soren_sparring_done"
+          },
+          "text": "Cobain labunya! Aku sampai ngajak ngobrol labu itu tiap pagi, lho. Jangan bilang istriku."
         },
         {
           "condition": {
             "required_flag": "ch01_morning_started"
           },
-          "text": "Burung-burung tidak turun ke ladang pagi ini. Biasanya aku yang mengusir mereka. Sekarang malah aku yang kehilangan."
+          "text": "Aneh, pagi ini nggak ada burung di ladang. Biasanya aku sebal ngusirnya. Sekarang malah kangen."
         },
         {
           "condition": {},
-          "text": "Pagi, Raiden. Yumi mencarimu. Kali ini jangan sembunyi di lumbungku."
+          "text": "Pagi, Raiden! Dicariin Yumi, tuh. Kali ini jangan sembunyi di lumbungku lagi, ya."
         }
       ],
       "field_sprite": {
@@ -155,17 +197,23 @@
           "condition": {
             "required_flag": "soren_joined"
           },
-          "text": "Pergilah dengan Soren. Pos ini kecil, tapi aku masih bisa membuat mereka mengira ada sepuluh orang di sini."
+          "text": "Kalian pergi saja sama Soren. Biar aku yang ribut di sini, biar mereka kira yang jaga sepuluh orang."
         },
         {
           "condition": {
             "required_flag": "ch01_ishwara_attacked"
           },
-          "text": "Mereka memadamkan obor sebelum menyerang. Itu bukan perampok, Raiden. Itu tentara. Gerbangnya di depan, cepat!"
+          "text": "Mereka matiin obor sebelum nyerang. Itu bukan perampok, itu tentara! Gerbangnya di depan, cepat!"
+        },
+        {
+          "condition": {
+            "required_flag": "soren_sparring_done"
+          },
+          "text": "Kalian duluan saja ke alun-alun. Bawain aku semangkuk, ya. Yang labunya banyak."
         },
         {
           "condition": {},
-          "text": "Soren belum turun dari menara sejak subuh. Katanya ada debu di perbatasan. Kubilang itu domba. Ia tidak tertawa."
+          "text": "Dari subuh Soren belum turun dari menara. Katanya ada debu di perbatasan. Kubilang paling domba. Dia nggak ketawa, tuh."
         }
       ],
       "field_sprite": {
@@ -184,13 +232,33 @@
       "role": "Pemilik warung roti",
       "town": "Desa Ishwara",
       "sprite_id": "npc_sari",
-      "placements": [],
+      "placements": [
+        {
+          "scene_path": "res://scenes/world/IshwaraPeaceful.tscn",
+          "area": "exterior",
+          "position": [
+            3.4,
+            0,
+            3.4
+          ],
+          "facing": "left",
+          "condition": {
+            "required_flag": "soren_sparring_done"
+          }
+        }
+      ],
       "dialogues": [
         {
           "condition": {
             "required_flag": "ch01_ishwara_attacked"
           },
-          "text": "Masuk, jangan berdiri di pintu! Anak-anak sudah kusembunyikan di balik karung tepung. Kau jangan ikut bersembunyi, Raiden. Kau larinya paling cepat."
+          "text": "Sini masuk, jangan di pintu! Anak-anak sudah Ibu sembunyiin di balik karung tepung. Kamu lari saja, Raiden. Kamu kan paling cepat."
+        },
+        {
+          "condition": {
+            "required_flag": "soren_sparring_done"
+          },
+          "text": "Ayo, ayo, duduk dulu. Supnya keburu dingin. Yumi, tolong bagiin sendok, ya."
         },
         {
           "condition": {},
@@ -227,6 +295,12 @@
         }
       ],
       "dialogues": [
+        {
+          "condition": {
+            "required_flag": "soren_sparring_done"
+          },
+          "text": "Kak, Kak! Tadi aku sudah habis tiga mangkuk! Sekarang aku nggak bisa gerak."
+        },
         {
           "condition": {},
           "dialogue_id": "field_ishwara_child"
@@ -287,7 +361,7 @@
         },
         {
           "condition": {},
-          "text": "Kedai tutup sampai patroli di alun-alun selesai berteriak. Masuklah kalau mereka sudah bosan."
+          "text": "Kedainya tutup dulu, nunggu tentara di alun-alun selesai teriak-teriak. Nanti balik lagi, ya."
         }
       ],
       "field_sprite": {
@@ -335,7 +409,7 @@
           "condition": {
             "required_flag": "vesper_joined"
           },
-          "text": "Kabut turun malam ini. Kabut yang bagus, kata orang-orang Vesper. Aku tidak melihat kapal apa pun, tentu saja."
+          "text": "Malam ini kabutnya bagus, kata orang-orang Vesper. Aku sih nggak lihat kapal apa-apa, ya."
         },
         {
           "condition": {
@@ -345,7 +419,7 @@
         },
         {
           "condition": {},
-          "text": "Jaringku disita. Katanya bisa dipakai menyelundupkan orang. Padahal ikan saja sering lolos."
+          "text": "Jaringku disita. Katanya bisa buat nyelundupin orang. Lha, ikan saja sering lolos."
         }
       ],
       "field_sprite": {
@@ -397,7 +471,7 @@
           "condition": {
             "required_flag": "mira_joined"
           },
-          "text": "Tabib Mira pergi bersama kalian? Syukurlah. Orang yang menjahit luka orang lain juga perlu ada yang menjaga."
+          "text": "Tabib Mira ikut kalian? Syukurlah. Beliau itu jagain orang terus, sampai lupa dijagain."
         },
         {
           "condition": {},
@@ -454,11 +528,11 @@
           "condition": {
             "required_flag": "saved_oakhaven_child"
           },
-          "text": "Liontinnya masih Kakak simpan? Aku sudah bisa berenang sedikit. Di bak cuci."
+          "text": "Liontinnya masih Kakak simpan, kan? Aku sudah bisa berenang, lho! Sedikit. Di bak cuci."
         },
         {
           "condition": {},
-          "text": "Tolong! Arusnya...!"
+          "text": "Tolong! Airnya...!"
         }
       ],
       "field_sprite": {
@@ -495,23 +569,23 @@
           "condition": {
             "required_flag": "vesper_joined"
           },
-          "text": "Kalau ada yang bertanya, malam ini aku menjaga dermaga barat. Semoga anginnya baik."
+          "text": "Kalau ada yang tanya, malam ini aku jaganya di dermaga barat. Semoga anginnya bagus, ya."
         },
         {
           "condition": {
             "required_flag": "oakhaven_dock_cleared"
           },
-          "text": "Penjaga di pos timur mendadak sepi. Aku tidak bertanya kenapa, dan kau tidak perlu menjelaskan."
+          "text": "Pos timur mendadak sepi. Aku nggak mau tahu kenapa, dan kamu nggak usah cerita."
         },
         {
           "condition": {
             "required_flag": "mira_joined"
           },
-          "text": "Pos timur dipegang orang Zepharion sekarang. Kami yang lahir di sini cuma boleh menghitung peti. Dari jauh."
+          "text": "Pos timur dipegang orang Zepharion sekarang. Kami yang lahir di sini cuma boleh ngitung peti. Itu pun dari jauh."
         },
         {
           "condition": {},
-          "text": "Dermaga ditutup. Bukan perintahku. Aku hanya yang kebagian mengatakannya."
+          "text": "Dermaga ditutup. Jangan marah ke aku, ya. Aku cuma kebagian ngomong."
         }
       ],
       "field_sprite": {
@@ -560,17 +634,17 @@
           "condition": {
             "required_flag": "soul_cannon_blueprint_found"
           },
-          "text": "Semua penambang sudah kuhitung. Lengkap, untuk pertama kalinya dalam dua tahun. Lari ke tebing barat, biar kami runtuhkan terowongannya."
+          "text": "Sudah kuhitung, penambangnya lengkap. Baru kali ini lengkap dalam dua tahun. Kalian lari saja, biar terowongannya kami runtuhin."
         },
         {
           "condition": {
             "required_flag": "darian_joined"
           },
-          "text": "Barak di utara itu tempat Kapten menyimpan petinya. Kami yang memikulnya, dan kami dilarang bertanya isinya."
+          "text": "Barak di utara itu tempat Kapten nyimpan peti. Kami yang disuruh gotong, tapi nggak boleh tanya isinya apa."
         },
         {
           "condition": {},
-          "text": "Dua tahun kami menggali Rune-Ore untuk mereka. Yang masuk shift malam sering tidak keluar lagi. Tolong Darian dulu. Ia di bengkel."
+          "text": "Dua tahun kami disuruh gali Rune-Ore. Yang masuk shift malam banyak yang nggak keluar lagi. Tolong Darian dulu, dia di bengkel."
         }
       ],
       "field_sprite": {
@@ -674,7 +748,7 @@
           "condition": {
             "required_flag": "north_fallen"
           },
-          "text": "Obor sebanyak itu belum pernah kulihat. Kami lewat terowongan lama. Kalian jangan ikut, atapnya cuma kenal kami."
+          "text": "Seumur-umur baru lihat obor sebanyak itu. Kami lewat terowongan lama saja. Kalian jangan ikut, atapnya suka rontok."
         },
         {
           "condition": {
@@ -684,7 +758,7 @@
         },
         {
           "condition": {},
-          "text": "Jangan mendekat! Peledaknya sungguhan!"
+          "text": "Jangan dekat-dekat! Peledaknya beneran!"
         }
       ],
       "field_sprite": {
@@ -765,7 +839,7 @@
       "dialogues": [
         {
           "condition": {},
-          "text": "Kain ini kutenun rapat. Tidak menahan pedang, tapi menahan angin dan sedikit nasib buruk."
+          "text": "Ini kutenun rapat, lho. Nahan pedang sih nggak, tapi nahan masuk angin, jelas."
         }
       ],
       "field_sprite": {
@@ -788,7 +862,7 @@
       "dialogues": [
         {
           "condition": {},
-          "text": "Rune tidak memilih tuannya, kata orang. Orang itu belum pernah melihatku menawar. Silakan, lihat-lihat dulu."
+          "text": "Orang bilang Rune yang milih tuannya. Orang itu belum pernah lihat aku nawarin barang. Sini, lihat-lihat dulu!"
         }
       ],
       "field_sprite": {
@@ -813,11 +887,11 @@
           "condition": {
             "required_flag": "mira_joined"
           },
-          "text": "Klinik sepi malam ini. Syukurlah. Ambil yang kalian perlu, perban sudah kusisihkan."
+          "text": "Malam ini kliniknya sepi. Syukurlah. Ambil yang kalian perlu, perbannya sudah kusisihin."
         },
         {
           "condition": {},
-          "text": "Cepat pilih, sebelum patroli kembali. Mereka menyebut setiap kotak obat sebagai barang selundupan."
+          "text": "Pilihnya cepat, ya, sebelum patroli balik. Obat flu saja sekarang dibilang barang selundupan."
         }
       ],
       "field_sprite": {
@@ -840,7 +914,7 @@
       "dialogues": [
         {
           "condition": {},
-          "text": "Dulu aku menjahit layar. Sekarang kapalnya ditahan semua, jadi kujahit apa saja yang bisa membuat orang pulang hidup-hidup."
+          "text": "Dulu aku jahit layar. Berhubung kapalnya ditahan semua, sekarang kujahit apa saja yang bikin orang pulang selamat."
         }
       ],
       "field_sprite": {
@@ -865,11 +939,11 @@
           "condition": {
             "required_flag": "vesper_joined"
           },
-          "text": "Kalian berlayar dengan Vesper? Bilang padanya utangnya padaku masih tujuh peti."
+          "text": "Kalian ikut kapalnya Vesper? Bilangin, utangnya ke aku masih tujuh peti."
         },
         {
           "condition": {},
-          "text": "Pintunya tidak kalian lihat, aku tidak kalian kenal, dan Rune ini jatuh sendiri dari kapal. Paham?"
+          "text": "Kalian nggak lihat pintu ini, nggak kenal aku, dan Rune-nya jatuh sendiri dari kapal. Oke?"
         }
       ],
       "field_sprite": {
@@ -894,11 +968,11 @@
           "condition": {
             "required_flag": "north_fallen"
           },
-          "text": "Bawa sebanyak yang bisa kalian pikul. Lebih baik di punggung kalian daripada di perut mereka."
+          "text": "Bawa saja sebanyak yang kuat kalian gotong. Daripada nanti dimakan tentara."
         },
         {
           "condition": {},
-          "text": "Perbekalan ini jatah penambang. Kalian datang untuk menolong mereka, jadi kalian kuhitung penambang. Bayarnya tetap."
+          "text": "Ini sebenarnya jatah penambang. Tapi kalian sudah nolongin kami, jadi ya kuanggap penambang. Bayarnya tetap, ya."
         }
       ],
       "field_sprite": {
@@ -921,7 +995,7 @@
       "dialogues": [
         {
           "condition": {},
-          "text": "Bijih mentah menjerit. Yang sudah kuasah hanya berbisik. Dengarkan baik-baik sebelum memasangnya."
+          "text": "Bijih yang mentah itu berisik. Yang sudah kuasah cuma bisik-bisik. Coba didengerin dulu sebelum dipasang."
         }
       ],
       "field_sprite": {
@@ -969,11 +1043,11 @@
           "condition": {
             "required_flag": "mira_joined"
           },
-          "text": "Demamnya hilang. Semalam aku bermimpi pulang, dan untuk pertama kalinya rumahku tidak terbakar."
+          "text": "Demamku sudah turun. Semalam mimpi pulang, dan rumahku nggak kebakaran. Enak sekali rasanya."
         },
         {
           "condition": {},
-          "text": "Jangan pedulikan aku. Yang di ranjang sebelah lebih parah. Ia belum bangun sejak kemarin."
+          "text": "Aku nggak apa-apa. Yang di sebelah lebih parah, dari kemarin belum bangun."
         }
       ],
       "field_sprite": {
