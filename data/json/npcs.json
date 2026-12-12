@@ -82,17 +82,6 @@
       "sprite_id": "npc_farmer",
       "placements": [
         {
-          "scene_path": "res://scenes/world/IshwaraPeaceful.tscn",
-          "area": "exterior",
-          "position": [
-            -4.6,
-            0,
-            7.2
-          ],
-          "facing": "down",
-          "condition": {}
-        },
-        {
           "scene_path": "res://scenes/world/IshwaraGate.tscn",
           "area": "exterior",
           "position": [
@@ -106,18 +95,11 @@
           }
         },
         {
-          "scene_path": "res://scenes/world/interiors/IshwaraFarmerBarn.tscn",
+          "scene_path": "res://scenes/world/interiors/IshwaraFarmerHouse.tscn",
           "area": "interior",
-          "position": [
-            -1.4,
-            0,
-            -0.6
-          ],
-          "facing": "right",
-          "condition": {
-            "required_flag": "ch01_morning_started",
-            "blocked_by_flag": "ch01_ishwara_attacked"
-          }
+          "spawn_point": "ResidentSpawn",
+          "facing": "down",
+          "condition": {}
         }
       ],
       "dialogues": [
@@ -222,29 +204,11 @@
       "sprite_id": "npc_sari",
       "placements": [
         {
-          "scene_path": "res://scenes/world/IshwaraPeaceful.tscn",
-          "area": "exterior",
-          "position": [
-            -5.6,
-            0,
-            3.1
-          ],
-          "facing": "down",
-          "condition": {}
-        },
-        {
           "scene_path": "res://scenes/world/interiors/IshwaraSariShop.tscn",
           "area": "interior",
-          "position": [
-            1.2,
-            0,
-            -1.4
-          ],
+          "spawn_point": "ResidentSpawn",
           "facing": "down",
-          "condition": {
-            "required_flag": "ch01_ishwara_attacked",
-            "blocked_by_flag": "soren_joined"
-          }
+          "condition": {}
         }
       ],
       "dialogues": [
@@ -312,28 +276,11 @@
       "sprite_id": "npc_tavern_keeper",
       "placements": [
         {
-          "scene_path": "res://scenes/world/OakhavenPort.tscn",
-          "area": "exterior",
-          "position": [
-            -5,
-            0,
-            -3.4
-          ],
-          "facing": "down",
-          "condition": {}
-        },
-        {
           "scene_path": "res://scenes/world/interiors/OakhavenTavern.tscn",
           "area": "interior",
-          "position": [
-            0,
-            0,
-            -2
-          ],
+          "spawn_point": "ResidentSpawn",
           "facing": "down",
-          "condition": {
-            "required_flag": "oakhaven_curfew_seen"
-          }
+          "condition": {}
         }
       ],
       "dialogues": [
@@ -391,19 +338,17 @@
             2.4
           ],
           "facing": "down",
-          "condition": {}
+          "condition": {
+            "blocked_by_flag": "tavern_intel_heard"
+          }
         },
         {
           "scene_path": "res://scenes/world/interiors/OakhavenFisherHut.tscn",
           "area": "interior",
-          "position": [
-            1.4,
-            0,
-            -0.8
-          ],
-          "facing": "left",
+          "spawn_point": "ResidentSpawn",
+          "facing": "down",
           "condition": {
-            "required_flag": "vesper_joined"
+            "required_flag": "tavern_intel_heard"
           }
         }
       ],
@@ -616,7 +561,17 @@
           ],
           "facing": "down",
           "condition": {
-            "required_flag": "brindle_hostages_freed"
+            "required_flag": "brindle_hostages_freed",
+            "blocked_by_flag": "darian_joined"
+          }
+        },
+        {
+          "scene_path": "res://scenes/world/interiors/BrindleForemanHouse.tscn",
+          "area": "interior",
+          "spawn_point": "ResidentSpawn",
+          "facing": "down",
+          "condition": {
+            "required_flag": "darian_joined"
           }
         }
       ],

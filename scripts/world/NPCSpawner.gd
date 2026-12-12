@@ -22,4 +22,18 @@ func _spawn(npc_id: String, placement: Dictionary) -> void:
 	var npc: NPCInteractable = NPC_SCENE.instantiate()
 	npc.name = npc_id.trim_prefix(ID_PREFIX).to_pascal_case()
 	npc.setup_placement(npc_id, placement)
+	npc.position = _get_position(placement)
 	add_child(npc, true)
+
+
+## Posisi dari `spawn_point` (nama Marker3D unik di map, mis. `ResidentSpawn` di HouseInterior)
+## atau koordinat `position`.
+func _get_position(placement: Dictionary) -> Vector3:
+	var marker_name: String = DataManager.read_optional_string(placement, "spawn_point")
+	if marker_name.is_empty():
+		return DataManager.read_vector3(placement, "position", Vector3.ZERO)
+	var marker: Marker3D = owner.get_node_or_null("%" + marker_name)
+	if marker == null:
+		push_warning("NPCSpawner: titik '%s' tidak ada di '%s'." % [marker_name, owner.name])
+		return Vector3.ZERO
+	return marker.position

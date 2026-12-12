@@ -1,0 +1,118 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/textures/mat_wood.tres" id="1_mat_wood"]
+[ext_resource type="Material" path="res://assets/textures/mat_roof_red.tres" id="2_mat_roof_red"]
+[ext_resource type="Material" path="res://assets/textures/mat_roof_slate.tres" id="3_mat_roof_slate"]
+[ext_resource type="Material" path="res://assets/textures/mat_gold.tres" id="4_mat_gold"]
+[ext_resource type="Material" path="res://assets/textures/mat_cloth_purple.tres" id="5_mat_cloth_purple"]
+[ext_resource type="Material" path="res://assets/textures/mat_plaster.tres" id="6_mat_plaster"]
+[ext_resource type="Material" path="res://assets/textures/mat_planks.tres" id="7_mat_planks"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_1"]
+material = ExtResource("1_mat_wood")
+size = Vector3(1.5, 1.7, 0.08)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2"]
+material = ExtResource("1_mat_wood")
+size = Vector3(0.08, 1.7, 0.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3"]
+material = ExtResource("1_mat_wood")
+size = Vector3(1.5, 0.06, 0.4)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_4"]
+material = ExtResource("2_mat_roof_red")
+top_radius = 0.1
+bottom_radius = 0.12
+height = 0.26
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_5"]
+material = ExtResource("3_mat_roof_slate")
+top_radius = 0.09
+bottom_radius = 0.11
+height = 0.3
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_6"]
+material = ExtResource("4_mat_gold")
+top_radius = 0.1
+bottom_radius = 0.1
+height = 0.2
+radial_segments = 12
+
+[sub_resource type="BoxMesh" id="BoxMesh_7"]
+material = ExtResource("5_mat_cloth_purple")
+size = Vector3(0.5, 0.28, 0.22)
+
+[sub_resource type="SphereMesh" id="SphereMesh_8"]
+material = ExtResource("6_mat_plaster")
+radius = 0.16
+height = 0.24
+radial_segments = 10
+rings = 5
+
+[sub_resource type="BoxMesh" id="BoxMesh_9"]
+material = ExtResource("7_mat_planks")
+size = Vector3(0.5, 0.3, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_10"]
+size = Vector3(1.5, 1.7, 0.45)
+
+[node name="Shelf" type="StaticBody3D"]
+
+[node name="Back" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, -0.18)
+mesh = SubResource("BoxMesh_1")
+
+[node name="SideLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.74, 0.85, 0)
+mesh = SubResource("BoxMesh_2")
+
+[node name="SideRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.74, 0.85, 0)
+mesh = SubResource("BoxMesh_2")
+
+[node name="Board1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+mesh = SubResource("BoxMesh_3")
+
+[node name="Board2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
+mesh = SubResource("BoxMesh_3")
+
+[node name="Board3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+mesh = SubResource("BoxMesh_3")
+
+[node name="Board4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+mesh = SubResource("BoxMesh_3")
+
+[node name="JarA" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 0.82, 0)
+mesh = SubResource("CylinderMesh_4")
+
+[node name="JarB" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.84, 0)
+mesh = SubResource("CylinderMesh_5")
+
+[node name="JarC" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0.79, 0)
+mesh = SubResource("CylinderMesh_6")
+
+[node name="Books" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 1.37, 0)
+mesh = SubResource("BoxMesh_7")
+
+[node name="Bowl" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 1.32, 0)
+mesh = SubResource("SphereMesh_8")
+
+[node name="Box" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.28, 0)
+mesh = SubResource("BoxMesh_9")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+shape = SubResource("BoxShape3D_10")

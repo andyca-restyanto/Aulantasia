@@ -24,8 +24,9 @@
 [ext_resource type="PackedScene" path="res://scenes/world/props/ManifestPapers.tscn" id="22_manifestpapers"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Chest.tscn" id="23_chest"]
 [ext_resource type="PackedScene" path="res://scenes/world/DialogueActor.tscn" id="24_dialogueactor"]
-[ext_resource type="Script" path="res://scripts/world/StoryTrigger.gd" id="25_storytrigger"]
-[ext_resource type="Script" path="res://scripts/world/MapExit.gd" id="26_mapexit"]
+[ext_resource type="PackedScene" path="res://scenes/world/DoorPortal3D.tscn" id="25_doorportal3d"]
+[ext_resource type="Script" path="res://scripts/world/StoryTrigger.gd" id="26_storytrigger"]
+[ext_resource type="Script" path="res://scripts/world/MapExit.gd" id="27_mapexit"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -487,11 +488,19 @@ enter_node_id = "start"
 exit_node_id = "kael_hurry"
 facing = 6
 
+[node name="TavernDoor" parent="Actors" instance=ExtResource("25_doorportal3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -4.1)
+target_scene_path = "res://scenes/world/interiors/OakhavenTavern.tscn"
+
+[node name="FisherHutDoor" parent="Actors" instance=ExtResource("25_doorportal3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0, -6.44)
+target_scene_path = "res://scenes/world/interiors/OakhavenFisherHut.tscn"
+
 [node name="CurfewTrigger" type="Area3D" parent="Story"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, 1)
 collision_layer = 0
 monitorable = false
-script = ExtResource("25_storytrigger")
+script = ExtResource("26_storytrigger")
 dialogue_id = "ev04b_curfew_checkpoint"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Story/CurfewTrigger"]
@@ -502,7 +511,7 @@ shape = SubResource("BoxShape3D_17")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, 6.4)
 collision_layer = 0
 monitorable = false
-script = ExtResource("25_storytrigger")
+script = ExtResource("26_storytrigger")
 dialogue_id = "ev04d_drowning_child"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Story/CanalTrigger"]
@@ -513,7 +522,7 @@ shape = SubResource("BoxShape3D_18")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.6, 0, 3.2)
 collision_layer = 0
 monitorable = false
-script = ExtResource("26_mapexit")
+script = ExtResource("27_mapexit")
 target_scene_path = "res://scenes/world/SeaCavernPath.tscn"
 required_flag = "vesper_joined"
 locked_notice_key = "ship_locked"
@@ -526,7 +535,7 @@ shape = SubResource("BoxShape3D_19")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.4, 0, 0)
 collision_layer = 0
 monitorable = false
-script = ExtResource("26_mapexit")
+script = ExtResource("27_mapexit")
 target_scene_path = "res://scenes/world/NorthForestPath.tscn"
 spawn_id = "from_oakhaven"
 

@@ -67,6 +67,9 @@ var key_items: Array[String]:
 ## Nomor chapter terakhir yang tamat; 0 di awal permainan.
 var completed_chapter: int = 0
 
+## Penentu isi peti acak (lihat RandomLootChest): diundi sekali saat permainan baru dimulai.
+var loot_seed: int = 0
+
 ## Uang party. Hanya untuk dibaca; ubah lewat `add_potch()`/`spend_potch()`.
 var potch: int:
 	get:
@@ -92,6 +95,7 @@ func start_new_game() -> void:
 	_item_counts.clear()
 	_rune_stash.clear()
 	_set_potch(0)
+	loot_seed = randi()
 	completed_chapter = 0
 	for item_id: String in DataManager.get_ids(DataManager.ITEM_TABLE):
 		_item_counts[item_id] = DataManager.read_int(
@@ -133,6 +137,7 @@ func save_game() -> bool:
 		"party_slots": _party_slots,
 		"items": _item_counts,
 		"potch": _potch,
+		"loot_seed": loot_seed,
 		"rune_stash": _rune_stash,
 		"roster": roster,
 	}
@@ -169,6 +174,9 @@ func load_game() -> bool:
 
 	# Simpanan dari sebelum ada Potch tidak punya kunci ini.
 	_set_potch(DataManager.read_int(data, "potch", 0) if data.has("potch") else 0)
+	# Simpanan dari sebelum ada peti acak tidak punya kunci ini; nilainya harus tetap sama
+	# tiap dimuat agar isinya tidak bisa diundi ulang.
+	loot_seed = DataManager.read_int(data, "loot_seed", 0) if data.has("loot_seed") else 0
 	_rune_stash.clear()
 	# Simpanan dari sebelum ada simpanan Rune tidak punya kunci ini.
 	if data.has("rune_stash"):

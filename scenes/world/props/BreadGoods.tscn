@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/textures/mat_hay.tres" id="1_mat_hay"]
+[ext_resource type="Material" path="res://assets/textures/mat_planks.tres" id="2_mat_planks"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_1"]
+material = ExtResource("1_mat_hay")
+radius = 0.15
+height = 0.2
+radial_segments = 10
+rings = 5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2"]
+material = ExtResource("2_mat_planks")
+top_radius = 0.26
+bottom_radius = 0.2
+height = 0.2
+radial_segments = 12
+
+[node name="BreadGoods" type="StaticBody3D"]
+
+[node name="Loaf1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, 0.96, 0)
+mesh = SubResource("SphereMesh_1")
+
+[node name="Loaf2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 0.96, 0.12)
+mesh = SubResource("SphereMesh_1")
+
+[node name="Loaf3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.96, -0.14)
+mesh = SubResource("SphereMesh_1")
+
+[node name="Loaf4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.96, 0.02)
+mesh = SubResource("SphereMesh_1")
+
+[node name="Basket" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 1, 0)
+mesh = SubResource("CylinderMesh_2")

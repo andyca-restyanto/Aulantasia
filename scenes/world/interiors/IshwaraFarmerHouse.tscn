@@ -1,0 +1,54 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/HouseInterior.tscn" id="1_houseinterior"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Bed.tscn" id="2_bed"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Hearth.tscn" id="3_hearth"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/HayBale.tscn" id="4_haybale"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Sack.tscn" id="5_sack"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Table.tscn" id="6_table"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Stool.tscn" id="7_stool"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Shelf.tscn" id="8_shelf"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Crate.tscn" id="9_crate"]
+
+[node name="IshwaraFarmerHouse" instance=ExtResource("1_houseinterior")]
+map_id = "ishwara_farmer_house"
+
+[node name="Bed" parent="Props" instance=ExtResource("2_bed")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8, 0, -1.9)
+
+[node name="Hearth" parent="Props" instance=ExtResource("3_hearth")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.6)
+
+[node name="HayBale" parent="Props" instance=ExtResource("4_haybale")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.7, 0, 1.9)
+
+[node name="HayBale2" parent="Props" instance=ExtResource("4_haybale")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.7, 0, 1.1)
+
+[node name="HayBale3" parent="Props" instance=ExtResource("4_haybale")]
+transform = Transform3D(0.9903, 0, 0.1392, 0, 1, 0, -0.1392, 0, 0.9903, 3.7, 0.6, 1.5)
+
+[node name="Sack" parent="Props" instance=ExtResource("5_sack")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, -2.5)
+
+[node name="Table" parent="Props" instance=ExtResource("6_table")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 1.2)
+
+[node name="Stool" parent="Props" instance=ExtResource("7_stool")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 1.9)
+
+[node name="Shelf" parent="Props" instance=ExtResource("8_shelf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1, 0, -2.7)
+
+[node name="Crate" parent="Props" instance=ExtResource("9_crate")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -0.6)
+
+[node name="ResidentSpawn" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0, -1)
+
+[node name="LootChest" parent="."]
+chest_id = "ishwara_farmer_house"
+
+[node name="ExitDoor" parent="."]
+target_scene_path = "res://scenes/world/IshwaraPeaceful.tscn"
+spawn_id = "from_farmer_house"

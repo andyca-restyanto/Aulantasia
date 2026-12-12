@@ -58,6 +58,11 @@ func show_idle(facing: Facing) -> void:
 	frame = int(facing) * _walk_frames
 
 
+## Frame melangkah diam, dipakai untuk pose menyerang.
+func show_step(facing: Facing) -> void:
+	frame = int(facing) * _walk_frames + mini(1, _walk_frames - 1)
+
+
 func advance_walk(facing: Facing, delta: float) -> void:
 	_anim_time += delta * _anim_fps
 	frame = int(facing) * _walk_frames + int(_anim_time) % _walk_frames

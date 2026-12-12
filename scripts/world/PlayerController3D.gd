@@ -6,8 +6,10 @@ extends CharacterBody3D
 ## Statistik gerak dan data sprite dibaca dari `data/json/characters.json` lewat DataManager
 ## saat `setup()` dipanggil oleh scene map. Sebelum itu physics dimatikan.
 
+## Arah hadap saat map dimuat, lalu mengikuti gerakan.
+@export var facing: CharacterSprite3D.Facing = CharacterSprite3D.Facing.DOWN
+
 var character_id: String = ""
-var facing: CharacterSprite3D.Facing = CharacterSprite3D.Facing.DOWN
 
 var _walk_speed: float = 0.0
 var _run_multiplier: float = 1.0

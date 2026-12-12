@@ -2,12 +2,43 @@ class_name BattleUnit
 extends Node3D
 ## Satu petarung di arena. Statistik dan sprite dibaca dari DataManager
 ## (`characters.json` untuk party, `monsters.json` untuk musuh).
+##
+## Juga memainkan animasi aksinya. Gerakan menuju target memakai Tween, sedangkan pose badan
+## (node Pose) memakai AnimationPlayer. Warna efek ada di `battle_effects.json`.
 
 enum Team { PARTY, ENEMY }
 
-const DEFEATED_TINT: Color = Color(0.35, 0.35, 0.4)
 const STAGGERED_TINT: Color = Color(0.6, 0.65, 0.9)
 const STAT_KEYS: Array[String] = ["hp", "pwr", "skl", "def", "spd", "mgc", "mdf", "lck"]
+
+const SLASH_SCENE: PackedScene = preload("res://scenes/battle/effects/SlashEffect.tscn")
+const PROJECTILE_SCENE: PackedScene = preload("res://scenes/battle/effects/ProjectileEffect.tscn")
+const AURA_SCENE: PackedScene = preload("res://scenes/battle/effects/AuraEffect.tscn")
+const BURST_SCENE: PackedScene = preload("res://scenes/battle/effects/BurstEffect.tscn")
+const HEAL_SCENE: PackedScene = preload("res://scenes/battle/effects/HealEffect.tscn")
+const ITEM_SCENE: PackedScene = preload("res://scenes/battle/effects/ItemEffect.tscn")
+
+## Lama melesat maju atau melompat, lalu lama tebasan atau tembakan sampai mengenai target.
+const APPROACH_SECONDS: float = 0.28
+const STRIKE_SECONDS: float = 0.12
+const RETREAT_SECONDS: float = 0.32
+## Aura Rune berputar selama ini sebelum sihirnya meledak.
+const CAST_SECONDS: float = 0.6
+const ITEM_SECONDS: float = 0.5
+const DEFEND_SECONDS: float = 0.3
+const HURT_SECONDS: float = 0.32
+const FADE_SECONDS: float = 0.45
+const POSE_BLEND_SECONDS: float = 0.08
+## Jarak berhenti di depan target, dan jarak antaranggota saat Resonansi.
+const STRIKE_DISTANCE: float = 0.75
+const UNITE_SPACING: float = 0.6
+const BODY_HEIGHT: float = 0.5
+const TEXT_HEIGHT: float = 1.0
+const SHIELD_OFFSET: float = 0.34
+const HURT_TINT: Color = Color(1.0, 0.25, 0.2)
+const CAMERA_SHAKE: float = 0.04
+const CRITICAL_CAMERA_SHAKE: float = 0.1
+const CRITICAL_TEXT_SCALE: float = 1.35
 
 var unit_id: String = ""
 var display_name: String = ""
@@ -22,7 +53,11 @@ var block_chance: float = 0.0
 ## Jangkauan senjata: `S`, `M`, atau `L`.
 var weapon_range: String = ""
 
-var is_defending: bool = false
+## Damage yang diterima berkurang (`defend_multiplier`) sampai giliran unit ini berikutnya.
+var is_defending: bool = false:
+	set(value):
+		is_defending = value
+		_refresh_defend_pose()
 ## Sisa dan batas spell charge per level; indeks 0 = level 1. Kosong untuk musuh.
 var spell_charges: Array[int] = []
 var max_spell_charges: Array[int] = []
@@ -32,8 +67,15 @@ var _stats: Dictionary[String, int] = {}
 var _rune_ids: Array[String] = []
 var _spells: Array[Dictionary] = []
 var _locked_spells: Array[Dictionary] = []
+## Arah menghadap formasi lawan.
+var _idle_facing: CharacterSprite3D.Facing = CharacterSprite3D.Facing.DOWN
+## Warna sprite di luar kedipan.
+var _base_tint: Color = Color.WHITE
+var _tint_tween: Tween
 
 @onready var _sprite: CharacterSprite3D = %Sprite
+@onready var _shield: Sprite3D = %Shield
+@onready var _animation_player: AnimationPlayer = %AnimationPlayer
 @onready var _stagger_label: Label3D = %StaggerLabel
 
 
@@ -110,21 +152,73 @@ func spend_charge(spell: Dictionary) -> void:
 	EventBus.battle_unit_changed.emit(self)
 
 
+## Menerapkan hasil aksi beserta reaksinya: angka melayang, bergetar, atau memudar.
 func apply_result(result: DamageCalculator.HitResult) -> void:
+	_show_floating_text(result)
 	if result.is_miss or result.is_blocked:
 		return
 	var change: int = result.amount if result.is_heal else -result.amount
 	current_hp = clampi(current_hp + change, 0, get_max_hp())
+	if result.is_heal:
+		BattleEffect.spawn(
+			HEAL_SCENE, get_parent(), global_position, _get_effect_color("action_colors", "heal"))
+	else:
+		_play_hurt(result.is_critical)
 	if not is_alive():
 		is_defending = false
-		_show_defeated()
+		_play_defeat()
 	EventBus.battle_unit_changed.emit(self)
+
+
+## Elemen rune yang memuat `spell`; `""` jika rune-nya tidak berelemen.
+func get_spell_element(spell: Dictionary) -> String:
+	for rune_id: String in _rune_ids:
+		var rune: Dictionary = DataManager.get_rune(rune_id)
+		if DataManager.read_array(rune, "spells").has(spell):
+			return DataManager.read_optional_string(rune, "element")
+	return ""
+
+
+# --- Animasi aksi ---
+
+## Memainkan ancang-ancang `action` terhadap `targets` dan selesai tepat saat aksinya kena.
+## `formation_offset` = posisi ke samping saat beberapa anggota menyerang bersama (Resonansi).
+func play_windup(
+		action: BattleAction, targets: Array[BattleUnit], formation_offset: float = 0.0) -> void:
+	match action.type:
+		BattleAction.Type.ATTACK, BattleAction.Type.UNITE:
+			await _play_attack(action, targets, formation_offset)
+		BattleAction.Type.RUNE:
+			await _play_cast(action, targets)
+		BattleAction.Type.ITEM:
+			_play_pose(&"cast")
+			BattleEffect.spawn(ITEM_SCENE, get_parent(), global_position,
+				_get_effect_color("action_colors", "item"))
+			await _wait(ITEM_SECONDS)
+		BattleAction.Type.DEFEND:
+			# Kuda-kuda dan perisainya muncul dari `is_defending`.
+			await _wait(DEFEND_SECONDS)
+
+
+## Kembali ke formasi setelah aksinya kena.
+func play_recovery() -> void:
+	if not position.is_zero_approx():
+		var tween: Tween = create_tween()
+		tween.tween_property(self, "position", Vector3.ZERO, RETREAT_SECONDS).set_trans(
+			Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		await tween.finished
+	elif _animation_player.current_animation == &"leap":
+		await _animation_player.animation_finished
+	_sprite.show_idle(_idle_facing)
+	_refresh_defend_pose()
 
 
 ## Menandai unit yang kehilangan giliran karena terkejut.
 func set_staggered(is_staggered: bool) -> void:
 	_stagger_label.visible = is_staggered
-	_sprite.modulate = STAGGERED_TINT if is_staggered else Color.WHITE
+	_base_tint = STAGGERED_TINT if is_staggered else Color.WHITE
+	if is_alive():
+		_sprite.modulate = _base_tint
 
 
 ## Menyimpan HP dan charge ke GameState. Anggota yang tumbang bangkit dengan 1 HP.
@@ -139,11 +233,145 @@ func _get_charge_index(spell: Dictionary) -> int:
 	return DataManager.read_int(spell, "spell_level", 1) - 1
 
 
-func _show_defeated() -> void:
-	if team == Team.ENEMY:
-		hide()
+## Senjata S melesat ke depan target; M dan L melompat di tempat, dan L menembakkan proyektil.
+func _play_attack(
+		action: BattleAction, targets: Array[BattleUnit], formation_offset: float) -> void:
+	var focus: Vector3 = Vector3.ZERO
+	for target: BattleUnit in targets:
+		focus += target.global_position / targets.size()
+	var direction: Vector3 = global_position.direction_to(focus)
+	var facing: CharacterSprite3D.Facing = CharacterSprite3D.get_facing(
+		Vector2(direction.x, direction.z))
+	if weapon_range == "S":
+		var side: Vector3 = direction.cross(Vector3.UP) * formation_offset
+		await _lunge_to(focus - direction * STRIKE_DISTANCE + side, facing)
+		_play_pose(&"strike")
 	else:
-		_sprite.modulate = DEFEATED_TINT
+		_play_pose(&"leap")
+		await _wait(APPROACH_SECONDS)
+	_sprite.show_step(facing)
+
+	var color_key: String = "unite" if action.type == BattleAction.Type.UNITE else "slash"
+	for target: BattleUnit in targets:
+		if weapon_range == "L":
+			_shoot(target)
+		else:
+			BattleEffect.spawn(
+				SLASH_SCENE, get_parent(), target.global_position,
+				_get_effect_color("action_colors", color_key), direction.x < 0.0)
+	await _wait(STRIKE_SECONDS)
+
+
+func _lunge_to(destination: Vector3, facing: CharacterSprite3D.Facing) -> void:
+	var start: Vector3 = global_position
+	var tween: Tween = create_tween()
+	tween.tween_method(func(progress: float) -> void:
+		global_position = start.lerp(destination, progress)
+		_sprite.advance_walk(facing, get_process_delta_time() * 2.0),
+		0.0, 1.0, APPROACH_SECONDS).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	await tween.finished
+
+
+func _shoot(target: BattleUnit) -> void:
+	var height: Vector3 = Vector3.UP * BODY_HEIGHT
+	var projectile: BattleEffect = BattleEffect.spawn(
+		PROJECTILE_SCENE, get_parent(), _sprite.global_position,
+		_get_effect_color("action_colors", "projectile"))
+	projectile.create_tween().tween_property(
+		projectile, "global_position", target.global_position + height, STRIKE_SECONDS)
+
+
+## Aura berputar di bawah kaki, jeda, lalu sihirnya meledak di tiap target. Efek sihir
+## penyembuh ditampilkan target sendiri lewat `apply_result()`.
+func _play_cast(action: BattleAction, targets: Array[BattleUnit]) -> void:
+	var color: Color = _get_effect_color("element_colors", get_spell_element(action.data))
+	_play_pose(&"cast")
+	BattleEffect.spawn(AURA_SCENE, get_parent(), global_position, color)
+	await _wait(CAST_SECONDS)
+	if DataManager.read_string(action.data, "effect_type", "") == "heal":
+		return
+	for target: BattleUnit in targets:
+		BattleEffect.spawn(BURST_SCENE, get_parent(), target.global_position, color)
+	await _wait(STRIKE_SECONDS)
+
+
+func _play_hurt(is_critical: bool) -> void:
+	_play_pose(&"hurt")
+	_sprite.modulate = HURT_TINT
+	_tint_tween = _restart_tween(_tint_tween)
+	_tint_tween.tween_property(_sprite, "modulate", _base_tint, HURT_SECONDS)
+	_shake_camera(CRITICAL_CAMERA_SHAKE if is_critical else CAMERA_SHAKE)
+	if is_defending:
+		_tint_tween.tween_callback(_refresh_defend_pose)
+
+
+func _play_defeat() -> void:
+	_stagger_label.hide()
+	# Alpha cut hanya mengenal tampak atau hilang, jadi dimatikan agar bisa memudar.
+	_sprite.alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED
+	_tint_tween = _restart_tween(_tint_tween)
+	_tint_tween.tween_interval(HURT_SECONDS * 0.5)
+	_tint_tween.tween_property(_sprite, "modulate:a", 0.0, FADE_SECONDS)
+	_tint_tween.tween_callback(hide)
+
+
+func _refresh_defend_pose() -> void:
+	if not is_node_ready():
+		return
+	_shield.visible = is_defending
+	_play_pose(&"brace" if is_defending else &"RESET")
+
+
+func _play_pose(pose_name: StringName) -> void:
+	if _animation_player.current_animation == pose_name:
+		_animation_player.stop()
+	_animation_player.play(pose_name, POSE_BLEND_SECONDS)
+
+
+func _show_floating_text(result: DamageCalculator.HitResult) -> void:
+	var key: String = "damage"
+	if result.is_miss:
+		key = "miss"
+	elif result.is_blocked:
+		key = "block"
+	elif result.is_heal:
+		key = "heal"
+	elif result.is_critical:
+		key = "critical"
+	var texts: Dictionary = DataManager.get_entry("battle_text", "floating")
+	var text: String = (
+		DataManager.read_string(texts, key, "") if texts.has(key) else "{amount}")
+	FloatingText.spawn(
+		get_parent(), global_position + Vector3.UP * TEXT_HEIGHT,
+		text.format({"amount": result.amount}), _get_effect_color("text_colors", key),
+		CRITICAL_TEXT_SCALE if result.is_critical else 1.0)
+
+
+func _shake_camera(strength: float) -> void:
+	var camera: Camera3D = get_viewport().get_camera_3d()
+	if camera == null:
+		return
+	var tween: Tween = camera.create_tween()
+	tween.tween_method(func(remaining: float) -> void:
+		camera.h_offset = randf_range(-strength, strength) * remaining
+		camera.v_offset = randf_range(-strength, strength) * remaining,
+		1.0, 0.0, HURT_SECONDS)
+
+
+func _restart_tween(tween: Tween) -> Tween:
+	if tween != null:
+		tween.kill()
+	return create_tween()
+
+
+func _wait(seconds: float) -> void:
+	await get_tree().create_timer(seconds).timeout
+
+
+## Warna dari `battle_effects.json`; putih bila kuncinya tidak ada (mis. rune tanpa elemen).
+func _get_effect_color(section: String, key: String) -> Color:
+	var colors: Dictionary = DataManager.get_entry("battle_effects", section)
+	return DataManager.read_color(colors, key, Color.WHITE) if colors.has(key) else Color.WHITE
 
 
 func _setup(new_id: String, data: Dictionary, new_team: Team, formation_slot: int) -> void:
@@ -165,6 +393,8 @@ func _setup(new_id: String, data: Dictionary, new_team: Team, formation_slot: in
 	_stagger_label.text = DataManager.read_string(
 		DataManager.get_entry("battle_text", "labels"), "staggered", "")
 	# Party di kanan bawah dan musuh di kiri atas, jadi keduanya saling berhadapan.
-	_sprite.show_idle(
+	_idle_facing = (
 		CharacterSprite3D.Facing.UP_LEFT if team == Team.PARTY
 		else CharacterSprite3D.Facing.DOWN_RIGHT)
+	_sprite.show_idle(_idle_facing)
+	_shield.position.x = -SHIELD_OFFSET if team == Team.PARTY else SHIELD_OFFSET

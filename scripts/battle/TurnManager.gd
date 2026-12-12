@@ -9,8 +9,8 @@ extends Node
 ## Aturan khusus dari BattleRequest juga diterapkan di sini: batas ronde untuk hadiah
 ## dan debuff awal musuh (`debuffs` di `battle_rules.json`).
 
-## Jeda setelah tiap aksi agar pesannya sempat terbaca.
-@export_range(0.0, 5.0, 0.1) var action_delay_seconds: float = 1.2
+## Jeda setelah animasi tiap aksi agar pesannya sempat terbaca.
+@export_range(0.0, 5.0, 0.1) var action_delay_seconds: float = 0.7
 
 var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 ## Ronde yang sedang berjalan, mulai dari 1; 0 sebelum pertarungan dimulai.
@@ -127,7 +127,7 @@ func _run_battle() -> void:
 				else:
 					push_warning("TurnManager: perintah tidak valid, pilih ulang.")
 
-		EventBus.battle_action_resolved.emit(action, _resolve_action(action))
+		await _perform_action(action)
 		await get_tree().create_timer(action_delay_seconds).timeout
 	_finish_battle()
 
@@ -180,13 +180,10 @@ func _choose_enemy_action(enemy: BattleUnit) -> BattleAction:
 	return action
 
 
-## Membayar biaya aksi, lalu menghitung dan menerapkan efeknya ke setiap target.
-func _resolve_action(action: BattleAction) -> Array[DamageCalculator.HitResult]:
+## Membayar biaya aksi, memainkan animasinya, dan menerapkan efeknya tepat saat aksinya kena.
+func _perform_action(action: BattleAction) -> void:
 	var unite_members: Array[BattleUnit] = []
 	match action.type:
-		BattleAction.Type.DEFEND:
-			action.actor.is_defending = true
-			return []
 		BattleAction.Type.RUNE:
 			action.actor.spend_charge(action.data)
 		BattleAction.Type.ITEM:
@@ -197,13 +194,35 @@ func _resolve_action(action: BattleAction) -> Array[DamageCalculator.HitResult]:
 				member.is_defending = false
 				_waiting_units.erase(member)
 
+	var targets: Array[BattleUnit] = []
+	if action.type != BattleAction.Type.DEFEND:
+		targets = _get_affected_units(action)
+	var partners: Array[BattleUnit] = unite_members.filter(
+		func(member: BattleUnit) -> bool: return member != action.actor)
+	# Rekan Resonansi bergerak bersamaan dengan pemimpinnya; lama ancang-ancangnya sama.
+	for index: int in partners.size():
+		partners[index].play_windup(action, targets, _get_partner_offset(index))
+	await action.actor.play_windup(action, targets)
+
+	if action.type == BattleAction.Type.DEFEND:
+		action.actor.is_defending = true
 	var results: Array[DamageCalculator.HitResult] = []
-	for target: BattleUnit in _get_affected_units(action):
+	for target: BattleUnit in targets:
 		var result: DamageCalculator.HitResult = _calculate_result(action, target, unite_members)
 		if result != null:
 			target.apply_result(result)
 			results.append(result)
-	return results
+	EventBus.battle_action_resolved.emit(action, results)
+
+	for partner: BattleUnit in partners:
+		partner.play_recovery()
+	await action.actor.play_recovery()
+
+
+## Rekan berdiri bergantian di kanan dan kiri pemimpin Resonansi.
+func _get_partner_offset(index: int) -> float:
+	var side: float = 1.0 if index % 2 == 0 else -1.0
+	return side * BattleUnit.UNITE_SPACING * ceilf((index + 1) / 2.0)
 
 
 func _calculate_result(

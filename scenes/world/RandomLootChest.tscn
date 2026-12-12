@@ -1,0 +1,114 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/RandomLootChest.gd" id="1_randomlootchest"]
+[ext_resource type="Material" path="res://assets/textures/mat_planks.tres" id="2_mat_planks"]
+[ext_resource type="Material" path="res://assets/textures/mat_iron.tres" id="3_mat_iron"]
+[ext_resource type="Material" path="res://assets/textures/mat_black_hull.tres" id="4_mat_black_hull"]
+[ext_resource type="Material" path="res://assets/textures/mat_gold.tres" id="5_mat_gold"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_1"]
+radius = 0.8
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2"]
+size = Vector3(0.9, 0.8, 0.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3"]
+material = ExtResource("2_mat_planks")
+size = Vector3(0.9, 0.06, 0.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4"]
+material = ExtResource("2_mat_planks")
+size = Vector3(0.9, 0.45, 0.06)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5"]
+material = ExtResource("2_mat_planks")
+size = Vector3(0.06, 0.45, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6"]
+material = ExtResource("3_mat_iron")
+size = Vector3(0.08, 0.47, 0.64)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7"]
+material = ExtResource("4_mat_black_hull")
+size = Vector3(0.8, 0.02, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8"]
+material = ExtResource("2_mat_planks")
+size = Vector3(0.94, 0.14, 0.64)
+
+[sub_resource type="BoxMesh" id="BoxMesh_9"]
+material = ExtResource("5_mat_gold")
+size = Vector3(0.16, 0.2, 0.05)
+
+[sub_resource type="BoxMesh" id="BoxMesh_10"]
+material = ExtResource("3_mat_iron")
+size = Vector3(0.08, 0.16, 0.66)
+
+[node name="RandomLootChest" type="Area3D"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_randomlootchest")
+prompt_key = "open"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = SubResource("SphereShape3D_1")
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = SubResource("BoxShape3D_2")
+
+[node name="Bottom" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+mesh = SubResource("BoxMesh_3")
+
+[node name="Front" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23, 0.27)
+mesh = SubResource("BoxMesh_4")
+
+[node name="Back" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23, -0.27)
+mesh = SubResource("BoxMesh_4")
+
+[node name="Left" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42, 0.23, 0)
+mesh = SubResource("BoxMesh_5")
+
+[node name="Right" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42, 0.23, 0)
+mesh = SubResource("BoxMesh_5")
+
+[node name="Band" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.32, 0.235, 0)
+mesh = SubResource("BoxMesh_6")
+
+[node name="Band2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.32, 0.235, 0)
+mesh = SubResource("BoxMesh_6")
+
+[node name="Inside" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+mesh = SubResource("BoxMesh_7")
+
+[node name="Lid" type="Node3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46, -0.3)
+
+[node name="Cover" type="MeshInstance3D" parent="Lid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07, 0.31)
+mesh = SubResource("BoxMesh_8")
+
+[node name="Lock" type="MeshInstance3D" parent="Lid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0.645)
+mesh = SubResource("BoxMesh_9")
+
+[node name="Band" type="MeshInstance3D" parent="Lid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.32, 0.07, 0.31)
+mesh = SubResource("BoxMesh_10")
+
+[node name="Band2" type="MeshInstance3D" parent="Lid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.32, 0.07, 0.31)
+mesh = SubResource("BoxMesh_10")

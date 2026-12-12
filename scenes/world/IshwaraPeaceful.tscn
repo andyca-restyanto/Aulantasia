@@ -19,8 +19,9 @@
 [ext_resource type="PackedScene" path="res://scenes/world/props/Pine.tscn" id="17_pine"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Rock.tscn" id="18_rock"]
 [ext_resource type="PackedScene" path="res://scenes/world/NPC.tscn" id="19_npc"]
-[ext_resource type="Script" path="res://scripts/world/StoryTrigger.gd" id="20_storytrigger"]
-[ext_resource type="Script" path="res://scripts/world/DuskTransition.gd" id="21_dusktransition"]
+[ext_resource type="PackedScene" path="res://scenes/world/DoorPortal3D.tscn" id="20_doorportal3d"]
+[ext_resource type="Script" path="res://scripts/world/StoryTrigger.gd" id="21_storytrigger"]
+[ext_resource type="Script" path="res://scripts/world/DuskTransition.gd" id="22_dusktransition"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -68,10 +69,22 @@ size = Vector2(7, 5)
 material = ExtResource("3_mat_dirt")
 size = Vector2(9, 2.8)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_10"]
+[sub_resource type="PlaneMesh" id="PlaneMesh_10"]
+material = ExtResource("3_mat_dirt")
+size = Vector2(11.4, 1.3)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_11"]
+material = ExtResource("3_mat_dirt")
+size = Vector2(1.3, 2.5)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_12"]
+material = ExtResource("3_mat_dirt")
+size = Vector2(9.4, 1.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_13"]
 size = Vector3(1, 2, 1)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_11"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_14"]
 size = Vector3(5, 2, 1.6)
 
 [node name="IshwaraPeaceful" instance=ExtResource("1_fieldbase")]
@@ -501,31 +514,54 @@ npc_id = "char_03"
 dialogue_ids = Array[String](["ev00_ishwara_sunset_trigger"])
 blocked_by_flag = "ishwara_prologue_done"
 
+[node name="SariShopDoor" parent="Actors" instance=ExtResource("20_doorportal3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 0, 2.06)
+target_scene_path = "res://scenes/world/interiors/IshwaraSariShop.tscn"
+
+[node name="FarmerHouseDoor" parent="Actors" instance=ExtResource("20_doorportal3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.8, 0, -6.44)
+target_scene_path = "res://scenes/world/interiors/IshwaraFarmerHouse.tscn"
+
+[node name="PathFarmer" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.9, 0.011, -5.6)
+mesh = SubResource("PlaneMesh_10")
+cast_shadow = 0
+
+[node name="PathFarmerBend" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8, 0.0105, -6.2)
+mesh = SubResource("PlaneMesh_11")
+cast_shadow = 0
+
+[node name="PathFarmerEast" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0.01, -6.85)
+mesh = SubResource("PlaneMesh_12")
+cast_shadow = 0
+
 [node name="MorningTrigger" type="Area3D" parent="Story"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0, 5)
 collision_layer = 0
 monitorable = false
-script = ExtResource("20_storytrigger")
+script = ExtResource("21_storytrigger")
 dialogue_id = "ev00_ishwara_morning"
 triggers_on_map_entered = true
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Story/MorningTrigger"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-shape = SubResource("BoxShape3D_10")
+shape = SubResource("BoxShape3D_13")
 
 [node name="SunsetTrigger" type="Area3D" parent="Story"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -9.4)
 collision_layer = 0
 monitorable = false
-script = ExtResource("20_storytrigger")
+script = ExtResource("21_storytrigger")
 dialogue_id = "ev00_ishwara_sunset_trigger"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Story/SunsetTrigger"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-shape = SubResource("BoxShape3D_11")
+shape = SubResource("BoxShape3D_14")
 
 [node name="DuskTransition" type="Node" parent="." node_paths=PackedStringArray("sun", "world_environment")]
-script = ExtResource("21_dusktransition")
+script = ExtResource("22_dusktransition")
 trigger_dialogue_id = "ev00_ishwara_sunset_trigger"
 sun = NodePath("../Sun")
 world_environment = NodePath("../WorldEnvironment")

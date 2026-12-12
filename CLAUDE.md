@@ -46,11 +46,11 @@ res://
 ├── data/
 │   └── json/           # Database murni game (characters.json, runes.json, dialogue.json, items_equip.json, unites.json, dll.)
 ├── scenes/
-│   ├── battle/         # BattleArena.tscn, BattleUnit.tscn
+│   ├── battle/         # BattleArena.tscn, BattleUnit.tscn, FloatingText.tscn, effects/ (efek aksi)
 │   ├── castle/         # CastleHQ.tscn & ruangan fasilitas
 │   ├── ui/             # DialogueBox.tscn, PartyMenu.tscn, FirmamentTabletUI.tscn, BattleHUD.tscn
-│   └── world/          # Peta field (mewarisi FieldBase.tscn), NPC.tscn, ItemPickup.tscn, dan props/
+│   └── world/          # Peta field (mewarisi FieldBase.tscn), NPC.tscn, ItemPickup.tscn, HouseInterior.tscn (template rumah; turunannya di interiors/), dan props/
 └── scripts/
     ├── autoload/       # Singleton: GameState.gd, DataManager.gd, AudioManager.gd, EventBus.gd, SceneFlow.gd (pindah scene & pertarungan)
-    ├── battle/         # TurnManager.gd, DamageCalculator.gd, UniteSystem.gd (Resonansi Cakrawala)
-    └── world/          # PlayerController3D.gd, NPCInteractable.gd, StoryTrigger.gd, DialogueActor.gd, MapExit.gd, EncounterManager.gd, NPCSpawner.gd
+    ├── battle/         # TurnManager.gd, DamageCalculator.gd, UniteSystem.gd (Resonansi Cakrawala), BattleEffect.gd, FloatingText.gd
+    └── world/          # PlayerController3D.gd, NPCInteractable.gd, StoryTrigger.gd, DialogueActor.gd, MapExit.gd, EncounterManager.gd, NPCSpawner.gd, DoorPortal3D.gd, RandomLootChest.gd

@@ -30,10 +30,10 @@ func _ready() -> void:
 		_sprite.show_idle(facing)
 
 
-## Panggil sebelum node masuk scene tree. `placement` = salah satu `placements` di `npcs.json`.
+## Panggil sebelum node masuk scene tree. `placement` = salah satu `placements` di `npcs.json`;
+## posisinya diatur NPCSpawner.
 func setup_placement(new_npc_id: String, placement: Dictionary) -> void:
 	npc_id = new_npc_id
-	position = DataManager.read_vector3(placement, "position", Vector3.ZERO)
 	_placement_condition = DataManager.read_dict(placement, "condition")
 	_npc_dialogues = DataManager.read_array(DataManager.get_entry("npcs", npc_id), "dialogues")
 	var facing_name: String = DataManager.read_string(placement, "facing", "down").to_upper()
