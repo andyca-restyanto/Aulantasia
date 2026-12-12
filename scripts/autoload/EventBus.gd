@@ -85,9 +85,17 @@ signal firmament_tablet_closed
 @warning_ignore("unused_signal")
 signal blacksmith_requested
 
-## Minta ShopUI dibuka dengan isi `shop` milik NPC di `npcs.json` (aksi dialog `open_shop`).
+## Minta ShopUI dibuka dengan dagangan `facility_id` milik `town_id` di `shops.json`.
 @warning_ignore("unused_signal")
-signal shop_requested(npc_id: String)
+signal shop_requested(town_id: String, facility_id: String)
+
+## Minta menginap (aksi dialog `stay_at_inn`); ditangani InnkeeperNPC di penginapan itu.
+@warning_ignore("unused_signal")
+signal inn_stay_requested
+
+## Minta konfirmasi simpan ditampilkan; hanya InnUI di penginapan yang menanganinya.
+@warning_ignore("unused_signal")
+signal save_requested
 
 ## Dipancarkan saat perlengkapan di sebuah slot karakter berubah; `item_id` kosong = dilepas.
 @warning_ignore("unused_signal")

@@ -115,7 +115,8 @@ func has_save() -> bool:
 	return FileAccess.file_exists(SAVE_PATH)
 
 
-## Menyimpan seluruh state beserta lokasi pemain. Mengembalikan `false` jika gagal ditulis.
+## Menyimpan seluruh state beserta lokasi pemain. Pemain hanya bisa menyimpan di penginapan,
+## jadi ini hanya dipanggil InnUI. Mengembalikan `false` jika gagal ditulis.
 func save_game() -> bool:
 	var roster: Dictionary = {}
 	for character_id: String in _roster:
@@ -223,7 +224,37 @@ func _read_save() -> Dictionary:
 	if not has_member or not SceneFlow.is_location_valid(data["location"]):
 		push_warning("GameState: party atau lokasi di simpanan tidak valid.")
 		return {}
+	_apply_renamed_ids(data)
 	return data
+
+
+## Menerjemahkan ID item dan rune yang sudah berganti nama (`renamed_ids.json`) di simpanan lama.
+func _apply_renamed_ids(data: Dictionary) -> void:
+	var items: Dictionary = DataManager.get_entry("renamed_ids", "items")
+	var runes: Dictionary = DataManager.get_entry("renamed_ids", "runes")
+	_rename_keys(data["items"], items)
+	if data.get("rune_stash") is Dictionary:
+		_rename_keys(data["rune_stash"], runes)
+	for saved: Variant in (data["roster"] as Dictionary).values():
+		if not saved is Dictionary:
+			continue
+		var member: Dictionary = saved
+		if member.get("equipped_gear") is Dictionary:
+			_rename_values(member["equipped_gear"], items)
+		if member.get("equipped_runes") is Dictionary:
+			_rename_values(member["equipped_runes"], runes)
+
+
+func _rename_keys(counts: Dictionary, renames: Dictionary) -> void:
+	for old_id: String in renames:
+		if counts.has(old_id):
+			counts[renames[old_id]] = counts[old_id]
+			counts.erase(old_id)
+
+
+func _rename_values(slots: Dictionary, renames: Dictionary) -> void:
+	for slot_name: String in slots:
+		slots[slot_name] = renames.get(slots[slot_name], slots[slot_name])
 
 
 func _restore_roster(saved_roster: Dictionary) -> void:
@@ -372,6 +403,12 @@ func get_stashed_rune_count(rune_id: String) -> int:
 	return _rune_stash.get(rune_id, 0)
 
 
+## ID Rune yang ada di simpanan party, sesuai urutan di `runes.json`.
+func get_stashed_rune_ids() -> Array[String]:
+	return DataManager.get_ids("runes").filter(
+		func(rune_id: String) -> bool: return get_stashed_rune_count(rune_id) > 0)
+
+
 func add_rune(rune_id: String) -> void:
 	if not DataManager.has_entry("runes", rune_id):
 		push_warning("GameState: rune '%s' tidak dikenal." % rune_id)
@@ -412,7 +449,7 @@ func equip_rune(character_id: String, slot_name: String, rune_id: String) -> boo
 
 
 ## Memulihkan HP dan spell charge semua karakter yang direkrut, termasuk cadangan.
-## Dipakai aksi dialog `heal_all_party` (penginapan, api unggun, dan event cerita).
+## Dipakai penginapan dan aksi dialog `heal_all_party` (api unggun dan event cerita).
 func heal_all_party() -> void:
 	for state: CharacterState in _roster.values():
 		state.current_hp = _get_max_hp(state)
@@ -524,6 +561,14 @@ func buy_item(item_id: String) -> bool:
 	if not spend_potch(DataManager.read_int(DataManager.get_item(item_id), "buy_price", 0)):
 		return false
 	add_item(item_id)
+	return true
+
+
+## Membeli satu Rune seharga `buy_price` ke simpanan party. `false` jika uangnya kurang.
+func buy_rune(rune_id: String) -> bool:
+	if not spend_potch(DataManager.read_int(DataManager.get_rune(rune_id), "buy_price", 0)):
+		return false
+	add_rune(rune_id)
 	return true
 
 
@@ -713,8 +758,8 @@ func _apply_action(action: Dictionary) -> void:
 				push_warning("GameState: rune '%s' tidak bisa dipasang aksi dialog." % rune_id)
 		"open_blacksmith":
 			EventBus.blacksmith_requested.emit()
-		"open_shop":
-			EventBus.shop_requested.emit(DataManager.read_string(action, "npc_id", ""))
+		"stay_at_inn":
+			EventBus.inn_stay_requested.emit()
 		"heal_all_party":
 			heal_all_party()
 		"change_scene":

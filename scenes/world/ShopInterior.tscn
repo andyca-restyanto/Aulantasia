@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/HouseInterior.tscn" id="1_houseinterior"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Counter.tscn" id="2_counter"]
+[ext_resource type="Script" path="res://scripts/world/ShopkeeperNPC.gd" id="3_shopkeepernpc"]
+[ext_resource type="PackedScene" path="res://scenes/world/NPC.tscn" id="4_npc"]
+
+[node name="ShopInterior" instance=ExtResource("1_houseinterior")]
+map_id = "shop_interior"
+
+[node name="Counter" parent="Props" instance=ExtResource("2_counter")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0, -1.2)
+
+[node name="Shopkeeper" parent="." instance=ExtResource("4_npc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0, -1.1)
+script = ExtResource("3_shopkeepernpc")
+town_id = "ishwara"
+facility_id = "item_shop"

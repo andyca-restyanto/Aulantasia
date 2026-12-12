@@ -28,6 +28,8 @@
     - Pasangan yang selaras didefinisikan di `unites.json` (`members`) dan dijalankan `UniteSystem.gd`. Nama teknis `unite` dipertahankan di kode dan data; teks untuk pemain memakai "Resonansi".
     - Semua anggota harus ada di party aktif, masih hidup, dan giliran rekannya di ronde itu ikut terpakai.
     - Pembukaan segel Sovereign Crest Rune mengikuti jumlah Gema yang terkumpul (lihat tabel di atas).
+  - **Simpan hanya di penginapan:** Pemain menyimpan lewat GuestLedger atau setelah menginap (`InnUI.gd`). Menu party dan layar akhir chapter hanya bisa memuat. Tarif dan penjaganya ada di `inn` pada `shops.json`.
+  - **Toko desa:** Tiap desa punya `item_shop`, `armor_shop`, `rune_shop`, dan `inn` di `shops.json`. Penjaganya dipasang lewat `town_id` dan `facility_id` (`FacilityNPC.gd`), dan toko dibuka dengan `EventBus.shop_requested`. Fasilitas Ishwara hanya ada di `IshwaraPeaceful.tscn`.
 
 ## 2. Visual & Resolution Standards
 - **Base Viewport:** 1920x1080 (Stretch Mode: `canvas_items`, Aspect: `expand`).
@@ -49,8 +51,8 @@ res://
 │   ├── battle/         # BattleArena.tscn, BattleUnit.tscn, FloatingText.tscn, effects/ (efek aksi)
 │   ├── castle/         # CastleHQ.tscn & ruangan fasilitas
 │   ├── ui/             # DialogueBox.tscn, PartyMenu.tscn, FirmamentTabletUI.tscn, BattleHUD.tscn
-│   └── world/          # Peta field (mewarisi FieldBase.tscn), NPC.tscn, ItemPickup.tscn, HouseInterior.tscn (template rumah; turunannya di interiors/), dan props/
+│   └── world/          # Peta field (mewarisi FieldBase.tscn), NPC.tscn, ItemPickup.tscn, HouseInterior.tscn, ShopInterior.tscn, dan InnInterior.tscn (template rumah, toko, dan penginapan; turunannya di interiors/), dan props/
 └── scripts/
     ├── autoload/       # Singleton: GameState.gd, DataManager.gd, AudioManager.gd, EventBus.gd, SceneFlow.gd (pindah scene & pertarungan)
     ├── battle/         # TurnManager.gd, DamageCalculator.gd, UniteSystem.gd (Resonansi Cakrawala), BattleEffect.gd, FloatingText.gd
-    └── world/          # PlayerController3D.gd, NPCInteractable.gd, StoryTrigger.gd, DialogueActor.gd, MapExit.gd, EncounterManager.gd, NPCSpawner.gd, DoorPortal3D.gd, RandomLootChest.gd
+    └── world/          # PlayerController3D.gd, NPCInteractable.gd, StoryTrigger.gd, DialogueActor.gd, MapExit.gd, EncounterManager.gd, NPCSpawner.gd, DoorPortal3D.gd, RandomLootChest.gd, FacilityNPC.gd, ShopkeeperNPC.gd, InnkeeperNPC.gd, GuestLedger.gd

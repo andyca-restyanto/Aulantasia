@@ -1,0 +1,92 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/GuestLedger.gd" id="1_guestledger"]
+[ext_resource type="Material" path="res://assets/textures/mat_roof_red.tres" id="2_mat_roof_red"]
+[ext_resource type="Material" path="res://assets/textures/mat_plaster.tres" id="3_mat_plaster"]
+[ext_resource type="Material" path="res://assets/textures/mat_iron.tres" id="4_mat_iron"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_1"]
+radius = 0.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_2"]
+material = ExtResource("2_mat_roof_red")
+size = Vector3(0.66, 0.03, 0.44)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3"]
+material = ExtResource("3_mat_plaster")
+size = Vector3(0.3, 0.04, 0.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4"]
+material = ExtResource("4_mat_iron")
+size = Vector3(0.2, 0.004, 0.012)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_5"]
+material = ExtResource("4_mat_iron")
+top_radius = 0.05
+bottom_radius = 0.06
+height = 0.1
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_6"]
+material = ExtResource("3_mat_plaster")
+top_radius = 0.006
+bottom_radius = 0.02
+height = 0.34
+radial_segments = 12
+
+[node name="GuestLedger" type="Area3D"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_guestledger")
+prompt_key = "ledger"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("SphereShape3D_1")
+
+[node name="Cover" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.915, 0)
+mesh = SubResource("BoxMesh_2")
+
+[node name="PageLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9945, -0.1045, 0, 0.1045, 0.9945, 0, 0, 0, 1, -0.155, 0.945, 0)
+mesh = SubResource("BoxMesh_3")
+
+[node name="PageRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9945, 0.1045, 0, -0.1045, 0.9945, 0, 0, 0, 1, 0.155, 0.945, 0)
+mesh = SubResource("BoxMesh_3")
+
+[node name="Line" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9945, -0.1045, 0, 0.1045, 0.9945, 0, 0, 0, 1, -0.155, 0.972, -0.12)
+mesh = SubResource("BoxMesh_4")
+cast_shadow = 0
+
+[node name="Line2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9945, -0.1045, 0, 0.1045, 0.9945, 0, 0, 0, 1, -0.155, 0.972, -0.04)
+mesh = SubResource("BoxMesh_4")
+cast_shadow = 0
+
+[node name="Line3" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9945, -0.1045, 0, 0.1045, 0.9945, 0, 0, 0, 1, -0.155, 0.972, 0.04)
+mesh = SubResource("BoxMesh_4")
+cast_shadow = 0
+
+[node name="Line4" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9945, -0.1045, 0, 0.1045, 0.9945, 0, 0, 0, 1, -0.155, 0.972, 0.12)
+mesh = SubResource("BoxMesh_4")
+cast_shadow = 0
+
+[node name="Inkwell" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.46, 0.95, -0.08)
+mesh = SubResource("CylinderMesh_5")
+
+[node name="Quill" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9397, 0.342, 0, -0.342, 0.9397, 0, 0, 0, 1, 0.5, 1.1, -0.08)
+mesh = SubResource("CylinderMesh_6")
+
+[node name="Light" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0.3)
+light_color = Color(1, 0.851, 0.6275, 1)
+light_energy = 0.8
+omni_range = 1.8

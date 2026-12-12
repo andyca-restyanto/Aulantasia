@@ -8,13 +8,9 @@
       "sprite_id": "npc_village_elder",
       "placements": [
         {
-          "scene_path": "res://scenes/world/IshwaraPeaceful.tscn",
-          "area": "exterior",
-          "position": [
-            3.4,
-            0,
-            -1
-          ],
+          "scene_path": "res://scenes/world/interiors/ElderHouseInterior.tscn",
+          "area": "interior",
+          "spawn_point": "ResidentSpawn",
           "facing": "down",
           "condition": {}
         },
@@ -29,20 +25,6 @@
           "facing": "left",
           "condition": {
             "required_flag": "ishwara_house_saved"
-          }
-        },
-        {
-          "scene_path": "res://scenes/world/interiors/IshwaraElderHouse.tscn",
-          "area": "interior",
-          "position": [
-            0,
-            0,
-            -1.6
-          ],
-          "facing": "down",
-          "condition": {
-            "required_flag": "ch01_ishwara_attacked",
-            "blocked_by_flag": "ishwara_house_saved"
           }
         }
       ],
@@ -202,15 +184,7 @@
       "role": "Pemilik warung roti",
       "town": "Desa Ishwara",
       "sprite_id": "npc_sari",
-      "placements": [
-        {
-          "scene_path": "res://scenes/world/interiors/IshwaraSariShop.tscn",
-          "area": "interior",
-          "spawn_point": "ResidentSpawn",
-          "facing": "down",
-          "condition": {}
-        }
-      ],
+      "placements": [],
       "dialogues": [
         {
           "condition": {
@@ -269,20 +243,35 @@
       }
     },
     {
+      "id": "npc_ishwara_innkeeper",
+      "name": "Nek Ratih",
+      "role": "Penjaga Balai Singgah",
+      "town": "Desa Ishwara",
+      "sprite_id": "npc_ishwara_innkeeper",
+      "placements": [],
+      "dialogues": [
+        {
+          "condition": {},
+          "dialogue_id": "field_ishwara_inn"
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#7a6a9c"
+      },
+      "assets": {
+        "sprite_sheet": "res://assets/sprites/npc_ishwara_innkeeper_sheet.png"
+      }
+    },
+    {
       "id": "npc_tavern_keeper",
       "name": "Barnaby",
       "role": "Pemilik kedai The Rusty Anchor",
       "town": "Pelabuhan Oakhaven",
       "sprite_id": "npc_tavern_keeper",
-      "placements": [
-        {
-          "scene_path": "res://scenes/world/interiors/OakhavenTavern.tscn",
-          "area": "interior",
-          "spawn_point": "ResidentSpawn",
-          "facing": "down",
-          "condition": {}
-        }
-      ],
+      "placements": [],
       "dialogues": [
         {
           "condition": {
@@ -301,17 +290,6 @@
           "text": "Kedai tutup sampai patroli di alun-alun selesai berteriak. Masuklah kalau mereka sudah bosan."
         }
       ],
-      "shop": {
-        "name": "The Rusty Anchor",
-        "item_ids": [
-          "healing_herb",
-          "item_healing_incense",
-          "bandana",
-          "tunic",
-          "wooden_clogs",
-          "wooden_shield"
-        ]
-      },
       "field_sprite": {
         "frame_size": 128,
         "walk_frames": 4,
@@ -396,15 +374,17 @@
             -4
           ],
           "facing": "right",
-          "condition": {}
+          "condition": {
+            "blocked_by_flag": "mira_joined"
+          }
         },
         {
-          "scene_path": "res://scenes/world/interiors/OakhavenClinic.tscn",
+          "scene_path": "res://scenes/world/interiors/OakhavenClinicInterior.tscn",
           "area": "interior",
           "position": [
-            -1.6,
+            0.4,
             0,
-            -0.6
+            -1.0
           ],
           "facing": "right",
           "condition": {
@@ -676,12 +656,12 @@
           }
         },
         {
-          "scene_path": "res://scenes/world/interiors/BrindleMinerBarracks.tscn",
+          "scene_path": "res://scenes/world/interiors/BrindleBarracksInterior.tscn",
           "area": "interior",
           "position": [
-            1.6,
+            2.4,
             0,
-            -0.4
+            0.2
           ],
           "facing": "left",
           "condition": {
@@ -723,34 +703,7 @@
       "role": "Murid Darian",
       "town": "Desa Tambang Brindle",
       "sprite_id": "npc_forge_assistant",
-      "placements": [
-        {
-          "scene_path": "res://scenes/world/BrindleMineTown.tscn",
-          "area": "exterior",
-          "position": [
-            3.2,
-            0,
-            0.4
-          ],
-          "facing": "right",
-          "condition": {
-            "required_flag": "brindle_hostages_freed"
-          }
-        },
-        {
-          "scene_path": "res://scenes/world/interiors/BrindleForge.tscn",
-          "area": "interior",
-          "position": [
-            -1.8,
-            0,
-            -1
-          ],
-          "facing": "right",
-          "condition": {
-            "required_flag": "darian_joined"
-          }
-        }
-      ],
+      "placements": [],
       "dialogues": [
         {
           "condition": {
@@ -763,19 +716,6 @@
           "dialogue_id": "field_brindle_assistant"
         }
       ],
-      "shop": {
-        "name": "Gudang Bengkel Brindle",
-        "item_ids": [
-          "healing_herb",
-          "mega_medicine",
-          "leather_cap",
-          "iron_helm",
-          "leather_armor",
-          "chain_mail",
-          "leather_boots",
-          "iron_shield"
-        ]
-      },
       "field_sprite": {
         "frame_size": 128,
         "walk_frames": 4,
@@ -784,6 +724,266 @@
       },
       "assets": {
         "sprite_sheet": "res://assets/sprites/npc_forge_assistant_sheet.png"
+      }
+    },
+    {
+      "id": "npc_brindle_innkeeper",
+      "name": "Hilda",
+      "role": "Pengurus Pondok Lentera",
+      "town": "Desa Tambang Brindle",
+      "sprite_id": "npc_brindle_innkeeper",
+      "placements": [],
+      "dialogues": [
+        {
+          "condition": {
+            "required_flag": "north_fallen"
+          },
+          "dialogue_id": "field_brindle_inn_last"
+        },
+        {
+          "condition": {},
+          "dialogue_id": "field_brindle_inn"
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#a8783c"
+      },
+      "assets": {
+        "sprite_sheet": "res://assets/sprites/npc_brindle_innkeeper_sheet.png"
+      }
+    },
+    {
+      "id": "npc_ishwara_tailor",
+      "name": "Pak Danu",
+      "role": "Penjahit ladang",
+      "town": "Desa Ishwara",
+      "sprite_id": "npc_ishwara_tailor",
+      "placements": [],
+      "dialogues": [
+        {
+          "condition": {},
+          "text": "Kain ini kutenun rapat. Tidak menahan pedang, tapi menahan angin dan sedikit nasib buruk."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#7d8c4a"
+      },
+      "assets": {
+        "sprite_sheet": "res://assets/sprites/npc_ishwara_tailor_sheet.png"
+      }
+    },
+    {
+      "id": "npc_ishwara_rune_seller",
+      "name": "Ilen",
+      "role": "Pedagang Rune pengelana",
+      "town": "Desa Ishwara",
+      "sprite_id": "npc_ishwara_rune_seller",
+      "placements": [],
+      "dialogues": [
+        {
+          "condition": {},
+          "text": "Rune tidak memilih tuannya, kata orang. Orang itu belum pernah melihatku menawar. Silakan, lihat-lihat dulu."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#6b5fb0"
+      },
+      "assets": {
+        "sprite_sheet": "res://assets/sprites/npc_ishwara_rune_seller_sheet.png"
+      }
+    },
+    {
+      "id": "npc_oakhaven_grocer",
+      "name": "Bu Marla",
+      "role": "Pemilik toko kelontong",
+      "town": "Pelabuhan Oakhaven",
+      "sprite_id": "npc_oakhaven_grocer",
+      "placements": [],
+      "dialogues": [
+        {
+          "condition": {
+            "required_flag": "mira_joined"
+          },
+          "text": "Klinik sepi malam ini. Syukurlah. Ambil yang kalian perlu, perban sudah kusisihkan."
+        },
+        {
+          "condition": {},
+          "text": "Cepat pilih, sebelum patroli kembali. Mereka menyebut setiap kotak obat sebagai barang selundupan."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#b5794c"
+      },
+      "assets": {
+        "sprite_sheet": "res://assets/sprites/npc_oakhaven_grocer_sheet.png"
+      }
+    },
+    {
+      "id": "npc_oakhaven_armorer",
+      "name": "Odran",
+      "role": "Tukang layar dan perlengkapan",
+      "town": "Pelabuhan Oakhaven",
+      "sprite_id": "npc_oakhaven_armorer",
+      "placements": [],
+      "dialogues": [
+        {
+          "condition": {},
+          "text": "Dulu aku menjahit layar. Sekarang kapalnya ditahan semua, jadi kujahit apa saja yang bisa membuat orang pulang hidup-hidup."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#4f7a8c"
+      },
+      "assets": {
+        "sprite_sheet": "res://assets/sprites/npc_oakhaven_armorer_sheet.png"
+      }
+    },
+    {
+      "id": "npc_oakhaven_rune_seller",
+      "name": "Sable",
+      "role": "Penyelundup Rune",
+      "town": "Pelabuhan Oakhaven",
+      "sprite_id": "npc_oakhaven_rune_seller",
+      "placements": [],
+      "dialogues": [
+        {
+          "condition": {
+            "required_flag": "vesper_joined"
+          },
+          "text": "Kalian berlayar dengan Vesper? Bilang padanya utangnya padaku masih tujuh peti."
+        },
+        {
+          "condition": {},
+          "text": "Pintunya tidak kalian lihat, aku tidak kalian kenal, dan Rune ini jatuh sendiri dari kapal. Paham?"
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#7b4f8a"
+      },
+      "assets": {
+        "sprite_sheet": "res://assets/sprites/npc_oakhaven_rune_seller_sheet.png"
+      }
+    },
+    {
+      "id": "npc_brindle_grocer",
+      "name": "Pak Toma",
+      "role": "Penjaga lumbung perbekalan",
+      "town": "Desa Tambang Brindle",
+      "sprite_id": "npc_brindle_grocer",
+      "placements": [],
+      "dialogues": [
+        {
+          "condition": {
+            "required_flag": "north_fallen"
+          },
+          "text": "Bawa sebanyak yang bisa kalian pikul. Lebih baik di punggung kalian daripada di perut mereka."
+        },
+        {
+          "condition": {},
+          "text": "Perbekalan ini jatah penambang. Kalian datang untuk menolong mereka, jadi kalian kuhitung penambang. Bayarnya tetap."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#94793f"
+      },
+      "assets": {
+        "sprite_sheet": "res://assets/sprites/npc_brindle_grocer_sheet.png"
+      }
+    },
+    {
+      "id": "npc_brindle_rune_seller",
+      "name": "Sella",
+      "role": "Pengasah Rune-Ore",
+      "town": "Desa Tambang Brindle",
+      "sprite_id": "npc_brindle_rune_seller",
+      "placements": [],
+      "dialogues": [
+        {
+          "condition": {},
+          "text": "Bijih mentah menjerit. Yang sudah kuasah hanya berbisik. Dengarkan baik-baik sebelum memasangnya."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#b0506a"
+      },
+      "assets": {
+        "sprite_sheet": "res://assets/sprites/npc_brindle_rune_seller_sheet.png"
+      }
+    },
+    {
+      "id": "npc_wounded_villager",
+      "name": "Warga Terluka",
+      "role": "Pengungsi yang dirawat di klinik",
+      "town": "Pelabuhan Oakhaven",
+      "sprite_id": "npc_wounded_villager",
+      "placements": [
+        {
+          "scene_path": "res://scenes/world/interiors/OakhavenClinicInterior.tscn",
+          "area": "interior",
+          "position": [
+            -2.5,
+            0,
+            -0.3
+          ],
+          "facing": "right",
+          "condition": {}
+        },
+        {
+          "scene_path": "res://scenes/world/interiors/OakhavenClinicInterior.tscn",
+          "area": "interior",
+          "position": [
+            3.0,
+            0,
+            0.0
+          ],
+          "facing": "left",
+          "condition": {}
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {
+            "required_flag": "mira_joined"
+          },
+          "text": "Demamnya hilang. Semalam aku bermimpi pulang, dan untuk pertama kalinya rumahku tidak terbakar."
+        },
+        {
+          "condition": {},
+          "text": "Jangan pedulikan aku. Yang di ranjang sebelah lebih parah. Ia belum bangun sejak kemarin."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#a88f7c"
+      },
+      "assets": {
+        "sprite_sheet": "res://assets/sprites/npc_wounded_villager_sheet.png"
       }
     }
   ]

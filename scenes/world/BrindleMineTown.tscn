@@ -13,19 +13,21 @@
 [ext_resource type="PackedScene" path="res://scenes/world/props/Warehouse.tscn" id="11_warehouse"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/House.tscn" id="12_house"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/HouseSlate.tscn" id="13_houseslate"]
-[ext_resource type="PackedScene" path="res://scenes/world/props/MineEntrance.tscn" id="14_mineentrance"]
-[ext_resource type="PackedScene" path="res://scenes/world/props/OrePile.tscn" id="15_orepile"]
-[ext_resource type="PackedScene" path="res://scenes/world/props/Lamp.tscn" id="16_lamp"]
-[ext_resource type="PackedScene" path="res://scenes/world/props/Crate.tscn" id="17_crate"]
-[ext_resource type="PackedScene" path="res://scenes/world/props/Rock.tscn" id="18_rock"]
-[ext_resource type="PackedScene" path="res://scenes/world/NPC.tscn" id="19_npc"]
-[ext_resource type="PackedScene" path="res://scenes/world/props/Barricade.tscn" id="20_barricade"]
-[ext_resource type="PackedScene" path="res://scenes/world/DialogueActor.tscn" id="21_dialogueactor"]
-[ext_resource type="PackedScene" path="res://scenes/world/RuneOrePickup.tscn" id="22_runeorepickup"]
-[ext_resource type="PackedScene" path="res://scenes/world/props/Chest.tscn" id="23_chest"]
-[ext_resource type="PackedScene" path="res://scenes/world/DoorPortal3D.tscn" id="24_doorportal3d"]
-[ext_resource type="Script" path="res://scripts/world/StoryTrigger.gd" id="25_storytrigger"]
-[ext_resource type="Script" path="res://scripts/world/EncounterManager.gd" id="26_encountermanager"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/ShopItem.tscn" id="14_shopitem"]
+[ext_resource type="PackedScene" path="res://scenes/world/DoorPortal3D.tscn" id="15_doorportal3d"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/ShopArmor.tscn" id="16_shoparmor"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/ShopRune.tscn" id="17_shoprune"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/MineEntrance.tscn" id="18_mineentrance"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/OrePile.tscn" id="19_orepile"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Lamp.tscn" id="20_lamp"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Crate.tscn" id="21_crate"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Rock.tscn" id="22_rock"]
+[ext_resource type="PackedScene" path="res://scenes/world/NPC.tscn" id="23_npc"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Barricade.tscn" id="24_barricade"]
+[ext_resource type="PackedScene" path="res://scenes/world/DialogueActor.tscn" id="25_dialogueactor"]
+[ext_resource type="PackedScene" path="res://scenes/world/RuneOrePickup.tscn" id="26_runeorepickup"]
+[ext_resource type="Script" path="res://scripts/world/StoryTrigger.gd" id="27_storytrigger"]
+[ext_resource type="Script" path="res://scripts/world/EncounterManager.gd" id="28_encountermanager"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -110,11 +112,12 @@ size = Vector3(30, 4, 44)
 material = ExtResource("9_mat_grass_dark")
 size = Vector2(4, 8)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_20"]
-size = Vector3(1.6, 2, 3.6)
+[sub_resource type="PlaneMesh" id="PlaneMesh_20"]
+material = ExtResource("3_mat_dirt")
+size = Vector2(2.4, 1.3)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_21"]
-size = Vector3(8, 2, 1.6)
+size = Vector3(1.6, 2, 3.6)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_22"]
 size = Vector3(4, 2, 2)
@@ -255,242 +258,263 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.5, 0, -8)
 [node name="HouseSlate" parent="Props" instance=ExtResource("13_houseslate")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 0, -2)
 
+[node name="ShopItem" parent="Props" instance=ExtResource("14_shopitem")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.4, 0, 2.4)
+
+[node name="ItemShopDoor" parent="Actors" instance=ExtResource("15_doorportal3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0, 3.76)
+target_scene_path = "res://scenes/world/interiors/BrindleItemShop.tscn"
+
+[node name="ShopArmor" parent="Props" instance=ExtResource("16_shoparmor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.4, 0, 1)
+
+[node name="ArmorShopDoor" parent="Actors" instance=ExtResource("15_doorportal3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.8, 0, 2.36)
+target_scene_path = "res://scenes/world/interiors/BrindleArmorShop.tscn"
+
+[node name="ShopRune" parent="Props" instance=ExtResource("17_shoprune")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4, 0, -3.2)
+
+[node name="RuneShopDoor" parent="Actors" instance=ExtResource("15_doorportal3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 0, -1.84)
+target_scene_path = "res://scenes/world/interiors/BrindleRuneShop.tscn"
+
 [node name="House2" parent="Props" instance=ExtResource("12_house")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.5, 0, 9.8)
 
-[node name="MineEntrance" parent="Props" instance=ExtResource("14_mineentrance")]
+[node name="MineEntrance" parent="Props" instance=ExtResource("18_mineentrance")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 0, -11.5)
 
 [node name="HouseSlate2" parent="Props" instance=ExtResource("13_houseslate")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0, -3)
 
-[node name="OrePile" parent="Props" instance=ExtResource("15_orepile")]
+[node name="OrePile" parent="Props" instance=ExtResource("19_orepile")]
 transform = Transform3D(-0.9511, 0, 0.309, 0, 1, 0, -0.309, 0, -0.9511, 5.4, 0, -8)
 
-[node name="OrePile2" parent="Props" instance=ExtResource("15_orepile")]
+[node name="OrePile2" parent="Props" instance=ExtResource("19_orepile")]
 transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 12, 0, -9.6)
 
-[node name="OrePile3" parent="Props" instance=ExtResource("15_orepile")]
-transform = Transform3D(0.7431, 0, 0.6691, 0, 1, 0, -0.6691, 0, 0.7431, 13.4, 0, 2.4)
+[node name="OrePile3" parent="Props" instance=ExtResource("19_orepile")]
+transform = Transform3D(-0.809, 0, 0.5878, 0, 1, 0, -0.5878, 0, -0.809, 16.8, 0, 5.2)
 
-[node name="OrePile4" parent="Props" instance=ExtResource("15_orepile")]
+[node name="OrePile4" parent="Props" instance=ExtResource("19_orepile")]
 transform = Transform3D(0.5, 0, -0.866, 0, 1, 0, 0.866, 0, 0.5, -2, 0, 4.2)
 
-[node name="Lamp" parent="Props" instance=ExtResource("16_lamp")]
+[node name="Lamp" parent="Props" instance=ExtResource("20_lamp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, 5.6)
 
-[node name="Lamp2" parent="Props" instance=ExtResource("16_lamp")]
+[node name="Lamp2" parent="Props" instance=ExtResource("20_lamp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 0, 5.8)
 
-[node name="Lamp3" parent="Props" instance=ExtResource("16_lamp")]
+[node name="Lamp3" parent="Props" instance=ExtResource("20_lamp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0, 5.4)
 
-[node name="Lamp4" parent="Props" instance=ExtResource("16_lamp")]
+[node name="Lamp4" parent="Props" instance=ExtResource("20_lamp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 0, -0.6)
 
-[node name="Lamp5" parent="Props" instance=ExtResource("16_lamp")]
+[node name="Lamp5" parent="Props" instance=ExtResource("20_lamp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0, -7)
 
-[node name="Lamp6" parent="Props" instance=ExtResource("16_lamp")]
+[node name="Lamp6" parent="Props" instance=ExtResource("20_lamp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0, -6)
 
-[node name="Crate" parent="Props" instance=ExtResource("17_crate")]
+[node name="Crate" parent="Props" instance=ExtResource("21_crate")]
 transform = Transform3D(-0.2079, 0, 0.9781, 0, 1, 0, -0.9781, 0, -0.2079, 6, 0, 10.4)
 
-[node name="Crate2" parent="Props" instance=ExtResource("17_crate")]
+[node name="Crate2" parent="Props" instance=ExtResource("21_crate")]
 transform = Transform3D(-0.4848, 0, 0.8746, 0, 1, 0, -0.8746, 0, -0.4848, 7, 0, 10.2)
 
-[node name="Crate3" parent="Props" instance=ExtResource("17_crate")]
+[node name="Crate3" parent="Props" instance=ExtResource("21_crate")]
 transform = Transform3D(-0.7923, 0, -0.6101, 0, 1, 0, 0.6101, 0, -0.7923, 12.8, 0, 1)
 
-[node name="Crate4" parent="Props" instance=ExtResource("17_crate")]
+[node name="Crate4" parent="Props" instance=ExtResource("21_crate")]
 transform = Transform3D(0.2045, 0, -0.9789, 0, 1, 0, 0.9789, 0, 0.2045, -4.6, 0, 10.8)
 
 [node name="Light" type="OmniLight3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1.4, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 1.8, 1.4)
 light_color = Color(1, 0.4784, 0.1725, 1)
-light_energy = 3
-omni_range = 7
+light_energy = 2.4
+omni_range = 6
 
-[node name="Rock" parent="Props" instance=ExtResource("18_rock")]
+[node name="Rock" parent="Props" instance=ExtResource("22_rock")]
 transform = Transform3D(-1.1185, 0, 1.1994, 0, 1.64, 0, -1.1994, 0, -1.1185, -19.71, 0, 14.71)
 
-[node name="Rock2" parent="Props" instance=ExtResource("18_rock")]
+[node name="Rock2" parent="Props" instance=ExtResource("22_rock")]
 transform = Transform3D(-1.8847, 0, -0.3664, 0, 1.92, 0, 0.3664, 0, -1.8847, -18.35, 0, 14.95)
 
-[node name="Rock3" parent="Props" instance=ExtResource("18_rock")]
+[node name="Rock3" parent="Props" instance=ExtResource("22_rock")]
 transform = Transform3D(-2.1515, 0, -1.2928, 0, 2.51, 0, 1.2928, 0, -2.1515, -16.48, 0, 14.09)
 
-[node name="Rock4" parent="Props" instance=ExtResource("18_rock")]
+[node name="Rock4" parent="Props" instance=ExtResource("22_rock")]
 transform = Transform3D(2.4085, 0, -0.0841, 0, 2.41, 0, 0.0841, 0, 2.4085, -13.96, 0, 14.06)
 
-[node name="Rock5" parent="Props" instance=ExtResource("18_rock")]
+[node name="Rock5" parent="Props" instance=ExtResource("22_rock")]
 transform = Transform3D(-1.5494, 0, -1.1675, 0, 1.94, 0, 1.1675, 0, -1.5494, -12.23, 0, 14.89)
 
-[node name="Rock6" parent="Props" instance=ExtResource("18_rock")]
+[node name="Rock6" parent="Props" instance=ExtResource("22_rock")]
 transform = Transform3D(-1.5686, 0, -1.6821, 0, 2.3, 0, 1.6821, 0, -1.5686, -10.41, 0, 15.01)
 
-[node name="Rock7" parent="Props" instance=ExtResource("18_rock")]
+[node name="Rock7" parent="Props" instance=ExtResource("22_rock")]
 transform = Transform3D(1.6729, 0, 1.9245, 0, 2.55, 0, -1.9245, 0, 1.6729, -7.74, 0, 14.9)
 
-[node name="Rock8" parent="Props" instance=ExtResource("18_rock")]
+[node name="Rock8" parent="Props" instance=ExtResource("22_rock")]
 transform = Transform3D(-2.0849, 0, -0.1458, 0, 2.09, 0, 0.1458, 0, -2.0849, -5.91, 0, 14.26)
 
-[node name="Rock9" parent="Props" instance=ExtResource("18_rock")]
+[node name="Rock9" parent="Props" instance=ExtResource("22_rock")]
 transform = Transform3D(2.4866, 0, -0.1303, 0, 2.49, 0, 0.1303, 0, 2.4866, -3.67, 0, 14.17)
 
-[node name="Rock10" parent="Props" instance=ExtResource("18_rock")]
+[node name="Rock10" parent="Props" instance=ExtResource("22_rock")]
 transform = Transform3D(-1.2619, 0, 1.8021, 0, 2.2, 0, -1.8021, 0, -1.2619, -2, 0, 14.95)
 
-[node name="Rock11" parent="Props" instance=ExtResource("18_rock")]
+[node name="Rock11" parent="Props" instance=ExtResource("22_rock")]
 transform = Transform3D(2.0754, 0, -0.4792, 0, 2.13, 0, 0.4792, 0, 2.0754, -0.2, 0, 14.08)
 
-[node name="Rock12" parent="Props" instance=ExtResource("18_rock")]
+[node name="Rock12" parent="Props" instance=ExtResource("22_rock")]
 transform = Transform3D(-0.3438, 0, 1.9499, 0, 1.98, 0, -1.9499, 0, -0.3438, 1.62, 0, 14.38)
 
-[node name="Rock13" parent="Props" instance=ExtResource("18_rock")]
+[node name="Rock13" parent="Props" instance=ExtResource("22_rock")]
 transform = Transform3D(2.1171, 0, -0.1109, 0, 2.12, 0, 0.1109, 0, 2.1171, 3.72, 0, 14.83)
 
-[node name="Rock14" parent="Props" instance=ExtResource("18_rock")]
+[node name="Rock14" parent="Props" instance=ExtResource("22_rock")]
 transform = Transform3D(0.6471, 0, -2.4148, 0, 2.5, 0, 2.4148, 0, 0.6471, 5.69, 0, 14.22)
 
-[node name="Rock15" parent="Props" instance=ExtResource("18_rock")]
+[node name="Rock15" parent="Props" instance=ExtResource("22_rock")]
 transform = Transform3D(-1.787, 0, -0.6153, 0, 1.89, 0, 0.6153, 0, -1.787, 8.12, 0, 14.08)
 
-[node name="Rock16" parent="Props" instance=ExtResource("18_rock")]
+[node name="Rock16" parent="Props" instance=ExtResource("22_rock")]
 transform = Transform3D(1.3141, 0, -1.9482, 0, 2.35, 0, 1.9482, 0, 1.3141, 10.18, 0, 14.07)
 
-[node name="Rock17" parent="Props" instance=ExtResource("18_rock")]
+[node name="Rock17" parent="Props" instance=ExtResource("22_rock")]
 transform = Transform3D(1.7607, 0, 1.7607, 0, 2.49, 0, -1.7607, 0, 1.7607, 11.9, 0, 14.63)
 
-[node name="Rock18" parent="Props" instance=ExtResource("18_rock")]
+[node name="Rock18" parent="Props" instance=ExtResource("22_rock")]
 transform = Transform3D(-2.3287, 0, -0.5806, 0, 2.4, 0, 0.5806, 0, -2.3287, 14.17, 0, 14.74)
 
-[node name="Rock19" parent="Props" instance=ExtResource("18_rock")]
+[node name="Rock19" parent="Props" instance=ExtResource("22_rock")]
 transform = Transform3D(-2.2215, 0, -1.2314, 0, 2.54, 0, 1.2314, 0, -2.2215, 16.02, 0, 14.58)
 
-[node name="Rock20" parent="Props" instance=ExtResource("18_rock")]
+[node name="Rock20" parent="Props" instance=ExtResource("22_rock")]
 transform = Transform3D(0.0565, 0, 1.619, 0, 1.62, 0, -1.619, 0, 0.0565, 17.69, 0, 14.53)
 
-[node name="Rock21" parent="Props" instance=ExtResource("18_rock")]
+[node name="Rock21" parent="Props" instance=ExtResource("22_rock")]
 transform = Transform3D(-0.1944, 0, 1.8498, 0, 1.86, 0, -1.8498, 0, -0.1944, 19.19, 0, -13.7)
 
-[node name="Rock22" parent="Props" instance=ExtResource("18_rock")]
+[node name="Rock22" parent="Props" instance=ExtResource("22_rock")]
 transform = Transform3D(-2.191, 0, -1.265, 0, 2.53, 0, 1.265, 0, -2.191, 19.78, 0, -12.25)
 
-[node name="Rock23" parent="Props" instance=ExtResource("18_rock")]
+[node name="Rock23" parent="Props" instance=ExtResource("22_rock")]
 transform = Transform3D(1.9002, 0, -0.846, 0, 2.08, 0, 0.846, 0, 1.9002, 19.31, 0, -9.9)
 
-[node name="Rock24" parent="Props" instance=ExtResource("18_rock")]
+[node name="Rock24" parent="Props" instance=ExtResource("22_rock")]
 transform = Transform3D(-0.9889, 0, -1.6458, 0, 1.92, 0, 1.6458, 0, -0.9889, 18.92, 0, -8.19)
 
-[node name="Rock25" parent="Props" instance=ExtResource("18_rock")]
+[node name="Rock25" parent="Props" instance=ExtResource("22_rock")]
 transform = Transform3D(-2.24, 0, -0.4761, 0, 2.29, 0, 0.4761, 0, -2.24, 20.03, 0, -5.58)
 
-[node name="Rock26" parent="Props" instance=ExtResource("18_rock")]
+[node name="Rock26" parent="Props" instance=ExtResource("22_rock")]
 transform = Transform3D(0.4411, 0, 2.5014, 0, 2.54, 0, -2.5014, 0, 0.4411, 19.31, 0, -3.52)
 
-[node name="Rock27" parent="Props" instance=ExtResource("18_rock")]
+[node name="Rock27" parent="Props" instance=ExtResource("22_rock")]
 transform = Transform3D(1.5568, 0, 0.863, 0, 1.78, 0, -0.863, 0, 1.5568, 18.7, 0, -2.05)
 
-[node name="Rock28" parent="Props" instance=ExtResource("18_rock")]
+[node name="Rock28" parent="Props" instance=ExtResource("22_rock")]
 transform = Transform3D(-1.9359, 0, -0.3066, 0, 1.96, 0, 0.3066, 0, -1.9359, 19.58, 0, 0.18)
 
-[node name="Rock29" parent="Props" instance=ExtResource("18_rock")]
+[node name="Rock29" parent="Props" instance=ExtResource("22_rock")]
 transform = Transform3D(-0.2435, 0, 1.733, 0, 1.75, 0, -1.733, 0, -0.2435, 20.19, 0, 1.56)
 
-[node name="Rock30" parent="Props" instance=ExtResource("18_rock")]
+[node name="Rock30" parent="Props" instance=ExtResource("22_rock")]
 transform = Transform3D(-0.0729, 0, -2.0887, 0, 2.09, 0, 2.0887, 0, -0.0729, 18.68, 0, 4.31)
 
-[node name="Rock31" parent="Props" instance=ExtResource("18_rock")]
+[node name="Rock31" parent="Props" instance=ExtResource("22_rock")]
 transform = Transform3D(0.6284, 0, 2.1917, 0, 2.28, 0, -2.1917, 0, 0.6284, 18.97, 0, 5.86)
 
-[node name="Rock32" parent="Props" instance=ExtResource("18_rock")]
+[node name="Rock32" parent="Props" instance=ExtResource("22_rock")]
 transform = Transform3D(1.6168, 0, -0.5253, 0, 1.7, 0, 0.5253, 0, 1.6168, 18.96, 0, 7.54)
 
-[node name="Rock33" parent="Props" instance=ExtResource("18_rock")]
+[node name="Rock33" parent="Props" instance=ExtResource("22_rock")]
 transform = Transform3D(1.8267, 0, 1.2791, 0, 2.23, 0, -1.2791, 0, 1.8267, 19.15, 0, 9.96)
 
-[node name="Rock34" parent="Props" instance=ExtResource("18_rock")]
+[node name="Rock34" parent="Props" instance=ExtResource("22_rock")]
 transform = Transform3D(1.3079, 0, 1.1777, 0, 1.76, 0, -1.1777, 0, 1.3079, 19.23, 0, 12.33)
 
-[node name="Rock35" parent="Props" instance=ExtResource("18_rock")]
+[node name="Rock35" parent="Props" instance=ExtResource("22_rock")]
 transform = Transform3D(1.8425, 0, -0.8987, 0, 2.05, 0, 0.8987, 0, 1.8425, 19.3, 0, 14.34)
 
-[node name="Rock36" parent="Props" instance=ExtResource("18_rock")]
+[node name="Rock36" parent="Props" instance=ExtResource("22_rock")]
 transform = Transform3D(-0.2624, 0, 2.4962, 0, 2.51, 0, -2.4962, 0, -0.2624, -12.81, 0, -15.47)
 
-[node name="Rock37" parent="Props" instance=ExtResource("18_rock")]
+[node name="Rock37" parent="Props" instance=ExtResource("22_rock")]
 transform = Transform3D(-1.6165, 0, 1.309, 0, 2.08, 0, -1.309, 0, -1.6165, -10.99, 0, -15.17)
 
-[node name="Rock38" parent="Props" instance=ExtResource("18_rock")]
+[node name="Rock38" parent="Props" instance=ExtResource("22_rock")]
 transform = Transform3D(-1.8797, 0, -0.1976, 0, 1.89, 0, 0.1976, 0, -1.8797, -8.79, 0, -15.28)
 
-[node name="Rock39" parent="Props" instance=ExtResource("18_rock")]
+[node name="Rock39" parent="Props" instance=ExtResource("22_rock")]
 transform = Transform3D(-1.4934, 0, 1.1254, 0, 1.87, 0, -1.1254, 0, -1.4934, -6.36, 0, -15.46)
 
-[node name="Rock40" parent="Props" instance=ExtResource("18_rock")]
+[node name="Rock40" parent="Props" instance=ExtResource("22_rock")]
 transform = Transform3D(1.353, 0, 1.2617, 0, 1.85, 0, -1.2617, 0, 1.353, -4.76, 0, -15.58)
 
-[node name="Rock41" parent="Props" instance=ExtResource("18_rock")]
+[node name="Rock41" parent="Props" instance=ExtResource("22_rock")]
 transform = Transform3D(0.0677, 0, 1.9388, 0, 1.94, 0, -1.9388, 0, 0.0677, -2.56, 0, -15.42)
 
-[node name="Rock42" parent="Props" instance=ExtResource("18_rock")]
+[node name="Rock42" parent="Props" instance=ExtResource("22_rock")]
 transform = Transform3D(-0.6724, 0, 2.1995, 0, 2.3, 0, -2.1995, 0, -0.6724, -1.07, 0, -14.71)
 
-[node name="Rock43" parent="Props" instance=ExtResource("18_rock")]
+[node name="Rock43" parent="Props" instance=ExtResource("22_rock")]
 transform = Transform3D(1.0598, 0, 1.6961, 0, 2, 0, -1.6961, 0, 1.0598, 1.31, 0, -15.59)
 
-[node name="Rock44" parent="Props" instance=ExtResource("18_rock")]
+[node name="Rock44" parent="Props" instance=ExtResource("22_rock")]
 transform = Transform3D(0.7058, 0, 1.5135, 0, 1.67, 0, -1.5135, 0, 0.7058, 3.17, 0, -15.02)
 
-[node name="Rock45" parent="Props" instance=ExtResource("18_rock")]
+[node name="Rock45" parent="Props" instance=ExtResource("22_rock")]
 transform = Transform3D(0.4306, 0, 1.7271, 0, 1.78, 0, -1.7271, 0, 0.4306, 5.62, 0, -15.84)
 
-[node name="Rock46" parent="Props" instance=ExtResource("18_rock")]
+[node name="Rock46" parent="Props" instance=ExtResource("22_rock")]
 transform = Transform3D(-1.0372, 0, 2.3295, 0, 2.55, 0, -2.3295, 0, -1.0372, 7.91, 0, -15.04)
 
-[node name="Rock47" parent="Props" instance=ExtResource("18_rock")]
+[node name="Rock47" parent="Props" instance=ExtResource("22_rock")]
 transform = Transform3D(1.7469, 0, -0.2145, 0, 1.76, 0, 0.2145, 0, 1.7469, 9.93, 0, -15.56)
 
-[node name="Rock48" parent="Props" instance=ExtResource("18_rock")]
+[node name="Rock48" parent="Props" instance=ExtResource("22_rock")]
 transform = Transform3D(0.7131, 0, -1.8578, 0, 1.99, 0, 1.8578, 0, 0.7131, 11.62, 0, -15.59)
 
-[node name="Rock49" parent="Props" instance=ExtResource("18_rock")]
+[node name="Rock49" parent="Props" instance=ExtResource("22_rock")]
 transform = Transform3D(1.9951, 0, 0.1395, 0, 2, 0, -0.1395, 0, 1.9951, 14.13, 0, -15.02)
 
-[node name="Rock50" parent="Props" instance=ExtResource("18_rock")]
+[node name="Rock50" parent="Props" instance=ExtResource("22_rock")]
 transform = Transform3D(-1.0908, 0, 1.9679, 0, 2.25, 0, -1.9679, 0, -1.0908, 16.43, 0, -15.19)
 
-[node name="Rock51" parent="Props" instance=ExtResource("18_rock")]
+[node name="Rock51" parent="Props" instance=ExtResource("22_rock")]
 transform = Transform3D(0.4258, 0, 1.7077, 0, 1.76, 0, -1.7077, 0, 0.4258, 18.31, 0, -15.36)
 
-[node name="BarricadeCaptain" parent="Actors" instance=ExtResource("19_npc")]
+[node name="BarricadeCaptain" parent="Actors" instance=ExtResource("23_npc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 0, 8)
 npc_id = "enemy_zepharion_captain"
 facing = 2
 blocked_by_flag = "brindle_barricade_won"
 
-[node name="HostageBarricade" parent="Actors" instance=ExtResource("19_npc")]
+[node name="HostageBarricade" parent="Actors" instance=ExtResource("23_npc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 8)
 blocked_by_flag = "brindle_hostages_freed"
 
-[node name="Barricade" parent="Actors/HostageBarricade" instance=ExtResource("20_barricade")]
+[node name="Barricade" parent="Actors/HostageBarricade" instance=ExtResource("24_barricade")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, 0)
 
-[node name="BarricadeSoldier" parent="Actors" instance=ExtResource("19_npc")]
+[node name="BarricadeSoldier" parent="Actors" instance=ExtResource("23_npc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0, 9)
 npc_id = "enemy_imperial_soldier"
 facing = 2
 blocked_by_flag = "brindle_barricade_won"
 
-[node name="BarricadeSoldier2" parent="Actors" instance=ExtResource("19_npc")]
+[node name="BarricadeSoldier2" parent="Actors" instance=ExtResource("23_npc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0, 7)
 npc_id = "enemy_imperial_soldier"
 facing = 2
 blocked_by_flag = "brindle_barricade_won"
 
-[node name="AmbusherSoren" parent="Story" instance=ExtResource("21_dialogueactor")]
+[node name="AmbusherSoren" parent="Story" instance=ExtResource("25_dialogueactor")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9, 0, 7.4)
 npc_id = "char_03"
 dialogue_id = "ev06a_brindle_hostage_ultimatum"
@@ -499,14 +523,14 @@ enter_offset = Vector3(0, 5, 0)
 move_speed = 10
 facing = 6
 
-[node name="RescuerSoren" parent="Story" instance=ExtResource("21_dialogueactor")]
+[node name="RescuerSoren" parent="Story" instance=ExtResource("25_dialogueactor")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9, 0, 7.4)
 npc_id = "char_03"
 dialogue_id = "ev06a_hostage_freed"
 enter_node_id = "start"
 facing = 2
 
-[node name="AmbusherVesper" parent="Story" instance=ExtResource("21_dialogueactor")]
+[node name="AmbusherVesper" parent="Story" instance=ExtResource("25_dialogueactor")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 0, 8.9)
 npc_id = "char_06"
 dialogue_id = "ev06a_brindle_hostage_ultimatum"
@@ -515,14 +539,14 @@ enter_offset = Vector3(0, 5, 0)
 move_speed = 10
 facing = 3
 
-[node name="RescuerVesper" parent="Story" instance=ExtResource("21_dialogueactor")]
+[node name="RescuerVesper" parent="Story" instance=ExtResource("25_dialogueactor")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 0, 8.9)
 npc_id = "char_06"
 dialogue_id = "ev06a_hostage_freed"
 enter_node_id = "start"
 facing = 2
 
-[node name="FleeingCaptain" parent="Story" instance=ExtResource("21_dialogueactor")]
+[node name="FleeingCaptain" parent="Story" instance=ExtResource("25_dialogueactor")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 0, 8)
 npc_id = "enemy_zepharion_captain"
 dialogue_id = "ev06a_hostage_freed"
@@ -532,62 +556,42 @@ exit_offset = Vector3(9, 0, -0.3)
 move_speed = 5
 facing = 2
 
-[node name="Darian" parent="Actors" instance=ExtResource("19_npc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.6, 0, -0.4)
-npc_id = "char_07"
-blocked_by_flag = "darian_joined"
-
-[node name="ForgeCaptain" parent="Actors" instance=ExtResource("19_npc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.4, 0, 1)
-npc_id = "enemy_zepharion_captain"
-facing = 5
-required_flag = "brindle_hostages_freed"
-blocked_by_flag = "darian_joined"
-
-[node name="DarianForge" parent="Actors" instance=ExtResource("19_npc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.6, 0, -0.4)
-npc_id = "char_07"
-dialogue_ids = Array[String](["field_brindle_darian_last", "field_brindle_darian_forge"])
-required_flag = "darian_joined"
-
-[node name="RuneOre1" parent="Actors" instance=ExtResource("22_runeorepickup")]
+[node name="RuneOre1" parent="Actors" instance=ExtResource("26_runeorepickup")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0, -8.6)
 required_flag = "brindle_hostages_freed"
 blocked_by_flag = "brindle_ore_1_taken"
 
-[node name="RuneOre2" parent="Actors" instance=ExtResource("22_runeorepickup")]
+[node name="RuneOre2" parent="Actors" instance=ExtResource("26_runeorepickup")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 0, 4.4)
 required_flag = "brindle_hostages_freed"
 blocked_by_flag = "brindle_ore_2_taken"
 
-[node name="RuneOre3" parent="Actors" instance=ExtResource("22_runeorepickup")]
+[node name="RuneOre3" parent="Actors" instance=ExtResource("26_runeorepickup")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.9, 0, 2.9)
 required_flag = "brindle_hostages_freed"
 blocked_by_flag = "brindle_ore_3_taken"
 
-[node name="ForgeSoldier" parent="Actors" instance=ExtResource("19_npc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.4, 0, 1.2)
-npc_id = "enemy_imperial_soldier"
-required_flag = "brindle_hostages_freed"
-blocked_by_flag = "darian_joined"
+[node name="ForgeDoor" parent="Actors" instance=ExtResource("15_doorportal3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 0, 0.42)
+target_scene_path = "res://scenes/world/interiors/BrindleForgeInterior.tscn"
 
-[node name="ForgeSoldier2" parent="Actors" instance=ExtResource("19_npc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.2, 0, 1.2)
-npc_id = "enemy_imperial_soldier"
-required_flag = "brindle_hostages_freed"
-blocked_by_flag = "darian_joined"
+[node name="BarracksDoor" parent="Actors" instance=ExtResource("15_doorportal3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -9.06)
+target_scene_path = "res://scenes/world/interiors/BrindleBarracksInterior.tscn"
 
-[node name="BlueprintChest" parent="Actors" instance=ExtResource("19_npc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -7.8)
-dialogue_ids = Array[String](["ev06b_forbidden_blueprint"])
-required_flag = "brindle_hostages_freed"
-blocked_by_flag = "soul_cannon_blueprint_found"
-prompt_key = "inspect"
+[node name="InnDoor" parent="Actors" instance=ExtResource("15_doorportal3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.8, 0, -1.44)
+target_scene_path = "res://scenes/world/interiors/BrindleInn.tscn"
 
-[node name="Chest" parent="Actors/BlueprintChest" instance=ExtResource("23_chest")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+[node name="PathInn" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.2, 0.0125, -0.7)
+mesh = SubResource("PlaneMesh_20")
+cast_shadow = 0
 
-[node name="ForemanHouseDoor" parent="Actors" instance=ExtResource("24_doorportal3d")]
+[node name="Lamp7" parent="Props" instance=ExtResource("20_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.6, 0, -0.6)
+
+[node name="ForemanHouseDoor" parent="Actors" instance=ExtResource("15_doorportal3d")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0, -0.44)
 target_scene_path = "res://scenes/world/interiors/BrindleForemanHouse.tscn"
 
@@ -595,21 +599,10 @@ target_scene_path = "res://scenes/world/interiors/BrindleForemanHouse.tscn"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 0, 8)
 collision_layer = 0
 monitorable = false
-script = ExtResource("25_storytrigger")
+script = ExtResource("27_storytrigger")
 dialogue_id = "ev06a_brindle_hostage_ultimatum"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Story/HostageTrigger"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-shape = SubResource("BoxShape3D_20")
-
-[node name="ForgeTrigger" type="Area3D" parent="Story"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 3.6)
-collision_layer = 0
-monitorable = false
-script = ExtResource("25_storytrigger")
-dialogue_id = "ev06_darian_brindle"
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/ForgeTrigger"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("BoxShape3D_21")
 
@@ -617,7 +610,7 @@ shape = SubResource("BoxShape3D_21")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, -6.4)
 collision_layer = 0
 monitorable = false
-script = ExtResource("25_storytrigger")
+script = ExtResource("27_storytrigger")
 dialogue_id = "ev06c_exodus_to_west"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Story/CliffTrigger"]
@@ -625,4 +618,4 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("BoxShape3D_22")
 
 [node name="EncounterManager" type="Node" parent="."]
-script = ExtResource("26_encountermanager")
+script = ExtResource("28_encountermanager")

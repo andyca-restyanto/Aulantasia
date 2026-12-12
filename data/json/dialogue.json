@@ -2575,6 +2575,49 @@
         }
       ]
     },
+    "field_ishwara_inn": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_ishwara_innkeeper",
+          "speaker_name": "Nek Ratih",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Raiden! Kasurmu di rumah patah lagi? Kamar atas kosong. Buku tamunya di meja, isi saja kalau mau menitipkan jejak.",
+          "choices": [
+            {
+              "label": "Menginap.",
+              "next_node": "stay"
+            },
+            {
+              "label": "Nanti saja.",
+              "next_node": "later"
+            }
+          ]
+        },
+        {
+          "node_id": "stay",
+          "speaker_id": "npc_ishwara_innkeeper",
+          "speaker_name": "Nek Ratih",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Lepas sepatumu di bawah. Lantai itu lebih tua daripada aku.",
+          "actions": [
+            { "type": "stay_at_inn" }
+          ],
+          "next_node": null
+        },
+        {
+          "node_id": "later",
+          "speaker_id": "npc_ishwara_innkeeper",
+          "speaker_name": "Nek Ratih",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Pintunya tidak pernah kukunci. Desa ini tidak punya pencuri, cuma domba.",
+          "next_node": null
+        }
+      ]
+    },
     "field_ishwara_elder": {
       "nodes": [
         {
@@ -2583,7 +2626,7 @@
           "speaker_name": "Tetua Desa",
           "emotion": "neutral",
           "portrait_side": "right",
-          "text": "Balai desa ini lebih tua dari kerajaan mana pun. Di ruang bawahnya ada peti yang bahkan aku tidak berani membukanya.",
+          "text": "Balai desa kita lebih tua dari kerajaan mana pun. Di ruang bawahnya ada peti yang bahkan aku tidak berani membukanya.",
           "next_node": "more"
         },
         {
@@ -2664,15 +2707,11 @@
           "speaker_name": "Barnaby",
           "emotion": "neutral",
           "portrait_side": "right",
-          "text": "Ada kamar di atas, dan sedikit barang di bawah meja. Jangan tanya asalnya. Mau yang mana?",
+          "text": "Ada kamar di atas. Jangan tanya siapa yang tidur di sebelah, dan aku tidak akan menjawab siapa kalian.",
           "choices": [
             {
-              "label": "Istirahat.",
-              "next_node": "rested"
-            },
-            {
-              "label": "Lihat barang dagangan.",
-              "next_node": "shop"
+              "label": "Menginap.",
+              "next_node": "stay"
             },
             {
               "label": "Nanti saja.",
@@ -2681,26 +2720,14 @@
           ]
         },
         {
-          "node_id": "rested",
-          "speaker_id": "narrator",
-          "speaker_name": "",
-          "emotion": "neutral",
-          "portrait_side": "left",
-          "text": "Untuk beberapa jam, tidak ada lonceng dan tidak ada sepatu bot di jalan. Semua pulih.",
-          "actions": [
-            { "type": "heal_all_party" }
-          ],
-          "next_node": null
-        },
-        {
-          "node_id": "shop",
+          "node_id": "stay",
           "speaker_id": "npc_tavern_keeper",
           "speaker_name": "Barnaby",
           "emotion": "neutral",
           "portrait_side": "right",
-          "text": "Bicaralah pelan, dan bayar tunai. Zepharion menyita apa pun yang terlihat seperti perlengkapan.",
+          "text": "Bayar di muka. Kalau patroli naik, jendela belakang tidak terkunci.",
           "actions": [
-            { "type": "open_shop", "npc_id": "npc_tavern_keeper" }
+            { "type": "stay_at_inn" }
           ],
           "next_node": null
         },
@@ -2852,6 +2879,95 @@
         }
       ]
     },
+    "field_brindle_inn": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_brindle_innkeeper",
+          "speaker_name": "Hilda",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Jangan berdiri di jendela. Tentara menghitung bayangan. Kamar ada, dan buku tamunya kusimpan jauh dari mata mereka.",
+          "choices": [
+            {
+              "label": "Menginap.",
+              "next_node": "stay"
+            },
+            {
+              "label": "Nanti saja.",
+              "next_node": "later"
+            }
+          ]
+        },
+        {
+          "node_id": "stay",
+          "speaker_id": "npc_brindle_innkeeper",
+          "speaker_name": "Hilda",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Kalau ada yang mengetuk tengah malam, kalian penambang yang demam. Batuk yang keras.",
+          "actions": [
+            { "type": "stay_at_inn" }
+          ],
+          "next_node": null
+        },
+        {
+          "node_id": "later",
+          "speaker_id": "npc_brindle_innkeeper",
+          "speaker_name": "Hilda",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "Lentera di depan kubiarkan menyala. Siapa tahu ada yang pulang dari shift malam.",
+          "next_node": null
+        }
+      ]
+    },
+    "field_brindle_inn_last": {
+      "trigger_condition": {
+        "required_flag": "north_fallen"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_brindle_innkeeper",
+          "speaker_name": "Hilda",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "Kalian masih di sini? Obor mereka sudah di punggung bukit. Satu malam masih sempat, kalau kalian sanggup memejamkan mata.",
+          "choices": [
+            {
+              "label": "Menginap.",
+              "next_node": "stay"
+            },
+            {
+              "label": "Nanti saja.",
+              "next_node": "later"
+            }
+          ]
+        },
+        {
+          "node_id": "stay",
+          "speaker_id": "npc_brindle_innkeeper",
+          "speaker_name": "Hilda",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Aku yang berjaga. Tidurlah dengan sepatu terpasang.",
+          "actions": [
+            { "type": "stay_at_inn" }
+          ],
+          "next_node": null
+        },
+        {
+          "node_id": "later",
+          "speaker_id": "npc_brindle_innkeeper",
+          "speaker_name": "Hilda",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Kalau begitu, ke tebing. Lenteranya akan kupadamkan setelah kalian lewat.",
+          "next_node": null
+        }
+      ]
+    },
     "field_brindle_assistant": {
       "trigger_condition": {
         "required_flag": "brindle_hostages_freed"
@@ -2864,16 +2980,7 @@
           "emotion": "sad",
           "portrait_side": "right",
           "text": "Kapten ada di dalam bersama Guru. Jangan masuk dengan baju seperti itu. Aku menyembunyikan beberapa perlengkapan di gudang.",
-          "choices": [
-            {
-              "label": "Lihat perlengkapan.",
-              "next_node": "shop"
-            },
-            {
-              "label": "Nanti saja.",
-              "next_node": "later"
-            }
-          ]
+          "next_node": "shop"
         },
         {
           "node_id": "shop",
@@ -2882,18 +2989,6 @@
           "emotion": "neutral",
           "portrait_side": "right",
           "text": "Semuanya buatan Guru. Aku jual murah. Yang tertinggal pasti dilebur jadi meriam.",
-          "actions": [
-            { "type": "open_shop", "npc_id": "npc_forge_assistant" }
-          ],
-          "next_node": null
-        },
-        {
-          "node_id": "later",
-          "speaker_id": "npc_forge_assistant",
-          "speaker_name": "Asisten Bengkel",
-          "emotion": "sad",
-          "portrait_side": "right",
-          "text": "Kalau begitu, cepatlah. Ia menghitung laras, dan jumlahnya kurang satu. Guru sengaja.",
           "next_node": null
         }
       ]
@@ -2910,16 +3005,7 @@
           "emotion": "happy",
           "portrait_side": "right",
           "text": "Guru ikut kalian? Bagus. Ia terlalu tua untuk bersembunyi. Ambil perlengkapan sebelum aku mengungsi.",
-          "choices": [
-            {
-              "label": "Lihat perlengkapan.",
-              "next_node": "shop"
-            },
-            {
-              "label": "Nanti saja.",
-              "next_node": "later"
-            }
-          ]
+          "next_node": "shop"
         },
         {
           "node_id": "shop",
@@ -2928,18 +3014,6 @@
           "emotion": "neutral",
           "portrait_side": "right",
           "text": "Pilih cepat. Aku hanya bisa memikul sisanya.",
-          "actions": [
-            { "type": "open_shop", "npc_id": "npc_forge_assistant" }
-          ],
-          "next_node": null
-        },
-        {
-          "node_id": "later",
-          "speaker_id": "npc_forge_assistant",
-          "speaker_name": "Asisten Bengkel",
-          "emotion": "neutral",
-          "portrait_side": "right",
-          "text": "Jaga Guru. Ia lupa makan kalau sedang menempa.",
           "next_node": null
         }
       ]

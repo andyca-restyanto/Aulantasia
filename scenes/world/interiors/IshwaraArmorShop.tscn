@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/ShopInterior.tscn" id="1_shopinterior"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/ArmorStand.tscn" id="2_armorstand"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Shelf.tscn" id="3_shelf"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Table.tscn" id="4_table"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Crate.tscn" id="5_crate"]
+
+[node name="IshwaraArmorShop" instance=ExtResource("1_shopinterior")]
+map_id = "ishwara_armor_shop"
+
+[node name="Shopkeeper" parent="."]
+town_id = "ishwara"
+facility_id = "armor_shop"
+
+[node name="ArmorStand" parent="Props" instance=ExtResource("2_armorstand")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 0, -2.3)
+
+[node name="ArmorStand2" parent="Props" instance=ExtResource("2_armorstand")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -2.4)
+
+[node name="ArmorStand3" parent="Props" instance=ExtResource("2_armorstand")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -2.4)
+
+[node name="ArmorStand4" parent="Props" instance=ExtResource("2_armorstand")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0, -2.3)
+
+[node name="Shelf" parent="Props" instance=ExtResource("3_shelf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0, -2.7)
+
+[node name="Table" parent="Props" instance=ExtResource("4_table")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 0, 1)
+
+[node name="Crate" parent="Props" instance=ExtResource("5_crate")]
+transform = Transform3D(0.9848, 0, 0.1736, 0, 1, 0, -0.1736, 0, 0.9848, -4, 0, 1.4)
+
+[node name="ResidentSpawn" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0, -1.1)
+
+[node name="ExitDoor" parent="."]
+target_scene_path = "res://scenes/world/IshwaraPeaceful.tscn"
+spawn_id = "from_armor_shop"

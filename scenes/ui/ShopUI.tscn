@@ -2,12 +2,14 @@
 
 [ext_resource type="Script" path="res://scripts/ui/ShopUI.gd" id="1_script"]
 [ext_resource type="Theme" path="res://scenes/ui/GameTheme.tres" id="2_theme"]
+[ext_resource type="PackedScene" path="res://scenes/ui/RunePanel.tscn" id="3_rune"]
 
 [node name="ShopUI" type="CanvasLayer"]
 process_mode = 3
 layer = 20
 script = ExtResource("1_script")
-preview_npc_id = "npc_tavern_keeper"
+preview_town_id = "brindle"
+preview_facility_id = "armor_shop"
 
 [node name="Root" type="Control" parent="."]
 layout_mode = 3
@@ -78,7 +80,14 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"CompactButton"
 
+[node name="RunePanel" parent="Root/Margin/Page" instance=ExtResource("3_rune")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+
 [node name="Body" type="HBoxContainer" parent="Root/Margin/Page"]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 48

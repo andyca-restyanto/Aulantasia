@@ -1,0 +1,70 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/textures/mat_rock.tres" id="1_mat_rock"]
+[ext_resource type="Material" path="res://assets/textures/mat_cloth_purple.tres" id="2_mat_cloth_purple"]
+[ext_resource type="Material" path="res://assets/textures/mat_crystal.tres" id="3_mat_crystal"]
+[ext_resource type="Material" path="res://assets/textures/mat_gold.tres" id="4_mat_gold"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_1"]
+material = ExtResource("1_mat_rock")
+top_radius = 0.34
+bottom_radius = 0.42
+height = 0.7
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2"]
+material = ExtResource("2_mat_cloth_purple")
+top_radius = 0.38
+bottom_radius = 0.4
+height = 0.06
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3"]
+material = ExtResource("3_mat_crystal")
+top_radius = 0
+bottom_radius = 0.15
+height = 0.5
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_4"]
+material = ExtResource("3_mat_crystal")
+top_radius = 0.15
+bottom_radius = 0
+height = 0.15
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_5"]
+material = ExtResource("4_mat_gold")
+top_radius = 0.26
+bottom_radius = 0.26
+height = 0.03
+radial_segments = 12
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6"]
+size = Vector3(0.8, 1, 0.8)
+
+[node name="RuneStand" type="StaticBody3D"]
+
+[node name="Base" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+mesh = SubResource("CylinderMesh_1")
+
+[node name="Cloth" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
+mesh = SubResource("CylinderMesh_2")
+
+[node name="Stone" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
+mesh = SubResource("CylinderMesh_3")
+
+[node name="StoneLow" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.825, 0)
+mesh = SubResource("CylinderMesh_4")
+
+[node name="Ring" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.765, 0)
+mesh = SubResource("CylinderMesh_5")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_6")

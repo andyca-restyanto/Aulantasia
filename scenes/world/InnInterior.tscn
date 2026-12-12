@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/HouseInterior.tscn" id="1_houseinterior"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Counter.tscn" id="2_counter"]
+[ext_resource type="PackedScene" path="res://scenes/world/GuestLedger.tscn" id="3_guestledger"]
+[ext_resource type="PackedScene" path="res://scenes/ui/InnUI.tscn" id="4_innui"]
+[ext_resource type="PackedScene" path="res://scenes/world/NPC.tscn" id="5_npc"]
+[ext_resource type="Script" path="res://scripts/world/InnkeeperNPC.gd" id="6_innkeepernpc"]
+
+[node name="InnInterior" instance=ExtResource("1_houseinterior")]
+map_id = "inn_interior"
+
+[node name="Counter" parent="Props" instance=ExtResource("2_counter")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0, -1.2)
+
+[node name="GuestLedger" parent="." instance=ExtResource("3_guestledger")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9, 0, -1.1)
+
+[node name="InnUI" parent="." instance=ExtResource("4_innui")]
+
+[node name="Innkeeper" parent="." node_paths=PackedStringArray("inn_ui") instance=ExtResource("5_npc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0, -1.1)
+script = ExtResource("6_innkeepernpc")
+town_id = "ishwara"
+facility_id = "inn"
+inn_ui = NodePath("../InnUI")

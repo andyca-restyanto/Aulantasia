@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/InnInterior.tscn" id="1_inninterior"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Shelf.tscn" id="2_shelf"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Hearth.tscn" id="3_hearth"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Bed.tscn" id="4_bed"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Crate.tscn" id="5_crate"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/OrePile.tscn" id="6_orepile"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Table.tscn" id="7_table"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Stool.tscn" id="8_stool"]
+
+[node name="BrindleInn" instance=ExtResource("1_inninterior")]
+map_id = "brindle_inn"
+
+[node name="Innkeeper" parent="."]
+town_id = "brindle"
+
+[node name="Shelf" parent="Props" instance=ExtResource("2_shelf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 0, -2.7)
+
+[node name="Hearth" parent="Props" instance=ExtResource("3_hearth")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0, -2.6)
+
+[node name="Bed" parent="Props" instance=ExtResource("4_bed")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 0, 0.5)
+
+[node name="Bed2" parent="Props" instance=ExtResource("4_bed")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 0, 0.5)
+
+[node name="Crate" parent="Props" instance=ExtResource("5_crate")]
+transform = Transform3D(0.9781, 0, 0.2079, 0, 1, 0, -0.2079, 0, 0.9781, -4, 0, -2.4)
+
+[node name="OrePile" parent="Props" instance=ExtResource("6_orepile")]
+transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, -3.9, 0, 1.8)
+
+[node name="Table" parent="Props" instance=ExtResource("7_table")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 0, 1.2)
+
+[node name="Stool" parent="Props" instance=ExtResource("8_stool")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 1.2)
+
+[node name="ResidentSpawn" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0, -1.1)
+
+[node name="LootChest" parent="."]
+chest_id = "brindle_inn"
+
+[node name="ExitDoor" parent="."]
+target_scene_path = "res://scenes/world/BrindleMineTown.tscn"
+spawn_id = "from_inn"

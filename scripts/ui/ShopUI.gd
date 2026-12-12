@@ -1,22 +1,34 @@
 class_name ShopUI
 extends CanvasLayer
-## Toko perlengkapan dan item: beli dan jual, dibuka lewat `EventBus.shop_requested`.
+## Toko desa, dibuka lewat `EventBus.shop_requested`, dengan tiga mode menurut fasilitasnya:
+## - `item_shop`: beli dan jual consumable
+## - `armor_shop`: beli dan jual perlengkapan, dengan perbandingan statistik tiap anggota
+## - `rune_shop`: beli Rune, serta memasang dan melepasnya lewat RunePanel
 ##
-## Nama dan isi toko berasal dari `shop` milik NPC di `npcs.json`, harga dari
-## `items_equip.json`, dan semua teks dari `menu_text.json`.
+## Nama dan isi toko dari `shops.json`, harga dari `items_equip.json` dan `runes.json`, dan
+## semua teks dari `menu_text.json`.
 
-enum Mode { BUY, SELL }
+enum Mode { BUY, SELL, EQUIP_RUNE }
 
+const RUNE_SHOP: String = "rune_shop"
 const COMPACT_STYLE: StringName = &"CompactButton"
 const SELECTED_STYLE: StringName = &"SelectedCardButton"
 const FONT_SIZE: int = 24
-const CHANGED_COLOR: Color = Color(0.6, 0.95, 0.65)
+const BETTER_COLOR: Color = Color(0.6, 0.95, 0.65)
+const WORSE_COLOR: Color = Color(1.0, 0.55, 0.45)
 const LOCKED_COLOR: Color = Color(0.55, 0.55, 0.62)
 
-## NPC pemilik toko bila scene ini dijalankan sendirian (F6).
-@export var preview_npc_id: String = ""
+## Toko yang dibuka bila scene ini dijalankan sendirian (F6).
+@export var preview_town_id: String = ""
+@export var preview_facility_id: String = ""
 
-var _shop: Dictionary = {}
+## Kategori inventori yang bisa dijual di tiap toko.
+var _sell_categories: Dictionary[String, String] = {
+	"item_shop": GameState.CATEGORY_CONSUMABLE,
+	"armor_shop": GameState.CATEGORY_EQUIPMENT,
+}
+var _facility_id: String = ""
+var _stock: Array[String] = []
 var _mode: Mode = Mode.BUY
 var _selected_id: String = ""
 ## ID item -> tombolnya di daftar.
@@ -27,6 +39,8 @@ var _item_buttons: Dictionary[String, Button] = {}
 @onready var _sell_tab: Button = %SellTab
 @onready var _potch_label: Label = %PotchLabel
 @onready var _close_button: Button = %CloseButton
+@onready var _body: Control = %Body
+@onready var _rune_panel: RunePanel = %RunePanel
 @onready var _item_list: VBoxContainer = %ItemList
 @onready var _empty_label: Label = %EmptyLabel
 @onready var _detail: Control = %Detail
@@ -42,17 +56,15 @@ var _item_buttons: Dictionary[String, Button] = {}
 func _ready() -> void:
 	hide()
 	_buy_tab.text = _get_text("buy")
-	_sell_tab.text = _get_text("sell")
 	_close_button.text = _get_text("close")
 	_empty_label.text = _get_text("nothing_to_sell")
-	_members_title_label.text = _get_text("members_title")
 	_buy_tab.pressed.connect(_set_mode.bind(Mode.BUY))
-	_sell_tab.pressed.connect(_set_mode.bind(Mode.SELL))
+	_sell_tab.pressed.connect(_on_sell_tab_pressed)
 	_close_button.pressed.connect(close)
 	_confirm_button.pressed.connect(_on_confirm_button_pressed)
 	EventBus.shop_requested.connect(_on_event_bus_shop_requested)
-	if get_tree().current_scene == self and not preview_npc_id.is_empty():
-		open(preview_npc_id)
+	if get_tree().current_scene == self:
+		open(preview_town_id, preview_facility_id)
 
 
 func _exit_tree() -> void:
@@ -67,7 +79,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		# Dari tombol konfirmasi kembali dulu ke daftar.
 		if _confirm_button.has_focus():
 			_item_buttons[_selected_id].grab_focus()
-		else:
+		elif _mode != Mode.EQUIP_RUNE or not _rune_panel.go_back():
 			close()
 	elif event.is_action_pressed(&"open_menu"):
 		close()
@@ -77,15 +89,18 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 ## Mengembalikan `false` jika toko sudah terbuka, permainan dijeda menu lain,
-## atau NPC itu tidak punya toko.
-func open(npc_id: String) -> bool:
+## atau tokonya tidak ada di `shops.json`.
+func open(town_id: String, facility_id: String) -> bool:
 	if visible or get_tree().paused:
 		return false
-	var shop: Dictionary = DataManager.read_dict(DataManager.get_entry("npcs", npc_id), "shop")
+	var shop: Dictionary = DataManager.read_dict(
+		DataManager.get_entry("shops", town_id), facility_id)
 	if shop.is_empty():
 		return false
-	_shop = shop
+	_facility_id = facility_id
+	_stock.assign(DataManager.read_array(shop, "rune_ids" if _is_rune_shop() else "item_ids"))
 	_title_label.text = DataManager.read_string(shop, "name", "")
+	_sell_tab.text = _get_text("equip_rune" if _is_rune_shop() else "sell")
 	get_tree().paused = true
 	show()
 	_set_mode(Mode.BUY)
@@ -99,13 +114,22 @@ func close() -> void:
 	get_tree().paused = false
 
 
+func _is_rune_shop() -> bool:
+	return _facility_id == RUNE_SHOP
+
+
 # --- Daftar item ---
 
 func _set_mode(mode: Mode) -> void:
 	_mode = mode
 	_buy_tab.theme_type_variation = SELECTED_STYLE if mode == Mode.BUY else COMPACT_STYLE
-	_sell_tab.theme_type_variation = SELECTED_STYLE if mode == Mode.SELL else COMPACT_STYLE
-	_build_list(0)
+	_sell_tab.theme_type_variation = COMPACT_STYLE if mode == Mode.BUY else SELECTED_STYLE
+	_body.visible = mode != Mode.EQUIP_RUNE
+	_rune_panel.visible = mode == Mode.EQUIP_RUNE
+	if mode == Mode.EQUIP_RUNE:
+		_rune_panel.open()
+	else:
+		_build_list(0)
 
 
 ## Membangun ulang daftar, lalu memfokuskan item di urutan `focus_index` (atau yang terakhir).
@@ -137,14 +161,10 @@ func _build_list(focus_index: int) -> void:
 
 
 func _get_item_ids() -> Array[String]:
-	var item_ids: Array[String] = []
 	if _mode == Mode.BUY:
-		item_ids.assign(DataManager.read_array(_shop, "item_ids"))
-		return item_ids
-	for category: String in [GameState.CATEGORY_CONSUMABLE, GameState.CATEGORY_EQUIPMENT]:
-		item_ids.append_array(GameState.get_owned_item_ids(category).filter(
-			func(item_id: String) -> bool: return _get_price(item_id) > 0))
-	return item_ids
+		return _stock
+	return GameState.get_owned_item_ids(_sell_categories[_facility_id]).filter(
+		func(item_id: String) -> bool: return _get_price(item_id) > 0)
 
 
 func _refresh_labels() -> void:
@@ -153,12 +173,23 @@ func _refresh_labels() -> void:
 		_item_buttons[item_id].text = _get_text("item").format({
 			"name": _get_item_name(item_id),
 			"price": _get_price(item_id),
-			"owned": GameState.get_item_count(item_id)})
+			"owned": _get_owned_count(item_id)})
 
 
 func _get_price(item_id: String) -> int:
 	return DataManager.read_int(
-		DataManager.get_item(item_id), "buy_price" if _mode == Mode.BUY else "sell_price", 0)
+		_get_goods(item_id), "buy_price" if _mode == Mode.BUY else "sell_price", 0)
+
+
+## Entri item, atau entri Rune di toko Rune.
+func _get_goods(item_id: String) -> Dictionary:
+	return DataManager.get_rune(item_id) if _is_rune_shop() else DataManager.get_item(item_id)
+
+
+func _get_owned_count(item_id: String) -> int:
+	return (
+		GameState.get_stashed_rune_count(item_id) if _is_rune_shop()
+		else GameState.get_item_count(item_id))
 
 
 # --- Rincian ---
@@ -168,12 +199,17 @@ func _show_item(item_id: String) -> void:
 	for other: String in _item_buttons:
 		_item_buttons[other].theme_type_variation = (
 			SELECTED_STYLE if other == item_id else COMPACT_STYLE)
-	var item: Dictionary = DataManager.get_item(item_id)
+	var item: Dictionary = _get_goods(item_id)
 	_name_label.text = _get_item_name(item_id)
-	_bonus_label.text = GearText.describe_bonus(item)
+	_bonus_label.text = (
+		RuneText.describe_element(item) if _is_rune_shop() else GearText.describe_bonus(item))
 	_bonus_label.visible = not _bonus_label.text.is_empty()
 	_description_label.text = DataManager.read_string(item, "description", "")
-	_show_members(item_id, item)
+	_clear_details()
+	if _is_rune_shop():
+		_show_spells(item)
+	elif item.has("slot"):
+		_show_members(item_id, item)
 	_refresh_confirm()
 
 
@@ -189,15 +225,35 @@ func _refresh_confirm() -> void:
 		_hint_label.text = _get_text("hint_buy" if is_buying else "hint_sell")
 
 
-## Untuk perlengkapan: siapa yang bisa memakainya dan perubahan statistiknya.
-func _show_members(item_id: String, item: Dictionary) -> void:
+func _clear_details() -> void:
+	_members_title_label.hide()
 	for label: Node in _member_list.get_children():
 		_member_list.remove_child(label)
 		label.queue_free()
-	var slot_name: String = DataManager.read_optional_string(item, "slot")
-	_members_title_label.visible = not slot_name.is_empty()
-	if slot_name.is_empty():
-		return
+
+
+func _add_detail(text: String, color: Color) -> void:
+	var label: Label = Label.new()
+	label.text = text
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.add_theme_font_size_override("font_size", FONT_SIZE)
+	label.add_theme_color_override("font_color", color)
+	_member_list.add_child(label)
+
+
+func _show_spells(rune: Dictionary) -> void:
+	var spells: PackedStringArray = RuneText.describe_spells(rune)
+	_members_title_label.text = _get_text("spells_title")
+	_members_title_label.visible = not spells.is_empty()
+	for line: String in spells:
+		_add_detail(line, Color.WHITE)
+
+
+## Siapa yang bisa memakai perlengkapan ini, yang dipakainya sekarang, dan perubahan statistiknya.
+func _show_members(item_id: String, item: Dictionary) -> void:
+	var slot_name: String = DataManager.read_string(item, "slot", "")
+	_members_title_label.text = _get_text("members_title")
+	_members_title_label.show()
 	for character_id: String in GameState.active_party + GameState.reserve_party:
 		var data: Dictionary = DataManager.get_character(character_id)
 		var changes: String = _get_text("member_locked")
@@ -209,20 +265,32 @@ func _show_members(item_id: String, item: Dictionary) -> void:
 			var new_gear: Dictionary[String, String] = gear.duplicate()
 			new_gear[slot_name] = item_id
 			changes = GearText.describe_changes(data, level, gear, new_gear)
-			color = CHANGED_COLOR
+			color = _get_change_color(data, level, gear, new_gear)
 			if changes.is_empty():
 				changes = _get_text("member_same")
-				color = Color.WHITE
-		var label: Label = Label.new()
-		label.text = _get_text("member").format({
-			"name": DataManager.read_string(data, "name", character_id), "changes": changes})
-		label.add_theme_font_size_override("font_size", FONT_SIZE)
-		label.add_theme_color_override("font_color", color)
-		_member_list.add_child(label)
+			if not gear[slot_name].is_empty():
+				changes = _get_text("member_worn").format(
+					{"changes": changes, "item": _get_item_name(gear[slot_name])})
+		_add_detail(_get_text("member").format({
+			"name": DataManager.read_string(data, "name", character_id), "changes": changes}), color)
+
+
+## Hijau bila jumlah statistiknya naik, merah bila turun.
+func _get_change_color(
+		data: Dictionary, level: int, old_gear: Dictionary[String, String],
+		new_gear: Dictionary[String, String]) -> Color:
+	var difference: int = 0
+	for value: int in GearRules.get_total_stats(data, level, new_gear).values():
+		difference += value
+	for value: int in GearRules.get_total_stats(data, level, old_gear).values():
+		difference -= value
+	if difference == 0:
+		return Color.WHITE
+	return BETTER_COLOR if difference > 0 else WORSE_COLOR
 
 
 func _get_item_name(item_id: String) -> String:
-	return DataManager.read_string(DataManager.get_item(item_id), "name", item_id)
+	return DataManager.read_string(_get_goods(item_id), "name", item_id)
 
 
 func _get_text(key: String) -> String:
@@ -230,6 +298,10 @@ func _get_text(key: String) -> String:
 
 
 # --- Sinyal ---
+
+func _on_sell_tab_pressed() -> void:
+	_set_mode(Mode.EQUIP_RUNE if _is_rune_shop() else Mode.SELL)
+
 
 func _on_item_button_pressed() -> void:
 	if not _confirm_button.disabled:
@@ -244,16 +316,21 @@ func _on_confirm_button_pressed() -> void:
 
 
 func _buy(item_id: String) -> void:
-	if not GameState.buy_item(item_id):
+	var is_bought: bool = (
+		GameState.buy_rune(item_id) if _is_rune_shop() else GameState.buy_item(item_id))
+	if not is_bought:
 		return
 	_refresh_labels()
 	_refresh_confirm()
 	# Tombol yang mati tidak bisa memegang fokus.
 	if _confirm_button.disabled:
 		_item_buttons[item_id].grab_focus()
-	var is_gear: bool = DataManager.get_item(item_id).has("slot")
-	_hint_label.text = _get_text("hint_bought_gear" if is_gear else "hint_bought").format(
-		{"name": _get_item_name(item_id)})
+	var hint_key: String = "hint_bought"
+	if _is_rune_shop():
+		hint_key = "hint_bought_rune"
+	elif _get_goods(item_id).has("slot"):
+		hint_key = "hint_bought_gear"
+	_hint_label.text = _get_text(hint_key).format({"name": _get_item_name(item_id)})
 
 
 func _sell(item_id: String) -> void:
@@ -267,5 +344,5 @@ func _sell(item_id: String) -> void:
 
 
 ## Ditunda agar dialog yang meminta toko sempat ditutup lebih dulu.
-func _on_event_bus_shop_requested(npc_id: String) -> void:
-	open.call_deferred(npc_id)
+func _on_event_bus_shop_requested(town_id: String, facility_id: String) -> void:
+	open.call_deferred(town_id, facility_id)

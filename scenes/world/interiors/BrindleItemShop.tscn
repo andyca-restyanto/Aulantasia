@@ -1,0 +1,47 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/ShopInterior.tscn" id="1_shopinterior"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Shelf.tscn" id="2_shelf"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Crate.tscn" id="3_crate"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Barrel.tscn" id="4_barrel"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/OrePile.tscn" id="5_orepile"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Sack.tscn" id="6_sack"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Table.tscn" id="7_table"]
+
+[node name="BrindleItemShop" instance=ExtResource("1_shopinterior")]
+map_id = "brindle_item_shop"
+
+[node name="Shopkeeper" parent="."]
+town_id = "brindle"
+facility_id = "item_shop"
+
+[node name="Shelf" parent="Props" instance=ExtResource("2_shelf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 0, -2.7)
+
+[node name="Crate" parent="Props" instance=ExtResource("3_crate")]
+transform = Transform3D(0.9781, 0, 0.2079, 0, 1, 0, -0.2079, 0, 0.9781, 1.7, 0, -2.4)
+
+[node name="Crate2" parent="Props" instance=ExtResource("3_crate")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 0, -2.4)
+
+[node name="Barrel" parent="Props" instance=ExtResource("4_barrel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -2.4)
+
+[node name="OrePile" parent="Props" instance=ExtResource("5_orepile")]
+transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, -3.8, 0, 1.6)
+
+[node name="Sack" parent="Props" instance=ExtResource("6_sack")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 0, 0.9)
+
+[node name="Sack2" parent="Props" instance=ExtResource("6_sack")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 0, 1.5)
+
+[node name="Table" parent="Props" instance=ExtResource("7_table")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 0, 0.2)
+
+[node name="ResidentSpawn" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0, -1.1)
+
+[node name="ExitDoor" parent="."]
+target_scene_path = "res://scenes/world/BrindleMineTown.tscn"
+spawn_id = "from_item_shop"

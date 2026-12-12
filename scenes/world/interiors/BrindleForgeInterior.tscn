@@ -1,0 +1,87 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/HouseInterior.tscn" id="1_houseinterior"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Furnace.tscn" id="2_furnace"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Anvil.tscn" id="3_anvil"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/OrePile.tscn" id="4_orepile"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Barrel.tscn" id="5_barrel"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Crate.tscn" id="6_crate"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/ArmorStand.tscn" id="7_armorstand"]
+[ext_resource type="PackedScene" path="res://scenes/world/NPC.tscn" id="8_npc"]
+[ext_resource type="Script" path="res://scripts/world/StoryTrigger.gd" id="9_storytrigger"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1"]
+size = Vector3(8.8, 2, 1)
+
+[node name="BrindleForgeInterior" instance=ExtResource("1_houseinterior")]
+map_id = "brindle_forge"
+
+[node name="Furnace" parent="Props" instance=ExtResource("2_furnace")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 0, -2.2)
+
+[node name="Anvil" parent="Props" instance=ExtResource("3_anvil")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -1.5)
+
+[node name="OrePile" parent="Props" instance=ExtResource("4_orepile")]
+transform = Transform3D(0.766, 0, 0.6428, 0, 1, 0, -0.6428, 0, 0.766, 3.7, 0, 1.8)
+
+[node name="Barrel" parent="Props" instance=ExtResource("5_barrel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 0, -2.5)
+
+[node name="Crate" parent="Props" instance=ExtResource("6_crate")]
+transform = Transform3D(0.9781, 0, 0.2079, 0, 1, 0, -0.2079, 0, 0.9781, -4, 0, 1.9)
+
+[node name="ArmorStand" parent="Props" instance=ExtResource("7_armorstand")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9, 0, -2.5)
+
+[node name="ExitDoor" parent="."]
+target_scene_path = "res://scenes/world/BrindleMineTown.tscn"
+spawn_id = "from_forge"
+
+[node name="Actors" type="Node3D" parent="."]
+
+[node name="Story" type="Node3D" parent="."]
+
+[node name="Light" type="OmniLight3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 1, -1.2)
+light_color = Color(1, 0.4784, 0.1725, 1)
+light_energy = 3
+omni_range = 6
+
+[node name="Darian" parent="Actors" instance=ExtResource("8_npc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 0, -1.4)
+npc_id = "char_07"
+blocked_by_flag = "darian_joined"
+
+[node name="ForgeCaptain" parent="Actors" instance=ExtResource("8_npc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, -0.9)
+npc_id = "enemy_zepharion_captain"
+facing = 6
+blocked_by_flag = "darian_joined"
+
+[node name="ForgeSoldier" parent="Actors" instance=ExtResource("8_npc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8, 0, -0.2)
+npc_id = "enemy_imperial_soldier"
+blocked_by_flag = "darian_joined"
+
+[node name="ForgeSoldier2" parent="Actors" instance=ExtResource("8_npc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -0.2)
+npc_id = "enemy_imperial_soldier"
+blocked_by_flag = "darian_joined"
+
+[node name="DarianForge" parent="Actors" instance=ExtResource("8_npc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 0, -1.4)
+npc_id = "char_07"
+dialogue_ids = Array[String](["field_brindle_darian_last", "field_brindle_darian_forge"])
+required_flag = "darian_joined"
+
+[node name="ForgeTrigger" type="Area3D" parent="Story"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.6)
+collision_layer = 0
+monitorable = false
+script = ExtResource("9_storytrigger")
+dialogue_id = "ev06_darian_brindle"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/ForgeTrigger"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_1")

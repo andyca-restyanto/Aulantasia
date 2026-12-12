@@ -10,6 +10,7 @@ const LID_OPEN_ANGLE: float = deg_to_rad(-110.0)
 const LID_OPEN_SECONDS: float = 0.35
 
 ## ID unik peti ini, biasanya sama dengan ID rumahnya. Jangan diubah setelah game dirilis.
+## Kosong = bangunan ini tidak punya peti.
 @export var chest_id: String = ""
 ## ID tabel di `loot.json`.
 @export var loot_table_id: String = "village_house"
@@ -57,7 +58,6 @@ func _is_opened() -> bool:
 
 func _roll_loot() -> void:
 	if chest_id.is_empty():
-		push_warning("RandomLootChest: '%s' belum punya chest_id, peti disembunyikan." % get_path())
 		return
 	var table: Dictionary = DataManager.get_entry("loot", loot_table_id)
 	var random: RandomNumberGenerator = RandomNumberGenerator.new()

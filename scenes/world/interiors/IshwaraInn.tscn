@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/InnInterior.tscn" id="1_inninterior"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Shelf.tscn" id="2_shelf"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Hearth.tscn" id="3_hearth"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Bed.tscn" id="4_bed"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Table.tscn" id="5_table"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Stool.tscn" id="6_stool"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Barrel.tscn" id="7_barrel"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Sack.tscn" id="8_sack"]
+
+[node name="IshwaraInn" instance=ExtResource("1_inninterior")]
+map_id = "ishwara_inn"
+
+[node name="Innkeeper" parent="."]
+town_id = "ishwara"
+
+[node name="Shelf" parent="Props" instance=ExtResource("2_shelf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 0, -2.7)
+
+[node name="Hearth" parent="Props" instance=ExtResource("3_hearth")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0, -2.6)
+
+[node name="Bed" parent="Props" instance=ExtResource("4_bed")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 0, 0.5)
+
+[node name="Bed2" parent="Props" instance=ExtResource("4_bed")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 0, 0.5)
+
+[node name="Table" parent="Props" instance=ExtResource("5_table")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 0, 1.4)
+
+[node name="Stool" parent="Props" instance=ExtResource("6_stool")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1, 0, 1.4)
+
+[node name="Barrel" parent="Props" instance=ExtResource("7_barrel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -2.5)
+
+[node name="Sack" parent="Props" instance=ExtResource("8_sack")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 0.1)
+
+[node name="ResidentSpawn" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0, -1.1)
+
+[node name="LootChest" parent="."]
+chest_id = "ishwara_inn"
+
+[node name="ExitDoor" parent="."]
+target_scene_path = "res://scenes/world/IshwaraPeaceful.tscn"
+spawn_id = "from_inn"
