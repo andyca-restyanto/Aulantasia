@@ -5,34 +5,29 @@ extends CharacterBody3D
 ## Statistik gerak dan data sprite dibaca dari `data/json/characters.json` lewat DataManager
 ## saat `setup()` dipanggil oleh scene map. Sebelum itu physics dimatikan.
 
-enum Facing { DOWN, DOWN_LEFT, LEFT, UP_LEFT, UP, UP_RIGHT, RIGHT, DOWN_RIGHT }
-
-## Jumlah baris arah di spritesheet field; urutan baris mengikuti enum Facing.
-const DIRECTION_ROWS: int = 8
-## Skala dunia: 1 unit 3D = 128 px sprite (satu frame standar).
-const SPRITE_PIXEL_SIZE: float = 1.0 / 128.0
 const OCTANT_ANGLE: float = TAU / 8.0
 ## Oktan sudut layar (0 = kanan, berputar searah jarum jam karena sumbu Y layar ke bawah) -> Facing.
-const OCTANT_TO_FACING: Array[Facing] = [
-	Facing.RIGHT, Facing.DOWN_RIGHT, Facing.DOWN, Facing.DOWN_LEFT,
-	Facing.LEFT, Facing.UP_LEFT, Facing.UP, Facing.UP_RIGHT,
+const OCTANT_TO_FACING: Array[CharacterSprite3D.Facing] = [
+	CharacterSprite3D.Facing.RIGHT, CharacterSprite3D.Facing.DOWN_RIGHT,
+	CharacterSprite3D.Facing.DOWN, CharacterSprite3D.Facing.DOWN_LEFT,
+	CharacterSprite3D.Facing.LEFT, CharacterSprite3D.Facing.UP_LEFT,
+	CharacterSprite3D.Facing.UP, CharacterSprite3D.Facing.UP_RIGHT,
 ]
 
 var character_id: String = ""
-var facing: Facing = Facing.DOWN
+var facing: CharacterSprite3D.Facing = CharacterSprite3D.Facing.DOWN
 
 var _walk_speed: float = 0.0
 var _run_multiplier: float = 1.0
-var _walk_frames: int = 1
-var _anim_fps: float = 0.0
-var _anim_time: float = 0.0
 var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity", 9.8)
 
-@onready var _sprite: Sprite3D = %Sprite
+@onready var _sprite: CharacterSprite3D = %Sprite
 
 
 func _ready() -> void:
 	set_physics_process(false)
+	EventBus.dialogue_started.connect(_on_event_bus_dialogue_started)
+	EventBus.dialogue_finished.connect(_on_event_bus_dialogue_finished)
 
 
 func _physics_process(delta: float) -> void:
@@ -56,9 +51,11 @@ func _physics_process(delta: float) -> void:
 		velocity.y -= _gravity * delta
 	move_and_slide()
 
-	_update_animation(delta * speed_scale, is_moving)
 	if is_moving:
+		_sprite.advance_walk(facing, delta * speed_scale)
 		EventBus.player_moved.emit(global_position)
+	else:
+		_sprite.show_idle(facing)
 
 
 ## Memuat data karakter dari DataManager lalu mengaktifkan kontrol.
@@ -68,39 +65,16 @@ func setup(new_character_id: String) -> void:
 	var movement: Dictionary = DataManager.read_dict(data, "field_movement")
 	_walk_speed = DataManager.read_float(movement, "walk_speed", 0.0)
 	_run_multiplier = DataManager.read_float(movement, "run_multiplier", 1.0)
-	var assets: Dictionary = DataManager.read_dict(data, "assets")
-	_apply_sprite(
-		DataManager.read_string(assets, "sprite_sheet", ""),
-		DataManager.read_dict(data, "field_sprite"))
-	_update_animation(0.0, false)
+	_sprite.setup(data)
+	_sprite.show_idle(facing)
 	set_physics_process(true)
 
 
-func _apply_sprite(sheet_path: String, sprite_data: Dictionary) -> void:
-	var frame_size: int = DataManager.read_int(sprite_data, "frame_size", 128)
-	_walk_frames = maxi(1, DataManager.read_int(sprite_data, "walk_frames", 1))
-	_anim_fps = DataManager.read_float(sprite_data, "anim_fps", 0.0)
-	var texture: Texture2D = TextureFallback.load_sprite_sheet(
-		sheet_path,
-		Vector2i(frame_size, frame_size),
-		_walk_frames,
-		DIRECTION_ROWS,
-		DataManager.read_color(sprite_data, "placeholder_color", Color.MAGENTA))
-
-	_sprite.frame = 0
-	_sprite.texture = texture
-	_sprite.hframes = _walk_frames
-	_sprite.vframes = DIRECTION_ROWS
-	_sprite.pixel_size = SPRITE_PIXEL_SIZE
-	# Sprite di-center; naikkan setengah tinggi frame agar kaki menapak di origin.
-	_sprite.position.y = frame_size * SPRITE_PIXEL_SIZE * 0.5
+func _on_event_bus_dialogue_started(_dialogue_id: String) -> void:
+	set_physics_process(false)
+	velocity = Vector3.ZERO
+	_sprite.show_idle(facing)
 
 
-func _update_animation(delta: float, is_moving: bool) -> void:
-	var column: int = 0
-	if is_moving and _walk_frames > 1:
-		_anim_time += delta * _anim_fps
-		column = int(_anim_time) % _walk_frames
-	else:
-		_anim_time = 0.0
-	_sprite.frame = int(facing) * _walk_frames + column
+func _on_event_bus_dialogue_finished(_dialogue_id: String) -> void:
+	set_physics_process(not character_id.is_empty())

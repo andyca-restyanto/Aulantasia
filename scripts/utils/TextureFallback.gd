@@ -9,6 +9,14 @@ extends RefCounted
 
 const _OUTLINE_DARKEN: float = 0.55
 const _PORTRAIT_BACKGROUND_DARKEN: float = 0.6
+## Warna latar placeholder potret agar pergantian emosi tetap terlihat tanpa gambar asli.
+const _EMOTION_COLORS: Dictionary[String, Color] = {
+	"neutral": Color(0.55, 0.6, 0.65),
+	"angry": Color(0.85, 0.2, 0.15),
+	"sad": Color(0.25, 0.4, 0.85),
+	"surprised": Color(0.7, 0.35, 0.85),
+	"happy": Color(0.95, 0.75, 0.2),
+}
 
 
 ## Memuat Texture2D dari path, atau `null` jika path kosong/file belum ada.
@@ -34,13 +42,21 @@ static func load_sprite_sheet(
 	return create_placeholder_sheet(frame_size, columns, rows, color)
 
 
-## Memuat potret dialog; fallback ke placeholder bila belum ada.
-static func load_portrait(path: String, size: Vector2i, color: Color) -> Texture2D:
+## Memuat potret dialog `{prefix}_{emotion}.png`. Bila belum ada, mencoba `default_emotion`,
+## lalu placeholder dengan warna latar sesuai emosi.
+static func load_portrait(
+		prefix: String, emotion: String, default_emotion: String,
+		size: Vector2i, color: Color) -> Texture2D:
+	var path: String = "%s_%s.png" % [prefix, emotion]
 	var texture: Texture2D = load_texture(path)
 	if texture != null:
 		return texture
+	texture = load_texture("%s_%s.png" % [prefix, default_emotion])
+	if texture != null:
+		push_warning("TextureFallback: '%s' belum ada, memakai emosi '%s'." % [path, default_emotion])
+		return texture
 	push_warning("TextureFallback: '%s' belum ada, memakai placeholder." % path)
-	return create_placeholder_portrait(size, color)
+	return create_placeholder_portrait(size, color, _EMOTION_COLORS.get(emotion, color))
 
 
 static func create_placeholder_sheet(
@@ -67,9 +83,10 @@ static func create_placeholder_sheet(
 	return ImageTexture.create_from_image(image)
 
 
-static func create_placeholder_portrait(size: Vector2i, color: Color) -> ImageTexture:
+static func create_placeholder_portrait(
+		size: Vector2i, color: Color, background: Color) -> ImageTexture:
 	var image: Image = Image.create_empty(size.x, size.y, false, Image.FORMAT_RGBA8)
-	image.fill(color.darkened(_PORTRAIT_BACKGROUND_DARKEN))
+	image.fill(background.darkened(_PORTRAIT_BACKGROUND_DARKEN))
 	var center: Vector2 = Vector2(size.x * 0.5, size.y * 0.45)
 	_fill_ellipse(image, Vector2(size.x * 0.5, size.y * 1.05), Vector2(size.x * 0.42, size.y * 0.4), color)
 	_fill_ellipse(image, center, Vector2(size.x * 0.24, size.y * 0.28), color.lightened(0.25))

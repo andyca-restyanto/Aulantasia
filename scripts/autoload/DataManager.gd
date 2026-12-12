@@ -59,6 +59,14 @@ func get_dialogue(dialogue_id: String) -> Dictionary:
 	return get_entry("dialogue", dialogue_id)
 
 
+func get_enemy(enemy_id: String) -> Dictionary:
+	return get_entry("enemies", enemy_id)
+
+
+func get_encounter(encounter_id: String) -> Dictionary:
+	return get_entry("encounters", encounter_id)
+
+
 ## Mengembalikan satu node percakapan, atau `{}` (dengan warning) jika tidak ada.
 func get_dialogue_node(dialogue_id: String, node_id: String) -> Dictionary:
 	for node: Variant in read_array(get_dialogue(dialogue_id), "nodes"):

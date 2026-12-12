@@ -1,0 +1,219 @@
+class_name DialogueBox
+extends CanvasLayer
+## Kotak dialog bercabang yang dibaca dari `data/json/dialogue.json` lewat DataManager.
+##
+## Dimulai dengan `EventBus.dialogue_requested.emit(dialogue_id)`. Potret mengikuti
+## `speaker_id`, `emotion`, dan `portrait_side` tiap node. `actions` sebuah node dijalankan
+## GameState saat pemain melewati node itu; perekrutan memancarkan `EventBus.character_recruited`.
+
+const PORTRAIT_SIZE: Vector2i = Vector2i(512, 512)
+const DEFAULT_EMOTION: String = "neutral"
+const ACTIVE_TINT: Color = Color.WHITE
+const INACTIVE_TINT: Color = Color(0.45, 0.45, 0.55)
+
+## 0 = teks langsung tampil penuh.
+@export_range(0.0, 200.0, 1.0) var characters_per_second: float = 45.0
+@export_range(0.0, 1.0, 0.05) var portrait_fade_seconds: float = 0.2
+## Dialog yang diputar saat scene ini dijalankan sendirian (F6), tanpa memeriksa kondisi pemicu.
+@export var preview_dialogue_id: String = ""
+
+var _dialogue_id: String = ""
+var _node: Dictionary = {}
+var _is_typing: bool = false
+var _text_tween: Tween
+var _portrait_tween: Tween
+
+@onready var _left_portrait: TextureRect = %LeftPortrait
+@onready var _right_portrait: TextureRect = %RightPortrait
+@onready var _name_label: Label = %NameLabel
+@onready var _text_label: Label = %TextLabel
+@onready var _continue_indicator: Control = %ContinueIndicator
+@onready var _choices: VBoxContainer = %Choices
+
+
+func _ready() -> void:
+	hide()
+	EventBus.dialogue_requested.connect(_on_event_bus_dialogue_requested)
+	if get_tree().current_scene == self and not preview_dialogue_id.is_empty():
+		start_dialogue(preview_dialogue_id)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not is_active():
+		return
+	var mouse_button: InputEventMouseButton = event as InputEventMouseButton
+	var is_click: bool = (
+		mouse_button != null
+		and mouse_button.pressed
+		and mouse_button.button_index == MOUSE_BUTTON_LEFT)
+	if is_click or event.is_action_pressed(&"ui_accept"):
+		get_viewport().set_input_as_handled()
+		advance()
+
+
+func is_active() -> bool:
+	return not _dialogue_id.is_empty()
+
+
+## Memulai dialog dari node pertamanya. Mengembalikan `false` jika tidak bisa dimulai.
+func start_dialogue(dialogue_id: String) -> bool:
+	if is_active():
+		push_warning("DialogueBox: dialog '%s' masih berjalan." % _dialogue_id)
+		return false
+	var nodes: Array = DataManager.read_array(DataManager.get_dialogue(dialogue_id), "nodes")
+	if nodes.is_empty() or not nodes[0] is Dictionary:
+		push_warning("DialogueBox: dialog '%s' tidak punya node." % dialogue_id)
+		return false
+
+	_dialogue_id = dialogue_id
+	_left_portrait.texture = null
+	_right_portrait.texture = null
+	show()
+	EventBus.dialogue_started.emit(dialogue_id)
+	_show_node(nodes[0])
+	return true
+
+
+## Menampilkan sisa teks bila masih mengetik; selain itu lanjut ke node berikutnya.
+## Tidak berpengaruh saat menunggu pemain memilih jawaban.
+func advance() -> void:
+	if not is_active():
+		return
+	if _is_typing:
+		_finish_typing()
+	elif not _has_choices():
+		_leave_node(DataManager.read_optional_string(_node, "next_node"))
+
+
+func _show_node(node: Dictionary) -> void:
+	_node = node
+	_clear_choices()
+	var speaker_id: String = DataManager.read_optional_string(node, "speaker_id")
+	var speaker: Dictionary = {}
+	if DataManager.has_entry("characters", speaker_id):
+		speaker = DataManager.get_character(speaker_id)
+
+	var speaker_name: String = DataManager.read_optional_string(node, "speaker_name")
+	if speaker_name.is_empty():
+		speaker_name = DataManager.read_optional_string(speaker, "name")
+	_name_label.text = speaker_name
+	_update_portraits(node, speaker)
+	_start_typing(DataManager.read_string(node, "text", ""))
+
+
+## Menjalankan aksi node saat ini, lalu pindah ke `next_node_id` (`""` = dialog selesai).
+func _leave_node(next_node_id: String) -> void:
+	GameState.apply_dialogue_actions(_node)
+	if next_node_id.is_empty():
+		_finish_dialogue()
+		return
+	var next_node: Dictionary = DataManager.get_dialogue_node(_dialogue_id, next_node_id)
+	if next_node.is_empty():
+		_finish_dialogue()
+	else:
+		_show_node(next_node)
+
+
+func _finish_dialogue() -> void:
+	var finished_id: String = _dialogue_id
+	_dialogue_id = ""
+	_node = {}
+	_clear_choices()
+	hide()
+	EventBus.dialogue_finished.emit(finished_id)
+
+
+# --- Teks ---
+
+func _start_typing(text: String) -> void:
+	_text_label.text = text
+	_continue_indicator.hide()
+	_is_typing = true
+	if characters_per_second <= 0.0 or text.is_empty():
+		_finish_typing()
+		return
+	_text_label.visible_ratio = 0.0
+	_text_tween = create_tween()
+	_text_tween.tween_property(
+		_text_label, "visible_ratio", 1.0, text.length() / characters_per_second)
+	_text_tween.finished.connect(_finish_typing)
+
+
+func _finish_typing() -> void:
+	if _text_tween != null:
+		_text_tween.kill()
+	_is_typing = false
+	_text_label.visible_ratio = 1.0
+	if _has_choices():
+		_show_choices()
+	else:
+		_continue_indicator.show()
+
+
+# --- Pilihan ---
+
+func _has_choices() -> bool:
+	return _node.has("choices") and not DataManager.read_array(_node, "choices").is_empty()
+
+
+func _show_choices() -> void:
+	var first_button: Button = null
+	for choice: Variant in DataManager.read_array(_node, "choices"):
+		if not choice is Dictionary:
+			push_warning("DialogueBox: pilihan di dialog '%s' harus berupa object." % _dialogue_id)
+			continue
+		var choice_data: Dictionary = choice
+		var button: Button = Button.new()
+		button.text = DataManager.read_string(choice_data, "label", "")
+		button.pressed.connect(
+			_leave_node.bind(DataManager.read_optional_string(choice_data, "next_node")),
+			CONNECT_ONE_SHOT)
+		_choices.add_child(button)
+		if first_button == null:
+			first_button = button
+	_choices.show()
+	if first_button != null:
+		first_button.grab_focus()
+
+
+func _clear_choices() -> void:
+	_choices.hide()
+	for button: Node in _choices.get_children():
+		button.queue_free()
+
+
+# --- Potret ---
+
+## Memasang potret pembicara di sisinya dan meredupkan sisi lawan bicara.
+func _update_portraits(node: Dictionary, speaker: Dictionary) -> void:
+	var is_right: bool = DataManager.read_optional_string(node, "portrait_side") == "right"
+	var active: TextureRect = _right_portrait if is_right else _left_portrait
+	var inactive: TextureRect = _left_portrait if is_right else _right_portrait
+	# Pembicara tanpa data karakter (mis. narator) tampil tanpa potret.
+	active.texture = null if speaker.is_empty() else _load_portrait(
+		speaker, DataManager.read_optional_string(node, "emotion"))
+
+	if _portrait_tween != null:
+		_portrait_tween.kill()
+	_portrait_tween = create_tween().set_parallel()
+	_portrait_tween.tween_property(active, "modulate", ACTIVE_TINT, portrait_fade_seconds)
+	_portrait_tween.tween_property(inactive, "modulate", INACTIVE_TINT, portrait_fade_seconds)
+
+
+func _load_portrait(speaker: Dictionary, emotion: String) -> Texture2D:
+	var assets: Dictionary = DataManager.read_dict(speaker, "assets")
+	var color: Color = Color.SLATE_GRAY
+	if speaker.has("field_sprite"):
+		color = DataManager.read_color(
+			DataManager.read_dict(speaker, "field_sprite"), "placeholder_color", color)
+	return TextureFallback.load_portrait(
+		DataManager.read_string(assets, "portrait_prefix", ""),
+		DEFAULT_EMOTION if emotion.is_empty() else emotion,
+		DEFAULT_EMOTION,
+		PORTRAIT_SIZE,
+		color)
+
+
+func _on_event_bus_dialogue_requested(dialogue_id: String) -> void:
+	if not is_active() and GameState.can_trigger_dialogue(dialogue_id):
+		start_dialogue(dialogue_id)

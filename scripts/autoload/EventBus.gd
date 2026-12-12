@@ -23,3 +23,43 @@ signal character_recruited(character_id: String)
 ## Dipancarkan saat susunan 6 slot party berubah.
 @warning_ignore("unused_signal")
 signal party_changed(party_slots: Array[String])
+
+## Minta DialogueBox memulai dialog (mis. dari NPC); diabaikan jika `trigger_condition` belum terpenuhi.
+@warning_ignore("unused_signal")
+signal dialogue_requested(dialogue_id: String)
+
+## Dipancarkan saat dialog mulai tampil; kontrol pemain dikunci sampai `dialogue_finished`.
+@warning_ignore("unused_signal")
+signal dialogue_started(dialogue_id: String)
+
+## Dipancarkan setelah dialog ditutup dan semua aksinya dijalankan.
+@warning_ignore("unused_signal")
+signal dialogue_finished(dialogue_id: String)
+
+## Dipancarkan setelah semua unit ditempatkan di BattleArena.
+@warning_ignore("unused_signal")
+signal battle_started(encounter_id: String)
+
+## Dipancarkan saat giliran sebuah unit dimulai (atau diulang bila perintahnya tidak valid).
+@warning_ignore("unused_signal")
+signal battle_turn_started(unit: BattleUnit)
+
+## Dipancarkan BattleHUD setelah pemain memilih perintah lengkap dengan targetnya.
+@warning_ignore("unused_signal")
+signal battle_command_selected(action: BattleAction)
+
+## Dipancarkan setelah efek sebuah aksi diterapkan.
+@warning_ignore("unused_signal")
+signal battle_action_resolved(action: BattleAction, results: Array[DamageCalculator.HitResult])
+
+## Dipancarkan saat HP atau spell charge sebuah unit berubah.
+@warning_ignore("unused_signal")
+signal battle_unit_changed(unit: BattleUnit)
+
+## Dipancarkan saat salah satu pihak habis.
+@warning_ignore("unused_signal")
+signal battle_finished(is_victory: bool)
+
+## Dipancarkan saat jumlah sebuah item di inventori berubah.
+@warning_ignore("unused_signal")
+signal item_count_changed(item_id: String, count: int)

@@ -1,5 +1,5 @@
 extends Node
-## State runtime permainan: flag cerita, roster karakter yang direkrut, dan formasi party.
+## State runtime permainan: flag cerita, roster karakter yang direkrut, formasi party, dan inventori.
 ##
 ## Data statis dibaca dari DataManager (harus terdaftar lebih dulu di autoload).
 ## Setiap perubahan diumumkan lewat EventBus.
@@ -9,6 +9,8 @@ const PARTY_SIZE: int = 6
 const FRONT_ROW_SIZE: int = 3
 const EMPTY_SLOT: String = ""
 const STARTING_LEVEL: int = 1
+## Spell dibagi menjadi level 1-4, masing-masing dengan jatah charge sendiri.
+const SPELL_LEVEL_COUNT: int = 4
 
 
 ## State satu karakter yang sudah direkrut; nilai awalnya dari `characters.json`.
@@ -19,11 +21,22 @@ class CharacterState extends RefCounted:
 	var weapon_level: int = 1
 	## Nama slot (`head`, `right_hand`, `left_hand`) -> ID rune, `""` jika kosong.
 	var equipped_runes: Dictionary[String, String] = {}
+	## Sisa spell charge; indeks 0 = spell level 1.
+	var spell_charges: Array[int] = []
 
+
+## Karakter yang sudah direkrut tetapi tidak ada di 6 slot party aktif, urut waktu perekrutan.
+## Hanya untuk dibaca: dihitung dari roster, jadi berubah sendiri setelah perekrutan
+## (`EventBus.character_recruited`) atau perubahan formasi (`EventBus.party_changed`).
+var reserve_party: Array[String]:
+	get:
+		return get_recruited_ids().filter(
+			func(id: String) -> bool: return not _party_slots.has(id))
 
 var _flags: Dictionary[String, bool] = {}
 var _roster: Dictionary[String, CharacterState] = {}
 var _party_slots: Array[String] = []
+var _item_counts: Dictionary[String, int] = {}
 
 
 func _ready() -> void:
@@ -34,6 +47,10 @@ func _ready() -> void:
 func start_new_game() -> void:
 	_flags.clear()
 	_roster.clear()
+	_item_counts.clear()
+	for item_id: String in DataManager.get_ids("items"):
+		_item_counts[item_id] = DataManager.read_int(
+			DataManager.get_entry("items", item_id), "starting_quantity", 0)
 	_party_slots.resize(PARTY_SIZE)
 	_party_slots.fill(EMPTY_SLOT)
 	EventBus.party_changed.emit(get_party_slots())
@@ -71,7 +88,8 @@ func get_character_state(character_id: String) -> CharacterState:
 	return _roster.get(character_id)
 
 
-## Menambahkan karakter ke roster dan ke slot party kosong pertama (bila ada).
+## Menambahkan karakter ke roster dan ke slot party kosong pertama. Bila 6 slot sudah penuh,
+## karakter masuk `reserve_party`.
 ## Mengembalikan `false` jika sudah direkrut, tidak dikenal, atau tidak bisa direkrut.
 func recruit_character(character_id: String) -> bool:
 	if is_recruited(character_id):
@@ -88,6 +106,61 @@ func recruit_character(character_id: String) -> bool:
 	var empty_slot: int = _party_slots.find(EMPTY_SLOT)
 	if empty_slot != -1:
 		set_party_slot(empty_slot, character_id)
+	return true
+
+
+## Charge maksimum per level spell: jumlah `max_charges` semua spell level itu
+## dari rune yang terpasang. Indeks 0 = spell level 1.
+func get_max_spell_charges(state: CharacterState) -> Array[int]:
+	var max_charges: Array[int] = []
+	max_charges.resize(SPELL_LEVEL_COUNT)
+	max_charges.fill(0)
+	for spell: Dictionary in get_equipped_spells(state):
+		max_charges[DataManager.read_int(spell, "spell_level", 1) - 1] += DataManager.read_int(
+			spell, "max_charges", 0)
+	return max_charges
+
+
+## Entri spell dari semua rune yang terpasang (spell dengan level di luar 1-4 diabaikan).
+func get_equipped_spells(state: CharacterState) -> Array[Dictionary]:
+	var spells: Array[Dictionary] = []
+	for rune_id: String in state.equipped_runes.values():
+		if rune_id.is_empty():
+			continue
+		for spell: Variant in DataManager.read_array(DataManager.get_rune(rune_id), "spells"):
+			var spell_data: Dictionary = spell if spell is Dictionary else {}
+			var level: int = DataManager.read_int(spell_data, "spell_level", 0)
+			if level < 1 or level > SPELL_LEVEL_COUNT:
+				push_warning("GameState: spell_level %d di rune '%s' tidak valid." % [level, rune_id])
+				continue
+			spells.append(spell_data)
+	return spells
+
+
+# --- Inventori ---
+
+func get_item_count(item_id: String) -> int:
+	return _item_counts.get(item_id, 0)
+
+
+## ID item yang jumlahnya lebih dari nol.
+func get_owned_item_ids() -> Array[String]:
+	return _item_counts.keys().filter(
+		func(item_id: String) -> bool: return _item_counts[item_id] > 0)
+
+
+func add_item(item_id: String, amount: int = 1) -> void:
+	if amount <= 0 or not DataManager.has_entry("items", item_id):
+		push_warning("GameState: tidak bisa menambah %d item '%s'." % [amount, item_id])
+		return
+	_set_item_count(item_id, get_item_count(item_id) + amount)
+
+
+## Mengurangi satu item. Mengembalikan `false` jika tidak punya.
+func remove_item(item_id: String) -> bool:
+	if get_item_count(item_id) <= 0:
+		return false
+	_set_item_count(item_id, get_item_count(item_id) - 1)
 	return true
 
 
@@ -113,7 +186,8 @@ func is_front_row(slot: int) -> bool:
 	return slot >= 0 and slot < FRONT_ROW_SIZE
 
 
-## Menempatkan karakter di sebuah slot. Jika ia sudah ada di slot lain, keduanya bertukar.
+## Menempatkan karakter di sebuah slot. Jika ia sudah ada di slot lain, keduanya bertukar;
+## jika ia dari `reserve_party`, penghuni lama slot itu menjadi cadangan.
 func set_party_slot(slot: int, character_id: String) -> bool:
 	if slot < 0 or slot >= PARTY_SIZE:
 		push_warning("GameState: slot party %d di luar 0-%d." % [slot, PARTY_SIZE - 1])
@@ -131,7 +205,7 @@ func set_party_slot(slot: int, character_id: String) -> bool:
 	return true
 
 
-## Mengosongkan slot party. Anggota terakhir tidak bisa dikeluarkan.
+## Memindahkan penghuni slot ke `reserve_party`. Anggota terakhir tidak bisa dikeluarkan.
 func clear_party_slot(slot: int) -> bool:
 	if slot < 0 or slot >= PARTY_SIZE or _party_slots[slot] == EMPTY_SLOT:
 		return false
@@ -179,6 +253,11 @@ func apply_dialogue_actions(node: Dictionary) -> void:
 			push_warning("GameState: aksi dialog harus berupa object.")
 
 
+func _set_item_count(item_id: String, count: int) -> void:
+	_item_counts[item_id] = count
+	EventBus.item_count_changed.emit(item_id, count)
+
+
 func _apply_action(action: Dictionary) -> void:
 	var type: String = DataManager.read_string(action, "type", "")
 	match type:
@@ -201,4 +280,5 @@ func _create_character_state(character_id: String, data: Dictionary) -> Characte
 	for slot_name: String in rune_slots:
 		state.equipped_runes[slot_name] = DataManager.read_optional_string(
 			DataManager.read_dict(rune_slots, slot_name), "equipped_rune_id")
+	state.spell_charges = get_max_spell_charges(state)
 	return state
