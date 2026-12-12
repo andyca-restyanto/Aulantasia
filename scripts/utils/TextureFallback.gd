@@ -1,0 +1,91 @@
+class_name TextureFallback
+extends RefCounted
+## Memuat tekstur dari `assets/`; bila file belum ada, membuat placeholder berwarna
+## agar game tetap bisa dijalankan tanpa null error.
+##
+## `PlaceholderTexture2D` bawaan Godot hanya menyimpan ukuran dan tidak menggambar warna,
+## sehingga placeholder di sini berupa `ImageTexture` yang digambar secara prosedural
+## dengan layout grid yang sama persis dengan spritesheet asli.
+
+const _OUTLINE_DARKEN: float = 0.55
+const _PORTRAIT_BACKGROUND_DARKEN: float = 0.6
+
+
+## Memuat Texture2D dari path, atau `null` jika path kosong/file belum ada.
+static func load_texture(path: String) -> Texture2D:
+	if path.is_empty() or not ResourceLoader.exists(path):
+		return null
+	return ResourceLoader.load(path) as Texture2D
+
+
+## Memuat spritesheet `columns` x `rows` frame; fallback ke placeholder bila belum ada.
+## Baris ke-i placeholder menghadap arah `Vector2.DOWN` diputar `i * TAU / rows`
+## (urutan: bawah, bawah-kiri, kiri, atas-kiri, atas, atas-kanan, kanan, bawah-kanan).
+static func load_sprite_sheet(
+		path: String, frame_size: Vector2i, columns: int, rows: int, color: Color) -> Texture2D:
+	var expected_size: Vector2i = Vector2i(frame_size.x * columns, frame_size.y * rows)
+	var texture: Texture2D = load_texture(path)
+	if texture != null:
+		if Vector2i(texture.get_size()) != expected_size:
+			push_warning("TextureFallback: ukuran %s adalah %s, seharusnya %s." % [
+				path, Vector2i(texture.get_size()), expected_size])
+		return texture
+	push_warning("TextureFallback: '%s' belum ada, memakai placeholder." % path)
+	return create_placeholder_sheet(frame_size, columns, rows, color)
+
+
+## Memuat potret dialog; fallback ke placeholder bila belum ada.
+static func load_portrait(path: String, size: Vector2i, color: Color) -> Texture2D:
+	var texture: Texture2D = load_texture(path)
+	if texture != null:
+		return texture
+	push_warning("TextureFallback: '%s' belum ada, memakai placeholder." % path)
+	return create_placeholder_portrait(size, color)
+
+
+static func create_placeholder_sheet(
+		frame_size: Vector2i, columns: int, rows: int, color: Color) -> ImageTexture:
+	var image: Image = Image.create_empty(
+		frame_size.x * columns, frame_size.y * rows, false, Image.FORMAT_RGBA8)
+	var outline: Color = color.darkened(_OUTLINE_DARKEN)
+	var unit: float = maxf(1.0, floorf(frame_size.y / 32.0))
+	var radii: Vector2 = Vector2(frame_size.x * 0.28, frame_size.y * 0.36)
+	for row: int in rows:
+		var facing_direction: Vector2 = Vector2.DOWN.rotated(row * TAU / rows)
+		for column: int in columns:
+			# Frame ganjil sedikit terangkat agar animasi jalan terlihat "memantul".
+			var bob: float = (column % 2) * unit * 2.0
+			var cell_origin: Vector2 = Vector2(column * frame_size.x, row * frame_size.y)
+			var center: Vector2 = cell_origin + Vector2(frame_size.x * 0.5, frame_size.y * 0.6 - bob)
+			_fill_ellipse(image, center, radii + Vector2(unit, unit), outline)
+			_fill_ellipse(image, center, radii, color)
+			# Penanda arah hadap: "mata" putih dengan pupil di sisi arah gerak.
+			var eye_center: Vector2 = center + facing_direction * radii * 0.55
+			_fill_ellipse(image, eye_center, Vector2(unit * 3.0, unit * 3.0), Color.WHITE)
+			_fill_ellipse(image, eye_center + facing_direction * unit * 1.5,
+				Vector2(unit * 1.5, unit * 1.5), outline)
+	return ImageTexture.create_from_image(image)
+
+
+static func create_placeholder_portrait(size: Vector2i, color: Color) -> ImageTexture:
+	var image: Image = Image.create_empty(size.x, size.y, false, Image.FORMAT_RGBA8)
+	image.fill(color.darkened(_PORTRAIT_BACKGROUND_DARKEN))
+	var center: Vector2 = Vector2(size.x * 0.5, size.y * 0.45)
+	_fill_ellipse(image, Vector2(size.x * 0.5, size.y * 1.05), Vector2(size.x * 0.42, size.y * 0.4), color)
+	_fill_ellipse(image, center, Vector2(size.x * 0.24, size.y * 0.28), color.lightened(0.25))
+	return ImageTexture.create_from_image(image)
+
+
+static func _fill_ellipse(image: Image, center: Vector2, radii: Vector2, color: Color) -> void:
+	if radii.x <= 0.0 or radii.y <= 0.0:
+		return
+	for y: int in range(floori(center.y - radii.y), ceili(center.y + radii.y) + 1):
+		var t: float = (y + 0.5 - center.y) / radii.y
+		if absf(t) > 1.0:
+			continue
+		var half_width: float = radii.x * sqrt(1.0 - t * t)
+		var left: int = roundi(center.x - half_width)
+		var right: int = roundi(center.x + half_width)
+		if right > left:
+			# fill_rect memotong otomatis ke batas image.
+			image.fill_rect(Rect2i(left, y, right - left, 1), color)

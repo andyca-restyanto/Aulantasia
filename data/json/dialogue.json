@@ -1,0 +1,61 @@
+{
+  "dialogues": {
+    "ch01_recruit_garrick": {
+      "trigger_condition": {
+        "required_flag": "ch01_port_arrived",
+        "not_recruited": "char_02"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "char_02",
+          "speaker_name": "Garrick",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Pasukan kekaisaran menyita seluruh pasokan bijih besi di pelabuhan ini! Aku tidak bisa menempa pedang satu pun.",
+          "next_node": "node_2"
+        },
+        {
+          "node_id": "node_2",
+          "speaker_id": "hero_01",
+          "speaker_name": "Kaelen",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Kami sedang membangun markas perlawanan di benteng tua. Bergabunglah dengan kami, Garrick.",
+          "choices": [
+            {
+              "label": "Kami butuh ahli senjata sepertimu di garis depan.",
+              "next_node": "accept_recruit"
+            },
+            {
+              "label": "Maaf, kami akan mencari jalan lain.",
+              "next_node": "decline_recruit"
+            }
+          ]
+        },
+        {
+          "node_id": "accept_recruit",
+          "speaker_id": "char_02",
+          "speaker_name": "Garrick",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Hahaha! Semangatmu mengingatkan aku pada komandan lamaku. Baiklah, pedang dan paluku milikmu sekarang!",
+          "actions": [
+            { "type": "recruit_character", "target_id": "char_02" },
+            { "type": "set_flag", "flag_name": "garrick_recruited", "value": true }
+          ],
+          "next_node": null
+        },
+        {
+          "node_id": "decline_recruit",
+          "speaker_id": "char_02",
+          "speaker_name": "Garrick",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "Begitu ya... Kabari aku jika pikiranmu berubah.",
+          "next_node": null
+        }
+      ]
+    }
+  }
+}
