@@ -1,126 +1,213 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/world/FieldBase.tscn" id="1_fieldbase"]
-[ext_resource type="Material" path="res://assets/textures/mat_cave.tres" id="2_mat_cave"]
-[ext_resource type="Material" path="res://assets/textures/mat_water.tres" id="3_mat_water"]
-[ext_resource type="Material" path="res://assets/textures/mat_planks.tres" id="4_mat_planks"]
-[ext_resource type="Material" path="res://assets/textures/mat_wood.tres" id="5_mat_wood"]
-[ext_resource type="PackedScene" path="res://scenes/world/props/BlackShip.tscn" id="6_blackship"]
-[ext_resource type="PackedScene" path="res://scenes/world/props/Crate.tscn" id="7_crate"]
-[ext_resource type="PackedScene" path="res://scenes/world/props/Barrel.tscn" id="8_barrel"]
-[ext_resource type="Material" path="res://assets/textures/mat_dirt.tres" id="9_mat_dirt"]
-[ext_resource type="PackedScene" path="res://scenes/world/props/CaveRock.tscn" id="10_caverock"]
-[ext_resource type="PackedScene" path="res://scenes/world/props/Crystal.tscn" id="11_crystal"]
-[ext_resource type="PackedScene" path="res://scenes/world/NPC.tscn" id="12_npc"]
-[ext_resource type="Script" path="res://scripts/world/StoryTrigger.gd" id="13_storytrigger"]
-[ext_resource type="Script" path="res://scripts/world/MapExit.gd" id="14_mapexit"]
-[ext_resource type="Script" path="res://scripts/world/EncounterManager.gd" id="15_encountermanager"]
+[ext_resource type="Script" path="res://scripts/world/HD2DWorldEnvironment.gd" id="2_hd2dworldenvironment"]
+[ext_resource type="Material" path="res://assets/textures/mat_planks.tres" id="3_mat_planks"]
+[ext_resource type="Material" path="res://assets/textures/mat_wood.tres" id="4_mat_wood"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/BlackShip.tscn" id="5_blackship"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Crate.tscn" id="6_crate"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Barrel.tscn" id="7_barrel"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/CaveRock.tscn" id="8_caverock"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Crystal.tscn" id="9_crystal"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/CaveCliff.tscn" id="10_cavecliff"]
+[ext_resource type="PackedScene" path="res://scenes/world/NPC.tscn" id="11_npc"]
+[ext_resource type="Script" path="res://scripts/world/StoryTrigger.gd" id="12_storytrigger"]
+[ext_resource type="Script" path="res://scripts/world/MapExit.gd" id="13_mapexit"]
+[ext_resource type="Script" path="res://scripts/world/EncounterManager.gd" id="14_encountermanager"]
+[ext_resource type="Material" path="res://assets/textures/mat_cave.tres" id="15_mat_cave"]
+[ext_resource type="Material" path="res://assets/textures/mat_water.tres" id="16_mat_water"]
+[ext_resource type="Material" path="res://assets/textures/mat_patch_dirt.tres" id="17_mat_patch_dirt"]
 
-[sub_resource type="Environment" id="Environment_1"]
-background_mode = 1
-background_color = Color(0.0431, 0.0627, 0.0941, 1)
-ambient_light_source = 2
-ambient_light_color = Color(0.3098, 0.4353, 0.5725, 1)
-ambient_light_energy = 0.6
-tonemap_mode = 2
-ssao_enabled = true
-glow_enabled = true
-glow_intensity = 1
-glow_bloom = 0.05
-volumetric_fog_enabled = true
-volumetric_fog_density = 0.03
-volumetric_fog_albedo = Color(0.3725, 0.5608, 0.6902, 1)
-adjustment_enabled = true
-adjustment_saturation = 1.1
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_2"]
-material = ExtResource("2_mat_cave")
-size = Vector2(110, 110)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_3"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_1"]
 size = Vector3(110, 1, 110)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_4"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_2"]
 size = Vector3(1, 4, 28)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_5"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_3"]
 size = Vector3(35, 4, 1)
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_6"]
-material = ExtResource("3_mat_water")
-size = Vector2(32.5, 29)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_7"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_4"]
 size = Vector3(32.5, 4, 29)
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_8"]
-material = ExtResource("3_mat_water")
-size = Vector2(32.5, 17)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_9"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_5"]
 size = Vector3(32.5, 4, 17)
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_10"]
-material = ExtResource("3_mat_water")
-size = Vector2(18, 4.2)
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_11"]
-material = ExtResource("3_mat_water")
-size = Vector2(10, 9)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_12"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_6"]
 size = Vector3(10, 4, 9)
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_13"]
-material = ExtResource("4_mat_planks")
-size = Vector2(12, 4)
+[sub_resource type="BoxMesh" id="BoxMesh_7"]
+material = ExtResource("3_mat_planks")
+size = Vector3(12, 0.16, 4)
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_14"]
-material = ExtResource("4_mat_planks")
-size = Vector2(3.4, 1.6)
+[sub_resource type="BoxMesh" id="BoxMesh_8"]
+material = ExtResource("4_mat_wood")
+size = Vector3(12, 0.16, 0.16)
 
-[sub_resource type="BoxMesh" id="BoxMesh_15"]
-material = ExtResource("5_mat_wood")
+[sub_resource type="BoxMesh" id="BoxMesh_9"]
+material = ExtResource("4_mat_wood")
+size = Vector3(11.7, 1, 3.7)
+
+[sub_resource type="BoxMesh" id="BoxMesh_10"]
+material = ExtResource("3_mat_planks")
+size = Vector3(3.4, 0.1, 1.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_11"]
+material = ExtResource("4_mat_wood")
+size = Vector3(3.4, 0.16, 0.16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_12"]
+material = ExtResource("4_mat_wood")
 size = Vector3(12, 0.35, 0.14)
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_16"]
-material = ExtResource("5_mat_wood")
+[sub_resource type="CylinderMesh" id="CylinderMesh_13"]
+material = ExtResource("4_mat_wood")
 top_radius = 0.14
 bottom_radius = 0.2
 height = 7
 radial_segments = 12
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_17"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_14"]
 size = Vector3(2.6, 4, 2.2)
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_18"]
-material = ExtResource("9_mat_dirt")
-size = Vector2(9, 3)
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_19"]
-material = ExtResource("9_mat_dirt")
-size = Vector2(3, 13)
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_20"]
-material = ExtResource("9_mat_dirt")
-size = Vector2(14, 3)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_21"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_15"]
 size = Vector3(1.6, 2, 4)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_22"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_16"]
 size = Vector3(1.4, 2, 4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_17"]
+material = ExtResource("15_mat_cave")
+size = Vector3(110, 0.22, 31)
+
+[sub_resource type="BoxMesh" id="BoxMesh_18"]
+material = ExtResource("15_mat_cave")
+size = Vector3(109.88, 1.62, 30.88)
+
+[sub_resource type="BoxMesh" id="BoxMesh_19"]
+material = ExtResource("15_mat_cave")
+size = Vector3(21, 0.22, 4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_20"]
+material = ExtResource("15_mat_cave")
+size = Vector3(20.88, 1.62, 3.88)
+
+[sub_resource type="BoxMesh" id="BoxMesh_21"]
+material = ExtResource("15_mat_cave")
+size = Vector3(10.5, 0.22, 4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_22"]
+material = ExtResource("15_mat_cave")
+size = Vector3(10.38, 1.62, 3.88)
+
+[sub_resource type="BoxMesh" id="BoxMesh_23"]
+material = ExtResource("15_mat_cave")
+size = Vector3(36, 0.22, 4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_24"]
+material = ExtResource("15_mat_cave")
+size = Vector3(35.88, 1.62, 3.88)
+
+[sub_resource type="BoxMesh" id="BoxMesh_25"]
+material = ExtResource("15_mat_cave")
+size = Vector3(110, 0.22, 29)
+
+[sub_resource type="BoxMesh" id="BoxMesh_26"]
+material = ExtResource("15_mat_cave")
+size = Vector3(109.88, 1.62, 28.88)
+
+[sub_resource type="BoxMesh" id="BoxMesh_27"]
+material = ExtResource("15_mat_cave")
+size = Vector3(21, 0.22, 17)
+
+[sub_resource type="BoxMesh" id="BoxMesh_28"]
+material = ExtResource("15_mat_cave")
+size = Vector3(20.88, 1.62, 16.88)
+
+[sub_resource type="BoxMesh" id="BoxMesh_29"]
+material = ExtResource("15_mat_cave")
+size = Vector3(56.5, 0.22, 12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_30"]
+material = ExtResource("15_mat_cave")
+size = Vector3(56.38, 1.62, 11.88)
+
+[sub_resource type="BoxMesh" id="BoxMesh_31"]
+material = ExtResource("15_mat_cave")
+size = Vector3(10.5, 0.22, 5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_32"]
+material = ExtResource("15_mat_cave")
+size = Vector3(10.38, 1.62, 4.88)
+
+[sub_resource type="BoxMesh" id="BoxMesh_33"]
+material = ExtResource("15_mat_cave")
+size = Vector3(36, 0.22, 5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_34"]
+material = ExtResource("15_mat_cave")
+size = Vector3(35.88, 1.62, 4.88)
+
+[sub_resource type="BoxMesh" id="BoxMesh_35"]
+material = ExtResource("15_mat_cave")
+size = Vector3(21, 0.22, 29)
+
+[sub_resource type="BoxMesh" id="BoxMesh_36"]
+material = ExtResource("15_mat_cave")
+size = Vector3(20.88, 1.62, 28.88)
+
+[sub_resource type="BoxMesh" id="BoxMesh_37"]
+material = ExtResource("15_mat_cave")
+size = Vector3(56.5, 0.22, 29)
+
+[sub_resource type="BoxMesh" id="BoxMesh_38"]
+material = ExtResource("15_mat_cave")
+size = Vector3(56.38, 1.62, 28.88)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_39"]
+material = ExtResource("16_mat_water")
+size = Vector2(32.62, 29.12)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_40"]
+material = ExtResource("16_mat_water")
+size = Vector2(32.62, 17.12)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_41"]
+material = ExtResource("16_mat_water")
+size = Vector2(32.62, 4.12)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_42"]
+material = ExtResource("16_mat_water")
+size = Vector2(10.12, 9.12)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_43"]
+material = ExtResource("17_mat_patch_dirt")
+size = Vector2(9, 3)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_44"]
+material = ExtResource("17_mat_patch_dirt")
+size = Vector2(3, 13)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_45"]
+material = ExtResource("17_mat_patch_dirt")
+size = Vector2(14, 3)
 
 [node name="SeaCavernPath" instance=ExtResource("1_fieldbase")]
 map_id = "sea_cavern_path"
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
-environment = SubResource("Environment_1")
+script = ExtResource("2_hd2dworldenvironment")
+background_color = Color(0.0392, 0.0549, 0.0784, 1)
+ambient_color = Color(0.5569, 0.6275, 0.698, 1)
+ambient_energy = 0.62
+fog_color = Color(0.4863, 0.5961, 0.6745, 1)
+fog_density = 0.016
+glow_intensity = 0.75
 
 [node name="Sun" type="DirectionalLight3D" parent="."]
 transform = Transform3D(0.866, 0.4531, -0.2113, 0, 0.4226, 0.9063, 0.5, -0.7849, 0.366, 0, 12, 0)
-light_color = Color(0.5255, 0.6588, 0.8471, 1)
-light_energy = 0.4
+light_color = Color(0.7059, 0.7843, 0.8706, 1)
+light_energy = 0.6
 shadow_enabled = true
 shadow_blur = 1.5
 directional_shadow_mode = 2
@@ -128,13 +215,9 @@ directional_shadow_max_distance = 60.0
 
 [node name="Ground" type="StaticBody3D" parent="."]
 
-[node name="Mesh" type="MeshInstance3D" parent="Ground"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-mesh = SubResource("PlaneMesh_2")
-
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
-shape = SubResource("BoxShape3D_3")
+shape = SubResource("BoxShape3D_1")
 
 [node name="Props" type="Node3D" parent="."]
 
@@ -146,237 +229,187 @@ shape = SubResource("BoxShape3D_3")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Walls"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.5, 2, -1)
-shape = SubResource("BoxShape3D_4")
+shape = SubResource("BoxShape3D_2")
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="Walls"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.5, 2, -1)
-shape = SubResource("BoxShape3D_4")
+shape = SubResource("BoxShape3D_2")
 
 [node name="CollisionShape3D3" type="CollisionShape3D" parent="Walls"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 2, -14.5)
-shape = SubResource("BoxShape3D_5")
+shape = SubResource("BoxShape3D_3")
 
 [node name="CollisionShape3D4" type="CollisionShape3D" parent="Walls"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 2, 12.5)
-shape = SubResource("BoxShape3D_5")
-
-[node name="SeaNorthWest" type="MeshInstance3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.75, 0.02, -9.5)
-mesh = SubResource("PlaneMesh_6")
-cast_shadow = 0
+shape = SubResource("BoxShape3D_3")
 
 [node name="CollisionShape3D5" type="CollisionShape3D" parent="Walls"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.75, 2, -9.5)
-shape = SubResource("BoxShape3D_7")
-
-[node name="SeaSouthWest" type="MeshInstance3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.75, 0.02, 17.5)
-mesh = SubResource("PlaneMesh_8")
-cast_shadow = 0
+shape = SubResource("BoxShape3D_4")
 
 [node name="CollisionShape3D6" type="CollisionShape3D" parent="Walls"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.75, 2, 17.5)
-shape = SubResource("BoxShape3D_9")
-
-[node name="SeaWest" type="MeshInstance3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0.016, 7)
-mesh = SubResource("PlaneMesh_10")
-cast_shadow = 0
-
-[node name="Pool" type="MeshInstance3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0.02, 9.5)
-mesh = SubResource("PlaneMesh_11")
-cast_shadow = 0
+shape = SubResource("BoxShape3D_5")
 
 [node name="CollisionShape3D7" type="CollisionShape3D" parent="Walls"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 2, 9.5)
-shape = SubResource("BoxShape3D_12")
+shape = SubResource("BoxShape3D_6")
 
 [node name="Deck" type="MeshInstance3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, 0.04, 7)
-mesh = SubResource("PlaneMesh_13")
-cast_shadow = 0
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, -0.04, 7)
+mesh = SubResource("BoxMesh_7")
+
+[node name="DeckBeam" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, -0.2, 5.15)
+mesh = SubResource("BoxMesh_8")
+
+[node name="DeckBeam2" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, -0.2, 8.85)
+mesh = SubResource("BoxMesh_8")
+
+[node name="DeckHull" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, -0.6, 7)
+mesh = SubResource("BoxMesh_9")
 
 [node name="Gangplank" type="MeshInstance3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0.035, 7)
-mesh = SubResource("PlaneMesh_14")
-cast_shadow = 0
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, -0.005, 7)
+mesh = SubResource("BoxMesh_10")
+
+[node name="GangplankBeam" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, -0.135, 6.35)
+mesh = SubResource("BoxMesh_11")
+
+[node name="GangplankBeam2" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, -0.135, 7.65)
+mesh = SubResource("BoxMesh_11")
 
 [node name="DeckRail" type="MeshInstance3D" parent="Props"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, 0.3, 5)
-mesh = SubResource("BoxMesh_15")
+mesh = SubResource("BoxMesh_12")
 
 [node name="DeckRail2" type="MeshInstance3D" parent="Props"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, 0.3, 9)
-mesh = SubResource("BoxMesh_15")
+mesh = SubResource("BoxMesh_12")
 
 [node name="Mast" type="MeshInstance3D" parent="Props"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.6, 3.5, 6)
-mesh = SubResource("CylinderMesh_16")
+mesh = SubResource("CylinderMesh_13")
 
 [node name="CollisionShape3D8" type="CollisionShape3D" parent="Walls"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3, 2, 5.1)
-shape = SubResource("BoxShape3D_17")
+shape = SubResource("BoxShape3D_14")
 
 [node name="CollisionShape3D9" type="CollisionShape3D" parent="Walls"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3, 2, 8.9)
-shape = SubResource("BoxShape3D_17")
+shape = SubResource("BoxShape3D_14")
 
-[node name="BlackShip" parent="Props" instance=ExtResource("6_blackship")]
+[node name="BlackShip" parent="Props" instance=ExtResource("5_blackship")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 0.6)
 
-[node name="Crate" parent="Props" instance=ExtResource("7_crate")]
+[node name="Crate" parent="Props" instance=ExtResource("6_crate")]
 transform = Transform3D(0.9848, 0, 0.1736, 0, 1, 0, -0.1736, 0, 0.9848, -13.8, 0, 8.4)
 
-[node name="Barrel" parent="Props" instance=ExtResource("8_barrel")]
+[node name="Barrel" parent="Props" instance=ExtResource("7_barrel")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.9, 0, 8.5)
 
-[node name="CaveTrail" type="MeshInstance3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.01, 7)
-mesh = SubResource("PlaneMesh_18")
-cast_shadow = 0
-
-[node name="CaveTrailNorth" type="MeshInstance3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.012, 0)
-mesh = SubResource("PlaneMesh_19")
-cast_shadow = 0
-
-[node name="CaveTrailEast" type="MeshInstance3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.5, 0.013, -6.5)
-mesh = SubResource("PlaneMesh_20")
-cast_shadow = 0
-
-[node name="CaveRock" parent="Props" instance=ExtResource("10_caverock")]
+[node name="CaveRock" parent="Props" instance=ExtResource("8_caverock")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1)
 
-[node name="CaveRock2" parent="Props" instance=ExtResource("10_caverock")]
+[node name="CaveRock2" parent="Props" instance=ExtResource("8_caverock")]
 transform = Transform3D(0.3762, 0, 1.0337, 0, 1.1, 0, -1.0337, 0, 0.3762, 1.2, 0, -3.2)
 
-[node name="CaveRock3" parent="Props" instance=ExtResource("10_caverock")]
+[node name="CaveRock3" parent="Props" instance=ExtResource("8_caverock")]
 transform = Transform3D(1.0392, 0, 0.6, 0, 1.2, 0, -0.6, 0, 1.0392, 2, 0, -8)
 
-[node name="CaveRock4" parent="Props" instance=ExtResource("10_caverock")]
+[node name="CaveRock4" parent="Props" instance=ExtResource("8_caverock")]
 transform = Transform3D(1.2803, 0, 0.2257, 0, 1.3, 0, -0.2257, 0, 1.2803, 6, 0, -11.5)
 
-[node name="CaveRock5" parent="Props" instance=ExtResource("10_caverock")]
+[node name="CaveRock5" parent="Props" instance=ExtResource("8_caverock")]
 transform = Transform3D(0.2084, 0, 1.1818, 0, 1.2, 0, -1.1818, 0, 0.2084, 11, 0, -11.8)
 
-[node name="CaveRock6" parent="Props" instance=ExtResource("10_caverock")]
+[node name="CaveRock6" parent="Props" instance=ExtResource("8_caverock")]
 transform = Transform3D(1.1276, 0, 0.4104, 0, 1.2, 0, -0.4104, 0, 1.1276, 16, 0, -11.5)
 
-[node name="CaveRock7" parent="Props" instance=ExtResource("10_caverock")]
+[node name="CaveRock7" parent="Props" instance=ExtResource("8_caverock")]
 transform = Transform3D(0.7071, 0, 0.8427, 0, 1.1, 0, -0.8427, 0, 0.7071, 10.5, 0, -1.4)
 
-[node name="CaveRock8" parent="Props" instance=ExtResource("10_caverock")]
+[node name="CaveRock8" parent="Props" instance=ExtResource("8_caverock")]
 transform = Transform3D(1.0833, 0, 0.191, 0, 1.1, 0, -0.191, 0, 1.0833, 14.5, 0, -1.8)
 
-[node name="CaveRock9" parent="Props" instance=ExtResource("10_caverock")]
+[node name="CaveRock9" parent="Props" instance=ExtResource("8_caverock")]
 transform = Transform3D(0.55, 0, 0.9526, 0, 1.1, 0, -0.9526, 0, 0.55, 18.8, 0, -2)
 
-[node name="CaveRock10" parent="Props" instance=ExtResource("10_caverock")]
+[node name="CaveRock10" parent="Props" instance=ExtResource("8_caverock")]
 transform = Transform3D(0.8427, 0, 0.7071, 0, 1.1, 0, -0.7071, 0, 0.8427, 1.5, 0, 11.6)
 
-[node name="CaveRock11" parent="Props" instance=ExtResource("10_caverock")]
+[node name="CaveRock11" parent="Props" instance=ExtResource("8_caverock")]
 transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 6, 0, 12)
 
-[node name="CaveRock12" parent="Props" instance=ExtResource("10_caverock")]
+[node name="CaveRock12" parent="Props" instance=ExtResource("8_caverock")]
 transform = Transform3D(1.1591, 0, 0.3106, 0, 1.2, 0, -0.3106, 0, 1.1591, 20.5, 0, 3)
 
-[node name="CaveRock13" parent="Props" instance=ExtResource("10_caverock")]
+[node name="CaveRock13" parent="Props" instance=ExtResource("8_caverock")]
 transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 0.6, 0, -12)
 
-[node name="Crystal" parent="Props" instance=ExtResource("11_crystal")]
+[node name="Crystal" parent="Props" instance=ExtResource("9_crystal")]
 transform = Transform3D(-0.6157, 0, 0.788, 0, 1, 0, -0.788, 0, -0.6157, 3.2, 0, 3.6)
 
-[node name="Light" type="OmniLight3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 1.2, 4)
-light_color = Color(0.4118, 0.7843, 1, 1)
-light_energy = 1.8
-omni_range = 5
-
-[node name="Crystal2" parent="Props" instance=ExtResource("11_crystal")]
+[node name="Crystal2" parent="Props" instance=ExtResource("9_crystal")]
 transform = Transform3D(0.9613, 0, -0.2756, 0, 1, 0, 0.2756, 0, 0.9613, 8.6, 0, 2.6)
 
-[node name="Light2" type="OmniLight3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.6, 1.2, 3)
-light_color = Color(0.4118, 0.7843, 1, 1)
-light_energy = 1.8
-omni_range = 5
-
-[node name="Crystal3" parent="Props" instance=ExtResource("11_crystal")]
+[node name="Crystal3" parent="Props" instance=ExtResource("9_crystal")]
 transform = Transform3D(-0.809, 0, 0.5878, 0, 1, 0, -0.5878, 0, -0.809, 3.6, 0, -5.6)
 
-[node name="Light3" type="OmniLight3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 1.2, -5.2)
-light_color = Color(0.4118, 0.7843, 1, 1)
-light_energy = 1.8
-omni_range = 5
-
-[node name="Crystal4" parent="Props" instance=ExtResource("11_crystal")]
+[node name="Crystal4" parent="Props" instance=ExtResource("9_crystal")]
 transform = Transform3D(0.848, 0, 0.5299, 0, 1, 0, -0.5299, 0, 0.848, 9.8, 0, -9)
 
-[node name="Light4" type="OmniLight3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.8, 1.2, -8.6)
-light_color = Color(0.4118, 0.7843, 1, 1)
-light_energy = 1.8
-omni_range = 5
-
-[node name="Crystal5" parent="Props" instance=ExtResource("11_crystal")]
+[node name="Crystal5" parent="Props" instance=ExtResource("9_crystal")]
 transform = Transform3D(-0.7193, 0, -0.6947, 0, 1, 0, 0.6947, 0, -0.7193, 14.6, 0, -4.4)
 
-[node name="Light5" type="OmniLight3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.6, 1.2, -4)
-light_color = Color(0.4118, 0.7843, 1, 1)
-light_energy = 1.8
-omni_range = 5
-
-[node name="Crystal6" parent="Props" instance=ExtResource("11_crystal")]
+[node name="Crystal6" parent="Props" instance=ExtResource("9_crystal")]
 transform = Transform3D(0.6691, 0, -0.7431, 0, 1, 0, 0.7431, 0, 0.6691, 7.8, 0, 9.6)
 
-[node name="Light6" type="OmniLight3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.8, 1.2, 10)
-light_color = Color(0.4118, 0.7843, 1, 1)
-light_energy = 1.8
-omni_range = 5
-
-[node name="Crystal7" parent="Props" instance=ExtResource("11_crystal")]
+[node name="Crystal7" parent="Props" instance=ExtResource("9_crystal")]
 transform = Transform3D(0.9613, 0, -0.2756, 0, 1, 0, 0.2756, 0, 0.9613, 17.6, 0, -9.2)
 
-[node name="Light7" type="OmniLight3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.6, 1.2, -8.8)
-light_color = Color(0.4118, 0.7843, 1, 1)
-light_energy = 1.8
-omni_range = 5
+[node name="CaveCliff" parent="Props" instance=ExtResource("10_cavecliff")]
+transform = Transform3D(1.15, 0, 0, 0, 1.15, 0, 0, 0, 1.15, -1, 0, -14.5)
 
-[node name="Light8" type="OmniLight3D" parent="Props"]
+[node name="CaveCliff2" parent="Props" instance=ExtResource("10_cavecliff")]
+transform = Transform3D(1.15, 0, 0, 0, 1.15, 0, 0, 0, 1.15, 7, 0, -16)
+
+[node name="CaveCliff3" parent="Props" instance=ExtResource("10_cavecliff")]
+transform = Transform3D(1.15, 0, 0, 0, 1.15, 0, 0, 0, 1.15, 15, 0, -16)
+
+[node name="Light" type="OmniLight3D" parent="Props"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 2, 5.4)
 light_color = Color(1, 0.7216, 0.4392, 1)
 light_energy = 1.6
 omni_range = 6
 
-[node name="Light9" type="OmniLight3D" parent="Props"]
+[node name="Light2" type="OmniLight3D" parent="Props"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 2, 5.4)
 light_color = Color(1, 0.7216, 0.4392, 1)
 light_energy = 1.6
 omni_range = 6
 
-[node name="Light10" type="OmniLight3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 3, 3)
-light_color = Color(0.6039, 0.3608, 1, 1)
-light_energy = 2.6
+[node name="Light3" type="OmniLight3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 3, 3.4)
+light_color = Color(0.7059, 0.549, 1, 1)
+light_energy = 2.4
 omni_range = 7
 
-[node name="Malakor" parent="Actors" instance=ExtResource("12_npc")]
+[node name="Malakor" parent="Actors" instance=ExtResource("11_npc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 1.3, 1.9)
 npc_id = "enemy_inquisitor_malakor"
 blocked_by_flag = "brindle_path_cleared"
 
-[node name="ShipSoldier" parent="Actors" instance=ExtResource("12_npc")]
+[node name="ShipSoldier" parent="Actors" instance=ExtResource("11_npc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.2, 1.3, 1.9)
 npc_id = "enemy_imperial_soldier"
 blocked_by_flag = "brindle_path_cleared"
 
-[node name="ShipSoldier2" parent="Actors" instance=ExtResource("12_npc")]
+[node name="ShipSoldier2" parent="Actors" instance=ExtResource("11_npc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 1.3, 1.9)
 npc_id = "enemy_imperial_soldier"
 blocked_by_flag = "brindle_path_cleared"
@@ -385,28 +418,28 @@ blocked_by_flag = "brindle_path_cleared"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 0, 7)
 collision_layer = 0
 monitorable = false
-script = ExtResource("13_storytrigger")
+script = ExtResource("12_storytrigger")
 dialogue_id = "ev05b_rune_awakening"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Story/AwakeningTrigger"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-shape = SubResource("BoxShape3D_21")
+shape = SubResource("BoxShape3D_15")
 
 [node name="BrindleExit" type="Area3D" parent="Story"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.6, 0, -6.5)
 collision_layer = 0
 monitorable = false
-script = ExtResource("14_mapexit")
+script = ExtResource("13_mapexit")
 target_scene_path = "res://scenes/world/BrindleMineTown.tscn"
 required_flag = "brindle_path_cleared"
 locked_notice_key = "cavern_exit_locked"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Story/BrindleExit"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-shape = SubResource("BoxShape3D_22")
+shape = SubResource("BoxShape3D_16")
 
 [node name="EncounterManager" type="Node" parent="."]
-script = ExtResource("15_encountermanager")
+script = ExtResource("14_encountermanager")
 
 [node name="NightLight" type="OmniLight3D" parent="Player"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 2)
@@ -414,3 +447,148 @@ light_color = Color(0.8118, 0.8941, 1, 1)
 light_energy = 1.3
 omni_range = 6
 light_specular = 0.0
+
+[node name="Surface" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.11, -39.5)
+mesh = SubResource("BoxMesh_17")
+
+[node name="Bank" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.01, -39.5)
+mesh = SubResource("BoxMesh_18")
+cast_shadow = 0
+
+[node name="Surface2" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.5, -0.11, 7)
+mesh = SubResource("BoxMesh_19")
+
+[node name="Bank2" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.5, -1.01, 7)
+mesh = SubResource("BoxMesh_20")
+cast_shadow = 0
+
+[node name="Surface3" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.75, -0.11, 7)
+mesh = SubResource("BoxMesh_21")
+
+[node name="Bank3" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.75, -1.01, 7)
+mesh = SubResource("BoxMesh_22")
+cast_shadow = 0
+
+[node name="Surface4" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37, -0.11, 7)
+mesh = SubResource("BoxMesh_23")
+
+[node name="Bank4" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37, -1.01, 7)
+mesh = SubResource("BoxMesh_24")
+cast_shadow = 0
+
+[node name="Surface5" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.11, 40.5)
+mesh = SubResource("BoxMesh_25")
+
+[node name="Bank5" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.01, 40.5)
+mesh = SubResource("BoxMesh_26")
+cast_shadow = 0
+
+[node name="Surface6" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.5, -0.11, 17.5)
+mesh = SubResource("BoxMesh_27")
+
+[node name="Bank6" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.5, -1.01, 17.5)
+mesh = SubResource("BoxMesh_28")
+cast_shadow = 0
+
+[node name="Surface7" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.75, -0.11, 20)
+mesh = SubResource("BoxMesh_29")
+
+[node name="Bank7" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.75, -1.01, 20)
+mesh = SubResource("BoxMesh_30")
+cast_shadow = 0
+
+[node name="Surface8" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.75, -0.11, 11.5)
+mesh = SubResource("BoxMesh_31")
+
+[node name="Bank8" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.75, -1.01, 11.5)
+mesh = SubResource("BoxMesh_32")
+cast_shadow = 0
+
+[node name="Surface9" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37, -0.11, 11.5)
+mesh = SubResource("BoxMesh_33")
+
+[node name="Bank9" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37, -1.01, 11.5)
+mesh = SubResource("BoxMesh_34")
+cast_shadow = 0
+
+[node name="Surface10" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.5, -0.11, -9.5)
+mesh = SubResource("BoxMesh_35")
+
+[node name="Bank10" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.5, -1.01, -9.5)
+mesh = SubResource("BoxMesh_36")
+cast_shadow = 0
+
+[node name="Surface11" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.75, -0.11, -9.5)
+mesh = SubResource("BoxMesh_37")
+
+[node name="Bank11" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.75, -1.01, -9.5)
+mesh = SubResource("BoxMesh_38")
+cast_shadow = 0
+
+[node name="SeaNorthWest" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.75, -0.42, -9.5)
+mesh = SubResource("PlaneMesh_39")
+cast_shadow = 0
+instance_shader_parameters/half_size = Vector2(16.25, 14.5)
+instance_shader_parameters/shore_sides = Vector4(1, 1, 1, 0)
+
+[node name="SeaSouthWest" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.75, -0.424, 17.5)
+mesh = SubResource("PlaneMesh_40")
+cast_shadow = 0
+instance_shader_parameters/half_size = Vector2(16.25, 8.5)
+instance_shader_parameters/shore_sides = Vector4(1, 1, 0, 1)
+
+[node name="SeaWest" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.75, -0.428, 7)
+mesh = SubResource("PlaneMesh_41")
+cast_shadow = 0
+instance_shader_parameters/half_size = Vector2(16.25, 2)
+instance_shader_parameters/shore_sides = Vector4(1, 1, 0, 0)
+
+[node name="Pool" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, -0.432, 9.5)
+mesh = SubResource("PlaneMesh_42")
+cast_shadow = 0
+instance_shader_parameters/half_size = Vector2(5, 4.5)
+instance_shader_parameters/shore_sides = Vector4(1, 1, 1, 1)
+
+[node name="CaveTrail" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.01, 7)
+mesh = SubResource("PlaneMesh_43")
+cast_shadow = 0
+instance_shader_parameters/half_size = Vector2(4.5, 1.5)
+
+[node name="CaveTrailNorth" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.012, 0)
+mesh = SubResource("PlaneMesh_44")
+cast_shadow = 0
+instance_shader_parameters/half_size = Vector2(1.5, 6.5)
+
+[node name="CaveTrailEast" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.5, 0.013, -6.5)
+mesh = SubResource("PlaneMesh_45")
+cast_shadow = 0
+instance_shader_parameters/half_size = Vector2(7, 1.5)

@@ -4,6 +4,7 @@
 [ext_resource type="Script" path="res://scripts/utils/CharacterSprite3D.gd" id="2_charactersprite3d"]
 [ext_resource type="Texture2D" path="res://assets/textures/interaction_bubble.png" id="3_interaction_bubble"]
 [ext_resource type="Script" path="res://scripts/world/InteractionBubble.gd" id="4_interactionbubble"]
+[ext_resource type="PackedScene" path="res://scenes/world/BlobShadow.tscn" id="5_blobshadow"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_1"]
 radius = 0.8
@@ -36,6 +37,8 @@ billboard = 2
 shaded = true
 alpha_cut = 1
 texture_filter = 0
+cast_shadow = 1
+layers = 2
 script = ExtResource("2_charactersprite3d")
 
 [node name="Bubble" type="Sprite3D" parent="."]
@@ -49,3 +52,6 @@ texture_filter = 0
 render_priority = 1
 texture = ExtResource("3_interaction_bubble")
 script = ExtResource("4_interactionbubble")
+
+[node name="BlobShadow" parent="." node_paths=PackedStringArray("sprite") instance=ExtResource("5_blobshadow")]
+sprite = NodePath("../Sprite")

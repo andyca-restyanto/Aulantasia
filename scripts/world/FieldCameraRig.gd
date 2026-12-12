@@ -22,12 +22,12 @@ extends Node3D
 
 @export_group("Depth of Field")
 ## Objek yang lebih dekat dari (distance - margin) mulai blur.
-@export var dof_near_margin: float = 3.5
-@export var dof_near_transition: float = 2.5
+@export var dof_near_margin: float = 2.5
+@export var dof_near_transition: float = 3.5
 ## Objek yang lebih jauh dari (distance + margin) mulai blur.
-@export var dof_far_margin: float = 4.0
-@export var dof_far_transition: float = 6.0
-@export_range(0.0, 1.0, 0.01) var dof_blur_amount: float = 0.1
+@export var dof_far_margin: float = 3.0
+@export var dof_far_transition: float = 7.0
+@export_range(0.0, 1.0, 0.01) var dof_blur_amount: float = 0.12
 
 @onready var _camera: Camera3D = %Camera
 

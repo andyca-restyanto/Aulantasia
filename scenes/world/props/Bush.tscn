@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Material" path="res://assets/textures/mat_leaf.tres" id="1_mat_leaf"]
+[ext_resource type="Material" path="res://assets/textures/mat_leaf_shell.tres" id="2_mat_leaf_shell"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_1"]
 material = ExtResource("1_mat_leaf")
@@ -10,16 +11,37 @@ radial_segments = 10
 rings = 5
 
 [sub_resource type="SphereMesh" id="SphereMesh_2"]
+material = ExtResource("2_mat_leaf_shell")
+radius = 0.56
+height = 0.896
+radial_segments = 10
+rings = 5
+
+[sub_resource type="SphereMesh" id="SphereMesh_3"]
 material = ExtResource("1_mat_leaf")
 radius = 0.38
 height = 0.6
 radial_segments = 10
 rings = 5
 
-[sub_resource type="SphereMesh" id="SphereMesh_3"]
+[sub_resource type="SphereMesh" id="SphereMesh_4"]
+material = ExtResource("2_mat_leaf_shell")
+radius = 0.4256
+height = 0.672
+radial_segments = 10
+rings = 5
+
+[sub_resource type="SphereMesh" id="SphereMesh_5"]
 material = ExtResource("1_mat_leaf")
 radius = 0.34
 height = 0.55
+radial_segments = 10
+rings = 5
+
+[sub_resource type="SphereMesh" id="SphereMesh_6"]
+material = ExtResource("2_mat_leaf_shell")
+radius = 0.3808
+height = 0.616
 radial_segments = 10
 rings = 5
 
@@ -29,10 +51,25 @@ rings = 5
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
 mesh = SubResource("SphereMesh_1")
 
+[node name="AShell" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9511, 0, 0.309, 0, 1, 0, -0.309, 0, 0.9511, 0, 0.3, 0)
+mesh = SubResource("SphereMesh_2")
+cast_shadow = 0
+
 [node name="B" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0.22, 0.1)
-mesh = SubResource("SphereMesh_2")
+mesh = SubResource("SphereMesh_3")
+
+[node name="BShell" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9511, 0, 0.309, 0, 1, 0, -0.309, 0, 0.9511, 0.45, 0.22, 0.1)
+mesh = SubResource("SphereMesh_4")
+cast_shadow = 0
 
 [node name="C" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42, 0.2, 0.12)
-mesh = SubResource("SphereMesh_3")
+mesh = SubResource("SphereMesh_5")
+
+[node name="CShell" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9511, 0, 0.309, 0, 1, 0, -0.309, 0, 0.9511, -0.42, 0.2, 0.12)
+mesh = SubResource("SphereMesh_6")
+cast_shadow = 0

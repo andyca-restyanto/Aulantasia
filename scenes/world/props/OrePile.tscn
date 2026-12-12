@@ -2,6 +2,8 @@
 
 [ext_resource type="Material" path="res://assets/textures/mat_rock.tres" id="1_mat_rock"]
 [ext_resource type="Material" path="res://assets/textures/mat_crystal.tres" id="2_mat_crystal"]
+[ext_resource type="Script" path="res://scripts/world/FlickerLight.gd" id="3_flickerlight"]
+[ext_resource type="Texture2D" path="res://assets/textures/fx_spark.png" id="4_fx_spark"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_1"]
 material = ExtResource("1_mat_rock")
@@ -31,8 +33,56 @@ height = 0.2
 radial_segments = 10
 rings = 5
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_5"]
+[sub_resource type="CylinderMesh" id="CylinderMesh_5"]
+material = ExtResource("2_mat_crystal")
+top_radius = 0
+bottom_radius = 0.1
+height = 0.5
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_6"]
+material = ExtResource("2_mat_crystal")
+top_radius = 0
+bottom_radius = 0.08
+height = 0.4
+radial_segments = 12
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7"]
 size = Vector3(1.4, 0.8, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("4_fx_spark")
+texture_filter = 0
+billboard_mode = 3
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_9"]
+material = SubResource("StandardMaterial3D_8")
+size = Vector2(0.18, 0.18)
+
+[sub_resource type="Curve" id="Curve_10"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.5, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_11"]
+curve = SubResource("Curve_10")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_12"]
+emission_shape = 3
+emission_box_extents = Vector3(0.6, 0.5, 0.36)
+direction = Vector3(0, 1, 0)
+spread = 30.0
+initial_velocity_min = 0.05
+initial_velocity_max = 0.2
+gravity = Vector3(0, 0, 0)
+scale_min = 0.5
+scale_max = 1.2
+scale_curve = SubResource("CurveTexture_11")
+color = Color(0.6235, 0.8784, 1, 1)
 
 [node name="OrePile" type="StaticBody3D"]
 
@@ -52,6 +102,33 @@ mesh = SubResource("SphereMesh_3")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0.4, 0.2)
 mesh = SubResource("SphereMesh_4")
 
+[node name="ShardA" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9272, -0.3746, 0, 0.3746, 0.9272, 0, 0, 0, 1, -0.25, 0.62, 0)
+mesh = SubResource("CylinderMesh_5")
+
+[node name="ShardB" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9703, 0.2419, 0, -0.2419, 0.9703, 0, 0, 0, 1, -0.05, 0.7, -0.1)
+mesh = SubResource("CylinderMesh_6")
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
-shape = SubResource("BoxShape3D_5")
+shape = SubResource("BoxShape3D_7")
+
+[node name="Light" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.9, 0.5)
+light_color = Color(0.4863, 0.7765, 0.9608, 1)
+light_energy = 1
+light_volumetric_fog_energy = 2
+omni_range = 3
+script = ExtResource("3_flickerlight")
+flicker_amount = 0.35
+flicker_speed = 1.8
+
+[node name="Sparkle" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0.25)
+cast_shadow = 0
+amount = 6
+lifetime = 1.6
+preprocess = 1.6
+process_material = SubResource("ParticleProcessMaterial_12")
+draw_pass_1 = SubResource("QuadMesh_9")

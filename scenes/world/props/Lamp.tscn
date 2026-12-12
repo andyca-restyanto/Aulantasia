@@ -10,18 +10,33 @@ bottom_radius = 0.08
 height = 2.2
 radial_segments = 12
 
-[sub_resource type="BoxMesh" id="BoxMesh_2"]
-material = ExtResource("2_mat_window_glow")
-size = Vector3(0.28, 0.34, 0.28)
+[sub_resource type="CylinderMesh" id="CylinderMesh_2"]
+material = ExtResource("1_mat_iron")
+top_radius = 0.12
+bottom_radius = 0.2
+height = 0.18
+radial_segments = 12
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_3"]
+[sub_resource type="BoxMesh" id="BoxMesh_3"]
+material = ExtResource("2_mat_window_glow")
+size = Vector3(0.24, 0.34, 0.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4"]
+material = ExtResource("1_mat_iron")
+size = Vector3(0.34, 0.05, 0.34)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_5"]
 material = ExtResource("1_mat_iron")
 top_radius = 0
-bottom_radius = 0.26
+bottom_radius = 0.28
 height = 0.2
 radial_segments = 12
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_4"]
+[sub_resource type="BoxMesh" id="BoxMesh_6"]
+material = ExtResource("1_mat_iron")
+size = Vector3(0.03, 0.38, 0.03)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7"]
 size = Vector3(0.2, 2, 0.2)
 
 [node name="Lamp" type="StaticBody3D"]
@@ -30,21 +45,58 @@ size = Vector3(0.2, 2, 0.2)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
 mesh = SubResource("CylinderMesh_1")
 
+[node name="Foot" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09, 0)
+mesh = SubResource("CylinderMesh_2")
+
 [node name="Glass" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 0)
-mesh = SubResource("BoxMesh_2")
+mesh = SubResource("BoxMesh_3")
+cast_shadow = 0
+
+[node name="Tray" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.11, 0)
+mesh = SubResource("BoxMesh_4")
 cast_shadow = 0
 
 [node name="Cap" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.56, 0)
-mesh = SubResource("CylinderMesh_3")
+mesh = SubResource("CylinderMesh_5")
+cast_shadow = 0
+
+[node name="Bar" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.13, 2.3, -0.13)
+mesh = SubResource("BoxMesh_6")
+cast_shadow = 0
+
+[node name="Bar2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.13, 2.3, 0.13)
+mesh = SubResource("BoxMesh_6")
+cast_shadow = 0
+
+[node name="Bar3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.13, 2.3, -0.13)
+mesh = SubResource("BoxMesh_6")
+cast_shadow = 0
+
+[node name="Bar4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.13, 2.3, 0.13)
+mesh = SubResource("BoxMesh_6")
+cast_shadow = 0
 
 [node name="Light" type="OmniLight3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0.3)
-light_color = Color(1, 0.7608, 0.4784, 1)
-light_energy = 1.6
-omni_range = 6
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 0.35)
+light_color = Color(1, 0.6902, 0.3608, 1)
+light_energy = 2.2
+light_volumetric_fog_energy = 2
+shadow_enabled = true
+shadow_blur = 1.5
+distance_fade_enabled = true
+distance_fade_begin = 26.0
+distance_fade_shadow = 20.0
+distance_fade_length = 6.0
+omni_range = 6.5
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-shape = SubResource("BoxShape3D_4")
+shape = SubResource("BoxShape3D_7")

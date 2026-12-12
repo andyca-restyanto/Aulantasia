@@ -37,16 +37,18 @@ var _beams: Array[ResonanceBeam] = []
 var _stage_tween: Tween
 var _shake_tween: Tween
 
-@onready var _environment: Environment = world_environment.environment
-@onready var _normal_sun: float = sun.light_energy
-@onready var _normal_ambient: float = _environment.ambient_light_energy
-@onready var _normal_background: Color = _environment.background_color
-@onready var _normal_camera_position: Vector3 = camera_rig.global_position
-@onready var _normal_camera_distance: float = camera_rig.distance
+## Keadaan arena sebelum adegan, untuk dipulihkan di `end()`.
+var _environment: Environment
+var _normal_sun: float = 0.0
+var _normal_ambient: float = 0.0
+var _normal_background: Color = Color.BLACK
+var _normal_camera_position: Vector3 = Vector3.ZERO
+var _normal_camera_distance: float = 0.0
 
 
 ## Arena meredup dan kamera mendekat ke `members`.
 func begin(members: Array[BattleUnit]) -> void:
+	_remember_stage()
 	var tween: Tween = _restart_stage_tween()
 	_move_light(tween, dimmed_sun, dimmed_ambient, dimmed_background, BEGIN_SECONDS)
 	_move_camera(tween, get_center(members) + Vector3.UP * FOCUS_HEIGHT, members_distance, BEGIN_SECONDS)
@@ -106,6 +108,15 @@ func end() -> void:
 	_move_light(tween, 1.0, 1.0, 1.0, END_SECONDS)
 	_move_camera(tween, _normal_camera_position, _normal_camera_distance, END_SECONDS)
 	await tween.finished
+
+
+func _remember_stage() -> void:
+	_environment = world_environment.environment
+	_normal_sun = sun.light_energy
+	_normal_ambient = _environment.ambient_light_energy
+	_normal_background = _environment.background_color
+	_normal_camera_position = camera_rig.global_position
+	_normal_camera_distance = camera_rig.distance
 
 
 static func get_center(units: Array[BattleUnit]) -> Vector3:

@@ -7,6 +7,8 @@ extends Node3D
 ## Urutan anak PartySlots/EnemySlots = indeks slot: Front1-3 (0-2), lalu Back1-3 (3-5).
 
 const BATTLE_UNIT_SCENE: PackedScene = preload("res://scenes/battle/BattleUnit.tscn")
+## Latar bila encounter tidak menyebut `backdrop`.
+const DEFAULT_BACKDROP: PackedScene = preload("res://scenes/battle/backdrops/ForestBackdrop.tscn")
 
 ## ID entri di data/json/encounters.json bila scene dijalankan sendirian (F6).
 @export var encounter_id: String = ""
@@ -17,6 +19,8 @@ var _party_units: Array[BattleUnit] = []
 var _enemy_units: Array[BattleUnit] = []
 
 @onready var _floor: MeshInstance3D = %Floor
+@onready var _sun: DirectionalLight3D = %Sun
+@onready var _world_environment: HD2DWorldEnvironment = %WorldEnvironment
 @onready var _party_slots: Node3D = %PartySlots
 @onready var _enemy_slots: Node3D = %EnemySlots
 @onready var _turn_manager: TurnManager = %TurnManager
@@ -29,6 +33,7 @@ func _ready() -> void:
 		_request.encounter_id = encounter_id
 	var encounter: Dictionary = DataManager.get_encounter(encounter_id)
 	_apply_floor_texture(DataManager.read_optional_string(encounter, "floor_texture"))
+	_add_backdrop(DataManager.read_optional_string(encounter, "backdrop"))
 	_spawn_party()
 	_spawn_enemies(
 		DataManager.read_array(encounter, "enemy_slots") if _request.enemy_slots.is_empty()
@@ -142,18 +147,34 @@ func _spawn_unit(slots: Node3D, slot: int) -> BattleUnit:
 
 ## Memasang tekstur lantai encounter. Bila file belum ada, material prosedural
 ## bawaan scene tetap dipakai.
+## Latar dan suasana cahaya sesuai lokasi pertarungan.
+func _add_backdrop(path: String) -> void:
+	var scene: PackedScene = DEFAULT_BACKDROP
+	if not path.is_empty():
+		if ResourceLoader.exists(path, "PackedScene"):
+			scene = load(path)
+		else:
+			push_warning("BattleArena: latar '%s' tidak ditemukan." % path)
+	var backdrop: BattleBackdrop = scene.instantiate()
+	add_child(backdrop)
+	backdrop.apply_mood(_world_environment, _sun)
+
+
+## Normal map-nya diambil dari file berakhiran `_n` di sebelah tekstur itu, bila ada.
 func _apply_floor_texture(path: String) -> void:
 	if path.is_empty():
 		return
 	var texture: Texture2D = TextureFallback.load_texture(path)
 	if texture == null:
-		push_warning("BattleArena: '%s' belum ada, memakai lantai prosedural." % path)
+		push_warning("BattleArena: '%s' belum ada, memakai lantai bawaan." % path)
 		return
 	var base_material: StandardMaterial3D = _floor.get_active_material(0) as StandardMaterial3D
 	var material: StandardMaterial3D = base_material.duplicate()
 	material.albedo_texture = texture
-	# Normal map prosedural tidak cocok dengan pola tekstur buatan sendiri.
-	material.normal_enabled = false
+	var normal_path: String = "%s_n.%s" % [path.get_basename(), path.get_extension()]
+	material.normal_enabled = ResourceLoader.exists(normal_path, "Texture2D")
+	if material.normal_enabled:
+		material.normal_texture = load(normal_path)
 	_floor.material_override = material
 
 

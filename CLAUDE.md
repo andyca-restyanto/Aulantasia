@@ -37,12 +37,17 @@
 - **Base Viewport:** 1920x1080 (Stretch Mode: `canvas_items`, Aspect: `expand`).
 - **World Space:** 3D Environment (`Node3D`) menggunakan kamera perspektif (`Camera3D`, FOV 35, sudut kemiringan -35 derajat) dengan `Sprite3D` untuk karakter dan objek 2D.
 - **Character Sprites:** Pixel-art HD 128x128 px (`Texture Filter: Nearest` pada material `Sprite3D`, `Billboard: Disabled` atau `Y-Billboard`, `Alpha Cut: Discard`).
+- **Lingkungan HD-2D:** Semua peta dan arena memakai `HD2DWorldEnvironment.gd`, yang menyalin `assets/environment/HD2DEnvironment.tres` (ACES, bloom, SSAO, kabut volumetrik) lalu memberi warna suasana sendiri. Depth of Field dan jarak kamera diatur `FieldCameraRig.gd`.
+- **Sprite karakter:** Selain aturan di atas, `Shaded`, `Cast Shadow: On`, dan `layers = 2` (agar tidak terkena bayangannya sendiri), dengan `BlobShadow.tscn` (Decal) di telapak kaki.
+- **Tekstur lingkungan:** Pixel-art 256x256 px yang berulang tiap 4 unit (`tex_{nama}.png`), dengan normal map `tex_{nama}_n.png`.
+- **Arena pertarungan:** `floor_texture` dan `backdrop` di `encounters.json` menentukan lantai dan latar (`scenes/battle/backdrops/`) sesuai lokasi.
 - **Dialogue Portraits:** 512x512 px ilustrasi anime cel-shaded dengan dukungan variasi emosi (`neutral`, `angry`, `sad`, `surprised`, `happy`).
 
 ## 3. Directory Structure
 ```text
 res://
 ├── assets/
+│   ├── environment/    # HD2DEnvironment.tres (pencahayaan dasar semua peta)
 │   ├── audio/          # BGM (format: bgm_{track}.ogg, daftar di audio.json) & SFX (.wav)
 │   ├── portraits/      # Potret dialog karakter (format: {char_id}_{emotion}.png)
 │   ├── sprites/        # Sprite sheet karakter & musuh (format: {char_id}_sheet.png)
@@ -50,11 +55,11 @@ res://
 ├── data/
 │   └── json/           # Database murni game (characters.json, runes.json, dialogue.json, items_equip.json, unites.json, dll.)
 ├── scenes/
-│   ├── battle/         # BattleArena.tscn, BattleUnit.tscn, FloatingText.tscn, effects/ (efek aksi)
+│   ├── battle/         # BattleArena.tscn, BattleUnit.tscn, FloatingText.tscn, effects/ (efek aksi), backdrops/ (latar arena)
 │   ├── castle/         # CastleHQ.tscn & ruangan fasilitas
 │   ├── ui/             # DialogueBox.tscn, PartyMenu.tscn, FirmamentTabletUI.tscn, BattleHUD.tscn
 │   └── world/          # Peta field (mewarisi FieldBase.tscn), NPC.tscn, ItemPickup.tscn, HouseInterior.tscn, ShopInterior.tscn, dan InnInterior.tscn (template rumah, toko, dan penginapan; turunannya di interiors/), dan props/
 └── scripts/
     ├── autoload/       # Singleton: GameState.gd, DataManager.gd, AudioManager.gd, EventBus.gd, SceneFlow.gd (pindah scene & pertarungan)
-    ├── battle/         # TurnManager.gd, DamageCalculator.gd, UniteSystem.gd (Resonansi Cakrawala), UniteCinematic.gd & ResonanceBeam.gd (animasi Resonansi), BattleEffect.gd, FloatingText.gd
-    └── world/          # PlayerController3D.gd, NPCInteractable.gd, StoryTrigger.gd, DialogueActor.gd, MapExit.gd, EncounterManager.gd, NPCSpawner.gd, DoorPortal3D.gd, RandomLootChest.gd, FacilityNPC.gd, ShopkeeperNPC.gd, InnkeeperNPC.gd, GuestLedger.gd
+    ├── battle/         # TurnManager.gd, DamageCalculator.gd, UniteSystem.gd (Resonansi Cakrawala), UniteCinematic.gd & ResonanceBeam.gd (animasi Resonansi), BattleEffect.gd, BattleBackdrop.gd, FloatingText.gd
+    └── world/          # PlayerController3D.gd, NPCInteractable.gd, StoryTrigger.gd, DialogueActor.gd, MapExit.gd, EncounterManager.gd, NPCSpawner.gd, DoorPortal3D.gd, RandomLootChest.gd, FacilityNPC.gd, ShopkeeperNPC.gd, InnkeeperNPC.gd, GuestLedger.gd, HD2DWorldEnvironment.gd, BlobShadow.gd
