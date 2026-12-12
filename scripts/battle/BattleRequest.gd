@@ -6,7 +6,7 @@ extends RefCounted
 var encounter_id: String = ""
 ## Dialog yang diputar di field setelah menang; `""` jika tidak ada.
 var on_win_dialogue: String = ""
-## Batas ronde untuk mendapat `on_win_in_limit_item`; 0 = tanpa batas.
+## Batas ronde untuk mendapat `on_win_in_limit_item`; 0 = hadiah selalu didapat.
 var turn_limit: int = 0
 ## Item hadiah bila menang dalam `turn_limit` ronde; `""` jika tidak ada.
 var on_win_in_limit_item: String = ""

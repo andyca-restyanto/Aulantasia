@@ -280,8 +280,10 @@ func _on_event_bus_battle_turn_started(unit: BattleUnit) -> void:
 		if waiting_unit.is_alive():
 			names.append(waiting_unit.display_name)
 	var parts: PackedStringArray = []
-	if _request.turn_limit > 0:
-		parts.append(_get_text("labels", "round_limit").format(
+	if _request.turn_limit > 0 and _turn_manager.has_limit_reward():
+		var limit_key: String = (
+			"round_limit" if _turn_manager.is_limit_reward_available() else "round_limit_missed")
+		parts.append(_get_text("labels", limit_key).format(
 			{"round": _turn_manager.round_number, "limit": _request.turn_limit}))
 	if _turn_manager.are_enemies_staggered():
 		parts.append(_get_text("debuffs", _request.initial_enemy_debuff))

@@ -13,8 +13,8 @@ const FADE_SECONDS: float = 0.5
 ## Di atas semua UI lain.
 const FADE_LAYER: int = 100
 
-## `true` selama scene field dimuat ulang setelah pertarungan.
-var is_returning_from_battle: bool = false
+## `true` selama scene dimuat ulang setelah pertarungan atau dari simpanan.
+var is_restoring_position: bool = false
 
 ## Perpindahan yang menunggu dialog selesai.
 var _pending: Callable
@@ -52,6 +52,39 @@ func get_field_position(map_data: Dictionary, fallback: Vector3) -> Vector3:
 		return DataManager.read_vector3(
 			DataManager.read_dict(map_data, "spawns"), _spawn_id, fallback)
 	return DataManager.read_vector3(map_data, "player_spawn", fallback)
+
+
+## Scene dan posisi pemain sekarang, dalam bentuk yang bisa disimpan sebagai JSON.
+func get_location() -> Dictionary:
+	var location: Dictionary = {
+		"scene_path": get_tree().current_scene.scene_file_path,
+		"spawn_id": _spawn_id,
+	}
+	if _has_field_position:
+		location["position"] = [_field_position.x, _field_position.y, _field_position.z]
+	return location
+
+
+func is_location_valid(location: Dictionary) -> bool:
+	return ResourceLoader.exists(
+		DataManager.read_string(location, "scene_path", ""), "PackedScene")
+
+
+## Pindah ke lokasi dari `get_location()`.
+func restore_location(location: Dictionary) -> void:
+	_change_scene.call_deferred(
+		DataManager.read_string(location, "scene_path", ""),
+		DataManager.read_optional_string(location, "spawn_id"))
+	_restore_position.call_deferred(location)
+
+
+func _restore_position(location: Dictionary) -> void:
+	if location.has("position"):
+		_field_position = DataManager.read_vector3(location, "position", Vector3.ZERO)
+		_has_field_position = true
+	is_restoring_position = true
+	await get_tree().scene_changed
+	is_restoring_position = false
 
 
 func _run_after_dialogue(transition: Callable) -> void:
@@ -95,10 +128,10 @@ func _start_battle(request: BattleRequest) -> void:
 
 
 func _return_to_field(finished_battle: BattleRequest, is_victory: bool) -> void:
-	is_returning_from_battle = true
+	is_restoring_position = true
 	get_tree().change_scene_to_file(_return_scene_path)
 	await get_tree().scene_changed
-	is_returning_from_battle = false
+	is_restoring_position = false
 	if not is_victory or finished_battle.on_win_dialogue.is_empty():
 		return
 	if not EventBus.dialogue_requested.has_connections():

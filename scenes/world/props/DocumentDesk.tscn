@@ -1,0 +1,65 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/textures/mat_planks.tres" id="1_mat_planks"]
+[ext_resource type="Material" path="res://assets/textures/mat_wood.tres" id="2_mat_wood"]
+[ext_resource type="Material" path="res://assets/textures/mat_iron.tres" id="3_mat_iron"]
+[ext_resource type="Material" path="res://assets/textures/mat_window_glow.tres" id="4_mat_window_glow"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_1"]
+material = ExtResource("1_mat_planks")
+size = Vector3(1.5, 0.08, 0.75)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2"]
+material = ExtResource("2_mat_wood")
+size = Vector3(0.1, 0.7, 0.65)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3"]
+material = ExtResource("2_mat_wood")
+size = Vector3(1.3, 0.5, 0.06)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_4"]
+material = ExtResource("3_mat_iron")
+top_radius = 0.05
+bottom_radius = 0.07
+height = 0.12
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_5"]
+material = ExtResource("4_mat_window_glow")
+top_radius = 0.035
+bottom_radius = 0.035
+height = 0.2
+radial_segments = 12
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6"]
+size = Vector3(1.5, 0.8, 0.75)
+
+[node name="DocumentDesk" type="StaticBody3D"]
+
+[node name="Top" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
+mesh = SubResource("BoxMesh_1")
+
+[node name="SideLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.65, 0.35, 0)
+mesh = SubResource("BoxMesh_2")
+
+[node name="SideRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.65, 0.35, 0)
+mesh = SubResource("BoxMesh_2")
+
+[node name="Back" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, -0.3)
+mesh = SubResource("BoxMesh_3")
+
+[node name="Inkwell" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0.82, -0.15)
+mesh = SubResource("CylinderMesh_4")
+
+[node name="Candle" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0.86, -0.2)
+mesh = SubResource("CylinderMesh_5")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = SubResource("BoxShape3D_6")

@@ -39,7 +39,7 @@
 ```text
 res://
 ├── assets/
-│   ├── audio/          # BGM (.ogg) & SFX (.wav)
+│   ├── audio/          # BGM (format: bgm_{track}.ogg, daftar di audio.json) & SFX (.wav)
 │   ├── portraits/      # Potret dialog karakter (format: {char_id}_{emotion}.png)
 │   ├── sprites/        # Sprite sheet karakter & musuh (format: {char_id}_sheet.png)
 │   └── textures/       # Tekstur lantai, dinding, dan environment HD-2D
@@ -53,4 +53,4 @@ res://
 └── scripts/
     ├── autoload/       # Singleton: GameState.gd, DataManager.gd, AudioManager.gd, EventBus.gd, SceneFlow.gd (pindah scene & pertarungan)
     ├── battle/         # TurnManager.gd, DamageCalculator.gd, UniteSystem.gd (Resonansi Cakrawala)
-    └── world/          # PlayerController3D.gd, NPCInteractable.gd, StoryTrigger.gd, MapExit.gd, RandomEncounters.gd
+    └── world/          # PlayerController3D.gd, NPCInteractable.gd, StoryTrigger.gd, DialogueActor.gd, MapExit.gd, RandomEncounters.gd

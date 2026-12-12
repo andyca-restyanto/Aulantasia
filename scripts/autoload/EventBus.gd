@@ -36,6 +36,10 @@ signal dialogue_requested(dialogue_id: String)
 @warning_ignore("unused_signal")
 signal dialogue_started(dialogue_id: String)
 
+## Dipancarkan setiap kali sebuah node dialog tampil; dipakai untuk menggerakkan pemeran di field.
+@warning_ignore("unused_signal")
+signal dialogue_node_shown(dialogue_id: String, node_id: String)
+
 ## Dipancarkan setelah dialog ditutup dan semua aksinya dijalankan.
 @warning_ignore("unused_signal")
 signal dialogue_finished(dialogue_id: String)

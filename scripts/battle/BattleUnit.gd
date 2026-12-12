@@ -6,6 +6,7 @@ extends Node3D
 enum Team { PARTY, ENEMY }
 
 const DEFEATED_TINT: Color = Color(0.35, 0.35, 0.4)
+const STAGGERED_TINT: Color = Color(0.6, 0.65, 0.9)
 const STAT_KEYS: Array[String] = ["hp", "pwr", "skl", "def", "spd", "mgc", "mdf", "lck"]
 
 var unit_id: String = ""
@@ -28,6 +29,7 @@ var _spells: Array[Dictionary] = []
 var _locked_spells: Array[Dictionary] = []
 
 @onready var _sprite: CharacterSprite3D = %Sprite
+@onready var _stagger_label: Label3D = %StaggerLabel
 
 
 ## Panggil setelah unit masuk scene tree. HP, rune, dan spell charge
@@ -96,6 +98,12 @@ func apply_result(result: DamageCalculator.HitResult) -> void:
 	EventBus.battle_unit_changed.emit(self)
 
 
+## Menandai unit yang kehilangan giliran karena terkejut.
+func set_staggered(is_staggered: bool) -> void:
+	_stagger_label.visible = is_staggered
+	_sprite.modulate = STAGGERED_TINT if is_staggered else Color.WHITE
+
+
 ## Menyimpan HP dan charge ke GameState. Anggota yang tumbang bangkit dengan 1 HP.
 func save_to_game_state() -> void:
 	var state: GameState.CharacterState = GameState.get_character_state(unit_id)
@@ -131,6 +139,8 @@ func _setup(new_id: String, data: Dictionary, new_team: Team, formation_slot: in
 	weapon_range = DataManager.read_string(weapon, "range", "S")
 
 	_sprite.setup(data)
+	_stagger_label.text = DataManager.read_string(
+		DataManager.get_entry("battle_text", "labels"), "staggered", "")
 	# Party di kanan bawah dan musuh di kiri atas, jadi keduanya saling berhadapan.
 	_sprite.show_idle(
 		CharacterSprite3D.Facing.UP_LEFT if team == Team.PARTY

@@ -5,6 +5,9 @@ extends Node
 ## Setiap ronde, semua unit hidup bergiliran dari SPD tertinggi. Pada giliran party, manager
 ## memancarkan `EventBus.battle_turn_started` lalu menunggu `EventBus.battle_command_selected`
 ## dari BattleHUD. Musuh memilih aksinya sendiri.
+##
+## Aturan khusus dari BattleRequest juga diterapkan di sini: batas ronde untuk hadiah
+## dan debuff awal musuh (`debuffs` di `battle_rules.json`).
 
 ## Jeda setelah tiap aksi agar pesannya sempat terbaca.
 @export_range(0.0, 5.0, 0.1) var action_delay_seconds: float = 1.2
@@ -18,17 +21,17 @@ var _enemies: Array[BattleUnit] = []
 ## Unit yang belum mendapat giliran di ronde ini, urut giliran.
 var _waiting_units: Array[BattleUnit] = []
 var _current_unit: BattleUnit
+var _request: BattleRequest
 ## Musuh kehilangan giliran sampai ronde ini selesai.
 var _enemy_stagger_rounds: int = 0
 
 
-## `enemy_stagger_rounds` = jumlah ronde awal saat musuh tidak mendapat giliran.
 func start_battle(
-		party: Array[BattleUnit], enemies: Array[BattleUnit],
-		enemy_stagger_rounds: int = 0) -> void:
+		party: Array[BattleUnit], enemies: Array[BattleUnit], request: BattleRequest) -> void:
 	_party = party
 	_enemies = enemies
-	_enemy_stagger_rounds = enemy_stagger_rounds
+	_request = request
+	_enemy_stagger_rounds = _get_enemy_stagger_rounds(request.initial_enemy_debuff)
 	if not _has_living(_party) or not _has_living(_enemies):
 		push_error("TurnManager: pertarungan butuh minimal satu unit hidup di tiap pihak.")
 		return
@@ -37,6 +40,16 @@ func start_battle(
 
 func are_enemies_staggered() -> bool:
 	return round_number <= _enemy_stagger_rounds
+
+
+func has_limit_reward() -> bool:
+	return not _request.on_win_in_limit_item.is_empty()
+
+
+## `true` selama kemenangan di ronde ini masih memberi `on_win_in_limit_item`.
+func is_limit_reward_available() -> bool:
+	return has_limit_reward() and (
+		_request.turn_limit <= 0 or round_number <= _request.turn_limit)
 
 
 ## Unit yang sedang giliran, diikuti yang masih menunggu di ronde ini.
@@ -94,7 +107,7 @@ func is_action_valid(action: BattleAction) -> bool:
 func _run_battle() -> void:
 	while _has_living(_party) and _has_living(_enemies):
 		if _waiting_units.is_empty():
-			round_number += 1
+			_start_round()
 			_waiting_units = _build_turn_order()
 		_current_unit = _waiting_units.pop_front()
 		if not _current_unit.is_alive():
@@ -117,6 +130,20 @@ func _run_battle() -> void:
 		EventBus.battle_action_resolved.emit(action, _resolve_action(action))
 		await get_tree().create_timer(action_delay_seconds).timeout
 	_finish_battle()
+
+
+func _start_round() -> void:
+	round_number += 1
+	for enemy: BattleUnit in _enemies:
+		enemy.set_staggered(are_enemies_staggered())
+
+
+func _get_enemy_stagger_rounds(debuff_id: String) -> int:
+	if debuff_id.is_empty():
+		return 0
+	var debuffs: Dictionary = DataManager.get_entry("battle_rules", "debuffs")
+	return DataManager.read_int(
+		DataManager.read_dict(debuffs, debuff_id), "enemy_stagger_rounds", 0)
 
 
 func _finish_battle() -> void:

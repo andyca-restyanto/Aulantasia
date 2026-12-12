@@ -27,9 +27,12 @@ bottom_radius = 0.18
 height = 6.5
 radial_segments = 12
 
-[sub_resource type="BoxMesh" id="BoxMesh_6"]
+[sub_resource type="CylinderMesh" id="CylinderMesh_6"]
 material = ExtResource("3_mat_cloth_cream")
-size = Vector3(3.2, 3, 0.06)
+top_radius = 0.2
+bottom_radius = 0.2
+height = 3.4
+radial_segments = 12
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7"]
 size = Vector3(9, 2.4, 3.4)
@@ -61,8 +64,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 3.6, 0)
 mesh = SubResource("CylinderMesh_5")
 
 [node name="Sail" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 4.2, 0.2)
-mesh = SubResource("BoxMesh_6")
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0.8, 5.8, 0.2)
+mesh = SubResource("CylinderMesh_6")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)

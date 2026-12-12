@@ -17,6 +17,7 @@ var _is_in_dialogue: bool = false
 var _is_waiting_for_tablet: bool = false
 
 @onready var _title_label: Label = %TitleLabel
+@onready var _save_load_panel: SaveLoadPanel = %SaveLoadPanel
 @onready var _tablet_button: Button = %TabletButton
 @onready var _close_button: Button = %CloseButton
 @onready var _front_label: Label = %FrontLabel
@@ -86,6 +87,7 @@ func open() -> bool:
 	_tablet_button.disabled = not EventBus.firmament_tablet_requested.has_connections()
 	_select(null)
 	_refresh()
+	_save_load_panel.refresh()
 	show()
 	_slot_cards[0].grab_focus()
 	return true

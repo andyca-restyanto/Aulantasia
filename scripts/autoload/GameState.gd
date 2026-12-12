@@ -1,6 +1,6 @@
 extends Node
 ## State runtime permainan: flag cerita, roster karakter yang direkrut, Gema Cakrawala,
-## formasi party, dan inventori.
+## formasi party, dan inventori. Juga menyimpan dan memuatnya dari `SAVE_PATH`.
 ##
 ## Data statis dibaca dari DataManager (harus terdaftar lebih dulu di autoload).
 ## Setiap perubahan diumumkan lewat EventBus.
@@ -15,6 +15,10 @@ const SPELL_LEVEL_COUNT: int = 4
 ## Nilai `category` di `items.json`.
 const CATEGORY_CONSUMABLE: String = "consumable"
 const CATEGORY_KEY: String = "key"
+
+const SAVE_PATH: String = "user://savegame.json"
+## Naikkan bila bentuk simpanan berubah; simpanan versi lain ditolak.
+const SAVE_VERSION: int = 1
 
 
 ## State satu karakter yang sudah direkrut; nilai awalnya dari `characters.json`.
@@ -85,6 +89,137 @@ func start_new_game() -> void:
 		if DataManager.read_bool(
 				DataManager.get_character(character_id), "recruited_by_default", false):
 			recruit_character(character_id)
+
+
+# --- Simpan & muat ---
+
+func has_save() -> bool:
+	return FileAccess.file_exists(SAVE_PATH)
+
+
+## Menyimpan seluruh state beserta lokasi pemain. Mengembalikan `false` jika gagal ditulis.
+func save_game() -> bool:
+	var roster: Dictionary = {}
+	for character_id: String in _roster:
+		var state: CharacterState = _roster[character_id]
+		roster[character_id] = {
+			"level": state.level,
+			"current_hp": state.current_hp,
+			"weapon_level": state.weapon_level,
+			"equipped_runes": state.equipped_runes,
+			"spell_charges": state.spell_charges,
+		}
+	var data: Dictionary = {
+		"version": SAVE_VERSION,
+		"location": SceneFlow.get_location(),
+		"completed_chapter": completed_chapter,
+		"flags": _flags,
+		"party_slots": _party_slots,
+		"items": _item_counts,
+		"roster": roster,
+	}
+	# Ditulis ke file sementara dulu agar simpanan lama tetap utuh bila penulisan gagal.
+	var temporary_path: String = SAVE_PATH + ".tmp"
+	var file: FileAccess = FileAccess.open(temporary_path, FileAccess.WRITE)
+	if file == null:
+		push_warning("GameState: gagal menulis simpanan (%s)." % error_string(
+			FileAccess.get_open_error()))
+		return false
+	# Urutan kunci dipertahankan: urutan roster = urutan perekrutan.
+	var is_written: bool = file.store_string(JSON.stringify(data, "\t", false))
+	file.close()
+	return is_written and DirAccess.rename_absolute(temporary_path, SAVE_PATH) == OK
+
+
+## Mengganti seluruh state dengan isi simpanan, lalu pindah ke lokasinya.
+## Mengembalikan `false` tanpa mengubah apa pun jika simpanan tidak ada atau rusak.
+func load_game() -> bool:
+	var data: Dictionary = _read_save()
+	if data.is_empty():
+		return false
+	completed_chapter = DataManager.read_int(data, "completed_chapter", 0)
+	_flags.clear()
+	var saved_flags: Dictionary = data["flags"]
+	for flag_name: String in saved_flags:
+		_flags[flag_name] = DataManager.read_bool(saved_flags, flag_name, false)
+
+	var saved_items: Dictionary = data["items"]
+	_item_counts.clear()
+	for item_id: String in DataManager.get_ids("items"):
+		_item_counts[item_id] = (
+			DataManager.read_int(saved_items, item_id, 0) if saved_items.has(item_id) else 0)
+
+	_restore_roster(data["roster"])
+	var saved_slots: Array = data["party_slots"]
+	for slot: int in PARTY_SIZE:
+		var character_id: Variant = saved_slots[slot]
+		_party_slots[slot] = (
+			str(character_id) if is_recruited(str(character_id)) else EMPTY_SLOT)
+	EventBus.party_changed.emit(get_party_slots())
+	SceneFlow.restore_location(data["location"])
+	return true
+
+
+## Membaca dan memeriksa simpanan. Mengembalikan `{}` jika tidak bisa dipakai.
+func _read_save() -> Dictionary:
+	if not has_save():
+		return {}
+	var json: JSON = JSON.new()
+	if json.parse(FileAccess.get_file_as_string(SAVE_PATH)) != OK or not json.data is Dictionary:
+		push_warning("GameState: isi simpanan bukan JSON yang valid.")
+		return {}
+	var data: Dictionary = json.data
+	if data.get("version") != float(SAVE_VERSION):
+		push_warning("GameState: versi simpanan tidak didukung.")
+		return {}
+	for key: String in ["location", "flags", "items", "roster"]:
+		if not data.get(key) is Dictionary:
+			push_warning("GameState: simpanan tidak punya '%s'." % key)
+			return {}
+	if not data.get("party_slots") is Array or (data["party_slots"] as Array).size() != PARTY_SIZE:
+		push_warning("GameState: formasi party di simpanan tidak valid.")
+		return {}
+	var saved_roster: Dictionary = data["roster"]
+	var has_member: bool = (data["party_slots"] as Array).any(
+		func(id: Variant) -> bool:
+			return (
+				id is String and saved_roster.get(id) is Dictionary
+				and DataManager.has_entry("characters", str(id))))
+	if not has_member or not SceneFlow.is_location_valid(data["location"]):
+		push_warning("GameState: party atau lokasi di simpanan tidak valid.")
+		return {}
+	return data
+
+
+func _restore_roster(saved_roster: Dictionary) -> void:
+	_roster.clear()
+	for character_id: String in saved_roster:
+		if not DataManager.has_entry("characters", character_id):
+			push_warning("GameState: karakter '%s' di simpanan sudah tidak ada." % character_id)
+			continue
+		var saved: Dictionary = DataManager.read_dict(saved_roster, character_id)
+		var state: CharacterState = _create_character_state(
+			character_id, DataManager.get_character(character_id))
+		state.level = DataManager.read_int(saved, "level", state.level)
+		state.current_hp = clampi(
+			DataManager.read_int(saved, "current_hp", state.current_hp), 1, state.current_hp)
+		state.weapon_level = DataManager.read_int(saved, "weapon_level", state.weapon_level)
+		var saved_runes: Dictionary = DataManager.read_dict(saved, "equipped_runes")
+		for slot_name: String in state.equipped_runes:
+			var rune_id: String = DataManager.read_optional_string(saved_runes, slot_name)
+			state.equipped_runes[slot_name] = (
+				rune_id if DataManager.has_entry("runes", rune_id) else "")
+		_roster[character_id] = state
+	# Batas charge bergantung pada jumlah Gema, jadi dihitung setelah roster lengkap.
+	for character_id: String in _roster:
+		var state: CharacterState = _roster[character_id]
+		var saved_charges: Array = DataManager.read_array(
+			DataManager.read_dict(saved_roster, character_id), "spell_charges")
+		state.max_spell_charges = get_max_spell_charges(state)
+		for index: int in SPELL_LEVEL_COUNT:
+			var charge: Variant = saved_charges[index] if index < saved_charges.size() else 0.0
+			state.spell_charges[index] = clampi(
+				int(charge as float) if charge is float else 0, 0, state.max_spell_charges[index])
 
 
 # --- Flag cerita ---

@@ -100,6 +100,7 @@ func _show_node(node: Dictionary) -> void:
 	_name_label.text = speaker_name
 	_update_portraits(node, speaker)
 	_start_typing(DataManager.read_string(node, "text", ""))
+	EventBus.dialogue_node_shown.emit(_dialogue_id, DataManager.read_string(node, "node_id", ""))
 
 
 ## Menjalankan aksi node saat ini, lalu pindah ke `next_node_id` (`""` = dialog selesai).

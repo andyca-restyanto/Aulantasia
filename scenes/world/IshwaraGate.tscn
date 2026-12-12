@@ -6,15 +6,16 @@
 [ext_resource type="PackedScene" path="res://scenes/world/props/HouseBurnt.tscn" id="4_houseburnt"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/House.tscn" id="5_house"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Fire.tscn" id="6_fire"]
-[ext_resource type="PackedScene" path="res://scenes/world/props/NorthGate.tscn" id="7_northgate"]
-[ext_resource type="PackedScene" path="res://scenes/world/props/StoneWall.tscn" id="8_stonewall"]
-[ext_resource type="PackedScene" path="res://scenes/world/props/Crate.tscn" id="9_crate"]
-[ext_resource type="PackedScene" path="res://scenes/world/props/Barrel.tscn" id="10_barrel"]
-[ext_resource type="PackedScene" path="res://scenes/world/props/Well.tscn" id="11_well"]
-[ext_resource type="PackedScene" path="res://scenes/world/props/Pine.tscn" id="12_pine"]
-[ext_resource type="PackedScene" path="res://scenes/world/NPC.tscn" id="13_npc"]
-[ext_resource type="Script" path="res://scripts/world/StoryTrigger.gd" id="14_storytrigger"]
-[ext_resource type="Script" path="res://scripts/world/MapExit.gd" id="15_mapexit"]
+[ext_resource type="PackedScene" path="res://scenes/world/NPC.tscn" id="7_npc"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/NorthGate.tscn" id="8_northgate"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/StoneWall.tscn" id="9_stonewall"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Crate.tscn" id="10_crate"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Barrel.tscn" id="11_barrel"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Well.tscn" id="12_well"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Pine.tscn" id="13_pine"]
+[ext_resource type="PackedScene" path="res://scenes/world/DialogueActor.tscn" id="14_dialogueactor"]
+[ext_resource type="Script" path="res://scripts/world/StoryTrigger.gd" id="15_storytrigger"]
+[ext_resource type="Script" path="res://scripts/world/MapExit.gd" id="16_mapexit"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -135,7 +136,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 7)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -1)
 
 [node name="HouseBurnt3" parent="Props" instance=ExtResource("4_houseburnt")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0, 9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 0, 12)
 
 [node name="HouseBurnt4" parent="Props" instance=ExtResource("4_houseburnt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, -7)
@@ -156,39 +157,43 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 3.2, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.4, 0, 1.2)
 
 [node name="Fire5" parent="Props" instance=ExtResource("6_fire")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 3.2, 10)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 3.2, 13)
 
 [node name="Fire6" parent="Props" instance=ExtResource("6_fire")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 11.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.2, 0, 13.4)
 
 [node name="Fire7" parent="Props" instance=ExtResource("6_fire")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 3.2, -6)
 
-[node name="Fire8" parent="Props" instance=ExtResource("6_fire")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.4, 0, 2.2)
+[node name="ElderHouseFire" parent="Actors" instance=ExtResource("7_npc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 0)
+blocked_by_flag = "ishwara_house_won"
 
-[node name="Fire9" parent="Props" instance=ExtResource("6_fire")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 2.4, 1.4)
+[node name="Fire" parent="Actors/ElderHouseFire" instance=ExtResource("6_fire")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0, 2.2)
 
-[node name="NorthGate" parent="Props" instance=ExtResource("7_northgate")]
+[node name="Fire2" parent="Actors/ElderHouseFire" instance=ExtResource("6_fire")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2.4, 1.4)
+
+[node name="NorthGate" parent="Props" instance=ExtResource("8_northgate")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -11)
 
-[node name="StoneWall" parent="Props" instance=ExtResource("8_stonewall")]
+[node name="StoneWall" parent="Props" instance=ExtResource("9_stonewall")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6, 0, -11)
 
-[node name="StoneWall2" parent="Props" instance=ExtResource("8_stonewall")]
+[node name="StoneWall2" parent="Props" instance=ExtResource("9_stonewall")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.6, 0, -11)
 
-[node name="StoneWall3" parent="Props" instance=ExtResource("8_stonewall")]
+[node name="StoneWall3" parent="Props" instance=ExtResource("9_stonewall")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.6, 0, -11)
 
-[node name="StoneWall4" parent="Props" instance=ExtResource("8_stonewall")]
+[node name="StoneWall4" parent="Props" instance=ExtResource("9_stonewall")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 0, -11)
 
-[node name="StoneWall5" parent="Props" instance=ExtResource("8_stonewall")]
+[node name="StoneWall5" parent="Props" instance=ExtResource("9_stonewall")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.6, 0, -11)
 
-[node name="StoneWall6" parent="Props" instance=ExtResource("8_stonewall")]
+[node name="StoneWall6" parent="Props" instance=ExtResource("9_stonewall")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.6, 0, -11)
 
 [node name="CollisionShape3D5" type="CollisionShape3D" parent="Walls"]
@@ -199,225 +204,252 @@ shape = SubResource("BoxShape3D_8")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 2, -11)
 shape = SubResource("BoxShape3D_8")
 
-[node name="Crate" parent="Props" instance=ExtResource("9_crate")]
+[node name="Crate" parent="Props" instance=ExtResource("10_crate")]
 transform = Transform3D(0.9063, 0, 0.4226, 0, 1, 0, -0.4226, 0, 0.9063, -2.6, 0, 4.5)
 
-[node name="Crate2" parent="Props" instance=ExtResource("9_crate")]
+[node name="Crate2" parent="Props" instance=ExtResource("10_crate")]
 transform = Transform3D(0.9063, 0, 0.4226, 0, 1, 0, -0.4226, 0, 0.9063, 3, 0, 6)
 
-[node name="Crate3" parent="Props" instance=ExtResource("9_crate")]
+[node name="Crate3" parent="Props" instance=ExtResource("10_crate")]
 transform = Transform3D(0.9063, 0, 0.4226, 0, 1, 0, -0.4226, 0, 0.9063, -3.5, 0, -3)
 
-[node name="Barrel" parent="Props" instance=ExtResource("10_barrel")]
+[node name="Barrel" parent="Props" instance=ExtResource("11_barrel")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 0, 5.6)
 
-[node name="Well" parent="Props" instance=ExtResource("11_well")]
+[node name="Well" parent="Props" instance=ExtResource("12_well")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, -3.5)
 
-[node name="Pine" parent="Props" instance=ExtResource("12_pine")]
+[node name="Pine" parent="Props" instance=ExtResource("13_pine")]
 transform = Transform3D(0.7606, 0, 0.7093, 0, 1.04, 0, -0.7093, 0, 0.7606, -16.57, 0, -18.47)
 
-[node name="Pine2" parent="Props" instance=ExtResource("12_pine")]
+[node name="Pine2" parent="Props" instance=ExtResource("13_pine")]
 transform = Transform3D(-0.7018, 0, 0.8983, 0, 1.14, 0, -0.8983, 0, -0.7018, -17.54, 0, -15.43)
 
-[node name="Pine3" parent="Props" instance=ExtResource("12_pine")]
+[node name="Pine3" parent="Props" instance=ExtResource("13_pine")]
 transform = Transform3D(-0.8886, 0, -0.7456, 0, 1.16, 0, 0.7456, 0, -0.8886, -17.31, 0, -13.96)
 
-[node name="Pine4" parent="Props" instance=ExtResource("12_pine")]
+[node name="Pine4" parent="Props" instance=ExtResource("13_pine")]
 transform = Transform3D(-1.103, 0, -0.1945, 0, 1.12, 0, 0.1945, 0, -1.103, -16.82, 0, -11.39)
 
-[node name="Pine5" parent="Props" instance=ExtResource("12_pine")]
+[node name="Pine5" parent="Props" instance=ExtResource("13_pine")]
 transform = Transform3D(1.0188, 0, 0.254, 0, 1.05, 0, -0.254, 0, 1.0188, -17.79, 0, -9.69)
 
-[node name="Pine6" parent="Props" instance=ExtResource("12_pine")]
+[node name="Pine6" parent="Props" instance=ExtResource("13_pine")]
 transform = Transform3D(-0.0169, 0, -0.9698, 0, 0.97, 0, 0.9698, 0, -0.0169, -16.64, 0, -7.08)
 
-[node name="Pine7" parent="Props" instance=ExtResource("12_pine")]
+[node name="Pine7" parent="Props" instance=ExtResource("13_pine")]
 transform = Transform3D(0.0331, 0, 0.9494, 0, 0.95, 0, -0.9494, 0, 0.0331, -18.11, 0, -5.14)
 
-[node name="Pine8" parent="Props" instance=ExtResource("12_pine")]
+[node name="Pine8" parent="Props" instance=ExtResource("13_pine")]
 transform = Transform3D(-0.068, 0, 1.2982, 0, 1.3, 0, -1.2982, 0, -0.068, -16.99, 0, -2.42)
 
-[node name="Pine9" parent="Props" instance=ExtResource("12_pine")]
+[node name="Pine9" parent="Props" instance=ExtResource("13_pine")]
 transform = Transform3D(-1.2133, 0, -0.1275, 0, 1.22, 0, 0.1275, 0, -1.2133, -17.64, 0, -0.37)
 
-[node name="Pine10" parent="Props" instance=ExtResource("12_pine")]
+[node name="Pine10" parent="Props" instance=ExtResource("13_pine")]
 transform = Transform3D(0.1781, 0, 1.2675, 0, 1.28, 0, -1.2675, 0, 0.1781, -17.17, 0, 2.28)
 
-[node name="Pine11" parent="Props" instance=ExtResource("12_pine")]
+[node name="Pine11" parent="Props" instance=ExtResource("13_pine")]
 transform = Transform3D(-0.662, 0, 0.8785, 0, 1.1, 0, -0.8785, 0, -0.662, -17.37, 0, 4.16)
 
-[node name="Pine12" parent="Props" instance=ExtResource("12_pine")]
+[node name="Pine12" parent="Props" instance=ExtResource("13_pine")]
 transform = Transform3D(-1.1598, 0, -0.0202, 0, 1.16, 0, 0.0202, 0, -1.1598, -17.05, 0, 6.55)
 
-[node name="Pine13" parent="Props" instance=ExtResource("12_pine")]
+[node name="Pine13" parent="Props" instance=ExtResource("13_pine")]
 transform = Transform3D(0.308, 0, -1.1495, 0, 1.19, 0, 1.1495, 0, 0.308, -17.14, 0, 8.24)
 
-[node name="Pine14" parent="Props" instance=ExtResource("12_pine")]
+[node name="Pine14" parent="Props" instance=ExtResource("13_pine")]
 transform = Transform3D(1.2292, 0, -0.0429, 0, 1.23, 0, 0.0429, 0, 1.2292, -17.79, 0, 10.42)
 
-[node name="Pine15" parent="Props" instance=ExtResource("12_pine")]
+[node name="Pine15" parent="Props" instance=ExtResource("13_pine")]
 transform = Transform3D(-0.4311, 0, -0.9244, 0, 1.02, 0, 0.9244, 0, -0.4311, -16.99, 0, 13.09)
 
-[node name="Pine16" parent="Props" instance=ExtResource("12_pine")]
+[node name="Pine16" parent="Props" instance=ExtResource("13_pine")]
 transform = Transform3D(-0.0959, 0, -1.0958, 0, 1.1, 0, 1.0958, 0, -0.0959, -16.81, 0, 15)
 
-[node name="Pine17" parent="Props" instance=ExtResource("12_pine")]
+[node name="Pine17" parent="Props" instance=ExtResource("13_pine")]
 transform = Transform3D(-0.3762, 0, -1.0337, 0, 1.1, 0, 1.0337, 0, -0.3762, 17.53, 0, -17.76)
 
-[node name="Pine18" parent="Props" instance=ExtResource("12_pine")]
+[node name="Pine18" parent="Props" instance=ExtResource("13_pine")]
 transform = Transform3D(-1.1835, 0, 0.1244, 0, 1.19, 0, -0.1244, 0, -1.1835, 18.08, 0, -16.25)
 
-[node name="Pine19" parent="Props" instance=ExtResource("12_pine")]
+[node name="Pine19" parent="Props" instance=ExtResource("13_pine")]
 transform = Transform3D(0.9786, 0, 0.565, 0, 1.13, 0, -0.565, 0, 0.9786, 17.62, 0, -13.34)
 
-[node name="Pine20" parent="Props" instance=ExtResource("12_pine")]
+[node name="Pine20" parent="Props" instance=ExtResource("13_pine")]
 transform = Transform3D(0.7053, 0, 0.9708, 0, 1.2, 0, -0.9708, 0, 0.7053, 17.12, 0, -11.21)
 
-[node name="Pine21" parent="Props" instance=ExtResource("12_pine")]
+[node name="Pine21" parent="Props" instance=ExtResource("13_pine")]
 transform = Transform3D(0.9266, 0, 0.535, 0, 1.07, 0, -0.535, 0, 0.9266, 16.88, 0, -8.86)
 
-[node name="Pine22" parent="Props" instance=ExtResource("12_pine")]
+[node name="Pine22" parent="Props" instance=ExtResource("13_pine")]
 transform = Transform3D(0.0349, 0, 0.9994, 0, 1, 0, -0.9994, 0, 0.0349, 17.26, 0, -7.14)
 
-[node name="Pine23" parent="Props" instance=ExtResource("12_pine")]
+[node name="Pine23" parent="Props" instance=ExtResource("13_pine")]
 transform = Transform3D(1.1182, 0, 0.407, 0, 1.19, 0, -0.407, 0, 1.1182, 16.61, 0, -5.25)
 
-[node name="Pine24" parent="Props" instance=ExtResource("12_pine")]
+[node name="Pine24" parent="Props" instance=ExtResource("13_pine")]
 transform = Transform3D(0.2066, 0, 1.1719, 0, 1.19, 0, -1.1719, 0, 0.2066, 16.75, 0, -2.27)
 
-[node name="Pine25" parent="Props" instance=ExtResource("12_pine")]
+[node name="Pine25" parent="Props" instance=ExtResource("13_pine")]
 transform = Transform3D(-0.5643, 0, 0.7767, 0, 0.96, 0, -0.7767, 0, -0.5643, 17.03, 0, -0.31)
 
-[node name="Pine26" parent="Props" instance=ExtResource("12_pine")]
+[node name="Pine26" parent="Props" instance=ExtResource("13_pine")]
 transform = Transform3D(0.5501, 0, 0.8471, 0, 1.01, 0, -0.8471, 0, 0.5501, 16.86, 0, 1.92)
 
-[node name="Pine27" parent="Props" instance=ExtResource("12_pine")]
+[node name="Pine27" parent="Props" instance=ExtResource("13_pine")]
 transform = Transform3D(0.7552, 0, -0.9326, 0, 1.2, 0, 0.9326, 0, 0.7552, 17.3, 0, 4.05)
 
-[node name="Pine28" parent="Props" instance=ExtResource("12_pine")]
+[node name="Pine28" parent="Props" instance=ExtResource("13_pine")]
 transform = Transform3D(0.2266, 0, 1.0662, 0, 1.09, 0, -1.0662, 0, 0.2266, 18.18, 0, 6.58)
 
-[node name="Pine29" parent="Props" instance=ExtResource("12_pine")]
+[node name="Pine29" parent="Props" instance=ExtResource("13_pine")]
 transform = Transform3D(0.5603, 0, 0.7171, 0, 0.91, 0, -0.7171, 0, 0.5603, 17.37, 0, 8.21)
 
-[node name="Pine30" parent="Props" instance=ExtResource("12_pine")]
+[node name="Pine30" parent="Props" instance=ExtResource("13_pine")]
 transform = Transform3D(-1.0176, 0, -0.3906, 0, 1.09, 0, 0.3906, 0, -1.0176, 18.25, 0, 10.62)
 
-[node name="Pine31" parent="Props" instance=ExtResource("12_pine")]
+[node name="Pine31" parent="Props" instance=ExtResource("13_pine")]
 transform = Transform3D(-0.7919, 0, 0.82, 0, 1.14, 0, -0.82, 0, -0.7919, 17.69, 0, 12.63)
 
-[node name="Pine32" parent="Props" instance=ExtResource("12_pine")]
+[node name="Pine32" parent="Props" instance=ExtResource("13_pine")]
 transform = Transform3D(0.3809, 0, 1.1063, 0, 1.17, 0, -1.1063, 0, 0.3809, 16.93, 0, 15.06)
 
-[node name="Pine33" parent="Props" instance=ExtResource("12_pine")]
+[node name="Pine33" parent="Props" instance=ExtResource("13_pine")]
 transform = Transform3D(-0.708, 0, -0.9062, 0, 1.15, 0, 0.9062, 0, -0.708, -17.26, 0, 14.68)
 
-[node name="Pine34" parent="Props" instance=ExtResource("12_pine")]
+[node name="Pine34" parent="Props" instance=ExtResource("13_pine")]
 transform = Transform3D(-0.5819, 0, 0.8009, 0, 0.99, 0, -0.8009, 0, -0.5819, -14.87, 0, 16.34)
 
-[node name="Pine35" parent="Props" instance=ExtResource("12_pine")]
+[node name="Pine35" parent="Props" instance=ExtResource("13_pine")]
 transform = Transform3D(0.9207, 0, -0.8004, 0, 1.22, 0, 0.8004, 0, 0.9207, -12.81, 0, 15.23)
 
-[node name="Pine36" parent="Props" instance=ExtResource("12_pine")]
+[node name="Pine36" parent="Props" instance=ExtResource("13_pine")]
 transform = Transform3D(-0.8747, 0, 0.6834, 0, 1.11, 0, -0.6834, 0, -0.8747, -10.49, 0, 15.44)
 
-[node name="Pine37" parent="Props" instance=ExtResource("12_pine")]
+[node name="Pine37" parent="Props" instance=ExtResource("13_pine")]
 transform = Transform3D(0.6151, 0, 0.9119, 0, 1.1, 0, -0.9119, 0, 0.6151, -9.02, 0, 14.82)
 
-[node name="Pine38" parent="Props" instance=ExtResource("12_pine")]
+[node name="Pine38" parent="Props" instance=ExtResource("13_pine")]
 transform = Transform3D(-0.4413, 0, 0.83, 0, 0.94, 0, -0.83, 0, -0.4413, -6.81, 0, 14.5)
 
-[node name="Pine39" parent="Props" instance=ExtResource("12_pine")]
+[node name="Pine39" parent="Props" instance=ExtResource("13_pine")]
 transform = Transform3D(0.0809, 0, -1.1572, 0, 1.16, 0, 1.1572, 0, 0.0809, -4.75, 0, 15.53)
 
-[node name="Pine40" parent="Props" instance=ExtResource("12_pine")]
+[node name="Pine40" parent="Props" instance=ExtResource("13_pine")]
 transform = Transform3D(-0.7952, 0, -0.716, 0, 1.07, 0, 0.716, 0, -0.7952, -2.43, 0, 16.29)
 
-[node name="Pine41" parent="Props" instance=ExtResource("12_pine")]
+[node name="Pine41" parent="Props" instance=ExtResource("13_pine")]
 transform = Transform3D(-0.0394, 0, -1.1293, 0, 1.13, 0, 1.1293, 0, -0.0394, -0.5, 0, 15.88)
 
-[node name="Pine42" parent="Props" instance=ExtResource("12_pine")]
+[node name="Pine42" parent="Props" instance=ExtResource("13_pine")]
 transform = Transform3D(1.0963, 0, 0.1736, 0, 1.11, 0, -0.1736, 0, 1.0963, 2.57, 0, 15.55)
 
-[node name="Pine43" parent="Props" instance=ExtResource("12_pine")]
+[node name="Pine43" parent="Props" instance=ExtResource("13_pine")]
 transform = Transform3D(-1.0045, 0, -0.1771, 0, 1.02, 0, 0.1771, 0, -1.0045, 4.69, 0, 15.31)
 
-[node name="Pine44" parent="Props" instance=ExtResource("12_pine")]
+[node name="Pine44" parent="Props" instance=ExtResource("13_pine")]
 transform = Transform3D(-0.2366, 0, 1.2172, 0, 1.24, 0, -1.2172, 0, -0.2366, 6.77, 0, 14.91)
 
-[node name="Pine45" parent="Props" instance=ExtResource("12_pine")]
+[node name="Pine45" parent="Props" instance=ExtResource("13_pine")]
 transform = Transform3D(-0.9959, 0, -0.575, 0, 1.15, 0, 0.575, 0, -0.9959, 8.68, 0, 14.84)
 
-[node name="Pine46" parent="Props" instance=ExtResource("12_pine")]
+[node name="Pine46" parent="Props" instance=ExtResource("13_pine")]
 transform = Transform3D(1.0094, 0, 0.0352, 0, 1.01, 0, -0.0352, 0, 1.0094, 10.59, 0, 15.92)
 
-[node name="Pine47" parent="Props" instance=ExtResource("12_pine")]
+[node name="Pine47" parent="Props" instance=ExtResource("13_pine")]
 transform = Transform3D(-0.3191, 0, -0.9266, 0, 0.98, 0, 0.9266, 0, -0.3191, 12.62, 0, 15.43)
 
-[node name="Pine48" parent="Props" instance=ExtResource("12_pine")]
+[node name="Pine48" parent="Props" instance=ExtResource("13_pine")]
 transform = Transform3D(-1.0574, 0, 0.0739, 0, 1.06, 0, -0.0739, 0, -1.0574, 14.95, 0, 15.25)
 
-[node name="Pine49" parent="Props" instance=ExtResource("12_pine")]
+[node name="Pine49" parent="Props" instance=ExtResource("13_pine")]
 transform = Transform3D(-1.1457, 0, 0.1815, 0, 1.16, 0, -0.1815, 0, -1.1457, 16.6, 0, 14.58)
 
-[node name="Pine50" parent="Props" instance=ExtResource("12_pine")]
+[node name="Pine50" parent="Props" instance=ExtResource("13_pine")]
 transform = Transform3D(1.0033, 0, -0.4259, 0, 1.09, 0, 0.4259, 0, 1.0033, -15.52, 0, -18.77)
 
-[node name="Pine51" parent="Props" instance=ExtResource("12_pine")]
+[node name="Pine51" parent="Props" instance=ExtResource("13_pine")]
 transform = Transform3D(-0.5643, 0, -0.7767, 0, 0.96, 0, 0.7767, 0, -0.5643, -14.31, 0, -18.49)
 
-[node name="Pine52" parent="Props" instance=ExtResource("12_pine")]
+[node name="Pine52" parent="Props" instance=ExtResource("13_pine")]
 transform = Transform3D(-1.0529, 0, -0.7102, 0, 1.27, 0, 0.7102, 0, -1.0529, -11.8, 0, -18.15)
 
-[node name="Pine53" parent="Props" instance=ExtResource("12_pine")]
+[node name="Pine53" parent="Props" instance=ExtResource("13_pine")]
 transform = Transform3D(-0.3899, 0, -1.0713, 0, 1.14, 0, 1.0713, 0, -0.3899, -9.15, 0, -18.98)
 
-[node name="Pine54" parent="Props" instance=ExtResource("12_pine")]
+[node name="Pine54" parent="Props" instance=ExtResource("13_pine")]
 transform = Transform3D(0.8264, 0, 0.7707, 0, 1.13, 0, -0.7707, 0, 0.8264, -7.28, 0, -18.1)
 
-[node name="Pine55" parent="Props" instance=ExtResource("12_pine")]
+[node name="Pine55" parent="Props" instance=ExtResource("13_pine")]
 transform = Transform3D(0.1502, 0, -0.9482, 0, 0.96, 0, 0.9482, 0, 0.1502, -4.83, 0, -19.07)
 
-[node name="Pine56" parent="Props" instance=ExtResource("12_pine")]
+[node name="Pine56" parent="Props" instance=ExtResource("13_pine")]
 transform = Transform3D(1.2716, 0, -0.2703, 0, 1.3, 0, 0.2703, 0, 1.2716, -3.09, 0, -19.37)
 
-[node name="Pine57" parent="Props" instance=ExtResource("12_pine")]
+[node name="Pine57" parent="Props" instance=ExtResource("13_pine")]
 transform = Transform3D(-0.554, 0, 1.0419, 0, 1.18, 0, -1.0419, 0, -0.554, 3.16, 0, -19.09)
 
-[node name="Pine58" parent="Props" instance=ExtResource("12_pine")]
+[node name="Pine58" parent="Props" instance=ExtResource("13_pine")]
 transform = Transform3D(-0.7793, 0, 0.5256, 0, 0.94, 0, -0.5256, 0, -0.7793, 5.57, 0, -19.01)
 
-[node name="Pine59" parent="Props" instance=ExtResource("12_pine")]
+[node name="Pine59" parent="Props" instance=ExtResource("13_pine")]
 transform = Transform3D(0.6757, 0, 0.7773, 0, 1.03, 0, -0.7773, 0, 0.6757, 7.38, 0, -17.77)
 
-[node name="Pine60" parent="Props" instance=ExtResource("12_pine")]
+[node name="Pine60" parent="Props" instance=ExtResource("13_pine")]
 transform = Transform3D(0.1875, 0, 1.0636, 0, 1.08, 0, -1.0636, 0, 0.1875, 9.24, 0, -18.82)
 
-[node name="Pine61" parent="Props" instance=ExtResource("12_pine")]
+[node name="Pine61" parent="Props" instance=ExtResource("13_pine")]
 transform = Transform3D(0.465, 0, -1.0954, 0, 1.19, 0, 1.0954, 0, 0.465, 11.88, 0, -18.11)
 
-[node name="Pine62" parent="Props" instance=ExtResource("12_pine")]
+[node name="Pine62" parent="Props" instance=ExtResource("13_pine")]
 transform = Transform3D(-1.2016, 0, -0.3446, 0, 1.25, 0, 0.3446, 0, -1.2016, 13.8, 0, -17.96)
 
-[node name="Pine63" parent="Props" instance=ExtResource("12_pine")]
+[node name="Pine63" parent="Props" instance=ExtResource("13_pine")]
 transform = Transform3D(-0.891, 0, -0.454, 0, 1, 0, 0.454, 0, -0.891, 15.66, 0, -18.51)
 
-[node name="HouseSoldier" parent="Actors" instance=ExtResource("13_npc")]
+[node name="HouseSoldier" parent="Actors" instance=ExtResource("7_npc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.6, 0, 3.6)
 npc_id = "enemy_imperial_soldier"
 facing = 5
 required_flag = "ch01_ishwara_attacked"
-blocked_by_flag = "ishwara_house_saved"
+blocked_by_flag = "ishwara_house_won"
 
-[node name="HouseSoldier2" parent="Actors" instance=ExtResource("13_npc")]
+[node name="HouseSoldier2" parent="Actors" instance=ExtResource("7_npc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.4, 0, 3.6)
 npc_id = "enemy_imperial_soldier"
 facing = 3
 required_flag = "ch01_ishwara_attacked"
-blocked_by_flag = "ishwara_house_saved"
+blocked_by_flag = "ishwara_house_won"
 
-[node name="Soren" parent="Actors" instance=ExtResource("13_npc")]
+[node name="FleeingSoldier" parent="Story" instance=ExtResource("14_dialogueactor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.4, 0, 3.6)
+npc_id = "enemy_imperial_soldier"
+dialogue_id = "ev01b_house_saved"
+enter_node_id = "start"
+exit_node_id = "yumi_elder"
+exit_offset = Vector3(3.5, 0, 6)
+facing = 2
+
+[node name="RescuedElder" parent="Story" instance=ExtResource("14_dialogueactor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.2, 0, 3)
+npc_id = "npc_village_elder"
+dialogue_id = "ev01b_house_saved"
+enter_node_id = "yumi_elder"
+exit_node_id = "raiden_why"
+enter_offset = Vector3(0, 0, -1.2)
+exit_offset = Vector3(5.5, 0, 1.5)
+facing = 2
+
+[node name="RescuerYumi" parent="Story" instance=ExtResource("14_dialogueactor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.2, 0, 2.8)
+npc_id = "char_02"
+dialogue_id = "ev01b_house_saved"
+enter_node_id = "yumi_elder"
+enter_offset = Vector3(-1, 0, -1.1)
+facing = 2
+
+[node name="Soren" parent="Actors" instance=ExtResource("7_npc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -9.2)
 npc_id = "char_03"
 required_flag = "ch01_ishwara_attacked"
@@ -427,7 +459,7 @@ blocked_by_flag = "soren_joined"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 12)
 collision_layer = 0
 monitorable = false
-script = ExtResource("14_storytrigger")
+script = ExtResource("15_storytrigger")
 dialogue_id = "ev01_ishwara_attack"
 triggers_on_map_entered = true
 
@@ -439,7 +471,7 @@ shape = SubResource("BoxShape3D_9")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 0, 4.2)
 collision_layer = 0
 monitorable = false
-script = ExtResource("14_storytrigger")
+script = ExtResource("15_storytrigger")
 dialogue_id = "ev01b_ishwara_house_ambush"
 blocked_by_flag = "soren_joined"
 
@@ -451,7 +483,7 @@ shape = SubResource("BoxShape3D_10")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -7.6)
 collision_layer = 0
 monitorable = false
-script = ExtResource("14_storytrigger")
+script = ExtResource("15_storytrigger")
 dialogue_id = "ev02_soren_gate"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Story/GateTrigger"]
@@ -462,7 +494,7 @@ shape = SubResource("BoxShape3D_11")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -15)
 collision_layer = 0
 monitorable = false
-script = ExtResource("15_mapexit")
+script = ExtResource("16_mapexit")
 target_scene_path = "res://scenes/world/NorthForestPath.tscn"
 required_flag = "soren_joined"
 locked_notice_key = "north_gate_locked"

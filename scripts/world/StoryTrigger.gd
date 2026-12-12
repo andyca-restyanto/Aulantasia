@@ -14,13 +14,13 @@ const SETTLE_FRAMES: int = 10
 @export var blocked_by_flag: String = ""
 @export var triggers_on_map_entered: bool = false
 
-## `false` bila pemain kembali dari pertarungan di dalam area ini, agar pemain yang kalah
-## tidak langsung bertarung lagi sebelum keluar dan masuk kembali.
+## `false` bila pemain kembali dari pertarungan atau memuat simpanan di dalam area ini,
+## agar pemain yang kalah tidak langsung bertarung lagi sebelum keluar dan masuk kembali.
 var _is_armed: bool = true
 
 
 func _ready() -> void:
-	_is_armed = not SceneFlow.is_returning_from_battle
+	_is_armed = not SceneFlow.is_restoring_position
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
 	if triggers_on_map_entered and _is_armed:

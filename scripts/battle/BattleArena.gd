@@ -33,7 +33,7 @@ func _ready() -> void:
 	_hud.setup(_turn_manager, get_party_units(), _request)
 	EventBus.battle_finished.connect(_on_event_bus_battle_finished)
 	EventBus.battle_started.emit(encounter_id)
-	_turn_manager.start_battle(get_party_units(), get_enemy_units(), _get_enemy_stagger_rounds())
+	_turn_manager.start_battle(get_party_units(), get_enemy_units(), _request)
 
 
 ## Panggil sebelum scene masuk tree.
@@ -109,14 +109,6 @@ func _apply_floor_texture(path: String) -> void:
 	_floor.material_override = material
 
 
-func _get_enemy_stagger_rounds() -> int:
-	if _request.initial_enemy_debuff.is_empty():
-		return 0
-	var debuffs: Dictionary = DataManager.get_entry("battle_rules", "debuffs")
-	return DataManager.read_int(
-		DataManager.read_dict(debuffs, _request.initial_enemy_debuff), "enemy_stagger_rounds", 0)
-
-
 ## Setelah menang: menyalakan `victory_flag` encounter (opsional) dan memberi hadiah batas ronde.
 func _on_event_bus_battle_finished(is_victory: bool) -> void:
 	if not is_victory:
@@ -125,8 +117,6 @@ func _on_event_bus_battle_finished(is_victory: bool) -> void:
 		DataManager.get_encounter(encounter_id), "victory_flag")
 	if not victory_flag.is_empty():
 		GameState.set_flag(victory_flag)
-	if (
-			not _request.on_win_in_limit_item.is_empty()
-			and _turn_manager.round_number <= _request.turn_limit):
+	if _turn_manager.is_limit_reward_available():
 		GameState.add_item(_request.on_win_in_limit_item)
 		_hud.show_reward(_request.on_win_in_limit_item)
