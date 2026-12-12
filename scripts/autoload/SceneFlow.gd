@@ -1,0 +1,167 @@
+extends Node
+## Perpindahan scene yang diminta cerita: ganti map, masuk dan keluar pertarungan, dan akhir chapter.
+##
+## Permintaan datang lewat EventBus. Bila dialog sedang berjalan, perpindahan ditunda sampai
+## dialog itu ditutup. Setelah bertarung, pemain kembali ke scene dan posisi semula.
+
+const BATTLE_SCENE: PackedScene = preload("res://scenes/battle/BattleArena.tscn")
+## Lama pesan menang/kalah terlihat sebelum kembali ke field.
+const BATTLE_RESULT_SECONDS: float = 2.5
+
+## Lama layar gelap memudar setelah pindah scene.
+const FADE_SECONDS: float = 0.5
+## Di atas semua UI lain.
+const FADE_LAYER: int = 100
+
+## `true` selama scene field dimuat ulang setelah pertarungan.
+var is_returning_from_battle: bool = false
+
+## Perpindahan yang menunggu dialog selesai.
+var _pending: Callable
+var _is_in_dialogue: bool = false
+## Pertarungan yang sedang berjalan; `null` di luar pertarungan.
+var _battle: BattleRequest
+var _return_scene_path: String = ""
+## Gerakan pemain di map lama setelah pindah diminta tidak boleh terbawa ke map baru.
+var _is_changing_map: bool = false
+var _has_field_position: bool = false
+var _field_position: Vector3 = Vector3.ZERO
+## Titik masuk map sekarang; kunci `spawns` di `maps.json`.
+var _spawn_id: String = ""
+var _fade: ColorRect
+var _fade_tween: Tween
+
+
+func _ready() -> void:
+	_create_fade()
+	get_tree().scene_changed.connect(_on_scene_changed)
+	EventBus.scene_change_requested.connect(_on_event_bus_scene_change_requested)
+	EventBus.battle_requested.connect(_on_event_bus_battle_requested)
+	EventBus.dialogue_started.connect(_on_event_bus_dialogue_started)
+	EventBus.dialogue_finished.connect(_on_event_bus_dialogue_finished)
+	EventBus.battle_finished.connect(_on_event_bus_battle_finished)
+	EventBus.player_moved.connect(_on_event_bus_player_moved)
+
+
+## Posisi pemain saat map dimuat: posisi terakhirnya bila kembali dari pertarungan,
+## atau titik masuk yang diminta pintu keluar map sebelumnya.
+func get_field_position(map_data: Dictionary, fallback: Vector3) -> Vector3:
+	if _has_field_position:
+		return _field_position
+	if not _spawn_id.is_empty():
+		return DataManager.read_vector3(
+			DataManager.read_dict(map_data, "spawns"), _spawn_id, fallback)
+	return DataManager.read_vector3(map_data, "player_spawn", fallback)
+
+
+func _run_after_dialogue(transition: Callable) -> void:
+	if not _is_in_dialogue:
+		# Permintaan bisa datang dari callback fisika (area pemicu), saat scene tidak boleh dilepas.
+		transition.call_deferred()
+		return
+	if _pending.is_valid():
+		push_warning("SceneFlow: satu dialog hanya boleh meminta satu perpindahan scene; yang terakhir dipakai.")
+	_pending = transition
+
+
+func _change_scene(scene_path: String, spawn_id: String) -> void:
+	if not ResourceLoader.exists(scene_path, "PackedScene"):
+		push_warning("SceneFlow: scene '%s' belum ada, tetap di scene sekarang." % scene_path)
+		return
+	_is_changing_map = true
+	_has_field_position = false
+	_spawn_id = spawn_id
+	get_tree().change_scene_to_file(scene_path)
+
+
+func _start_battle(request: BattleRequest) -> void:
+	# Pemain sudah keluar map pada frame yang sama; pertarungannya gugur.
+	if _is_changing_map:
+		return
+	if _battle != null:
+		push_warning("SceneFlow: pertarungan '%s' masih berjalan." % _battle.encounter_id)
+		return
+	if not DataManager.has_entry("encounters", request.encounter_id):
+		push_error("SceneFlow: encounter '%s' tidak ada di encounters.json." % request.encounter_id)
+		return
+	_battle = request
+	var current_scene: Node = get_tree().current_scene
+	_return_scene_path = "" if current_scene == null else current_scene.scene_file_path
+	if _return_scene_path.is_empty():
+		_return_scene_path = ProjectSettings.get_setting("application/run/main_scene", "")
+	var arena: BattleArena = BATTLE_SCENE.instantiate()
+	arena.setup(request)
+	get_tree().change_scene_to_node(arena)
+
+
+func _return_to_field(finished_battle: BattleRequest, is_victory: bool) -> void:
+	is_returning_from_battle = true
+	get_tree().change_scene_to_file(_return_scene_path)
+	await get_tree().scene_changed
+	is_returning_from_battle = false
+	if not is_victory or finished_battle.on_win_dialogue.is_empty():
+		return
+	if not EventBus.dialogue_requested.has_connections():
+		push_warning("SceneFlow: '%s' tidak punya DialogueBox untuk dialog '%s'." % [
+			_return_scene_path, finished_battle.on_win_dialogue])
+	EventBus.dialogue_requested.emit(finished_battle.on_win_dialogue)
+
+
+func _create_fade() -> void:
+	var layer: CanvasLayer = CanvasLayer.new()
+	layer.layer = FADE_LAYER
+	add_child(layer)
+	_fade = ColorRect.new()
+	_fade.color = Color.BLACK
+	_fade.modulate.a = 0.0
+	_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_fade.set_anchors_preset(Control.PRESET_FULL_RECT)
+	layer.add_child(_fade)
+
+
+func _on_scene_changed() -> void:
+	_is_changing_map = false
+	if _fade_tween != null:
+		_fade_tween.kill()
+	_fade.modulate.a = 1.0
+	_fade_tween = create_tween()
+	_fade_tween.tween_property(_fade, "modulate:a", 0.0, FADE_SECONDS)
+
+
+func _on_event_bus_scene_change_requested(scene_path: String, spawn_id: String) -> void:
+	_run_after_dialogue(_change_scene.bind(scene_path, spawn_id))
+
+
+func _on_event_bus_battle_requested(request: BattleRequest) -> void:
+	_run_after_dialogue(_start_battle.bind(request))
+
+
+func _on_event_bus_dialogue_started(_dialogue_id: String) -> void:
+	_is_in_dialogue = true
+
+
+func _on_event_bus_dialogue_finished(_dialogue_id: String) -> void:
+	_is_in_dialogue = false
+	if _pending.is_valid():
+		var transition: Callable = _pending
+		_pending = Callable()
+		transition.call()
+
+
+## Saat kalah, HP dan spell charge party tetap seperti sebelum bertarung (lihat TurnManager),
+## jadi pemain bisa langsung mencoba lagi dari field.
+func _on_event_bus_battle_finished(is_victory: bool) -> void:
+	# `null` bila BattleArena dijalankan sendirian (F6).
+	if _battle == null:
+		return
+	await get_tree().create_timer(BATTLE_RESULT_SECONDS).timeout
+	var finished_battle: BattleRequest = _battle
+	_battle = null
+	_return_to_field(finished_battle, is_victory)
+
+
+func _on_event_bus_player_moved(world_position: Vector3) -> void:
+	if _is_changing_map:
+		return
+	_has_field_position = true
+	_field_position = world_position

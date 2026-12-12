@@ -4,8 +4,18 @@
 - **Engine:** Godot 4.x (Forward+ Renderer untuk mendukung efek HD-2D: Depth of Field, Dynamic Shadows, Volumetric Fog, dan Bloom).
 - **Genre:** Classic Turn-Based JRPG (2.5D / HD-2D Isometric ala Suikoden II Remaster).
 - **Core Mechanics:** 
-  - **Party aktif & cadangan:** Pertarungan turn-based dengan maksimal 6 anggota aktif (3 Front Row, 3 Back Row) dan Weapon Range (`S`, `M`, `L`). Karakter lain yang sudah direkrut otomatis menjadi cadangan (`GameState.reserve_party`) dan bisa ditukar ke slot aktif lewat `GameState.set_party_slot()`.
+  - **Party aktif & cadangan:** Pertarungan turn-based dengan maksimal 6 anggota aktif (3 Front Row, 3 Back Row) dan Weapon Range (`S`, `M`, `L`). Karakter ke-7 dan seterusnya otomatis menjadi cadangan (`GameState.reserve_party`) dan bisa ditukar ke slot aktif lewat `GameState.set_party_slot()`.
   - **True Rune & Magic Slot System** (Head, Right Hand, Left Hand) dengan sistem Spell Charges (Level 1-4 MP).
+  - **Sovereign Crest Rune (True Rune milik Raiden, `hero_01`):** Raiden memulai game **tanpa Rune**. Ia mendapatkan Sovereign Crest Rune di tengah Chapter 1 lewat event dramatis di Gua Pesisir. Adegan sebelum event itu tidak boleh menampilkan Raiden memiliki lambang atau memakai kekuatannya. Level spell terbuka menurut jumlah Gema Cakrawala yang terkumpul:
+
+    | Spell Level | Syarat terbuka |
+    |---|---|
+    | 1 - Cakrawala Radiance | Langsung aktif setelah event Gua Pesisir; satu-satunya yang aktif di Chapter 1 |
+    | 2 | 25 Gema Cakrawala |
+    | 3 | 60 Gema Cakrawala |
+    | 4 | 108 Gema Cakrawala |
+
+    Syaratnya tercatat di `unlock_condition` tiap spell (`runes.json`). `GameState.gd` memeriksanya setiap kali flag, jumlah Gema, atau rune berubah. Rune dipasang lewat aksi dialog `equip_rune` di `ev05b_rune_awakening` (event Gua Pesisir).
   - **108 Gema Cakrawala (The 108 Echoes of the Firmament):** Sistem perekrutan 108 karakter sekaligus penggerak perkembangan Castle HQ. Setiap karakter memegang satu nomor Gema yang unik di `characters.json`:
 
     | Tingkat | `echo_tier` | `echo_number` | Peran |
@@ -17,7 +27,7 @@
   - **Resonansi Cakrawala (Firmament Resonance):** Menggantikan sistem Unite Attack biasa. Karakter dengan gelar Gema yang selaras dapat memicu serangan kombinasi khusus dan memperkuat segel Sovereign Crest Rune milik Raiden.
     - Pasangan yang selaras didefinisikan di `unites.json` (`members`) dan dijalankan `UniteSystem.gd`. Nama teknis `unite` dipertahankan di kode dan data; teks untuk pemain memakai "Resonansi".
     - Semua anggota harus ada di party aktif, masih hidup, dan giliran rekannya di ronde itu ikut terpakai.
-    - Penguatan segel Sovereign Crest Rune belum diimplementasikan.
+    - Pembukaan segel Sovereign Crest Rune mengikuti jumlah Gema yang terkumpul (lihat tabel di atas).
 
 ## 2. Visual & Resolution Standards
 - **Base Viewport:** 1920x1080 (Stretch Mode: `canvas_items`, Aspect: `expand`).
@@ -38,9 +48,9 @@ res://
 ├── scenes/
 │   ├── battle/         # BattleArena.tscn, BattleUnit.tscn
 │   ├── castle/         # CastleHQ.tscn & ruangan fasilitas
-│   ├── ui/             # DialogueBox.tscn, PartyMenu.tscn, BattleHUD.tscn
-│   └── world/          # Peta kota, dungeon, dan world map
+│   ├── ui/             # DialogueBox.tscn, PartyMenu.tscn, FirmamentTabletUI.tscn, BattleHUD.tscn
+│   └── world/          # Peta field (mewarisi FieldBase.tscn), NPC.tscn, ItemPickup.tscn, dan props/
 └── scripts/
-    ├── autoload/       # Singleton: GameState.gd, DataManager.gd, AudioManager.gd, EventBus.gd
+    ├── autoload/       # Singleton: GameState.gd, DataManager.gd, AudioManager.gd, EventBus.gd, SceneFlow.gd (pindah scene & pertarungan)
     ├── battle/         # TurnManager.gd, DamageCalculator.gd, UniteSystem.gd (Resonansi Cakrawala)
-    └── world/          # PlayerController3D.gd, NPCInteractable.gd
+    └── world/          # PlayerController3D.gd, NPCInteractable.gd, StoryTrigger.gd, MapExit.gd, RandomEncounters.gd

@@ -1,0 +1,160 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/PartyMenu.gd" id="1_menu"]
+[ext_resource type="Theme" path="res://scenes/ui/GameTheme.tres" id="2_theme"]
+
+[node name="PartyMenu" type="CanvasLayer"]
+process_mode = 3
+layer = 20
+script = ExtResource("1_menu")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+
+[node name="Background" type="ColorRect" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.04, 0.09, 0.88)
+
+[node name="Margin" type="MarginContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 64
+theme_override_constants/margin_top = 48
+theme_override_constants/margin_right = 64
+theme_override_constants/margin_bottom = 48
+
+[node name="Page" type="VBoxContainer" parent="Root/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Header" type="HBoxContainer" parent="Root/Margin/Page"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="TitleLabel" type="Label" parent="Root/Margin/Page/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.98, 0.83, 0.5, 1)
+theme_override_font_sizes/font_size = 44
+
+[node name="TabletButton" type="Button" parent="Root/Margin/Page/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"CompactButton"
+
+[node name="CloseButton" type="Button" parent="Root/Margin/Page/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"CompactButton"
+
+[node name="Body" type="HBoxContainer" parent="Root/Margin/Page"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 48
+
+[node name="Formation" type="VBoxContainer" parent="Root/Margin/Page/Body"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="FrontLabel" type="Label" parent="Root/Margin/Page/Body/Formation"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+
+[node name="FrontRow" type="HBoxContainer" parent="Root/Margin/Page/Body/Formation"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="BackLabel" type="Label" parent="Root/Margin/Page/Body/Formation"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+
+[node name="BackRow" type="HBoxContainer" parent="Root/Margin/Page/Body/Formation"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="Reserve" type="VBoxContainer" parent="Root/Margin/Page/Body"]
+custom_minimum_size = Vector2(440, 0)
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="ReserveLabel" type="Label" parent="Root/Margin/Page/Body/Reserve"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+
+[node name="ReserveEmptyLabel" type="Label" parent="Root/Margin/Page/Body/Reserve"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.6, 0.66, 1)
+theme_override_font_sizes/font_size = 22
+
+[node name="Scroll" type="ScrollContainer" parent="Root/Margin/Page/Body/Reserve"]
+layout_mode = 2
+size_flags_vertical = 3
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="ReserveList" type="VBoxContainer" parent="Root/Margin/Page/Body/Reserve/Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="SendToReserveButton" type="Button" parent="Root/Margin/Page/Body/Reserve"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"CompactButton"
+
+[node name="HintLabel" type="Label" parent="Root/Margin/Page"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.83, 0.5, 1)
+theme_override_font_sizes/font_size = 24
+
+[node name="DetailPanel" type="PanelContainer" parent="Root/Margin/Page"]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+
+[node name="Detail" type="VBoxContainer" parent="Root/Margin/Page/DetailPanel"]
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="DetailNameLabel" type="Label" parent="Root/Margin/Page/DetailPanel/Detail"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.83, 0.5, 1)
+theme_override_font_sizes/font_size = 28
+
+[node name="DetailStatsLabel" type="Label" parent="Root/Margin/Page/DetailPanel/Detail"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+
+[node name="DetailRangeLabel" type="Label" parent="Root/Margin/Page/DetailPanel/Detail"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 22

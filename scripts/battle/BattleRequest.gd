@@ -1,0 +1,25 @@
+class_name BattleRequest
+extends RefCounted
+## Permintaan memulai pertarungan beserta aturan khususnya, dibaca dari aksi dialog `start_battle`.
+
+## ID entri di `encounters.json`.
+var encounter_id: String = ""
+## Dialog yang diputar di field setelah menang; `""` jika tidak ada.
+var on_win_dialogue: String = ""
+## Batas ronde untuk mendapat `on_win_in_limit_item`; 0 = tanpa batas.
+var turn_limit: int = 0
+## Item hadiah bila menang dalam `turn_limit` ronde; `""` jika tidak ada.
+var on_win_in_limit_item: String = ""
+## Kunci di tabel `debuffs` pada `battle_rules.json`; `""` jika tidak ada.
+var initial_enemy_debuff: String = ""
+
+
+static func from_action(action: Dictionary) -> BattleRequest:
+	var request: BattleRequest = BattleRequest.new()
+	request.encounter_id = DataManager.read_string(action, "encounter_id", "")
+	request.on_win_dialogue = DataManager.read_optional_string(action, "on_win_dialogue")
+	request.on_win_in_limit_item = DataManager.read_optional_string(action, "on_win_in_limit_item")
+	request.initial_enemy_debuff = DataManager.read_optional_string(action, "initial_enemy_debuff")
+	if action.has("turn_limit"):
+		request.turn_limit = DataManager.read_int(action, "turn_limit", 0)
+	return request

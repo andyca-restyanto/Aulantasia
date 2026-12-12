@@ -1,6 +1,216 @@
 {
-	"world_map": {
-		"display_name": "Dataran Aulantasia",
-		"player_spawn": [0.0, 0.0, 4.0]
-	}
+  "world_map": {
+    "display_name": "Dataran Aulantasia",
+    "player_spawn": [
+      0.0,
+      0.0,
+      4.0
+    ]
+  },
+  "ishwara_peaceful": {
+    "display_name": "Desa Ishwara",
+    "player_spawn": [
+      -11,
+      0,
+      5
+    ],
+    "objectives": [
+      {
+        "text": "Bangun dan temui Yumi.",
+        "condition": {
+          "blocked_by_flag": "ch01_morning_started"
+        }
+      },
+      {
+        "text": "Jelajahi desa, lalu temui Soren di pos jaga utara.",
+        "condition": {
+          "required_flag": "ch01_morning_started",
+          "blocked_by_flag": "ishwara_prologue_done"
+        }
+      }
+    ]
+  },
+  "ishwara_gate": {
+    "display_name": "Gerbang Ishwara",
+    "player_spawn": [
+      0,
+      0,
+      12
+    ],
+    "objectives": [
+      {
+        "text": "Lindungi peti segel dari pasukan Zepharion!",
+        "condition": {
+          "blocked_by_flag": "ch01_ishwara_attacked"
+        }
+      },
+      {
+        "text": "Lari ke gerbang utara. Rumah tetua di timur sedang dikepung!",
+        "condition": {
+          "required_flag": "ch01_ishwara_attacked",
+          "blocked_by_flag": "soren_joined"
+        }
+      },
+      {
+        "text": "Ikuti Soren ke jalan rahasia di utara.",
+        "condition": {
+          "required_flag": "soren_joined"
+        }
+      }
+    ]
+  },
+  "north_forest_path": {
+    "display_name": "Jalur Hutan Utara",
+    "player_spawn": [
+      0,
+      0,
+      17
+    ],
+    "spawns": {
+      "from_oakhaven": [
+        0,
+        0,
+        -14
+      ]
+    },
+    "random_encounters": {
+      "encounter_ids": [
+        "ch01_imperial_scouts",
+        "ch01_forest_pair"
+      ],
+      "min_distance": 22,
+      "max_distance": 38
+    },
+    "objectives": [
+      {
+        "text": "Susuri jalur hutan ke utara.",
+        "condition": {
+          "blocked_by_flag": "kael_joined"
+        }
+      },
+      {
+        "text": "Lanjutkan ke pelabuhan Oakhaven di utara.",
+        "condition": {
+          "required_flag": "kael_joined"
+        }
+      }
+    ]
+  },
+  "oakhaven_port": {
+    "display_name": "Pelabuhan Oakhaven",
+    "player_spawn": [
+      -19,
+      0,
+      0
+    ],
+    "objectives": [
+      {
+        "text": "Masuk ke alun-alun Oakhaven.",
+        "condition": {
+          "blocked_by_flag": "oakhaven_curfew_seen"
+        }
+      },
+      {
+        "text": "Cari kabar di kedai The Rusty Anchor.",
+        "condition": {
+          "required_flag": "oakhaven_curfew_seen",
+          "blocked_by_flag": "tavern_intel_heard"
+        }
+      },
+      {
+        "text": "Serahkan Moonleaf Herb kepada Mira di klinik.",
+        "condition": {
+          "required_flag": "tavern_intel_heard",
+          "blocked_by_flag": "mira_joined",
+          "required_item": "moonleaf_herb"
+        }
+      },
+      {
+        "text": "Temui Mira di klinik. Moonleaf Herb tumbuh di tepi sungai Jalur Hutan Utara.",
+        "condition": {
+          "required_flag": "tavern_intel_heard",
+          "blocked_by_flag": "mira_joined"
+        }
+      },
+      {
+        "text": "Serahkan manifest kepada Vesper di gudang dermaga.",
+        "condition": {
+          "required_flag": "mira_joined",
+          "blocked_by_flag": "vesper_joined",
+          "required_item": "zepharion_manifest"
+        }
+      },
+      {
+        "text": "Cari manifest Zepharion di pos dermaga timur.",
+        "condition": {
+          "required_flag": "mira_joined",
+          "blocked_by_flag": "vesper_joined"
+        }
+      },
+      {
+        "text": "Naik ke kapal Mistral di ujung dermaga.",
+        "condition": {
+          "required_flag": "vesper_joined"
+        }
+      }
+    ]
+  },
+  "sea_cavern_path": {
+    "display_name": "Gua Pesisir",
+    "player_spawn": [
+      -12.5,
+      0,
+      7
+    ],
+    "objectives": [
+      {
+        "text": "Periksa haluan kapal.",
+        "condition": {
+          "blocked_by_flag": "brindle_path_cleared"
+        }
+      },
+      {
+        "text": "Susuri gua menuju Desa Tambang Brindle.",
+        "condition": {
+          "required_flag": "brindle_path_cleared"
+        }
+      }
+    ]
+  },
+  "brindle_mine_town": {
+    "display_name": "Desa Tambang Brindle",
+    "player_spawn": [
+      -19,
+      0,
+      8
+    ],
+    "objectives": [
+      {
+        "text": "Seberangi jembatan lorong tambang.",
+        "condition": {
+          "blocked_by_flag": "brindle_hostages_freed"
+        }
+      },
+      {
+        "text": "Bebaskan pandai besi Darian di bengkel.",
+        "condition": {
+          "required_flag": "brindle_hostages_freed",
+          "blocked_by_flag": "darian_joined"
+        }
+      },
+      {
+        "text": "Geledah barak tambang di utara.",
+        "condition": {
+          "required_flag": "north_fallen",
+          "blocked_by_flag": "soul_cannon_blueprint_found"
+        }
+      },
+      {
+        "text": "Lari ke tebing pelabuhan barat, di seberang jembatan!",
+        "condition": {
+          "required_flag": "soul_cannon_blueprint_found"
+        }
+      }
+    ]
+  }
 }

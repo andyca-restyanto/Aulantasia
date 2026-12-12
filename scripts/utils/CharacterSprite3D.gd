@@ -7,12 +7,27 @@ extends Sprite3D
 enum Facing { DOWN, DOWN_LEFT, LEFT, UP_LEFT, UP, UP_RIGHT, RIGHT, DOWN_RIGHT }
 
 const DIRECTION_ROWS: int = 8
+const OCTANT_ANGLE: float = TAU / 8.0
+## Oktan sudut layar (0 = kanan, berputar searah jarum jam karena sumbu Y layar ke bawah) -> Facing.
+const OCTANT_TO_FACING: Array[Facing] = [
+	Facing.RIGHT, Facing.DOWN_RIGHT, Facing.DOWN, Facing.DOWN_LEFT,
+	Facing.LEFT, Facing.UP_LEFT, Facing.UP, Facing.UP_RIGHT,
+]
 ## Skala dunia: 1 unit 3D = 128 px sprite (satu frame standar).
 const WORLD_PIXEL_SIZE: float = 1.0 / 128.0
 
 var _walk_frames: int = 1
 var _anim_fps: float = 0.0
 var _anim_time: float = 0.0
+
+
+## Oktan terdekat (0-7) dari arah di layar.
+static func get_octant(direction: Vector2) -> int:
+	return wrapi(roundi(direction.angle() / OCTANT_ANGLE), 0, 8)
+
+
+static func get_facing(direction: Vector2) -> Facing:
+	return OCTANT_TO_FACING[get_octant(direction)]
 
 
 ## Memuat sheet dan parameter animasi dari entri karakter atau musuh.

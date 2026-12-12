@@ -10,21 +10,33 @@ extends Node
 @export_range(0.0, 5.0, 0.1) var action_delay_seconds: float = 1.2
 
 var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+## Ronde yang sedang berjalan, mulai dari 1; 0 sebelum pertarungan dimulai.
+var round_number: int = 0
 
 var _party: Array[BattleUnit] = []
 var _enemies: Array[BattleUnit] = []
 ## Unit yang belum mendapat giliran di ronde ini, urut giliran.
 var _waiting_units: Array[BattleUnit] = []
 var _current_unit: BattleUnit
+## Musuh kehilangan giliran sampai ronde ini selesai.
+var _enemy_stagger_rounds: int = 0
 
 
-func start_battle(party: Array[BattleUnit], enemies: Array[BattleUnit]) -> void:
+## `enemy_stagger_rounds` = jumlah ronde awal saat musuh tidak mendapat giliran.
+func start_battle(
+		party: Array[BattleUnit], enemies: Array[BattleUnit],
+		enemy_stagger_rounds: int = 0) -> void:
 	_party = party
 	_enemies = enemies
+	_enemy_stagger_rounds = enemy_stagger_rounds
 	if not _has_living(_party) or not _has_living(_enemies):
 		push_error("TurnManager: pertarungan butuh minimal satu unit hidup di tiap pihak.")
 		return
 	_run_battle()
+
+
+func are_enemies_staggered() -> bool:
+	return round_number <= _enemy_stagger_rounds
 
 
 ## Unit yang sedang giliran, diikuti yang masih menunggu di ronde ini.
@@ -82,6 +94,7 @@ func is_action_valid(action: BattleAction) -> bool:
 func _run_battle() -> void:
 	while _has_living(_party) and _has_living(_enemies):
 		if _waiting_units.is_empty():
+			round_number += 1
 			_waiting_units = _build_turn_order()
 		_current_unit = _waiting_units.pop_front()
 		if not _current_unit.is_alive():
@@ -118,7 +131,9 @@ func _finish_battle() -> void:
 
 ## SPD tertinggi lebih dulu. Seri: party mendahului musuh, lalu slot terkecil.
 func _build_turn_order() -> Array[BattleUnit]:
-	var order: Array[BattleUnit] = _get_living(_party) + _get_living(_enemies)
+	var order: Array[BattleUnit] = _get_living(_party)
+	if not are_enemies_staggered():
+		order.append_array(_get_living(_enemies))
 	order.sort_custom(func(a: BattleUnit, b: BattleUnit) -> bool:
 		if a.get_stat("spd") != b.get_stat("spd"):
 			return a.get_stat("spd") > b.get_stat("spd")

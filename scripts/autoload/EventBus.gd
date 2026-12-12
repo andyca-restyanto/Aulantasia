@@ -20,6 +20,10 @@ signal flag_changed(flag_name: String, value: bool)
 @warning_ignore("unused_signal")
 signal character_recruited(character_id: String)
 
+## Dipancarkan saat rune di sebuah slot karakter berubah; `rune_id` kosong = dilepas.
+@warning_ignore("unused_signal")
+signal rune_equipped(character_id: String, slot_name: String, rune_id: String)
+
 ## Dipancarkan saat susunan 6 slot party berubah.
 @warning_ignore("unused_signal")
 signal party_changed(party_slots: Array[String])
@@ -35,6 +39,35 @@ signal dialogue_started(dialogue_id: String)
 ## Dipancarkan setelah dialog ditutup dan semua aksinya dijalankan.
 @warning_ignore("unused_signal")
 signal dialogue_finished(dialogue_id: String)
+
+## Minta pindah ke scene lain; ditangani SceneFlow setelah dialog yang berjalan selesai.
+## `spawn_id` = kunci `spawns` map tujuan di `maps.json`, atau `""` untuk `player_spawn`.
+@warning_ignore("unused_signal")
+signal scene_change_requested(scene_path: String, spawn_id: String)
+
+## Dipancarkan saat objek yang bisa dipakai pemain berganti; `""` = tidak ada.
+@warning_ignore("unused_signal")
+signal interaction_prompt_changed(prompt: String)
+
+## Minta FieldHUD menampilkan teks `notices` dari `field_text.json`, diisi dengan `values`.
+@warning_ignore("unused_signal")
+signal field_notice_requested(notice_key: String, values: Dictionary)
+
+## Minta memulai pertarungan; ditangani SceneFlow setelah dialog yang berjalan selesai.
+@warning_ignore("unused_signal")
+signal battle_requested(request: BattleRequest)
+
+## Dipancarkan saat cerita menutup sebuah chapter, sebelum pindah ke scene berikutnya.
+@warning_ignore("unused_signal")
+signal chapter_ended(chapter_number: int)
+
+## Minta FirmamentTabletUI dibuka (dari PartyMenu, atau nanti dari loh batu di Castle HQ).
+@warning_ignore("unused_signal")
+signal firmament_tablet_requested
+
+## Dipancarkan setelah FirmamentTabletUI ditutup.
+@warning_ignore("unused_signal")
+signal firmament_tablet_closed
 
 ## Dipancarkan setelah semua unit ditempatkan di BattleArena.
 @warning_ignore("unused_signal")

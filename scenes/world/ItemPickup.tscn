@@ -1,0 +1,53 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/ItemPickup.gd" id="1_itempickup"]
+[ext_resource type="Material" path="res://assets/textures/mat_herb.tres" id="2_mat_herb"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_1"]
+radius = 0.8
+
+[sub_resource type="PrismMesh" id="PrismMesh_2"]
+material = ExtResource("2_mat_herb")
+size = Vector3(0.16, 0.5, 0.04)
+
+[node name="ItemPickup" type="Area3D"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_itempickup")
+prompt_key = "take"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = SubResource("SphereShape3D_1")
+
+[node name="Leaf" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9135, -0.4067, 0, 0.4067, 0.9135, 0, 0.24, 0.12)
+mesh = SubResource("PrismMesh_2")
+cast_shadow = 0
+
+[node name="Leaf2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.309, 0.3868, 0.8688, 0, 0.9135, -0.4067, -0.9511, 0.1257, 0.2823, 0.1143, 0.24, 0.0367)
+mesh = SubResource("PrismMesh_2")
+cast_shadow = 0
+
+[node name="Leaf3" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.809, 0.2391, 0.537, 0, 0.9135, -0.4067, -0.5878, -0.3291, -0.7391, 0.0699, 0.24, -0.0976)
+mesh = SubResource("PrismMesh_2")
+cast_shadow = 0
+
+[node name="Leaf4" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.809, -0.2391, -0.537, 0, 0.9135, -0.4067, 0.5878, -0.3291, -0.7391, -0.0715, 0.24, -0.0964)
+mesh = SubResource("PrismMesh_2")
+cast_shadow = 0
+
+[node name="Leaf5" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.309, -0.3868, -0.8688, 0, 0.9135, -0.4067, 0.9511, 0.1257, 0.2823, -0.1136, 0.24, 0.0386)
+mesh = SubResource("PrismMesh_2")
+cast_shadow = 0
+
+[node name="Glow" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0.2)
+light_color = Color(0.6588, 0.9412, 0.8784, 1)
+light_energy = 0.9
+omni_range = 2.5

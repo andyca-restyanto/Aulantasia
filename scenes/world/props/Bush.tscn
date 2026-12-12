@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/textures/mat_leaf.tres" id="1_mat_leaf"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_1"]
+material = ExtResource("1_mat_leaf")
+radius = 0.5
+height = 0.8
+radial_segments = 10
+rings = 5
+
+[sub_resource type="SphereMesh" id="SphereMesh_2"]
+material = ExtResource("1_mat_leaf")
+radius = 0.38
+height = 0.6
+radial_segments = 10
+rings = 5
+
+[sub_resource type="SphereMesh" id="SphereMesh_3"]
+material = ExtResource("1_mat_leaf")
+radius = 0.34
+height = 0.55
+radial_segments = 10
+rings = 5
+
+[node name="Bush" type="StaticBody3D"]
+
+[node name="A" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+mesh = SubResource("SphereMesh_1")
+
+[node name="B" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0.22, 0.1)
+mesh = SubResource("SphereMesh_2")
+
+[node name="C" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42, 0.2, 0.12)
+mesh = SubResource("SphereMesh_3")

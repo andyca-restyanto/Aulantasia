@@ -124,8 +124,73 @@ corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_choice_disabled"]
+content_margin_left = 28.0
+content_margin_top = 14.0
+content_margin_right = 28.0
+content_margin_bottom = 14.0
+bg_color = Color(0.06, 0.08, 0.16, 0.6)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.25, 0.25, 0.28, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card_selected"]
+content_margin_left = 20.0
+content_margin_top = 6.0
+content_margin_right = 20.0
+content_margin_bottom = 6.0
+bg_color = Color(0.3, 0.24, 0.1, 0.95)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.98, 0.83, 0.5, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_echo"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1, 0.11, 0.16, 0.9)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.28, 0.28, 0.32, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_echo_found"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.2, 0.18, 0.12, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.83, 0.69, 0.42, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
 [resource]
 Button/font_sizes/font_size = 30
+Button/styles/disabled = SubResource("StyleBoxFlat_choice_disabled")
 Button/styles/focus = SubResource("StyleBoxFlat_choice_focus")
 Button/styles/hover = SubResource("StyleBoxFlat_choice_hover")
 Button/styles/normal = SubResource("StyleBoxFlat_choice")
@@ -138,4 +203,18 @@ CompactButton/styles/normal = SubResource("StyleBoxFlat_compact")
 CompactButton/styles/pressed = SubResource("StyleBoxFlat_compact_hover")
 DialoguePanel/base_type = &"PanelContainer"
 DialoguePanel/styles/panel = SubResource("StyleBoxFlat_dialogue_panel")
+EchoButton/base_type = &"Button"
+EchoButton/colors/font_color = Color(0.5, 0.5, 0.56, 1)
+EchoButton/font_sizes/font_size = 20
+EchoButton/styles/hover = SubResource("StyleBoxFlat_echo")
+EchoButton/styles/normal = SubResource("StyleBoxFlat_echo")
+EchoButton/styles/pressed = SubResource("StyleBoxFlat_echo")
+FoundEchoButton/base_type = &"Button"
+FoundEchoButton/styles/hover = SubResource("StyleBoxFlat_echo_found")
+FoundEchoButton/styles/normal = SubResource("StyleBoxFlat_echo_found")
+FoundEchoButton/styles/pressed = SubResource("StyleBoxFlat_echo_found")
 PanelContainer/styles/panel = SubResource("StyleBoxFlat_hud_panel")
+SelectedCardButton/base_type = &"Button"
+SelectedCardButton/styles/hover = SubResource("StyleBoxFlat_card_selected")
+SelectedCardButton/styles/normal = SubResource("StyleBoxFlat_card_selected")
+SelectedCardButton/styles/pressed = SubResource("StyleBoxFlat_card_selected")

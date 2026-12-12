@@ -11,6 +11,7 @@ const STATUS_PANEL_SCENE: PackedScene = preload("res://scenes/ui/BattleStatusPan
 const CURSOR_HEIGHT: float = 1.05
 
 var _turn_manager: TurnManager
+var _request: BattleRequest
 var _actor: BattleUnit
 ## Unit yang sedang disorot saat memilih target.
 var _highlighted_target: BattleUnit
@@ -63,12 +64,20 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 ## Dipanggil BattleArena setelah semua unit siap, sebelum pertarungan dimulai.
-func setup(turn_manager: TurnManager, party: Array[BattleUnit]) -> void:
+func setup(
+		turn_manager: TurnManager, party: Array[BattleUnit], request: BattleRequest) -> void:
 	_turn_manager = turn_manager
+	_request = request
 	for unit: BattleUnit in party:
 		var panel: BattleStatusPanel = STATUS_PANEL_SCENE.instantiate()
 		_status_panels.add_child(panel)
 		panel.setup(unit)
+
+
+## Menambahkan nama item hadiah ke pesan kemenangan.
+func show_reward(item_id: String) -> void:
+	_message_label.text += " " + _get_text("messages", "reward").format({
+		"name": DataManager.read_string(DataManager.get_item(item_id), "name", item_id)})
 
 
 # --- Menu ---
@@ -82,7 +91,7 @@ func _show_commands() -> void:
 
 	_set_enabled(_attack_button, not _turn_manager.get_attack_targets(_actor).is_empty())
 	_set_enabled(_rune_button, _actor.get_spells().any(_actor.can_cast))
-	_set_enabled(_item_button, not GameState.get_owned_item_ids().is_empty())
+	_set_enabled(_item_button, not GameState.get_owned_item_ids(GameState.CATEGORY_CONSUMABLE).is_empty())
 	_set_enabled(_unite_button, not _turn_manager.get_available_unites(_actor).is_empty())
 	_command_panel.show()
 	if _attack_button.disabled:
@@ -103,12 +112,19 @@ func _show_spells() -> void:
 		})
 		_add_data_option(
 			label, BattleAction.Type.RUNE, spell, _show_spells, _actor.can_cast(spell))
+	for spell: Dictionary in _actor.get_locked_spells():
+		_add_option(_get_text("labels", "locked_spell_option").format({
+			"level": DataManager.read_int(spell, "spell_level", 1),
+			"name": DataManager.read_string(spell, "name", ""),
+			"requirement": _describe_unlock_condition(
+				DataManager.read_dict(spell, "unlock_condition")),
+		}), false)
 	_focus_first_option()
 
 
 func _show_items() -> void:
 	_open_options(_show_commands)
-	for item_id: String in GameState.get_owned_item_ids():
+	for item_id: String in GameState.get_owned_item_ids(GameState.CATEGORY_CONSUMABLE):
 		var item: Dictionary = DataManager.get_entry("items", item_id)
 		var label: String = _get_text("labels", "item_option").format({
 			"name": DataManager.read_string(item, "name", item_id),
@@ -218,6 +234,13 @@ func _get_text(section: String, key: String) -> String:
 	return DataManager.read_string(DataManager.get_entry("battle_text", section), key, key)
 
 
+func _describe_unlock_condition(condition: Dictionary) -> String:
+	var text: String = _get_text("unlock_conditions", DataManager.read_string(condition, "type", ""))
+	if condition.has("required_count"):
+		text = text.format({"count": DataManager.read_int(condition, "required_count", 0)})
+	return text
+
+
 func _describe_action(
 		action: BattleAction, results: Array[DamageCalculator.HitResult]) -> String:
 	# Kunci teks = nama tipe aksi dalam huruf kecil (ATTACK -> "attack").
@@ -256,7 +279,14 @@ func _on_event_bus_battle_turn_started(unit: BattleUnit) -> void:
 	for waiting_unit: BattleUnit in _turn_manager.get_turn_order():
 		if waiting_unit.is_alive():
 			names.append(waiting_unit.display_name)
-	_turn_order_label.text = _get_text("labels", "turn_order").format({"names": " > ".join(names)})
+	var parts: PackedStringArray = []
+	if _request.turn_limit > 0:
+		parts.append(_get_text("labels", "round_limit").format(
+			{"round": _turn_manager.round_number, "limit": _request.turn_limit}))
+	if _turn_manager.are_enemies_staggered():
+		parts.append(_get_text("debuffs", _request.initial_enemy_debuff))
+	parts.append(_get_text("labels", "turn_order").format({"names": " > ".join(names)}))
+	_turn_order_label.text = "   |   ".join(parts)
 	if unit.team == BattleUnit.Team.PARTY:
 		_show_commands()
 

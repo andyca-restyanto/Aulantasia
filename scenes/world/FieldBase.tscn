@@ -1,0 +1,47 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/WorldMap.gd" id="1_worldmap"]
+[ext_resource type="PackedScene" path="res://scenes/world/Player.tscn" id="2_player"]
+[ext_resource type="Script" path="res://scripts/world/FieldCameraRig.gd" id="3_fieldcamerarig"]
+[ext_resource type="PackedScene" path="res://scenes/ui/FieldHUD.tscn" id="4_fieldhud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/LocationBanner.tscn" id="5_locationbanner"]
+[ext_resource type="PackedScene" path="res://scenes/ui/DialogueBox.tscn" id="6_dialoguebox"]
+[ext_resource type="PackedScene" path="res://scenes/ui/PartyMenu.tscn" id="7_partymenu"]
+[ext_resource type="PackedScene" path="res://scenes/ui/FirmamentTabletUI.tscn" id="8_firmamenttabletui"]
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_1"]
+dof_blur_far_enabled = true
+dof_blur_far_distance = 17.5
+dof_blur_far_transition = 6.0
+dof_blur_near_enabled = true
+dof_blur_near_distance = 10.0
+dof_blur_near_transition = 2.5
+dof_blur_amount = 0.1
+
+[node name="FieldMap" type="Node3D"]
+script = ExtResource("1_worldmap")
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+unique_name_in_owner = true
+
+[node name="CameraRig" type="Node3D" parent="." node_paths=PackedStringArray("target")]
+unique_name_in_owner = true
+script = ExtResource("3_fieldcamerarig")
+target = NodePath("../Player")
+
+[node name="Camera" type="Camera3D" parent="CameraRig"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 0.819152, 0.573576, 0, -0.573576, 0.819152, 0, 7.743, 11.059)
+attributes = SubResource("CameraAttributesPractical_1")
+current = true
+fov = 35.0
+
+[node name="FieldHUD" parent="." instance=ExtResource("4_fieldhud")]
+
+[node name="LocationBanner" parent="." instance=ExtResource("5_locationbanner")]
+
+[node name="DialogueBox" parent="." instance=ExtResource("6_dialoguebox")]
+
+[node name="PartyMenu" parent="." instance=ExtResource("7_partymenu")]
+
+[node name="FirmamentTabletUI" parent="." instance=ExtResource("8_firmamenttabletui")]

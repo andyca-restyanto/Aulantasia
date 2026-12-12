@@ -7,9 +7,11 @@ extends Node3D
 
 const BATTLE_UNIT_SCENE: PackedScene = preload("res://scenes/battle/BattleUnit.tscn")
 
-## ID entri di data/json/encounters.json. Atur sebelum scene masuk tree.
+## ID entri di data/json/encounters.json bila scene dijalankan sendirian (F6).
 @export var encounter_id: String = ""
 
+## Dari `setup()`, atau dibuat dari `encounter_id`.
+var _request: BattleRequest
 var _party_units: Array[BattleUnit] = []
 var _enemy_units: Array[BattleUnit] = []
 
@@ -21,13 +23,23 @@ var _enemy_units: Array[BattleUnit] = []
 
 
 func _ready() -> void:
+	if _request == null:
+		_request = BattleRequest.new()
+		_request.encounter_id = encounter_id
 	var encounter: Dictionary = DataManager.get_encounter(encounter_id)
 	_apply_floor_texture(DataManager.read_optional_string(encounter, "floor_texture"))
 	_spawn_party()
 	_spawn_enemies(DataManager.read_array(encounter, "enemy_slots"))
-	_hud.setup(_turn_manager, get_party_units())
+	_hud.setup(_turn_manager, get_party_units(), _request)
+	EventBus.battle_finished.connect(_on_event_bus_battle_finished)
 	EventBus.battle_started.emit(encounter_id)
-	_turn_manager.start_battle(get_party_units(), get_enemy_units())
+	_turn_manager.start_battle(get_party_units(), get_enemy_units(), _get_enemy_stagger_rounds())
+
+
+## Panggil sebelum scene masuk tree.
+func setup(request: BattleRequest) -> void:
+	_request = request
+	encounter_id = request.encounter_id
 
 
 func get_party_units() -> Array[BattleUnit]:
@@ -95,3 +107,26 @@ func _apply_floor_texture(path: String) -> void:
 	# Normal map prosedural tidak cocok dengan pola tekstur buatan sendiri.
 	material.normal_enabled = false
 	_floor.material_override = material
+
+
+func _get_enemy_stagger_rounds() -> int:
+	if _request.initial_enemy_debuff.is_empty():
+		return 0
+	var debuffs: Dictionary = DataManager.get_entry("battle_rules", "debuffs")
+	return DataManager.read_int(
+		DataManager.read_dict(debuffs, _request.initial_enemy_debuff), "enemy_stagger_rounds", 0)
+
+
+## Setelah menang: menyalakan `victory_flag` encounter (opsional) dan memberi hadiah batas ronde.
+func _on_event_bus_battle_finished(is_victory: bool) -> void:
+	if not is_victory:
+		return
+	var victory_flag: String = DataManager.read_optional_string(
+		DataManager.get_encounter(encounter_id), "victory_flag")
+	if not victory_flag.is_empty():
+		GameState.set_flag(victory_flag)
+	if (
+			not _request.on_win_in_limit_item.is_empty()
+			and _turn_manager.round_number <= _request.turn_limit):
+		GameState.add_item(_request.on_win_in_limit_item)
+		_hud.show_reward(_request.on_win_in_limit_item)

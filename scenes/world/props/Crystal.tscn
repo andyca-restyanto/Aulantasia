@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/textures/mat_crystal.tres" id="1_mat_crystal"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_1"]
+material = ExtResource("1_mat_crystal")
+top_radius = 0
+bottom_radius = 0.22
+height = 1.5
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2"]
+material = ExtResource("1_mat_crystal")
+top_radius = 0
+bottom_radius = 0.16
+height = 0.9
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3"]
+material = ExtResource("1_mat_crystal")
+top_radius = 0
+bottom_radius = 0.14
+height = 0.8
+radial_segments = 12
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4"]
+size = Vector3(0.8, 1, 0.6)
+
+[node name="Crystal" type="StaticBody3D"]
+
+[node name="A" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9903, -0.1392, 0, 0.1392, 0.9903, 0, 0, 0, 1, 0, 0.7, 0)
+mesh = SubResource("CylinderMesh_1")
+
+[node name="B" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9135, 0.4067, 0, -0.4067, 0.9135, 0, 0, 0, 1, 0.3, 0.4, 0)
+mesh = SubResource("CylinderMesh_2")
+
+[node name="C" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.883, -0.4695, 0, 0.4695, 0.883, 0, 0, 0, 1, -0.28, 0.35, 0)
+mesh = SubResource("CylinderMesh_3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_4")

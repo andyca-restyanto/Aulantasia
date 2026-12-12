@@ -4,10 +4,9 @@ extends CanvasLayer
 ##
 ## Dimulai dengan `EventBus.dialogue_requested.emit(dialogue_id)`. Potret mengikuti
 ## `speaker_id`, `emotion`, dan `portrait_side` tiap node. `actions` sebuah node dijalankan
-## GameState saat pemain melewati node itu; perekrutan memancarkan `EventBus.character_recruited`.
+## GameState saat pemain melewati node itu; aksi yang berpindah scene (`start_battle`,
+## `change_scene`, `trigger_chapter_end`) baru berjalan setelah dialog ditutup, lewat SceneFlow.
 
-const PORTRAIT_SIZE: Vector2i = Vector2i(512, 512)
-const DEFAULT_EMOTION: String = "neutral"
 const ACTIVE_TINT: Color = Color.WHITE
 const INACTIVE_TINT: Color = Color(0.45, 0.45, 0.55)
 
@@ -46,7 +45,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		mouse_button != null
 		and mouse_button.pressed
 		and mouse_button.button_index == MOUSE_BUTTON_LEFT)
-	if is_click or event.is_action_pressed(&"ui_accept"):
+	if (
+			is_click or event.is_action_pressed(&"ui_accept")
+			or event.is_action_pressed(&"interact")):
 		get_viewport().set_input_as_handled()
 		advance()
 
@@ -153,20 +154,32 @@ func _finish_typing() -> void:
 # --- Pilihan ---
 
 func _has_choices() -> bool:
-	return _node.has("choices") and not DataManager.read_array(_node, "choices").is_empty()
+	return not _get_available_choices().is_empty()
 
 
-func _show_choices() -> void:
-	var first_button: Button = null
+## Pilihan node saat ini tanpa yang `required_item`-nya belum dimiliki pemain.
+func _get_available_choices() -> Array[Dictionary]:
+	var available: Array[Dictionary] = []
+	if not _node.has("choices"):
+		return available
 	for choice: Variant in DataManager.read_array(_node, "choices"):
 		if not choice is Dictionary:
 			push_warning("DialogueBox: pilihan di dialog '%s' harus berupa object." % _dialogue_id)
 			continue
-		var choice_data: Dictionary = choice
+		var required_item: String = DataManager.read_optional_string(choice, "required_item")
+		if required_item.is_empty() or GameState.get_item_count(required_item) > 0:
+			available.append(choice)
+	return available
+
+
+func _show_choices() -> void:
+	var first_button: Button = null
+	for choice: Dictionary in _get_available_choices():
 		var button: Button = Button.new()
-		button.text = DataManager.read_string(choice_data, "label", "")
+		button.text = DataManager.read_string(choice, "label", "")
+		button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		button.pressed.connect(
-			_leave_node.bind(DataManager.read_optional_string(choice_data, "next_node")),
+			_leave_node.bind(DataManager.read_optional_string(choice, "next_node")),
 			CONNECT_ONE_SHOT)
 		_choices.add_child(button)
 		if first_button == null:
@@ -201,17 +214,8 @@ func _update_portraits(node: Dictionary, speaker: Dictionary) -> void:
 
 
 func _load_portrait(speaker: Dictionary, emotion: String) -> Texture2D:
-	var assets: Dictionary = DataManager.read_dict(speaker, "assets")
-	var color: Color = Color.SLATE_GRAY
-	if speaker.has("field_sprite"):
-		color = DataManager.read_color(
-			DataManager.read_dict(speaker, "field_sprite"), "placeholder_color", color)
 	return TextureFallback.load_portrait(
-		DataManager.read_string(assets, "portrait_prefix", ""),
-		DEFAULT_EMOTION if emotion.is_empty() else emotion,
-		DEFAULT_EMOTION,
-		PORTRAIT_SIZE,
-		color)
+		speaker, TextureFallback.DEFAULT_EMOTION if emotion.is_empty() else emotion)
 
 
 func _on_event_bus_dialogue_requested(dialogue_id: String) -> void:

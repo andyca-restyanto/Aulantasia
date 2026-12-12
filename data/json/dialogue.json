@@ -1,14 +1,2510 @@
 {
   "dialogues": {
-    "ch01_recruit_garrick": {
+    "ev00_ishwara_morning": {
       "trigger_condition": {
-        "required_flag": "ch01_port_arrived",
-        "not_recruited": "char_02"
+        "blocked_by_flag": "ch01_morning_started"
       },
       "nodes": [
         {
           "node_id": "start",
           "speaker_id": "char_02",
+          "speaker_name": "Yumi",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Raiden! Matahari sudah setinggi atap lumbung dan kau masih mendengkur. Bangun, tukang tidur!",
+          "next_node": "raiden_wake"
+        },
+        {
+          "node_id": "raiden_wake",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "surprised",
+          "portrait_side": "left",
+          "text": "Yumi?! Sejak kapan kau masuk lewat jendela?",
+          "next_node": "yumi_window"
+        },
+        {
+          "node_id": "yumi_window",
+          "speaker_id": "char_02",
+          "speaker_name": "Yumi",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Sejak pintumu macet musim dingin lalu dan tidak pernah kau perbaiki. Ini, roti gandum. Bu Sari membaginya untuk semua rumah.",
+          "next_node": "raiden_bread"
+        },
+        {
+          "node_id": "raiden_bread",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "sad",
+          "portrait_side": "left",
+          "text": "Padahal panennya sendiri gagal. Pajak Zepharion sudah mengambil separuh lumbung kita.",
+          "next_node": "yumi_village"
+        },
+        {
+          "node_id": "yumi_village",
+          "speaker_id": "char_02",
+          "speaker_name": "Yumi",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Begitulah desa utara. Tanahnya beku, kantongnya kosong, tapi tidak ada yang makan sendirian. Itu sebabnya aku tidak pernah ingin pindah.",
+          "next_node": "raiden_choice"
+        },
+        {
+          "node_id": "raiden_choice",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Jadi, apa yang harus kita kerjakan hari ini?",
+          "choices": [
+            {
+              "label": "Ayo bantu warga memperbaiki atap lumbung.",
+              "next_node": "help_barn"
+            },
+            {
+              "label": "Lima menit lagi. Aku mohon.",
+              "next_node": "five_minutes"
+            }
+          ]
+        },
+        {
+          "node_id": "help_barn",
+          "speaker_id": "char_02",
+          "speaker_name": "Yumi",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Nah, itu baru Raiden yang kukenal! Aku yang pegang tangga, kau yang jatuh.",
+          "next_node": "yumi_join"
+        },
+        {
+          "node_id": "five_minutes",
+          "speaker_id": "char_02",
+          "speaker_name": "Yumi",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Tidak ada lima menit! Tongkat ini bukan cuma untuk merapal angin, tahu?",
+          "next_node": "yumi_join"
+        },
+        {
+          "node_id": "yumi_join",
+          "speaker_id": "char_02",
+          "speaker_name": "Yumi",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Hari ini aku ikut ke mana pun kau pergi. Seseorang harus memastikan kau tidak tertidur di jalan.",
+          "actions": [
+            { "type": "recruit_character", "target_id": "char_02" }
+          ],
+          "next_node": "raiden_go"
+        },
+        {
+          "node_id": "raiden_go",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "happy",
+          "portrait_side": "left",
+          "text": "Baik, baik. Sore nanti kita mampir ke pos jaga utara. Soren pasti kesepian di sana.",
+          "actions": [
+            { "type": "set_flag", "flag_name": "ch01_morning_started", "value": true }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "ev00_ishwara_sunset_trigger": {
+      "trigger_condition": {
+        "required_flag": "ch01_morning_started",
+        "blocked_by_flag": "ishwara_prologue_done"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "char_03",
+          "speaker_name": "Soren",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Kalian datang. Bagus. Aku tidak perlu turun mencari kalian.",
+          "next_node": "yumi_tease"
+        },
+        {
+          "node_id": "yumi_tease",
+          "speaker_id": "char_02",
+          "speaker_name": "Yumi",
+          "emotion": "happy",
+          "portrait_side": "left",
+          "text": "Itu cara Soren bilang dia senang melihat kita. Kami bawakan roti!",
+          "next_node": "soren_report"
+        },
+        {
+          "node_id": "soren_report",
+          "speaker_id": "char_03",
+          "speaker_name": "Soren",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Simpan dulu. Sejak siang aku menghitung panji Zepharion di perbatasan. Tiga kompi, tanpa kereta pajak.",
+          "next_node": "raiden_why"
+        },
+        {
+          "node_id": "raiden_why",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "surprised",
+          "portrait_side": "left",
+          "text": "Tanpa kereta pajak? Lalu untuk apa mereka datang ke desa semiskin ini?",
+          "next_node": "soren_search"
+        },
+        {
+          "node_id": "soren_search",
+          "speaker_id": "char_03",
+          "speaker_name": "Soren",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Mereka membawa alat gali dan peta tua. Mereka mencari sesuatu. Dan mereka bergerak sambil mematikan obor.",
+          "next_node": "raiden_choice"
+        },
+        {
+          "node_id": "raiden_choice",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Kalau mereka tiba malam ini...",
+          "choices": [
+            {
+              "label": "Kita harus memperingatkan kepala desa.",
+              "next_node": "warn_chief"
+            },
+            {
+              "label": "Berapa lama sebelum mereka sampai?",
+              "next_node": "ask_time"
+            }
+          ]
+        },
+        {
+          "node_id": "warn_chief",
+          "speaker_id": "char_03",
+          "speaker_name": "Soren",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Aku sependapat. Bunyikan lonceng balai desa, aku tetap mengawasi dari sini.",
+          "next_node": "smoke"
+        },
+        {
+          "node_id": "ask_time",
+          "speaker_id": "char_03",
+          "speaker_name": "Soren",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Seharusnya tengah malam. Kecuali yang kulihat itu hanya pasukan kedua.",
+          "next_node": "smoke"
+        },
+        {
+          "node_id": "smoke",
+          "speaker_id": "char_02",
+          "speaker_name": "Yumi",
+          "emotion": "surprised",
+          "portrait_side": "left",
+          "text": "Raiden... langit di atas desa. Itu bukan warna senja. Itu asap!",
+          "next_node": "raiden_hall"
+        },
+        {
+          "node_id": "raiden_hall",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "angry",
+          "portrait_side": "left",
+          "text": "Balai desa terbakar! Yumi, lari!",
+          "next_node": "soren_cover"
+        },
+        {
+          "node_id": "soren_cover",
+          "speaker_id": "char_03",
+          "speaker_name": "Soren",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Pergi! Aku memutar lewat gerbang utara dan menutup jalan mundur kalian!",
+          "actions": [
+            { "type": "set_flag", "flag_name": "ishwara_prologue_done", "value": true },
+            { "type": "change_scene", "scene_path": "res://scenes/world/IshwaraGate.tscn" }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "ev01_ishwara_attack": {
+      "trigger_condition": {
+        "required_flag": "ishwara_prologue_done",
+        "blocked_by_flag": "ch01_ishwara_attacked"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Malam turun bersama abu. Di Gerbang Ishwara, api menjalar dari atap ke atap.",
+          "next_node": "officer_order"
+        },
+        {
+          "node_id": "officer_order",
+          "speaker_id": "npc_zepharion_officer",
+          "speaker_name": "Perwira Zepharion",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Geledah setiap rumah! Jenderal Vane menginginkan wadah segel kuno itu sebelum fajar. Kalau warga menghalangi, singkirkan!",
+          "next_node": "yumi_chest"
+        },
+        {
+          "node_id": "yumi_chest",
+          "speaker_id": "char_02",
+          "speaker_name": "Yumi",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "Kepala desa menyuruhku membawa peti kristal ini keluar dari balai. Katanya... jangan sampai jatuh ke tangan mereka.",
+          "next_node": "raiden_chest"
+        },
+        {
+          "node_id": "raiden_chest",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "surprised",
+          "portrait_side": "left",
+          "text": "Jadi ini yang mereka cari? Hanya peti tua yang bahkan tidak bisa dibuka?",
+          "next_node": "officer_spot"
+        },
+        {
+          "node_id": "officer_spot",
+          "speaker_id": "npc_zepharion_officer",
+          "speaker_name": "Perwira Zepharion",
+          "emotion": "surprised",
+          "portrait_side": "right",
+          "text": "Hei, kalian berdua! Peti itu... Serahkan, dan desa ini mungkin masih punya pagi.",
+          "next_node": "raiden_choice"
+        },
+        {
+          "node_id": "raiden_choice",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "angry",
+          "portrait_side": "left",
+          "text": "Mereka membakar rumah orang-orang yang membagi rotinya denganku pagi tadi.",
+          "choices": [
+            {
+              "label": "Kalian tidak akan mendapat apa pun dari Ishwara!",
+              "next_node": "defy"
+            },
+            {
+              "label": "Yumi, tetap di belakangku.",
+              "next_node": "protect"
+            }
+          ]
+        },
+        {
+          "node_id": "defy",
+          "speaker_id": "npc_zepharion_officer",
+          "speaker_name": "Perwira Zepharion",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Bocah desa dengan dua pedang tumpul. Baiklah. Kau akan jadi contoh.",
+          "next_node": "yumi_ready"
+        },
+        {
+          "node_id": "protect",
+          "speaker_id": "char_02",
+          "speaker_name": "Yumi",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Di belakangmu? Aku berdiri di sampingmu, Raiden. Sejak dulu begitu.",
+          "next_node": "yumi_ready"
+        },
+        {
+          "node_id": "yumi_ready",
+          "speaker_id": "char_02",
+          "speaker_name": "Yumi",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Angin ada di pihak kita. Sekarang!",
+          "actions": [
+            { "type": "set_flag", "flag_name": "ch01_ishwara_attacked", "value": true },
+            { "type": "start_battle", "encounter_id": "battle_ishwara_tutorial" }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "ev01b_ishwara_house_ambush": {
+      "trigger_condition": {
+        "required_flag": "ch01_ishwara_attacked",
+        "blocked_by_flag": "ishwara_house_saved"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_zepharion_scout",
+          "speaker_name": "Perwira Pengintai Zepharion",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Kepung rumah tetua desa! Setiap gulungan, setiap peta, setiap nama leluhur utara. Bakar semuanya!",
+          "next_node": "patrol_torch"
+        },
+        {
+          "node_id": "patrol_torch",
+          "speaker_id": "npc_zepharion_patrol",
+          "speaker_name": "Prajurit Patroli Zepharion",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Pintunya dipalang dari dalam, Tuan. Orang tua itu menolak keluar dari ruang arsipnya.",
+          "next_node": "scout_cruel"
+        },
+        {
+          "node_id": "scout_cruel",
+          "speaker_id": "npc_zepharion_scout",
+          "speaker_name": "Perwira Pengintai Zepharion",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Kalau begitu biarkan dia di sana. Rakyat tanpa sejarah jauh lebih mudah diperintah.",
+          "next_node": "yumi_shock"
+        },
+        {
+          "node_id": "yumi_shock",
+          "speaker_id": "char_02",
+          "speaker_name": "Yumi",
+          "emotion": "surprised",
+          "portrait_side": "left",
+          "text": "Raiden, itu rumah Tetua! Semua cerita tentang utara hanya tersimpan di sana!",
+          "next_node": "raiden_choice"
+        },
+        {
+          "node_id": "raiden_choice",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "angry",
+          "portrait_side": "left",
+          "text": "Apinya sudah menyentuh jendela. Kita tidak punya banyak waktu.",
+          "choices": [
+            {
+              "label": "Padamkan obor mereka dulu!",
+              "next_node": "strike_torch"
+            },
+            {
+              "label": "Terobos pintunya, Yumi. Aku yang menahan mereka!",
+              "next_node": "strike_door"
+            }
+          ]
+        },
+        {
+          "node_id": "strike_torch",
+          "speaker_id": "char_02",
+          "speaker_name": "Yumi",
+          "emotion": "angry",
+          "portrait_side": "left",
+          "text": "Anginku bisa membalikkan apinya, tapi tidak lama. Kita harus cepat!",
+          "next_node": "scout_notice"
+        },
+        {
+          "node_id": "strike_door",
+          "speaker_id": "char_02",
+          "speaker_name": "Yumi",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Baik. Jangan berani tumbang sebelum aku kembali membawa Tetua keluar!",
+          "next_node": "scout_notice"
+        },
+        {
+          "node_id": "scout_notice",
+          "speaker_id": "npc_zepharion_scout",
+          "speaker_name": "Perwira Pengintai Zepharion",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Dua bocah? Tahan mereka! Sebentar lagi atapnya runtuh dan urusan kita selesai.",
+          "next_node": "patrol_ready"
+        },
+        {
+          "node_id": "patrol_ready",
+          "speaker_id": "npc_zepharion_patrol",
+          "speaker_name": "Prajurit Patroli Zepharion",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Tidak seorang pun melewati pintu ini!",
+          "actions": [
+            { "type": "set_flag", "flag_name": "ishwara_house_confronted", "value": true },
+            { "type": "start_battle", "encounter_id": "battle_ishwara_house_rescue", "turn_limit": 3, "on_win_in_limit_item": "ancient_northern_scroll", "on_win_dialogue": "ev01b_house_saved" }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "ev01b_house_saved": {
+      "trigger_condition": {
+        "required_flag": "ishwara_house_confronted",
+        "blocked_by_flag": "ishwara_house_saved"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_zepharion_patrol",
+          "speaker_name": "Prajurit Patroli Zepharion",
+          "emotion": "surprised",
+          "portrait_side": "right",
+          "text": "Mundur! Perwira tumbang! Mundur ke barisan utama!",
+          "next_node": "yumi_elder"
+        },
+        {
+          "node_id": "yumi_elder",
+          "speaker_id": "char_02",
+          "speaker_name": "Yumi",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Tetua selamat! Beliau batuk-batuk, marah-marah, dan masih sempat mengkritik caraku mendobrak pintu.",
+          "next_node": "raiden_archive"
+        },
+        {
+          "node_id": "raiden_archive",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Syukurlah. Bagaimana dengan arsipnya?",
+          "next_node": "yumi_archive"
+        },
+        {
+          "node_id": "yumi_archive",
+          "speaker_id": "char_02",
+          "speaker_name": "Yumi",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "Banyak rak yang sudah jadi abu. Yang tersisa dibawa Tetua ke bukit timur, bersama warga lain.",
+          "next_node": "raiden_why"
+        },
+        {
+          "node_id": "raiden_why",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "angry",
+          "portrait_side": "left",
+          "text": "Peti segel, lalu arsip. Mereka tidak hanya mencari sesuatu di sini. Mereka ingin utara dilupakan.",
+          "next_node": "yumi_remember"
+        },
+        {
+          "node_id": "yumi_remember",
+          "speaker_id": "char_02",
+          "speaker_name": "Yumi",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Kalau begitu kita yang akan mengingatnya. Ayo, Raiden. Gerbang utara, sebelum mereka kembali.",
+          "actions": [
+            { "type": "set_flag", "flag_name": "ishwara_house_saved", "value": true }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "ev02_soren_gate": {
+      "trigger_condition": {
+        "required_flag": "ch01_ishwara_attacked",
+        "blocked_by_flag": "soren_joined"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_zepharion_soldier",
+          "speaker_name": "Prajurit Zepharion",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Mereka di gerbang utara! Kepung! Jangan biarkan peti itu lolos!",
+          "next_node": "yumi_tired"
+        },
+        {
+          "node_id": "yumi_tired",
+          "speaker_id": "char_02",
+          "speaker_name": "Yumi",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "Terlalu banyak... Raiden, aku sudah tidak punya tenaga lagi.",
+          "next_node": "arrows"
+        },
+        {
+          "node_id": "arrows",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Tiga anak panah mendesis dari kegelapan. Tiga prajurit roboh sebelum sempat berteriak.",
+          "next_node": "soren_arrive"
+        },
+        {
+          "node_id": "soren_arrive",
+          "speaker_id": "char_03",
+          "speaker_name": "Soren",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Sudah kubilang aku menutup jalan mundur kalian. Kalian terlambat.",
+          "next_node": "raiden_soren"
+        },
+        {
+          "node_id": "raiden_soren",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "surprised",
+          "portrait_side": "left",
+          "text": "Soren! Kau melihat warga lain? Bu Sari, kepala desa?",
+          "next_node": "soren_villagers"
+        },
+        {
+          "node_id": "soren_villagers",
+          "speaker_id": "char_03",
+          "speaker_name": "Soren",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "Sebagian lolos ke bukit timur. Sebagian... tidak. Kita tidak bisa kembali malam ini.",
+          "next_node": "raiden_choice"
+        },
+        {
+          "node_id": "raiden_choice",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "sad",
+          "portrait_side": "left",
+          "text": "Ishwara terbakar di belakang kita...",
+          "choices": [
+            {
+              "label": "Kita pergi. Suatu hari kita rebut kembali.",
+              "next_node": "leave"
+            },
+            {
+              "label": "Aku tidak bisa meninggalkan mereka begitu saja!",
+              "next_node": "stay"
+            }
+          ]
+        },
+        {
+          "node_id": "leave",
+          "speaker_id": "char_03",
+          "speaker_name": "Soren",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Pegang kata-kata itu. Aku akan menagihnya.",
+          "next_node": "soren_join"
+        },
+        {
+          "node_id": "stay",
+          "speaker_id": "char_03",
+          "speaker_name": "Soren",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Kalau kau mati di sini, mereka berkorban untuk sia-sia. Bawa peti itu pergi. Itu permintaan terakhir kepala desa.",
+          "next_node": "soren_join"
+        },
+        {
+          "node_id": "soren_join",
+          "speaker_id": "char_03",
+          "speaker_name": "Soren",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Ada jalur penyelundup di balik air terjun, tembus ke Jalur Hutan Utara. Hanya aku yang hafal. Ikuti langkahku.",
+          "actions": [
+            { "type": "recruit_character", "target_id": "char_03" }
+          ],
+          "next_node": "yumi_farewell"
+        },
+        {
+          "node_id": "yumi_farewell",
+          "speaker_id": "char_02",
+          "speaker_name": "Yumi",
+          "emotion": "sad",
+          "portrait_side": "left",
+          "text": "Selamat tinggal, Ishwara. Tunggu kami.",
+          "actions": [
+            { "type": "set_flag", "flag_name": "soren_joined", "value": true }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "ev03_kael_forest": {
+      "trigger_condition": {
+        "required_flag": "soren_joined",
+        "blocked_by_flag": "kael_joined"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Prajurit patroli terakhir lari menembus semak. Di tengah jalan hutan, seorang pria berzirah Zepharion jatuh berlutut, bersandar pada tombaknya.",
+          "next_node": "soren_aim"
+        },
+        {
+          "node_id": "soren_aim",
+          "speaker_id": "char_03",
+          "speaker_name": "Soren",
+          "emotion": "angry",
+          "portrait_side": "left",
+          "text": "Jangan bergerak. Zirahmu sama dengan yang membakar Ishwara.",
+          "next_node": "kael_truth"
+        },
+        {
+          "node_id": "kael_truth",
+          "speaker_id": "char_04",
+          "speaker_name": "Kael",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Lepaskan panahmu kalau mau. Tapi patroli yang kalian bantu kuhadapi tadi datang untuk memburuku, bukan kalian.",
+          "next_node": "raiden_ask"
+        },
+        {
+          "node_id": "raiden_ask",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "surprised",
+          "portrait_side": "left",
+          "text": "Memburu perwira mereka sendiri? Kenapa?",
+          "next_node": "kael_refugees"
+        },
+        {
+          "node_id": "kael_refugees",
+          "speaker_id": "char_04",
+          "speaker_name": "Kael",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "Faksi Jenderal Vane menyuruhku membantai rombongan pengungsi di jembatan. Ada anak-anak di sana. Aku menurunkan tombakku... lalu mengarahkannya ke arah lain.",
+          "next_node": "yumi_believe"
+        },
+        {
+          "node_id": "yumi_believe",
+          "speaker_id": "char_02",
+          "speaker_name": "Yumi",
+          "emotion": "surprised",
+          "portrait_side": "left",
+          "text": "Para pengungsi yang kita temui di sungai itu bilang seorang perwira membuka jalan untuk mereka. Itu kau?",
+          "next_node": "raiden_choice"
+        },
+        {
+          "node_id": "raiden_choice",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Namamu siapa?",
+          "choices": [
+            {
+              "label": "Ikutlah dengan kami. Tombakmu ada di pihak yang benar.",
+              "next_node": "welcome"
+            },
+            {
+              "label": "Aku belum bisa percaya pada zirah itu.",
+              "next_node": "doubt"
+            }
+          ]
+        },
+        {
+          "node_id": "welcome",
+          "speaker_id": "char_04",
+          "speaker_name": "Kael",
+          "emotion": "surprised",
+          "portrait_side": "right",
+          "text": "Semudah itu kau menerimaku? ...Namaku Kael. Aku akan berusaha layak untuk itu.",
+          "next_node": "kael_scratch"
+        },
+        {
+          "node_id": "doubt",
+          "speaker_id": "char_04",
+          "speaker_name": "Kael",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Aku pun tidak. Namaku Kael. Biarkan aku menebusnya dengan perbuatan, bukan janji.",
+          "next_node": "kael_scratch"
+        },
+        {
+          "node_id": "kael_scratch",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Pria itu menggoreskan mata tombaknya ke dada zirah sampai lambang Zepharion tidak lagi terbaca.",
+          "next_node": "kael_join"
+        },
+        {
+          "node_id": "kael_join",
+          "speaker_id": "char_04",
+          "speaker_name": "Kael",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Vane akan menutup semua jalan darat. Satu-satunya jalan keluar adalah laut. Pelabuhan Oakhaven, dua hari dari sini.",
+          "actions": [
+            { "type": "recruit_character", "target_id": "char_04" },
+            { "type": "set_flag", "flag_name": "kael_joined", "value": true }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "ev04b_curfew_checkpoint": {
+      "trigger_condition": {
+        "required_flag": "kael_joined",
+        "blocked_by_flag": "oakhaven_curfew_seen"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_zepharion_soldier",
+          "speaker_name": "Prajurit Zepharion",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Jam malam berlaku! Semua tangkapan hari ini disita untuk garrison. Turunkan keranjangnya!",
+          "next_node": "fisher_plead"
+        },
+        {
+          "node_id": "fisher_plead",
+          "speaker_id": "npc_fisherman",
+          "speaker_name": "Nelayan Tua",
+          "emotion": "sad",
+          "portrait_side": "left",
+          "text": "Tuan, kumohon. Itu tangkapan tiga hari. Cucu-cucu saya belum makan sejak kemarin.",
+          "next_node": "soldier_kick"
+        },
+        {
+          "node_id": "soldier_kick",
+          "speaker_id": "npc_zepharion_soldier",
+          "speaker_name": "Prajurit Zepharion",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Kalau begitu suruh mereka makan jaringnya. Minggir, orang tua!",
+          "next_node": "raiden_rage"
+        },
+        {
+          "node_id": "raiden_rage",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "angry",
+          "portrait_side": "left",
+          "text": "Cukup. Aku akan...",
+          "next_node": "kael_hold"
+        },
+        {
+          "node_id": "kael_hold",
+          "speaker_id": "char_04",
+          "speaker_name": "Kael",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Jangan. Lihat menaranya: enam pemanah. Di belakang gudang masih ada satu kompi lagi.",
+          "next_node": "raiden_choice"
+        },
+        {
+          "node_id": "raiden_choice",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "angry",
+          "portrait_side": "left",
+          "text": "Lalu kita hanya menonton, Kael?!",
+          "choices": [
+            {
+              "label": "...Baik. Kita cari kapal dulu.",
+              "next_node": "hold_back"
+            },
+            {
+              "label": "Lepaskan lenganku!",
+              "next_node": "struggle"
+            }
+          ]
+        },
+        {
+          "node_id": "hold_back",
+          "speaker_id": "char_04",
+          "speaker_name": "Kael",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "Aku tahu rasanya. Percayalah, aku tahu.",
+          "next_node": "kael_promise"
+        },
+        {
+          "node_id": "struggle",
+          "speaker_id": "char_04",
+          "speaker_name": "Kael",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Kalau kau mencabut pedang sekarang, yang digantung besok pagi adalah nelayan itu! Bukan kau!",
+          "next_node": "kael_promise"
+        },
+        {
+          "node_id": "kael_promise",
+          "speaker_id": "char_04",
+          "speaker_name": "Kael",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Tanpa kapal, kita hanya menambah jumlah mayat. Simpan amarahmu. Akan ada waktunya.",
+          "next_node": "yumi_fish"
+        },
+        {
+          "node_id": "yumi_fish",
+          "speaker_id": "char_02",
+          "speaker_name": "Yumi",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Aku menyelipkan roti terakhir kita ke keranjang kakek itu. Setidaknya malam ini cucunya makan.",
+          "next_node": "raiden_tavern"
+        },
+        {
+          "node_id": "raiden_tavern",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "sad",
+          "portrait_side": "left",
+          "text": "Terima kasih, Yumi. Ayo cari kedai. Di pelabuhan, kabar selalu berhenti di sana.",
+          "actions": [
+            { "type": "set_flag", "flag_name": "oakhaven_curfew_seen", "value": true }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "ev04c_tavern_whispers": {
+      "trigger_condition": {
+        "required_flag": "oakhaven_curfew_seen",
+        "blocked_by_flag": "tavern_intel_heard"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_tavern_keeper",
+          "speaker_name": "Pemilik Kedai",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Selamat datang di The Rusty Anchor. Birnya asam, supnya encer, dan aku tidak melihat wajah siapa pun.",
+          "next_node": "raiden_choice"
+        },
+        {
+          "node_id": "raiden_choice",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Kami hanya ingin duduk sebentar.",
+          "choices": [
+            {
+              "label": "Pelabuhan ini tegang sekali. Ada apa?",
+              "next_node": "ask_direct"
+            },
+            {
+              "label": "Satu sup untuk semua, dan satu untukmu.",
+              "next_node": "buy_soup"
+            }
+          ]
+        },
+        {
+          "node_id": "ask_direct",
+          "speaker_id": "npc_tavern_keeper",
+          "speaker_name": "Pemilik Kedai",
+          "emotion": "surprised",
+          "portrait_side": "right",
+          "text": "Sst! Pelankan suaramu. Dinding di sini lebih banyak telinganya daripada kucing pelabuhan.",
+          "next_node": "envoy"
+        },
+        {
+          "node_id": "buy_soup",
+          "speaker_id": "npc_tavern_keeper",
+          "speaker_name": "Pemilik Kedai",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Hah! Sudah lama tidak ada tamu yang mentraktirku sup buatanku sendiri. Duduklah lebih dekat.",
+          "next_node": "envoy"
+        },
+        {
+          "node_id": "envoy",
+          "speaker_id": "npc_tavern_keeper",
+          "speaker_name": "Pemilik Kedai",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Tiga malam lalu seorang utusan ibu kota mabuk di meja itu. Dia menangis. Katanya Raja Zepharion tidak sakit tua. Beliau diracun, sedikit demi sedikit.",
+          "next_node": "kael_shock"
+        },
+        {
+          "node_id": "kael_shock",
+          "speaker_id": "char_04",
+          "speaker_name": "Kael",
+          "emotion": "surprised",
+          "portrait_side": "left",
+          "text": "Diracun? Oleh siapa? Penjaga istana mencicipi setiap hidangan beliau!",
+          "next_node": "council"
+        },
+        {
+          "node_id": "council",
+          "speaker_id": "npc_tavern_keeper",
+          "speaker_name": "Pemilik Kedai",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Oleh orang-orang yang menunjuk para pencicip itu. Dewan Bangsawan. Esok paginya utusan itu hilang, dan kamarnya sudah disapu bersih.",
+          "next_node": "soren_vane"
+        },
+        {
+          "node_id": "soren_vane",
+          "speaker_id": "char_03",
+          "speaker_name": "Soren",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Raja yang sekarat, dan seorang jenderal yang mendadak bebas membakar desa. Itu bukan kebetulan.",
+          "next_node": "kael_oath"
+        },
+        {
+          "node_id": "kael_oath",
+          "speaker_id": "char_04",
+          "speaker_name": "Kael",
+          "emotion": "sad",
+          "portrait_side": "left",
+          "text": "Sumpahku dulu untuk Raja, bukan untuk Dewan. Jadi selama ini... perintah siapa yang kujalankan?",
+          "next_node": "innkeeper_tip"
+        },
+        {
+          "node_id": "innkeeper_tip",
+          "speaker_id": "npc_tavern_keeper",
+          "speaker_name": "Pemilik Kedai",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Aku tidak bilang apa-apa, kalian tidak dengar apa-apa. Kalau butuh tabib, cari Mira di klinik darurat. Dia kenal semua orang di dermaga.",
+          "actions": [
+            { "type": "set_flag", "flag_name": "tavern_intel_heard", "value": true }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "ev04d_drowning_child": {
+      "trigger_condition": {
+        "required_flag": "tavern_intel_heard",
+        "blocked_by_flag": "oakhaven_canal_event_done"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_refugee_child",
+          "speaker_name": "Anak Pengungsi",
+          "emotion": "surprised",
+          "portrait_side": "right",
+          "text": "Tolong! Arusnya... aku tidak bisa...!",
+          "next_node": "yumi_see"
+        },
+        {
+          "node_id": "yumi_see",
+          "speaker_id": "char_02",
+          "speaker_name": "Yumi",
+          "emotion": "surprised",
+          "portrait_side": "right",
+          "text": "Raiden, di kanal! Anak pengungsi itu terseret arus!",
+          "next_node": "soren_patrol"
+        },
+        {
+          "node_id": "soren_patrol",
+          "speaker_id": "char_03",
+          "speaker_name": "Soren",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Patroli lewat sebentar lagi. Kalau kita terlihat di sini, kita bisa kehilangan jalan ke kapal.",
+          "next_node": "raiden_choice"
+        },
+        {
+          "node_id": "raiden_choice",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Arusnya deras, dan patroli makin dekat...",
+          "choices": [
+            {
+              "label": "Terjun dan selamatkan anak itu!",
+              "next_node": "rescue"
+            },
+            {
+              "label": "Kita tidak boleh ketahuan. Terus jalan.",
+              "next_node": "leave"
+            }
+          ]
+        },
+        {
+          "node_id": "rescue",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Raiden melompat tanpa melepas sepatunya. Dingin air kanal menggigit tulang, tetapi tangannya menemukan sebuah lengan kecil.",
+          "next_node": "child_safe"
+        },
+        {
+          "node_id": "child_safe",
+          "speaker_id": "npc_refugee_child",
+          "speaker_name": "Anak Pengungsi",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "Uhuk... uhuk... Kakak... terima kasih. Semua orang tadi cuma melihat.",
+          "next_node": "locket"
+        },
+        {
+          "node_id": "locket",
+          "speaker_id": "npc_refugee_child",
+          "speaker_name": "Anak Pengungsi",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Ini punya Ibu. Katanya benda ini menjaga orang baik. Kakak saja yang simpan, ya?",
+          "actions": [
+            { "type": "give_item", "item_id": "old_silver_locket", "amount": 1 }
+          ],
+          "next_node": "raiden_locket"
+        },
+        {
+          "node_id": "raiden_locket",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "happy",
+          "portrait_side": "left",
+          "text": "Akan kujaga baik-baik. Sekarang cari tempat hangat, dan jauh-jauh dari kanal.",
+          "next_node": "soren_smile"
+        },
+        {
+          "node_id": "soren_smile",
+          "speaker_id": "char_03",
+          "speaker_name": "Soren",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Bodoh, basah kuyup, dan hampir ketahuan. ...Aku juga akan melakukan hal yang sama.",
+          "actions": [
+            { "type": "set_flag", "flag_name": "saved_oakhaven_child", "value": true },
+            { "type": "set_flag", "flag_name": "oakhaven_canal_event_done", "value": true }
+          ],
+          "next_node": null
+        },
+        {
+          "node_id": "leave",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "sad",
+          "portrait_side": "left",
+          "text": "Maafkan aku...",
+          "next_node": "yumi_silent"
+        },
+        {
+          "node_id": "yumi_silent",
+          "speaker_id": "char_02",
+          "speaker_name": "Yumi",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "Seorang nelayan melempar tali untuknya. Semoga sampai. ...Jangan bicara padaku dulu, Raiden.",
+          "actions": [
+            { "type": "set_flag", "flag_name": "oakhaven_canal_event_done", "value": true }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "ev04_mira_oakhaven": {
+      "trigger_condition": {
+        "required_flag": "tavern_intel_heard",
+        "blocked_by_flag": "mira_joined"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "char_05",
+          "speaker_name": "Mira",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Kalau terluka, duduk di kiri. Kalau demam, di kanan. Kalau prajurit, pintunya di belakang kalian.",
+          "next_node": "yumi_clinic"
+        },
+        {
+          "node_id": "yumi_clinic",
+          "speaker_id": "char_02",
+          "speaker_name": "Yumi",
+          "emotion": "sad",
+          "portrait_side": "left",
+          "text": "Semua ranjang penuh... Mereka ini para pengungsi dari utara.",
+          "next_node": "mira_need"
+        },
+        {
+          "node_id": "mira_need",
+          "speaker_id": "char_05",
+          "speaker_name": "Mira",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "Demam luka. Garrison menyita semua obatku. Tanpa Moonleaf Herb, separuh dari mereka tidak akan melihat pagi.",
+          "next_node": "raiden_choice"
+        },
+        {
+          "node_id": "raiden_choice",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Moonleaf Herb...",
+          "choices": [
+            {
+              "label": "Serahkan Moonleaf Herb.",
+              "required_item": "moonleaf_herb",
+              "next_node": "hand_over"
+            },
+            {
+              "label": "Kami akan mencarinya untukmu.",
+              "next_node": "not_yet"
+            }
+          ]
+        },
+        {
+          "node_id": "not_yet",
+          "speaker_id": "char_05",
+          "speaker_name": "Mira",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Daunnya berkilau perak di tempat lembap. Cepatlah. Aku akan menahan mereka tetap hidup selama aku bisa.",
+          "next_node": null
+        },
+        {
+          "node_id": "hand_over",
+          "speaker_id": "char_05",
+          "speaker_name": "Mira",
+          "emotion": "surprised",
+          "portrait_side": "right",
+          "text": "Ini... daun perak yang masih segar! Dari mana kalian... Tidak, nanti saja. Air panas, cepat!",
+          "actions": [
+            { "type": "consume_item", "item_id": "moonleaf_herb", "amount": 1 }
+          ],
+          "next_node": "fever_breaks"
+        },
+        {
+          "node_id": "fever_breaks",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Malam berjalan lambat. Menjelang subuh, satu per satu napas di ruangan itu menjadi tenang.",
+          "next_node": "mira_thanks"
+        },
+        {
+          "node_id": "mira_thanks",
+          "speaker_id": "char_05",
+          "speaker_name": "Mira",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Demamnya turun. Semuanya. Kalian tahu, kalian orang pertama yang datang ke sini tanpa meminta apa pun.",
+          "next_node": "raiden_tell"
+        },
+        {
+          "node_id": "raiden_tell",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Ishwara terbakar, dan kami akan melawan orang yang membakarnya. Akan ada banyak luka di depan sana.",
+          "next_node": "mira_join"
+        },
+        {
+          "node_id": "mira_join",
+          "speaker_id": "char_05",
+          "speaker_name": "Mira",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Dan aku lelah hanya menjahit luka tanpa menghentikan pisaunya. Murid-muridku bisa menjaga klinik. Aku ikut.",
+          "actions": [
+            { "type": "recruit_character", "target_id": "char_05" }
+          ],
+          "next_node": "mira_vesper"
+        },
+        {
+          "node_id": "mira_vesper",
+          "speaker_id": "char_05",
+          "speaker_name": "Mira",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Kalian butuh kapal? Temui Vesper di gudang dermaga. Dia berutang dua belas jahitan padaku.",
+          "actions": [
+            { "type": "set_flag", "flag_name": "mira_joined", "value": true }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "ev05a_oakhaven_dock_interrogation": {
+      "trigger_condition": {
+        "required_flag": "mira_joined",
+        "blocked_by_flag": "oakhaven_dock_cleared"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "char_04",
+          "speaker_name": "Kael",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Ini petinya. Manifest kargo Zepharion. Penyelundup mana pun di pelabuhan ini mau menukar kapal demi kertas ini.",
+          "next_node": "raiden_uniform"
+        },
+        {
+          "node_id": "raiden_uniform",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Seragam pinjaman ini bau ikan. Kau yakin kita tidak akan dikenali?",
+          "next_node": "kael_advice"
+        },
+        {
+          "node_id": "kael_advice",
+          "speaker_id": "char_04",
+          "speaker_name": "Kael",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Turunkan pelindung helmmu. Kalau ditanya, jawab seperti prajurit: divisi, muatan, dan nama atasan. Jangan pernah minta maaf.",
+          "next_node": "sergeant_enter"
+        },
+        {
+          "node_id": "sergeant_enter",
+          "speaker_id": "npc_zepharion_soldier",
+          "speaker_name": "Sersan Zepharion",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Inspeksi mendadak! Semua berdiri tegak! Yang Mulia Inkuisitor memeriksa pos ini sendiri!",
+          "next_node": "kael_whisper"
+        },
+        {
+          "node_id": "kael_whisper",
+          "speaker_id": "char_04",
+          "speaker_name": "Kael",
+          "emotion": "surprised",
+          "portrait_side": "left",
+          "text": "(Berbisik) Itu Malakor. Kalau dia melihat wajahku, habislah kita. Kau yang bicara.",
+          "next_node": "malakor_ask"
+        },
+        {
+          "node_id": "malakor_ask",
+          "speaker_id": "npc_inquisitor_malakor",
+          "speaker_name": "Inkuisitor Malakor",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Menarik. Dua prajurit dan satu peti yang seharusnya tidak disentuh malam ini. Jelaskan.",
+          "next_node": "raiden_choice"
+        },
+        {
+          "node_id": "raiden_choice",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "(Tenang. Jawab seperti prajurit.)",
+          "choices": [
+            {
+              "label": "Lapor, Komandan! Divisi Logistik Sektor 4 sedang memindahkan peti manifest ke kapal pengawal Jenderal Vane.",
+              "next_node": "malakor_fooled"
+            },
+            {
+              "label": "Kami hanya petugas pelabuhan yang sedang membersihkan gudang.",
+              "next_node": "malakor_doubt"
+            }
+          ]
+        },
+        {
+          "node_id": "malakor_fooled",
+          "speaker_id": "npc_inquisitor_malakor",
+          "speaker_name": "Inkuisitor Malakor",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Vane dan ketidaksabarannya. Baiklah. Pastikan peti itu tiba sebelum kabut naik. Sersan, kita lanjut ke gudang barat.",
+          "actions": [
+            { "type": "give_item", "item_id": "zepharion_manifest", "amount": 1 },
+            { "type": "set_flag", "flag_name": "oakhaven_dock_cleared", "value": true }
+          ],
+          "next_node": "sergeant_leave"
+        },
+        {
+          "node_id": "sergeant_leave",
+          "speaker_id": "npc_zepharion_soldier",
+          "speaker_name": "Sersan Zepharion",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Siap, Yang Mulia! Kalian berdua, jangan melamun! Angkat petinya!",
+          "next_node": "raiden_breath"
+        },
+        {
+          "node_id": "raiden_breath",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "surprised",
+          "portrait_side": "left",
+          "text": "Dia... benar-benar pergi. Kakiku rasanya seperti jeli.",
+          "next_node": "kael_praise"
+        },
+        {
+          "node_id": "kael_praise",
+          "speaker_id": "char_04",
+          "speaker_name": "Kael",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Sektor 4 sudah dibubarkan dua tahun lalu. Untung ia terlalu angkuh untuk mengurusi logistik. Ayo, ke gudang Vesper.",
+          "next_node": null
+        },
+        {
+          "node_id": "malakor_doubt",
+          "speaker_id": "npc_inquisitor_malakor",
+          "speaker_name": "Inkuisitor Malakor",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Petugas pelabuhan. Dengan sepatu bot infanteri, dan tangan yang tidak lepas dari gagang pedang.",
+          "next_node": "sergeant_trap"
+        },
+        {
+          "node_id": "sergeant_trap",
+          "speaker_id": "npc_zepharion_soldier",
+          "speaker_name": "Sersan Zepharion",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Penyusup! Tutup dermaga! Pemanah ke atap!",
+          "next_node": "malakor_order"
+        },
+        {
+          "node_id": "malakor_order",
+          "speaker_id": "npc_inquisitor_malakor",
+          "speaker_name": "Inkuisitor Malakor",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Aku tidak punya waktu untuk tikus gudang. Sersan, bereskan. Sisakan satu yang masih bisa bicara.",
+          "actions": [
+            { "type": "set_flag", "flag_name": "oakhaven_ambush_triggered", "value": true },
+            { "type": "start_battle", "encounter_id": "battle_oakhaven_ambush", "on_win_dialogue": "ev05a_ambush_won" }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "ev05a_ambush_won": {
+      "trigger_condition": {
+        "required_flag": "oakhaven_ambush_triggered",
+        "blocked_by_flag": "oakhaven_dock_cleared"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_zepharion_soldier",
+          "speaker_name": "Sersan Zepharion",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "Mustahil... satu regu penuh... Inkuisitor akan... menemukan kalian...",
+          "next_node": "kael_hurry"
+        },
+        {
+          "node_id": "kael_hurry",
+          "speaker_id": "char_04",
+          "speaker_name": "Kael",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Lonceng dermaga sudah berbunyi. Ambil manifestnya dan lari. Sekarang!",
+          "next_node": "raiden_take"
+        },
+        {
+          "node_id": "raiden_take",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Dapat! Maaf, Kael. Jawabanku tadi payah sekali.",
+          "actions": [
+            { "type": "give_item", "item_id": "zepharion_manifest", "amount": 1 },
+            { "type": "set_flag", "flag_name": "oakhaven_dock_cleared", "value": true }
+          ],
+          "next_node": "kael_forgive"
+        },
+        {
+          "node_id": "kael_forgive",
+          "speaker_id": "char_04",
+          "speaker_name": "Kael",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Kau pembohong yang buruk. Itu bukan sifat yang jelek untuk seorang pemimpin. Ke gudang Vesper, lewat atap.",
+          "next_node": null
+        }
+      ]
+    },
+    "ev05_vesper_dock": {
+      "trigger_condition": {
+        "required_flag": "mira_joined",
+        "blocked_by_flag": "vesper_joined"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "char_06",
+          "speaker_name": "Vesper",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Gudang ini tutup, kecuali untuk orang yang membawa uang, rahasia, atau keduanya.",
+          "next_node": "mira_vouch"
+        },
+        {
+          "node_id": "mira_vouch",
+          "speaker_id": "char_05",
+          "speaker_name": "Mira",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Atau orang yang pernah menjahit perutmu, Vesper. Mereka bersamaku.",
+          "next_node": "vesper_price"
+        },
+        {
+          "node_id": "vesper_price",
+          "speaker_id": "char_06",
+          "speaker_name": "Vesper",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Mira! Kau selalu datang membawa masalah yang menarik. Baik. Kapalku bisa menembus blokade, tapi ada harganya.",
+          "next_node": "vesper_manifest"
+        },
+        {
+          "node_id": "vesper_manifest",
+          "speaker_id": "char_06",
+          "speaker_name": "Vesper",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Manifest kargo Zepharion. Aku ingin tahu apa yang mereka angkut tengah malam sampai kapal-kapal kami harus ditenggelamkan.",
+          "next_node": "raiden_choice"
+        },
+        {
+          "node_id": "raiden_choice",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Dokumen manifest itu...",
+          "choices": [
+            {
+              "label": "Serahkan manifest Zepharion.",
+              "required_item": "zepharion_manifest",
+              "next_node": "hand_over"
+            },
+            {
+              "label": "Kami belum mendapatkannya.",
+              "next_node": "not_yet"
+            }
+          ]
+        },
+        {
+          "node_id": "not_yet",
+          "speaker_id": "char_06",
+          "speaker_name": "Vesper",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Petinya ada di pos dermaga timur, dan penjaganya gemar bertanya. Bawa seseorang yang paham cara prajurit bicara.",
+          "next_node": null
+        },
+        {
+          "node_id": "hand_over",
+          "speaker_id": "char_06",
+          "speaker_name": "Vesper",
+          "emotion": "surprised",
+          "portrait_side": "right",
+          "text": "Kalian benar-benar mencurinya? Coba kulihat... Rune-Ore. Berpeti-peti, semuanya dari tambang Brindle.",
+          "actions": [
+            { "type": "consume_item", "item_id": "zepharion_manifest", "amount": 1 }
+          ],
+          "next_node": "kael_ore"
+        },
+        {
+          "node_id": "kael_ore",
+          "speaker_id": "char_04",
+          "speaker_name": "Kael",
+          "emotion": "surprised",
+          "portrait_side": "left",
+          "text": "Rune-Ore mentah tidak dipakai untuk pedang biasa. Vane sedang membangun sesuatu.",
+          "next_node": "vesper_anger"
+        },
+        {
+          "node_id": "vesper_anger",
+          "speaker_id": "char_06",
+          "speaker_name": "Vesper",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Dan untuk itu mereka menenggelamkan tiga kapal berisi teman-temanku. Baiklah. Ini bukan lagi soal bayaran.",
+          "next_node": "vesper_join"
+        },
+        {
+          "node_id": "vesper_join",
+          "speaker_id": "char_06",
+          "speaker_name": "Vesper",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Mistral berlayar begitu kabut turun. Aku sendiri yang memegang kemudi. Selamat datang di atas kapal, para buronan!",
+          "actions": [
+            { "type": "recruit_character", "target_id": "char_06" }
+          ],
+          "next_node": "raiden_brindle"
+        },
+        {
+          "node_id": "raiden_brindle",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Tujuan kita Brindle. Kita lihat sendiri apa yang mereka gali di sana.",
+          "actions": [
+            { "type": "set_flag", "flag_name": "vesper_joined", "value": true }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "ev05b_rune_awakening": {
+      "trigger_condition": {
+        "required_flag": "vesper_joined",
+        "blocked_by_flag": "brindle_path_cleared"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "char_06",
+          "speaker_name": "Vesper",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Pegangan! Ada kapal hitam menutup mulut gua! Tidak ada layar, tidak ada lampu... Itu kapal Inkuisisi!",
+          "next_node": "malakor_enter"
+        },
+        {
+          "node_id": "malakor_enter",
+          "speaker_id": "npc_inquisitor_malakor",
+          "speaker_name": "Inkuisitor Malakor",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Kita bertemu lagi, tikus dermaga. Aku Malakor, Inkuisitor Zepharion. Kali ini kalian membawa peti yang bukan milik kalian.",
+          "next_node": "raiden_refuse"
+        },
+        {
+          "node_id": "raiden_refuse",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "angry",
+          "portrait_side": "left",
+          "text": "Peti ini milik Ishwara! Desa yang kalian bakar!",
+          "next_node": "malakor_fire"
+        },
+        {
+          "node_id": "malakor_fire",
+          "speaker_id": "npc_inquisitor_malakor",
+          "speaker_name": "Inkuisitor Malakor",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Ishwara hanya kotak penyimpanan yang terlalu lama dibiarkan bernapas. Meriam sihir, tembak.",
+          "next_node": "blast"
+        },
+        {
+          "node_id": "blast",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Cahaya ungu menghantam geladak. Peti kristal itu retak, dan dari celahnya mengalir terang seperti langit yang terbelah.",
+          "next_node": "yumi_fall"
+        },
+        {
+          "node_id": "yumi_fall",
+          "speaker_id": "char_02",
+          "speaker_name": "Yumi",
+          "emotion": "surprised",
+          "portrait_side": "right",
+          "text": "Raiden, menjauh dari peti itu! Raiden!!",
+          "next_node": "raiden_voice"
+        },
+        {
+          "node_id": "raiden_voice",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "surprised",
+          "portrait_side": "left",
+          "text": "Ada yang memanggil namaku... Bukan satu suara. Seratus delapan suara, bergema bersamaan.",
+          "next_node": "raiden_choice"
+        },
+        {
+          "node_id": "raiden_choice",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Cahaya itu menunggu jawabanku.",
+          "choices": [
+            {
+              "label": "Pinjami aku kekuatan untuk melindungi mereka!",
+              "next_node": "answer_protect"
+            },
+            {
+              "label": "Siapa kalian? Apa yang kalian inginkan dariku?",
+              "next_node": "answer_question"
+            }
+          ]
+        },
+        {
+          "node_id": "answer_protect",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Gema itu menyahut tanpa ragu. Segel cahaya membakar punggung tangan kanan Raiden, dan rasa sakitnya terasa seperti sebuah janji.",
+          "next_node": "malakor_shock"
+        },
+        {
+          "node_id": "answer_question",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Tidak ada kata yang menjawab, hanya kehangatan: roti pagi Ishwara, tangan kecil yang digenggam. Lalu segel cahaya terukir di tangan kanan Raiden.",
+          "next_node": "malakor_shock"
+        },
+        {
+          "node_id": "malakor_shock",
+          "speaker_id": "npc_inquisitor_malakor",
+          "speaker_name": "Inkuisitor Malakor",
+          "emotion": "surprised",
+          "portrait_side": "right",
+          "text": "Sovereign Crest Rune... memilih bocah desa? Mustahil. Segel itu seharusnya memilih seorang raja!",
+          "next_node": "raiden_stand"
+        },
+        {
+          "node_id": "raiden_stand",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "angry",
+          "portrait_side": "left",
+          "text": "Semuanya, berdiri! Luka kalian sudah menutup. Kita usir dia dari sini!",
+          "actions": [
+            { "type": "equip_rune", "target_id": "hero_01", "slot": "right_hand", "rune_id": "rune_sovereign_crest" },
+            { "type": "heal_all_party" },
+            { "type": "set_flag", "flag_name": "sovereign_rune_awakened", "value": true },
+            { "type": "start_battle", "encounter_id": "boss_malakor_cavern", "on_win_dialogue": "ev05b_after_awakening" }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "ev05b_after_awakening": {
+      "trigger_condition": {
+        "required_flag": "sovereign_rune_awakened",
+        "blocked_by_flag": "brindle_path_cleared"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_inquisitor_malakor",
+          "speaker_name": "Inkuisitor Malakor",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Cukup... untuk malam ini. Nikmati cahaya itu selagi bisa, pembawa segel. Setiap mata di Zepharion akan mencarimu.",
+          "next_node": "retreat"
+        },
+        {
+          "node_id": "retreat",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Kapal hitam itu larut ke dalam kabut. Yang tersisa hanya suara ombak dan cahaya redup di tangan Raiden.",
+          "next_node": "mira_check"
+        },
+        {
+          "node_id": "mira_check",
+          "speaker_id": "char_05",
+          "speaker_name": "Mira",
+          "emotion": "surprised",
+          "portrait_side": "right",
+          "text": "Biar kulihat tanganmu. Tidak ada luka bakar. Ukiran ini... berdenyut mengikuti jantungmu.",
+          "next_node": "yumi_afraid"
+        },
+        {
+          "node_id": "yumi_afraid",
+          "speaker_id": "char_02",
+          "speaker_name": "Yumi",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "Kau tidak apa-apa? Tadi, sekejap, aku merasa kau berdiri jauh sekali dari kami.",
+          "next_node": "raiden_choice"
+        },
+        {
+          "node_id": "raiden_choice",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Aku masih di sini, Yumi.",
+          "choices": [
+            {
+              "label": "Kekuatan ini untuk melindungi kalian semua.",
+              "next_node": "vow_protect"
+            },
+            {
+              "label": "Jujur saja, aku takut.",
+              "next_node": "vow_fear"
+            }
+          ]
+        },
+        {
+          "node_id": "vow_protect",
+          "speaker_id": "char_02",
+          "speaker_name": "Yumi",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Kalau begitu kami yang akan melindungimu. Itu baru adil.",
+          "next_node": "raiden_vow"
+        },
+        {
+          "node_id": "vow_fear",
+          "speaker_id": "char_02",
+          "speaker_name": "Yumi",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Bagus. Orang yang takut pada kekuatannya tidak akan sembarangan memakainya. Kita takut bersama-sama saja.",
+          "next_node": "raiden_vow"
+        },
+        {
+          "node_id": "raiden_vow",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Aku tidak bisa menyelamatkan Ishwara. Tapi siapa pun yang berjalan di sampingku sekarang, tidak akan kubiarkan jatuh.",
+          "next_node": "vesper_course"
+        },
+        {
+          "node_id": "vesper_course",
+          "speaker_id": "char_06",
+          "speaker_name": "Vesper",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Pidato yang bagus, pembawa segel. Ujung gua ini tembus ke jalur tambang. Brindle sudah di depan mata!",
+          "actions": [
+            { "type": "set_flag", "flag_name": "brindle_path_cleared", "value": true }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "ev06a_brindle_hostage_ultimatum": {
+      "trigger_condition": {
+        "required_flag": "brindle_path_cleared",
+        "blocked_by_flag": "brindle_hostages_freed"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_zepharion_captain",
+          "speaker_name": "Kapten Garrison Zepharion",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Berhenti di jembatan itu, pembawa segel! Satu langkah lagi dan para penambang ini yang membayarnya!",
+          "next_node": "yumi_hostages"
+        },
+        {
+          "node_id": "yumi_hostages",
+          "speaker_id": "char_02",
+          "speaker_name": "Yumi",
+          "emotion": "surprised",
+          "portrait_side": "left",
+          "text": "Mereka diikat di depan barikade... Ada belasan orang, Raiden!",
+          "next_node": "captain_demand"
+        },
+        {
+          "node_id": "captain_demand",
+          "speaker_id": "npc_zepharion_captain",
+          "speaker_name": "Kapten Garrison Zepharion",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Inkuisitor Malakor sudah mengirim kabar tentang cahaya di tanganmu. Serahkan Sovereign Crest Rune, atau terowongan di bawah mereka kuledakkan!",
+          "next_node": "kael_powder"
+        },
+        {
+          "node_id": "kael_powder",
+          "speaker_id": "char_04",
+          "speaker_name": "Kael",
+          "emotion": "angry",
+          "portrait_side": "left",
+          "text": "Ia tidak menggertak. Itu peledak tambang, dan sumbunya sudah dipasang.",
+          "next_node": "soren_plan"
+        },
+        {
+          "node_id": "soren_plan",
+          "speaker_id": "char_03",
+          "speaker_name": "Soren",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "(Berbisik) Ada jalur kambing di tebing kiri, tepat di atas penyulutnya. Beri aku waktu seratus hitungan.",
+          "next_node": "vesper_plan"
+        },
+        {
+          "node_id": "vesper_plan",
+          "speaker_id": "char_06",
+          "speaker_name": "Vesper",
+          "emotion": "happy",
+          "portrait_side": "left",
+          "text": "(Berbisik) Aku ikut. Menjatuhkan diri dari ketinggian ke kepala orang itu keahlian pelaut. Ajak dia mengobrol, pembawa segel.",
+          "next_node": "raiden_choice"
+        },
+        {
+          "node_id": "raiden_choice",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "(Seratus hitungan. Aku harus membuatnya terus menatapku.)",
+          "choices": [
+            {
+              "label": "Baik. Lepaskan mereka dulu, lalu ambil Rune ini dari tanganku.",
+              "next_node": "stall_offer"
+            },
+            {
+              "label": "Kau tahu apa yang terjadi pada orang yang menyentuh segel ini?",
+              "next_node": "stall_bluff"
+            }
+          ]
+        },
+        {
+          "node_id": "stall_offer",
+          "speaker_id": "npc_zepharion_captain",
+          "speaker_name": "Kapten Garrison Zepharion",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Kau pikir aku bodoh? Berjalanlah kemari dulu. Pelan-pelan, dengan tangan terangkat.",
+          "next_node": "raiden_stall"
+        },
+        {
+          "node_id": "stall_bluff",
+          "speaker_id": "npc_zepharion_captain",
+          "speaker_name": "Kapten Garrison Zepharion",
+          "emotion": "surprised",
+          "portrait_side": "right",
+          "text": "Apa maksudmu? Malakor tidak menyebut apa pun tentang... Jangan coba-coba menakutiku, bocah!",
+          "next_node": "raiden_stall"
+        },
+        {
+          "node_id": "raiden_stall",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Sembilan puluh delapan. Sembilan puluh sembilan...",
+          "next_node": "captain_confused"
+        },
+        {
+          "node_id": "captain_confused",
+          "speaker_id": "npc_zepharion_captain",
+          "speaker_name": "Kapten Garrison Zepharion",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Apa yang kau gumamkan? Penyulut, bersiap!",
+          "next_node": "soren_strike"
+        },
+        {
+          "node_id": "soren_strike",
+          "speaker_id": "char_03",
+          "speaker_name": "Soren",
+          "emotion": "angry",
+          "portrait_side": "left",
+          "text": "Seratus.",
+          "next_node": "vesper_strike"
+        },
+        {
+          "node_id": "vesper_strike",
+          "speaker_id": "char_06",
+          "speaker_name": "Vesper",
+          "emotion": "happy",
+          "portrait_side": "left",
+          "text": "Permisi dari atas, Tuan-tuan! Sumbunya sudah kupotong!",
+          "next_node": "raiden_charge"
+        },
+        {
+          "node_id": "raiden_charge",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "angry",
+          "portrait_side": "left",
+          "text": "Sekarang! Selamatkan para penambang!",
+          "actions": [
+            { "type": "set_flag", "flag_name": "brindle_barricade_confronted", "value": true },
+            { "type": "start_battle", "encounter_id": "battle_brindle_barricade", "initial_enemy_debuff": "surprised_stagger", "on_win_dialogue": "ev06a_hostage_freed" }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "ev06a_hostage_freed": {
+      "trigger_condition": {
+        "required_flag": "brindle_barricade_confronted",
+        "blocked_by_flag": "brindle_hostages_freed"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_zepharion_captain",
+          "speaker_name": "Kapten Garrison Zepharion",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Tahan mereka! Tahan! Aku butuh laras-laras itu sekarang juga!",
+          "next_node": "soren_flee"
+        },
+        {
+          "node_id": "soren_flee",
+          "speaker_id": "char_03",
+          "speaker_name": "Soren",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Ia lari ke arah bengkel dan meninggalkan pasukannya sendiri. Aku bisa mengejarnya.",
+          "next_node": "yumi_free"
+        },
+        {
+          "node_id": "yumi_free",
+          "speaker_id": "char_02",
+          "speaker_name": "Yumi",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Biar dulu. Semua ikatan sudah lepas, dan tidak ada penambang yang terluka parah!",
+          "next_node": "raiden_choice"
+        },
+        {
+          "node_id": "raiden_choice",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "happy",
+          "portrait_side": "left",
+          "text": "Kalian berdua luar biasa tadi.",
+          "choices": [
+            {
+              "label": "Soren, hitunganmu tepat sekali.",
+              "next_node": "praise_soren"
+            },
+            {
+              "label": "Vesper, kau benar-benar melompat dari tebing itu?",
+              "next_node": "praise_vesper"
+            }
+          ]
+        },
+        {
+          "node_id": "praise_soren",
+          "speaker_id": "char_03",
+          "speaker_name": "Soren",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Kau yang menghitung terlalu cepat. Aku terpaksa berlari di dua puluh terakhir.",
+          "next_node": "kael_smith"
+        },
+        {
+          "node_id": "praise_vesper",
+          "speaker_id": "char_06",
+          "speaker_name": "Vesper",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Melompat? Aku terpeleset. Tapi kalau ada yang bertanya, itu disengaja.",
+          "next_node": "kael_smith"
+        },
+        {
+          "node_id": "kael_smith",
+          "speaker_id": "char_04",
+          "speaker_name": "Kael",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Para penambang bilang pandai besi mereka, Darian, dipaksa menempa di bengkel. Ke sanalah Kapten itu pergi.",
+          "next_node": "raiden_go"
+        },
+        {
+          "node_id": "raiden_go",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Kalau begitu kita belum selesai. Ke bengkel!",
+          "actions": [
+            { "type": "set_flag", "flag_name": "brindle_hostages_freed", "value": true }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "ev06_darian_brindle": {
+      "trigger_condition": {
+        "required_flag": "brindle_hostages_freed",
+        "blocked_by_flag": "darian_joined"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_zepharion_captain",
+          "speaker_name": "Kapten Garrison Zepharion",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Sepuluh laras sebelum fajar, pandai besi! Jenderal Vane tidak membayar Rune-Ore ini untuk kau pandangi!",
+          "next_node": "darian_refuse"
+        },
+        {
+          "node_id": "darian_refuse",
+          "speaker_id": "char_07",
+          "speaker_name": "Darian",
+          "emotion": "angry",
+          "portrait_side": "left",
+          "text": "Bijih ini menjerit setiap kali kupukul! Dua muridku jatuh sakit karenanya. Aku tidak akan menempa satu laras lagi!",
+          "next_node": "captain_threat"
+        },
+        {
+          "node_id": "captain_threat",
+          "speaker_id": "npc_zepharion_captain",
+          "speaker_name": "Kapten Garrison Zepharion",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Kalau begitu murid ketiga yang akan memegang palunya. Seret anak itu ke tungku.",
+          "next_node": "darian_break"
+        },
+        {
+          "node_id": "darian_break",
+          "speaker_id": "char_07",
+          "speaker_name": "Darian",
+          "emotion": "sad",
+          "portrait_side": "left",
+          "text": "Jangan! ...Jangan anak itu. Akan kutempa. Lepaskan dia.",
+          "next_node": "raiden_choice"
+        },
+        {
+          "node_id": "raiden_choice",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "angry",
+          "portrait_side": "left",
+          "text": "Kali ini tidak ada yang menahan lenganku, kan, Kael?",
+          "choices": [
+            {
+              "label": "Turunkan anak itu. Sekarang.",
+              "next_node": "demand"
+            },
+            {
+              "label": "Kael, sekarang waktunya.",
+              "next_node": "kael_now"
+            }
+          ]
+        },
+        {
+          "node_id": "demand",
+          "speaker_id": "npc_zepharion_captain",
+          "speaker_name": "Kapten Garrison Zepharion",
+          "emotion": "surprised",
+          "portrait_side": "right",
+          "text": "Pembawa segel?! Barikadeku seharusnya menahan kalian sampai pagi...",
+          "next_node": "captain_greed"
+        },
+        {
+          "node_id": "kael_now",
+          "speaker_id": "char_04",
+          "speaker_name": "Kael",
+          "emotion": "angry",
+          "portrait_side": "left",
+          "text": "Sudah kubilang akan ada waktunya. Ini dia.",
+          "next_node": "captain_greed"
+        },
+        {
+          "node_id": "captain_greed",
+          "speaker_id": "npc_zepharion_captain",
+          "speaker_name": "Kapten Garrison Zepharion",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Pembawa segel dan si pembelot Kael dalam satu malam! Vane akan memberiku sebuah provinsi. Prajurit, bunuh yang lain!",
+          "next_node": "darian_hammer"
+        },
+        {
+          "node_id": "darian_hammer",
+          "speaker_id": "char_07",
+          "speaker_name": "Darian",
+          "emotion": "surprised",
+          "portrait_side": "right",
+          "text": "Kalian... melawan garrison demi seorang tukang tempa?",
+          "next_node": "raiden_fight"
+        },
+        {
+          "node_id": "raiden_fight",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Demi siapa pun. Bawa muridmu berlindung!",
+          "actions": [
+            { "type": "set_flag", "flag_name": "brindle_captain_confronted", "value": true },
+            { "type": "start_battle", "encounter_id": "boss_brindle_captain", "on_win_dialogue": "ev06_darian_after_battle" }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "ev06_darian_after_battle": {
+      "trigger_condition": {
+        "required_flag": "brindle_captain_confronted",
+        "blocked_by_flag": "darian_joined"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "char_07",
+          "speaker_name": "Darian",
+          "emotion": "surprised",
+          "portrait_side": "right",
+          "text": "Kapten itu tumbang... Dengar? Tungkunya diam. Dua tahun aku tidak pernah mendengar Brindle sesunyi ini.",
+          "next_node": "raiden_choice"
+        },
+        {
+          "node_id": "raiden_choice",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Kau bebas sekarang, Darian.",
+          "choices": [
+            {
+              "label": "Kami butuh palumu untuk membangun, bukan menghancurkan.",
+              "next_node": "ask_build"
+            },
+            {
+              "label": "Istirahatlah. Kau sudah cukup menderita.",
+              "next_node": "ask_rest"
+            }
+          ]
+        },
+        {
+          "node_id": "ask_build",
+          "speaker_id": "char_07",
+          "speaker_name": "Darian",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Membangun... Hah! Sudah lama sekali tidak ada yang memintaku begitu.",
+          "next_node": "darian_join"
+        },
+        {
+          "node_id": "ask_rest",
+          "speaker_id": "char_07",
+          "speaker_name": "Darian",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Istirahat? Senjata buatanku membakar desa kalian! Aku baru akan istirahat setelah melebur yang terakhir.",
+          "next_node": "darian_join"
+        },
+        {
+          "node_id": "darian_join",
+          "speaker_id": "char_07",
+          "speaker_name": "Darian",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Muridku akan mengungsi bersama para penambang. Paluku ikut kalian.",
+          "actions": [
+            { "type": "recruit_character", "target_id": "char_07" }
+          ],
+          "next_node": "soren_return"
+        },
+        {
+          "node_id": "soren_return",
+          "speaker_id": "char_03",
+          "speaker_name": "Soren",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Raiden! Dari punggung bukit terlihat obor sampai ke cakrawala. Itu bukan patroli. Itu bala bantuan utama.",
+          "next_node": "kael_report"
+        },
+        {
+          "node_id": "kael_report",
+          "speaker_id": "char_04",
+          "speaker_name": "Kael",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "Panji legiun Vane. Ishwara sudah mereka duduki, Oakhaven ditutup dari laut, dan Brindle terkepung sebelum fajar.",
+          "next_node": "yumi_north"
+        },
+        {
+          "node_id": "yumi_north",
+          "speaker_id": "char_02",
+          "speaker_name": "Yumi",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "Seluruh utara... Jadi tidak ada lagi tempat untuk pulang?",
+          "next_node": "raiden_north"
+        },
+        {
+          "node_id": "raiden_north",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "sad",
+          "portrait_side": "left",
+          "text": "Utara jatuh malam ini. Tapi kita belum.",
+          "next_node": "darian_barracks"
+        },
+        {
+          "node_id": "darian_barracks",
+          "speaker_id": "char_07",
+          "speaker_name": "Darian",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Sebelum pergi, geledah barak tambang. Kapten itu menyimpan sesuatu yang bahkan tidak boleh dilihat prajuritnya.",
+          "actions": [
+            { "type": "set_flag", "flag_name": "darian_joined", "value": true },
+            { "type": "set_flag", "flag_name": "north_fallen", "value": true }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "ev06b_forbidden_blueprint": {
+      "trigger_condition": {
+        "required_flag": "north_fallen",
+        "blocked_by_flag": "soul_cannon_blueprint_found"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "char_03",
+          "speaker_name": "Soren",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Peti besi, tiga gembok, tanpa tulisan. Orang hanya mengunci serapat ini kalau malu atau takut.",
+          "next_node": "darian_open"
+        },
+        {
+          "node_id": "darian_open",
+          "speaker_id": "char_07",
+          "speaker_name": "Darian",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Minggir sedikit. Gemboknya buatanku.",
+          "next_node": "blueprint"
+        },
+        {
+          "node_id": "blueprint",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Di dalamnya tergulung selembar cetak biru: laras raksasa, dengan ruang di pangkalnya seukuran tubuh manusia.",
+          "next_node": "darian_horror"
+        },
+        {
+          "node_id": "darian_horror",
+          "speaker_id": "char_07",
+          "speaker_name": "Darian",
+          "emotion": "surprised",
+          "portrait_side": "right",
+          "text": "Soul Cannon... Laras-laras yang kutempa itu bagian dari benda ini. Rune-Ore hanya wadahnya. Bahan bakarnya...",
+          "next_node": "mira_souls"
+        },
+        {
+          "node_id": "mira_souls",
+          "speaker_id": "char_05",
+          "speaker_name": "Mira",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Nyawa. Bahan bakarnya nyawa manusia. Jadi itu sebabnya para pengungsi menghilang.",
+          "next_node": "raiden_choice"
+        },
+        {
+          "node_id": "raiden_choice",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "angry",
+          "portrait_side": "left",
+          "text": "Benda ini tidak boleh pernah ditembakkan.",
+          "choices": [
+            {
+              "label": "Bawa cetak birunya. Kita cari kelemahannya.",
+              "next_node": "keep"
+            },
+            {
+              "label": "Bakar saja sekarang juga!",
+              "next_node": "burn"
+            }
+          ]
+        },
+        {
+          "node_id": "keep",
+          "speaker_id": "char_07",
+          "speaker_name": "Darian",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Setiap benda yang ditempa punya titik patah. Beri aku waktu, akan kutemukan.",
+          "next_node": "take"
+        },
+        {
+          "node_id": "burn",
+          "speaker_id": "char_04",
+          "speaker_name": "Kael",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Vane pasti punya salinannya. Kalau kita bakar, hanya kita yang buta. Simpan, Raiden.",
+          "next_node": "take"
+        },
+        {
+          "node_id": "take",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Baik. Ini bukti sekaligus petunjuk. Dunia harus tahu apa yang mereka bangun di sini.",
+          "actions": [
+            { "type": "give_item", "item_id": "soul_cannon_blueprint", "amount": 1 }
+          ],
+          "next_node": "vesper_call"
+        },
+        {
+          "node_id": "vesper_call",
+          "speaker_id": "char_06",
+          "speaker_name": "Vesper",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Obor mereka sudah di gerbang tambang! Mistral menunggu di tebing pelabuhan barat. Lari sekarang, menangis nanti!",
+          "actions": [
+            { "type": "set_flag", "flag_name": "soul_cannon_blueprint_found", "value": true }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "ev06c_exodus_to_west": {
+      "trigger_condition": {
+        "required_flag": "soul_cannon_blueprint_found",
+        "blocked_by_flag": "ch01_completed"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Fajar di tebing pelabuhan barat. Di belakang mereka, tiga tiang asap menandai Ishwara, Oakhaven, dan Brindle.",
+          "next_node": "yumi_look"
+        },
+        {
+          "node_id": "yumi_look",
+          "speaker_id": "char_02",
+          "speaker_name": "Yumi",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "Kemarin aku masih marah karena kau bangun kesiangan. Rasanya seperti kehidupan orang lain.",
+          "next_node": "kael_guilt"
+        },
+        {
+          "node_id": "kael_guilt",
+          "speaker_id": "char_04",
+          "speaker_name": "Kael",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "Aku pernah mengenakan lambang yang melakukan semua ini. Aku akan mengingat pemandangan ini setiap hari.",
+          "next_node": "darian_forge"
+        },
+        {
+          "node_id": "darian_forge",
+          "speaker_id": "char_07",
+          "speaker_name": "Darian",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Ingatlah sambil bekerja. Besi yang hanya disesali akan berkarat.",
+          "next_node": "vesper_west"
+        },
+        {
+          "node_id": "vesper_west",
+          "speaker_id": "char_06",
+          "speaker_name": "Vesper",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Angin berembus ke barat. Di sana ada kota-kota bebas yang belum berlutut pada Zepharion. Belum.",
+          "next_node": "mira_people"
+        },
+        {
+          "node_id": "mira_people",
+          "speaker_id": "char_05",
+          "speaker_name": "Mira",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Dan orang-orang yang kehilangan rumah, sama seperti kita. Mereka butuh tempat berkumpul.",
+          "next_node": "soren_ask"
+        },
+        {
+          "node_id": "soren_ask",
+          "speaker_id": "char_03",
+          "speaker_name": "Soren",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Tujuh orang melawan sebuah kerajaan. Katakan sesuatu yang membuatnya terdengar masuk akal, Raiden.",
+          "next_node": "raiden_choice"
+        },
+        {
+          "node_id": "raiden_choice",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Segel ini berdenyut. Suara-suara itu masih memanggil, dari arah barat.",
+          "choices": [
+            {
+              "label": "Kita bangun perlawanan baru, bersama semua Gema itu.",
+              "next_node": "resistance"
+            },
+            {
+              "label": "Kita akan pulang. Dan kita tidak akan pulang sendirian.",
+              "next_node": "homecoming"
+            }
+          ]
+        },
+        {
+          "node_id": "resistance",
+          "speaker_id": "char_03",
+          "speaker_name": "Soren",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Seratus delapan suara, ya? Heh. Tetap tidak masuk akal. Aku ikut.",
+          "next_node": "yumi_hand"
+        },
+        {
+          "node_id": "homecoming",
+          "speaker_id": "char_03",
+          "speaker_name": "Soren",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Aku sudah bilang akan menagih janji itu. Jangan berani mati sebelum melunasinya.",
+          "next_node": "yumi_hand"
+        },
+        {
+          "node_id": "yumi_hand",
+          "speaker_id": "char_02",
+          "speaker_name": "Yumi",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Kalau begitu, ayo. Kali ini aku yang tidak mau ketinggalan kapal.",
+          "next_node": "raiden_sail"
+        },
+        {
+          "node_id": "raiden_sail",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Tunggu kami, utara. Kami pergi bukan untuk lari, tapi untuk kembali.",
+          "next_node": "closing"
+        },
+        {
+          "node_id": "closing",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Layar Mistral mengembang. Tujuh Gema pertama meninggalkan utara, menuju bagian barat Benua Aulantasia.",
+          "actions": [
+            { "type": "set_flag", "flag_name": "ch01_completed", "value": true },
+            { "type": "trigger_chapter_end", "chapter_number": 1, "next_scene": "res://scenes/ui/ChapterTransition.tscn" }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "ch01_recruit_garrick": {
+      "trigger_condition": {
+        "required_flag": "ch01_port_arrived",
+        "not_recruited": "char_08"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "char_08",
           "speaker_name": "Garrick",
           "emotion": "angry",
           "portrait_side": "right",
@@ -18,7 +2514,7 @@
         {
           "node_id": "node_2",
           "speaker_id": "hero_01",
-          "speaker_name": "Kaelen",
+          "speaker_name": "Raiden",
           "emotion": "neutral",
           "portrait_side": "left",
           "text": "Kami sedang membangun markas perlawanan di benteng tua. Bergabunglah dengan kami, Garrick.",
@@ -35,24 +2531,215 @@
         },
         {
           "node_id": "accept_recruit",
-          "speaker_id": "char_02",
+          "speaker_id": "char_08",
           "speaker_name": "Garrick",
           "emotion": "happy",
           "portrait_side": "right",
           "text": "Hahaha! Semangatmu mengingatkan aku pada komandan lamaku. Baiklah, pedang dan paluku milikmu sekarang!",
           "actions": [
-            { "type": "recruit_character", "target_id": "char_02" },
+            { "type": "recruit_character", "target_id": "char_08" },
             { "type": "set_flag", "flag_name": "garrick_recruited", "value": true }
           ],
           "next_node": null
         },
         {
           "node_id": "decline_recruit",
-          "speaker_id": "char_02",
+          "speaker_id": "char_08",
           "speaker_name": "Garrick",
           "emotion": "sad",
           "portrait_side": "right",
           "text": "Begitu ya... Kabari aku jika pikiranmu berubah.",
+          "next_node": null
+        }
+      ]
+    },
+    "field_ishwara_sari": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_sari",
+          "speaker_name": "Bu Sari",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Rotinya sudah sampai, Raiden? Maaf hanya setengah. Gandumnya tinggal segenggam.",
+          "next_node": "reply"
+        },
+        {
+          "node_id": "reply",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "happy",
+          "portrait_side": "left",
+          "text": "Setengah dari Bu Sari rasanya lebih banyak daripada satu karung milik orang lain.",
+          "next_node": null
+        }
+      ]
+    },
+    "field_ishwara_elder": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_village_elder",
+          "speaker_name": "Kepala Desa",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Balai desa ini lebih tua dari kerajaan mana pun. Di ruang bawahnya ada peti yang bahkan aku tidak berani membukanya.",
+          "next_node": "more"
+        },
+        {
+          "node_id": "more",
+          "speaker_id": "npc_village_elder",
+          "speaker_name": "Kepala Desa",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Kakekku bilang, peti itu bernyanyi bila orang yang tepat mendekat. Aku sendiri hanya pernah mendengar tikus.",
+          "next_node": null
+        }
+      ]
+    },
+    "field_ishwara_child": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_village_child",
+          "speaker_name": "Anak Desa",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Kak Raiden! Kak Soren bilang dari menara ia bisa menghitung domba sampai ke perbatasan. Aku mau jadi pengintai juga!",
+          "next_node": null
+        }
+      ]
+    },
+    "field_forest_campfire": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Bekas api unggun pengungsi masih hangat. Istirahat sebentar?",
+          "choices": [
+            {
+              "label": "Istirahat.",
+              "next_node": "rested"
+            },
+            {
+              "label": "Nanti saja.",
+              "next_node": "later"
+            }
+          ]
+        },
+        {
+          "node_id": "rested",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Api kecil itu mengusir dingin. Luka-luka terasa lebih ringan.",
+          "actions": [
+            { "type": "heal_all_party" }
+          ],
+          "next_node": null
+        },
+        {
+          "node_id": "later",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Perjalanan masih panjang.",
+          "next_node": null
+        }
+      ]
+    },
+    "field_oakhaven_rest": {
+      "trigger_condition": {
+        "required_flag": "tavern_intel_heard"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_tavern_keeper",
+          "speaker_name": "Pemilik Kedai",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Ada kamar di atas. Kasurnya keras, tapi pintunya bisa dikunci. Mau istirahat?",
+          "choices": [
+            {
+              "label": "Istirahat.",
+              "next_node": "rested"
+            },
+            {
+              "label": "Nanti saja.",
+              "next_node": "later"
+            }
+          ]
+        },
+        {
+          "node_id": "rested",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Untuk beberapa jam, tidak ada lonceng dan tidak ada sepatu bot di jalan. Semua pulih.",
+          "actions": [
+            { "type": "heal_all_party" }
+          ],
+          "next_node": null
+        },
+        {
+          "node_id": "later",
+          "speaker_id": "npc_tavern_keeper",
+          "speaker_name": "Pemilik Kedai",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Terserah. Supnya tetap encer kapan pun kau kembali.",
+          "next_node": null
+        }
+      ]
+    },
+    "field_oakhaven_fisherman": {
+      "trigger_condition": {
+        "required_flag": "oakhaven_curfew_seen"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_fisherman",
+          "speaker_name": "Nelayan Tua",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "Ada roti di keranjangku. Aku tahu itu dari kalian. Cucuku tertidur dengan perut kenyang malam ini.",
+          "next_node": null
+        }
+      ]
+    },
+    "field_oakhaven_refugee": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_refugee",
+          "speaker_name": "Pengungsi",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "Kami berjalan sembilan hari dari utara. Tabib Mira satu-satunya yang tidak menanyakan asal kami.",
+          "next_node": null
+        }
+      ]
+    },
+    "field_brindle_miner": {
+      "trigger_condition": {
+        "required_flag": "brindle_hostages_freed"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_miner",
+          "speaker_name": "Penambang",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Kalian menyelamatkan kami! Bengkel Darian ada di timur. Hati-hati, Kapten itu ke sana dengan wajah merah padam.",
           "next_node": null
         }
       ]

@@ -25,6 +25,7 @@ var max_spell_charges: Array[int] = []
 
 var _stats: Dictionary[String, int] = {}
 var _spells: Array[Dictionary] = []
+var _locked_spells: Array[Dictionary] = []
 
 @onready var _sprite: CharacterSprite3D = %Sprite
 
@@ -37,6 +38,7 @@ func setup_party_member(character_id: String, formation_slot: int) -> void:
 	if state != null:
 		current_hp = state.current_hp
 		_spells = GameState.get_equipped_spells(state)
+		_locked_spells = GameState.get_locked_spells(state)
 		spell_charges = state.spell_charges.duplicate()
 		max_spell_charges = GameState.get_max_spell_charges(state)
 
@@ -67,6 +69,11 @@ func is_alive() -> bool:
 
 func get_spells() -> Array[Dictionary]:
 	return _spells
+
+
+## Spell dari rune yang segelnya belum terbuka; hanya untuk ditampilkan di menu.
+func get_locked_spells() -> Array[Dictionary]:
+	return _locked_spells
 
 
 func can_cast(spell: Dictionary) -> bool:

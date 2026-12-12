@@ -1,27 +1,23 @@
 class_name PlayerController3D
 extends CharacterBody3D
-## Karakter utama di field: gerakan 8-arah, animasi spritesheet, dan laporan posisi via EventBus.
+## Karakter utama di field: gerakan 8-arah, animasi spritesheet, interaksi dengan objek terdekat,
+## dan laporan posisi via EventBus.
 ##
 ## Statistik gerak dan data sprite dibaca dari `data/json/characters.json` lewat DataManager
 ## saat `setup()` dipanggil oleh scene map. Sebelum itu physics dimatikan.
-
-const OCTANT_ANGLE: float = TAU / 8.0
-## Oktan sudut layar (0 = kanan, berputar searah jarum jam karena sumbu Y layar ke bawah) -> Facing.
-const OCTANT_TO_FACING: Array[CharacterSprite3D.Facing] = [
-	CharacterSprite3D.Facing.RIGHT, CharacterSprite3D.Facing.DOWN_RIGHT,
-	CharacterSprite3D.Facing.DOWN, CharacterSprite3D.Facing.DOWN_LEFT,
-	CharacterSprite3D.Facing.LEFT, CharacterSprite3D.Facing.UP_LEFT,
-	CharacterSprite3D.Facing.UP, CharacterSprite3D.Facing.UP_RIGHT,
-]
 
 var character_id: String = ""
 var facing: CharacterSprite3D.Facing = CharacterSprite3D.Facing.DOWN
 
 var _walk_speed: float = 0.0
 var _run_multiplier: float = 1.0
+var _is_in_dialogue: bool = false
+## Objek yang dipakai bila pemain menekan `interact`; `null` jika tidak ada.
+var _interaction_target: Interactable
 var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity", 9.8)
 
 @onready var _sprite: CharacterSprite3D = %Sprite
+@onready var _interaction_area: Area3D = %InteractionArea
 
 
 func _ready() -> void:
@@ -35,9 +31,9 @@ func _physics_process(delta: float) -> void:
 	var move_direction: Vector2 = Vector2.ZERO
 	if not input_vector.is_zero_approx():
 		# Analog stick pun dikunci ke 8 arah agar terasa seperti JRPG klasik.
-		var octant: int = wrapi(roundi(input_vector.angle() / OCTANT_ANGLE), 0, 8)
-		move_direction = Vector2.from_angle(octant * OCTANT_ANGLE)
-		facing = OCTANT_TO_FACING[octant]
+		var octant: int = CharacterSprite3D.get_octant(input_vector)
+		move_direction = Vector2.from_angle(octant * CharacterSprite3D.OCTANT_ANGLE)
+		facing = CharacterSprite3D.OCTANT_TO_FACING[octant]
 
 	var is_moving: bool = not move_direction.is_zero_approx()
 	var speed_scale: float = _run_multiplier if Input.is_action_pressed(&"run") else 1.0
@@ -56,6 +52,13 @@ func _physics_process(delta: float) -> void:
 		EventBus.player_moved.emit(global_position)
 	else:
 		_sprite.show_idle(facing)
+	_set_interaction_target(_find_interaction_target())
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if _interaction_target != null and event.is_action_pressed(&"interact"):
+		get_viewport().set_input_as_handled()
+		_interaction_target.interact(global_position)
 
 
 ## Memuat data karakter dari DataManager lalu mengaktifkan kontrol.
@@ -67,14 +70,38 @@ func setup(new_character_id: String) -> void:
 	_run_multiplier = DataManager.read_float(movement, "run_multiplier", 1.0)
 	_sprite.setup(data)
 	_sprite.show_idle(facing)
-	set_physics_process(true)
+	set_physics_process(not _is_in_dialogue)
+
+
+func _find_interaction_target() -> Interactable:
+	var nearest: Interactable = null
+	var nearest_distance: float = INF
+	for area: Area3D in _interaction_area.get_overlapping_areas():
+		var candidate: Interactable = area as Interactable
+		if candidate == null or not candidate.is_available():
+			continue
+		var distance: float = global_position.distance_squared_to(candidate.global_position)
+		if distance < nearest_distance:
+			nearest = candidate
+			nearest_distance = distance
+	return nearest
+
+
+func _set_interaction_target(target: Interactable) -> void:
+	if target == _interaction_target:
+		return
+	_interaction_target = target
+	EventBus.interaction_prompt_changed.emit("" if target == null else target.get_prompt())
 
 
 func _on_event_bus_dialogue_started(_dialogue_id: String) -> void:
+	_is_in_dialogue = true
 	set_physics_process(false)
 	velocity = Vector3.ZERO
+	_set_interaction_target(null)
 	_sprite.show_idle(facing)
 
 
 func _on_event_bus_dialogue_finished(_dialogue_id: String) -> void:
+	_is_in_dialogue = false
 	set_physics_process(not character_id.is_empty())

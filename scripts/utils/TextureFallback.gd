@@ -7,6 +7,11 @@ extends RefCounted
 ## sehingga placeholder di sini berupa `ImageTexture` yang digambar secara prosedural
 ## dengan layout grid yang sama persis dengan spritesheet asli.
 
+const DEFAULT_EMOTION: String = "neutral"
+const PORTRAIT_SIZE: Vector2i = Vector2i(512, 512)
+
+## Format gambar yang dicari untuk potret, urut prioritas.
+const _PORTRAIT_EXTENSIONS: Array[String] = ["png", "webp", "jpg", "jpeg"]
 const _OUTLINE_DARKEN: float = 0.55
 const _PORTRAIT_BACKGROUND_DARKEN: float = 0.6
 ## Warna latar placeholder potret agar pergantian emosi tetap terlihat tanpa gambar asli.
@@ -42,21 +47,26 @@ static func load_sprite_sheet(
 	return create_placeholder_sheet(frame_size, columns, rows, color)
 
 
-## Memuat potret dialog `{prefix}_{emotion}.png`. Bila belum ada, mencoba `default_emotion`,
-## lalu placeholder dengan warna latar sesuai emosi.
-static func load_portrait(
-		prefix: String, emotion: String, default_emotion: String,
-		size: Vector2i, color: Color) -> Texture2D:
-	var path: String = "%s_%s.png" % [prefix, emotion]
-	var texture: Texture2D = load_texture(path)
+## Memuat potret dari entri `characters.json`: `{portrait_prefix}_{emotion}` dengan salah satu
+## `_PORTRAIT_EXTENSIONS`. Bila belum ada, mencoba `DEFAULT_EMOTION`, lalu placeholder dengan
+## warna latar sesuai emosi.
+static func load_portrait(character: Dictionary, emotion: String = DEFAULT_EMOTION) -> Texture2D:
+	var prefix: String = DataManager.read_string(
+		DataManager.read_dict(character, "assets"), "portrait_prefix", "")
+	var texture: Texture2D = _find_portrait(prefix, emotion)
 	if texture != null:
 		return texture
-	texture = load_texture("%s_%s.png" % [prefix, default_emotion])
+	texture = _find_portrait(prefix, DEFAULT_EMOTION)
 	if texture != null:
-		push_warning("TextureFallback: '%s' belum ada, memakai emosi '%s'." % [path, default_emotion])
+		push_warning("TextureFallback: potret '%s_%s' belum ada, memakai emosi '%s'." % [
+			prefix, emotion, DEFAULT_EMOTION])
 		return texture
-	push_warning("TextureFallback: '%s' belum ada, memakai placeholder." % path)
-	return create_placeholder_portrait(size, color, _EMOTION_COLORS.get(emotion, color))
+	push_warning("TextureFallback: potret '%s_%s' belum ada, memakai placeholder." % [prefix, emotion])
+	var color: Color = Color.SLATE_GRAY
+	if character.has("field_sprite"):
+		color = DataManager.read_color(
+			DataManager.read_dict(character, "field_sprite"), "placeholder_color", color)
+	return create_placeholder_portrait(PORTRAIT_SIZE, color, _EMOTION_COLORS.get(emotion, color))
 
 
 static func create_placeholder_sheet(
@@ -91,6 +101,14 @@ static func create_placeholder_portrait(
 	_fill_ellipse(image, Vector2(size.x * 0.5, size.y * 1.05), Vector2(size.x * 0.42, size.y * 0.4), color)
 	_fill_ellipse(image, center, Vector2(size.x * 0.24, size.y * 0.28), color.lightened(0.25))
 	return ImageTexture.create_from_image(image)
+
+
+static func _find_portrait(prefix: String, emotion: String) -> Texture2D:
+	for extension: String in _PORTRAIT_EXTENSIONS:
+		var texture: Texture2D = load_texture("%s_%s.%s" % [prefix, emotion, extension])
+		if texture != null:
+			return texture
+	return null
 
 
 static func _fill_ellipse(image: Image, center: Vector2, radii: Vector2, color: Color) -> void:

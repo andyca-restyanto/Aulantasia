@@ -2,8 +2,6 @@ class_name BattleStatusPanel
 extends PanelContainer
 ## Ringkasan satu anggota party di BattleHUD: potret, nama, HP, dan sisa spell charge.
 
-const PORTRAIT_SIZE: Vector2i = Vector2i(512, 512)
-const PORTRAIT_EMOTION: String = "neutral"
 const ACTIVE_TINT: Color = Color.WHITE
 const WAITING_TINT: Color = Color(0.68, 0.68, 0.75)
 
@@ -20,14 +18,7 @@ var _unit: BattleUnit
 func setup(unit: BattleUnit) -> void:
 	_unit = unit
 	_name_label.text = unit.display_name
-	var data: Dictionary = DataManager.get_character(unit.unit_id)
-	_portrait.texture = TextureFallback.load_portrait(
-		DataManager.read_string(DataManager.read_dict(data, "assets"), "portrait_prefix", ""),
-		PORTRAIT_EMOTION,
-		PORTRAIT_EMOTION,
-		PORTRAIT_SIZE,
-		DataManager.read_color(
-			DataManager.read_dict(data, "field_sprite"), "placeholder_color", Color.SLATE_GRAY))
+	_portrait.texture = TextureFallback.load_portrait(DataManager.get_character(unit.unit_id))
 	EventBus.battle_unit_changed.connect(_on_event_bus_battle_unit_changed)
 	EventBus.battle_turn_started.connect(_on_event_bus_battle_turn_started)
 	modulate = WAITING_TINT

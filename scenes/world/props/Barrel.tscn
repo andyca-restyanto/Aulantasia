@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/textures/mat_wood.tres" id="1_mat_wood"]
+[ext_resource type="Material" path="res://assets/textures/mat_iron.tres" id="2_mat_iron"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_1"]
+material = ExtResource("1_mat_wood")
+top_radius = 0.32
+bottom_radius = 0.32
+height = 0.85
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2"]
+material = ExtResource("2_mat_iron")
+top_radius = 0.34
+bottom_radius = 0.34
+height = 0.07
+radial_segments = 12
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3"]
+size = Vector3(0.6, 0.9, 0.6)
+
+[node name="Barrel" type="StaticBody3D"]
+
+[node name="Body" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.425, 0)
+mesh = SubResource("CylinderMesh_1")
+
+[node name="BandA" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+mesh = SubResource("CylinderMesh_2")
+
+[node name="BandB" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
+mesh = SubResource("CylinderMesh_2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("BoxShape3D_3")
