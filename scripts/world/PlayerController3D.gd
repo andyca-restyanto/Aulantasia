@@ -12,6 +12,9 @@ const STOP_SPEED: float = 0.15
 ## Arah hadap saat map dimuat, lalu mengikuti gerakan.
 @export var facing: CharacterSprite3D.Facing = CharacterSprite3D.Facing.DOWN
 
+## Skala tampilan karakter; di bawah 1 untuk World Map. Kecepatan dan ayunannya ikut mengecil.
+@export_range(0.2, 1.0, 0.05) var miniature_scale: float = 1.0
+
 @export_group("Rasa Gerak")
 ## Seberapa cepat kecepatan mengejar tujuannya; makin besar makin langsung.
 @export_range(1.0, 40.0, 0.5) var acceleration: float = 11.0
@@ -102,9 +105,11 @@ func setup(new_character_id: String) -> void:
 	character_id = new_character_id
 	var data: Dictionary = DataManager.get_character(character_id)
 	var movement: Dictionary = DataManager.read_dict(data, "field_movement")
-	_walk_speed = DataManager.read_float(movement, "walk_speed", 0.0)
+	_walk_speed = DataManager.read_float(movement, "walk_speed", 0.0) * miniature_scale
 	_run_multiplier = DataManager.read_float(movement, "run_multiplier", 1.0)
+	_sprite.display_scale = miniature_scale
 	_sprite.setup(data)
+	_run_dust.scale = Vector3.ONE * miniature_scale
 	_stop_animation()
 	set_physics_process(not _is_in_dialogue)
 
@@ -123,7 +128,7 @@ func _animate_stride(speed: float, delta: float) -> void:
 	var walk_weight: float = minf(pace, 1.0)
 	var run_weight: float = clampf(inverse_lerp(1.0, maxf(_run_multiplier, 1.01), pace), 0.0, 1.0)
 	_sprite.apply_stride(
-		lerpf(walk_bob_height * walk_weight, run_bob_height, run_weight),
+		lerpf(walk_bob_height * walk_weight, run_bob_height, run_weight) * miniature_scale,
 		lerpf(walk_squash * walk_weight, run_squash, run_weight))
 
 

@@ -18,6 +18,9 @@ const WORLD_PIXEL_SIZE: float = 1.0 / 128.0
 ## Satu putaran animasi jalan = dua langkah (kaki kiri dan kanan).
 const STEPS_PER_CYCLE: float = 2.0
 
+## Ukuran sprite dibanding standar; di bawah 1 untuk World Map. Atur sebelum `setup()`.
+var display_scale: float = 1.0
+
 var _walk_frames: int = 1
 var _anim_fps: float = 0.0
 var _anim_time: float = 0.0
@@ -52,8 +55,8 @@ func setup(data: Dictionary) -> void:
 		DataManager.read_color(sprite_data, "placeholder_color", Color.MAGENTA))
 	hframes = _walk_frames
 	vframes = DIRECTION_ROWS
-	pixel_size = WORLD_PIXEL_SIZE
-	_stand_height = frame_size * WORLD_PIXEL_SIZE * 0.5
+	pixel_size = WORLD_PIXEL_SIZE * display_scale
+	_stand_height = frame_size * pixel_size * 0.5
 	reset_stride()
 
 

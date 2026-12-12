@@ -1,10 +1,293 @@
 {
   "world_map": {
     "display_name": "Dataran Aulantasia",
+    "bgm": "forest",
     "player_spawn": [
-      0.0,
-      0.0,
-      4.0
+      -22,
+      0,
+      18
+    ],
+    "spawns": {
+      "ishwara": [
+        -22,
+        0,
+        18
+      ],
+      "north_forest": [
+        -16,
+        0,
+        9
+      ],
+      "north_forest_exit": [
+        -10,
+        0,
+        -11
+      ],
+      "oakhaven": [
+        12,
+        0,
+        -8
+      ],
+      "brindle": [
+        28,
+        0,
+        12
+      ]
+    },
+    "locations": {
+      "ishwara": {
+        "display_name": "Desa Ishwara",
+        "destinations": [
+          {
+            "scene_path": "res://scenes/world/IshwaraGate.tscn",
+            "spawn_id": "from_world",
+            "condition": {
+              "required_flag": "ishwara_prologue_done"
+            }
+          },
+          {
+            "scene_path": "res://scenes/world/IshwaraPeaceful.tscn",
+            "spawn_id": "from_world"
+          }
+        ]
+      },
+      "north_forest": {
+        "display_name": "Jalur Hutan Utara",
+        "locked_notice": "world_forest_locked",
+        "destinations": [
+          {
+            "scene_path": "res://scenes/world/NorthForestPath.tscn",
+            "condition": {
+              "required_flag": "soren_joined"
+            }
+          }
+        ]
+      },
+      "north_forest_exit": {
+        "display_name": "Jalur Hutan Utara",
+        "locked_notice": "world_forest_locked",
+        "destinations": [
+          {
+            "scene_path": "res://scenes/world/NorthForestPath.tscn",
+            "spawn_id": "from_oakhaven",
+            "condition": {
+              "required_flag": "kael_joined"
+            }
+          }
+        ]
+      },
+      "oakhaven": {
+        "display_name": "Pelabuhan Oakhaven",
+        "locked_notice": "world_oakhaven_locked",
+        "destinations": [
+          {
+            "scene_path": "res://scenes/world/OakhavenPort.tscn",
+            "condition": {
+              "required_flag": "kael_joined"
+            }
+          }
+        ]
+      },
+      "brindle": {
+        "display_name": "Desa Tambang Brindle",
+        "locked_notice": "world_brindle_locked",
+        "destinations": [
+          {
+            "scene_path": "res://scenes/world/BrindleMineTown.tscn",
+            "spawn_id": "from_world",
+            "condition": {
+              "required_flag": "brindle_hostages_freed"
+            }
+          }
+        ]
+      }
+    },
+    "random_encounters": {
+      "safe_paths": [
+        {
+          "width": 2.2,
+          "points": [
+            [
+              -22,
+              16
+            ],
+            [
+              -22,
+              18.5
+            ],
+            [
+              -17,
+              18
+            ],
+            [
+              -16,
+              13
+            ],
+            [
+              -16,
+              7
+            ]
+          ]
+        },
+        {
+          "width": 2.2,
+          "points": [
+            [
+              -17,
+              18
+            ],
+            [
+              -8,
+              15
+            ],
+            [
+              0,
+              10
+            ],
+            [
+              6,
+              3
+            ],
+            [
+              8,
+              -4
+            ],
+            [
+              12,
+              -7.6
+            ],
+            [
+              12,
+              -10
+            ]
+          ]
+        },
+        {
+          "width": 2.2,
+          "points": [
+            [
+              -10,
+              -9
+            ],
+            [
+              -10,
+              -11.5
+            ],
+            [
+              -3,
+              -12
+            ],
+            [
+              4,
+              -8
+            ],
+            [
+              8,
+              -4
+            ]
+          ]
+        },
+        {
+          "width": 2.2,
+          "points": [
+            [
+              0,
+              10
+            ],
+            [
+              8,
+              13
+            ],
+            [
+              16,
+              14
+            ],
+            [
+              24,
+              13
+            ],
+            [
+              28,
+              12.4
+            ],
+            [
+              28,
+              10
+            ]
+          ]
+        }
+      ],
+      "zones": [
+        {
+          "encounter_id": "random_world_north",
+          "min_distance": 12,
+          "max_distance": 22,
+          "area": {
+            "from": [
+              -48,
+              0,
+              -40
+            ],
+            "to": [
+              2,
+              0,
+              34
+            ]
+          }
+        },
+        {
+          "encounter_id": "random_world_coast",
+          "min_distance": 12,
+          "max_distance": 22,
+          "area": {
+            "from": [
+              2,
+              0,
+              -40
+            ],
+            "to": [
+              48,
+              0,
+              34
+            ]
+          }
+        }
+      ]
+    },
+    "objectives": [
+      {
+        "text": "Desa Ishwara ada di dekat sini. Soren menunggu di pos jaga utara.",
+        "condition": {
+          "blocked_by_flag": "ishwara_prologue_done"
+        }
+      },
+      {
+        "text": "Masuk ke Jalur Hutan Utara, di utara Ishwara.",
+        "condition": {
+          "required_flag": "ishwara_prologue_done",
+          "blocked_by_flag": "kael_joined"
+        }
+      },
+      {
+        "text": "Ikuti jalan ke Pelabuhan Oakhaven di pesisir timur.",
+        "condition": {
+          "required_flag": "kael_joined",
+          "blocked_by_flag": "vesper_joined"
+        }
+      },
+      {
+        "text": "Naik kapal Mistral dari Pelabuhan Oakhaven.",
+        "condition": {
+          "required_flag": "vesper_joined",
+          "blocked_by_flag": "brindle_hostages_freed"
+        }
+      },
+      {
+        "text": "Kembali ke Desa Tambang Brindle di tenggara.",
+        "condition": {
+          "required_flag": "brindle_hostages_freed"
+        }
+      }
     ]
   },
   "ishwara_raiden_house": {
@@ -98,6 +381,11 @@
         -4.7,
         0,
         -7.3
+      ],
+      "from_world": [
+        15.4,
+        0,
+        5
       ]
     }
   },
@@ -129,7 +417,14 @@
           "required_flag": "soren_joined"
         }
       }
-    ]
+    ],
+    "spawns": {
+      "from_world": [
+        0,
+        0,
+        11.6
+      ]
+    }
   },
   "north_forest_path": {
     "display_name": "Jalur Hutan Utara",
@@ -173,7 +468,7 @@
         }
       },
       {
-        "text": "Lanjutkan ke pelabuhan Oakhaven di utara.",
+        "text": "Keluar dari hutan lewat utara, lalu ikuti jalan ke Pelabuhan Oakhaven.",
         "condition": {
           "required_flag": "kael_joined"
         }
@@ -394,6 +689,11 @@
         9.5,
         0,
         1.2
+      ],
+      "from_world": [
+        15.2,
+        0,
+        7
       ]
     }
   },

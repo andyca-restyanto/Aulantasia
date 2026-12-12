@@ -70,6 +70,12 @@ var completed_chapter: int = 0
 ## Penentu isi peti acak (lihat RandomLootChest): diundi sekali saat permainan baru dimulai.
 var loot_seed: int = 0
 
+## Lokasi World Map yang terakhir dimasuki atau ditinggalkan (kunci `locations` di `maps.json`);
+## kosong sebelum pemain pernah ke World Map. Ubah lewat `remember_world_position()`.
+var world_location_id: String = ""
+## Posisi terakhir pemain di World Map, di dekat `world_location_id`.
+var world_position: Vector3 = Vector3.ZERO
+
 ## Uang party. Hanya untuk dibaca; ubah lewat `add_potch()`/`spend_potch()`.
 var potch: int:
 	get:
@@ -97,6 +103,7 @@ func start_new_game() -> void:
 	_set_potch(0)
 	loot_seed = randi()
 	completed_chapter = 0
+	remember_world_position("", Vector3.ZERO)
 	for item_id: String in DataManager.get_ids(DataManager.ITEM_TABLE):
 		_item_counts[item_id] = DataManager.read_int(
 			DataManager.get_item(item_id), "starting_quantity", 0)
@@ -141,6 +148,10 @@ func save_game() -> bool:
 		"loot_seed": loot_seed,
 		"rune_stash": _rune_stash,
 		"roster": roster,
+		"world_map": {
+			"location_id": world_location_id,
+			"position": [world_position.x, world_position.y, world_position.z],
+		},
 	}
 	# Ditulis ke file sementara dulu agar simpanan lama tetap utuh bila penulisan gagal.
 	var temporary_path: String = SAVE_PATH + ".tmp"
@@ -185,6 +196,13 @@ func load_game() -> bool:
 		for rune_id: String in saved_runes:
 			if DataManager.has_entry("runes", rune_id):
 				_rune_stash[rune_id] = DataManager.read_int(saved_runes, rune_id, 0)
+	# Simpanan dari sebelum ada World Map tidak punya kunci ini.
+	var saved_world: Dictionary = (
+		DataManager.read_dict(data, "world_map") if data.has("world_map") else {})
+	remember_world_position(
+		DataManager.read_optional_string(saved_world, "location_id"),
+		DataManager.read_vector3(saved_world, "position", Vector3.ZERO)
+		if saved_world.has("position") else Vector3.ZERO)
 	_restore_roster(data["roster"])
 	var saved_slots: Array = data["party_slots"]
 	for slot: int in PARTY_SIZE:
@@ -300,6 +318,12 @@ func _restore_gear(state: CharacterState, saved_gear: Dictionary) -> void:
 
 
 # --- Flag cerita ---
+
+## Dipanggil tiap kali pemain masuk atau keluar lokasi di World Map.
+func remember_world_position(location_id: String, position: Vector3) -> void:
+	world_location_id = location_id
+	world_position = position
+
 
 func get_flag(flag_name: String) -> bool:
 	return _flags.get(flag_name, false)

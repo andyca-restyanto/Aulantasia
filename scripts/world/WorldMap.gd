@@ -12,11 +12,16 @@ extends Node3D
 
 func _ready() -> void:
 	var map_data: Dictionary = DataManager.get_entry("maps", map_id)
-	_player.global_position = SceneFlow.get_field_position(map_data, _player.global_position)
+	_player.global_position = _get_start_position(map_data)
 	_player.setup(GameState.get_party_leader())
 	_camera_rig.snap_to_target()
 	EventBus.party_changed.connect(_on_event_bus_party_changed)
 	EventBus.map_entered.emit(map_id, DataManager.read_string(map_data, "display_name", map_id))
+
+
+## Bisa diganti kelas turunan (lihat WorldMapController).
+func _get_start_position(map_data: Dictionary) -> Vector3:
+	return SceneFlow.get_field_position(map_data, _player.global_position)
 
 
 func _on_event_bus_party_changed(_party_slots: Array[String]) -> void:

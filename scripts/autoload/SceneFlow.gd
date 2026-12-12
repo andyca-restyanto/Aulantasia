@@ -54,6 +54,16 @@ func get_field_position(map_data: Dictionary, fallback: Vector3) -> Vector3:
 	return DataManager.read_vector3(map_data, "player_spawn", fallback)
 
 
+## `true` bila pemain sudah punya posisi di map ini, mis. saat kembali dari pertarungan.
+func has_field_position() -> bool:
+	return _has_field_position
+
+
+## Titik masuk map yang diminta pintu keluar map sebelumnya; kosong bila tidak disebut.
+func get_spawn_id() -> String:
+	return _spawn_id
+
+
 ## Scene dan posisi pemain sekarang, dalam bentuk yang bisa disimpan sebagai JSON.
 func get_location() -> Dictionary:
 	var location: Dictionary = {

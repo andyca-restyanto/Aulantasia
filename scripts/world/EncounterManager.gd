@@ -3,13 +3,19 @@ extends Node
 ## Pertarungan acak di field. Jarak, wilayah, dan syaratnya dari `random_encounters` di
 ## `maps.json`; zona dan jumlah monsternya dari `encounters.json`; monsternya sendiri dari
 ## `monsters.json` (`zone`, dengan peluang sebanding `encounter_weight`).
+##
+## Map luas bisa memuat beberapa wilayah lewat `zones`; isi tiap entrinya sama dengan
+## `random_encounters` biasa. Langkah di atas `safe_paths` (jalan setapak) tidak dihitung.
 
 const ROW_SIZE: int = GameState.FRONT_ROW_SIZE
 ## Urutan mengisi satu baris: tengah dulu, lalu sisi-sisinya.
 const ROW_FILL_ORDER: Array[int] = [1, 0, 2]
 
-## Isi `random_encounters` map sekarang; kosong = tidak ada pertarungan acak.
-var _settings: Dictionary = {}
+## Wilayah monster di map sekarang; kosong = tidak ada pertarungan acak.
+var _zones: Array[Dictionary] = []
+## Wilayah tempat `_distance_left` dihitung; -1 = belum masuk wilayah mana pun.
+var _zone_index: int = -1
+var _safe_paths: Array[SafePath] = []
 var _distance_left: float = 0.0
 var _last_position: Vector3 = Vector3.INF
 
@@ -101,14 +107,25 @@ static func _get_weapon_range(monster_id: String) -> String:
 		DataManager.read_dict(DataManager.get_enemy(monster_id), "weapon"), "range", "S")
 
 
-func _is_active_at(world_position: Vector3) -> bool:
+## Indeks wilayah monster di posisi itu; -1 bila aman.
+func _find_zone(world_position: Vector3) -> int:
+	for path: SafePath in _safe_paths:
+		if path.contains(Vector2(world_position.x, world_position.z)):
+			return -1
+	for index: int in _zones.size():
+		if _is_active_at(_zones[index], world_position):
+			return index
+	return -1
+
+
+func _is_active_at(zone: Dictionary, world_position: Vector3) -> bool:
 	if (
-			_settings.has("condition")
-			and not GameState.is_condition_met(DataManager.read_dict(_settings, "condition"))):
+			zone.has("condition")
+			and not GameState.is_condition_met(DataManager.read_dict(zone, "condition"))):
 		return false
-	if not _settings.has("area"):
+	if not zone.has("area"):
 		return true
-	var area: Dictionary = DataManager.read_dict(_settings, "area")
+	var area: Dictionary = DataManager.read_dict(zone, "area")
 	var from: Vector3 = DataManager.read_vector3(area, "from", Vector3.ZERO)
 	var to: Vector3 = DataManager.read_vector3(area, "to", Vector3.ZERO)
 	return (
@@ -118,33 +135,65 @@ func _is_active_at(world_position: Vector3) -> bool:
 
 func _reset_distance() -> void:
 	_distance_left = randf_range(
-		DataManager.read_float(_settings, "min_distance", 0.0),
-		DataManager.read_float(_settings, "max_distance", 0.0))
+		DataManager.read_float(_zones[_zone_index], "min_distance", 0.0),
+		DataManager.read_float(_zones[_zone_index], "max_distance", 0.0))
 
 
 func _on_event_bus_map_entered(map_id: String, _display_name: String) -> void:
 	var map_data: Dictionary = DataManager.get_entry("maps", map_id)
-	_settings = {}
-	if map_data.has("random_encounters"):
-		_settings = DataManager.read_dict(map_data, "random_encounters")
-		_reset_distance()
+	_zones.clear()
+	_safe_paths.clear()
+	_zone_index = -1
+	if not map_data.has("random_encounters"):
+		return
+	var settings: Dictionary = DataManager.read_dict(map_data, "random_encounters")
+	if settings.has("zones"):
+		_zones.assign(DataManager.read_array(settings, "zones"))
+	else:
+		_zones.append(settings)
+	if settings.has("safe_paths"):
+		for path: Dictionary in DataManager.read_array(settings, "safe_paths"):
+			_safe_paths.append(SafePath.new(path))
 
 
 ## Hanya langkah di dalam wilayah monster yang dihitung.
 func _on_event_bus_player_moved(world_position: Vector3) -> void:
-	if _settings.is_empty():
+	if _zones.is_empty():
 		return
 	var step: float = (
 		world_position.distance_to(_last_position) if _last_position.is_finite() else 0.0)
 	_last_position = world_position
-	if not _is_active_at(world_position):
+	var zone_index: int = _find_zone(world_position)
+	if zone_index == -1:
 		return
+	if zone_index != _zone_index:
+		_zone_index = zone_index
+		_reset_distance()
 	_distance_left -= step
 	if _distance_left > 0.0:
 		return
 	_reset_distance()
 	var request: BattleRequest = BattleRequest.new()
-	request.encounter_id = DataManager.read_string(_settings, "encounter_id", "")
+	request.encounter_id = DataManager.read_string(_zones[_zone_index], "encounter_id", "")
 	request.enemy_slots = create_formation(
 		DataManager.get_encounter(request.encounter_id), GameState.active_party.size())
 	EventBus.battle_requested.emit(request)
+
+
+## Jalan setapak: garis patah selebar `width` dari titik-titik `[x, z]`.
+class SafePath:
+	var _points: PackedVector2Array = PackedVector2Array()
+	var _half_width: float = 0.0
+
+	func _init(data: Dictionary) -> void:
+		_half_width = DataManager.read_float(data, "width", 0.0) * 0.5
+		for point: Array in DataManager.read_array(data, "points"):
+			_points.append(Vector2(float(str(point[0])), float(str(point[1]))))
+
+	func contains(ground_position: Vector2) -> bool:
+		for index: int in _points.size() - 1:
+			var closest: Vector2 = Geometry2D.get_closest_point_to_segment(
+				ground_position, _points[index], _points[index + 1])
+			if closest.distance_to(ground_position) <= _half_width:
+				return true
+		return false

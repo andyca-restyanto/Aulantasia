@@ -32,6 +32,11 @@
   - **Awal permainan:** Game baru dimulai di `scenes/world/RaidenHouseInterior.tscn` (`run/main_scene`). Urutan prolog: rumah Raiden, pos jaga Soren, latihan tanding, pesta panen, lalu `IshwaraGate.tscn`. Perubahan cahaya map (siang ke malam, malam ke pagi) mengikuti flag cerita lewat `LightTransition.gd`.
   - **Gaya dialog:** Percakapan sehari-hari yang santai ("aku/kamu", "nggak", "kok", "sih"), kalimat pendek, tidak puitis. Pejabat Zepharion memakai "kau/tidak". Kael tetap memakai "tidak".
   - **Toko desa:** Tiap desa punya `item_shop`, `armor_shop`, `rune_shop`, dan `inn` di `shops.json`. Penjaganya dipasang lewat `town_id` dan `facility_id` (`FacilityNPC.gd`), dan toko dibuka dengan `EventBus.shop_requested`. Fasilitas Ishwara hanya ada di `IshwaraPeaceful.tscn`.
+  - **World Map:** `WorldMap.tscn` (`WorldMapController.gd`) menghubungkan Ishwara, Jalur Hutan Utara, Oakhaven, dan Brindle lewat `LocationPortal3D`. Semua datanya ada di `world_map` pada `maps.json`:
+    - `locations`: nama, tujuan menurut flag (`destinations`, yang pertama terpenuhi dipakai), dan `locked_notice`.
+    - `random_encounters.zones`: wilayah monster (utara/pesisir). Langkah di `safe_paths` (jalan setapak) tidak memicu pertarungan.
+    - Posisi terakhir pemain disimpan di `GameState.world_location_id` dan `world_position`, dan ikut tersimpan di save.
+    - `MapExit` kota menuju World Map memakai `spawn_id` = ID lokasinya.
 
 ## 2. Visual & Resolution Standards
 - **Base Viewport:** 1920x1080 (Stretch Mode: `canvas_items`, Aspect: `expand`).
@@ -62,4 +67,4 @@ res://
 └── scripts/
     ├── autoload/       # Singleton: GameState.gd, DataManager.gd, AudioManager.gd, EventBus.gd, SceneFlow.gd (pindah scene & pertarungan)
     ├── battle/         # TurnManager.gd, DamageCalculator.gd, UniteSystem.gd (Resonansi Cakrawala), UniteCinematic.gd & ResonanceBeam.gd (animasi Resonansi), BattleEffect.gd, BattleBackdrop.gd, FloatingText.gd
-    └── world/          # PlayerController3D.gd, NPCInteractable.gd, StoryTrigger.gd, DialogueActor.gd, MapExit.gd, EncounterManager.gd, NPCSpawner.gd, DoorPortal3D.gd, RandomLootChest.gd, FacilityNPC.gd, ShopkeeperNPC.gd, InnkeeperNPC.gd, GuestLedger.gd, HD2DWorldEnvironment.gd, BlobShadow.gd
+    └── world/          # PlayerController3D.gd, NPCInteractable.gd, StoryTrigger.gd, DialogueActor.gd, MapExit.gd, EncounterManager.gd, WorldMapController.gd, LocationPortal3D.gd, FlagVisibility.gd, NPCSpawner.gd, DoorPortal3D.gd, RandomLootChest.gd, FacilityNPC.gd, ShopkeeperNPC.gd, InnkeeperNPC.gd, GuestLedger.gd, HD2DWorldEnvironment.gd, BlobShadow.gd, OcclusionFader.gd (benda yang menutupi pemain jadi tembus pandang)
