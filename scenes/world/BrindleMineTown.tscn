@@ -24,6 +24,7 @@
 [ext_resource type="PackedScene" path="res://scenes/world/RuneOrePickup.tscn" id="22_runeorepickup"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Chest.tscn" id="23_chest"]
 [ext_resource type="Script" path="res://scripts/world/StoryTrigger.gd" id="24_storytrigger"]
+[ext_resource type="Script" path="res://scripts/world/EncounterManager.gd" id="25_encountermanager"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -476,24 +477,6 @@ blocked_by_flag = "brindle_hostages_freed"
 [node name="Barricade" parent="Actors/HostageBarricade" instance=ExtResource("20_barricade")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, 0)
 
-[node name="Hostage" parent="Actors" instance=ExtResource("19_npc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 6.6)
-npc_id = "npc_miner"
-facing = 2
-blocked_by_flag = "brindle_hostages_freed"
-
-[node name="Hostage2" parent="Actors" instance=ExtResource("19_npc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0, 9.6)
-npc_id = "npc_miner"
-facing = 2
-blocked_by_flag = "brindle_hostages_freed"
-
-[node name="Hostage3" parent="Actors" instance=ExtResource("19_npc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0, 6.4)
-npc_id = "npc_miner"
-facing = 2
-blocked_by_flag = "brindle_hostages_freed"
-
 [node name="BarricadeSoldier" parent="Actors" instance=ExtResource("19_npc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0, 9)
 npc_id = "enemy_imperial_soldier"
@@ -548,19 +531,6 @@ exit_offset = Vector3(9, 0, -0.3)
 move_speed = 5
 facing = 2
 
-[node name="FreedMiner" parent="Actors" instance=ExtResource("19_npc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0, 5.6)
-npc_id = "npc_miner"
-dialogue_ids = Array[String](["field_brindle_miner"])
-required_flag = "brindle_hostages_freed"
-
-[node name="FreedMinerB" parent="Actors" instance=ExtResource("19_npc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0, 10.2)
-npc_id = "npc_miner"
-dialogue_ids = Array[String](["field_brindle_miner"])
-facing = 4
-required_flag = "brindle_hostages_freed"
-
 [node name="Darian" parent="Actors" instance=ExtResource("19_npc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.6, 0, -0.4)
 npc_id = "char_07"
@@ -572,13 +542,6 @@ npc_id = "enemy_zepharion_captain"
 facing = 5
 required_flag = "brindle_hostages_freed"
 blocked_by_flag = "darian_joined"
-
-[node name="ForgeAssistant" parent="Actors" instance=ExtResource("19_npc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 0, 0.4)
-npc_id = "npc_forge_assistant"
-dialogue_ids = Array[String](["field_brindle_assistant_free", "field_brindle_assistant"])
-facing = 6
-required_flag = "brindle_hostages_freed"
 
 [node name="DarianForge" parent="Actors" instance=ExtResource("19_npc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.6, 0, -0.4)
@@ -655,3 +618,6 @@ dialogue_id = "ev06c_exodus_to_west"
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Story/CliffTrigger"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("BoxShape3D_22")
+
+[node name="EncounterManager" type="Node" parent="."]
+script = ExtResource("25_encountermanager")

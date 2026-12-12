@@ -203,11 +203,12 @@ func _show_members(item_id: String, item: Dictionary) -> void:
 		var changes: String = _get_text("member_locked")
 		var color: Color = LOCKED_COLOR
 		if GearRules.can_equip(data, item, slot_name):
+			var level: int = GameState.get_character_state(character_id).level
 			var gear: Dictionary[String, String] = (
 				GameState.get_character_state(character_id).equipped_gear)
 			var new_gear: Dictionary[String, String] = gear.duplicate()
 			new_gear[slot_name] = item_id
-			changes = GearText.describe_changes(data, gear, new_gear)
+			changes = GearText.describe_changes(data, level, gear, new_gear)
 			color = CHANGED_COLOR
 			if changes.is_empty():
 				changes = _get_text("member_same")

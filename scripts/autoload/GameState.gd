@@ -24,6 +24,8 @@ const SAVE_VERSION: int = 1
 class CharacterState extends RefCounted:
 	var character_id: String = ""
 	var level: int = STARTING_LEVEL
+	## EXP menuju level berikutnya; tiap naik level hanya sisa lebihnya yang tertinggal.
+	var experience: int = 0
 	var current_hp: int = 0
 	## Level tempa; nama dan ATK senjata dihitung `WeaponForge` dari nilai ini.
 	var weapon_level: int = 1
@@ -116,6 +118,7 @@ func save_game() -> bool:
 		var state: CharacterState = _roster[character_id]
 		roster[character_id] = {
 			"level": state.level,
+			"experience": state.experience,
 			"current_hp": state.current_hp,
 			"weapon_level": state.weapon_level,
 			"equipped_runes": state.equipped_runes,
@@ -223,10 +226,11 @@ func _restore_roster(saved_roster: Dictionary) -> void:
 			continue
 		var saved: Dictionary = DataManager.read_dict(saved_roster, character_id)
 		var state: CharacterState = _create_character_state(
-			character_id, DataManager.get_character(character_id))
-		state.level = DataManager.read_int(saved, "level", state.level)
-		state.current_hp = clampi(
-			DataManager.read_int(saved, "current_hp", state.current_hp), 1, state.current_hp)
+			character_id, DataManager.get_character(character_id),
+			DataManager.read_int(saved, "level", STARTING_LEVEL))
+		# Simpanan dari sebelum ada EXP tidak punya kunci ini.
+		if saved.has("experience"):
+			state.experience = DataManager.read_int(saved, "experience", 0)
 		state.weapon_level = DataManager.read_int(saved, "weapon_level", state.weapon_level)
 		var saved_runes: Dictionary = DataManager.read_dict(saved, "equipped_runes")
 		for slot_name: String in state.equipped_runes:
@@ -236,6 +240,8 @@ func _restore_roster(saved_roster: Dictionary) -> void:
 		# Simpanan dari sebelum ada perlengkapan tidak punya kunci ini.
 		if saved.has("equipped_gear"):
 			_restore_gear(state, DataManager.read_dict(saved, "equipped_gear"))
+		state.current_hp = clampi(
+			DataManager.read_int(saved, "current_hp", state.current_hp), 1, _get_max_hp(state))
 		var saved_charges: Array = DataManager.read_array(saved, "spell_charges")
 		for index: int in state.spell_charges.size():
 			var charge: Variant = saved_charges[index] if index < saved_charges.size() else 0.0
@@ -284,6 +290,7 @@ func get_character_state(character_id: String) -> CharacterState:
 
 ## Menambahkan karakter ke roster dan ke slot party kosong pertama. Bila 6 slot sudah penuh,
 ## karakter masuk `reserve_party`.
+## Levelnya menyamai rata-rata party aktif agar anggota baru tidak tertinggal.
 ## Mengembalikan `false` jika sudah direkrut, tidak dikenal, atau tidak bisa direkrut.
 func recruit_character(character_id: String) -> bool:
 	if is_recruited(character_id):
@@ -295,12 +302,61 @@ func recruit_character(character_id: String) -> bool:
 		push_warning("GameState: karakter '%s' tidak bisa direkrut." % character_id)
 		return false
 
-	_roster[character_id] = _create_character_state(character_id, data)
+	_roster[character_id] = _create_character_state(character_id, data, _get_average_level())
 	EventBus.character_recruited.emit(character_id)
 	var empty_slot: int = _party_slots.find(EMPTY_SLOT)
 	if empty_slot != -1:
 		set_party_slot(empty_slot, character_id)
 	return true
+
+
+## Statistik karakter di levelnya sekarang, termasuk bonus perlengkapan.
+func get_total_stats(state: CharacterState) -> Dictionary[String, int]:
+	return GearRules.get_total_stats(
+		DataManager.get_character(state.character_id), state.level, state.equipped_gear)
+
+
+## Membagikan EXP kemenangan: penuh untuk `survivor_ids`, sebagian untuk anggota cadangan
+## (`reserve_experience_ratio`), dan tidak ada untuk anggota aktif yang tumbang.
+func give_battle_experience(amount: int, survivor_ids: Array[String]) -> void:
+	for character_id: String in survivor_ids:
+		_add_experience(_roster[character_id], amount)
+	var ratio: float = DataManager.read_float(
+		DataManager.get_entry("battle_rules", "leveling"), "reserve_experience_ratio", 0.0)
+	for character_id: String in reserve_party:
+		_add_experience(_roster[character_id], roundi(amount * ratio))
+
+
+## Saat naik level, HP dan spell charge ikut bertambah sebesar kenaikan batasnya.
+func _add_experience(state: CharacterState, amount: int) -> void:
+	var old_level: int = state.level
+	var old_max_hp: int = _get_max_hp(state)
+	var old_charges: Array[int] = get_max_spell_charges(state)
+	state.experience += amount
+	while (
+			state.level < LevelRules.get_maximum_level()
+			and state.experience >= LevelRules.get_experience_to_next(state.level)):
+		state.experience -= LevelRules.get_experience_to_next(state.level)
+		state.level += 1
+	if state.level == LevelRules.get_maximum_level():
+		state.experience = 0
+	if state.level == old_level:
+		return
+	state.current_hp += _get_max_hp(state) - old_max_hp
+	var new_charges: Array[int] = get_max_spell_charges(state)
+	for index: int in new_charges.size():
+		state.spell_charges[index] += new_charges[index] - old_charges[index]
+	EventBus.character_leveled_up.emit(state.character_id, state.level)
+
+
+func _get_average_level() -> int:
+	var members: Array[String] = active_party
+	if members.is_empty():
+		return STARTING_LEVEL
+	var total: int = 0
+	for character_id: String in members:
+		total += _roster[character_id].level
+	return roundi(float(total) / members.size())
 
 
 ## Jumlah Rune di simpanan party (tidak termasuk yang sedang dipasang).
@@ -350,8 +406,8 @@ func equip_rune(character_id: String, slot_name: String, rune_id: String) -> boo
 ## Memulihkan HP dan spell charge semua karakter yang direkrut, termasuk cadangan.
 ## Dipakai aksi dialog `heal_all_party` (penginapan, api unggun, dan event cerita).
 func heal_all_party() -> void:
-	for character_id: String in _roster:
-		_roster[character_id].current_hp = _get_max_hp(character_id)
+	for state: CharacterState in _roster.values():
+		state.current_hp = _get_max_hp(state)
 	restore_all_charges()
 
 
@@ -364,9 +420,7 @@ func restore_all_charges() -> void:
 ## Batas charge per level spell dari MGC (termasuk perlengkapan) dan level karakter.
 ## Indeks 0 = spell level 1.
 func get_max_spell_charges(state: CharacterState) -> Array[int]:
-	var stats: Dictionary[String, int] = GearRules.get_total_stats(
-		DataManager.get_character(state.character_id), state.equipped_gear)
-	return RuneRules.get_max_charges(stats["mgc"], state.level)
+	return RuneRules.get_max_charges(get_total_stats(state)["mgc"], state.level)
 
 
 func _clamp_spell_charges(state: CharacterState) -> void:
@@ -685,9 +739,8 @@ func is_spell_unlocked(spell: Dictionary) -> bool:
 	return false
 
 
-func _get_max_hp(character_id: String) -> int:
-	return DataManager.read_int(
-		DataManager.read_dict(DataManager.get_character(character_id), "base_stats"), "hp", 1)
+func _get_max_hp(state: CharacterState) -> int:
+	return get_total_stats(state)["hp"]
 
 
 func _collect_recruited_echoes() -> Dictionary[int, String]:
@@ -706,10 +759,11 @@ func _collect_recruited_echoes() -> Dictionary[int, String]:
 	return found
 
 
-func _create_character_state(character_id: String, data: Dictionary) -> CharacterState:
+func _create_character_state(
+		character_id: String, data: Dictionary, level: int) -> CharacterState:
 	var state: CharacterState = CharacterState.new()
 	state.character_id = character_id
-	state.current_hp = _get_max_hp(character_id)
+	state.level = level
 	state.weapon_level = DataManager.read_int(DataManager.read_dict(data, "weapon"), "level", 1)
 	var rune_slots: Dictionary = DataManager.read_dict(data, "rune_slots")
 	for slot_name: String in RuneRules.SLOTS:
@@ -719,5 +773,6 @@ func _create_character_state(character_id: String, data: Dictionary) -> Characte
 	for slot_name: String in GearRules.SLOTS:
 		state.equipped_gear[slot_name] = DataManager.read_optional_string(gear, slot_name)
 	state.can_equip_shield = GearRules.can_equip_shield(data)
+	state.current_hp = _get_max_hp(state)
 	state.spell_charges = get_max_spell_charges(state)
 	return state

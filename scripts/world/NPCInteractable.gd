@@ -2,16 +2,23 @@ class_name NPCInteractable
 extends Interactable
 ## Karakter atau benda di field yang membuka dialog saat didekati.
 ##
-## Tanpa `npc_id`, node ini berperan sebagai benda (peti, api unggun) dengan mesh anaknya sendiri.
-## Tanpa `dialogue_ids`, ia hanya hiasan adegan.
+## Warga dari `npcs.json` dibuat `NPCSpawner`: kemunculan dan ucapannya mengikuti flag cerita.
+## Yang dipasang langsung di scene memakai `dialogue_ids`. Tanpa `npc_id`, node ini berperan
+## sebagai benda (peti, api unggun) dengan mesh anaknya sendiri. Tanpa dialog, ia hanya hiasan.
 
-## ID di `characters.json`, `enemies.json`, atau `npcs.json`.
+## ID di `characters.json`, `monsters.json`, atau `npcs.json`.
 @export var npc_id: String = ""
 ## Dialog pertama yang kondisinya terpenuhi akan diputar.
 @export var dialogue_ids: Array[String] = []
 @export var facing: CharacterSprite3D.Facing = CharacterSprite3D.Facing.DOWN
 
+## Syarat kemunculan dari `placements`; kosong = selalu.
+var _placement_condition: Dictionary = {}
+## Isi `dialogues` warga di `npcs.json`: entri pertama yang syaratnya terpenuhi dipakai.
+var _npc_dialogues: Array = []
+
 @onready var _sprite: CharacterSprite3D = %Sprite
+@onready var _bubble: InteractionBubble = %Bubble
 
 
 func _ready() -> void:
@@ -23,19 +30,61 @@ func _ready() -> void:
 		_sprite.show_idle(facing)
 
 
+## Panggil sebelum node masuk scene tree. `placement` = salah satu `placements` di `npcs.json`.
+func setup_placement(new_npc_id: String, placement: Dictionary) -> void:
+	npc_id = new_npc_id
+	position = DataManager.read_vector3(placement, "position", Vector3.ZERO)
+	_placement_condition = DataManager.read_dict(placement, "condition")
+	_npc_dialogues = DataManager.read_array(DataManager.get_entry("npcs", npc_id), "dialogues")
+	var facing_name: String = DataManager.read_string(placement, "facing", "down").to_upper()
+	if CharacterSprite3D.Facing.has(facing_name):
+		facing = CharacterSprite3D.Facing[facing_name]
+	else:
+		push_warning("NPCInteractable: arah '%s' milik '%s' tidak dikenal." % [
+			facing_name, npc_id])
+
+
 func is_available() -> bool:
-	return super() and not _get_next_dialogue().is_empty()
+	return super() and not (_get_next_dialogue().is_empty() and _get_next_line().is_empty())
 
 
 func interact(player_position: Vector3) -> void:
 	if not npc_id.is_empty():
 		var direction: Vector3 = player_position - global_position
 		_sprite.show_idle(CharacterSprite3D.get_facing(Vector2(direction.x, direction.z)))
-	EventBus.dialogue_requested.emit(_get_next_dialogue())
+	var dialogue_id: String = _get_next_dialogue()
+	if dialogue_id.is_empty():
+		EventBus.npc_line_requested.emit(npc_id, _get_next_line())
+	else:
+		EventBus.dialogue_requested.emit(dialogue_id)
+
+
+func set_highlighted(is_highlighted: bool) -> void:
+	_bubble.set_active(is_highlighted and not npc_id.is_empty())
+
+
+func _is_present() -> bool:
+	return super() and GameState.is_condition_met(_placement_condition)
 
 
 func _get_next_dialogue() -> String:
 	for dialogue_id: String in dialogue_ids:
 		if GameState.can_trigger_dialogue(dialogue_id):
 			return dialogue_id
-	return ""
+	return DataManager.read_optional_string(_get_npc_entry(), "dialogue_id")
+
+
+## Ucapan satu baris warga; kosong bila ucapannya berupa dialog penuh.
+func _get_next_line() -> String:
+	return DataManager.read_optional_string(_get_npc_entry(), "text")
+
+
+func _get_npc_entry() -> Dictionary:
+	for entry: Variant in _npc_dialogues:
+		var data: Dictionary = entry if entry is Dictionary else {}
+		var dialogue_id: String = DataManager.read_optional_string(data, "dialogue_id")
+		if (
+				GameState.is_condition_met(DataManager.read_dict(data, "condition"))
+				and (dialogue_id.is_empty() or GameState.can_trigger_dialogue(dialogue_id))):
+			return data
+	return {}

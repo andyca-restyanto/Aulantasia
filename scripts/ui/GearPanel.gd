@@ -167,11 +167,13 @@ func _preview(item_id: String) -> void:
 		DataManager.get_item(item_id), "description", "")
 
 	var data: Dictionary = DataManager.get_character(_character_id)
+	var level: int = GameState.get_character_state(_character_id).level
 	var gear: Dictionary[String, String] = _get_gear()
 	var new_gear: Dictionary[String, String] = gear.duplicate()
 	new_gear[_slot_name] = item_id
-	var old_stats: Dictionary[String, int] = GearRules.get_total_stats(data, gear)
-	var new_stats: Dictionary[String, int] = GearRules.get_total_stats(data, new_gear)
+	var old_stats: Dictionary[String, int] = GearRules.get_total_stats(data, level, gear)
+	var new_stats: Dictionary[String, int] = GearRules.get_total_stats(
+		data, level, new_gear)
 	for stat: String in new_stats:
 		_add_stat(
 			GearText.format_change(

@@ -6,7 +6,7 @@ extends Node
 
 const BATTLE_SCENE: PackedScene = preload("res://scenes/battle/BattleArena.tscn")
 ## Lama pesan menang/kalah terlihat sebelum kembali ke field.
-const BATTLE_RESULT_SECONDS: float = 2.5
+const BATTLE_RESULT_SECONDS: float = 3.5
 
 ## Lama layar gelap memudar setelah pindah scene.
 const FADE_SECONDS: float = 0.5

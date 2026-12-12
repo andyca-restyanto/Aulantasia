@@ -36,13 +36,11 @@ static func can_equip(
 	return true
 
 
-## Statistik dasar ditambah `stat_bonus` semua perlengkapan di `gear` (slot -> ID item).
+## Statistik di `level` ditambah `stat_bonus` semua perlengkapan di `gear` (slot -> ID item).
 static func get_total_stats(
-		character_data: Dictionary, gear: Dictionary[String, String]) -> Dictionary[String, int]:
-	var base_stats: Dictionary = DataManager.read_dict(character_data, "base_stats")
-	var total: Dictionary[String, int] = {}
-	for stat: String in base_stats:
-		total[stat] = DataManager.read_int(base_stats, stat, 0)
+		character_data: Dictionary, level: int,
+		gear: Dictionary[String, String]) -> Dictionary[String, int]:
+	var total: Dictionary[String, int] = LevelRules.get_stats(character_data, level)
 	for item_id: String in gear.values():
 		if item_id.is_empty():
 			continue

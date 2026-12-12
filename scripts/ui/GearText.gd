@@ -23,10 +23,12 @@ static func describe_bonus(item: Dictionary) -> String:
 
 ## Hanya statistik yang berubah dari `old_gear` ke `new_gear`; kosong jika sama.
 static func describe_changes(
-		character_data: Dictionary, old_gear: Dictionary[String, String],
+		character_data: Dictionary, level: int, old_gear: Dictionary[String, String],
 		new_gear: Dictionary[String, String]) -> String:
-	var old_stats: Dictionary[String, int] = GearRules.get_total_stats(character_data, old_gear)
-	var new_stats: Dictionary[String, int] = GearRules.get_total_stats(character_data, new_gear)
+	var old_stats: Dictionary[String, int] = GearRules.get_total_stats(
+		character_data, level, old_gear)
+	var new_stats: Dictionary[String, int] = GearRules.get_total_stats(
+		character_data, level, new_gear)
 	var parts: PackedStringArray = []
 	for stat: String in new_stats:
 		if new_stats[stat] != old_stats[stat]:

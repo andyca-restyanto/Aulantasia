@@ -53,4 +53,4 @@ res://
 └── scripts/
     ├── autoload/       # Singleton: GameState.gd, DataManager.gd, AudioManager.gd, EventBus.gd, SceneFlow.gd (pindah scene & pertarungan)
     ├── battle/         # TurnManager.gd, DamageCalculator.gd, UniteSystem.gd (Resonansi Cakrawala)
-    └── world/          # PlayerController3D.gd, NPCInteractable.gd, StoryTrigger.gd, DialogueActor.gd, MapExit.gd, RandomEncounters.gd
+    └── world/          # PlayerController3D.gd, NPCInteractable.gd, StoryTrigger.gd, DialogueActor.gd, MapExit.gd, EncounterManager.gd, NPCSpawner.gd

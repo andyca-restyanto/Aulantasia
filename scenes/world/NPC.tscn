@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" path="res://scripts/world/NPCInteractable.gd" id="1_npcinteractable"]
 [ext_resource type="Script" path="res://scripts/utils/CharacterSprite3D.gd" id="2_charactersprite3d"]
+[ext_resource type="Texture2D" path="res://assets/textures/interaction_bubble.png" id="3_interaction_bubble"]
+[ext_resource type="Script" path="res://scripts/world/InteractionBubble.gd" id="4_interactionbubble"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_1"]
 radius = 0.8
@@ -35,3 +37,15 @@ shaded = true
 alpha_cut = 1
 texture_filter = 0
 script = ExtResource("2_charactersprite3d")
+
+[node name="Bubble" type="Sprite3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+pixel_size = 0.012
+billboard = 1
+no_depth_test = true
+alpha_cut = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("3_interaction_bubble")
+script = ExtResource("4_interactionbubble")

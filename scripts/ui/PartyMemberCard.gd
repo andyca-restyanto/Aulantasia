@@ -50,7 +50,7 @@ func show_character(new_character_id: String) -> void:
 		DataManager.read_string(texts, "level", "").format({"level": state.level}),
 		DataManager.read_string(texts, "hp", "").format({
 			"current": state.current_hp,
-			"max": DataManager.read_int(DataManager.read_dict(data, "base_stats"), "hp", 1)}),
+			"max": GameState.get_total_stats(state)["hp"]}),
 	]
 	_weapon_label.text = DataManager.read_string(texts, "weapon", "").format({
 		"name": WeaponForge.get_weapon_name(data, state.weapon_level), "range": weapon_range})

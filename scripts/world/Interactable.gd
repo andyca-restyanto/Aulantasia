@@ -31,10 +31,20 @@ func interact(_player_position: Vector3) -> void:
 	pass
 
 
-func _refresh_presence() -> void:
-	visible = (
+## Dipanggil saat objek ini menjadi (atau berhenti menjadi) yang dipakai bila pemain menekan
+## `interact`; diisi kelas turunan.
+func set_highlighted(_is_highlighted: bool) -> void:
+	pass
+
+
+func _is_present() -> bool:
+	return (
 		(required_flag.is_empty() or GameState.get_flag(required_flag))
 		and (blocked_by_flag.is_empty() or not GameState.get_flag(blocked_by_flag)))
+
+
+func _refresh_presence() -> void:
+	visible = _is_present()
 	for shape: Node in find_children("*", "CollisionShape3D"):
 		shape.set_deferred(&"disabled", not visible)
 

@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" path="res://scenes/world/NPC.tscn" id="12_npc"]
 [ext_resource type="Script" path="res://scripts/world/StoryTrigger.gd" id="13_storytrigger"]
 [ext_resource type="Script" path="res://scripts/world/MapExit.gd" id="14_mapexit"]
+[ext_resource type="Script" path="res://scripts/world/EncounterManager.gd" id="15_encountermanager"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -403,6 +404,9 @@ locked_notice_key = "cavern_exit_locked"
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Story/BrindleExit"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("BoxShape3D_22")
+
+[node name="EncounterManager" type="Node" parent="."]
+script = ExtResource("15_encountermanager")
 
 [node name="NightLight" type="OmniLight3D" parent="Player"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 2)

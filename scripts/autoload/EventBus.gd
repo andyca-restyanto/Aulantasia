@@ -20,6 +20,10 @@ signal flag_changed(flag_name: String, value: bool)
 @warning_ignore("unused_signal")
 signal character_recruited(character_id: String)
 
+## Dipancarkan setiap kali seorang karakter naik satu level atau lebih.
+@warning_ignore("unused_signal")
+signal character_leveled_up(character_id: String, level: int)
+
 ## Dipancarkan saat rune di sebuah slot karakter berubah; `rune_id` kosong = dilepas.
 @warning_ignore("unused_signal")
 signal rune_equipped(character_id: String, slot_name: String, rune_id: String)
@@ -31,6 +35,10 @@ signal party_changed(party_slots: Array[String])
 ## Minta DialogueBox memulai dialog (mis. dari NPC); diabaikan jika `trigger_condition` belum terpenuhi.
 @warning_ignore("unused_signal")
 signal dialogue_requested(dialogue_id: String)
+
+## Minta DialogueBox menampilkan ucapan satu baris warga (`text` di `npcs.json`).
+@warning_ignore("unused_signal")
+signal npc_line_requested(npc_id: String, text: String)
 
 ## Dipancarkan saat dialog mulai tampil; kontrol pemain dikunci sampai `dialogue_finished`.
 @warning_ignore("unused_signal")

@@ -3,7 +3,7 @@ extends Node3D
 ## Pemeran yang hanya tampil selama satu dialog: masuk pada `enter_node_id`,
 ## pergi pada `exit_node_id` (opsional), dan selalu hilang saat dialog selesai.
 
-## ID di `characters.json`, `enemies.json`, atau `npcs.json`.
+## ID di `characters.json`, `monsters.json`, atau `npcs.json`.
 @export var npc_id: String = ""
 @export var dialogue_id: String = ""
 @export var enter_node_id: String = ""

@@ -1,7 +1,7 @@
 class_name BattleUnit
 extends Node3D
 ## Satu petarung di arena. Statistik dan sprite dibaca dari DataManager
-## (`characters.json` untuk party, `enemies.json` untuk musuh).
+## (`characters.json` untuk party, `monsters.json` untuk musuh).
 
 enum Team { PARTY, ENEMY }
 
@@ -14,6 +14,7 @@ var display_name: String = ""
 var team: Team = Team.PARTY
 ## Indeks formasi: 0-2 baris depan, 3-5 baris belakang (sama dengan slot party GameState).
 var slot: int = 0
+var level: int = 1
 var current_hp: int = 0
 var weapon_attack: int = 0
 ## Peluang menangkis serangan fisik (0-1), dari perlengkapan.
@@ -43,7 +44,8 @@ func setup_party_member(character_id: String, formation_slot: int) -> void:
 	var state: GameState.CharacterState = GameState.get_character_state(character_id)
 	if state != null:
 		var data: Dictionary = DataManager.get_character(character_id)
-		_stats = GearRules.get_total_stats(data, state.equipped_gear)
+		_stats = GameState.get_total_stats(state)
+		level = state.level
 		block_chance = GearRules.get_block_chance(state.equipped_gear)
 		weapon_attack = WeaponForge.get_attack(data, state.weapon_level)
 		current_hp = state.current_hp
@@ -58,8 +60,13 @@ func setup_party_member(character_id: String, formation_slot: int) -> void:
 
 
 ## Panggil setelah unit masuk scene tree. Musuh selalu mulai dengan HP penuh.
-func setup_enemy(enemy_id: String, formation_slot: int) -> void:
-	_setup(enemy_id, DataManager.get_enemy(enemy_id), Team.ENEMY, formation_slot)
+func setup_enemy(enemy_id: String, formation_slot: int, enemy_level: int) -> void:
+	var data: Dictionary = DataManager.get_enemy(enemy_id)
+	_setup(enemy_id, data, Team.ENEMY, formation_slot)
+	level = enemy_level
+	for stat_key: String in STAT_KEYS:
+		_stats[stat_key] = MonsterRules.get_stat(data, stat_key, level)
+	current_hp = get_max_hp()
 
 
 func get_stat(stat_key: String) -> int:

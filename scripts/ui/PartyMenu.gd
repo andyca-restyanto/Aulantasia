@@ -182,10 +182,12 @@ func _show_detail(card: PartyMemberCard) -> void:
 	if not title.is_empty():
 		_detail_name_label.text += "  -  " + title
 
-	var gear: Dictionary[String, String] = (
-		GameState.get_character_state(card.character_id).equipped_gear)
-	var stats: Dictionary[String, int] = GearRules.get_total_stats(data, gear)
-	var parts: PackedStringArray = []
+	var state: GameState.CharacterState = GameState.get_character_state(card.character_id)
+	var gear: Dictionary[String, String] = state.equipped_gear
+	var stats: Dictionary[String, int] = GameState.get_total_stats(state)
+	var parts: PackedStringArray = [_get_text("experience").format({
+		"current": state.experience,
+		"next": LevelRules.get_experience_to_next(state.level)})]
 	for stat: String in stats:
 		parts.append("%s %d" % [GearText.get_stat_name(stat), stats[stat]])
 	var block_chance: float = GearRules.get_block_chance(gear)

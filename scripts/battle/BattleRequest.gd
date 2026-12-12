@@ -4,6 +4,9 @@ extends RefCounted
 
 ## ID entri di `encounters.json`.
 var encounter_id: String = ""
+## ID monster per slot musuh (`null` = kosong) untuk pertarungan acak; kosong = memakai
+## `enemy_slots` di `encounters.json`.
+var enemy_slots: Array = []
 ## Dialog yang diputar di field setelah menang; `""` jika tidak ada.
 var on_win_dialogue: String = ""
 ## Batas ronde untuk mendapat `on_win_in_limit_item`; 0 = hadiah selalu didapat.

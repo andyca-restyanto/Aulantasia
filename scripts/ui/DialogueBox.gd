@@ -33,6 +33,7 @@ var _portrait_tween: Tween
 func _ready() -> void:
 	hide()
 	EventBus.dialogue_requested.connect(_on_event_bus_dialogue_requested)
+	EventBus.npc_line_requested.connect(_on_event_bus_npc_line_requested)
 	if get_tree().current_scene == self and not preview_dialogue_id.is_empty():
 		start_dialogue(preview_dialogue_id)
 
@@ -66,12 +67,7 @@ func start_dialogue(dialogue_id: String) -> bool:
 		push_warning("DialogueBox: dialog '%s' tidak punya node." % dialogue_id)
 		return false
 
-	_dialogue_id = dialogue_id
-	_left_portrait.texture = null
-	_right_portrait.texture = null
-	show()
-	EventBus.dialogue_started.emit(dialogue_id)
-	_show_node(nodes[0])
+	_open(dialogue_id, nodes[0])
 	return true
 
 
@@ -84,6 +80,15 @@ func advance() -> void:
 		_finish_typing()
 	elif not _has_choices():
 		_leave_node(DataManager.read_optional_string(_node, "next_node"))
+
+
+func _open(dialogue_id: String, first_node: Dictionary) -> void:
+	_dialogue_id = dialogue_id
+	_left_portrait.texture = null
+	_right_portrait.texture = null
+	show()
+	EventBus.dialogue_started.emit(dialogue_id)
+	_show_node(first_node)
 
 
 func _show_node(node: Dictionary) -> void:
@@ -222,3 +227,15 @@ func _load_portrait(speaker: Dictionary, emotion: String) -> Texture2D:
 func _on_event_bus_dialogue_requested(dialogue_id: String) -> void:
 	if not is_active() and GameState.can_trigger_dialogue(dialogue_id):
 		start_dialogue(dialogue_id)
+
+
+## Ucapan satu baris tidak ada di `dialogue.json`, jadi node-nya dibentuk di sini dan
+## ID warga dipakai sebagai ID dialog.
+func _on_event_bus_npc_line_requested(npc_id: String, text: String) -> void:
+	if not is_active():
+		_open(npc_id, {
+			"node_id": npc_id,
+			"speaker_id": npc_id,
+			"speaker_name": DataManager.read_string(DataManager.get_actor(npc_id), "name", npc_id),
+			"text": text,
+		})

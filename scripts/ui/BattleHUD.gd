@@ -50,6 +50,7 @@ func _ready() -> void:
 	EventBus.battle_turn_started.connect(_on_event_bus_battle_turn_started)
 	EventBus.battle_action_resolved.connect(_on_event_bus_battle_action_resolved)
 	EventBus.battle_finished.connect(_on_event_bus_battle_finished)
+	EventBus.character_leveled_up.connect(_on_event_bus_character_leveled_up)
 	_message_label.text = ""
 	_turn_order_label.text = ""
 	_close_menus()
@@ -77,14 +78,21 @@ func setup(
 		panel.setup(unit)
 
 
+## Menambahkan EXP ke pesan kemenangan.
+func show_experience_reward(amount: int) -> void:
+	_message_label.text += " " + _get_text("messages", "exp_reward").format({"amount": amount})
+
+
 ## Menambahkan uang hadiah ke pesan kemenangan.
 func show_potch_reward(amount: int) -> void:
 	_message_label.text += " " + _get_text("messages", "potch_reward").format({"amount": amount})
 
 
 ## Menambahkan nama item hadiah ke pesan kemenangan.
-func show_reward(item_id: String) -> void:
-	_message_label.text += " " + _get_text("messages", "reward").format({
+func show_reward(item_id: String, amount: int = 1) -> void:
+	var key: String = "reward" if amount == 1 else "reward_many"
+	_message_label.text += " " + _get_text("messages", key).format({
+		"amount": amount,
 		"name": DataManager.read_string(DataManager.get_item(item_id), "name", item_id)})
 
 
@@ -332,3 +340,10 @@ func _on_event_bus_battle_finished(is_victory: bool) -> void:
 	_close_menus()
 	_turn_order_label.text = ""
 	_message_label.text = _get_text("messages", "victory" if is_victory else "defeat")
+
+
+func _on_event_bus_character_leveled_up(character_id: String, level: int) -> void:
+	_message_label.text += " " + _get_text("messages", "level_up").format({
+		"level": level,
+		"name": DataManager.read_string(
+			DataManager.get_character(character_id), "name", character_id)})

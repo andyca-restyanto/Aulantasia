@@ -1,0 +1,30 @@
+class_name LevelRules
+extends RefCounted
+## Aturan EXP dan pertumbuhan statistik per level, dari `leveling` di `battle_rules.json`.
+## Yang mengubah state adalah `GameState.give_battle_experience()`.
+
+
+static func get_maximum_level() -> int:
+	return DataManager.read_int(_get_rules(), "maximum_level", 1)
+
+
+## EXP yang dibutuhkan untuk naik dari `level` ke level berikutnya.
+static func get_experience_to_next(level: int) -> int:
+	var rules: Dictionary = _get_rules()
+	return maxi(1, DataManager.read_int(rules, "first_level_experience", 1)
+		+ DataManager.read_int(rules, "experience_increase_per_level", 0) * (level - 1))
+
+
+## `base_stats` karakter adalah nilainya di Lv 1; tiap level menambah persentase tetap darinya.
+static func get_stats(character_data: Dictionary, level: int) -> Dictionary[String, int]:
+	var base_stats: Dictionary = DataManager.read_dict(character_data, "base_stats")
+	var growth: Dictionary = DataManager.read_dict(_get_rules(), "stat_growth_per_level")
+	var stats: Dictionary[String, int] = {}
+	for stat: String in base_stats:
+		var multiplier: float = 1.0 + DataManager.read_float(growth, stat, 0.0) * (level - 1)
+		stats[stat] = roundi(DataManager.read_int(base_stats, stat, 0) * multiplier)
+	return stats
+
+
+static func _get_rules() -> Dictionary:
+	return DataManager.get_entry("battle_rules", "leveling")

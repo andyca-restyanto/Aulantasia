@@ -62,12 +62,12 @@ func get_dialogue(dialogue_id: String) -> Dictionary:
 
 
 func get_enemy(enemy_id: String) -> Dictionary:
-	return get_entry("enemies", enemy_id)
+	return get_entry("monsters", enemy_id)
 
 
 ## Entri apa pun yang punya sprite field: karakter, musuh, atau NPC.
 func get_actor(actor_id: String) -> Dictionary:
-	for table_name: String in ["characters", "enemies"]:
+	for table_name: String in ["characters", "monsters"]:
 		if has_entry(table_name, actor_id):
 			return get_entry(table_name, actor_id)
 	return get_entry("npcs", actor_id)

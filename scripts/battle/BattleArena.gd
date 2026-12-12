@@ -1,7 +1,8 @@
 class_name BattleArena
 extends Node3D
-## Arena pertarungan: menempatkan party (GameState) dan musuh (`encounters.json`)
-## di 12 titik formasi, memancarkan `EventBus.battle_started`, lalu menjalankan TurnManager.
+## Arena pertarungan: menempatkan party (GameState) dan musuh (`encounters.json`
+## atau formasi acak dari EncounterManager) di 12 titik formasi, memancarkan
+## `EventBus.battle_started`, lalu menjalankan TurnManager.
 ##
 ## Urutan anak PartySlots/EnemySlots = indeks slot: Front1-3 (0-2), lalu Back1-3 (3-5).
 
@@ -29,7 +30,9 @@ func _ready() -> void:
 	var encounter: Dictionary = DataManager.get_encounter(encounter_id)
 	_apply_floor_texture(DataManager.read_optional_string(encounter, "floor_texture"))
 	_spawn_party()
-	_spawn_enemies(DataManager.read_array(encounter, "enemy_slots"))
+	_spawn_enemies(
+		DataManager.read_array(encounter, "enemy_slots") if _request.enemy_slots.is_empty()
+		else _request.enemy_slots)
 	_hud.setup(_turn_manager, get_party_units(), _request)
 	EventBus.battle_finished.connect(_on_event_bus_battle_finished)
 	EventBus.battle_started.emit(encounter_id)
@@ -68,9 +71,17 @@ func _spawn_enemies(enemy_slots: Array) -> void:
 		if enemy_slots[slot] is String:
 			var enemy_id: String = enemy_slots[slot]
 			var unit: BattleUnit = _spawn_unit(_enemy_slots, slot)
-			unit.setup_enemy(enemy_id, slot)
+			unit.setup_enemy(enemy_id, slot, _get_enemy_level(enemy_id))
 			_enemy_units.append(unit)
 	_number_duplicate_enemies()
+
+
+## Musuh pertarungan acak berlevel acak sesuai zonanya; musuh cerita memakai level dasarnya.
+func _get_enemy_level(enemy_id: String) -> int:
+	var monster: Dictionary = DataManager.get_enemy(enemy_id)
+	if _request.enemy_slots.is_empty():
+		return MonsterRules.get_base_level(monster)
+	return MonsterRules.get_random_level(monster)
 
 
 ## Menambahkan A, B, C... pada musuh bernama sama agar bisa dibedakan saat memilih target.
@@ -86,13 +97,35 @@ func _number_duplicate_enemies() -> void:
 			name_counts[base_name] = name_counts.get(base_name, 0) + 1
 
 
-## Jumlah `potch` semua musuh di pertarungan ini, dari `monsters.json`.
-func _get_potch_reward() -> int:
-	var total: int = 0
+## Memberi EXP, Potch, dan item jatuhan semua musuh sesuai `monsters.json`.
+func _give_monster_rewards() -> void:
+	var experience: int = 0
+	var potch: int = 0
+	var drops: Dictionary[String, int] = {}
 	for unit: BattleUnit in _enemy_units:
-		if DataManager.has_entry("monsters", unit.unit_id):
-			total += DataManager.read_int(DataManager.get_entry("monsters", unit.unit_id), "potch", 0)
-	return total
+		var monster: Dictionary = DataManager.get_enemy(unit.unit_id)
+		experience += MonsterRules.get_reward(monster, "exp", unit.level)
+		potch += MonsterRules.get_reward(monster, "potch", unit.level)
+		for drop: Dictionary in DataManager.read_array(monster, "drop_table"):
+			if randf() < DataManager.read_float(drop, "chance", 0.0):
+				var item_id: String = DataManager.read_string(drop, "item_id", "")
+				drops[item_id] = drops.get(item_id, 0) + 1
+	_hud.show_experience_reward(experience)
+	_hud.show_potch_reward(potch)
+	GameState.add_potch(potch)
+	for item_id: String in drops:
+		GameState.add_item(item_id, drops[item_id])
+		_hud.show_reward(item_id, drops[item_id])
+	# HUD menambahkan kenaikan level ke pesannya lewat `EventBus.character_leveled_up`.
+	GameState.give_battle_experience(experience, _get_survivor_ids())
+
+
+func _get_survivor_ids() -> Array[String]:
+	var ids: Array[String] = []
+	for unit: BattleUnit in _party_units:
+		if unit.is_alive():
+			ids.append(unit.unit_id)
+	return ids
 
 
 func _spawn_unit(slots: Node3D, slot: int) -> BattleUnit:
@@ -118,8 +151,8 @@ func _apply_floor_texture(path: String) -> void:
 	_floor.material_override = material
 
 
-## Setelah menang: menyalakan `victory_flag` encounter (opsional), lalu memberi Potch
-## dan hadiah batas ronde.
+## Setelah menang: menyalakan `victory_flag` encounter (opsional), lalu memberi
+## hadiah monster dan hadiah batas ronde.
 func _on_event_bus_battle_finished(is_victory: bool) -> void:
 	if not is_victory:
 		return
@@ -127,10 +160,7 @@ func _on_event_bus_battle_finished(is_victory: bool) -> void:
 		DataManager.get_encounter(encounter_id), "victory_flag")
 	if not victory_flag.is_empty():
 		GameState.set_flag(victory_flag)
-	var potch: int = _get_potch_reward()
-	if potch > 0:
-		GameState.add_potch(potch)
-		_hud.show_potch_reward(potch)
+	_give_monster_rewards()
 	if _turn_manager.is_limit_reward_available():
 		GameState.add_item(_request.on_win_in_limit_item)
 		_hud.show_reward(_request.on_win_in_limit_item)

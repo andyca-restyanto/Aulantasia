@@ -90,7 +90,11 @@ func _find_interaction_target() -> Interactable:
 func _set_interaction_target(target: Interactable) -> void:
 	if target == _interaction_target:
 		return
+	if _interaction_target != null:
+		_interaction_target.set_highlighted(false)
 	_interaction_target = target
+	if target != null:
+		target.set_highlighted(true)
 	EventBus.interaction_prompt_changed.emit("" if target == null else target.get_prompt())
 
 
