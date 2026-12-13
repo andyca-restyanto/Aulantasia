@@ -28,6 +28,8 @@ const RECRUIT_ALLIANCE: String = "alliance"
 const RECRUIT_GUEST: String = "guest"
 
 const SAVE_PATH: String = "user://savegame.json"
+## Menyala saat Prasasti Cakrawala pertama kali dibuka; sejak itu Nama Gema tampil di PartyMenu.
+const TABLET_UNLOCKED_FLAG: String = "castle_tablet_unlocked"
 ## Naikkan bila bentuk simpanan berubah; simpanan versi lain ditolak.
 const SAVE_VERSION: int = 1
 

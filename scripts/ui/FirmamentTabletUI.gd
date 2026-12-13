@@ -63,6 +63,7 @@ func open() -> void:
 		return
 	_was_paused = get_tree().paused
 	get_tree().paused = true
+	GameState.set_flag(GameState.TABLET_UNLOCKED_FLAG)
 	_refresh()
 	show()
 	var first_cell: Button = _cells.values().front()

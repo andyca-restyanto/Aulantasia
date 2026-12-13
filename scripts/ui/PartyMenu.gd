@@ -17,6 +17,8 @@ var _reserve_cards: Array[PartyMemberCard] = []
 var _guest_cards: Array[PartyMemberCard] = []
 ## Kartu yang perlengkapannya sedang dibuka di GearPanel.
 var _gear_card: PartyMemberCard
+## Kartu yang rinciannya sedang ditampilkan.
+var _detail_card: PartyMemberCard
 ## Kartu yang menunggu tujuan; `null` jika belum ada yang dipilih.
 var _selected: PartyMemberCard
 var _is_in_dialogue: bool = false
@@ -202,6 +204,7 @@ func _move(from: PartyMemberCard, to: PartyMemberCard) -> void:
 
 
 func _show_detail(card: PartyMemberCard) -> void:
+	_detail_card = card
 	if _selected == null:
 		var is_guest: bool = (
 			card.slot == PartyMemberCard.GUEST and card.character_id != GameState.EMPTY_SLOT)
@@ -216,8 +219,10 @@ func _show_detail(card: PartyMemberCard) -> void:
 	var data: Dictionary = DataManager.get_character(card.character_id)
 	var title: String = DataManager.read_optional_string(data, "echo_title")
 	_detail_name_label.text = DataManager.read_string(data, "name", card.character_id)
-	if not title.is_empty():
-		_detail_name_label.text += "  -  " + title
+	# Nama Gema baru dikenal setelah Prasasti Cakrawala dibuka.
+	if not title.is_empty() and GameState.get_flag(GameState.TABLET_UNLOCKED_FLAG):
+		_detail_name_label.text = _get_text("echo_name").format(
+			{"name": _detail_name_label.text, "title": title})
 
 	var state: GameState.CharacterState = GameState.get_character_state(card.character_id)
 	var gear: Dictionary[String, String] = state.equipped_gear
@@ -251,9 +256,7 @@ func _describe_runes(character_id: String) -> String:
 		var rune_id: String = state.equipped_runes[slot_name]
 		var rune_text: String = DataManager.read_string(texts, "empty", "")
 		if not GameState.is_rune_slot_unlocked(character_id, slot_name):
-			rune_text = DataManager.read_string(texts, "slot_locked", "").format({
-				"level": RuneRules.get_slot_unlock_level(
-					DataManager.get_character(character_id), slot_name)})
+			rune_text = DataManager.read_string(texts, "slot_locked", "")
 		elif not rune_id.is_empty():
 			rune_text = DataManager.read_string(DataManager.get_rune(rune_id), "name", rune_id)
 			if RuneRules.is_rune_locked(rune_id):
@@ -342,9 +345,11 @@ func _on_inventory_button_pressed() -> void:
 	_inventory.open()
 
 
-## HP anggota bisa berubah karena item yang dipakai.
+## HP anggota bisa berubah karena item yang dipakai, dan Nama Gema muncul setelah Prasasti dibuka.
 func _on_inventory_closed() -> void:
 	_refresh()
+	if is_instance_valid(_detail_card):
+		_show_detail(_detail_card)
 	_page.show()
 	_inventory_button.grab_focus()
 

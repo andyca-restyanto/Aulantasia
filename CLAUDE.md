@@ -1,6 +1,7 @@
-# Project Architecture & Rules: Suikoden-Style HD-2D JRPG (Godot 4)
+# Project Architecture & Rules: Chronicles of Aulantasia, Suikoden-Style HD-2D JRPG (Godot 4)
 
 ## 1. Project Overview
+- **Judul game:** "Chronicles of Aulantasia" (`config/name` dan `game_title` di `menu_text.json`). Folder simpanan dikunci ke `app_userdata/Aulantasia` lewat `custom_user_dir_name`; jangan diubah, supaya simpanan lama tetap terbaca.
 - **Engine:** Godot 4.x (Forward+ Renderer untuk mendukung efek HD-2D: Depth of Field, Dynamic Shadows, Volumetric Fog, dan Bloom).
 - **Genre:** Classic Turn-Based JRPG (2.5D / HD-2D Isometric ala Suikoden II Remaster).
 - **Core Mechanics:** 
@@ -30,6 +31,7 @@
     - Guest tidak dihitung sebagai Gema, baik di `recruited_echoes`, Prasasti, syarat spell, maupun ringkasan simpanan. Merekrutnya lagi sebagai `alliance` menjadikannya anggota tetap dengan level menyusul rata-rata party.
   - **Tampilan party di peta:** Saat menjelajah hanya Raiden (`GameState.get_protagonist_id()`) yang tampil, apa pun susunan party-nya; jangan membuat pengikut. Anggota party aktif dan Guest baru muncul selama dialog yang memuat barisnya: `PartyStage.gd` (di `FieldBase.tscn`) memunculkan mereka di sekitar Raiden lalu menghapusnya saat dialog selesai. Yang sudah menjadi `DialogueActor` dialog itu atau `NPCInteractable` yang sedang tampil dilewati, jadi adegan dengan posisi khusus cukup memasang `DialogueActor` sendiri.
   - **Prasasti Cakrawala:** Daftar 108 Gema (`FirmamentTabletUI`) hanya dibuka lewat Key Item `firmament_tablet` di tas, bukan dari menu jeda. Tetua Desa (penjaga arsip) memberikannya lewat dialog `hq_firmament_tablet` setelah flag `castle_hq_obtained` menyala. Adegan mendapatkan markas belum dibuat; adegan itu harus menyalakan flag tersebut dan menempatkan Tetua Desa di markas.
+  - **Nama Gema:** `echo_title` baru tampil di PartyMenu setelah flag `castle_tablet_unlocked`, yang dinyalakan `FirmamentTabletUI` saat Prasasti pertama kali dibuka. Slot Rune yang belum terbuka cukup ditulis "Terkunci", tanpa menyebut levelnya.
   - **Tas:** Tombol Item di PartyMenu membuka `InventoryUI.tscn` dengan tab Item, Rune, Equipment, dan Key Item. Item `heal` dan `restore_charges` yang `usable_in`-nya berisi `field` bisa dipakai di sini. Key Item bisa digunakan bila punya `use_action`. Rune dan Equipment hanya ditampilkan.
   - **Resonansi Cakrawala (Firmament Resonance):** Menggantikan sistem Unite Attack biasa. Karakter dengan gelar Gema yang selaras dapat memicu serangan kombinasi khusus dan memperkuat segel Sovereign Crest Rune milik Raiden.
     - Pasangan yang selaras didefinisikan di `unites.json` (`members`) dan dijalankan `UniteSystem.gd`. Nama teknis `unite` dipertahankan di kode dan data; teks untuk pemain memakai "Resonansi".

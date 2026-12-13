@@ -84,9 +84,7 @@ func _refresh_slots() -> void:
 		var rune_id: String = _get_rune_id(slot_name)
 		var rune_text: String = RuneText.get_text("empty")
 		if not GameState.is_rune_slot_unlocked(_character_id, slot_name):
-			rune_text = RuneText.get_text("slot_locked").format({
-				"level": RuneRules.get_slot_unlock_level(
-					DataManager.get_character(_character_id), slot_name)})
+			rune_text = RuneText.get_text("slot_locked")
 		elif not rune_id.is_empty():
 			rune_text = RuneText.get_rune_name(rune_id)
 		_slot_buttons[slot_name].text = RuneText.get_text("slot").format(

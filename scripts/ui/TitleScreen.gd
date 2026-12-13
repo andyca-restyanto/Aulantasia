@@ -8,7 +8,6 @@ extends Control
 
 @onready var _content: Control = %Content
 @onready var _menu: Control = %Menu
-@onready var _subtitle_label: Label = %SubtitleLabel
 @onready var _title_label: Label = %TitleLabel
 @onready var _new_game_button: Button = %NewGameButton
 @onready var _load_button: Button = %LoadButton
@@ -19,7 +18,6 @@ extends Control
 
 
 func _ready() -> void:
-	_subtitle_label.text = _get_text("subtitle")
 	_title_label.text = _get_text("game_title")
 	_new_game_button.text = _get_text("new_game")
 	_load_button.text = _get_text("load_game")
