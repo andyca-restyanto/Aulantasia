@@ -2,8 +2,25 @@
 
 [ext_resource type="Script" path="res://scripts/ui/TitleScreen.gd" id="1_script"]
 [ext_resource type="Theme" path="res://scenes/ui/GameTheme.tres" id="2_theme"]
-[ext_resource type="PackedScene" path="res://scenes/ui/LoadPanel.tscn" id="3_load"]
+[ext_resource type="PackedScene" path="res://scenes/ui/TitleDiorama.tscn" id="3_diorama"]
 [ext_resource type="PackedScene" path="res://scenes/ui/ControlSettingsUI.tscn" id="4_controls"]
+
+[sub_resource type="Gradient" id="Gradient_shade"]
+offsets = PackedFloat32Array(0, 0.35, 0.6, 1)
+colors = PackedColorArray(0.02, 0.02, 0.07, 0.55, 0.02, 0.02, 0.07, 0, 0.02, 0.02, 0.07, 0, 0.02, 0.02, 0.07, 0.75)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_shade"]
+gradient = SubResource("Gradient_shade")
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Gradient" id="Gradient_line"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(0.98, 0.83, 0.5, 0, 0.98, 0.83, 0.5, 1, 0.98, 0.83, 0.5, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_line"]
+gradient = SubResource("Gradient_line")
+width = 256
+height = 4
 
 [node name="TitleScreen" type="Control"]
 layout_mode = 3
@@ -16,55 +33,115 @@ theme = ExtResource("2_theme")
 script = ExtResource("1_script")
 new_game_scene_path = "res://scenes/world/RaidenHouseInterior.tscn"
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="Diorama" parent="." instance=ExtResource("3_diorama")]
+
+[node name="Shade" type="TextureRect" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.03, 0.04, 0.09, 1)
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_shade")
+expand_mode = 1
 
-[node name="Content" type="VBoxContainer" parent="."]
+[node name="Content" type="Control" parent="."]
 unique_name_in_owner = true
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -200.0
-offset_top = -260.0
-offset_right = 200.0
-offset_bottom = 260.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 20
-alignment = 1
+mouse_filter = 2
 
-[node name="TitleLabel" type="Label" parent="Content"]
+[node name="Heading" type="VBoxContainer" parent="Content"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 110.0
+offset_bottom = 400.0
+grow_horizontal = 2
+theme_override_constants/separation = 4
+
+[node name="SubtitleLabel" type="Label" parent="Content/Heading"]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_colors/font_color = Color(0.82, 0.86, 1, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.1, 0.9)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 38
 horizontal_alignment = 1
+
+[node name="TitleLabel" type="Label" parent="Content/Heading"]
+unique_name_in_owner = true
+layout_mode = 2
 theme_override_colors/font_color = Color(0.98, 0.83, 0.5, 1)
-theme_override_font_sizes/font_size = 96
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.6)
+theme_override_colors/font_outline_color = Color(0.2, 0.1, 0.06, 1)
+theme_override_constants/shadow_offset_y = 8
+theme_override_constants/outline_size = 22
+theme_override_font_sizes/font_size = 132
+horizontal_alignment = 1
 
-[node name="NewGameButton" type="Button" parent="Content"]
+[node name="Line" type="TextureRect" parent="Content/Heading"]
+custom_minimum_size = Vector2(1000, 4)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = SubResource("GradientTexture2D_line")
+expand_mode = 1
+
+[node name="Menu" type="VBoxContainer" parent="Content"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -190.0
+offset_top = -480.0
+offset_right = 190.0
+offset_bottom = -70.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 14
+alignment = 2
+
+[node name="NewGameButton" type="Button" parent="Content/Menu"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(380, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="LoadButton" type="Button" parent="Content/Menu"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(380, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_disabled_color = Color(0.5, 0.5, 0.56, 1)
+
+[node name="SaveInfoLabel" type="Label" parent="Content/Menu"]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_colors/font_color = Color(0.82, 0.86, 1, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.1, 0.9)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
 
-[node name="LoadPanel" parent="Content" instance=ExtResource("3_load")]
+[node name="SettingsButton" type="Button" parent="Content/Menu"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(380, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="QuitButton" type="Button" parent="Content/Menu"]
 unique_name_in_owner = true
 layout_mode = 2
-needs_confirmation = false
-
-[node name="ControlsButton" type="Button" parent="Content"]
-unique_name_in_owner = true
-layout_mode = 2
-
-[node name="QuitButton" type="Button" parent="Content"]
-unique_name_in_owner = true
-layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"CompactButton"
 
 [node name="ControlSettingsUI" parent="." instance=ExtResource("4_controls")]
 unique_name_in_owner = true

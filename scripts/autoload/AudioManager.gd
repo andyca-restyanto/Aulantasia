@@ -4,7 +4,12 @@ extends Node
 ## Lagu tiap peta diambil dari `bgm` di `maps.json`, lagu pertarungan dari `bgm` di
 ## `encounters.json` (opsional) atau `battle_bgm` di `audio.json`. Daftar file dan volumenya
 ## ada di `tracks` pada `audio.json`.
+##
+## Volume pilihan pemain (`volumes` di `audio.json`, kuncinya nama bus) disimpan di `CONFIG_PATH`
+## dan diatur lewat ControlSettingsUI.
 
+const CONFIG_PATH: String = "user://audio.cfg"
+const CONFIG_SECTION: String = "volume"
 const BGM_BUS: StringName = &"BGM"
 ## Ekstensi yang dicoba untuk tiap lagu, urut prioritas.
 const EXTENSIONS: Array[String] = ["ogg", "mp3", "wav"]
@@ -26,6 +31,7 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_active_player = _create_player()
 	_fading_player = _create_player()
+	_load_volumes()
 	EventBus.map_entered.connect(_on_event_bus_map_entered)
 	EventBus.battle_started.connect(_on_event_bus_battle_started)
 	EventBus.chapter_ended.connect(_on_event_bus_chapter_ended)
@@ -62,6 +68,78 @@ func play_bgm(track_id: String, from_seconds: float = 0.0) -> void:
 func stop_bgm() -> void:
 	play_bgm("")
 
+
+# --- Volume ---
+
+## Nama bus yang volumenya bisa diatur, sesuai urutan di `audio.json`.
+func get_volume_ids() -> Array[String]:
+	var ids: Array[String] = []
+	for bus_name: String in DataManager.get_entry("audio", "volumes"):
+		if AudioServer.get_bus_index(bus_name) >= 0:
+			ids.append(bus_name)
+		else:
+			push_warning("AudioManager: bus '%s' tidak ada." % bus_name)
+	return ids
+
+
+func get_volume_label(bus_name: String) -> String:
+	return DataManager.read_string(_get_volume_data(bus_name), "label", bus_name)
+
+
+## 0 (hening) sampai 1 (penuh).
+func get_volume(bus_name: String) -> float:
+	return AudioServer.get_bus_volume_linear(AudioServer.get_bus_index(bus_name))
+
+
+## Langsung terdengar dan disimpan.
+func set_volume(bus_name: String, volume: float) -> void:
+	_apply_volume(bus_name, volume)
+	_save_volumes()
+
+
+func reset_volumes() -> void:
+	for bus_name: String in get_volume_ids():
+		_apply_volume(bus_name, _get_default_volume(bus_name))
+	_save_volumes()
+
+
+## Nilai yang tidak ada atau rusak di file memakai volume bawaan.
+func _load_volumes() -> void:
+	var config: ConfigFile = ConfigFile.new()
+	if FileAccess.file_exists(CONFIG_PATH) and config.load(CONFIG_PATH) != OK:
+		push_warning("AudioManager: %s tidak bisa dibaca, memakai volume bawaan." % CONFIG_PATH)
+	for bus_name: String in get_volume_ids():
+		var volume: float = _get_default_volume(bus_name)
+		if config.has_section_key(CONFIG_SECTION, bus_name):
+			var saved: Variant = config.get_value(CONFIG_SECTION, bus_name)
+			if saved is float and is_finite(saved):
+				volume = saved
+		_apply_volume(bus_name, volume)
+
+
+func _save_volumes() -> void:
+	var config: ConfigFile = ConfigFile.new()
+	for bus_name: String in get_volume_ids():
+		config.set_value(CONFIG_SECTION, bus_name, get_volume(bus_name))
+	var error: Error = config.save(CONFIG_PATH)
+	if error != OK:
+		push_error("AudioManager: gagal menyimpan %s (%s)." % [CONFIG_PATH, error_string(error)])
+
+
+func _apply_volume(bus_name: String, volume: float) -> void:
+	AudioServer.set_bus_volume_linear(
+		AudioServer.get_bus_index(bus_name), clampf(volume, 0.0, 1.0))
+
+
+func _get_default_volume(bus_name: String) -> float:
+	return DataManager.read_float(_get_volume_data(bus_name), "default", 1.0)
+
+
+func _get_volume_data(bus_name: String) -> Dictionary:
+	return DataManager.read_dict(DataManager.get_entry("audio", "volumes"), bus_name)
+
+
+# --- Pemutar ---
 
 func _create_player() -> AudioStreamPlayer:
 	var player: AudioStreamPlayer = AudioStreamPlayer.new()

@@ -1,6 +1,6 @@
 class_name ControlSettingsUI
 extends CanvasLayer
-## Menu pengaturan tombol, dibuka dari TitleScreen dan PartyMenu.
+## Menu Settings: volume suara dan pengaturan tombol, dibuka dari TitleScreen dan PartyMenu.
 ##
 ## Pilih satu slot lalu tekan tombol barunya; perubahan langsung berlaku dan disimpan oleh
 ## ControlSettings. Slot keyboard hanya merekam keyboard, slot gamepad hanya merekam gamepad.
@@ -12,10 +12,15 @@ signal closed
 const AXIS_RELEASE: float = 0.3
 const LABEL_FONT_SIZE: int = 26
 const COLUMN_SEPARATION: int = 24
+const FOCUS_COLOR: Color = Color(0.98, 0.83, 0.5)
+const VOLUME_STEP: float = 0.05
+const VOLUME_VALUE_WIDTH: float = 100.0
 
 @export_range(1.0, 20.0, 0.5, "suffix:s") var listen_seconds: float = 5.0
 
 var _slots: Array[ControlSlotButton] = []
+## Nama bus -> penggeser volumenya.
+var _volume_sliders: Dictionary[String, HSlider] = {}
 ## Slot yang sedang menunggu tombol baru; `null` bila tidak ada.
 var _listening_slot: ControlSlotButton
 var _seconds_left: float = 0.0
@@ -29,6 +34,7 @@ var _held_event: InputEvent
 @onready var _action_header: Label = %ActionHeader
 @onready var _keyboard_header: Label = %KeyboardHeader
 @onready var _gamepad_header: Label = %GamepadHeader
+@onready var _volume_list: VBoxContainer = %VolumeList
 @onready var _action_list: VBoxContainer = %ActionList
 @onready var _status_label: Label = %StatusLabel
 @onready var _hint_label: Label = %HintLabel
@@ -44,6 +50,8 @@ func _ready() -> void:
 	_keyboard_header.text = _get_text("keyboard")
 	_gamepad_header.text = _get_text("gamepad")
 	_hint_label.text = _get_text("hint")
+	for bus_name: String in AudioManager.get_volume_ids():
+		_add_volume_row(bus_name)
 	for action_id: String in ControlSettings.get_action_ids():
 		_add_row(action_id)
 	_refresh()
@@ -94,7 +102,10 @@ func open() -> void:
 	_status_label.text = ""
 	_held_event = null
 	show()
-	_slots[0].grab_focus()
+	if _volume_sliders.is_empty():
+		_slots[0].grab_focus()
+	else:
+		_volume_sliders.values()[0].grab_focus()
 
 
 func close() -> void:
@@ -103,6 +114,44 @@ func close() -> void:
 	_stop_listening("")
 	hide()
 	closed.emit()
+
+
+func _add_volume_row(bus_name: String) -> void:
+	var row: HBoxContainer = HBoxContainer.new()
+	row.add_theme_constant_override("separation", COLUMN_SEPARATION)
+	var label: Label = Label.new()
+	label.text = AudioManager.get_volume_label(bus_name)
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	label.add_theme_font_size_override("font_size", LABEL_FONT_SIZE)
+	row.add_child(label)
+
+	var slider: HSlider = HSlider.new()
+	slider.max_value = 1.0
+	slider.step = VOLUME_STEP
+	slider.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	slider.size_flags_vertical = Control.SIZE_FILL
+	row.add_child(slider)
+
+	var value_label: Label = Label.new()
+	value_label.custom_minimum_size.x = VOLUME_VALUE_WIDTH
+	value_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	value_label.add_theme_font_size_override("font_size", LABEL_FONT_SIZE)
+	row.add_child(value_label)
+	_volume_list.add_child(row)
+	_volume_sliders[bus_name] = slider
+
+	slider.value = AudioManager.get_volume(bus_name)
+	_show_volume(slider.value, value_label)
+	slider.value_changed.connect(_show_volume.bind(value_label))
+	# Penggeser tidak punya bingkai fokus seperti tombol, jadi seluruh barisnya yang diwarnai.
+	slider.focus_entered.connect(func() -> void: row.modulate = FOCUS_COLOR)
+	slider.focus_exited.connect(func() -> void: row.modulate = Color.WHITE)
+	slider.value_changed.connect(
+		func(volume: float) -> void: AudioManager.set_volume(bus_name, volume))
+
+
+func _show_volume(volume: float, value_label: Label) -> void:
+	value_label.text = "%d%%" % roundi(volume * 100.0)
 
 
 func _add_row(action_id: String) -> void:
@@ -205,4 +254,7 @@ func _get_text(key: String) -> String:
 
 func _on_reset_button_pressed() -> void:
 	ControlSettings.reset_to_default()
+	AudioManager.reset_volumes()
+	for bus_name: String in _volume_sliders:
+		_volume_sliders[bus_name].value = AudioManager.get_volume(bus_name)
 	_status_label.text = _get_text("reset_done")

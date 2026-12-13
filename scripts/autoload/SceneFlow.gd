@@ -70,6 +70,9 @@ func get_location() -> Dictionary:
 		"scene_path": get_tree().current_scene.scene_file_path,
 		"spawn_id": _spawn_id,
 	}
+	var map: WorldMap = get_tree().current_scene as WorldMap
+	if map != null:
+		location["map_id"] = map.map_id
 	if _has_field_position:
 		location["position"] = [_field_position.x, _field_position.y, _field_position.z]
 	return location

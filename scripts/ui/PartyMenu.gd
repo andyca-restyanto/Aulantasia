@@ -5,6 +5,8 @@ extends CanvasLayer
 ##
 ## Dibuka dengan aksi input `open_menu` di field; permainan dijeda selama menu terbuka.
 ## Cara pakai: pilih satu anggota, lalu pilih tujuannya. Formasi disimpan di GameState.
+## Pemain tidak bisa menyimpan atau memuat di sini: menyimpan di penginapan (InnUI), memuat di
+## TitleScreen lewat tombol Return to Title.
 ## Semua teks berasal dari `data/json/menu_text.json`.
 
 const CARD_SCENE: PackedScene = preload("res://scenes/ui/PartyMemberCard.tscn")
@@ -22,10 +24,11 @@ var _is_waiting_for_tablet: bool = false
 @onready var _gear_button: Button = %GearButton
 @onready var _title_label: Label = %TitleLabel
 @onready var _potch_label: Label = %PotchLabel
-@onready var _load_panel: LoadPanel = %LoadPanel
 @onready var _tablet_button: Button = %TabletButton
-@onready var _controls_button: Button = %ControlsButton
+@onready var _settings_button: Button = %SettingsButton
 @onready var _control_settings: ControlSettingsUI = %ControlSettingsUI
+@onready var _title_button: Button = %ReturnToTitleButton
+@onready var _confirm_panel: ConfirmPanel = %ConfirmPanel
 @onready var _close_button: Button = %CloseButton
 @onready var _front_label: Label = %FrontLabel
 @onready var _front_row: HBoxContainer = %FrontRow
@@ -46,7 +49,8 @@ func _ready() -> void:
 	hide()
 	_title_label.text = _get_text("title")
 	_tablet_button.text = _get_text("open_tablet")
-	_controls_button.text = _get_text("controls")
+	_settings_button.text = _get_text("settings")
+	_title_button.text = _get_text("return_to_title")
 	_close_button.text = _get_text("close")
 	_front_label.text = _get_text("front_row")
 	_back_label.text = _get_text("back_row")
@@ -58,7 +62,8 @@ func _ready() -> void:
 			_add_card(_front_row if GameState.is_front_row(slot) else _back_row, slot))
 
 	_tablet_button.pressed.connect(_on_tablet_button_pressed)
-	_controls_button.pressed.connect(_on_controls_button_pressed)
+	_settings_button.pressed.connect(_on_settings_button_pressed)
+	_title_button.pressed.connect(_on_title_button_pressed)
 	_control_settings.closed.connect(_on_control_settings_closed)
 	_close_button.pressed.connect(close)
 	_gear_button.pressed.connect(_on_gear_button_pressed)
@@ -102,7 +107,6 @@ func open() -> bool:
 	_select(null)
 	_refresh()
 	_potch_label.text = _get_text("potch").format({"amount": GameState.potch})
-	_load_panel.refresh()
 	show()
 	_slot_cards[0].grab_focus()
 	return true
@@ -270,7 +274,7 @@ func _on_gear_panel_closed() -> void:
 	card.grab_focus()
 
 
-func _on_controls_button_pressed() -> void:
+func _on_settings_button_pressed() -> void:
 	_select(null)
 	_page.hide()
 	_control_settings.open()
@@ -278,7 +282,24 @@ func _on_controls_button_pressed() -> void:
 
 func _on_control_settings_closed() -> void:
 	_page.show()
-	_controls_button.grab_focus()
+	_settings_button.grab_focus()
+
+
+func _on_title_button_pressed() -> void:
+	_select(null)
+	# Selama ditanya, fokus tidak boleh berpindah ke menu di belakangnya.
+	_page.focus_behavior_recursive = Control.FOCUS_BEHAVIOR_DISABLED
+	var is_confirmed: bool = await _confirm_panel.ask(
+		_get_text("return_to_title_question"),
+		_get_text("return_to_title_confirm"),
+		_get_text("return_to_title_cancel"))
+	if is_confirmed:
+		# Permainan tetap dijeda sampai menu ini ikut dilepas bersama scene-nya.
+		EventBus.scene_change_requested.emit(
+			ProjectSettings.get_setting("application/run/main_scene", ""), "")
+		return
+	_page.focus_behavior_recursive = Control.FOCUS_BEHAVIOR_INHERITED
+	_title_button.grab_focus()
 
 
 func _on_tablet_button_pressed() -> void:

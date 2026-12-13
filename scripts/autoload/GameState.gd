@@ -39,6 +39,17 @@ class CharacterState extends RefCounted:
 	var spell_charges: Array[int] = []
 
 
+## Ringkasan simpanan untuk TitleScreen.
+class SaveSummary extends RefCounted:
+	## Chapter yang sedang dimainkan.
+	var chapter: int = 1
+	## Kunci `maps.json`; kosong pada simpanan lama.
+	var map_id: String = ""
+	## -1 pada simpanan dari sebelum waktu bermain dicatat.
+	var play_seconds: float = -1.0
+	var echo_count: int = 0
+
+
 ## Anggota party aktif (maksimal `PARTY_SIZE`) tanpa slot kosong, urut dari slot 0.
 ## Hanya untuk dibaca; posisi barisnya ada di `get_party_slots()`.
 var active_party: Array[String]:
@@ -67,6 +78,9 @@ var key_items: Array[String]:
 ## Nomor chapter terakhir yang tamat; 0 di awal permainan.
 var completed_chapter: int = 0
 
+## Lama bermain (detik), tidak termasuk saat permainan dijeda.
+var play_seconds: float = 0.0
+
 ## Penentu isi peti acak (lihat RandomLootChest): diundi sekali saat permainan baru dimulai.
 var loot_seed: int = 0
 
@@ -91,11 +105,15 @@ var _rune_stash: Dictionary[String, int] = {}
 
 
 func _ready() -> void:
-	start_new_game()
+	reset_new_game()
+
+
+func _process(delta: float) -> void:
+	play_seconds += delta
 
 
 ## Mereset seluruh state, lalu merekrut karakter dengan `recruited_by_default`.
-func start_new_game() -> void:
+func reset_new_game() -> void:
 	_flags.clear()
 	_roster.clear()
 	_item_counts.clear()
@@ -103,6 +121,7 @@ func start_new_game() -> void:
 	_set_potch(0)
 	loot_seed = randi()
 	completed_chapter = 0
+	play_seconds = 0.0
 	remember_world_position("", Vector3.ZERO)
 	for item_id: String in DataManager.get_ids(DataManager.ITEM_TABLE):
 		_item_counts[item_id] = DataManager.read_int(
@@ -120,6 +139,24 @@ func start_new_game() -> void:
 
 func has_save() -> bool:
 	return FileAccess.file_exists(SAVE_PATH)
+
+
+## Isi singkat simpanan, atau `null` jika tidak ada atau tidak bisa dimuat.
+func get_save_summary() -> SaveSummary:
+	var data: Dictionary = _read_save()
+	if data.is_empty():
+		return null
+	var summary: SaveSummary = SaveSummary.new()
+	summary.chapter = DataManager.read_int(data, "completed_chapter", 0) + 1
+	summary.map_id = DataManager.read_optional_string(data["location"], "map_id")
+	if data.has("play_seconds"):
+		summary.play_seconds = DataManager.read_float(data, "play_seconds", 0.0)
+	for character_id: String in data["roster"]:
+		if (
+				DataManager.has_entry("characters", character_id)
+				and DataManager.get_character(character_id).get("echo_number") != null):
+			summary.echo_count += 1
+	return summary
 
 
 ## Menyimpan seluruh state beserta lokasi pemain. Pemain hanya bisa menyimpan di penginapan,
@@ -141,6 +178,7 @@ func save_game() -> bool:
 		"version": SAVE_VERSION,
 		"location": SceneFlow.get_location(),
 		"completed_chapter": completed_chapter,
+		"play_seconds": play_seconds,
 		"flags": _flags,
 		"party_slots": _party_slots,
 		"items": _item_counts,
@@ -173,6 +211,9 @@ func load_game() -> bool:
 	if data.is_empty():
 		return false
 	completed_chapter = DataManager.read_int(data, "completed_chapter", 0)
+	# Simpanan dari sebelum waktu bermain dicatat tidak punya kunci ini.
+	play_seconds = (
+		DataManager.read_float(data, "play_seconds", 0.0) if data.has("play_seconds") else 0.0)
 	_flags.clear()
 	var saved_flags: Dictionary = data["flags"]
 	for flag_name: String in saved_flags:
