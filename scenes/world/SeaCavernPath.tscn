@@ -2,11 +2,7 @@
 
 [ext_resource type="PackedScene" path="res://scenes/world/FieldBase.tscn" id="1_fieldbase"]
 [ext_resource type="Script" path="res://scripts/world/HD2DWorldEnvironment.gd" id="2_hd2dworldenvironment"]
-[ext_resource type="Material" path="res://assets/textures/mat_planks.tres" id="3_mat_planks"]
-[ext_resource type="Material" path="res://assets/textures/mat_wood.tres" id="4_mat_wood"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/BlackShip.tscn" id="5_blackship"]
-[ext_resource type="PackedScene" path="res://scenes/world/props/Crate.tscn" id="6_crate"]
-[ext_resource type="PackedScene" path="res://scenes/world/props/Barrel.tscn" id="7_barrel"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/CaveRock.tscn" id="8_caverock"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Crystal.tscn" id="9_crystal"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/CaveCliff.tscn" id="10_cavecliff"]
@@ -17,6 +13,14 @@
 [ext_resource type="Material" path="res://assets/textures/mat_cave.tres" id="15_mat_cave"]
 [ext_resource type="Material" path="res://assets/textures/mat_water.tres" id="16_mat_water"]
 [ext_resource type="Material" path="res://assets/textures/mat_patch_dirt.tres" id="17_mat_patch_dirt"]
+
+[ext_resource type="PackedScene" path="res://scenes/world/DialogueActor.tscn" id="actor"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Ship.tscn" id="mistral"]
+[ext_resource type="Script" path="res://scripts/world/CameraZone.gd" id="camerazone"]
+[ext_resource type="Material" path="res://assets/textures/mat_planks.tres" id="3_mat_planks"]
+[ext_resource type="Material" path="res://assets/textures/mat_wood.tres" id="4_mat_wood"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Crate.tscn" id="6_crate"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Barrel.tscn" id="7_barrel"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1"]
 size = Vector3(110, 1, 110)
@@ -35,40 +39,6 @@ size = Vector3(32.5, 4, 17)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_6"]
 size = Vector3(10, 4, 9)
-
-[sub_resource type="BoxMesh" id="BoxMesh_7"]
-material = ExtResource("3_mat_planks")
-size = Vector3(12, 0.16, 4)
-
-[sub_resource type="BoxMesh" id="BoxMesh_8"]
-material = ExtResource("4_mat_wood")
-size = Vector3(12, 0.16, 0.16)
-
-[sub_resource type="BoxMesh" id="BoxMesh_9"]
-material = ExtResource("4_mat_wood")
-size = Vector3(11.7, 1, 3.7)
-
-[sub_resource type="BoxMesh" id="BoxMesh_10"]
-material = ExtResource("3_mat_planks")
-size = Vector3(3.4, 0.1, 1.6)
-
-[sub_resource type="BoxMesh" id="BoxMesh_11"]
-material = ExtResource("4_mat_wood")
-size = Vector3(3.4, 0.16, 0.16)
-
-[sub_resource type="BoxMesh" id="BoxMesh_12"]
-material = ExtResource("4_mat_wood")
-size = Vector3(12, 0.35, 0.14)
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_13"]
-material = ExtResource("4_mat_wood")
-top_radius = 0.14
-bottom_radius = 0.2
-height = 7
-radial_segments = 12
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_14"]
-size = Vector3(2.6, 4, 2.2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_15"]
 size = Vector3(1.6, 2, 4)
@@ -192,6 +162,27 @@ size = Vector2(3, 13)
 material = ExtResource("17_mat_patch_dirt")
 size = Vector2(14, 3)
 
+[sub_resource type="ConcavePolygonShape3D" id="deck_walls"]
+data = PackedVector3Array(-10.05, -0.5, 5.507, -9.7, -0.5, 5.488, -9.7, 3, 5.488, -10.05, -0.5, 5.507, -9.7, 3, 5.488, -10.05, 3, 5.507, -9.7, -0.5, 5.488, -9.35, -0.5, 5.475, -9.35, 3, 5.475, -9.7, -0.5, 5.488, -9.35, 3, 5.475, -9.7, 3, 5.488, -9.35, -0.5, 5.475, -9, -0.5, 5.47, -9, 3, 5.47, -9.35, -0.5, 5.475, -9, 3, 5.47, -9.35, 3, 5.475, -9, -0.5, 5.47, -8.65, -0.5, 5.474, -8.65, 3, 5.474, -9, -0.5, 5.47, -8.65, 3, 5.474, -9, 3, 5.47, -8.65, -0.5, 5.474, -8.3, -0.5, 5.492, -8.3, 3, 5.492, -8.65, -0.5, 5.474, -8.3, 3, 5.492, -8.65, 3, 5.474, -8.3, -0.5, 5.492, -7.95, -0.5, 5.523, -7.95, 3, 5.523, -8.3, -0.5, 5.492, -7.95, 3, 5.523, -8.3, 3, 5.492, -7.95, -0.5, 5.523, -7.6, -0.5, 5.567, -7.6, 3, 5.567, -7.95, -0.5, 5.523, -7.6, 3, 5.567, -7.95, 3, 5.523, -7.6, -0.5, 5.567, -7.25, -0.5, 5.625, -7.25, 3, 5.625, -7.6, -0.5, 5.567, -7.25, 3, 5.625, -7.6, 3, 5.567, -7.25, -0.5, 5.625, -6.9, -0.5, 5.696, -6.9, 3, 5.696, -7.25, -0.5, 5.625, -6.9, 3, 5.696, -7.25, 3, 5.625, -6.9, -0.5, 5.696, -6.55, -0.5, 5.78, -6.55, 3, 5.78, -6.9, -0.5, 5.696, -6.55, 3, 5.78, -6.9, 3, 5.696, -6.55, -0.5, 5.78, -6.2, -0.5, 5.878, -6.2, 3, 5.878, -6.55, -0.5, 5.78, -6.2, 3, 5.878, -6.55, 3, 5.78, -6.2, -0.5, 5.878, -5.85, -0.5, 5.99, -5.85, 3, 5.99, -6.2, -0.5, 5.878, -5.85, 3, 5.99, -6.2, 3, 5.878, -5.85, -0.5, 5.99, -5.5, -0.5, 6.116, -5.5, 3, 6.116, -5.85, -0.5, 5.99, -5.5, 3, 6.116, -5.85, 3, 5.99, -5.5, -0.5, 6.116, -5.15, -0.5, 6.256, -5.15, 3, 6.256, -5.5, -0.5, 6.116, -5.15, 3, 6.256, -5.5, 3, 6.116, -5.15, -0.5, 6.256, -4.8, -0.5, 6.414, -4.8, 3, 6.414, -5.15, -0.5, 6.256, -4.8, 3, 6.414, -5.15, 3, 6.256, -4.8, -0.5, 6.414, -4.45, -0.5, 6.592, -4.45, 3, 6.592, -4.8, -0.5, 6.414, -4.45, 3, 6.592, -4.8, 3, 6.414, -4.45, -0.5, 6.592, -4.1, -0.5, 7, -4.1, 3, 7, -4.45, -0.5, 6.592, -4.1, 3, 7, -4.45, 3, 6.592, -4.1, -0.5, 7, -4.45, -0.5, 7.408, -4.45, 3, 7.408, -4.1, -0.5, 7, -4.45, 3, 7.408, -4.1, 3, 7, -4.45, -0.5, 7.408, -4.65, -0.5, 7.513, -4.65, 3, 7.513, -4.45, -0.5, 7.408, -4.65, 3, 7.513, -4.45, 3, 7.408, -5.55, -0.5, 7.903, -5.85, -0.5, 8.01, -5.85, 3, 8.01, -5.55, -0.5, 7.903, -5.85, 3, 8.01, -5.55, 3, 7.903, -5.85, -0.5, 8.01, -6.2, -0.5, 8.122, -6.2, 3, 8.122, -5.85, -0.5, 8.01, -6.2, 3, 8.122, -5.85, 3, 8.01, -6.2, -0.5, 8.122, -6.55, -0.5, 8.22, -6.55, 3, 8.22, -6.2, -0.5, 8.122, -6.55, 3, 8.22, -6.2, 3, 8.122, -6.55, -0.5, 8.22, -6.9, -0.5, 8.304, -6.9, 3, 8.304, -6.55, -0.5, 8.22, -6.9, 3, 8.304, -6.55, 3, 8.22, -6.9, -0.5, 8.304, -7.25, -0.5, 8.375, -7.25, 3, 8.375, -6.9, -0.5, 8.304, -7.25, 3, 8.375, -6.9, 3, 8.304, -7.25, -0.5, 8.375, -7.6, -0.5, 8.433, -7.6, 3, 8.433, -7.25, -0.5, 8.375, -7.6, 3, 8.433, -7.25, 3, 8.375, -7.6, -0.5, 8.433, -7.95, -0.5, 8.477, -7.95, 3, 8.477, -7.6, -0.5, 8.433, -7.95, 3, 8.477, -7.6, 3, 8.433, -7.95, -0.5, 8.477, -8.3, -0.5, 8.508, -8.3, 3, 8.508, -7.95, -0.5, 8.477, -8.3, 3, 8.508, -7.95, 3, 8.477, -8.3, -0.5, 8.508, -8.65, -0.5, 8.526, -8.65, 3, 8.526, -8.3, -0.5, 8.508, -8.65, 3, 8.526, -8.3, 3, 8.508, -8.65, -0.5, 8.526, -9, -0.5, 8.53, -9, 3, 8.53, -8.65, -0.5, 8.526, -9, 3, 8.53, -8.65, 3, 8.526, -9, -0.5, 8.53, -9.35, -0.5, 8.525, -9.35, 3, 8.525, -9, -0.5, 8.53, -9.35, 3, 8.525, -9, 3, 8.53, -9.35, -0.5, 8.525, -9.7, -0.5, 8.512, -9.7, 3, 8.512, -9.35, -0.5, 8.525, -9.7, 3, 8.512, -9.35, 3, 8.525, -9.7, -0.5, 8.512, -10.05, -0.5, 8.493, -10.05, 3, 8.493, -9.7, -0.5, 8.512, -10.05, 3, 8.493, -9.7, 3, 8.512, -10.05, -0.5, 8.493, -10.05, -0.5, 5.507, -10.05, 3, 5.507, -10.05, -0.5, 8.493, -10.05, 3, 5.507, -10.05, 3, 8.493, -4.65, -0.5, 7.513, -4.55, -0.5, 7.95, -4.55, 3, 7.95, -4.65, -0.5, 7.513, -4.55, 3, 7.95, -4.65, 3, 7.513, -4.55, -0.5, 7.95, -1.5, -0.5, 7.95, -1.5, 3, 7.95, -4.55, -0.5, 7.95, -1.5, 3, 7.95, -4.55, 3, 7.95, -1.5, -0.5, 7.95, -1.5, -0.5, 5, -1.5, 3, 5, -1.5, -0.5, 7.95, -1.5, 3, 5, -1.5, 3, 7.95, -5.55, -0.5, 7.903, -5.55, -0.5, 8.95, -5.55, 3, 8.95, -5.55, -0.5, 7.903, -5.55, 3, 8.95, -5.55, 3, 7.903, -5.55, -0.5, 8.95, -1.5, -0.5, 8.95, -1.5, 3, 8.95, -5.55, -0.5, 8.95, -1.5, 3, 8.95, -5.55, 3, 8.95, -1.5, -0.5, 8.95, -1.5, -0.5, 9.2, -1.5, 3, 9.2, -1.5, -0.5, 8.95, -1.5, 3, 9.2, -1.5, 3, 8.95)
+backface_collision = true
+
+[sub_resource type="BoxShape3D" id="mast"]
+size = Vector3(0.36, 3, 0.36)
+
+[sub_resource type="BoxShape3D" id="hatch"]
+size = Vector3(1.1, 1, 1)
+
+[sub_resource type="BoxShape3D" id="view"]
+size = Vector3(13.5, 2, 5)
+
+[sub_resource type="BoxMesh" id="plank"]
+material = ExtResource("3_mat_planks")
+size = Vector3(4.9, 0.1, 1.15)
+
+[sub_resource type="BoxMesh" id="plank_beam"]
+material = ExtResource("4_mat_wood")
+size = Vector3(4.9, 0.16, 0.12)
+
 [node name="SeaCavernPath" instance=ExtResource("1_fieldbase")]
 map_id = "sea_cavern_path"
 
@@ -255,62 +246,8 @@ shape = SubResource("BoxShape3D_5")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 2, 9.5)
 shape = SubResource("BoxShape3D_6")
 
-[node name="Deck" type="MeshInstance3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, -0.04, 7)
-mesh = SubResource("BoxMesh_7")
-
-[node name="DeckBeam" type="MeshInstance3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, -0.2, 5.15)
-mesh = SubResource("BoxMesh_8")
-
-[node name="DeckBeam2" type="MeshInstance3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, -0.2, 8.85)
-mesh = SubResource("BoxMesh_8")
-
-[node name="DeckHull" type="MeshInstance3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, -0.6, 7)
-mesh = SubResource("BoxMesh_9")
-
-[node name="Gangplank" type="MeshInstance3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, -0.005, 7)
-mesh = SubResource("BoxMesh_10")
-
-[node name="GangplankBeam" type="MeshInstance3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, -0.135, 6.35)
-mesh = SubResource("BoxMesh_11")
-
-[node name="GangplankBeam2" type="MeshInstance3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, -0.135, 7.65)
-mesh = SubResource("BoxMesh_11")
-
-[node name="DeckRail" type="MeshInstance3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, 0.3, 5)
-mesh = SubResource("BoxMesh_12")
-
-[node name="DeckRail2" type="MeshInstance3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, 0.3, 9)
-mesh = SubResource("BoxMesh_12")
-
-[node name="Mast" type="MeshInstance3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.6, 3.5, 6)
-mesh = SubResource("CylinderMesh_13")
-
-[node name="CollisionShape3D8" type="CollisionShape3D" parent="Walls"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3, 2, 5.1)
-shape = SubResource("BoxShape3D_14")
-
-[node name="CollisionShape3D9" type="CollisionShape3D" parent="Walls"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3, 2, 8.9)
-shape = SubResource("BoxShape3D_14")
-
 [node name="BlackShip" parent="Props" instance=ExtResource("5_blackship")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 0.6)
-
-[node name="Crate" parent="Props" instance=ExtResource("6_crate")]
-transform = Transform3D(0.9848, 0, 0.1736, 0, 1, 0, -0.1736, 0, 0.9848, -13.8, 0, 8.4)
-
-[node name="Barrel" parent="Props" instance=ExtResource("7_barrel")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.9, 0, 8.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.6, -1.32, -7.0)
 
 [node name="CaveRock" parent="Props" instance=ExtResource("8_caverock")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1)
@@ -382,40 +319,121 @@ transform = Transform3D(1.15, 0, 0, 0, 1.15, 0, 0, 0, 1.15, 7, 0, -16)
 transform = Transform3D(1.15, 0, 0, 0, 1.15, 0, 0, 0, 1.15, 15, 0, -16)
 
 [node name="Light" type="OmniLight3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 2, 5.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6, 2.2, 6.6)
 light_color = Color(1, 0.7216, 0.4392, 1)
 light_energy = 1.6
 omni_range = 6
+light_specular = 0.0
 
 [node name="Light2" type="OmniLight3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 2, 5.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.2, 2.2, 7.8)
 light_color = Color(1, 0.7216, 0.4392, 1)
 light_energy = 1.6
 omni_range = 6
+light_specular = 0.0
 
 [node name="Light3" type="OmniLight3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 3, 3.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.4, 2.2800000000000002, -3.8)
 light_color = Color(0.7059, 0.549, 1, 1)
 light_energy = 2.4
 omni_range = 7
 
+[node name="Ships" type="Node3D" parent="."]
+
+[node name="Mistral" parent="Ships" instance=ExtResource("mistral")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.6, -0.95, 7.0)
+
+[node name="CollisionShape3D" parent="Ships/Mistral" index="7"]
+disabled = true
+
+[node name="BoardingPlank" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1, -0.045, 8.45)
+mesh = SubResource("plank")
+
+[node name="BoardingPlankBeam" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1, -0.11, 7.92)
+mesh = SubResource("plank_beam")
+
+[node name="BoardingPlankBeam2" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1, -0.11, 8.98)
+mesh = SubResource("plank_beam")
+
+[node name="Crate" parent="Props" instance=ExtResource("6_crate")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0, 5.6)
+
+[node name="Barrel" parent="Props" instance=ExtResource("7_barrel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7, 0, 5.2)
+
+[node name="DeckWalls" type="CollisionShape3D" parent="Walls"]
+shape = SubResource("deck_walls")
+
+[node name="MainMast" type="CollisionShape3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.2, 1.5, 7.0)
+shape = SubResource("mast")
+
+[node name="ForeMast" type="CollisionShape3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.199999999999999, 1.5, 7.0)
+shape = SubResource("mast")
+
+[node name="Hatch" type="CollisionShape3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.699999999999999, 0.5, 7.0)
+shape = SubResource("hatch")
+
+[node name="DeckVesper" parent="Story" instance=ExtResource("actor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 0, 7.95)
+npc_id = "char_06"
+dialogue_id = "ev05b_rune_awakening"
+enter_node_id = "start"
+enter_offset = Vector3(-1.2, 0, -0.2)
+facing = 5
+
+[node name="DeckYumi" parent="Story" instance=ExtResource("actor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.4, 0, 6.2)
+npc_id = "char_02"
+dialogue_id = "ev05b_rune_awakening"
+enter_node_id = "start"
+enter_offset = Vector3(-1.3, 0, 0.2)
+facing = 5
+
+[node name="WarshipFill" type="OmniLight3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.5, 6, 1)
+light_color = Color(0.84, 0.86, 1, 1)
+light_energy = 5.5
+light_volumetric_fog_energy = 0.0
+omni_range = 17
+light_specular = 0.0
+
+[node name="ShipCameraZone" type="Area3D" parent="Story" node_paths=PackedStringArray("camera_rig")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 0, 7)
+collision_layer = 0
+monitorable = false
+script = ExtResource("camerazone")
+camera_rig = NodePath("../../CameraRig")
+distance = 25.0
+target_offset = Vector3(0, 3.4, 0)
+extra_focus = 22.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/ShipCameraZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("view")
+
 [node name="Malakor" parent="Actors" instance=ExtResource("11_npc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 1.3, 1.9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.62, 0.7, -5.25)
 npc_id = "enemy_inquisitor_malakor"
 blocked_by_flag = "brindle_path_cleared"
 
 [node name="ShipSoldier" parent="Actors" instance=ExtResource("11_npc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.2, 1.3, 1.9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.83, 0.41, -4.73)
 npc_id = "enemy_imperial_soldier"
 blocked_by_flag = "brindle_path_cleared"
 
 [node name="ShipSoldier2" parent="Actors" instance=ExtResource("11_npc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 1.3, 1.9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.54, 0.2, -4.35)
 npc_id = "enemy_imperial_soldier"
 blocked_by_flag = "brindle_path_cleared"
 
 [node name="AwakeningTrigger" type="Area3D" parent="Story"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 0, 7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 0, 7)
 collision_layer = 0
 monitorable = false
 script = ExtResource("12_storytrigger")
@@ -549,21 +567,21 @@ mesh = SubResource("BoxMesh_38")
 cast_shadow = 0
 
 [node name="SeaNorthWest" type="MeshInstance3D" parent="Ground"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.75, -0.42, -9.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.75, -1.32, -9.5)
 mesh = SubResource("PlaneMesh_39")
 cast_shadow = 0
 instance_shader_parameters/half_size = Vector2(16.25, 14.5)
 instance_shader_parameters/shore_sides = Vector4(1, 1, 1, 0)
 
 [node name="SeaSouthWest" type="MeshInstance3D" parent="Ground"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.75, -0.424, 17.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.75, -1.324, 17.5)
 mesh = SubResource("PlaneMesh_40")
 cast_shadow = 0
 instance_shader_parameters/half_size = Vector2(16.25, 8.5)
 instance_shader_parameters/shore_sides = Vector4(1, 1, 0, 1)
 
 [node name="SeaWest" type="MeshInstance3D" parent="Ground"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.75, -0.428, 7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.75, -1.328, 7)
 mesh = SubResource("PlaneMesh_41")
 cast_shadow = 0
 instance_shader_parameters/half_size = Vector2(16.25, 2)

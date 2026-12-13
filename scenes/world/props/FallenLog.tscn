@@ -1,0 +1,62 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/textures/mat_bark.tres" id="1_mat_bark"]
+[ext_resource type="Material" path="res://assets/textures/mat_wood.tres" id="2_mat_wood"]
+[ext_resource type="Material" path="res://assets/textures/mat_leaf.tres" id="3_mat_leaf"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_1"]
+material = ExtResource("1_mat_bark")
+top_radius = 0.34
+bottom_radius = 0.42
+height = 3.4
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2"]
+material = ExtResource("2_mat_wood")
+top_radius = 0.28
+bottom_radius = 0.28
+height = 0.08
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3"]
+material = ExtResource("1_mat_bark")
+top_radius = 0.06
+bottom_radius = 0.1
+height = 0.8
+radial_segments = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_4"]
+material = ExtResource("3_mat_leaf")
+radius = 0.3
+height = 0.3
+radial_segments = 10
+rings = 5
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5"]
+size = Vector3(3.4, 1.4, 0.8)
+
+[node name="FallenLog" type="StaticBody3D"]
+
+[node name="Trunk" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0.38, 0)
+mesh = SubResource("CylinderMesh_1")
+
+[node name="CutEnd" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 1.7, 0.38, 0)
+mesh = SubResource("CylinderMesh_2")
+
+[node name="Branch" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.866, -0.45, -0.218, 0.5, 0.78, 0.377, 0, -0.435, 0.9, 0.35, 0.95, 0.12)
+mesh = SubResource("CylinderMesh_3")
+
+[node name="Branch2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.94, 0.342, 0, -0.308, 0.846, -0.435, -0.149, 0.409, 0.9, -0.7, 0.9, 0.1)
+mesh = SubResource("CylinderMesh_3")
+
+[node name="Moss" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.72, 0.05)
+mesh = SubResource("SphereMesh_4")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+shape = SubResource("BoxShape3D_5")

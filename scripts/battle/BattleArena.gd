@@ -58,6 +58,16 @@ func get_enemy_units() -> Array[BattleUnit]:
 	return _enemy_units.duplicate()
 
 
+## `true` bila pertarungan ini berakhir dengan Game Over: seluruh party KO, bukan kabur, dan
+## encounter-nya tidak memakai `"game_over": false` (mis. latihan tanding).
+func is_game_over() -> bool:
+	var encounter: Dictionary = DataManager.get_encounter(encounter_id)
+	if encounter.has("game_over") and not DataManager.read_bool(encounter, "game_over", true):
+		return false
+	return not _turn_manager.has_fled() and not _party_units.any(
+		func(unit: BattleUnit) -> bool: return unit.is_alive())
+
+
 func _spawn_party() -> void:
 	var members: Array[String] = GameState.get_party_slots()
 	for slot: int in members.size():
@@ -81,7 +91,7 @@ func _spawn_enemies(enemy_slots: Array) -> void:
 	_number_duplicate_enemies()
 
 
-## Musuh pertarungan acak berlevel acak sesuai zonanya. Musuh cerita memakai level dari
+## Musuh pertarungan acak berlevel acak sesuai `level_range` petanya atau zona monsternya. Musuh cerita memakai level dari
 ## `enemy_levels` di `encounters.json`, atau level dasarnya bila tidak disebut.
 func _get_enemy_level(enemy_id: String) -> int:
 	var monster: Dictionary = DataManager.get_enemy(enemy_id)
@@ -92,6 +102,8 @@ func _get_enemy_level(enemy_id: String) -> int:
 			if levels.has(enemy_id):
 				return DataManager.read_int(levels, enemy_id, 1)
 		return MonsterRules.get_base_level(monster)
+	if _request.enemy_level_range != Vector2i.ZERO:
+		return randi_range(_request.enemy_level_range.x, _request.enemy_level_range.y)
 	return MonsterRules.get_random_level(monster)
 
 

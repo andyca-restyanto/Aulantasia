@@ -250,8 +250,11 @@ func _are_tokens_valid(value: Variant, device: String) -> bool:
 	return not tokens.is_empty()
 
 
-## Huruf sesuai tata letak keyboard pemain (mis. AZERTY).
+## Huruf sesuai tata letak keyboard pemain (mis. AZERTY). Browser tidak memberi tahu tata letaknya,
+## jadi di Web dipakai huruf QWERTY.
 func _get_key_label(physical_keycode: int) -> String:
+	if OS.has_feature("web"):
+		return OS.get_keycode_string(physical_keycode as Key)
 	var label: Key = DisplayServer.keyboard_get_label_from_physical(physical_keycode as Key)
 	return OS.get_keycode_string(label if label != KEY_NONE else physical_keycode as Key)
 

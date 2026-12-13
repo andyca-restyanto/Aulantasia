@@ -30,6 +30,11 @@ const OCTANT_TO_FACING: Array[Facing] = [
 	Facing.RIGHT, Facing.DOWN_RIGHT, Facing.DOWN, Facing.DOWN_LEFT,
 	Facing.LEFT, Facing.UP_LEFT, Facing.UP, Facing.UP_RIGHT,
 ]
+## Pose duduk disusun dari frame diam: mulai baris ini (piksel dari atas) badan diganti kaki yang
+## ditekuk maju sejauh SEATED_REACH piksel ke arah hadapnya.
+const SEATED_HIP_ROW: int = 98
+const SEATED_REACH: int = 13
+const SEATED_THIGH_HEIGHT: int = 9
 ## Skala dunia: 1 unit 3D = 128 px sprite (satu frame standar).
 const WORLD_PIXEL_SIZE: float = 1.0 / 128.0
 ## Satu putaran animasi jalan = dua langkah (kaki kiri dan kanan).
@@ -103,6 +108,49 @@ func show_idle(facing: Facing) -> void:
 		return
 	_anim_time = 0.0
 	frame = int(facing) * _walk_frames
+
+
+## Duduk menghadap `facing` seterusnya; posenya disusun dari frame diam, jadi sheet-nya tidak perlu
+## baris duduk. Setelah ini animasi lain tidak bisa dipakai lagi.
+func show_seated(facing: Facing) -> void:
+	show_idle(facing)
+	var sheet: Image = texture.get_image()
+	if sheet == null:
+		return
+	if sheet.is_compressed():
+		sheet.decompress()
+	var frame_size: Vector2i = Vector2i(sheet.get_width() / hframes, sheet.get_height() / vframes)
+	var standing: Image = sheet.get_region(Rect2i(Vector2i(frame_coords) * frame_size, frame_size))
+	if flip_h:
+		standing.flip_x()
+	var reach: int = 0
+	if facing in [Facing.LEFT, Facing.DOWN_LEFT, Facing.UP_LEFT]:
+		reach = -SEATED_REACH
+	elif facing in [Facing.RIGHT, Facing.DOWN_RIGHT, Facing.UP_RIGHT]:
+		reach = SEATED_REACH
+	texture = ImageTexture.create_from_image(_bend_legs(standing, reach))
+	_has_overworld_sheet = false
+	flip_h = false
+	frame = 0
+	hframes = 1
+	vframes = 1
+
+
+## Kaki dimajukan sejauh `reach` piksel, dan pahanya mengisi celah ke badan.
+static func _bend_legs(standing: Image, reach: int) -> Image:
+	if reach == 0:
+		return standing
+	var width: int = standing.get_width()
+	var height: int = standing.get_height()
+	var hip: int = SEATED_HIP_ROW * height / 128
+	var seated: Image = Image.create(width, height, false, standing.get_format())
+	var shin: Rect2i = Rect2i(0, hip, width, height - hip)
+	seated.blend_rect(standing, shin, Vector2i(reach, hip))
+	var thigh: Rect2i = Rect2i(0, hip, width, SEATED_THIGH_HEIGHT)
+	for step: int in absi(reach):
+		seated.blend_rect(standing, thigh, Vector2i(signi(reach) * step, hip))
+	seated.blend_rect(standing, Rect2i(0, 0, width, hip), Vector2i.ZERO)
+	return seated
 
 
 ## Frame melangkah diam, dipakai untuk pose menyerang.

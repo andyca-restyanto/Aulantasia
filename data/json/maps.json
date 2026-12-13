@@ -1,7 +1,7 @@
 {
   "world_map": {
     "display_name": "Dataran Aulantasia",
-    "bgm": "forest",
+    "bgm": "bgm_world_map",
     "player_spawn": [
       -22,
       0,
@@ -68,8 +68,8 @@
         "locked_notice": "world_forest_locked",
         "destinations": [
           {
-            "scene_path": "res://scenes/world/NorthForestPath.tscn",
-            "spawn_id": "from_oakhaven",
+            "scene_path": "res://scenes/world/NorthForestArea5.tscn",
+            "spawn_id": "from_north",
             "condition": {
               "required_flag": "kael_joined"
             }
@@ -313,7 +313,7 @@
   },
   "ishwara_raiden_house": {
     "display_name": "Rumah Raiden",
-    "bgm": "village_peaceful",
+    "bgm": "bgm_ishwara_peaceful",
     "player_spawn": [
       -2.5,
       0,
@@ -338,7 +338,7 @@
   },
   "ishwara_peaceful": {
     "display_name": "Desa Ishwara",
-    "bgm": "village_peaceful",
+    "bgm": "bgm_ishwara_peaceful",
     "player_spawn": [
       -12.8,
       0,
@@ -433,7 +433,7 @@
   },
   "ishwara_gate": {
     "display_name": "Gerbang Ishwara",
-    "bgm": "village_burning",
+    "bgm": "bgm_ishwara_siege",
     "player_spawn": [
       0,
       0,
@@ -470,7 +470,7 @@
   },
   "north_forest_path": {
     "display_name": "Jalur Hutan Utara",
-    "bgm": "forest",
+    "bgm": "bgm_dungeon_tension",
     "player_spawn": [
       0,
       0,
@@ -510,7 +510,144 @@
         }
       },
       {
-        "text": "Keluar dari hutan lewat utara, lalu ikuti jalan ke Pelabuhan Oakhaven.",
+        "text": "Masuk lebih dalam ke hutan lewat jalan utara, menuju Pelabuhan Oakhaven.",
+        "condition": {
+          "required_flag": "kael_joined"
+        }
+      }
+    ],
+    "exit_redirects": {
+      "north_forest_exit": {
+        "scene_path": "res://scenes/world/NorthForestArea2.tscn"
+      }
+    }
+  },
+  "north_forest_area_2": {
+    "display_name": "Jalur Hutan Utara - Area 2",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      0,
+      0,
+      18.3
+    ],
+    "spawns": {
+      "from_north": [
+        0,
+        0,
+        -18.2
+      ]
+    },
+    "random_encounters": {
+      "encounter_id": "random_north_forest",
+      "min_distance": 22,
+      "max_distance": 38,
+      "level_range": {
+        "min": 3,
+        "max": 4
+      }
+    },
+    "objectives": [
+      {
+        "text": "Susuri hutan ke utara. Monsternya mulai lebih kuat.",
+        "condition": {
+          "required_flag": "kael_joined"
+        }
+      }
+    ]
+  },
+  "north_forest_area_3": {
+    "display_name": "Jalur Hutan Utara - Area 3",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      0,
+      0,
+      18.3
+    ],
+    "spawns": {
+      "from_north": [
+        6,
+        0,
+        -18.2
+      ]
+    },
+    "random_encounters": {
+      "encounter_id": "random_north_forest",
+      "min_distance": 22,
+      "max_distance": 38,
+      "level_range": {
+        "min": 4,
+        "max": 5
+      }
+    },
+    "objectives": [
+      {
+        "text": "Terus ke utara. Cari tempat istirahat kalau sudah capek.",
+        "condition": {
+          "required_flag": "kael_joined"
+        }
+      }
+    ]
+  },
+  "north_forest_area_4": {
+    "display_name": "Jalur Hutan Utara - Area 4",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      0,
+      0,
+      18.3
+    ],
+    "spawns": {
+      "from_north": [
+        0,
+        0,
+        -18.2
+      ]
+    },
+    "random_encounters": {
+      "encounter_id": "random_north_forest",
+      "min_distance": 22,
+      "max_distance": 38,
+      "level_range": {
+        "min": 5,
+        "max": 6
+      }
+    },
+    "objectives": [
+      {
+        "text": "Jalannya bercabang. Dua-duanya menuju utara.",
+        "condition": {
+          "required_flag": "kael_joined"
+        }
+      }
+    ]
+  },
+  "north_forest_area_5": {
+    "display_name": "Jalur Hutan Utara - Area 5",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      0,
+      0,
+      18.3
+    ],
+    "spawns": {
+      "from_north": [
+        -2,
+        0,
+        -18.2
+      ]
+    },
+    "random_encounters": {
+      "encounter_id": "random_north_forest",
+      "min_distance": 22,
+      "max_distance": 38,
+      "level_range": {
+        "min": 6,
+        "max": 7
+      }
+    },
+    "objectives": [
+      {
+        "text": "Pinggir hutan sudah dekat. Keluar lewat utara.",
         "condition": {
           "required_flag": "kael_joined"
         }
@@ -519,7 +656,7 @@
   },
   "oakhaven_port": {
     "display_name": "Pelabuhan Oakhaven",
-    "bgm": "harbor",
+    "bgm": "bgm_oakhaven_port",
     "player_spawn": [
       -19,
       0,
@@ -632,11 +769,11 @@
   },
   "sea_cavern_path": {
     "display_name": "Gua Pesisir",
-    "bgm": "sea_cavern",
+    "bgm": "bgm_dungeon_tension",
     "player_spawn": [
-      -12.5,
+      -9.7,
       0,
-      7
+      7.75
     ],
     "random_encounters": {
       "encounter_id": "random_oakhaven_coast",
@@ -670,7 +807,7 @@
   },
   "brindle_mine_town": {
     "display_name": "Desa Tambang Brindle",
-    "bgm": "mine",
+    "bgm": "bgm_brindle_mine",
     "player_spawn": [
       -19,
       0,
@@ -782,7 +919,7 @@
   },
   "ishwara_sari_shop": {
     "display_name": "Warung Bu Sari",
-    "bgm": "village_peaceful",
+    "bgm": "bgm_ishwara_peaceful",
     "player_spawn": [
       0,
       0,
@@ -791,7 +928,7 @@
   },
   "ishwara_farmer_house": {
     "display_name": "Rumah Petani",
-    "bgm": "village_peaceful",
+    "bgm": "bgm_ishwara_peaceful",
     "player_spawn": [
       0,
       0,
@@ -800,16 +937,16 @@
   },
   "oakhaven_tavern": {
     "display_name": "The Rusty Anchor",
-    "bgm": "harbor",
+    "bgm": "bgm_oakhaven_port",
     "player_spawn": [
       0,
       0,
-      1.9
+      3.9
     ]
   },
   "oakhaven_fisher_hut": {
     "display_name": "Rumah Nelayan",
-    "bgm": "harbor",
+    "bgm": "bgm_oakhaven_port",
     "player_spawn": [
       0,
       0,
@@ -818,7 +955,7 @@
   },
   "brindle_foreman_house": {
     "display_name": "Rumah Mandor Tambang",
-    "bgm": "mine",
+    "bgm": "bgm_brindle_mine",
     "player_spawn": [
       0,
       0,
@@ -835,7 +972,7 @@
   },
   "ishwara_inn": {
     "display_name": "Balai Singgah Ishwara",
-    "bgm": "village_peaceful",
+    "bgm": "bgm_ishwara_peaceful",
     "player_spawn": [
       0,
       0,
@@ -844,7 +981,7 @@
   },
   "brindle_inn": {
     "display_name": "Pondok Lentera",
-    "bgm": "mine",
+    "bgm": "bgm_brindle_mine",
     "player_spawn": [
       0,
       0,
@@ -861,7 +998,7 @@
   },
   "ishwara_armor_shop": {
     "display_name": "Jahitan Ladang Ishwara",
-    "bgm": "village_peaceful",
+    "bgm": "bgm_ishwara_peaceful",
     "player_spawn": [
       0,
       0,
@@ -870,7 +1007,7 @@
   },
   "ishwara_rune_shop": {
     "display_name": "Lapak Rune Pengelana",
-    "bgm": "village_peaceful",
+    "bgm": "bgm_ishwara_peaceful",
     "player_spawn": [
       0,
       0,
@@ -879,7 +1016,7 @@
   },
   "oakhaven_item_shop": {
     "display_name": "Kelontong Dermaga",
-    "bgm": "harbor",
+    "bgm": "bgm_oakhaven_port",
     "player_spawn": [
       0,
       0,
@@ -888,7 +1025,7 @@
   },
   "oakhaven_armor_shop": {
     "display_name": "Loak Tukang Layar",
-    "bgm": "harbor",
+    "bgm": "bgm_oakhaven_port",
     "player_spawn": [
       0,
       0,
@@ -897,7 +1034,7 @@
   },
   "oakhaven_rune_shop": {
     "display_name": "Rune Selundupan Dermaga",
-    "bgm": "harbor",
+    "bgm": "bgm_oakhaven_port",
     "player_spawn": [
       0,
       0,
@@ -906,7 +1043,7 @@
   },
   "brindle_item_shop": {
     "display_name": "Perbekalan Penambang",
-    "bgm": "mine",
+    "bgm": "bgm_brindle_mine",
     "player_spawn": [
       0,
       0,
@@ -915,7 +1052,7 @@
   },
   "brindle_rune_shop": {
     "display_name": "Asahan Rune-Ore Brindle",
-    "bgm": "mine",
+    "bgm": "bgm_brindle_mine",
     "player_spawn": [
       0,
       0,
@@ -924,7 +1061,7 @@
   },
   "brindle_armor_shop": {
     "display_name": "Gudang Bengkel Brindle",
-    "bgm": "mine",
+    "bgm": "bgm_brindle_mine",
     "player_spawn": [
       0,
       0,
@@ -933,7 +1070,7 @@
   },
   "ishwara_elder_house": {
     "display_name": "Rumah Tetua",
-    "bgm": "village_peaceful",
+    "bgm": "bgm_ishwara_peaceful",
     "player_spawn": [
       0,
       0,
@@ -942,7 +1079,7 @@
   },
   "oakhaven_clinic": {
     "display_name": "Klinik Mira",
-    "bgm": "harbor",
+    "bgm": "bgm_oakhaven_port",
     "player_spawn": [
       0,
       0,
@@ -951,7 +1088,7 @@
   },
   "brindle_barracks": {
     "display_name": "Barak Tambang",
-    "bgm": "mine",
+    "bgm": "bgm_brindle_mine",
     "player_spawn": [
       0,
       0,
@@ -960,7 +1097,7 @@
   },
   "brindle_forge": {
     "display_name": "Bengkel Darian",
-    "bgm": "mine",
+    "bgm": "bgm_brindle_mine",
     "player_spawn": [
       0,
       0,

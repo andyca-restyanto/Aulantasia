@@ -1,4 +1,4 @@
-extends SceneTree
+extends "res://tools/ship_builder.gd"
 ## Membentuk mesh kapal layar Mistral (dua tiang) ke `assets/meshes/ship_*.res`, dipakai Ship.tscn.
 ##
 ##     godot --headless --path . -s tools/build_ship.gd
@@ -6,8 +6,12 @@ extends SceneTree
 ## Haluan menghadap +X, geladak di DECK_Y, dan garis air sekitar Y -0,4.
 
 const OUTPUT: String = "res://assets/meshes/ship_%s.res"
-const TEXTURE_UNITS: float = 4.0
-const STATIONS: int = 22
+const STATIONS: int = 44
+## Pagar dan tiangnya cukup setengah kerapatan lambung.
+const RAIL_STATIONS: int = 22
+## Pintu naik di sisi +Z dekat haluan, tanpa dinding dan pagar (indeks RAIL_STATIONS).
+const GATE_FROM: int = 17
+const GATE_TO: int = 19
 const RINGS: int = 9
 const STERN_X: float = -4.6
 const BOW_X: float = 4.9
@@ -17,8 +21,6 @@ const BULWARK: float = 0.09
 const MAIN_MAST_X: float = -0.6
 const FORE_MAST_X: float = 2.4
 
-var _tools: Dictionary[String, SurfaceTool] = {}
-
 
 func _initialize() -> void:
 	_build_hull()
@@ -27,20 +29,8 @@ func _initialize() -> void:
 	_build_cabin()
 	_build_masts()
 	_build_sails()
-	for key: String in _tools:
-		_tools[key].generate_tangents()
-		var mesh: ArrayMesh = _tools[key].commit()
-		var error: Error = ResourceSaver.save(mesh, OUTPUT % key)
-		print("%s: %d titik, %s" % [key, mesh.surface_get_array_len(0), error_string(error)])
+	_save_meshes(OUTPUT)
 	quit()
-
-
-func _get_tool(key: String) -> SurfaceTool:
-	if not _tools.has(key):
-		var tool: SurfaceTool = SurfaceTool.new()
-		tool.begin(Mesh.PRIMITIVE_TRIANGLES)
-		_tools[key] = tool
-	return _tools[key]
 
 
 # --- Bentuk lambung ---
@@ -63,10 +53,16 @@ func _keel(t: float) -> float:
 
 ## Titik di kulit lambung. `s` 0 = lunas, 1 = tepi atas; `side` 1 = +Z.
 func _hull_point(t: float, s: float, side: float) -> Vector3:
-	var rake: float = 0.75 * s * smoothstep(0.65, 1.0, t) - 0.3 * s * smoothstep(0.2, 0.0, t)
+	var rake: float = 1.15 * pow(s, 1.4) * smoothstep(0.65, 1.0, t) - 0.3 * s * smoothstep(0.2, 0.0, t)
 	var width: float = _half_beam(t) * pow(1.0 - pow(1.0 - s, 2.3), 0.62)
 	return Vector3(
 		lerpf(STERN_X, BOW_X, t) + rake, lerpf(_keel(t), _sheer(t), s), side * width)
+
+
+## `true` bila bagian lambung ini dipotong setinggi geladak untuk pintu naik.
+func _is_gate(t: float, side: float) -> bool:
+	var index: float = t * RAIL_STATIONS
+	return side > 0.0 and index > GATE_FROM - 0.01 and index < GATE_TO + 0.01
 
 
 func _ring_at_height(t: float, y: float) -> float:
@@ -77,7 +73,8 @@ func _build_hull() -> void:
 	var tool: SurfaceTool = _get_tool("hull")
 	for side: float in [1.0, -1.0]:
 		_add_grid(tool, STATIONS, RINGS, func(u: float, v: float) -> Vector3:
-			return _hull_point(u, v, side), side > 0.0)
+			var top: float = _ring_at_height(u, DECK_Y) if _is_gate(u, side) else 1.0
+			return _hull_point(u, minf(v, top), side), side > 0.0)
 	# Papan buritan.
 	_add_grid(tool, 6, RINGS, func(u: float, v: float) -> Vector3:
 		var edge: Vector3 = _hull_point(0.0, v, 1.0)
@@ -86,10 +83,21 @@ func _build_hull() -> void:
 	for level: float in [0.66, 0.84]:
 		for side: float in [1.0, -1.0]:
 			var path: PackedVector3Array = PackedVector3Array()
-			for index: int in STATIONS + 1:
-				path.append(
-					_hull_point(float(index) / STATIONS, level, side) + Vector3(0, 0, side * 0.03))
-			_add_beam_path("accent" if level > 0.8 else "trim", path, Vector2(0.1, 0.13))
+			for index: int in RAIL_STATIONS + 1:
+				path.append(_hull_point(float(index) / RAIL_STATIONS, level, side)
+					+ Vector3(0, 0, side * 0.03))
+			var key: String = "accent" if level > 0.8 else "trim"
+			if level > 0.8 and side > 0.0:
+				_add_beam_path(key, path.slice(0, GATE_FROM + 1), Vector2(0.1, 0.13))
+				path = path.slice(GATE_TO)
+			_add_beam_path(key, path, Vector2(0.1, 0.13))
+	# Linggi: balok tegak di ujung haluan yang membelah ombak.
+	var stem: PackedVector3Array = PackedVector3Array()
+	for index: int in 9:
+		stem.append(_hull_point(1.0, index / 8.0, 1.0) * Vector3(1, 1, 0) + Vector3(0.05, 0, 0))
+	stem.append(stem[8] + Vector3(0.14, 0.3, 0))
+	for index: int in stem.size() - 1:
+		_add_spar("trim", stem[index], stem[index + 1], 0.09, 0.09, 8)
 
 
 func _build_deck() -> void:
@@ -103,7 +111,8 @@ func _build_deck() -> void:
 	for side: float in [1.0, -1.0]:
 		_add_grid(_get_tool("hull"), STATIONS, 2, func(u: float, v: float) -> Vector3:
 			var from: float = _ring_at_height(u, DECK_Y - 0.05)
-			var point: Vector3 = _hull_point(u, lerpf(from, 1.0, v), side)
+			var top: float = from if _is_gate(u, side) else 1.0
+			var point: Vector3 = _hull_point(u, lerpf(from, top, v), side)
 			point.z = side * maxf(0.015, absf(point.z) - BULWARK)
 			return point, side < 0.0)
 	# Palka di tengah geladak.
@@ -115,16 +124,23 @@ func _build_railing() -> void:
 	for side: float in [1.0, -1.0]:
 		var cap: PackedVector3Array = PackedVector3Array()
 		var rail: PackedVector3Array = PackedVector3Array()
-		for index: int in STATIONS + 1:
-			var t: float = float(index) / STATIONS
+		for index: int in RAIL_STATIONS + 1:
+			var t: float = float(index) / RAIL_STATIONS
 			var point: Vector3 = _hull_point(t, 1.0, side)
 			point.z = side * maxf(0.0, absf(point.z) - BULWARK * 0.5)
 			cap.append(point + Vector3.UP * 0.03)
 			rail.append(point + Vector3.UP * 0.42)
-		_add_beam_path("trim", cap, Vector2(0.2, 0.08))
-		_add_beam_path("trim", rail, Vector2(0.11, 0.08))
-		for index: int in range(1, STATIONS + 1):
-			_add_box("trim", cap[index] + Vector3.UP * 0.2, Vector3(0.08, 0.34, 0.08))
+		var has_gate: bool = side > 0.0
+		for line: PackedVector3Array in [cap, rail]:
+			var profile: Vector2 = Vector2(0.2 if line == cap else 0.11, 0.08)
+			if has_gate:
+				_add_beam_path("trim", line.slice(0, GATE_FROM + 1), profile)
+				_add_beam_path("trim", line.slice(GATE_TO), profile)
+			else:
+				_add_beam_path("trim", line, profile)
+		for index: int in range(1, RAIL_STATIONS + 1):
+			if not has_gate or index <= GATE_FROM or index >= GATE_TO:
+				_add_box("trim", cap[index] + Vector3.UP * 0.2, Vector3(0.08, 0.34, 0.08))
 	# Pagar buritan.
 	var corner: Vector3 = _hull_point(0.0, 1.0, 1.0)
 	for height: float in [0.03, 0.42]:
@@ -166,8 +182,8 @@ func _build_masts() -> void:
 	_add_spar("trim", Vector3(4.2, 1.35, 0), Vector3(7.1, 2.35, 0), 0.11, 0.06)
 	# Boom dan gaff penahan layar.
 	for spar: Array in [
-			[MAIN_MAST_X, 2.75, -4.4, 2.95], [MAIN_MAST_X, 6.5, -3.5, 7.75],
-			[FORE_MAST_X, 2.6, -0.15, 2.75], [FORE_MAST_X, 5.6, 0.3, 6.6]]:
+			[MAIN_MAST_X, 3.2, -4.4, 3.4], [MAIN_MAST_X, 6.5, -3.5, 7.75],
+			[FORE_MAST_X, 3.1, -0.15, 3.25], [FORE_MAST_X, 5.6, 0.3, 6.6]]:
 		_add_spar(
 			"trim", Vector3(spar[0], spar[1], 0.1), Vector3(spar[2], spar[3], 0.1), 0.07, 0.05)
 	_add_box("accent", Vector3(MAIN_MAST_X - 0.42, 8.5, 0.0), Vector3(0.74, 0.26, 0.03))
@@ -176,7 +192,7 @@ func _build_masts() -> void:
 		PackedVector3Array([Vector3(FORE_MAST_X, 7.35, 0), Vector3(7.0, 2.35, 0)]),
 		PackedVector3Array([Vector3(MAIN_MAST_X, 8.2, 0), Vector3(FORE_MAST_X, 7.35, 0)]),
 		PackedVector3Array([Vector3(-3.5, 7.75, 0.1), Vector3(MAIN_MAST_X, 8.4, 0)]),
-		PackedVector3Array([Vector3(-4.4, 2.95, 0.1), Vector3(-4.85, 1.7, 0)]),
+		PackedVector3Array([Vector3(-4.4, 3.4, 0.1), Vector3(-4.85, 1.7, 0)]),
 	]
 	for mast: Vector2 in [Vector2(MAIN_MAST_X, 6.9), Vector2(FORE_MAST_X, 6.0)]:
 		for side: float in [1.0, -1.0]:
@@ -190,9 +206,9 @@ func _build_masts() -> void:
 
 func _build_sails() -> void:
 	# Urut: bawah-depan, bawah-belakang, atas-belakang, atas-depan.
-	_add_sail(Vector2(-0.78, 2.9), Vector2(-4.3, 3.08), Vector2(-3.42, 7.6), Vector2(-0.78, 6.45), 0.55)
-	_add_sail(Vector2(2.24, 2.75), Vector2(-0.05, 2.88), Vector2(0.4, 6.42), Vector2(2.24, 5.55), 0.42)
-	_add_sail(Vector2(6.7, 2.55), Vector2(2.75, 2.55), Vector2(2.6, 6.9), Vector2(2.68, 6.95), 0.5)
+	_add_sail(Vector2(-0.78, 3.35), Vector2(-4.3, 3.53), Vector2(-3.42, 7.6), Vector2(-0.78, 6.45), 0.55)
+	_add_sail(Vector2(2.24, 3.25), Vector2(-0.05, 3.38), Vector2(0.4, 6.42), Vector2(2.24, 5.55), 0.42)
+	_add_sail(Vector2(6.7, 2.55), Vector2(2.75, 3.15), Vector2(2.6, 6.9), Vector2(2.68, 6.95), 0.5)
 
 
 func _add_sail(low_front: Vector2, low_back: Vector2, top_back: Vector2, top_front: Vector2, belly: float) -> void:
@@ -200,116 +216,3 @@ func _add_sail(low_front: Vector2, low_back: Vector2, top_back: Vector2, top_fro
 		var point: Vector2 = low_front.lerp(low_back, u).lerp(top_front.lerp(top_back, u), v)
 		var bulge: float = sin(u * PI) * sin(clampf(v * 0.92 + 0.08, 0.0, 1.0) * PI)
 		return Vector3(point.x, point.y, 0.12 + belly * bulge), false, true)
-
-
-# --- Penyusun mesh ---
-
-## Permukaan dari `point_at(u, v)`. UV mengikuti panjang sebenarnya, kecuali `is_unit_uv`.
-func _add_grid(
-		tool: SurfaceTool, columns: int, rows: int, point_at: Callable, is_flipped: bool,
-		is_unit_uv: bool = false) -> void:
-	var points: Array[PackedVector3Array] = []
-	var uvs: Array[PackedVector2Array] = []
-	for row: int in rows + 1:
-		var line: PackedVector3Array = PackedVector3Array()
-		var uv_line: PackedVector2Array = PackedVector2Array()
-		for column: int in columns + 1:
-			var point: Vector3 = point_at.call(float(column) / columns, float(row) / rows)
-			line.append(point)
-			if is_unit_uv:
-				uv_line.append(Vector2(float(column) / columns, float(row) / rows))
-				continue
-			var along: float = (
-				0.0 if column == 0
-				else uv_line[column - 1].x + point.distance_to(line[column - 1]) / TEXTURE_UNITS)
-			var across: float = (
-				0.0 if row == 0
-				else uvs[row - 1][column].y + point.distance_to(points[row - 1][column]) / TEXTURE_UNITS)
-			uv_line.append(Vector2(along, across))
-		points.append(line)
-		uvs.append(uv_line)
-	var normal_of: Callable = func(column: int, row: int) -> Vector3:
-		var tangent: Vector3 = (
-			points[row][mini(column + 1, columns)] - points[row][maxi(column - 1, 0)])
-		var up: Vector3 = points[mini(row + 1, rows)][column] - points[maxi(row - 1, 0)][column]
-		var normal: Vector3 = tangent.cross(up).normalized()
-		return normal if is_flipped else -normal
-	for row: int in rows:
-		for column: int in columns:
-			var corners: Array[Vector2i] = [
-				Vector2i(column, row), Vector2i(column, row + 1), Vector2i(column + 1, row + 1),
-				Vector2i(column, row), Vector2i(column + 1, row + 1), Vector2i(column + 1, row)]
-			if not is_flipped:
-				corners.reverse()
-			for corner: Vector2i in corners:
-				tool.set_normal(normal_of.call(corner.x, corner.y))
-				tool.set_uv(uvs[corner.y][corner.x])
-				tool.add_vertex(points[corner.y][corner.x])
-
-
-func _add_box(
-		key: String, center: Vector3, size: Vector3, turn: Basis = Basis.IDENTITY) -> void:
-	var tool: SurfaceTool = _get_tool(key)
-	for axis: int in 3:
-		for direction: float in [1.0, -1.0]:
-			var normal: Vector3 = Vector3.ZERO
-			normal[axis] = direction
-			# Serat kayu (U) mengikuti sisi yang lebih panjang.
-			var first: int = (axis + 1) % 3
-			var second: int = (axis + 2) % 3
-			if size[second] > size[first]:
-				var swap: int = first
-				first = second
-				second = swap
-			var u_axis: Vector3 = Vector3.ZERO
-			var v_axis: Vector3 = Vector3.ZERO
-			u_axis[first] = size[first] * 0.5
-			v_axis[second] = size[second] * 0.5
-			if u_axis.cross(v_axis).dot(normal) > 0.0:
-				v_axis = -v_axis
-			var middle: Vector3 = normal * size[axis] * 0.5
-			for corner: Vector2 in [
-					Vector2(-1, -1), Vector2(1, -1), Vector2(1, 1),
-					Vector2(-1, -1), Vector2(1, 1), Vector2(-1, 1)]:
-				tool.set_normal(turn * normal)
-				tool.set_uv(
-					corner * Vector2(size[first], size[second]) * 0.5 / TEXTURE_UNITS
-					+ Vector2(center.x + center.z, center.y) * 0.37)
-				tool.add_vertex(center + turn * (middle + u_axis * corner.x + v_axis * corner.y))
-
-
-## Balok yang mengikuti garis. `profile` = tebal mendatar dan tinggi.
-func _add_beam_path(key: String, path: PackedVector3Array, profile: Vector2) -> void:
-	for index: int in path.size() - 1:
-		var step: Vector3 = path[index + 1] - path[index]
-		var forward: Vector3 = step.normalized()
-		var sideways: Vector3 = forward.cross(Vector3.UP).normalized()
-		var turn: Basis = Basis(forward, sideways.cross(forward), sideways)
-		_add_box(
-			key, (path[index] + path[index + 1]) * 0.5,
-			Vector3(step.length() + profile.x * 0.25, profile.y, profile.x), turn)
-
-
-func _add_spar(
-		key: String, from: Vector3, to: Vector3, bottom: float, top: float,
-		segments: int = 10) -> void:
-	var cylinder: CylinderMesh = CylinderMesh.new()
-	cylinder.bottom_radius = bottom
-	cylinder.top_radius = top
-	cylinder.height = from.distance_to(to)
-	cylinder.radial_segments = segments
-	cylinder.rings = 1
-	var up: Vector3 = from.direction_to(to)
-	var side: Vector3 = up.cross(Vector3.BACK).normalized()
-	var place: Transform3D = Transform3D(Basis(side, up, side.cross(up)), (from + to) * 0.5)
-	# Tidak memakai `append_from`: mesh berindeks membuang titik yang ditambahkan tanpa indeks.
-	var arrays: Array = cylinder.surface_get_arrays(0)
-	var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
-	var normals: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
-	var uvs: PackedVector2Array = arrays[Mesh.ARRAY_TEX_UV]
-	var indices: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
-	var tool: SurfaceTool = _get_tool(key)
-	for index: int in indices:
-		tool.set_normal(place.basis * normals[index])
-		tool.set_uv(uvs[index])
-		tool.add_vertex(place * points[index])

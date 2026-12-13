@@ -297,6 +297,27 @@ func load_game() -> bool:
 	return true
 
 
+## Mengulang dari simpanan terakhir setelah Game Over. Peta, flag, item, Potch, dan anggota kembali
+## seperti saat disimpan, tetapi level, EXP, dan level senjata yang sudah diraih tetap dibawa, lalu
+## HP dan spell charge dipulihkan penuh. Anggota yang baru bergabung setelah menyimpan ikut hilang;
+## saat direkrut lagi levelnya menyamai rata-rata party. File simpanannya tidak diubah.
+## Mengembalikan `false` tanpa mengubah apa pun jika simpanan tidak ada atau rusak.
+func retry_from_save() -> bool:
+	var earned: Dictionary[String, CharacterState] = _roster.duplicate()
+	if not load_game():
+		return false
+	for character_id: String in _roster:
+		if not earned.has(character_id):
+			continue
+		var state: CharacterState = _roster[character_id]
+		state.level = earned[character_id].level
+		state.experience = earned[character_id].experience
+		state.weapon_level = earned[character_id].weapon_level
+	heal_all_party()
+	EventBus.party_changed.emit(get_party_slots())
+	return true
+
+
 ## Membaca dan memeriksa simpanan. Mengembalikan `{}` jika tidak bisa dipakai.
 func _read_save() -> Dictionary:
 	if not has_save():

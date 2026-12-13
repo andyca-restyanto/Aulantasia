@@ -7,6 +7,8 @@ var encounter_id: String = ""
 ## ID monster per slot musuh (`null` = kosong) untuk pertarungan acak; kosong = memakai
 ## `enemy_slots` di `encounters.json`.
 var enemy_slots: Array = []
+## Level terendah dan tertinggi monster di pertarungan acak; nol = `level_range` tiap monster.
+var enemy_level_range: Vector2i = Vector2i.ZERO
 ## Dialog yang diputar di field setelah menang; `""` jika tidak ada.
 var on_win_dialogue: String = ""
 ## Flag yang menyala setelah menang, selain `victory_flag` milik encounter; `""` jika tidak ada.

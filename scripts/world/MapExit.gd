@@ -2,6 +2,9 @@ class_name MapExit
 extends Area3D
 ## Pintu keluar menuju map lain. Selama `required_flag` belum menyala, pemain hanya
 ## mendapat pemberitahuan kenapa belum bisa lewat.
+##
+## Tujuannya bisa dialihkan tanpa mengubah scene lewat `exit_redirects` di `maps.json`: kuncinya
+## `spawn_id` pintu ini, isinya `scene_path` dan `spawn_id` baru.
 
 @export_file("*.tscn") var target_scene_path: String = ""
 ## Kunci di `spawns` map tujuan (`maps.json`); kosong = `player_spawn`.
@@ -26,6 +29,20 @@ func _on_body_entered(body: Node3D) -> void:
 		if not blocked_notice_key.is_empty():
 			EventBus.field_notice_requested.emit(blocked_notice_key, {})
 	elif required_flag.is_empty() or GameState.get_flag(required_flag):
-		EventBus.scene_change_requested.emit(target_scene_path, spawn_id)
+		_request_exit()
 	elif not locked_notice_key.is_empty():
 		EventBus.field_notice_requested.emit(locked_notice_key, {})
+
+
+func _request_exit() -> void:
+	var map: WorldMap = get_tree().current_scene as WorldMap
+	var map_data: Dictionary = {} if map == null else DataManager.get_entry("maps", map.map_id)
+	if map_data.has("exit_redirects"):
+		var redirects: Dictionary = DataManager.read_dict(map_data, "exit_redirects")
+		if redirects.has(spawn_id):
+			var redirect: Dictionary = DataManager.read_dict(redirects, spawn_id)
+			EventBus.scene_change_requested.emit(
+				DataManager.read_string(redirect, "scene_path", target_scene_path),
+				DataManager.read_optional_string(redirect, "spawn_id"))
+			return
+	EventBus.scene_change_requested.emit(target_scene_path, spawn_id)

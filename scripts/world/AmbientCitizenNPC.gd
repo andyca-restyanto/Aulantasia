@@ -27,6 +27,8 @@ var _is_highlighted: bool = false
 ## Arah hadap saat mengobrol; dipulihkan setelah menoleh ke pemain.
 var _rest_facing: CharacterSprite3D.Facing = CharacterSprite3D.Facing.DOWN
 var _nod_tween: Tween
+## Duduk di kursi: arah hadapnya tetap walau diajak bicara.
+var _is_seated: bool = false
 var _stand_height: float = 0.0
 
 @onready var _body: StaticBody3D = %Body
@@ -37,6 +39,8 @@ func _ready() -> void:
 	_sprite.modulate = _tint
 	_stand_height = _sprite.position.y
 	_rest_facing = facing
+	if _is_seated:
+		_sprite.show_seated(facing)
 	if _is_walking():
 		# Pemain bisa menembus warga yang berjalan, jadi jalannya tidak pernah terhalang.
 		_body.collision_layer = 0
@@ -51,6 +55,7 @@ func setup_citizen(citizen: Dictionary, settings: Dictionary) -> void:
 	_placement_condition = DataManager.read_dict(citizen, "condition")
 	_npc_dialogues = DataManager.read_array(citizen, "barks")
 	_tint = DataManager.read_color(citizen, "tint", Color.WHITE)
+	_is_seated = citizen.has("seated") and DataManager.read_bool(citizen, "seated", false)
 	_bark_seconds = DataManager.read_float(settings, "bark_seconds", 0.0)
 	_pause_range = _read_range(settings, "pause_seconds")
 	_nod_range = _read_range(settings, "nod_seconds")
@@ -87,7 +92,8 @@ func _process(delta: float) -> void:
 
 func interact(player_position: Vector3) -> void:
 	_stop_nod()
-	_face_player(player_position)
+	if not _is_seated:
+		_face_player(player_position)
 	_bark_left = _bark_seconds
 	# Balon "..." digantikan balon ucapannya.
 	_bubble.set_active(false)
@@ -127,7 +133,8 @@ func _walk(delta: float) -> void:
 
 
 func _finish_bark() -> void:
-	_sprite.show_idle(facing if _is_walking() else _rest_facing)
+	if not _is_seated:
+		_sprite.show_idle(facing if _is_walking() else _rest_facing)
 	_bubble.set_active(_is_highlighted)
 
 

@@ -91,6 +91,12 @@ func restore_location(location: Dictionary) -> void:
 	_restore_position.call_deferred(location)
 
 
+## Kembali ke field seperti sebelum pertarungan yang kalah; dipakai GameOverUI bila belum ada
+## simpanan. HP dan spell charge party masih seperti sebelum bertarung (lihat TurnManager).
+func return_after_defeat() -> void:
+	_return_to_field(null, false)
+
+
 func _restore_position(location: Dictionary) -> void:
 	if location.has("position"):
 		_field_position = DataManager.read_vector3(location, "position", Vector3.ZERO)
@@ -194,8 +200,7 @@ func _on_event_bus_dialogue_finished(_dialogue_id: String) -> void:
 		transition.call()
 
 
-## Saat kalah, HP dan spell charge party tetap seperti sebelum bertarung (lihat TurnManager),
-## jadi pemain bisa langsung mencoba lagi dari field.
+## Kalah membuka layar Game Over di arena; menang, kabur, dan kalah latihan kembali ke field.
 func _on_event_bus_battle_finished(is_victory: bool) -> void:
 	# `null` bila BattleArena dijalankan sendirian (F6).
 	if _battle == null:
@@ -203,6 +208,10 @@ func _on_event_bus_battle_finished(is_victory: bool) -> void:
 	await get_tree().create_timer(BATTLE_RESULT_SECONDS).timeout
 	var finished_battle: BattleRequest = _battle
 	_battle = null
+	var arena: BattleArena = get_tree().current_scene as BattleArena
+	if not is_victory and arena != null and arena.is_game_over():
+		EventBus.game_over_requested.emit()
+		return
 	_return_to_field(finished_battle, is_victory)
 
 

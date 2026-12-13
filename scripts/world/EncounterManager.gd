@@ -6,6 +6,9 @@ extends Node
 ##
 ## Map luas bisa memuat beberapa wilayah lewat `zones`; isi tiap entrinya sama dengan
 ## `random_encounters` biasa. Langkah di atas `safe_paths` (jalan setapak) tidak dihitung.
+##
+## `level_range` (`min`, `max`) mengganti rentang level monsternya di wilayah itu, mis. agar hutan
+## makin berbahaya dari area ke area.
 
 const ROW_SIZE: int = GameState.FRONT_ROW_SIZE
 ## Urutan mengisi satu baris: tengah dulu, lalu sisi-sisinya.
@@ -177,7 +180,17 @@ func _on_event_bus_player_moved(world_position: Vector3) -> void:
 	request.encounter_id = DataManager.read_string(_zones[_zone_index], "encounter_id", "")
 	request.enemy_slots = create_formation(
 		DataManager.get_encounter(request.encounter_id), GameState.active_party.size())
+	request.enemy_level_range = _get_level_range(_zones[_zone_index])
 	EventBus.battle_requested.emit(request)
+
+
+## Rentang level wilayah itu, atau nol bila mengikuti `level_range` tiap monster.
+func _get_level_range(zone: Dictionary) -> Vector2i:
+	if not zone.has("level_range"):
+		return Vector2i.ZERO
+	var level_range: Dictionary = DataManager.read_dict(zone, "level_range")
+	var minimum: int = maxi(1, DataManager.read_int(level_range, "min", 1))
+	return Vector2i(minimum, maxi(minimum, DataManager.read_int(level_range, "max", minimum)))
 
 
 ## Jalan setapak: garis patah selebar `width` dari titik-titik `[x, z]`.

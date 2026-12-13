@@ -25,7 +25,11 @@ extends Node3D
 @export var dof_near_margin: float = 2.5
 @export var dof_near_transition: float = 3.5
 ## Objek yang lebih jauh dari (distance + margin) mulai blur.
-@export var dof_far_margin: float = 3.0
+@export var dof_far_margin: float = 3.0:
+	set(value):
+		dof_far_margin = value
+		if is_node_ready():
+			_apply_depth_of_field()
 @export var dof_far_transition: float = 7.0
 @export_range(0.0, 1.0, 0.01) var dof_blur_amount: float = 0.12
 

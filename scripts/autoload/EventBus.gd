@@ -142,6 +142,10 @@ signal battle_unit_changed(unit: BattleUnit)
 @warning_ignore("unused_signal")
 signal battle_finished(is_victory: bool)
 
+## Dipancarkan SceneFlow setelah pesan kalah selesai tampil; GameOverUI membuka layarnya.
+@warning_ignore("unused_signal")
+signal game_over_requested()
+
 ## Dipancarkan saat jumlah sebuah item di inventori berubah.
 @warning_ignore("unused_signal")
 signal item_count_changed(item_id: String, count: int)

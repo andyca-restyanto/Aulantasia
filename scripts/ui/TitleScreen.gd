@@ -2,7 +2,7 @@ class_name TitleScreen
 extends Control
 ## Layar judul, scene pertama game: New Game, Load Game, Settings, dan keluar.
 ##
-## Ini satu-satunya tempat memuat simpanan. Ringkasannya dari `GameState.get_save_summary()`.
+## Selain layar Game Over (GameOverUI), ini satu-satunya tempat memuat simpanan. Ringkasannya dari `GameState.get_save_summary()`.
 
 @export_file("*.tscn") var new_game_scene_path: String = ""
 
@@ -30,9 +30,12 @@ func _ready() -> void:
 	_settings_button.pressed.connect(_on_settings_button_pressed)
 	_quit_button.pressed.connect(_on_quit_button_pressed)
 	_control_settings.closed.connect(_on_control_settings_closed)
+	# Di browser keluar hanya mematikan kanvasnya; pemain cukup menutup tab.
+	_quit_button.visible = not OS.has_feature("web")
 	# Dari tombol teratas, atas berputar ke tombol terbawah, dan sebaliknya.
-	_new_game_button.focus_neighbor_top = _new_game_button.get_path_to(_quit_button)
-	_quit_button.focus_neighbor_bottom = _quit_button.get_path_to(_new_game_button)
+	var last_button: Button = _quit_button if _quit_button.visible else _settings_button
+	_new_game_button.focus_neighbor_top = _new_game_button.get_path_to(last_button)
+	last_button.focus_neighbor_bottom = last_button.get_path_to(_new_game_button)
 
 	AudioManager.play_bgm(DataManager.read_string(
 		DataManager.get_entry("audio", "settings"), "title_bgm", ""))

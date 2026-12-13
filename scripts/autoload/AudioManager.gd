@@ -3,7 +3,8 @@ extends Node
 ##
 ## Lagu tiap peta diambil dari `bgm` di `maps.json`, lagu pertarungan dari `bgm` di
 ## `encounters.json` (opsional) atau `battle_bgm` di `audio.json`. Daftar file dan volumenya
-## ada di `tracks` pada `audio.json`.
+## ada di `tracks` pada `audio.json`. Lagu peta bisa berganti menurut cerita lewat `variants`
+## (`track` + `condition`, yang pertama terpenuhi dipakai), juga saat pemain sedang di peta itu.
 ##
 ## Volume pilihan pemain (`volumes` di `audio.json`, kuncinya nama bus) disimpan di `CONFIG_PATH`
 ## dan diatur lewat ControlSettingsUI.
@@ -16,6 +17,9 @@ const EXTENSIONS: Array[String] = ["ogg", "mp3", "wav"]
 
 ## Lagu yang sedang diputar atau sedang masuk; `""` = hening.
 var current_track: String = ""
+
+## Lagu peta yang sedang ditempati sebelum `variants` diperiksa; `""` di luar peta.
+var _map_track: String = ""
 
 ## Dua pemutar bergantian: satu untuk lagu sekarang, satu untuk lagu yang memudar.
 var _active_player: AudioStreamPlayer
@@ -33,12 +37,15 @@ func _ready() -> void:
 	_fading_player = _create_player()
 	_load_volumes()
 	EventBus.map_entered.connect(_on_event_bus_map_entered)
+	EventBus.flag_changed.connect(_on_event_bus_flag_changed)
 	EventBus.battle_started.connect(_on_event_bus_battle_started)
 	EventBus.chapter_ended.connect(_on_event_bus_chapter_ended)
+	EventBus.game_over_requested.connect(stop_bgm)
 
 
 ## Crossfade ke `track_id` (`""` = hening). Tidak berpengaruh bila lagu itu sudah diputar.
 func play_bgm(track_id: String, from_seconds: float = 0.0) -> void:
+	_map_track = ""
 	if track_id == current_track:
 		return
 	var fade_seconds: float = _get_fade_seconds(track_id)
@@ -179,6 +186,17 @@ func _get_track(track_id: String) -> Dictionary:
 	return DataManager.read_dict(DataManager.get_entry("audio", "tracks"), track_id)
 
 
+## Lagu pengganti pertama yang syaratnya terpenuhi, atau `track_id` sendiri.
+func _get_variant(track_id: String) -> String:
+	if track_id.is_empty() or not _get_track(track_id).has("variants"):
+		return track_id
+	for variant: Variant in DataManager.read_array(_get_track(track_id), "variants"):
+		if variant is Dictionary and GameState.is_condition_met(
+				DataManager.read_dict(variant, "condition")):
+			return DataManager.read_string(variant, "track", track_id)
+	return track_id
+
+
 func _get_volume_linear(track_id: String) -> float:
 	return db_to_linear(DataManager.read_float(_get_track(track_id), "volume_db", 0.0))
 
@@ -193,10 +211,20 @@ func _get_fade_seconds(track_id: String) -> float:
 
 
 func _on_event_bus_map_entered(map_id: String, _display_name: String) -> void:
-	var track_id: String = DataManager.read_optional_string(
+	var map_track: String = DataManager.read_optional_string(
 		DataManager.get_entry("maps", map_id), "bgm")
+	var track_id: String = _get_variant(map_track)
 	play_bgm(track_id, _resume_seconds if track_id == _resume_track else 0.0)
+	_map_track = map_track
 	_resume_track = ""
+
+
+func _on_event_bus_flag_changed(_flag_name: String, _value: bool) -> void:
+	if _map_track.is_empty():
+		return
+	var map_track: String = _map_track
+	play_bgm(_get_variant(map_track))
+	_map_track = map_track
 
 
 func _on_event_bus_battle_started(encounter_id: String) -> void:

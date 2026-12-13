@@ -1,71 +1,152 @@
 [gd_scene format=3]
 
-[ext_resource type="Material" path="res://assets/textures/mat_black_hull.tres" id="1_mat_black_hull"]
-[ext_resource type="Material" path="res://assets/textures/mat_cloth_purple.tres" id="2_mat_cloth_purple"]
-[ext_resource type="Material" path="res://assets/textures/mat_iron.tres" id="3_mat_iron"]
+[ext_resource type="Texture2D" path="res://assets/textures/tex_planks.png" id="planks"]
+[ext_resource type="Texture2D" path="res://assets/textures/tex_planks_n.png" id="planks_n"]
+[ext_resource type="Texture2D" path="res://assets/textures/tex_cloth_cream.png" id="cloth"]
+[ext_resource type="Shader" path="res://assets/textures/sail.gdshader" id="sail_shader"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/warship_belly.res" id="mesh_belly"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/warship_hull.res" id="mesh_hull"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/warship_deck.res" id="mesh_deck"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/warship_plank.res" id="mesh_plank"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/warship_iron.res" id="mesh_iron"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/warship_accent.res" id="mesh_accent"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/warship_dark.res" id="mesh_dark"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/warship_window.res" id="mesh_window"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/warship_glow.res" id="mesh_glow"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/warship_rope.res" id="mesh_rope"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/warship_sail.res" id="mesh_sail"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/warship_emblem.res" id="mesh_emblem"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_1"]
-material = ExtResource("1_mat_black_hull")
-size = Vector3(12, 1.8, 3.6)
+[sub_resource type="StandardMaterial3D" id="belly"]
+albedo_color = Color(0.62, 0.1, 0.09, 1)
+albedo_texture = ExtResource("planks")
+normal_enabled = true
+normal_texture = ExtResource("planks_n")
+texture_filter = 2
+metallic = 0.25
+roughness = 0.6
 
-[sub_resource type="BoxMesh" id="BoxMesh_2"]
-material = ExtResource("1_mat_black_hull")
-size = Vector3(3, 2.2, 2.8)
+[sub_resource type="StandardMaterial3D" id="hull"]
+albedo_color = Color(0.4, 0.3, 0.34, 1)
+albedo_texture = ExtResource("planks")
+normal_enabled = true
+normal_texture = ExtResource("planks_n")
+texture_filter = 2
+metallic = 0.45
+roughness = 0.55
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_3"]
-material = ExtResource("1_mat_black_hull")
-top_radius = 0.14
-bottom_radius = 0.2
-height = 7
-radial_segments = 12
+[sub_resource type="StandardMaterial3D" id="deck"]
+albedo_color = Color(0.4, 0.32, 0.32, 1)
+albedo_texture = ExtResource("planks")
+normal_enabled = true
+normal_texture = ExtResource("planks_n")
+texture_filter = 2
+roughness = 0.95
 
-[sub_resource type="BoxMesh" id="BoxMesh_4"]
-material = ExtResource("2_mat_cloth_purple")
-size = Vector3(2.2, 3, 0.06)
+[sub_resource type="StandardMaterial3D" id="plank"]
+albedo_color = Color(0.85, 0.66, 0.5, 1)
+albedo_texture = ExtResource("planks")
+normal_enabled = true
+normal_texture = ExtResource("planks_n")
+texture_filter = 2
+roughness = 0.95
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_5"]
-material = ExtResource("3_mat_iron")
-top_radius = 0.28
-bottom_radius = 0.34
-height = 1.8
-radial_segments = 12
+[sub_resource type="StandardMaterial3D" id="iron"]
+albedo_color = Color(0.3, 0.29, 0.33, 1)
+metallic = 0.6
+roughness = 0.5
 
-[sub_resource type="SphereMesh" id="SphereMesh_6"]
-material = ExtResource("2_mat_cloth_purple")
-radius = 0.22
-height = 0.44
-radial_segments = 10
-rings = 5
+[sub_resource type="StandardMaterial3D" id="accent"]
+albedo_color = Color(0.6, 0.09, 0.09, 1)
+metallic = 0.2
+roughness = 0.6
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_7"]
-size = Vector3(12, 3, 3.6)
+[sub_resource type="StandardMaterial3D" id="dark"]
+albedo_color = Color(0.02, 0.02, 0.025, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="window"]
+albedo_color = Color(0.16, 0.03, 0.03, 1)
+roughness = 0.4
+emission_enabled = true
+emission = Color(0.5, 0.05, 0.04, 1)
+emission_energy_multiplier = 0.5
+
+[sub_resource type="StandardMaterial3D" id="glow"]
+albedo_color = Color(0.7, 0.4, 1, 1)
+emission_enabled = true
+emission = Color(0.62, 0.3, 1, 1)
+emission_energy_multiplier = 3.0
+
+[sub_resource type="StandardMaterial3D" id="rope"]
+albedo_color = Color(0.16, 0.14, 0.16, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="emblem"]
+albedo_color = Color(0.72, 0.08, 0.08, 1)
+cull_mode = 2
+roughness = 0.9
+
+[sub_resource type="ShaderMaterial" id="sail"]
+shader = ExtResource("sail_shader")
+shader_parameter/cloth_texture = ExtResource("cloth")
+shader_parameter/tint = Color(0.2, 0.17, 0.2, 1)
+shader_parameter/panels = 7.0
+shader_parameter/flutter = 0.03
+
+[sub_resource type="BoxShape3D" id="body"]
+size = Vector3(16.4, 4, 5.2)
 
 [node name="BlackShip" type="StaticBody3D"]
 
+[node name="Belly" type="MeshInstance3D" parent="."]
+material_override = SubResource("belly")
+mesh = ExtResource("mesh_belly")
+
 [node name="Hull" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
-mesh = SubResource("BoxMesh_1")
+material_override = SubResource("hull")
+mesh = ExtResource("mesh_hull")
 
-[node name="Cabin" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 2.2, 0)
-mesh = SubResource("BoxMesh_2")
+[node name="Deck" type="MeshInstance3D" parent="."]
+material_override = SubResource("deck")
+mesh = ExtResource("mesh_deck")
 
-[node name="MastA" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
-mesh = SubResource("CylinderMesh_3")
+[node name="Plank" type="MeshInstance3D" parent="."]
+material_override = SubResource("plank")
+mesh = ExtResource("mesh_plank")
 
-[node name="Banner" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.6, 0.25)
-mesh = SubResource("BoxMesh_4")
+[node name="Iron" type="MeshInstance3D" parent="."]
+material_override = SubResource("iron")
+mesh = ExtResource("mesh_iron")
 
-[node name="Cannon" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 3.5, 1.7, 1.2)
-mesh = SubResource("CylinderMesh_5")
+[node name="Accent" type="MeshInstance3D" parent="."]
+material_override = SubResource("accent")
+mesh = ExtResource("mesh_accent")
 
-[node name="CannonGlow" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 1.7, 2.1)
-mesh = SubResource("SphereMesh_6")
+[node name="Dark" type="MeshInstance3D" parent="."]
+material_override = SubResource("dark")
+mesh = ExtResource("mesh_dark")
+
+[node name="Window" type="MeshInstance3D" parent="."]
+material_override = SubResource("window")
+mesh = ExtResource("mesh_window")
+
+[node name="Glow" type="MeshInstance3D" parent="."]
+material_override = SubResource("glow")
+mesh = ExtResource("mesh_glow")
+
+[node name="Rope" type="MeshInstance3D" parent="."]
+material_override = SubResource("rope")
+mesh = ExtResource("mesh_rope")
+
+[node name="Sail" type="MeshInstance3D" parent="."]
+material_override = SubResource("sail")
+mesh = ExtResource("mesh_sail")
+
+[node name="Emblem" type="MeshInstance3D" parent="."]
+material_override = SubResource("emblem")
+mesh = ExtResource("mesh_emblem")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
-shape = SubResource("BoxShape3D_7")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("body")

@@ -1,0 +1,96 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/textures/mat_wood.tres" id="wood"]
+[ext_resource type="Material" path="res://assets/textures/mat_iron.tres" id="iron"]
+[ext_resource type="Material" path="res://assets/textures/mat_cloth_cream.tres" id="foam"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_1"]
+material = ExtResource("wood")
+top_radius = 0.075
+bottom_radius = 0.085
+height = 0.17
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2"]
+material = ExtResource("iron")
+top_radius = 0.09
+bottom_radius = 0.09
+height = 0.025
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3"]
+material = ExtResource("foam")
+top_radius = 0.066
+bottom_radius = 0.06
+height = 0.03
+radial_segments = 12
+
+[sub_resource type="BoxMesh" id="BoxMesh_4"]
+material = ExtResource("wood")
+size = Vector3(0.05, 0.1, 0.03)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_5"]
+material = ExtResource("wood")
+top_radius = 0.075
+bottom_radius = 0.085
+height = 0.17
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_6"]
+material = ExtResource("iron")
+top_radius = 0.09
+bottom_radius = 0.09
+height = 0.025
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_7"]
+material = ExtResource("foam")
+top_radius = 0.066
+bottom_radius = 0.06
+height = 0.03
+radial_segments = 12
+
+[sub_resource type="BoxMesh" id="BoxMesh_8"]
+material = ExtResource("wood")
+size = Vector3(0.05, 0.1, 0.03)
+
+[sub_resource type="BoxShape3D" id="body"]
+size = Vector3(0.1, 0.1, 0.1)
+
+[node name="MugPair" type="StaticBody3D"]
+
+[node name="MugA" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16, 0.085, 0.04)
+mesh = SubResource("CylinderMesh_1")
+
+[node name="MugABand" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16, 0.06, 0.04)
+mesh = SubResource("CylinderMesh_2")
+
+[node name="MugAFoam" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16, 0.18, 0.04)
+mesh = SubResource("CylinderMesh_3")
+
+[node name="MugAHandle" type="MeshInstance3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -0.27, 0.09, 0.04)
+mesh = SubResource("BoxMesh_4")
+
+[node name="MugB" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16, 0.085, -0.05)
+mesh = SubResource("CylinderMesh_5")
+
+[node name="MugBBand" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16, 0.06, -0.05)
+mesh = SubResource("CylinderMesh_6")
+
+[node name="MugBFoam" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16, 0.18, -0.05)
+mesh = SubResource("CylinderMesh_7")
+
+[node name="MugBHandle" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.27, 0.09, -0.05)
+mesh = SubResource("BoxMesh_8")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+shape = SubResource("body")
