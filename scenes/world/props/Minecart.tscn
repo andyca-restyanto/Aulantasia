@@ -1,0 +1,124 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/textures/mat_planks.tres" id="planks"]
+[ext_resource type="Material" path="res://assets/textures/mat_iron.tres" id="iron"]
+[ext_resource type="Material" path="res://assets/textures/mat_rock.tres" id="rock"]
+[ext_resource type="Material" path="res://assets/textures/mat_crystal.tres" id="crystal"]
+
+[sub_resource type="BoxMesh" id="side"]
+material = ExtResource("planks")
+size = Vector3(0.07, 0.6, 1.4)
+
+[sub_resource type="BoxMesh" id="end"]
+material = ExtResource("planks")
+size = Vector3(0.86, 0.6, 0.07)
+
+[sub_resource type="BoxMesh" id="floor"]
+material = ExtResource("iron")
+size = Vector3(0.8, 0.12, 1.26)
+
+[sub_resource type="BoxMesh" id="rim_side"]
+material = ExtResource("iron")
+size = Vector3(0.1, 0.07, 1.5)
+
+[sub_resource type="BoxMesh" id="rim_end"]
+material = ExtResource("iron")
+size = Vector3(0.82, 0.06, 0.1)
+
+[sub_resource type="CylinderMesh" id="wheel"]
+material = ExtResource("iron")
+top_radius = 0.17
+bottom_radius = 0.17
+height = 0.08
+radial_segments = 12
+
+[sub_resource type="SphereMesh" id="ore"]
+material = ExtResource("rock")
+radius = 0.36
+height = 0.5
+radial_segments = 10
+rings = 5
+
+[sub_resource type="CylinderMesh" id="shard"]
+material = ExtResource("crystal")
+top_radius = 0.0
+bottom_radius = 0.09
+height = 0.42
+radial_segments = 6
+
+[sub_resource type="BoxShape3D" id="shape"]
+size = Vector3(1, 1.1, 1.5)
+
+[node name="Minecart" type="StaticBody3D"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+shape = SubResource("shape")
+
+[node name="Floor" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.38, 0)
+mesh = SubResource("floor")
+
+[node name="SideLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.465, 0.72, 0)
+mesh = SubResource("side")
+
+[node name="SideRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.465, 0.72, 0)
+mesh = SubResource("side")
+
+[node name="EndFront" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.715, 0.64)
+mesh = SubResource("end")
+
+[node name="EndBack" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.715, -0.64)
+mesh = SubResource("end")
+
+[node name="RimLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.47, 1.04, 0)
+mesh = SubResource("rim_side")
+
+[node name="RimRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.47, 1.04, 0)
+mesh = SubResource("rim_side")
+
+[node name="RimFront" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.04, 0.69)
+mesh = SubResource("rim_end")
+
+[node name="RimBack" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.04, -0.69)
+mesh = SubResource("rim_end")
+
+[node name="Wheel1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -0.42, 0.2, 0.42)
+mesh = SubResource("wheel")
+
+[node name="Wheel2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0.42, 0.2, 0.42)
+mesh = SubResource("wheel")
+
+[node name="Wheel3" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -0.42, 0.2, -0.42)
+mesh = SubResource("wheel")
+
+[node name="Wheel4" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0.42, 0.2, -0.42)
+mesh = SubResource("wheel")
+
+[node name="OreA" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14, 0.9, 0.28)
+mesh = SubResource("ore")
+
+[node name="OreB" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.92, -0.22)
+mesh = SubResource("ore")
+
+[node name="ShardA" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.94, 0.34, 0, -0.34, 0.94, 0, 0, 0, 1, 0.14, 1.16, 0.2)
+mesh = SubResource("shard")
+
+[node name="ShardB" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.88, -0.47, 0, 0.47, 0.88, 0, 0, 0, 1, -0.16, 1.14, -0.14)
+mesh = SubResource("shard")

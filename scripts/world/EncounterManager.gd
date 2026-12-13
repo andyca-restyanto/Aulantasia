@@ -4,6 +4,10 @@ extends Node
 ## `maps.json`; zona dan jumlah monsternya dari `encounters.json`; monsternya sendiri dari
 ## `monsters.json` (`zone`, dengan peluang sebanding `encounter_weight`).
 ##
+## Sebagai ganti `zone`, encounter bisa punya `groups`: tiap pertarungan memilih satu kelompok
+## menurut `weight`, lalu semua musuhnya dari `monsters` kelompok itu (ID monster dan bobotnya),
+## mis. kawanan monster gua atau regu pengintai Zepharion.
+##
 ## Map luas bisa memuat beberapa wilayah lewat `zones`; isi tiap entrinya sama dengan
 ## `random_encounters` biasa. Langkah di atas `safe_paths` (jalan setapak) tidak dihitung.
 ##
@@ -37,11 +41,12 @@ static func create_formation(encounter: Dictionary, party_size: int) -> Array:
 		DataManager.read_int(encounter, "maximum_monsters", minimum),
 		party_size + DataManager.read_int(encounter, "maximum_over_party", 0))
 	var count: int = randi_range(minimum, maxi(minimum, maximum))
-	var pool: Array[String] = _get_zone_monsters(DataManager.read_string(encounter, "zone", ""))
+	var weights: Dictionary[String, float] = _get_monster_weights(encounter)
+	var pool: Array[String] = weights.keys()
 	var monster_ids: Array[String] = []
 	var short_range_count: int = 0
 	while monster_ids.size() < count and not pool.is_empty():
-		var monster_id: String = _pick_weighted(pool)
+		var monster_id: String = _pick_weighted(pool, weights)
 		monster_ids.append(monster_id)
 		if _get_weapon_range(monster_id) == "S":
 			short_range_count += 1
@@ -50,6 +55,27 @@ static func create_formation(encounter: Dictionary, party_size: int) -> Array:
 				pool = pool.filter(
 					func(id: String) -> bool: return _get_weapon_range(id) != "S")
 	return _arrange(monster_ids)
+
+
+## Monster yang bisa muncul di `encounter` beserta bobot peluangnya.
+static func _get_monster_weights(encounter: Dictionary) -> Dictionary[String, float]:
+	var weights: Dictionary[String, float] = {}
+	if not encounter.has("groups"):
+		for monster_id: String in _get_zone_monsters(
+				DataManager.read_string(encounter, "zone", "")):
+			weights[monster_id] = _get_weight(monster_id)
+		return weights
+	var groups: Array = DataManager.read_array(encounter, "groups")
+	var group_weights: PackedFloat32Array = []
+	for group: Dictionary in groups:
+		group_weights.append(DataManager.read_float(group, "weight", 1.0))
+	var index: int = RandomNumberGenerator.new().rand_weighted(group_weights)
+	if index == -1:
+		return weights
+	var monsters: Dictionary = DataManager.read_dict(groups[index], "monsters")
+	for monster_id: String in monsters:
+		weights[monster_id] = DataManager.read_float(monsters, monster_id, 0.0)
+	return weights
 
 
 static func _get_zone_monsters(zone: String) -> Array[String]:
@@ -61,17 +87,16 @@ static func _get_zone_monsters(zone: String) -> Array[String]:
 			and _get_weight(monster_id) > 0.0))
 
 
-static func _pick_weighted(monster_ids: Array[String]) -> String:
-	var weights: Array[float] = []
+static func _pick_weighted(
+		monster_ids: Array[String], weights: Dictionary[String, float]) -> String:
 	var total: float = 0.0
 	for monster_id: String in monster_ids:
-		weights.append(_get_weight(monster_id))
-		total += weights.back()
+		total += weights[monster_id]
 	var roll: float = randf() * total
-	for index: int in monster_ids.size():
-		roll -= weights[index]
+	for monster_id: String in monster_ids:
+		roll -= weights[monster_id]
 		if roll < 0.0:
-			return monster_ids[index]
+			return monster_id
 	return monster_ids.back()
 
 

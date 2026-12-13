@@ -2,13 +2,16 @@ class_name InnUI
 extends CanvasLayer
 ## Layar penginapan: konfirmasi menginap, transisi tidur, dan konfirmasi simpan.
 ##
-## Simpan diminta lewat `EventBus.save_requested`, baik dari GuestLedger maupun setelah
-## menginap. Permainan dijeda selama layar ini terbuka. Teks dari `inn` di `menu_text.json`.
+## Simpan diminta lewat `EventBus.save_requested`, baik dari GuestLedger, setelah menginap,
+## maupun dari titik simpan di dungeon. Permainan dijeda selama layar ini terbuka.
+## Teks dari `inn` di `menu_text.json`.
 
 signal _answered(is_confirmed: bool)
 
 @export var fade_seconds: float = 0.8
 @export var sleep_seconds: float = 1.6
+## Kunci judul layar simpan di `inn` pada `menu_text.json`.
+@export var save_title_key: String = "ledger"
 
 @onready var _panel: Control = %Panel
 @onready var _title_label: Label = %TitleLabel
@@ -108,7 +111,7 @@ func _get_text(key: String) -> String:
 func _on_event_bus_save_requested() -> void:
 	if get_tree().paused:
 		return
-	_title_label.text = _get_text("ledger")
+	_title_label.text = _get_text(save_title_key)
 	_message_label.text = _get_text("ask_overwrite" if GameState.has_save() else "ask_save")
 	_potch_label.hide()
 	if not await _ask("save", "skip"):

@@ -1,0 +1,178 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/FieldBase.tscn" id="base"]
+[ext_resource type="Script" path="res://scripts/world/HD2DWorldEnvironment.gd" id="env"]
+[ext_resource type="PackedScene" path="res://assets/meshes/sea_cavern_5.scn" id="rock"]
+[ext_resource type="PackedScene" path="res://scenes/world/DoorPortal3D.tscn" id="door"]
+[ext_resource type="PackedScene" path="res://scenes/world/RandomLootChest.tscn" id="chest"]
+[ext_resource type="Script" path="res://scripts/world/EncounterManager.gd" id="encounter"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Crystal.tscn" id="crystal"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Lamp.tscn" id="lamp"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Minecart.tscn" id="cart"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Crate.tscn" id="crate"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Barrel.tscn" id="barrel"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/LightShaft.tscn" id="shafts"]
+[ext_resource type="PackedScene" path="res://scenes/world/NPC.tscn" id="npc"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/RestorationSpring.tscn" id="spring"]
+[ext_resource type="PackedScene" path="res://scenes/ui/InnUI.tscn" id="innui"]
+
+[sub_resource type="BoxShape3D" id="ground"]
+size = Vector3(110, 1, 110)
+
+[sub_resource type="BoxShape3D" id="trail"]
+size = Vector3(2.2, 1, 1.8)
+
+[sub_resource type="SphereShape3D" id="spring_reach"]
+radius = 2.0
+
+[node name="SeaCavernArea5" instance=ExtResource("base")]
+map_id = "sea_cavern_area_5"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+script = ExtResource("env")
+background_color = Color(0.09, 0.085, 0.1, 1)
+ambient_color = Color(0.66, 0.64, 0.66, 1)
+ambient_energy = 0.5
+fog_color = Color(0.74, 0.68, 0.6, 1)
+fog_density = 0.024
+glow_intensity = 0.8
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866, 0.4531, -0.2113, 0, 0.4226, 0.9063, 0.5, -0.7849, 0.366, 0, 12, 0)
+light_color = Color(1, 0.88, 0.72, 1)
+light_energy = 0.62
+shadow_enabled = true
+shadow_blur = 1.5
+directional_shadow_mode = 2
+directional_shadow_max_distance = 60.0
+
+[node name="Ground" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("ground")
+
+[node name="Cavern" parent="." instance=ExtResource("rock")]
+
+[node name="Props" type="Node3D" parent="."]
+
+[node name="Actors" type="Node3D" parent="."]
+
+[node name="Minecart1" parent="Props" instance=ExtResource("cart")]
+transform = Transform3D(0.8776, 0, 0.4794, 0, 1, 0, -0.4794, 0, 0.8776, -9.3, 0, -1.2)
+
+[node name="Crate1" parent="Props" instance=ExtResource("crate")]
+transform = Transform3D(0.9211, 0, 0.3894, 0, 1, 0, -0.3894, 0, 0.9211, -9.5, 0, 4.6)
+
+[node name="Crate2" parent="Props" instance=ExtResource("crate")]
+transform = Transform3D(0.6967, 0, 0.7174, 0, 1, 0, -0.7174, 0, 0.6967, 10.5, 0, 12.4)
+
+[node name="Barrel1" parent="Props" instance=ExtResource("barrel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.6, 0, 11.4)
+
+[node name="LightShaft1" parent="Props" instance=ExtResource("shafts")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0, -18.5)
+
+[node name="LightShaft2" parent="Props" instance=ExtResource("shafts")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 0, -15.6)
+
+[node name="LightShaft3" parent="Props" instance=ExtResource("shafts")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 0, -12)
+
+[node name="Lamp1" parent="Props" instance=ExtResource("lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 18.2)
+
+[node name="Lamp2" parent="Props" instance=ExtResource("lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 0, 11.6)
+
+[node name="Lamp3" parent="Props" instance=ExtResource("lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0, 5.6)
+
+[node name="Lamp4" parent="Props" instance=ExtResource("lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, 0, -0.1)
+
+[node name="Lamp5" parent="Props" instance=ExtResource("lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 0, -9.6)
+
+[node name="Lamp6" parent="Props" instance=ExtResource("lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.8, 0, -15.4)
+
+[node name="Crystal1" parent="Props" instance=ExtResource("crystal")]
+transform = Transform3D(0.3706, 0, -1.0378, 0, 1.102, 0, 1.0378, 0, 0.3706, 10.9, 0, -7.3)
+
+[node name="Crystal2" parent="Props" instance=ExtResource("crystal")]
+transform = Transform3D(-1.2658, 0, -0.1202, 0, 1.2715, 0, 0.1202, 0, -1.2658, 4, 0.8, 12.2)
+
+[node name="Crystal3" parent="Props" instance=ExtResource("crystal")]
+transform = Transform3D(1.2545, 0, 0.4419, 0, 1.33, 0, -0.4419, 0, 1.2545, -11.2, 2.4, 4)
+
+[node name="Crystal4" parent="Props" instance=ExtResource("crystal")]
+transform = Transform3D(-0.9451, 0, 0.6143, 0, 1.1272, 0, -0.6143, 0, -0.9451, 16.5, 1.1749, 5.2)
+
+[node name="Crystal5" parent="Props" instance=ExtResource("crystal")]
+transform = Transform3D(1.6205, 0, 0.5123, 0, 1.6995, 0, -0.5123, 0, 1.6205, -3, 0.643, -4.6)
+
+[node name="Crystal6" parent="Props" instance=ExtResource("crystal")]
+transform = Transform3D(-0.7164, 0, -1.013, 0, 1.2407, 0, 1.013, 0, -0.7164, 6.2, 2.6, -2.6)
+
+[node name="Crystal7" parent="Props" instance=ExtResource("crystal")]
+transform = Transform3D(-1.5448, 0, 0.6717, 0, 1.6845, 0, -0.6717, 0, -1.5448, -5.2, 1.25, -11.6)
+
+[node name="PlayerLight" type="OmniLight3D" parent="Player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 2)
+light_color = Color(0.95, 0.92, 0.86, 1)
+light_energy = 1.2
+omni_range = 6.0
+light_specular = 0.0
+
+[node name="Daylight" type="OmniLight3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 2.2, -20.4)
+light_color = Color(1, 0.86, 0.62, 1)
+light_energy = 5.0
+light_volumetric_fog_energy = 2.5
+omni_range = 9.0
+
+[node name="SouthDoor" parent="Actors" instance=ExtResource("door")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 20.4)
+target_scene_path = "res://scenes/world/SeaCavernArea4.tscn"
+spawn_id = "from_north"
+prompt_key = "tunnel_back"
+
+[node name="CollisionShape3D" parent="Actors/SouthDoor" index="0"]
+shape = SubResource("trail")
+
+[node name="Step" parent="Actors/SouthDoor" index="1"]
+visible = false
+
+[node name="BrindleDoor" parent="Actors" instance=ExtResource("door")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -20.4)
+target_scene_path = "res://scenes/world/BrindleMineTown.tscn"
+spawn_id = "from_sea_cavern"
+prompt_key = "tunnel_exit"
+
+[node name="CollisionShape3D" parent="Actors/BrindleDoor" index="0"]
+shape = SubResource("trail")
+
+[node name="Step" parent="Actors/BrindleDoor" index="1"]
+visible = false
+
+[node name="TreasureChest3D" parent="Actors" instance=ExtResource("chest")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.8, 0, 4.35)
+chest_id = "sea_cavern_area_5"
+loot_table_id = "sea_cavern_area_5"
+
+[node name="RestorationSpring" parent="Actors" instance=ExtResource("npc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.7, 0, -9.4)
+dialogue_ids = Array[String](["field_sea_cavern_spring"])
+prompt_key = "spring"
+
+[node name="CollisionShape3D" parent="Actors/RestorationSpring" index="0"]
+shape = SubResource("spring_reach")
+
+[node name="Spring" parent="Actors/RestorationSpring" instance=ExtResource("spring")]
+
+[node name="EncounterManager" type="Node" parent="."]
+script = ExtResource("encounter")
+
+[node name="InnUI" parent="." instance=ExtResource("innui")]
+save_title_key = "save_point"

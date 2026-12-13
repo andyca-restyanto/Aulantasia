@@ -1,6 +1,9 @@
 class_name RandomLootChest
 extends Interactable
-## Peti di dalam rumah yang belum tentu ada. Peluang muncul dan isinya dari `loot.json`.
+## Peti harta. Peluang muncul dan isinya dari `loot.json`; peti di dalam rumah belum tentu ada.
+##
+## Satu baris `rewards` berisi `item_id` (satu barang), atau `items` (daftar `item_id` dan
+## `amount`) dan/atau `potch` yang semuanya didapat sekaligus.
 ##
 ## Undiannya memakai `GameState.loot_seed` dan `chest_id`, jadi dalam satu simpanan hasilnya
 ## selalu sama: keluar-masuk rumah atau memuat ulang tidak mengundi lagi.
@@ -38,16 +41,46 @@ func interact(_player_position: Vector3) -> void:
 	GameState.set_flag(OPENED_FLAG % chest_id)
 	create_tween().tween_property(
 		_lid, "rotation:x", LID_OPEN_ANGLE, LID_OPEN_SECONDS).set_trans(Tween.TRANS_BACK)
+	var items: Dictionary[String, int] = _get_items()
+	for item_id: String in items:
+		GameState.add_item(item_id, items[item_id])
 	if _potch > 0:
 		GameState.add_potch(_potch)
-		EventBus.field_notice_requested.emit("potch_obtained", {"amount": _potch})
-		return
-	var item_id: String = DataManager.read_string(_reward, "item_id", "")
-	GameState.add_item(item_id)
-	if GameState.is_key_item(item_id):
-		return
-	EventBus.field_notice_requested.emit("item_obtained", {
-		"name": DataManager.read_string(DataManager.get_item(item_id), "name", item_id)})
+	_announce(items)
+
+
+## Barang di dalam peti beserta jumlahnya.
+func _get_items() -> Dictionary[String, int]:
+	var items: Dictionary[String, int] = {}
+	if _reward.has("item_id"):
+		items[DataManager.read_string(_reward, "item_id", "")] = 1
+	if _reward.has("items"):
+		for entry: Dictionary in DataManager.read_array(_reward, "items"):
+			items[DataManager.read_string(entry, "item_id", "")] = DataManager.read_int(
+				entry, "amount", 1)
+	return items
+
+
+## Semua isi peti dalam satu pemberitahuan. Key Item punya popup sendiri (KeyItemPopup).
+func _announce(items: Dictionary[String, int]) -> void:
+	var names: Array[String] = []
+	for item_id: String in items:
+		if GameState.is_key_item(item_id):
+			continue
+		var item_name: String = DataManager.read_string(
+			DataManager.get_item(item_id), "name", item_id)
+		if items[item_id] > 1:
+			item_name = _get_notice("loot_item").format(
+				{"name": item_name, "amount": items[item_id]})
+		names.append(item_name)
+	if _potch > 0:
+		names.append(_get_notice("loot_potch").format({"amount": _potch}))
+	if not names.is_empty():
+		EventBus.field_notice_requested.emit("loot_obtained", {"list": ", ".join(names)})
+
+
+func _get_notice(key: String) -> String:
+	return DataManager.read_string(DataManager.get_entry("field_text", "notices"), key, "")
 
 
 func _is_present() -> bool:
