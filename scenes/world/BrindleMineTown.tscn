@@ -37,6 +37,7 @@
 [ext_resource type="Material" path="res://assets/textures/mat_patch_dirt.tres" id="35_mat_patch_dirt"]
 [ext_resource type="Material" path="res://assets/textures/mat_patch_grass_dark.tres" id="36_mat_patch_grass_dark"]
 [ext_resource type="Material" path="res://assets/textures/mat_tuft_dark.tres" id="37_mat_tuft_dark"]
+[ext_resource type="Script" path="res://scripts/world/LightTransition.gd" id="lighttransition"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1"]
 size = Vector3(110, 1, 110)
@@ -859,3 +860,25 @@ instance_shader_parameters/half_size = Vector2(1.2, 0.65)
 [node name="Tufts" type="MultiMeshInstance3D" parent="Ground"]
 cast_shadow = 0
 multimesh = SubResource("MultiMesh_41")
+
+[node name="LockdownLight" type="Node" parent="." node_paths=PackedStringArray("sun", "world_environment")]
+script = ExtResource("lighttransition")
+trigger_flag = "north_fallen"
+sun = NodePath("../Sun")
+world_environment = NodePath("../WorldEnvironment")
+duration_seconds = 3.0
+sun_color = Color(0.6, 0.65, 0.74, 1)
+sun_energy = 0.34
+background_color = Color(0.3, 0.32, 0.36, 1)
+ambient_color = Color(0.62, 0.67, 0.74, 1)
+ambient_energy = 0.8
+fog_color = Color(0.68, 0.72, 0.78, 1)
+fog_density = 0.04
+
+[node name="SeaCaveMouth" parent="Props" instance=ExtResource("18_mineentrance")]
+transform = Transform3D(0.62, 0, 0, 0, 0.62, 0, 0, 0, 0.62, -17.2, 0, 11)
+
+[node name="SeaCavernDoor" parent="Actors" instance=ExtResource("14_doorportal3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.2, 0, 11.3)
+target_scene_path = "res://scenes/world/SeaCavernPath.tscn"
+spawn_id = "from_brindle"

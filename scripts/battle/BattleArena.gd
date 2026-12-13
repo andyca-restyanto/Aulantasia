@@ -187,6 +187,8 @@ func _on_event_bus_battle_finished(is_victory: bool) -> void:
 		DataManager.get_encounter(encounter_id), "victory_flag")
 	if not victory_flag.is_empty():
 		GameState.set_flag(victory_flag)
+	if _request != null and not _request.victory_flag.is_empty():
+		GameState.set_flag(_request.victory_flag)
 	_give_monster_rewards()
 	if _turn_manager.is_limit_reward_available():
 		GameState.add_item(_request.on_win_in_limit_item)

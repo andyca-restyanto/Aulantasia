@@ -21,6 +21,8 @@
 [ext_resource type="Material" path="res://assets/textures/mat_grass_dark.tres" id="19_mat_grass_dark"]
 [ext_resource type="Material" path="res://assets/textures/mat_patch_dirt.tres" id="20_mat_patch_dirt"]
 [ext_resource type="Material" path="res://assets/textures/mat_tuft_dark.tres" id="21_mat_tuft_dark"]
+[ext_resource type="Script" path="res://scripts/world/ArrowVolleyCutscene.gd" id="arrowvolley"]
+[ext_resource type="Script" path="res://scripts/world/ActorEntranceCutscene.gd" id="actorentrance"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1"]
 size = Vector3(110, 1, 110)
@@ -455,12 +457,6 @@ enter_node_id = "yumi_elder"
 enter_offset = Vector3(-1, 0, -1.1)
 facing = 2
 
-[node name="Soren" parent="Actors" instance=ExtResource("6_npc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -9.2)
-npc_id = "char_03"
-required_flag = "ch01_ishwara_attacked"
-blocked_by_flag = "soren_joined"
-
 [node name="AttackTrigger" type="Area3D" parent="Story"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 12)
 collision_layer = 0
@@ -549,3 +545,49 @@ instance_shader_parameters/half_size = Vector2(5.5, 1.1)
 [node name="Tufts" type="MultiMeshInstance3D" parent="Ground"]
 cast_shadow = 0
 multimesh = SubResource("MultiMesh_14")
+
+[node name="GateSoldier" parent="Story" instance=ExtResource("16_dialogueactor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0, 0, -6.6)
+npc_id = "enemy_imperial_soldier"
+dialogue_id = "ev02_soren_gate"
+enter_node_id = "start"
+enter_offset = Vector3(3, 0, 5)
+move_speed = 4.5
+facing = 2
+
+[node name="GateSoldier2" parent="Story" instance=ExtResource("16_dialogueactor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0, -4.7)
+npc_id = "enemy_imperial_soldier"
+dialogue_id = "ev02_soren_gate"
+enter_node_id = "start"
+enter_offset = Vector3(0.5, 0, 6)
+move_speed = 4.5
+facing = 4
+
+[node name="GateSoldier3" parent="Story" instance=ExtResource("16_dialogueactor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 0, -8)
+npc_id = "enemy_imperial_soldier"
+dialogue_id = "ev02_soren_gate"
+enter_node_id = "start"
+enter_offset = Vector3(-5.5, 0, 1)
+move_speed = 4.5
+facing = 6
+
+[node name="ArrivingSoren" parent="Story" instance=ExtResource("16_dialogueactor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7, 0, -7.4)
+npc_id = "char_03"
+dialogue_id = "ev02_soren_gate"
+enter_offset = Vector3(11, 0, 0.6)
+move_speed = 6.5
+facing = 2
+
+[node name="ArrowVolley" type="Node3D" parent="Story" node_paths=PackedStringArray("targets")]
+script = ExtResource("arrowvolley")
+archer_id = "char_03"
+targets = [NodePath("../GateSoldier"), NodePath("../GateSoldier2"), NodePath("../GateSoldier3")]
+cutscene_id = "gate_arrow_volley"
+
+[node name="SorenEntrance" type="Node3D" parent="Story" node_paths=PackedStringArray("actor")]
+script = ExtResource("actorentrance")
+actor = NodePath("../ArrivingSoren")
+cutscene_id = "gate_soren_entrance"

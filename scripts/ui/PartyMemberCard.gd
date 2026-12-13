@@ -1,13 +1,17 @@
 class_name PartyMemberCard
 extends Button
-## Kartu satu karakter di PartyMenu, untuk slot party maupun daftar cadangan.
+## Kartu satu karakter di PartyMenu, untuk slot party, daftar cadangan, maupun Guest.
 
 ## Nilai `slot` untuk kartu di daftar cadangan.
 const RESERVE: int = -1
+## Nilai `slot` untuk kartu Guest: lebih pendek dan tidak bisa dipindahkan.
+const GUEST: int = -2
+const GUEST_HEIGHT: float = 90.0
+const GUEST_PORTRAIT_SIZE: float = 72.0
 const NORMAL_STYLE: StringName = &"CompactButton"
 const SELECTED_STYLE: StringName = &"SelectedCardButton"
 
-## Indeks slot party (0-5), atau `RESERVE`.
+## Indeks slot party (0-5), `RESERVE`, atau `GUEST`. Atur sebelum masuk scene tree.
 var slot: int = RESERVE
 ## `GameState.EMPTY_SLOT` jika slotnya kosong.
 var character_id: String = GameState.EMPTY_SLOT
@@ -25,6 +29,11 @@ func _ready() -> void:
 	var texts: Dictionary = DataManager.get_entry("menu_text", "party")
 	_empty_label.text = DataManager.read_string(texts, "empty_slot", "")
 	_range_warning.text = DataManager.read_string(texts, "out_of_range", "")
+	if slot == GUEST:
+		custom_minimum_size.y = GUEST_HEIGHT
+		_portrait.custom_minimum_size = Vector2.ONE * GUEST_PORTRAIT_SIZE
+		_weapon_label.hide()
+		_range_warning.hide()
 
 
 ## Panggil setelah kartu masuk scene tree. `new_character_id` kosong = slot kosong.
@@ -46,9 +55,10 @@ func show_character(new_character_id: String) -> void:
 	if not is_same_character:
 		_portrait.texture = TextureFallback.load_portrait(data)
 	_name_label.text = DataManager.read_string(data, "name", character_id)
-	if GameState.is_guest(character_id):
-		_name_label.text = DataManager.read_string(texts, "guest", "").format(
-			{"name": _name_label.text})
+	if slot == GUEST:
+		_status_label.text = DataManager.read_string(texts, "guest_status", "").format(
+			{"level": state.level})
+		return
 	_status_label.text = "%s   %s" % [
 		DataManager.read_string(texts, "level", "").format({"level": state.level}),
 		DataManager.read_string(texts, "hp", "").format({

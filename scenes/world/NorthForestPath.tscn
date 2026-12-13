@@ -27,6 +27,7 @@
 [ext_resource type="Material" path="res://assets/textures/mat_water.tres" id="25_mat_water"]
 [ext_resource type="Material" path="res://assets/textures/mat_patch_dirt.tres" id="26_mat_patch_dirt"]
 [ext_resource type="Material" path="res://assets/textures/mat_tuft_dark.tres" id="27_mat_tuft_dark"]
+[ext_resource type="Script" path="res://scripts/world/HutHideCutscene.gd" id="huthide"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1"]
 size = Vector3(110, 1, 110)
@@ -967,7 +968,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, 0, 28.8)
 npc_id = "char_03"
 dialogue_id = "ev03a_forest_night_camp"
 enter_node_id = "start"
-exit_node_id = "hide"
 facing = 4
 
 [node name="CampYumi" parent="Story" instance=ExtResource("19_dialogueactor")]
@@ -975,17 +975,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0, 29.4)
 npc_id = "char_02"
 dialogue_id = "ev03a_forest_night_camp"
 enter_node_id = "yumi_hut"
-exit_node_id = "hide"
 facing = 6
 
 [node name="DawnSoren" parent="Story" instance=ExtResource("19_dialogueactor")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, 0, 28.6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, 29.5)
 npc_id = "char_03"
 dialogue_id = "ev03a_forest_night_camp"
 enter_node_id = "soren_wake"
 
 [node name="DawnYumi" parent="Story" instance=ExtResource("19_dialogueactor")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 0, 28.8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 29.9)
 npc_id = "char_02"
 dialogue_id = "ev03a_forest_night_camp"
 enter_node_id = "yumi_wake"
@@ -1195,3 +1194,24 @@ instance_shader_parameters/half_size = Vector2(4.5, 3)
 [node name="Tufts" type="MultiMeshInstance3D" parent="Ground"]
 cast_shadow = 0
 multimesh = SubResource("MultiMesh_29")
+
+[node name="HutHide" type="Node3D" parent="Story" node_paths=PackedStringArray("player", "companions", "door_hinge", "doorstep", "threshold", "return_point")]
+script = ExtResource("huthide")
+player = NodePath("../../Player")
+companions = [NodePath("../CampSoren"), NodePath("../CampYumi")]
+door_hinge = NodePath("../../Props/WoodcutterHut/DoorHinge")
+doorstep = NodePath("Doorstep")
+threshold = NodePath("Threshold")
+dialogue_id = "ev03a_forest_night_camp"
+return_node_id = "soren_wake"
+return_point = NodePath("ReturnPoint")
+cutscene_id = "forest_hut_hide"
+
+[node name="Doorstep" type="Marker3D" parent="Story/HutHide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8, 0, 29.5)
+
+[node name="Threshold" type="Marker3D" parent="Story/HutHide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8, 0, 28.72)
+
+[node name="ReturnPoint" type="Marker3D" parent="Story/HutHide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8, 0, 30.1)

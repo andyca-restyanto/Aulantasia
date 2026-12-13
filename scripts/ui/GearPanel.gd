@@ -3,6 +3,7 @@ extends Control
 ## Halaman perlengkapan satu karakter di dalam PartyMenu.
 ##
 ## Pilih slot, lalu pilih item dari inventori; statistik barunya tampil sebelum dipasang.
+## Perlengkapan Guest hanya bisa dilihat.
 
 signal closed
 
@@ -13,6 +14,7 @@ const BETTER_COLOR: Color = Color(0.6, 0.95, 0.65)
 const WORSE_COLOR: Color = Color(1.0, 0.55, 0.45)
 
 var _character_id: String = ""
+var _is_read_only: bool = false
 var _slot_name: String = GearRules.SLOTS[0]
 var _slot_buttons: Dictionary[String, Button] = {}
 
@@ -56,8 +58,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	get_viewport().set_input_as_handled()
 
 
-func open(character_id: String) -> void:
+func open(character_id: String, is_read_only: bool = false) -> void:
 	_character_id = character_id
+	_is_read_only = is_read_only
 	_title_label.text = _get_text("title").format({"name": _get_character_name()})
 	_portrait.texture = TextureFallback.load_portrait(DataManager.get_character(character_id))
 	_refresh_slots()
@@ -97,6 +100,10 @@ func _build_options() -> void:
 		# Bisa dipanggil dari sinyal tombol ini sendiri, jadi penghapusannya ditunda.
 		_option_list.remove_child(option)
 		option.queue_free()
+	if _is_read_only:
+		_empty_label.text = _get_text("read_only")
+		_empty_label.show()
+		return
 	if not _get_gear()[_slot_name].is_empty():
 		_add_option("", _get_text("remove"), true)
 	# Item yang tidak bisa dipakai tetap tampil agar pemain tahu alasannya.

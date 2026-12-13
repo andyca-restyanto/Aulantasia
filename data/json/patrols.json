@@ -1,0 +1,74 @@
+{
+  "settings": {
+    "walk_speed": 1.5,
+    "chase_speed": 6.5,
+    "sight_range": 4.2,
+    "sight_degrees": 70,
+    "near_radius": 1.1,
+    "catch_distance": 0.85,
+    "alert_seconds": 0.55,
+    "pause_seconds": 1.6,
+    "entry_seconds": 1.5,
+    "grace_seconds": 5.0
+  },
+  "towns": {
+    "oakhaven_port": {
+      "condition": {
+        "required_flag": "oakhaven_dock_cleared"
+      },
+      "patrols": [
+        {
+          "sprite_id": "enemy_imperial_soldier",
+          "waypoints": [[8.4, 0, -2.8], [8.4, 0, 1.4]],
+          "encounter_id": "battle_oakhaven_patrol",
+          "defeated_flag": "patrol_oakhaven_dock_defeated"
+        },
+        {
+          "sprite_id": "enemy_imperial_soldier",
+          "waypoints": [[-5.6, 0, 0.6], [3.2, 0, 0.6]],
+          "encounter_id": "battle_oakhaven_patrol",
+          "defeated_flag": "patrol_oakhaven_square_defeated"
+        },
+        {
+          "sprite_id": "enemy_imperial_archer",
+          "position": [-10.4, 0, 2.6],
+          "facings": ["right", "up", "left"],
+          "encounter_id": "battle_oakhaven_patrol",
+          "defeated_flag": "patrol_oakhaven_west_defeated"
+        }
+      ]
+    },
+    "brindle_mine_town": {
+      "condition": {
+        "required_flag": "north_fallen"
+      },
+      "patrols": [
+        {
+          "sprite_id": "enemy_zepharion_heavy_guard",
+          "waypoints": [[6.6, 0, 2.6], [6.6, 0, 7.4]],
+          "encounter_id": "battle_brindle_patrol",
+          "defeated_flag": "patrol_brindle_yard_defeated"
+        },
+        {
+          "sprite_id": "enemy_imperial_soldier",
+          "waypoints": [[1.0, 0, -5.4], [1.0, 0, 1.6]],
+          "encounter_id": "battle_brindle_patrol",
+          "defeated_flag": "patrol_brindle_north_defeated"
+        },
+        {
+          "sprite_id": "enemy_imperial_soldier",
+          "waypoints": [[-14.6, 0, 6.2], [-14.6, 0, 9.8]],
+          "encounter_id": "battle_brindle_patrol",
+          "defeated_flag": "patrol_brindle_bridge_defeated"
+        },
+        {
+          "sprite_id": "enemy_imperial_archer",
+          "position": [13.4, 0, 8.6],
+          "facings": ["left", "up"],
+          "encounter_id": "battle_brindle_patrol",
+          "defeated_flag": "patrol_brindle_east_defeated"
+        }
+      ]
+    }
+  }
+}

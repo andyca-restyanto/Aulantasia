@@ -106,6 +106,14 @@ size = Vector3(0.8, 0.045, 0.06)
 [sub_resource type="BoxShape3D" id="BoxShape3D_24"]
 size = Vector3(4, 2.6, 3)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_doorway"]
+shading_mode = 0
+albedo_color = Color(0.03, 0.025, 0.03, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_doorway"]
+material = SubResource("StandardMaterial3D_doorway")
+size = Vector2(0.8, 1.5)
+
 [node name="WoodcutterHut" type="StaticBody3D"]
 
 [node name="Walls" type="MeshInstance3D" parent="."]
@@ -184,8 +192,16 @@ mesh = SubResource("BoxMesh_12")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 4.78, -0.5)
 mesh = SubResource("BoxMesh_13")
 
-[node name="Door" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 0.75, 1.55)
+[node name="Doorway" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 0.78, 1.505)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_doorway")
+
+[node name="DoorHinge" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 0.75, 1.55)
+
+[node name="Door" type="MeshInstance3D" parent="DoorHinge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0, 0)
 mesh = SubResource("BoxMesh_14")
 
 [node name="DoorPostL" type="MeshInstance3D" parent="."]
@@ -200,8 +216,8 @@ mesh = SubResource("BoxMesh_15")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 1.6, 1.56)
 mesh = SubResource("BoxMesh_16")
 
-[node name="DoorKnob" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.544, 0.75, 1.61)
+[node name="DoorKnob" type="MeshInstance3D" parent="DoorHinge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.656, 0, 0.06)
 mesh = SubResource("SphereMesh_17")
 
 [node name="Window" type="MeshInstance3D" parent="."]

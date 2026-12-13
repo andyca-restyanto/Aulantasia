@@ -13,6 +13,8 @@
 [ext_resource type="Script" path="res://scripts/world/NPCSpawner.gd" id="11_npcspawner"]
 [ext_resource type="Script" path="res://scripts/world/OcclusionFader.gd" id="12_occlusionfader"]
 [ext_resource type="Script" path="res://scripts/world/AmbientCitizenSpawner.gd" id="13_ambientcitizenspawner"]
+[ext_resource type="Script" path="res://scripts/world/PatrolSpawner.gd" id="17_patrolspawner"]
+[ext_resource type="Script" path="res://scripts/world/PartyStage.gd" id="18_partystage"]
 [ext_resource type="PackedScene" path="res://scenes/ui/BarkBubble.tscn" id="14_barkbubble"]
 [ext_resource type="PackedScene" path="res://scenes/ui/KeyItemPopup.tscn" id="15_keyitempopup"]
 [ext_resource type="PackedScene" path="res://scenes/ui/RecruitBanner.tscn" id="16_recruitbanner"]
@@ -70,6 +72,14 @@ script = ExtResource("11_npcspawner")
 
 [node name="CitizenSpawner" type="Node3D" parent="."]
 script = ExtResource("13_ambientcitizenspawner")
+
+[node name="PatrolSpawner" type="Node3D" parent="."]
+script = ExtResource("17_patrolspawner")
+
+[node name="PartyStage" type="Node3D" parent="." node_paths=PackedStringArray("player")]
+unique_name_in_owner = true
+script = ExtResource("18_partystage")
+player = NodePath("../Player")
 
 [node name="OcclusionFader" type="Node" parent="." node_paths=PackedStringArray("target")]
 script = ExtResource("12_occlusionfader")

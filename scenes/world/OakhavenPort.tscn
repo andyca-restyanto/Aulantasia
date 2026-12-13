@@ -35,6 +35,8 @@
 [ext_resource type="Material" path="res://assets/textures/mat_patch_dirt.tres" id="33_mat_patch_dirt"]
 [ext_resource type="Material" path="res://assets/textures/mat_patch_grass_dark.tres" id="34_mat_patch_grass_dark"]
 [ext_resource type="Material" path="res://assets/textures/mat_tuft_dark.tres" id="35_mat_tuft_dark"]
+[ext_resource type="Script" path="res://scripts/world/LightTransition.gd" id="lighttransition"]
+[ext_resource type="Script" path="res://scripts/world/CameraZone.gd" id="camerazone"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1"]
 size = Vector3(110, 1, 110)
@@ -76,7 +78,7 @@ size = Vector3(1.6, 2, 13)
 size = Vector3(5, 2, 1.6)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_12"]
-size = Vector3(2.4, 2, 1.4)
+size = Vector3(1.5, 2, 0.9)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_13"]
 size = Vector3(1.2, 2, 5)
@@ -242,6 +244,13 @@ size = Vector3(2, 2, 4)
 [sub_resource type="BoxShape3D" id="BoxShape3D_dock"]
 size = Vector3(1, 2, 5.2)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_pier"]
+size = Vector3(9.5, 2, 5.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_gangplank"]
+material = ExtResource("3_mat_planks")
+size = Vector3(1.1, 0.08, 1.9)
+
 [node name="OakhavenPort" instance=ExtResource("1_fieldbase")]
 map_id = "oakhaven_port"
 
@@ -402,7 +411,7 @@ transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 11, 0, 10.6)
 transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -18, 0, 9)
 
 [node name="Ship" parent="Props" instance=ExtResource("14_ship")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 6.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.2, 0, -3.5)
 
 [node name="Stall" parent="Props" instance=ExtResource("15_stall")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 3.6)
@@ -447,7 +456,7 @@ transform = Transform3D(0.342, 0, 0.9397, 0, 1, 0, -0.9397, 0, 0.342, 5.5, -0.03
 transform = Transform3D(0.9962, 0, 0.0872, 0, 1, 0, -0.0872, 0, 0.9962, 15, 0, 3.2)
 
 [node name="Crate5" parent="Props" instance=ExtResource("18_crate")]
-transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, 21.3, 0, -0.5)
+transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, 22, 0, 3.5)
 
 [node name="Barrel" parent="Props" instance=ExtResource("19_barrel")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 0, -4)
@@ -459,7 +468,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.4, 0, -4)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 0, 5.4)
 
 [node name="Barrel4" parent="Props" instance=ExtResource("19_barrel")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.4, 0, 0.45)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.2, 0, 3.6)
 
 [node name="Barricade" parent="Props" instance=ExtResource("20_barricade")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -13.8, 0, 3.6)
@@ -582,18 +591,21 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.4, 0, 2.6)
 npc_id = "enemy_imperial_soldier"
 facing = 6
 required_flag = "kael_joined"
+blocked_by_flag = "oakhaven_dock_cleared"
 
 [node name="GarrisonSoldier2" parent="Actors" instance=ExtResource("23_npc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.6, 0, 3.6)
 npc_id = "enemy_imperial_soldier"
 facing = 4
 required_flag = "kael_joined"
+blocked_by_flag = "oakhaven_dock_cleared"
 
 [node name="GarrisonSoldier3" parent="Actors" instance=ExtResource("23_npc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 0, 0.4)
 npc_id = "enemy_imperial_soldier"
 facing = 2
 required_flag = "kael_joined"
+blocked_by_flag = "oakhaven_dock_cleared"
 
 [node name="DocumentDesk" parent="Props" instance=ExtResource("24_documentdesk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.6, 0, 0)
@@ -743,11 +755,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("BoxShape3D_dock")
 
 [node name="ShipExit" type="Area3D" parent="Story"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.6, 0, 3.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.6, 0, -0.45)
 collision_layer = 0
 monitorable = false
 script = ExtResource("29_mapexit")
-target_scene_path = "res://scenes/world/SeaCavernPath.tscn"
+target_scene_path = "res://scenes/world/SailingCutscene.tscn"
 required_flag = "vesper_joined"
 locked_notice_key = "ship_locked"
 
@@ -959,3 +971,34 @@ instance_shader_parameters/half_size = Vector2(5, 4)
 [node name="Tufts" type="MultiMeshInstance3D" parent="Ground"]
 cast_shadow = 0
 multimesh = SubResource("MultiMesh_51")
+
+[node name="LockdownLight" type="Node" parent="." node_paths=PackedStringArray("sun", "world_environment")]
+script = ExtResource("lighttransition")
+trigger_flag = "oakhaven_dock_cleared"
+sun = NodePath("../Sun")
+world_environment = NodePath("../WorldEnvironment")
+duration_seconds = 3.0
+sun_color = Color(0.74, 0.79, 0.86, 1)
+sun_energy = 0.34
+background_color = Color(0.4, 0.43, 0.47, 1)
+ambient_color = Color(0.64, 0.7, 0.78, 1)
+ambient_energy = 0.85
+fog_color = Color(0.72, 0.77, 0.82, 1)
+fog_density = 0.045
+
+[node name="ShipCameraZone" type="Area3D" parent="Story" node_paths=PackedStringArray("camera_rig")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.2, 0, 1.5)
+collision_layer = 0
+monitorable = false
+script = ExtResource("camerazone")
+camera_rig = NodePath("../../CameraRig")
+distance = 21.0
+target_offset = Vector3(0, 2.5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/ShipCameraZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_pier")
+
+[node name="Gangplank" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 0.848, 0.53, 0, -0.53, 0.848, 21.6, 0.5, -1.5)
+mesh = SubResource("BoxMesh_gangplank")

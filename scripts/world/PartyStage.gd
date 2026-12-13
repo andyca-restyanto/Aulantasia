@@ -1,0 +1,118 @@
+class_name PartyStage
+extends Node3D
+## Memunculkan anggota party aktif dan Guest hanya selama dialog yang melibatkan mereka. Saat
+## menjelajah, yang tampil di peta hanya tokoh utama.
+##
+## Begitu dialog dimulai, setiap anggota yang punya baris di dialog itu melangkah keluar dari posisi
+## pemain ke tempat kosong di sekitarnya, lalu dihapus saat dialog selesai. Yang sudah tampil sebagai
+## DialogueActor dialog itu atau sebagai NPC di peta dilewati supaya tidak kembar.
+
+const ACTOR_SCENE: PackedScene = preload("res://scenes/world/DialogueActor.tscn")
+## Semua DialogueActor dan NPCInteractable; keduanya punya `npc_id`.
+const CAST_GROUP: StringName = &"cast"
+## Lapisan fisika dinding dan benda padat.
+const SOLID_MASK: int = 1
+const BODY_RADIUS: float = 0.28
+const BODY_HEIGHT: float = 0.5
+
+@export var player: PlayerController3D
+## Tempat berdiri di sekitar pemain, dari yang diutamakan. Dikalikan `miniature_scale` pemain.
+@export var spots: Array[Vector3] = [
+	Vector3(-0.95, 0.0, 0.2), Vector3(0.95, 0.0, 0.2),
+	Vector3(-1.85, 0.0, 0.4), Vector3(1.85, 0.0, 0.4),
+	Vector3(-0.5, 0.0, 0.95), Vector3(0.5, 0.0, 0.95),
+	Vector3(-1.4, 0.0, 1.15), Vector3(1.4, 0.0, 1.15),
+	Vector3(-0.6, 0.0, -0.8), Vector3(0.6, 0.0, -0.8),
+]
+## Jarak minimal ke pemeran dan NPC lain.
+@export_range(0.1, 2.0, 0.05) var clearance: float = 0.7
+
+var _actors: Array[DialogueActor] = []
+
+
+func _ready() -> void:
+	EventBus.dialogue_started.connect(_on_event_bus_dialogue_started)
+	EventBus.dialogue_finished.connect(_on_event_bus_dialogue_finished)
+
+
+## Anggota party dan Guest yang berbicara di dialog itu, urut kemunculannya.
+func _get_speaking_members(dialogue_id: String) -> Array[String]:
+	var party: Array[String] = GameState.active_party + GameState.guest_party
+	var speakers: Array[String] = []
+	for node: Variant in DataManager.read_array(DataManager.get_dialogue(dialogue_id), "nodes"):
+		if not node is Dictionary:
+			continue
+		var speaker_id: String = DataManager.read_optional_string(node, "speaker_id")
+		if (
+				party.has(speaker_id) and not speakers.has(speaker_id)
+				and speaker_id != player.character_id):
+			speakers.append(speaker_id)
+	return speakers
+
+
+func _stage_party(dialogue_id: String) -> void:
+	var members: Array[String] = _get_speaking_members(dialogue_id)
+	var taken: Array[Vector3] = []
+	for member: Node in get_tree().get_nodes_in_group(CAST_GROUP):
+		var actor: DialogueActor = member as DialogueActor
+		var npc: NPCInteractable = member as NPCInteractable
+		if actor != null and actor.dialogue_id == dialogue_id:
+			members.erase(actor.npc_id)
+			taken.append(actor.global_position)
+		elif npc != null and npc.visible:
+			members.erase(npc.npc_id)
+			taken.append(npc.global_position)
+	var origin: Vector3 = player.global_position
+	for spot: Vector3 in spots:
+		if members.is_empty():
+			return
+		var place: Vector3 = origin + spot * player.miniature_scale
+		if _is_free(origin, place, taken):
+			taken.append(place)
+			_add_actor(members.pop_front(), dialogue_id, origin, place)
+
+
+func _is_free(origin: Vector3, place: Vector3, taken: Array[Vector3]) -> bool:
+	var scale_factor: float = player.miniature_scale
+	for other: Vector3 in taken:
+		if other.distance_to(place) < clearance * scale_factor:
+			return false
+	var space: PhysicsDirectSpaceState3D = get_world_3d().direct_space_state
+	var lift: Vector3 = Vector3.UP * BODY_HEIGHT * scale_factor
+	var body: SphereShape3D = SphereShape3D.new()
+	body.radius = BODY_RADIUS * scale_factor
+	var query: PhysicsShapeQueryParameters3D = PhysicsShapeQueryParameters3D.new()
+	query.shape = body
+	query.transform.origin = origin + lift
+	# Seluruh jalan dari pemain ke sana harus kosong, bukan hanya ujungnya.
+	query.motion = place - origin
+	query.collision_mask = SOLID_MASK
+	query.exclude = [player.get_rid()]
+	return is_equal_approx(space.cast_motion(query)[1], 1.0)
+
+
+func _add_actor(
+		character_id: String, dialogue_id: String, origin: Vector3, place: Vector3) -> void:
+	var actor: DialogueActor = ACTOR_SCENE.instantiate()
+	actor.npc_id = character_id
+	actor.dialogue_id = dialogue_id
+	actor.enter_offset = origin - place
+	actor.facing = player.facing
+	actor.miniature_scale = player.miniature_scale
+	actor.position = to_local(place)
+	add_child(actor)
+	_actors.append(actor)
+	actor.enter()
+
+
+func _on_event_bus_dialogue_started(dialogue_id: String) -> void:
+	# Ucapan satu baris warga tidak ada di `dialogue.json`. Pemain yang tersembunyi sedang dipakai
+	# adegan lain, misalnya masih tidur.
+	if DataManager.has_entry("dialogue", dialogue_id) and player.visible:
+		_stage_party(dialogue_id)
+
+
+func _on_event_bus_dialogue_finished(_dialogue_id: String) -> void:
+	for actor: DialogueActor in _actors:
+		actor.queue_free()
+	_actors.clear()

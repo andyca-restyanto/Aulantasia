@@ -4,7 +4,8 @@ extends Node
 ##
 ## Setiap ronde, semua unit hidup bergiliran dari SPD tertinggi. Pada giliran party, manager
 ## memancarkan `EventBus.battle_turn_started` lalu menunggu `EventBus.battle_command_selected`
-## dari BattleHUD. Musuh memilih aksinya sendiri.
+## dari BattleHUD. Musuh memilih aksinya sendiri; jadwal sihir dan skill boss ada di `ai` pada
+## `monsters.json`.
 ##
 ## Aturan khusus dari BattleRequest juga diterapkan di sini: batas ronde untuk hadiah
 ## dan debuff awal musuh (`debuffs` di `battle_rules.json`).
@@ -41,6 +42,7 @@ var _current_unit: BattleUnit
 var _request: BattleRequest
 ## Musuh kehilangan giliran sampai ronde ini selesai.
 var _enemy_stagger_rounds: int = 0
+var _has_fled: bool = false
 
 
 func start_battle(
@@ -77,9 +79,32 @@ func get_turn_order() -> Array[BattleUnit]:
 	return order
 
 
-## Musuh yang terjangkau senjata `actor` menurut aturan S/M/L.
+func has_fled() -> bool:
+	return _has_fled
+
+
+## `false` melawan boss, atau bila encounter melarangnya (`can_flee: false`) karena ceritanya
+## tidak bisa diulang.
+func can_flee() -> bool:
+	var encounter: Dictionary = DataManager.get_encounter(_request.encounter_id)
+	if encounter.has("can_flee") and not DataManager.read_bool(encounter, "can_flee", true):
+		return false
+	return not _enemies.any(func(enemy: BattleUnit) -> bool:
+		return DataManager.read_bool(DataManager.get_enemy(enemy.unit_id), "is_boss", false))
+
+
+func get_flee_chance() -> float:
+	return DamageCalculator.get_flee_chance(_get_living(_party), _get_living(_enemies))
+
+
+func get_living_allies(unit: BattleUnit) -> Array[BattleUnit]:
+	return _get_living(_get_allies(unit))
+
+
+## Musuh yang terjangkau senjata `actor` menurut aturan S/M/L. Kosong bila senjata S dipakai dari
+## baris belakang.
 func get_attack_targets(actor: BattleUnit) -> Array[BattleUnit]:
-	var actor_in_front: bool = _is_in_front(actor)
+	var actor_in_front: bool = _can_attack_as_front(actor)
 	return _get_living(_get_opponents(actor)).filter(
 		func(target: BattleUnit) -> bool:
 			return DamageCalculator.is_in_range(
@@ -112,6 +137,8 @@ func is_action_valid(action: BattleAction) -> bool:
 		BattleAction.Type.ITEM:
 			if GameState.get_item_count(DataManager.read_string(action.data, "id", "")) <= 0:
 				return false
+		BattleAction.Type.FLEE:
+			return can_flee()
 		BattleAction.Type.UNITE:
 			if not get_available_unites(action.actor).has(action.data):
 				return false
@@ -122,7 +149,7 @@ func is_action_valid(action: BattleAction) -> bool:
 
 
 func _run_battle() -> void:
-	while _has_living(_party) and _has_living(_enemies):
+	while not _has_fled and _has_living(_party) and _has_living(_enemies):
 		if _waiting_units.is_empty():
 			_start_round()
 			_waiting_units = _build_turn_order()
@@ -166,8 +193,9 @@ func _get_enemy_stagger_rounds(debuff_id: String) -> int:
 func _finish_battle() -> void:
 	_current_unit = null
 	_waiting_units.clear()
-	var is_victory: bool = _has_living(_party)
-	if is_victory:
+	var is_victory: bool = not _has_fled and _has_living(_party)
+	# Kalah mengembalikan keadaan party seperti semula, sedangkan kabur membawa lukanya.
+	if is_victory or _has_fled:
 		for unit: BattleUnit in _party:
 			unit.save_to_game_state()
 	EventBus.battle_finished.emit(is_victory)
@@ -187,8 +215,13 @@ func _build_turn_order() -> Array[BattleUnit]:
 	return order
 
 
-## Musuh menyerang target acak yang terjangkau, atau bertahan jika tidak ada.
+## Musuh memakai aksi khusus bila jadwalnya tiba. Selain itu ia menyerang target acak yang
+## terjangkau, atau bertahan jika tidak ada.
 func _choose_enemy_action(enemy: BattleUnit) -> BattleAction:
+	enemy.turns_taken += 1
+	var special: BattleAction = _create_special_action(enemy)
+	if special != null:
+		return special
 	var targets: Array[BattleUnit] = get_attack_targets(enemy)
 	if targets.is_empty():
 		return BattleAction.create(BattleAction.Type.DEFEND, enemy)
@@ -197,8 +230,37 @@ func _choose_enemy_action(enemy: BattleUnit) -> BattleAction:
 	return action
 
 
+## Sihir atau skill yang dijadwalkan untuk giliran ini, atau `null`. Sihir bisa mengenai siapa saja;
+## skill hanya yang terjangkau senjatanya.
+func _create_special_action(enemy: BattleUnit) -> BattleAction:
+	var monster: Dictionary = DataManager.get_enemy(enemy.unit_id)
+	var entry: Dictionary = MonsterRules.get_special_action(monster, enemy.turns_taken)
+	if entry.is_empty():
+		return null
+	var type: BattleAction.Type = BattleAction.Type.SKILL
+	var data: Dictionary = {}
+	var targets: Array[BattleUnit] = []
+	if entry.has("rune_id"):
+		type = BattleAction.Type.RUNE
+		data = MonsterRules.get_spell(
+			monster, DataManager.read_string(entry, "rune_id", ""),
+			DataManager.read_int(entry, "spell_level", 1))
+		targets = _get_living(_get_opponents(enemy))
+	else:
+		data = MonsterRules.get_skill(monster, DataManager.read_string(entry, "skill_id", ""))
+		targets = get_attack_targets(enemy)
+	if data.is_empty() or targets.is_empty():
+		return null
+	var action: BattleAction = BattleAction.create(type, enemy, data)
+	action.target = targets[rng.randi_range(0, targets.size() - 1)]
+	return action
+
+
 ## Membayar biaya aksi, memainkan animasinya, dan menerapkan efeknya tepat saat aksinya kena.
 func _perform_action(action: BattleAction) -> void:
+	if action.type == BattleAction.Type.FLEE:
+		await _perform_flee(action.actor)
+		return
 	if action.type == BattleAction.Type.UNITE:
 		await _perform_unite(action)
 		return
@@ -224,6 +286,21 @@ func _perform_action(action: BattleAction) -> void:
 	EventBus.battle_action_resolved.emit(action, results)
 
 	await action.actor.play_recovery()
+
+
+## Berhasil: seluruh party berlari keluar dan pertarungan selesai. Gagal: giliran `actor` hangus.
+func _perform_flee(actor: BattleUnit) -> void:
+	var is_success: bool = rng.randf() < get_flee_chance()
+	var threat: Vector3 = UniteCinematic.get_center(_get_living(_enemies))
+	EventBus.battle_flee_attempted.emit(actor, is_success)
+	if not is_success:
+		await actor.play_failed_flee(threat)
+		return
+	_has_fled = true
+	for member: BattleUnit in _get_living(_party):
+		if member != actor:
+			member.play_flee(threat)
+	await actor.play_flee(threat)
 
 
 ## Resonansi Cakrawala: arena meredup, berkas cahaya menghubungkan anggota, semuanya melesat
@@ -313,6 +390,10 @@ func _calculate_result(
 		action: BattleAction, target: BattleUnit) -> DamageCalculator.HitResult:
 	if action.type == BattleAction.Type.ATTACK:
 		return DamageCalculator.calculate_attack(action.actor, target, rng)
+	if action.type == BattleAction.Type.SKILL:
+		return DamageCalculator.calculate_attack(
+			action.actor, target, rng,
+			DataManager.read_float(action.data, "power_multiplier", 1.0))
 
 	var effect_type: String = DataManager.read_string(action.data, "effect_type", "")
 	if action.type == BattleAction.Type.ITEM and effect_type == "heal":
@@ -341,7 +422,18 @@ func _get_affected_units(action: BattleAction) -> Array[BattleUnit]:
 	return [action.target]
 
 
-## Baris efektif untuk jangkauan: bila baris depan sebuah tim habis, baris belakang dianggap maju.
+## Baris belakang boleh menyerang seperti baris depan hanya bila baris depannya terisi dan semuanya
+## sudah tumbang. Baris depan yang kosong sejak awal tidak dihitung.
+func _can_attack_as_front(unit: BattleUnit) -> bool:
+	if unit.is_front_row():
+		return true
+	var front: Array[BattleUnit] = _get_allies(unit).filter(
+		func(ally: BattleUnit) -> bool: return ally.is_front_row())
+	return not front.is_empty() and not _has_living(front)
+
+
+## Baris efektif sebagai target: bila tidak ada yang berdiri di baris depan, baris belakang bisa
+## dikenai, agar tidak ada formasi yang kebal serangan.
 func _is_in_front(unit: BattleUnit) -> bool:
 	if unit.is_front_row():
 		return true

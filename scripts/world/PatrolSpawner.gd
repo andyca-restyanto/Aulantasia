@@ -1,0 +1,20 @@
+class_name PatrolSpawner
+extends Node3D
+## Membuat pasukan patroli Zepharion untuk peta ini dari `towns` di `patrols.json`, dengan kunci
+## `map_id` peta. Patroli muncul dan hilang sendiri mengikuti flag cerita.
+
+const PATROL_SCENE: PackedScene = preload("res://scenes/world/ZepharionPatrol.tscn")
+const TABLE: String = "patrols"
+
+
+func _ready() -> void:
+	var map: WorldMap = owner as WorldMap
+	var towns: Dictionary = DataManager.get_entry(TABLE, "towns")
+	if map == null or not towns.has(map.map_id):
+		return
+	var town: Dictionary = DataManager.read_dict(towns, map.map_id)
+	var settings: Dictionary = DataManager.get_entry(TABLE, "settings")
+	for data: Dictionary in DataManager.read_array(town, "patrols"):
+		var patrol: ZepharionPatrol = PATROL_SCENE.instantiate()
+		patrol.setup(data, settings, DataManager.read_dict(town, "condition"))
+		add_child(patrol, true)

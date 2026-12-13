@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/WeaponProjectile.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/textures/fx_spark.png" id="spark"]
+
+[sub_resource type="Curve" id="shrink"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="StandardMaterial3D" id="trail_material"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("spark")
+texture_filter = 0
+billboard_mode = 3
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="trail_mesh"]
+material = SubResource("trail_material")
+size = Vector2(0.24, 0.24)
+
+[node name="WeaponProjectile" type="Node3D"]
+script = ExtResource("script")
+
+[node name="Sprite" type="Sprite3D" parent="."]
+unique_name_in_owner = true
+alpha_cut = 0
+texture_filter = 0
+texture = ExtResource("spark")
+no_depth_test = true
+render_priority = 2
+
+[node name="Light" type="OmniLight3D" parent="."]
+unique_name_in_owner = true
+light_energy = 1.5
+omni_range = 1.8
+
+[node name="Trail" type="CPUParticles3D" parent="."]
+unique_name_in_owner = true
+emitting = false
+amount = 18
+lifetime = 0.3
+local_coords = false
+mesh = SubResource("trail_mesh")
+spread = 180.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_max = 0.35
+scale_amount_curve = SubResource("shrink")

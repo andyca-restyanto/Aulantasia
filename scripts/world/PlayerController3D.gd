@@ -33,6 +33,8 @@ var character_id: String = ""
 var is_controllable: bool = true:
 	set(value):
 		is_controllable = value
+		if not value and not character_id.is_empty():
+			_halt()
 		_refresh_control()
 
 var _walk_speed: float = 0.0
@@ -129,6 +131,38 @@ func look(new_facing: CharacterSprite3D.Facing) -> void:
 	_stop_animation()
 
 
+## Berlari lurus ke `destination` tanpa input pemain, untuk adegan. Selesai saat sampai. Panggil
+## selama pemain terkunci (dialog atau `is_controllable = false`).
+func run_to(destination: Vector3, speed: float) -> void:
+	var goal: Vector3 = Vector3(destination.x, global_position.y, destination.z)
+	var direction: Vector3 = goal - global_position
+	if direction.is_zero_approx():
+		return
+	_target_heading = Vector2(direction.x, direction.z).angle()
+	var last_step: Array[float] = [0.0]
+	var seconds: float = direction.length() / speed
+	var start: Vector3 = global_position
+	var tween: Tween = create_tween()
+	tween.tween_method(func(elapsed: float) -> void:
+		var delta: float = elapsed - last_step[0]
+		last_step[0] = elapsed
+		global_position = start.lerp(goal, elapsed / seconds)
+		_turn(delta)
+		_animate_stride(speed, delta), 0.0, seconds, seconds)
+	await tween.finished
+	_stop_animation()
+
+
+## Berhenti di tempat dan melepas objek yang sedang disorot.
+func _halt() -> void:
+	velocity = Vector3.ZERO
+	_set_interaction_target(null)
+	_run_dust.emitting = false
+	_heading = _target_heading
+	_turn(0.0)
+	_stop_animation()
+
+
 func _refresh_control() -> void:
 	set_physics_process(
 		is_controllable and not _is_in_dialogue and not character_id.is_empty())
@@ -144,9 +178,10 @@ func _animate_stride(speed: float, delta: float) -> void:
 	if is_zero_approx(_walk_speed):
 		return
 	var pace: float = speed / _walk_speed
-	_sprite.advance_walk(facing, delta * pace)
 	var walk_weight: float = minf(pace, 1.0)
 	var run_weight: float = clampf(inverse_lerp(1.0, maxf(_run_multiplier, 1.01), pace), 0.0, 1.0)
+	# Di tengah akselerasi langkahnya melambat; irama larinya diatur CharacterSprite3D.
+	_sprite.advance_walk(facing, delta * walk_weight, run_weight > 0.5)
 	_sprite.apply_stride(
 		lerpf(walk_bob_height * walk_weight, run_bob_height, run_weight) * miniature_scale,
 		lerpf(walk_squash * walk_weight, run_squash, run_weight))
@@ -190,12 +225,7 @@ func _announce_interaction_prompt() -> void:
 func _on_event_bus_dialogue_started(_dialogue_id: String) -> void:
 	_is_in_dialogue = true
 	set_physics_process(false)
-	velocity = Vector3.ZERO
-	_set_interaction_target(null)
-	_run_dust.emitting = false
-	_heading = _target_heading
-	_turn(0.0)
-	_stop_animation()
+	_halt()
 
 
 func _on_event_bus_dialogue_finished(_dialogue_id: String) -> void:

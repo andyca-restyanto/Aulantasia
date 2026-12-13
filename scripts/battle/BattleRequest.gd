@@ -9,6 +9,8 @@ var encounter_id: String = ""
 var enemy_slots: Array = []
 ## Dialog yang diputar di field setelah menang; `""` jika tidak ada.
 var on_win_dialogue: String = ""
+## Flag yang menyala setelah menang, selain `victory_flag` milik encounter; `""` jika tidak ada.
+var victory_flag: String = ""
 ## Batas ronde untuk mendapat `on_win_in_limit_item`; 0 = hadiah selalu didapat.
 var turn_limit: int = 0
 ## Item hadiah bila menang dalam `turn_limit` ronde; `""` jika tidak ada.

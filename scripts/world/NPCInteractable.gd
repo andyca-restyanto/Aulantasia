@@ -23,6 +23,7 @@ var _npc_dialogues: Array = []
 
 func _ready() -> void:
 	super()
+	add_to_group(PartyStage.CAST_GROUP)
 	if npc_id.is_empty():
 		_sprite.hide()
 	else:

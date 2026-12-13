@@ -13,7 +13,8 @@ class HitResult extends RefCounted:
 	var is_blocked: bool = false
 
 
-## S: baris depan ke baris depan. M: baris mana pun ke baris depan. L: bebas.
+## S: baris depan ke baris depan. M: baris mana pun ke baris depan. L: bebas. Kapan baris belakang
+## dianggap maju ditentukan TurnManager.
 static func is_in_range(
 		weapon_range: String, attacker_in_front: bool, target_in_front: bool) -> bool:
 	match weapon_range:
@@ -28,9 +29,10 @@ static func is_in_range(
 
 
 ## Serangan senjata: (PWR + serangan senjata) x `attack_factor` melawan DEF. Bisa meleset (SKL vs SPD),
-## ditangkis (peluang Block target), dan kritis (LCK).
+## ditangkis (peluang Block target), dan kritis (LCK). `power_multiplier` untuk skill musuh.
 static func calculate_attack(
-		attacker: BattleUnit, target: BattleUnit, rng: RandomNumberGenerator) -> HitResult:
+		attacker: BattleUnit, target: BattleUnit, rng: RandomNumberGenerator,
+		power_multiplier: float = 1.0) -> HitResult:
 	var rules: Dictionary = DataManager.get_entry("battle_rules", "accuracy")
 	var hit_chance: float = clampf(
 		DataManager.read_float(rules, "base_hit_chance", 1.0)
@@ -51,7 +53,7 @@ static func calculate_attack(
 	var critical_chance: float = (
 		attacker.get_stat("lck") * DataManager.read_float(rules, "critical_per_luck", 0.0))
 	var is_critical: bool = rng.randf() < critical_chance
-	var power: float = get_attack_power(attacker) * DataManager.read_float(
+	var power: float = get_attack_power(attacker) * power_multiplier * DataManager.read_float(
 		DataManager.get_entry("battle_rules", "damage"), "attack_factor", 1.0)
 	var multiplier: float = (
 		DataManager.read_float(rules, "critical_multiplier", 1.0) if is_critical else 1.0)
@@ -70,7 +72,7 @@ static func calculate_unite(
 	return _calculate_damage(power * power_multiplier, target, "def", rng)
 
 
-## Sihir: MGC x pengali spell melawan MDF, tidak bisa meleset.
+## Sihir: MGC x pengali spell (x `spell_power_factor` musuh) melawan MDF, tidak bisa meleset.
 static func calculate_magic(
 		caster: BattleUnit, power_multiplier: float,
 		target: BattleUnit, rng: RandomNumberGenerator) -> HitResult:
@@ -91,13 +93,33 @@ static func create_heal(target: BattleUnit, amount: int) -> HitResult:
 	return result
 
 
+## Peluang kabur (0-1) dari selisih rata-rata SPD kedua pihak, menurut `flee` di `battle_rules.json`.
+static func get_flee_chance(party: Array[BattleUnit], enemies: Array[BattleUnit]) -> float:
+	var rules: Dictionary = DataManager.get_entry("battle_rules", "flee")
+	var difference: float = _get_average_speed(party) - _get_average_speed(enemies)
+	return clampf(
+		DataManager.read_float(rules, "base_chance", 0.0)
+			+ difference * DataManager.read_float(rules, "chance_per_speed_difference", 0.0),
+		DataManager.read_float(rules, "minimum_chance", 0.0),
+		DataManager.read_float(rules, "maximum_chance", 1.0))
+
+
+static func _get_average_speed(units: Array[BattleUnit]) -> float:
+	if units.is_empty():
+		return 0.0
+	var total: float = 0.0
+	for unit: BattleUnit in units:
+		total += unit.get_stat("spd")
+	return total / units.size()
+
+
 static func get_attack_power(unit: BattleUnit) -> float:
 	return unit.get_stat("pwr") + unit.weapon_attack
 
 
 static func _get_magic_power(caster: BattleUnit, power_multiplier: float) -> float:
 	var rules: Dictionary = DataManager.get_entry("battle_rules", "damage")
-	return (caster.get_stat("mgc") * power_multiplier
+	return (caster.get_stat("mgc") * power_multiplier * caster.spell_power_factor
 		* DataManager.read_float(rules, "magic_power_factor", 1.0))
 
 

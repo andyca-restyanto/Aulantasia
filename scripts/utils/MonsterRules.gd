@@ -3,7 +3,7 @@ extends RefCounted
 ## Level monster dan pengaruhnya pada statistik serta hadiah, dari `monsters.json`.
 ##
 ## `base_stats`, `exp`, dan `potch` adalah nilainya di `base_level`; tiap level di atasnya
-## menambah persentase tetap dari `scaling_per_level`.
+## menambah persentase tetap dari `scaling_per_level`. `base_attack` senjatanya ikut naik.
 
 
 ## Level tetap untuk musuh pertarungan cerita.
@@ -19,7 +19,58 @@ static func get_random_level(monster: Dictionary) -> int:
 
 
 static func get_stat(monster: Dictionary, stat: String, level: int) -> int:
-	return _scale(monster, DataManager.read_dict(monster, "base_stats"), stat, level)
+	var value: int = _scale(monster, DataManager.read_dict(monster, "base_stats"), stat, level)
+	if monster.has("shield"):
+		var bonus: Dictionary = DataManager.read_dict(
+			DataManager.read_dict(monster, "shield"), "stat_bonus")
+		if bonus.has(stat):
+			value += DataManager.read_int(bonus, stat, 0)
+	return value
+
+
+static func get_weapon_attack(monster: Dictionary, level: int) -> int:
+	return _scale(monster, DataManager.read_dict(monster, "weapon"), "base_attack", level)
+
+
+## Pengali sihir musuh. Pengali spell di `runes.json` dibuat untuk MGC party, jadi boss ber-MGC
+## tinggi memakai `spell_power_factor` agar sihir areanya tidak langsung menumbangkan semua.
+static func get_spell_power_factor(monster: Dictionary) -> float:
+	if not monster.has("spell_power_factor"):
+		return 1.0
+	return DataManager.read_float(monster, "spell_power_factor", 1.0)
+
+
+## Aksi khusus untuk giliran ke-`turn` (mulai dari 1) menurut `ai`: tiap `special_interval` giliran,
+## `special_actions` dipakai bergantian. Kosong bila giliran itu cukup menyerang biasa.
+static func get_special_action(monster: Dictionary, turn: int) -> Dictionary:
+	if not monster.has("ai"):
+		return {}
+	var ai: Dictionary = DataManager.read_dict(monster, "ai")
+	var interval: int = maxi(1, DataManager.read_int(ai, "special_interval", 1))
+	var actions: Array = DataManager.read_array(ai, "special_actions")
+	if actions.is_empty() or turn % interval != 0:
+		return {}
+	var entry: Variant = actions[(floori(float(turn) / interval) - 1) % actions.size()]
+	return entry if entry is Dictionary else {}
+
+
+## Skill milik monster itu, atau kosong bila tidak ditemukan.
+static func get_skill(monster: Dictionary, skill_id: String) -> Dictionary:
+	for skill: Dictionary in DataManager.read_array(monster, "skills"):
+		if DataManager.read_string(skill, "id", "") == skill_id:
+			return skill
+	push_warning("MonsterRules: skill '%s' tidak ditemukan." % skill_id)
+	return {}
+
+
+## Spell level tertentu dari rune yang dibawa monster (`rune_ids`), atau kosong bila tidak ada.
+static func get_spell(monster: Dictionary, rune_id: String, spell_level: int) -> Dictionary:
+	if DataManager.read_array(monster, "rune_ids").has(rune_id):
+		for spell: Dictionary in DataManager.read_array(DataManager.get_rune(rune_id), "spells"):
+			if DataManager.read_int(spell, "spell_level", 0) == spell_level:
+				return spell
+	push_warning("MonsterRules: spell Lv%d dari '%s' tidak ditemukan." % [spell_level, rune_id])
+	return {}
 
 
 ## `reward` = `exp` atau `potch`.

@@ -2,11 +2,28 @@ class_name CharacterSprite3D
 extends Sprite3D
 ## Sprite karakter 8 arah untuk field dan battle, dikonfigurasi dari entri JSON yang punya
 ## `assets.sprite_sheet` dan `field_sprite`. Memakai placeholder bila sheet belum ada.
+##
+## Bila berkas `assets.overworld_sprite` (tanpa senjata) sudah ada, sheet itu yang dipakai. Isinya
+## lima arah dari depan, kiri, sampai belakang; arah kanan dicerminkan dengan `flip_h`. Tiap arah
+## punya satu baris per State, masing-masing 4 frame.
 
 ## Urutan nilai = urutan baris di spritesheet.
 enum Facing { DOWN, DOWN_LEFT, LEFT, UP_LEFT, UP, UP_RIGHT, RIGHT, DOWN_RIGHT }
 
+## Keadaan animasi; urutan nilai = urutan baris tiap arah di sheet overworld.
+enum State { IDLE, WALK, RUN }
+
 const DIRECTION_ROWS: int = 8
+const OVERWORLD_COLUMNS: int = 4
+## DOWN sampai UP; sisanya cerminan.
+const OVERWORLD_DIRECTIONS: int = 5
+## Lari lurus ke depan atau belakang hanya memakai frame yang badannya menghadap lurus. Dua frame
+## lainnya menoleh ke kiri dan kanan bergantian, sehingga badannya tampak mengibas.
+const STRAIGHT_RUN_COLUMNS: Array[int] = [1, 1, 3, 3]
+## Irama lari dibanding jalan bila `field_sprite.run_anim_scale` tidak diisi.
+const DEFAULT_RUN_ANIM_SCALE: float = 1.4
+## Irama napas saat diam, dalam frame per detik.
+const IDLE_FPS: float = 3.0
 const OCTANT_ANGLE: float = TAU / 8.0
 ## Oktan sudut layar (0 = kanan, berputar searah jarum jam karena sumbu Y layar ke bawah) -> Facing.
 const OCTANT_TO_FACING: Array[Facing] = [
@@ -20,9 +37,15 @@ const STEPS_PER_CYCLE: float = 2.0
 
 ## Ukuran sprite dibanding standar; di bawah 1 untuk World Map. Atur sebelum `setup()`.
 var display_scale: float = 1.0
+## Atur sebelum `setup()`.
+var uses_overworld_sheet: bool = true
 
+var _has_overworld_sheet: bool = false
+var _state: State = State.IDLE
+var _facing: Facing = Facing.DOWN
 var _walk_frames: int = 1
 var _anim_fps: float = 0.0
+var _run_anim_scale: float = DEFAULT_RUN_ANIM_SCALE
 var _anim_time: float = 0.0
 ## Tinggi pusat sprite saat berdiri, agar kaki menapak di origin.
 var _stand_height: float = 0.0
@@ -37,6 +60,12 @@ static func get_facing(direction: Vector2) -> Facing:
 	return OCTANT_TO_FACING[get_octant(direction)]
 
 
+func _process(delta: float) -> void:
+	if _has_overworld_sheet and _state == State.IDLE:
+		_anim_time += delta * IDLE_FPS
+		_show_overworld_frame()
+
+
 ## Memuat sheet dan parameter animasi dari entri karakter atau musuh.
 func setup(data: Dictionary) -> void:
 	var assets: Dictionary = DataManager.read_dict(data, "assets")
@@ -44,9 +73,17 @@ func setup(data: Dictionary) -> void:
 	var frame_size: int = DataManager.read_int(sprite_data, "frame_size", 128)
 	_walk_frames = maxi(1, DataManager.read_int(sprite_data, "walk_frames", 1))
 	_anim_fps = DataManager.read_float(sprite_data, "anim_fps", 0.0)
+	_run_anim_scale = DEFAULT_RUN_ANIM_SCALE
+	if sprite_data.has("run_anim_scale"):
+		_run_anim_scale = DataManager.read_float(
+			sprite_data, "run_anim_scale", DEFAULT_RUN_ANIM_SCALE)
 	_anim_time = 0.0
 
 	frame = 0
+	flip_h = false
+	_has_overworld_sheet = uses_overworld_sheet and _load_overworld_sheet(assets, frame_size)
+	if _has_overworld_sheet:
+		return
 	texture = TextureFallback.load_sprite_sheet(
 		DataManager.read_string(assets, "sprite_sheet", ""),
 		Vector2i(frame_size, frame_size),
@@ -55,23 +92,35 @@ func setup(data: Dictionary) -> void:
 		DataManager.read_color(sprite_data, "placeholder_color", Color.MAGENTA))
 	hframes = _walk_frames
 	vframes = DIRECTION_ROWS
-	pixel_size = WORLD_PIXEL_SIZE * display_scale
-	_stand_height = frame_size * pixel_size * 0.5
-	reset_stride()
+	_apply_size(frame_size)
 
 
 func show_idle(facing: Facing) -> void:
+	if _has_overworld_sheet:
+		if _state != State.IDLE:
+			_anim_time = 0.0
+		_set_pose(State.IDLE, facing)
+		return
 	_anim_time = 0.0
 	frame = int(facing) * _walk_frames
 
 
 ## Frame melangkah diam, dipakai untuk pose menyerang.
 func show_step(facing: Facing) -> void:
+	if _has_overworld_sheet:
+		_anim_time = 0.0
+		_set_pose(State.WALK, facing)
+		return
 	frame = int(facing) * _walk_frames + mini(1, _walk_frames - 1)
 
 
-func advance_walk(facing: Facing, delta: float) -> void:
-	_anim_time += delta * _anim_fps
+## Irama lari `run_anim_scale` kali irama jalan, jadi `delta` tidak perlu dikali kecepatan. Baris
+## larinya sendiri hanya ada di sheet overworld.
+func advance_walk(facing: Facing, delta: float, is_running: bool = false) -> void:
+	_anim_time += delta * _anim_fps * (_run_anim_scale if is_running else 1.0)
+	if _has_overworld_sheet:
+		_set_pose(State.RUN if is_running else State.WALK, facing)
+		return
 	frame = int(facing) * _walk_frames + int(_anim_time) % _walk_frames
 
 
@@ -89,3 +138,41 @@ func apply_stride(bob_height: float, squash: float) -> void:
 func reset_stride() -> void:
 	scale = Vector3.ONE
 	position.y = _stand_height
+
+
+## `false` bila sheet-nya belum lengkap, sehingga `sprite_sheet` yang dipakai.
+func _load_overworld_sheet(assets: Dictionary, frame_size: int) -> bool:
+	if not assets.has("overworld_sprite"):
+		return false
+	var path: String = DataManager.read_string(assets, "overworld_sprite", "")
+	if not ResourceLoader.exists(path, "Texture2D"):
+		return false
+	texture = TextureFallback.load_sprite_sheet(
+		path, Vector2i(frame_size, frame_size), OVERWORLD_COLUMNS,
+		OVERWORLD_DIRECTIONS * State.size(), Color.MAGENTA)
+	_walk_frames = OVERWORLD_COLUMNS
+	hframes = OVERWORLD_COLUMNS
+	vframes = OVERWORLD_DIRECTIONS * State.size()
+	_apply_size(frame_size)
+	return true
+
+
+func _set_pose(state: State, facing: Facing) -> void:
+	_state = state
+	_facing = facing
+	_show_overworld_frame()
+
+
+func _show_overworld_frame() -> void:
+	flip_h = _facing > Facing.UP
+	var direction: int = DIRECTION_ROWS - int(_facing) if flip_h else int(_facing)
+	var column: int = int(_anim_time) % OVERWORLD_COLUMNS
+	if _state == State.RUN and (_facing == Facing.DOWN or _facing == Facing.UP):
+		column = STRAIGHT_RUN_COLUMNS[column]
+	frame = (direction * State.size() + int(_state)) * OVERWORLD_COLUMNS + column
+
+
+func _apply_size(frame_size: int) -> void:
+	pixel_size = WORLD_PIXEL_SIZE * display_scale
+	_stand_height = frame_size * pixel_size * 0.5
+	reset_stride()

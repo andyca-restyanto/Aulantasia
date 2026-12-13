@@ -12,16 +12,31 @@ const STAGGERED_TINT: Color = Color(0.6, 0.65, 0.9)
 const STAT_KEYS: Array[String] = ["hp", "pwr", "skl", "def", "spd", "mgc", "mdf", "lck"]
 
 const SLASH_SCENE: PackedScene = preload("res://scenes/battle/effects/SlashEffect.tscn")
-const PROJECTILE_SCENE: PackedScene = preload("res://scenes/battle/effects/ProjectileEffect.tscn")
+const WEAPON_SLASH_SCENE: PackedScene = preload("res://scenes/battle/effects/WeaponSlash.tscn")
+const WEAPON_PROJECTILE_SCENE: PackedScene = preload(
+	"res://scenes/battle/effects/WeaponProjectile.tscn")
 const AURA_SCENE: PackedScene = preload("res://scenes/battle/effects/AuraEffect.tscn")
 const BURST_SCENE: PackedScene = preload("res://scenes/battle/effects/BurstEffect.tscn")
 const HEAL_SCENE: PackedScene = preload("res://scenes/battle/effects/HealEffect.tscn")
 const ITEM_SCENE: PackedScene = preload("res://scenes/battle/effects/ItemEffect.tscn")
 
-## Lama melesat maju atau melompat, lalu lama tebasan atau tembakan sampai mengenai target.
+## Lama melesat maju atau bersiap menembak, lalu lama tebasan sampai mengenai target.
 const APPROACH_SECONDS: float = 0.28
 const STRIKE_SECONDS: float = 0.12
 const RETREAT_SECONDS: float = 0.32
+## Ancang-ancang mundur sebelum mengayun atau menembak, lalu hentakan maju.
+const WINDUP_SECONDS: float = 0.12
+const WINDUP_DISTANCE: float = 0.22
+const SWING_SECONDS: float = 0.07
+const FOLLOW_THROUGH_DISTANCE: float = 0.14
+## Proyektil beruntun: jeda, sebaran tinggi, dan jarak munculnya dari badan.
+const VOLLEY_SECONDS: float = 0.08
+const VOLLEY_SPREAD: float = 0.16
+const MUZZLE_DISTANCE: float = 0.35
+const FLEE_SECONDS: float = 0.9
+const FLEE_DISTANCE: float = 5.0
+const FAILED_FLEE_SECONDS: float = 0.3
+const FAILED_FLEE_DISTANCE: float = 0.7
 ## Aura Rune berputar selama ini sebelum sihirnya meledak.
 const CAST_SECONDS: float = 0.6
 const ITEM_SECONDS: float = 0.5
@@ -54,6 +69,10 @@ var slot: int = 0
 var level: int = 1
 var current_hp: int = 0
 var weapon_attack: int = 0
+## Pengali kekuatan sihir; di bawah 1 untuk musuh yang diatur lewat `spell_power_factor`.
+var spell_power_factor: float = 1.0
+## Jumlah giliran yang sudah dijalani, untuk jadwal aksi khusus musuh.
+var turns_taken: int = 0
 ## Peluang menangkis serangan fisik (0-1), dari perlengkapan.
 var block_chance: float = 0.0
 ## Jangkauan senjata: `S`, `M`, atau `L`.
@@ -71,6 +90,7 @@ var max_spell_charges: Array[int] = []
 var _stats: Dictionary[String, int] = {}
 ## Rune yang terpasang, urut slot, tanpa slot kosong dan tanpa duplikat.
 var _rune_ids: Array[String] = []
+var _weapon_style: WeaponStyle
 var _spells: Array[Dictionary] = []
 var _locked_spells: Array[Dictionary] = []
 ## Arah menghadap formasi lawan.
@@ -79,7 +99,7 @@ var _idle_facing: CharacterSprite3D.Facing = CharacterSprite3D.Facing.DOWN
 var _base_tint: Color = Color.WHITE
 var _tint_tween: Tween
 
-@onready var _sprite: CharacterSprite3D = %Sprite
+@onready var _sprite: BattleSprite3D = %Sprite
 @onready var _shield: Sprite3D = %Shield
 @onready var _animation_player: AnimationPlayer = %AnimationPlayer
 @onready var _stagger_label: Label3D = %StaggerLabel
@@ -114,6 +134,10 @@ func setup_enemy(enemy_id: String, formation_slot: int, enemy_level: int) -> voi
 	level = enemy_level
 	for stat_key: String in STAT_KEYS:
 		_stats[stat_key] = MonsterRules.get_stat(data, stat_key, level)
+	weapon_attack = MonsterRules.get_weapon_attack(data, level)
+	spell_power_factor = MonsterRules.get_spell_power_factor(data)
+	if data.has("rune_ids"):
+		_rune_ids.assign(DataManager.read_array(data, "rune_ids"))
 	current_hp = get_max_hp()
 
 
@@ -153,7 +177,10 @@ func can_cast(spell: Dictionary) -> bool:
 	return _spells.has(spell) and spell_charges[_get_charge_index(spell)] > 0
 
 
+## Musuh tidak punya spell charge; sihirnya dibatasi jadwal `ai` di `monsters.json`.
 func spend_charge(spell: Dictionary) -> void:
+	if team == Team.ENEMY:
+		return
 	spell_charges[_get_charge_index(spell)] -= 1
 	EventBus.battle_unit_changed.emit(self)
 
@@ -195,6 +222,8 @@ func play_windup(action: BattleAction, targets: Array[BattleUnit]) -> void:
 	match action.type:
 		BattleAction.Type.ATTACK:
 			await _play_attack(targets)
+		BattleAction.Type.SKILL:
+			await _play_skill(targets)
 		BattleAction.Type.RUNE:
 			await _play_cast(action, targets)
 		BattleAction.Type.ITEM:
@@ -209,6 +238,7 @@ func play_windup(action: BattleAction, targets: Array[BattleUnit]) -> void:
 
 ## Kembali ke formasi setelah aksinya kena.
 func play_recovery() -> void:
+	var is_recovering: bool = _sprite.show_recovery()
 	if not position.is_zero_approx():
 		var tween: Tween = create_tween()
 		tween.tween_property(self, "position", Vector3.ZERO, RETREAT_SECONDS).set_trans(
@@ -216,8 +246,33 @@ func play_recovery() -> void:
 		await tween.finished
 	elif _animation_player.current_animation == &"leap":
 		await _animation_player.animation_finished
+	elif is_recovering:
+		await _wait(RETREAT_SECONDS)
 	_sprite.show_idle(_idle_facing)
 	_refresh_defend_pose()
+
+
+## Berlari menjauhi `threat` sampai keluar arena.
+func play_flee(threat: Vector3) -> void:
+	is_defending = false
+	_sprite.use_walking_sheet()
+	var direction: Vector3 = _get_flee_direction(threat)
+	await _lunge_to(
+		global_position + direction * FLEE_DISTANCE,
+		CharacterSprite3D.get_facing(Vector2(direction.x, direction.z)), FLEE_SECONDS)
+
+
+## Baru berbalik, lalu terhadang dan kembali ke tempatnya.
+func play_failed_flee(threat: Vector3) -> void:
+	var direction: Vector3 = _get_flee_direction(threat)
+	await _lunge_to(
+		global_position + direction * FAILED_FLEE_DISTANCE,
+		CharacterSprite3D.get_facing(Vector2(direction.x, direction.z)), FAILED_FLEE_SECONDS)
+	await play_recovery()
+
+
+func _get_flee_direction(threat: Vector3) -> Vector3:
+	return ((global_position - threat) * Vector3(1.0, 0.0, 1.0)).normalized()
 
 
 # --- Animasi Resonansi ---
@@ -284,29 +339,98 @@ func _get_charge_index(spell: Dictionary) -> int:
 	return DataManager.read_int(spell, "spell_level", 1) - 1
 
 
-## Senjata S melesat ke depan target; M dan L melompat di tempat, dan L menembakkan proyektil.
+## Senjata jarak dekat melesat ke depan target, ancang-ancang, lalu mengayun. Senjata proyektil
+## menembak dari tempatnya. Tampilannya mengikuti `WeaponStyle`, bukan jangkauannya.
 func _play_attack(targets: Array[BattleUnit]) -> void:
-	var focus: Vector3 = Vector3.ZERO
-	for target: BattleUnit in targets:
-		focus += target.global_position / targets.size()
+	var focus: Vector3 = UniteCinematic.get_center(targets)
 	var direction: Vector3 = global_position.direction_to(focus)
 	var facing: CharacterSprite3D.Facing = CharacterSprite3D.get_facing(
 		Vector2(direction.x, direction.z))
-	if weapon_range == "S":
-		await _lunge_to(focus - direction * STRIKE_DISTANCE, facing, APPROACH_SECONDS)
-		_play_pose(&"strike")
+	if _weapon_style.is_projectile:
+		await _shoot(targets, direction, facing)
 	else:
-		_play_pose(&"leap")
-		await _wait(APPROACH_SECONDS)
-	_sprite.show_step(facing)
+		await _swing(targets, focus, direction, facing)
 
+
+func _swing(
+		targets: Array[BattleUnit], focus: Vector3, direction: Vector3,
+		facing: CharacterSprite3D.Facing) -> void:
+	var stand: Vector3 = focus - direction * _weapon_style.stop_distance
+	await _lunge_to(stand, facing, APPROACH_SECONDS)
+	for index: int in _weapon_style.strikes:
+		# Tebasan berikutnya menyambung dari tebasan sebelumnya, tanpa ancang-ancang lagi.
+		var is_chained: bool = index > 0 and _sprite.has_battle_sheet()
+		var windup_seconds: float = WINDUP_SECONDS if is_chained else _get_windup_seconds()
+		if not is_chained:
+			_sprite.show_windup(facing, windup_seconds)
+		await _move_to(stand - direction * WINDUP_DISTANCE, windup_seconds, Tween.EASE_OUT)
+		_play_pose(&"strike")
+		if not is_chained:
+			_sprite.show_strike(facing, BattleSprite3D.SWING_STAGE)
+		await _move_to(stand + direction * FOLLOW_THROUGH_DISTANCE, SWING_SECONDS, Tween.EASE_IN)
+		_sprite.show_strike(facing, BattleSprite3D.IMPACT_STAGE + index)
+		for target: BattleUnit in targets:
+			WeaponSlash.strike(
+				WEAPON_SLASH_SCENE, get_parent(), target.global_position, _weapon_style,
+				direction, index % 2 == 1)
+		await _wait(STRIKE_SECONDS)
+
+
+## Selesai saat proyektil terakhir mengenai target.
+func _shoot(
+		targets: Array[BattleUnit], direction: Vector3,
+		facing: CharacterSprite3D.Facing) -> void:
+	var stand: Vector3 = global_position
+	var windup_seconds: float = maxf(APPROACH_SECONDS, _get_windup_seconds())
+	_sprite.show_windup(facing, windup_seconds)
+	_play_pose(_weapon_style.pose)
+	await _move_to(stand - direction * WINDUP_DISTANCE, windup_seconds, Tween.EASE_OUT)
+	_sprite.show_strike(facing, BattleSprite3D.SWING_STAGE)
+	await _move_to(stand, SWING_SECONDS, Tween.EASE_OUT)
+	_sprite.show_strike(facing, BattleSprite3D.IMPACT_STAGE)
+	var flight_seconds: float = 0.0
+	for index: int in _weapon_style.strikes:
+		if index > 0:
+			await _wait(VOLLEY_SECONDS)
+		# Proyektil beruntun sedikit menyebar, naik turun dari tengah badan.
+		var spread: float = (index - (_weapon_style.strikes - 1) * 0.5) * VOLLEY_SPREAD
+		for target: BattleUnit in targets:
+			flight_seconds = WeaponProjectile.launch(
+				WEAPON_PROJECTILE_SCENE, get_parent(),
+				_sprite.global_position + direction * MUZZLE_DISTANCE,
+				target.global_position + Vector3.UP * (BODY_HEIGHT + spread), _weapon_style)
+	await _wait(flight_seconds)
+
+
+func _get_windup_seconds() -> float:
+	return BattleSprite3D.WINDUP_SECONDS if _sprite.has_battle_sheet() else WINDUP_SECONDS
+
+
+func _move_to(destination: Vector3, seconds: float, easing: Tween.EaseType) -> void:
+	var tween: Tween = create_tween()
+	tween.tween_property(self, "global_position", destination, seconds).set_trans(
+		Tween.TRANS_QUAD).set_ease(easing)
+	await tween.finished
+
+
+## Skill musuh: menerjang dengan perisai terangkat, apa pun jangkauan senjatanya. Perisainya
+## disembunyikan lagi oleh `play_recovery()`.
+func _play_skill(targets: Array[BattleUnit]) -> void:
+	var color: Color = BattleEffect.get_color("action_colors", "skill")
+	var focus: Vector3 = UniteCinematic.get_center(targets)
+	var direction: Vector3 = global_position.direction_to(focus)
+	var facing: CharacterSprite3D.Facing = CharacterSprite3D.get_facing(
+		Vector2(direction.x, direction.z))
+	_shield.show()
+	_play_pose(&"brace")
+	BattleEffect.spawn(AURA_SCENE, get_parent(), global_position, color)
+	await _wait(CAST_SECONDS)
+	await _lunge_to(focus - direction * STRIKE_DISTANCE, facing, APPROACH_SECONDS)
+	_play_pose(&"strike")
+	_sprite.show_step(facing)
 	for target: BattleUnit in targets:
-		if weapon_range == "L":
-			_shoot(target)
-		else:
-			BattleEffect.spawn(
-				SLASH_SCENE, get_parent(), target.global_position,
-				BattleEffect.get_color("action_colors", "slash"), direction.x < 0.0)
+		BattleEffect.spawn(BURST_SCENE, get_parent(), target.global_position, color)
+	_shake_camera(CRITICAL_CAMERA_SHAKE)
 	await _wait(STRIKE_SECONDS)
 
 
@@ -319,15 +443,6 @@ func _lunge_to(
 		_sprite.advance_walk(facing, get_process_delta_time() * 2.0),
 		0.0, 1.0, seconds).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	await tween.finished
-
-
-func _shoot(target: BattleUnit) -> void:
-	var height: Vector3 = Vector3.UP * BODY_HEIGHT
-	var projectile: BattleEffect = BattleEffect.spawn(
-		PROJECTILE_SCENE, get_parent(), _sprite.global_position,
-		BattleEffect.get_color("action_colors", "projectile"))
-	projectile.create_tween().tween_property(
-		projectile, "global_position", target.global_position + height, STRIKE_SECONDS)
 
 
 ## Aura berputar di bawah kaki, jeda, lalu sihirnya meledak di tiap target. Efek sihir
@@ -369,6 +484,7 @@ func _leave_afterimage() -> void:
 	ghost.hframes = _sprite.hframes
 	ghost.vframes = _sprite.vframes
 	ghost.frame = _sprite.frame
+	ghost.flip_h = _sprite.flip_h
 	ghost.pixel_size = _sprite.pixel_size
 	ghost.billboard = _sprite.billboard
 	ghost.texture_filter = _sprite.texture_filter
@@ -467,6 +583,7 @@ func _setup(new_id: String, data: Dictionary, new_team: Team, formation_slot: in
 	var weapon: Dictionary = DataManager.read_dict(data, "weapon")
 	weapon_attack = DataManager.read_int(weapon, "base_attack", 0)
 	weapon_range = DataManager.read_string(weapon, "range", "S")
+	_weapon_style = WeaponStyle.load_for(weapon)
 
 	_sprite.setup(data)
 	_stagger_label.text = DataManager.read_string(

@@ -29,6 +29,11 @@ var _go_back: Callable
 @onready var _item_button: Button = %ItemButton
 @onready var _defend_button: Button = %DefendButton
 @onready var _unite_button: Button = %UniteButton
+## Tetap tampil sendirian selama Auto Battle menyala, agar bisa dimatikan kapan saja.
+@onready var _auto_button: Button = %AutoButton
+@onready var _flee_button: Button = %FleeButton
+@onready var _manual_buttons: Array[Button] = [
+	_attack_button, _rune_button, _item_button, _defend_button, _unite_button, _flee_button]
 @onready var _option_panel: Control = %OptionPanel
 @onready var _options: VBoxContainer = %Options
 @onready var _status_panels: HBoxContainer = %StatusPanels
@@ -47,9 +52,12 @@ func _ready() -> void:
 	_item_button.pressed.connect(_show_items)
 	_defend_button.pressed.connect(_on_defend_button_pressed)
 	_unite_button.pressed.connect(_show_unites)
+	_auto_button.toggled.connect(_on_auto_button_toggled)
+	_flee_button.pressed.connect(_on_flee_button_pressed)
 	EventBus.battle_turn_started.connect(_on_event_bus_battle_turn_started)
 	EventBus.battle_unite_started.connect(_on_event_bus_battle_unite_started)
 	EventBus.battle_action_resolved.connect(_on_event_bus_battle_action_resolved)
+	EventBus.battle_flee_attempted.connect(_on_event_bus_battle_flee_attempted)
 	EventBus.battle_finished.connect(_on_event_bus_battle_finished)
 	EventBus.character_leveled_up.connect(_on_event_bus_character_leveled_up)
 	_message_label.text = ""
@@ -63,7 +71,12 @@ func _process(_delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed(&"ui_cancel") and _go_back.is_valid():
+	if not event.is_action_pressed(&"ui_cancel"):
+		return
+	if _auto_button.button_pressed:
+		get_viewport().set_input_as_handled()
+		_auto_button.button_pressed = false
+	elif _go_back.is_valid():
 		get_viewport().set_input_as_handled()
 		_go_back.call()
 
@@ -106,11 +119,21 @@ func _show_commands() -> void:
 	_message_label.text = _get_text("messages", "choose_command").format(
 		{"actor": _actor.display_name})
 
-	_set_enabled(_attack_button, not _turn_manager.get_attack_targets(_actor).is_empty())
+	# Tidak ada target berarti senjata S dipakai dari baris belakang.
+	var can_attack: bool = not _turn_manager.get_attack_targets(_actor).is_empty()
+	if not can_attack:
+		_message_label.text += " " + _get_text("messages", "out_of_reach")
+	_set_enabled(_attack_button, can_attack)
 	_set_enabled(_rune_button, _actor.get_spells().any(_actor.can_cast))
 	_set_enabled(_item_button, not GameState.get_battle_item_ids().is_empty())
 	_set_enabled(_unite_button, not _turn_manager.get_available_unites(_actor).is_empty())
-	_command_panel.show()
+	var can_flee: bool = _turn_manager.can_flee()
+	_set_enabled(_flee_button, can_flee)
+	_flee_button.text = _get_text("commands", "flee")
+	if can_flee:
+		_flee_button.text = _get_text("labels", "flee_option").format(
+			{"chance": roundi(_turn_manager.get_flee_chance() * 100.0)})
+	_refresh_command_panel(true)
 	if _attack_button.disabled:
 		_defend_button.grab_focus()
 	else:
@@ -203,8 +226,20 @@ func _submit(action: BattleAction) -> void:
 func _close_menus() -> void:
 	_go_back = Callable()
 	_highlighted_target = null
-	_command_panel.hide()
 	_option_panel.hide()
+	_refresh_command_panel(false)
+
+
+## Menampilkan seluruh perintah, atau hanya tombol Auto Battle bila sedang menyala.
+func _refresh_command_panel(is_choosing: bool) -> void:
+	var is_auto: bool = _auto_button.button_pressed
+	for button: Button in _manual_buttons:
+		button.visible = is_choosing
+	_auto_button.text = (
+		_get_text("labels", "auto_on") if is_auto else _get_text("commands", "auto"))
+	_command_panel.visible = is_choosing or is_auto
+	if is_auto:
+		_auto_button.grab_focus()
 
 
 func _open_options(go_back: Callable) -> void:
@@ -311,6 +346,26 @@ func _on_defend_button_pressed() -> void:
 	_submit(BattleAction.create(BattleAction.Type.DEFEND, _actor))
 
 
+func _on_flee_button_pressed() -> void:
+	_submit(BattleAction.create(BattleAction.Type.FLEE, _actor))
+
+
+## Menyalakan hanya mungkin dari menu perintah, jadi giliran yang sedang dipilih langsung diambil alih.
+func _on_auto_button_toggled(is_on: bool) -> void:
+	if is_on:
+		_submit(AutoBattleAI.choose_action(_turn_manager, _actor))
+	else:
+		_refresh_command_panel(false)
+
+
+## Ditunda satu langkah: TurnManager baru menunggu perintah setelah sinyal gilirannya selesai.
+func _submit_auto_action() -> void:
+	if _auto_button.button_pressed:
+		_submit(AutoBattleAI.choose_action(_turn_manager, _actor))
+	else:
+		_show_commands()
+
+
 func _on_event_bus_battle_turn_started(unit: BattleUnit) -> void:
 	_actor = unit
 	var names: PackedStringArray = []
@@ -327,7 +382,11 @@ func _on_event_bus_battle_turn_started(unit: BattleUnit) -> void:
 		parts.append(_get_text("debuffs", _request.initial_enemy_debuff))
 	parts.append(_get_text("labels", "turn_order").format({"names": " > ".join(names)}))
 	_turn_order_label.text = "   |   ".join(parts)
-	if unit.team == BattleUnit.Team.PARTY:
+	if unit.team != BattleUnit.Team.PARTY:
+		return
+	if _auto_button.button_pressed:
+		_submit_auto_action.call_deferred()
+	else:
 		_show_commands()
 
 
@@ -341,10 +400,19 @@ func _on_event_bus_battle_action_resolved(
 	_message_label.text = _describe_action(action, results)
 
 
+func _on_event_bus_battle_flee_attempted(actor: BattleUnit, is_success: bool) -> void:
+	_message_label.text = _get_text(
+		"messages", "flee_success" if is_success else "flee_failed").format(
+		{"actor": actor.display_name})
+
+
 func _on_event_bus_battle_finished(is_victory: bool) -> void:
 	_actor = null
+	_auto_button.set_pressed_no_signal(false)
 	_close_menus()
 	_turn_order_label.text = ""
+	if _turn_manager.has_fled():
+		return
 	_message_label.text = _get_text("messages", "victory" if is_victory else "defeat")
 
 

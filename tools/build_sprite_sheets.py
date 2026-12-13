@@ -1,0 +1,148 @@
+"""Mengolah sprite sheet dari AI (latar hijau, 4 kolom x 3 baris) menjadi sheet siap pakai.
+
+Jalankan dari folder proyek (butuh Python dengan Pillow dan NumPy):
+
+    python tools/build_sprite_sheets.py
+
+Masukan di assets/sprites/:
+    {id}_battle_sheet.jpeg, {id}_battle_enemy_sheet.jpeg
+        -> {id}_battle_sheet.png (512x384)
+    {id}_overworld_sheet.jpeg (arah depan) dan {id}_overworld_{arah}.jpeg
+        -> {id}_overworld_sheet.png (512x1920), hanya bila semua arah sudah ada
+
+Arah: frontleft, left, backleft, back (front_left dan back_left juga dikenali). Arah kanan tidak
+perlu digambar: CharacterSprite3D mencerminkan arah kiri dengan flip_h.
+"""
+
+import sys
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageFilter
+
+SPRITES = Path("assets/sprites")
+FRAME = 128
+COLUMNS, ROWS = 4, 3
+# Urutan baris = CharacterSprite3D.Facing dari DOWN sampai UP.
+DIRECTIONS = ["front", "frontleft", "left", "backleft", "back"]
+ALIASES = {"frontleft": "front_left", "backleft": "back_left"}
+# Tepi sel yang dibuang karena AI sering menggambar garis kisi.
+CELL_INSET = 0.011
+# Serpihan yang lebih kecil dari ini (piksel frame) dibuang.
+SPECK_PIXELS = 16
+
+
+def key_out_green(rgb: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Mengembalikan warna tanpa rona hijau latar dan alpha 0-1."""
+    red, green, blue = (rgb[..., index].astype(float) for index in range(3))
+    strongest = np.maximum(red, blue)
+    excess = green - strongest
+    alpha = 1.0 - np.clip((excess - 35.0) / 70.0, 0.0, 1.0)
+    cleaned = np.stack([red, np.minimum(green, strongest + 8.0), blue], axis=-1)
+    # Hanya tepi yang dekat latar yang dibersihkan; hijau di dalam pakaian dibiarkan.
+    background = Image.fromarray(((alpha < 0.5) * 255).astype(np.uint8))
+    near_background = np.asarray(background.filter(ImageFilter.MaxFilter(11))) > 0
+    color = np.where(near_background[..., None], cleaned, rgb.astype(float))
+    return color, alpha
+
+
+def remove_specks(solid: np.ndarray) -> np.ndarray:
+    """Membuang debu JPEG dan potongan senjata yang tumpah dari sel sebelah."""
+    size = solid.shape[0]
+    unvisited = {(int(row), int(column)) for row, column in np.argwhere(solid)}
+    parts: list[list[tuple[int, int]]] = []
+    while unvisited:
+        stack = [unvisited.pop()]
+        part = []
+        while stack:
+            row, column = stack.pop()
+            part.append((row, column))
+            for neighbor in [
+                    (row + y, column + x) for y in (-1, 0, 1) for x in (-1, 0, 1)]:
+                if neighbor in unvisited:
+                    unvisited.remove(neighbor)
+                    stack.append(neighbor)
+        parts.append(part)
+    result = np.zeros_like(solid)
+    body = max(parts, key=len, default=[])
+    for part in parts:
+        is_spill = any(
+            row in (0, size - 1) or column in (0, size - 1) for row, column in part)
+        if part is body or (len(part) >= SPECK_PIXELS and not is_spill):
+            result[tuple(np.transpose(part))] = True
+    return result
+
+
+def build_frame(cell: Image.Image) -> Image.Image:
+    color, alpha = key_out_green(np.asarray(cell.convert("RGB")))
+    # Rata-rata per piksel dengan warna dikali alpha, supaya tepi tidak tercampur hijau.
+    layers = [
+        np.asarray(Image.fromarray(layer.astype(np.float32)).resize(
+            (FRAME, FRAME), Image.Resampling.BOX))
+        for layer in [alpha * 255.0] + [color[..., index] * alpha for index in range(3)]]
+    coverage = layers[0] / 255.0
+    rgb = np.stack(layers[1:], axis=-1) / np.maximum(coverage, 1e-3)[..., None]
+    solid = remove_specks(coverage > 0.5)
+    frame = np.zeros((FRAME, FRAME, 4), np.uint8)
+    frame[..., :3] = np.clip(rgb, 0, 255) * solid[..., None]
+    frame[..., 3] = solid * 255
+    # Telapak kaki harus menyentuh tepi bawah frame.
+    filled = np.nonzero(solid.any(axis=1))[0]
+    if filled.size:
+        frame = np.roll(frame, FRAME - 1 - filled[-1], axis=0)
+    return Image.fromarray(frame)
+
+
+def build_sheet(path: Path) -> Image.Image:
+    source = Image.open(path)
+    width, height = source.width / COLUMNS, source.height / ROWS
+    sheet = Image.new("RGBA", (FRAME * COLUMNS, FRAME * ROWS))
+    for row in range(ROWS):
+        for column in range(COLUMNS):
+            box = [
+                (column + CELL_INSET) * width, (row + CELL_INSET) * height,
+                (column + 1 - CELL_INSET) * width, (row + 1 - CELL_INSET) * height]
+            frame = build_frame(source.crop([round(value) for value in box]))
+            sheet.paste(frame, (column * FRAME, row * FRAME))
+    return sheet
+
+
+def find_source(stem: str) -> Path | None:
+    for extension in ("jpeg", "jpg", "webp"):
+        path = SPRITES / f"{stem}.{extension}"
+        if path.exists():
+            return path
+    return None
+
+
+def build_overworld(character_id: str) -> None:
+    sources = {"front": find_source(f"{character_id}_overworld_sheet")}
+    for direction in DIRECTIONS[1:]:
+        sources[direction] = (
+            find_source(f"{character_id}_overworld_{direction}")
+            or find_source(f"{character_id}_overworld_{ALIASES.get(direction, direction)}"))
+    missing = [direction for direction in DIRECTIONS if sources[direction] is None]
+    if missing:
+        print(f"TUNGGU {character_id}_overworld: belum ada {', '.join(missing)}")
+        return
+    result = Image.new("RGBA", (FRAME * COLUMNS, FRAME * ROWS * len(DIRECTIONS)))
+    for index, direction in enumerate(DIRECTIONS):
+        result.paste(build_sheet(sources[direction]), (0, index * FRAME * ROWS))
+    output = SPRITES / f"{character_id}_overworld_sheet.png"
+    result.save(output)
+    print(f"BUAT   {output}")
+
+
+def main() -> None:
+    if not SPRITES.is_dir():
+        sys.exit("Jalankan dari folder proyek (assets/sprites tidak ditemukan).")
+    for source in sorted(SPRITES.glob("*_battle*_sheet.jp*g")):
+        output = source.with_suffix(".png")
+        build_sheet(source).save(output)
+        print(f"BUAT   {output}")
+    for source in sorted(SPRITES.glob("*_overworld_sheet.jp*g")):
+        build_overworld(source.name.split("_overworld_")[0])
+
+
+if __name__ == "__main__":
+    main()

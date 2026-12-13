@@ -4,6 +4,7 @@ extends CanvasLayer
 ## GearPanel, dan membuka isi tas lewat InventoryUI.
 ##
 ## Dibuka dengan aksi input `open_menu` di field; permainan dijeda selama menu terbuka.
+## Guest punya bagian sendiri: tidak bisa dipindahkan dan perlengkapannya hanya bisa dilihat.
 ## Cara pakai: pilih satu anggota, lalu pilih tujuannya. Formasi disimpan di GameState.
 ## Pemain tidak bisa menyimpan atau memuat di sini: menyimpan di penginapan (InnUI), memuat di
 ## TitleScreen lewat tombol Return to Title.
@@ -13,6 +14,9 @@ const CARD_SCENE: PackedScene = preload("res://scenes/ui/PartyMemberCard.tscn")
 
 var _slot_cards: Array[PartyMemberCard] = []
 var _reserve_cards: Array[PartyMemberCard] = []
+var _guest_cards: Array[PartyMemberCard] = []
+## Kartu yang perlengkapannya sedang dibuka di GearPanel.
+var _gear_card: PartyMemberCard
 ## Kartu yang menunggu tujuan; `null` jika belum ada yang dipilih.
 var _selected: PartyMemberCard
 var _is_in_dialogue: bool = false
@@ -33,6 +37,8 @@ var _is_in_dialogue: bool = false
 @onready var _front_row: HBoxContainer = %FrontRow
 @onready var _back_label: Label = %BackLabel
 @onready var _back_row: HBoxContainer = %BackRow
+@onready var _guest_label: Label = %GuestLabel
+@onready var _guest_row: HBoxContainer = %GuestRow
 @onready var _reserve_label: Label = %ReserveLabel
 @onready var _reserve_list: VBoxContainer = %ReserveList
 @onready var _reserve_empty_label: Label = %ReserveEmptyLabel
@@ -59,6 +65,9 @@ func _ready() -> void:
 	for slot: int in GameState.PARTY_SIZE:
 		_slot_cards.append(
 			_add_card(_front_row if GameState.is_front_row(slot) else _back_row, slot))
+	_guest_label.text = _get_text("guest").format({"max": GameState.GUEST_SIZE})
+	for index: int in GameState.GUEST_SIZE:
+		_guest_cards.append(_add_card(_guest_row, PartyMemberCard.GUEST))
 
 	_inventory_button.pressed.connect(_on_inventory_button_pressed)
 	_inventory.closed.connect(_on_inventory_closed)
@@ -135,6 +144,11 @@ func _refresh() -> void:
 	for slot: int in slots.size():
 		_slot_cards[slot].show_character(slots[slot])
 
+	var guests: Array[String] = GameState.guest_party
+	for index: int in _guest_cards.size():
+		_guest_cards[index].show_character(
+			guests[index] if index < guests.size() else GameState.EMPTY_SLOT)
+
 	var reserve: Array[String] = GameState.reserve_party
 	while _reserve_cards.size() < reserve.size():
 		_reserve_cards.append(_add_card(_reserve_list, PartyMemberCard.RESERVE))
@@ -163,9 +177,20 @@ func _select(card: PartyMemberCard) -> void:
 		_hint_label.text = _get_text("hint_pick")
 		return
 	card.set_selected(true)
-	_hint_label.text = _get_text("hint_place").format({
-		"name": DataManager.read_string(
-			DataManager.get_character(card.character_id), "name", card.character_id)})
+	_hint_label.text = _get_text("hint_place").format({"name": _get_character_name(card)})
+
+
+func _get_character_name(card: PartyMemberCard) -> String:
+	return DataManager.read_string(
+		DataManager.get_character(card.character_id), "name", card.character_id)
+
+
+## Menampilkan perlengkapan sebuah kartu; fokus kembali kepadanya setelah GearPanel ditutup.
+func _open_gear(card: PartyMemberCard) -> void:
+	_gear_card = card
+	_select(null)
+	_page.hide()
+	_gear_panel.open(card.character_id, card.slot == PartyMemberCard.GUEST)
 
 
 ## Memindahkan isi kartu `from` ke `to`; penghuni lama `to` mengisi tempat `from`.
@@ -177,6 +202,11 @@ func _move(from: PartyMemberCard, to: PartyMemberCard) -> void:
 
 
 func _show_detail(card: PartyMemberCard) -> void:
+	if _selected == null:
+		var is_guest: bool = (
+			card.slot == PartyMemberCard.GUEST and card.character_id != GameState.EMPTY_SLOT)
+		_hint_label.text = _get_text("hint_guest" if is_guest else "hint_pick").format(
+			{"name": _get_character_name(card)} if is_guest else {})
 	if card.character_id == GameState.EMPTY_SLOT:
 		_detail_name_label.text = _get_text("empty_slot")
 		_detail_stats_label.text = ""
@@ -192,9 +222,11 @@ func _show_detail(card: PartyMemberCard) -> void:
 	var state: GameState.CharacterState = GameState.get_character_state(card.character_id)
 	var gear: Dictionary[String, String] = state.equipped_gear
 	var stats: Dictionary[String, int] = GameState.get_total_stats(state)
-	var parts: PackedStringArray = [_get_text("experience").format({
-		"current": state.experience,
-		"next": LevelRules.get_experience_to_next(state.level)})]
+	var parts: PackedStringArray = []
+	if card.slot != PartyMemberCard.GUEST:
+		parts.append(_get_text("experience").format({
+			"current": state.experience,
+			"next": LevelRules.get_experience_to_next(state.level)}))
 	for stat: String in stats:
 		parts.append("%s %d" % [GearText.get_stat_name(stat), stats[stat]])
 	var block_chance: float = GearRules.get_block_chance(gear)
@@ -239,7 +271,15 @@ func _get_text(key: String) -> String:
 # --- Sinyal ---
 
 func _on_card_pressed(card: PartyMemberCard) -> void:
-	if card == _selected:
+	if card.slot == PartyMemberCard.GUEST:
+		if card.character_id == GameState.EMPTY_SLOT:
+			return
+		if _selected == null:
+			_open_gear(card)
+		else:
+			_hint_label.text = _get_text("guest_locked").format(
+				{"name": _get_character_name(card)})
+	elif card == _selected:
 		_select(null)
 	elif _selected == null or (
 			_selected.slot == PartyMemberCard.RESERVE and card.slot == PartyMemberCard.RESERVE):
@@ -259,17 +299,13 @@ func _on_send_to_reserve_button_pressed() -> void:
 	card.grab_focus()
 
 
-## Kartu tetap terpilih agar fokus bisa kembali kepadanya setelah GearPanel ditutup.
 func _on_gear_button_pressed() -> void:
-	_page.hide()
-	_gear_panel.open(_selected.character_id)
+	_open_gear(_selected)
 
 
 func _on_gear_panel_closed() -> void:
-	var card: PartyMemberCard = _selected
-	_select(null)
 	_page.show()
-	card.grab_focus()
+	_gear_card.grab_focus()
 
 
 func _on_settings_button_pressed() -> void:

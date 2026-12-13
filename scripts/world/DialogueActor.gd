@@ -2,6 +2,19 @@ class_name DialogueActor
 extends Node3D
 ## Pemeran yang hanya tampil selama satu dialog: masuk pada `enter_node_id`,
 ## pergi pada `exit_node_id` (opsional), dan selalu hilang saat dialog selesai.
+##
+## FieldCutscene bisa menggerakkannya langsung lewat `enter()`, `run_to()`, dan `collapse()`.
+
+## Dipancarkan setiap kali pemeran sampai di tujuannya.
+signal arrived
+
+## Di atas kecepatan ini pemeran memakai animasi lari.
+const RUN_SPEED: float = 4.0
+const FALL_SECONDS: float = 0.28
+const LIE_SECONDS: float = 0.5
+const FADE_SECONDS: float = 0.35
+## Jarak terdorong saat jatuh.
+const KNOCKBACK: float = 0.45
 
 ## ID di `characters.json`, `monsters.json`, atau `npcs.json`.
 @export var npc_id: String = ""
@@ -16,9 +29,12 @@ extends Node3D
 @export_range(0.1, 20.0, 0.1) var move_speed: float = 3.5
 ## Arah hadap setelah sampai.
 @export var facing: CharacterSprite3D.Facing = CharacterSprite3D.Facing.DOWN
+## Skala tampilan dan kecepatan; di bawah 1 untuk World Map.
+@export_range(0.2, 1.0, 0.05) var miniature_scale: float = 1.0
 
 var _destination: Vector3 = Vector3.ZERO
 var _is_leaving: bool = false
+var _speed: float = 0.0
 
 @onready var _stage_position: Vector3 = position
 @onready var _sprite: CharacterSprite3D = %Sprite
@@ -27,6 +43,8 @@ var _is_leaving: bool = false
 func _ready() -> void:
 	hide()
 	set_process(false)
+	add_to_group(PartyStage.CAST_GROUP)
+	_sprite.display_scale = miniature_scale
 	_sprite.setup(DataManager.get_actor(npc_id))
 	EventBus.dialogue_node_shown.connect(_on_event_bus_dialogue_node_shown)
 	EventBus.dialogue_finished.connect(_on_event_bus_dialogue_finished)
@@ -34,7 +52,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	var direction: Vector3 = _destination - position
-	position = position.move_toward(_destination, move_speed * delta)
+	position = position.move_toward(_destination, _speed * delta)
 	if position.is_equal_approx(_destination):
 		_stop()
 		return
@@ -43,11 +61,51 @@ func _process(delta: float) -> void:
 	if ground_direction.is_zero_approx():
 		_sprite.show_idle(facing)
 	else:
-		_sprite.advance_walk(CharacterSprite3D.get_facing(ground_direction), delta)
+		_sprite.advance_walk(
+			CharacterSprite3D.get_facing(ground_direction), delta, _speed > RUN_SPEED)
 
 
-func _move_to(destination: Vector3) -> void:
+## Tampil dan masuk dari `enter_offset` ke posisinya.
+func enter() -> void:
+	_is_leaving = false
+	position = _stage_position + enter_offset
+	_sprite.show_idle(facing)
+	show()
+	_move_to(_stage_position, move_speed * miniature_scale)
+
+
+func is_moving() -> bool:
+	return is_processing()
+
+
+## Berlari ke titik di dunia; selesai saat sampai.
+func run_to(destination: Vector3, speed: float) -> void:
+	_is_leaving = false
+	_move_to(get_parent_node_3d().to_local(destination), speed)
+	await arrived
+
+
+## Terpental ke `direction` (-1 kiri, 1 kanan), jatuh, lalu menghilang.
+func collapse(direction: float) -> void:
+	set_process(false)
+	_sprite.show_idle(facing)
+	# Billboard mengabaikan rotasi, sedangkan kamera field tidak pernah berputar.
+	_sprite.billboard = BaseMaterial3D.BILLBOARD_DISABLED
+	var tween: Tween = create_tween().set_parallel().set_trans(Tween.TRANS_QUAD)
+	tween.tween_property(_sprite, "rotation:z", -direction * PI * 0.5, FALL_SECONDS)
+	tween.tween_property(
+		_sprite, "position", Vector3(direction * KNOCKBACK, 0.2, 0.0), FALL_SECONDS)
+	tween.chain().tween_interval(LIE_SECONDS)
+	tween.chain().tween_callback(
+		_sprite.set_alpha_cut_mode.bind(SpriteBase3D.ALPHA_CUT_DISABLED))
+	tween.chain().tween_property(_sprite, "modulate:a", 0.0, FADE_SECONDS)
+	await tween.finished
+	hide()
+
+
+func _move_to(destination: Vector3, speed: float) -> void:
 	_destination = destination
+	_speed = speed
 	set_process(true)
 
 
@@ -56,20 +114,17 @@ func _stop() -> void:
 	_sprite.show_idle(facing)
 	if _is_leaving:
 		hide()
+	arrived.emit()
 
 
 func _on_event_bus_dialogue_node_shown(shown_dialogue_id: String, node_id: String) -> void:
 	if shown_dialogue_id != dialogue_id:
 		return
 	if node_id == enter_node_id:
-		_is_leaving = false
-		position = _stage_position + enter_offset
-		_sprite.show_idle(facing)
-		show()
-		_move_to(_stage_position)
+		enter()
 	elif node_id == exit_node_id:
 		_is_leaving = true
-		_move_to(_stage_position + exit_offset)
+		_move_to(_stage_position + exit_offset, move_speed)
 
 
 func _on_event_bus_dialogue_finished(finished_dialogue_id: String) -> void:

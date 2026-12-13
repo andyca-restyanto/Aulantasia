@@ -29,7 +29,7 @@ signal character_leveled_up(character_id: String, level: int)
 @warning_ignore("unused_signal")
 signal rune_equipped(character_id: String, slot_name: String, rune_id: String)
 
-## Dipancarkan saat susunan 6 slot party berubah.
+## Dipancarkan saat susunan 6 slot party atau `GameState.guest_party` berubah.
 @warning_ignore("unused_signal")
 signal party_changed(party_slots: Array[String])
 
@@ -130,6 +130,10 @@ signal battle_action_resolved(action: BattleAction, results: Array[DamageCalcula
 @warning_ignore("unused_signal")
 signal battle_unite_started(action: BattleAction)
 
+## Dipancarkan setelah party mencoba kabur; bila berhasil, `battle_finished(false)` menyusul.
+@warning_ignore("unused_signal")
+signal battle_flee_attempted(actor: BattleUnit, is_success: bool)
+
 ## Dipancarkan saat HP atau spell charge sebuah unit berubah.
 @warning_ignore("unused_signal")
 signal battle_unit_changed(unit: BattleUnit)
@@ -153,6 +157,10 @@ signal bark_requested(speaker: Node3D, text: String, seconds: float)
 ## Dipancarkan aksi dialog `wake_up_from_bed`; dijalankan BedSleeper di map.
 @warning_ignore("unused_signal")
 signal wake_up_requested
+
+## Dipancarkan aksi dialog `play_cutscene`; dijalankan FieldCutscene di peta yang ID-nya sama.
+@warning_ignore("unused_signal")
+signal cutscene_requested(cutscene_id: String)
 
 ## Dipancarkan scene setelah adegan sebuah aksi dialog selesai. DialogueBox menunggunya sebelum
 ## lanjut jika aksi itu memakai `pause_dialogue: true`; `action_type` = `type` aksinya.
