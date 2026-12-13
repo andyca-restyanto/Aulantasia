@@ -36,12 +36,7 @@ func setup_placement(new_npc_id: String, placement: Dictionary) -> void:
 	npc_id = new_npc_id
 	_placement_condition = DataManager.read_dict(placement, "condition")
 	_npc_dialogues = DataManager.read_array(DataManager.get_entry("npcs", npc_id), "dialogues")
-	var facing_name: String = DataManager.read_string(placement, "facing", "down").to_upper()
-	if CharacterSprite3D.Facing.has(facing_name):
-		facing = CharacterSprite3D.Facing[facing_name]
-	else:
-		push_warning("NPCInteractable: arah '%s' milik '%s' tidak dikenal." % [
-			facing_name, npc_id])
+	facing = _read_facing(placement)
 
 
 func is_available() -> bool:
@@ -50,8 +45,7 @@ func is_available() -> bool:
 
 func interact(player_position: Vector3) -> void:
 	if not npc_id.is_empty():
-		var direction: Vector3 = player_position - global_position
-		_sprite.show_idle(CharacterSprite3D.get_facing(Vector2(direction.x, direction.z)))
+		_face_player(player_position)
 	var dialogue_id: String = _get_next_dialogue()
 	if dialogue_id.is_empty():
 		EventBus.npc_line_requested.emit(npc_id, _get_next_line())
@@ -61,6 +55,20 @@ func interact(player_position: Vector3) -> void:
 
 func set_highlighted(is_highlighted: bool) -> void:
 	_bubble.set_active(is_highlighted and not npc_id.is_empty())
+
+
+## Arah hadap dari `facing` ("down", "up_left", ...) di sebuah entri penempatan.
+func _read_facing(placement: Dictionary) -> CharacterSprite3D.Facing:
+	var facing_name: String = DataManager.read_string(placement, "facing", "down").to_upper()
+	if CharacterSprite3D.Facing.has(facing_name):
+		return CharacterSprite3D.Facing[facing_name]
+	push_warning("NPCInteractable: arah '%s' milik '%s' tidak dikenal." % [facing_name, npc_id])
+	return CharacterSprite3D.Facing.DOWN
+
+
+func _face_player(player_position: Vector3) -> void:
+	var direction: Vector3 = player_position - global_position
+	_sprite.show_idle(CharacterSprite3D.get_facing(Vector2(direction.x, direction.z)))
 
 
 func _is_present() -> bool:

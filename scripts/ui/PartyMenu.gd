@@ -24,6 +24,8 @@ var _is_waiting_for_tablet: bool = false
 @onready var _potch_label: Label = %PotchLabel
 @onready var _load_panel: LoadPanel = %LoadPanel
 @onready var _tablet_button: Button = %TabletButton
+@onready var _controls_button: Button = %ControlsButton
+@onready var _control_settings: ControlSettingsUI = %ControlSettingsUI
 @onready var _close_button: Button = %CloseButton
 @onready var _front_label: Label = %FrontLabel
 @onready var _front_row: HBoxContainer = %FrontRow
@@ -44,6 +46,7 @@ func _ready() -> void:
 	hide()
 	_title_label.text = _get_text("title")
 	_tablet_button.text = _get_text("open_tablet")
+	_controls_button.text = _get_text("controls")
 	_close_button.text = _get_text("close")
 	_front_label.text = _get_text("front_row")
 	_back_label.text = _get_text("back_row")
@@ -55,6 +58,8 @@ func _ready() -> void:
 			_add_card(_front_row if GameState.is_front_row(slot) else _back_row, slot))
 
 	_tablet_button.pressed.connect(_on_tablet_button_pressed)
+	_controls_button.pressed.connect(_on_controls_button_pressed)
+	_control_settings.closed.connect(_on_control_settings_closed)
 	_close_button.pressed.connect(close)
 	_gear_button.pressed.connect(_on_gear_button_pressed)
 	_gear_panel.closed.connect(_on_gear_panel_closed)
@@ -263,6 +268,17 @@ func _on_gear_panel_closed() -> void:
 	_select(null)
 	_page.show()
 	card.grab_focus()
+
+
+func _on_controls_button_pressed() -> void:
+	_select(null)
+	_page.hide()
+	_control_settings.open()
+
+
+func _on_control_settings_closed() -> void:
+	_page.show()
+	_controls_button.grab_focus()
 
 
 func _on_tablet_button_pressed() -> void:

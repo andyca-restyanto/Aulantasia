@@ -85,6 +85,13 @@
             "condition": {
               "required_flag": "kael_joined"
             }
+          },
+          {
+            "scene_path": "res://scenes/world/OakhavenPort.tscn",
+            "condition": {
+              "required_flag": "oakhaven_errand_started",
+              "blocked_by_flag": "ishwara_prologue_done"
+            }
           }
         ]
       },
@@ -256,6 +263,20 @@
     },
     "objectives": [
       {
+        "text": "Ikuti jalan ke timur sampai Pelabuhan Oakhaven.",
+        "condition": {
+          "required_flag": "oakhaven_errand_started",
+          "blocked_by_flag": "oakhaven_first_visit_done"
+        }
+      },
+      {
+        "text": "Pulang ke Desa Ishwara sebelum pesta panen mulai.",
+        "condition": {
+          "required_flag": "oakhaven_first_visit_done",
+          "blocked_by_flag": "ishwara_prologue_done"
+        }
+      },
+      {
         "text": "Desa Ishwara ada di dekat sini. Soren menunggu di pos jaga utara.",
         "condition": {
           "blocked_by_flag": "ishwara_prologue_done"
@@ -339,9 +360,23 @@
         }
       },
       {
-        "text": "Pesta panen sudah mulai! Duduk di dekat api unggun di alun-alun.",
+        "text": "Temui Tetua Desa di rumahnya, di dekat pos jaga utara.",
         "condition": {
           "required_flag": "soren_sparring_done",
+          "blocked_by_flag": "oakhaven_errand_started"
+        }
+      },
+      {
+        "text": "Antar kayu bakar ke Oakhaven. Keluar lewat gerbang timur desa.",
+        "condition": {
+          "required_flag": "oakhaven_errand_started",
+          "blocked_by_flag": "oakhaven_first_visit_done"
+        }
+      },
+      {
+        "text": "Pesta panen sudah mulai! Duduk di dekat api unggun di alun-alun.",
+        "condition": {
+          "required_flag": "oakhaven_first_visit_done",
           "blocked_by_flag": "ishwara_prologue_done"
         }
       }
@@ -484,6 +519,27 @@
       0
     ],
     "objectives": [
+      {
+        "text": "Antar kayu bakar ke tabib Mira di klinik, di sebelah timur alun-alun.",
+        "condition": {
+          "required_flag": "oakhaven_errand_started",
+          "blocked_by_flag": "mira_first_met"
+        }
+      },
+      {
+        "text": "Mampir ke dermaga timur sebelum pulang.",
+        "condition": {
+          "required_flag": "mira_first_met",
+          "blocked_by_flag": "oakhaven_first_visit_done"
+        }
+      },
+      {
+        "text": "Pulang ke Ishwara. Keluar lewat gerbang barat.",
+        "condition": {
+          "required_flag": "oakhaven_first_visit_done",
+          "blocked_by_flag": "ishwara_prologue_done"
+        }
+      },
       {
         "text": "Masuk ke alun-alun Oakhaven.",
         "condition": {

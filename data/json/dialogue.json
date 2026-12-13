@@ -382,7 +382,7 @@
           "emotion": "happy",
           "portrait_side": "right",
           "text": "Hah. Iya, deh. Bertiga terus. Lupain saja omonganku tadi.",
-          "next_node": "yumi_food"
+          "next_node": "soren_elder"
         },
         {
           "node_id": "guard",
@@ -391,15 +391,24 @@
           "emotion": "happy",
           "portrait_side": "left",
           "text": "Kebalik! Yang suka ketiduran siapa, coba?",
-          "next_node": "yumi_food"
+          "next_node": "soren_elder"
         },
         {
-          "node_id": "yumi_food",
+          "node_id": "soren_elder",
+          "speaker_id": "char_03",
+          "speaker_name": "Soren",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Oh iya, tadi pagi Tetua nyariin kalian. Katanya ada yang mau dititip ke pesisir. Rumahnya pas di bawah sini.",
+          "next_node": "yumi_errand"
+        },
+        {
+          "node_id": "yumi_errand",
           "speaker_id": "char_02",
           "speaker_name": "Yumi",
           "emotion": "happy",
           "portrait_side": "left",
-          "text": "Eh, cium, nggak? Itu sup labunya Bu Sari! Ayo ke alun-alun, nanti kehabisan!",
+          "text": "Titip apa, ya? Ayo, Raiden! Pestanya kan baru mulai malam, masih sempat. Soren, siapin spons cucinya!",
           "actions": [
             { "type": "heal_all_party" },
             { "type": "set_flag", "flag_name": "soren_sparring_done", "value": true }
@@ -408,9 +417,595 @@
         }
       ]
     },
-    "ev00c_harvest_banquet": {
+    "ev00b_elder_errand": {
       "trigger_condition": {
         "required_flag": "soren_sparring_done",
+        "blocked_by_flag": "oakhaven_errand_started"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_village_elder",
+          "speaker_name": "Tetua Desa",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Nah, ini dia dua-duanya. Keringatan begitu, habis dihajar Soren, ya?",
+          "next_node": "yumi_brag"
+        },
+        {
+          "node_id": "yumi_brag",
+          "speaker_id": "char_02",
+          "speaker_name": "Yumi",
+          "emotion": "happy",
+          "portrait_side": "left",
+          "text": "Kebalik, Kek! Soren yang nyerah. Nanti malam dia yang cuci piring.",
+          "next_node": "elder_ask"
+        },
+        {
+          "node_id": "elder_ask",
+          "speaker_id": "npc_village_elder",
+          "speaker_name": "Tetua Desa",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Berarti masih kuat gotong, dong. Tolong antar seikat kayu bakar ini ke Oakhaven, ya. Buat tabib Mira di klinik.",
+          "next_node": "raiden_far"
+        },
+        {
+          "node_id": "raiden_far",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "surprised",
+          "portrait_side": "left",
+          "text": "Oakhaven? Pelabuhan di pesisir timur itu? Kami belum pernah main sejauh itu, Kek.",
+          "next_node": "elder_trade"
+        },
+        {
+          "node_id": "elder_trade",
+          "speaker_id": "npc_village_elder",
+          "speaker_name": "Tetua Desa",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Makanya, sekalian lihat-lihat. Klinik itu butuh api terus buat rebus obat. Gantinya, Mira sudah siapin ramuan encok buat Kakek.",
+          "next_node": "elder_evacuate"
+        },
+        {
+          "node_id": "elder_evacuate",
+          "speaker_id": "npc_village_elder",
+          "speaker_name": "Tetua Desa",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "Besok kita mulai ngungsi ke bukit timur. Tanpa obat itu, Kakek harus kalian gotong sampai atas.",
+          "next_node": "raiden_choice"
+        },
+        {
+          "node_id": "raiden_choice",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Wah, mending gotong kayu, deh.",
+          "choices": [
+            {
+              "label": "Sempat pulang sebelum pesta nggak, Kek?",
+              "next_node": "ask_time"
+            },
+            {
+              "label": "Mana kayunya? Sini, kuangkat.",
+              "next_node": "lift_wood"
+            }
+          ]
+        },
+        {
+          "node_id": "ask_time",
+          "speaker_id": "npc_village_elder",
+          "speaker_name": "Tetua Desa",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Sempat, kalau berangkat sekarang. Asal jangan ketiduran di jalan, Raiden.",
+          "next_node": "yumi_sea"
+        },
+        {
+          "node_id": "lift_wood",
+          "speaker_id": "npc_village_elder",
+          "speaker_name": "Tetua Desa",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Itu, di dekat pintu. Angkatnya pakai lutut, jangan pakai pinggang. Nanti nasibmu kayak Kakek.",
+          "next_node": "yumi_sea"
+        },
+        {
+          "node_id": "yumi_sea",
+          "speaker_id": "char_02",
+          "speaker_name": "Yumi",
+          "emotion": "happy",
+          "portrait_side": "left",
+          "text": "Berarti kita bakal lihat laut! Aku belum pernah lihat laut! Ayo, Raiden, cepetan!",
+          "next_node": "elder_gate"
+        },
+        {
+          "node_id": "elder_gate",
+          "speaker_id": "npc_village_elder",
+          "speaker_name": "Tetua Desa",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Gerbang timur sudah Kakek suruh buka. Jalan setapaknya jangan ditinggal, ya. Di padang rumput banyak binatang buas.",
+          "actions": [
+            { "type": "set_flag", "flag_name": "oakhaven_errand_started", "value": true }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "ev00_worldmap_intro": {
+      "trigger_condition": {
+        "required_flag": "oakhaven_errand_started",
+        "blocked_by_flag": "worldmap_intro_seen"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "char_02",
+          "speaker_name": "Yumi",
+          "emotion": "surprised",
+          "portrait_side": "right",
+          "text": "Wah... luas banget! Dari atap lumbung nggak pernah kelihatan sejauh ini.",
+          "next_node": "raiden_heavy"
+        },
+        {
+          "node_id": "raiden_heavy",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "sad",
+          "portrait_side": "left",
+          "text": "Kayunya berat banget. Kok kamu nggak bawa apa-apa, sih?",
+          "next_node": "yumi_spirit"
+        },
+        {
+          "node_id": "yumi_spirit",
+          "speaker_id": "char_02",
+          "speaker_name": "Yumi",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Bawa, kok. Aku bawa semangat.",
+          "next_node": "raiden_route"
+        },
+        {
+          "node_id": "raiden_route",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Ya sudah. Kita ikuti jalan ke timur sampai kelihatan laut. Oakhaven ada di ujungnya.",
+          "next_node": "yumi_grass"
+        },
+        {
+          "node_id": "yumi_grass",
+          "speaker_id": "char_02",
+          "speaker_name": "Yumi",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Jangan keluar dari jalan, ya. Barusan ada yang gerak-gerak di rumput sebelah sana.",
+          "next_node": "raiden_sheep"
+        },
+        {
+          "node_id": "raiden_sheep",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Semoga cuma domba.",
+          "actions": [
+            { "type": "set_flag", "flag_name": "worldmap_intro_seen", "value": true }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "ev00_oakhaven_arrival": {
+      "trigger_condition": {
+        "required_flag": "oakhaven_errand_started",
+        "blocked_by_flag": "oakhaven_arrival_seen"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Bau asin langsung menyambut di gerbang pasar. Pedagang saling teriak, gerobak ikan lewat tanpa henti, dan burung camar berebut sisa tangkapan.",
+          "next_node": "yumi_sea"
+        },
+        {
+          "node_id": "yumi_sea",
+          "speaker_id": "char_02",
+          "speaker_name": "Yumi",
+          "emotion": "surprised",
+          "portrait_side": "right",
+          "text": "Raiden, itu laut! Beneran nggak ada ujungnya! Terus itu kapal semua?!",
+          "next_node": "raiden_crowd"
+        },
+        {
+          "node_id": "raiden_crowd",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "surprised",
+          "portrait_side": "left",
+          "text": "Orangnya banyak banget. Warga Ishwara dikumpulin semua juga cuma cukup buat satu gang di sini.",
+          "next_node": "fisher_sell"
+        },
+        {
+          "node_id": "fisher_sell",
+          "speaker_id": "npc_fisherman",
+          "speaker_name": "Nelayan Tua",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Ikan! Ikan segar, baru turun dari kapal! Eh, Nak, jangan bengong di tengah jalan. Nanti ketabrak gerobak!",
+          "next_node": "yumi_fish"
+        },
+        {
+          "node_id": "yumi_fish",
+          "speaker_id": "char_02",
+          "speaker_name": "Yumi",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Ikannya masih gerak! Di desa kami ikan adanya yang sudah diasinin, Kek.",
+          "next_node": "fisher_clinic"
+        },
+        {
+          "node_id": "fisher_clinic",
+          "speaker_id": "npc_fisherman",
+          "speaker_name": "Nelayan Tua",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Hahaha! Baru pertama ke sini, ya? Kalau kayu itu buat klinik, jalan terus ke timur. Rumahnya pas sebelum dermaga.",
+          "next_node": "raiden_choice"
+        },
+        {
+          "node_id": "raiden_choice",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "happy",
+          "portrait_side": "left",
+          "text": "Makasih, Kek! Yumi, gimana?",
+          "choices": [
+            {
+              "label": "Beli ikan satu, yuk. Buat Bu Sari.",
+              "next_node": "buy_fish"
+            },
+            {
+              "label": "Antar kayunya dulu. Punggungku mau patah.",
+              "next_node": "deliver_first"
+            }
+          ]
+        },
+        {
+          "node_id": "buy_fish",
+          "speaker_id": "char_02",
+          "speaker_name": "Yumi",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Uang kita cuma cukup buat siripnya, tahu. Antar kayunya dulu, baru kita lihat-lihat.",
+          "next_node": "raiden_quiet"
+        },
+        {
+          "node_id": "deliver_first",
+          "speaker_id": "char_02",
+          "speaker_name": "Yumi",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Iya, iya. Tapi habis itu kita lihat-lihat, ya! Janji!",
+          "next_node": "raiden_quiet"
+        },
+        {
+          "node_id": "raiden_quiet",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "happy",
+          "portrait_side": "left",
+          "text": "Di desa, jalan lima langkah saja sudah disapa tiga orang. Di sini nggak ada yang nengok. Aneh, tapi seru juga.",
+          "actions": [
+            { "type": "set_flag", "flag_name": "oakhaven_arrival_seen", "value": true }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "ev00_oakhaven_mira_intro": {
+      "trigger_condition": {
+        "required_flag": "oakhaven_arrival_seen",
+        "blocked_by_flag": "mira_first_met"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "char_05",
+          "speaker_name": "Mira",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Yang batuk duduk di kiri, yang cuma mau ngobrol... Lho, itu kayu bakar?",
+          "next_node": "raiden_deliver"
+        },
+        {
+          "node_id": "raiden_deliver",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "sad",
+          "portrait_side": "left",
+          "text": "Dari Tetua Desa Ishwara. Ini ditaruh di mana, ya? Punggungku sudah nggak kerasa.",
+          "next_node": "mira_hello"
+        },
+        {
+          "node_id": "mira_hello",
+          "speaker_id": "char_05",
+          "speaker_name": "Mira",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Di samping tungku saja. Syukurlah, kayuku tinggal dua batang. Aku Mira, tabib di sini. Kalian siapa?",
+          "next_node": "yumi_hello"
+        },
+        {
+          "node_id": "yumi_hello",
+          "speaker_id": "char_02",
+          "speaker_name": "Yumi",
+          "emotion": "happy",
+          "portrait_side": "left",
+          "text": "Aku Yumi! Yang jalannya bungkuk ini Raiden.",
+          "next_node": "mira_hand"
+        },
+        {
+          "node_id": "mira_hand",
+          "speaker_id": "char_05",
+          "speaker_name": "Mira",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Sebentar, Raiden. Coba lihat tanganmu. Tuh, kan, ketusuk serpihan kayu. Duduk dulu.",
+          "next_node": "raiden_ouch"
+        },
+        {
+          "node_id": "raiden_ouch",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "surprised",
+          "portrait_side": "left",
+          "text": "Ah, nggak apa-apa, kok. Cuma kecil... aduh!",
+          "next_node": "mira_done"
+        },
+        {
+          "node_id": "mira_done",
+          "speaker_id": "char_05",
+          "speaker_name": "Mira",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Sudah lepas. Semua orang yang masuk sini juga bilangnya nggak apa-apa.",
+          "next_node": "raiden_choice"
+        },
+        {
+          "node_id": "raiden_choice",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "happy",
+          "portrait_side": "left",
+          "text": "Cepat banget. Hampir nggak kerasa.",
+          "choices": [
+            {
+              "label": "Ongkosnya berapa, Tabib?",
+              "next_node": "ask_price"
+            },
+            {
+              "label": "Tabib jaga klinik ini sendirian?",
+              "next_node": "ask_alone"
+            }
+          ]
+        },
+        {
+          "node_id": "ask_price",
+          "speaker_id": "char_05",
+          "speaker_name": "Mira",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Kan sudah dibayar pakai kayu. Lagian, masa serpihan sekecil itu kuminta bayaran?",
+          "next_node": "mira_medicine"
+        },
+        {
+          "node_id": "ask_alone",
+          "speaker_id": "char_05",
+          "speaker_name": "Mira",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Ada beberapa murid, lagi kusuruh beli perban. Capek, sih. Tapi kalau ada yang pulang sambil ketawa, capeknya hilang.",
+          "next_node": "mira_medicine"
+        },
+        {
+          "node_id": "mira_medicine",
+          "speaker_id": "char_05",
+          "speaker_name": "Mira",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Nah, ini ramuan buat Tetua. Satu sendok sesudah makan. Bilangin juga, jangan gotong labu lagi. Ingat umur.",
+          "next_node": "yumi_smell"
+        },
+        {
+          "node_id": "yumi_smell",
+          "speaker_id": "char_02",
+          "speaker_name": "Yumi",
+          "emotion": "surprised",
+          "portrait_side": "left",
+          "text": "Uh, baunya! Ini sih Kakek pasti pura-pura lupa minum.",
+          "next_node": "mira_trust"
+        },
+        {
+          "node_id": "mira_trust",
+          "speaker_id": "char_05",
+          "speaker_name": "Mira",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Makanya kutitip ke kalian. Oh iya, sebelum pulang, mampir ke dermaga timur. Kapal dagangnya lagi banyak yang sandar.",
+          "next_node": "raiden_thanks"
+        },
+        {
+          "node_id": "raiden_thanks",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "happy",
+          "portrait_side": "left",
+          "text": "Makasih, Tabib Mira. Kapan-kapan kami ke sini lagi, deh. Nggak pakai luka.",
+          "actions": [
+            { "type": "set_flag", "flag_name": "mira_first_met", "value": true }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "ev00_oakhaven_harbor_rumor": {
+      "trigger_condition": {
+        "required_flag": "mira_first_met",
+        "blocked_by_flag": "oakhaven_first_visit_done"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Di dermaga timur, kuli-kuli berhenti bekerja. Seorang petugas berseragam Zepharion menghadang kapten kapal yang paling ujung.",
+          "next_node": "customs_order"
+        },
+        {
+          "node_id": "customs_order",
+          "speaker_id": "npc_zepharion_customs",
+          "speaker_name": "Petugas Cukai Zepharion",
+          "emotion": "angry",
+          "portrait_side": "left",
+          "text": "Buka palkanya, Kapten Vesper! Mulai hari ini semua kapal dagang wajib diperiksa. Perintah Kerajaan!",
+          "next_node": "vesper_joke"
+        },
+        {
+          "node_id": "vesper_joke",
+          "speaker_id": "char_06",
+          "speaker_name": "Vesper",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Mulai hari ini? Lucu. Kemarin kalian masih puas dikasih dua koin sama senyum manisku.",
+          "next_node": "customs_relic"
+        },
+        {
+          "node_id": "customs_relic",
+          "speaker_id": "npc_zepharion_customs",
+          "speaker_name": "Petugas Cukai Zepharion",
+          "emotion": "angry",
+          "portrait_side": "left",
+          "text": "Jangan main-main. Kami mencari barang kuno dari utara. Siapa pun yang mengangkutnya akan dianggap pengkhianat.",
+          "next_node": "vesper_paper"
+        },
+        {
+          "node_id": "vesper_paper",
+          "speaker_id": "char_06",
+          "speaker_name": "Vesper",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Isi kapalku tiga puluh tong ikan asin. Silakan dicium satu-satu. Tapi mana surat perintahnya?",
+          "next_node": "customs_late"
+        },
+        {
+          "node_id": "customs_late",
+          "speaker_id": "npc_zepharion_customs",
+          "speaker_name": "Petugas Cukai Zepharion",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Suratnya menyusul.",
+          "next_node": "vesper_refuse"
+        },
+        {
+          "node_id": "vesper_refuse",
+          "speaker_id": "char_06",
+          "speaker_name": "Vesper",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Ya sudah, periksanya juga nyusul. Nggak ada surat, nggak ada yang boleh injak Mistral.",
+          "next_node": "customs_threat"
+        },
+        {
+          "node_id": "customs_threat",
+          "speaker_id": "npc_zepharion_customs",
+          "speaker_name": "Petugas Cukai Zepharion",
+          "emotion": "angry",
+          "portrait_side": "left",
+          "text": "Nikmati saja selagi bisa. Lain kali yang datang bukan aku, tapi satu kompi prajurit.",
+          "next_node": "yumi_silent"
+        },
+        {
+          "node_id": "yumi_silent",
+          "speaker_id": "char_02",
+          "speaker_name": "Yumi",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "Kaptennya berani banget. Tapi lihat, deh, yang lain langsung pada nunduk.",
+          "next_node": "raiden_choice"
+        },
+        {
+          "node_id": "raiden_choice",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Barang kuno dari utara, ya...",
+          "choices": [
+            {
+              "label": "Pasukan yang dilihat Soren juga lagi nyari sesuatu, kan?",
+              "next_node": "same_search"
+            },
+            {
+              "label": "Kita samperin kaptennya, yuk. Siapa tahu butuh bantuan.",
+              "next_node": "offer_help"
+            }
+          ]
+        },
+        {
+          "node_id": "same_search",
+          "speaker_id": "char_02",
+          "speaker_name": "Yumi",
+          "emotion": "surprised",
+          "portrait_side": "right",
+          "text": "Iya, ya! Mereka bawa peta tua sama alat gali. Jangan-jangan yang dicari sama. Soren harus tahu.",
+          "next_node": "raiden_home"
+        },
+        {
+          "node_id": "offer_help",
+          "speaker_id": "char_02",
+          "speaker_name": "Yumi",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Petugasnya sudah pergi, tahu. Lagian, dia kelihatan lebih jago berantem daripada kita. Mending kita kasih tahu Soren.",
+          "next_node": "raiden_home"
+        },
+        {
+          "node_id": "raiden_home",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Oke, kita pulang sekarang. Obat Kakek sudah ada, dan pestanya mulai begitu gelap.",
+          "next_node": "yumi_home"
+        },
+        {
+          "node_id": "yumi_home",
+          "speaker_id": "char_02",
+          "speaker_name": "Yumi",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Lewat jalan yang tadi, ya. Ayo cepat, nanti sup labunya Bu Sari keburu habis!",
+          "actions": [
+            { "type": "set_flag", "flag_name": "oakhaven_first_visit_done", "value": true }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "ev00c_harvest_banquet": {
+      "trigger_condition": {
+        "required_flag": "oakhaven_first_visit_done",
         "blocked_by_flag": "ishwara_prologue_done"
       },
       "nodes": [
@@ -457,6 +1052,15 @@
           "emotion": "surprised",
           "portrait_side": "left",
           "text": "Pantesan manis.",
+          "next_node": "elder_medicine"
+        },
+        {
+          "node_id": "elder_medicine",
+          "speaker_id": "npc_village_elder",
+          "speaker_name": "Tetua Desa",
+          "emotion": "surprised",
+          "portrait_side": "right",
+          "text": "Ngomong-ngomong, obat dari Mira sudah kuminum. Pahitnya minta ampun! Tapi encokku langsung kabur.",
           "next_node": "elder_story"
         },
         {
@@ -565,6 +1169,15 @@
           "emotion": "neutral",
           "portrait_side": "left",
           "text": "Malam makin larut. Anak-anak mulai ketiduran di pangkuan, dan apinya tinggal separuh.",
+          "next_node": "soren_customs"
+        },
+        {
+          "node_id": "soren_customs",
+          "speaker_id": "char_03",
+          "speaker_name": "Soren",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Aku kepikiran petugas cukai yang kalian ceritain tadi. Besok kita berangkat sebelum subuh saja. Jangan tidur kemalaman, ya.",
           "next_node": "yumi_wish"
         },
         {
@@ -1533,7 +2146,7 @@
           "speaker_name": "Kael",
           "emotion": "neutral",
           "portrait_side": "right",
-          "text": "Vane pasti menutup semua jalan darat. Lewat laut masih bisa. Ada pelabuhan, namanya Oakhaven, dua hari jalan kaki dari sini.",
+          "text": "Vane pasti menutup semua jalan darat. Lewat laut masih bisa. Kita ke pelabuhan Oakhaven. Kalau memutar lewat hutan, dua hari jalan kaki dari sini.",
           "actions": [
             { "type": "recruit_character", "target_id": "char_04" },
             { "type": "set_flag", "flag_name": "kael_joined", "value": true }
@@ -1763,7 +2376,7 @@
           "speaker_name": "Barnaby",
           "emotion": "neutral",
           "portrait_side": "right",
-          "text": "Aku nggak bilang apa-apa, ya. Oh, kalau butuh tabib, cari Mira di klinik. Orangnya galak, tapi kenal semua orang di dermaga.",
+          "text": "Aku nggak bilang apa-apa, ya. Oh, soal kapal, coba tanya Mira di klinik. Orangnya galak, tapi kenal semua orang di dermaga.",
           "actions": [
             { "type": "set_flag", "flag_name": "tavern_intel_heard", "value": true }
           ],
@@ -1918,7 +2531,7 @@
           "speaker_name": "Yumi",
           "emotion": "sad",
           "portrait_side": "left",
-          "text": "Penuh semua... Ini orang-orang yang ngungsi dari utara, ya?",
+          "text": "Tabib Mira, ini kami, yang waktu itu antar kayu bakar. Penuh semua... Ini orang-orang yang ngungsi dari utara, ya?",
           "next_node": "mira_need"
         },
         {
@@ -1927,7 +2540,7 @@
           "speaker_name": "Mira",
           "emotion": "sad",
           "portrait_side": "right",
-          "text": "Iya. Lukanya infeksi, dan obatku habis disita garnisun. Kalau nggak dapat Moonleaf Herb malam ini, separuhnya bisa nggak selamat.",
+          "text": "Raiden, Yumi! Syukurlah kalian selamat. Iya, dari utara. Lukanya infeksi, dan obatku habis disita garnisun. Kalau nggak dapat Moonleaf Herb malam ini, separuhnya bisa nggak selamat.",
           "next_node": "raiden_choice"
         },
         {
@@ -1985,7 +2598,7 @@
           "speaker_name": "Mira",
           "emotion": "happy",
           "portrait_side": "right",
-          "text": "Demamnya turun semua. Kalian tahu nggak, baru kali ini ada yang datang ke sini tanpa minta apa-apa.",
+          "text": "Demamnya turun semua. Dulu kalian antar kayu, sekarang antar obat. Dua-duanya nggak minta apa-apa.",
           "next_node": "raiden_tell"
         },
         {
@@ -3439,6 +4052,23 @@
         }
       ]
     },
+    "field_ishwara_soren": {
+      "trigger_condition": {
+        "required_flag": "soren_sparring_done",
+        "blocked_by_flag": "oakhaven_first_visit_done"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "char_03",
+          "speaker_name": "Soren",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Sudah ke rumah Tetua belum? Tenang, dari atas sini kuawasi jalannya. Pulangnya jangan kemalaman, ya.",
+          "next_node": null
+        }
+      ]
+    },
     "field_ishwara_child": {
       "nodes": [
         {
@@ -3491,6 +4121,23 @@
           "emotion": "neutral",
           "portrait_side": "left",
           "text": "Nanti saja. Perjalanannya masih jauh.",
+          "next_node": null
+        }
+      ]
+    },
+    "field_oakhaven_mira": {
+      "trigger_condition": {
+        "required_flag": "mira_first_met",
+        "blocked_by_flag": "ishwara_prologue_done"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "char_05",
+          "speaker_name": "Mira",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Ramuannya satu sendok, sesudah makan. Kalau Tetua ngeluh pahit, bilang saja itu tandanya manjur.",
           "next_node": null
         }
       ]

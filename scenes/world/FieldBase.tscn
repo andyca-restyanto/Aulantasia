@@ -12,6 +12,8 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/ShopUI.tscn" id="10_shopui"]
 [ext_resource type="Script" path="res://scripts/world/NPCSpawner.gd" id="11_npcspawner"]
 [ext_resource type="Script" path="res://scripts/world/OcclusionFader.gd" id="12_occlusionfader"]
+[ext_resource type="Script" path="res://scripts/world/AmbientCitizenSpawner.gd" id="13_ambientcitizenspawner"]
+[ext_resource type="PackedScene" path="res://scenes/ui/BarkBubble.tscn" id="14_barkbubble"]
 
 [sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_1"]
 dof_blur_far_enabled = true
@@ -42,6 +44,8 @@ fov = 35.0
 
 [node name="FieldHUD" parent="." instance=ExtResource("4_fieldhud")]
 
+[node name="BarkBubble" parent="." instance=ExtResource("14_barkbubble")]
+
 [node name="LocationBanner" parent="." instance=ExtResource("5_locationbanner")]
 
 [node name="DialogueBox" parent="." instance=ExtResource("6_dialoguebox")]
@@ -56,6 +60,9 @@ fov = 35.0
 
 [node name="NPCSpawner" type="Node3D" parent="."]
 script = ExtResource("11_npcspawner")
+
+[node name="CitizenSpawner" type="Node3D" parent="."]
+script = ExtResource("13_ambientcitizenspawner")
 
 [node name="OcclusionFader" type="Node" parent="." node_paths=PackedStringArray("target")]
 script = ExtResource("12_occlusionfader")

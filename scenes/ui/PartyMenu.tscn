@@ -4,6 +4,7 @@
 [ext_resource type="Theme" path="res://scenes/ui/GameTheme.tres" id="2_theme"]
 [ext_resource type="PackedScene" path="res://scenes/ui/LoadPanel.tscn" id="3_load"]
 [ext_resource type="PackedScene" path="res://scenes/ui/GearPanel.tscn" id="4_gear"]
+[ext_resource type="PackedScene" path="res://scenes/ui/ControlSettingsUI.tscn" id="5_controls"]
 
 [node name="PartyMenu" type="CanvasLayer"]
 process_mode = 3
@@ -66,6 +67,11 @@ unique_name_in_owner = true
 layout_mode = 2
 
 [node name="TabletButton" type="Button" parent="Root/Margin/Page/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"CompactButton"
+
+[node name="ControlsButton" type="Button" parent="Root/Margin/Page/Header"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"CompactButton"
@@ -184,3 +190,6 @@ theme_override_font_sizes/font_size = 22
 [node name="GearPanel" parent="Root/Margin" instance=ExtResource("4_gear")]
 unique_name_in_owner = true
 layout_mode = 2
+
+[node name="ControlSettingsUI" parent="." instance=ExtResource("5_controls")]
+unique_name_in_owner = true

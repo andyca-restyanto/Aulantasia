@@ -178,6 +178,8 @@ monitorable = false
 script = ExtResource("3_mapexit")
 target_scene_path = "res://scenes/world/WorldMap.tscn"
 spawn_id = "ishwara"
+required_flag = "oakhaven_errand_started"
+locked_notice_key = "village_gate_locked"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Story/EastExit"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -569,8 +571,8 @@ spawn_id = "from_village"
 [node name="Soren" parent="Actors" instance=ExtResource("21_npc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.6, 0, -11.6)
 npc_id = "char_03"
-dialogue_ids = Array[String](["ev00_ishwara_sunset_trigger", "ev00b_soren_sparring"])
-blocked_by_flag = "soren_sparring_done"
+dialogue_ids = Array[String](["ev00_ishwara_sunset_trigger", "ev00b_soren_sparring", "field_ishwara_soren"])
+blocked_by_flag = "oakhaven_first_visit_done"
 
 [node name="InnDoor" parent="Actors" instance=ExtResource("8_doorportal3d")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.7, 0, 2.56)
@@ -579,7 +581,7 @@ target_scene_path = "res://scenes/world/interiors/IshwaraInn.tscn"
 [node name="SariShopDoor" parent="Actors" instance=ExtResource("8_doorportal3d")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 0, 2.06)
 target_scene_path = "res://scenes/world/interiors/IshwaraSariShop.tscn"
-blocked_by_flag = "soren_sparring_done"
+blocked_by_flag = "oakhaven_first_visit_done"
 
 [node name="FarmerHouseDoor" parent="Actors" instance=ExtResource("8_doorportal3d")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.8, 0, -6.44)
@@ -599,7 +601,7 @@ shape = SubResource("BoxShape3D_5")
 [node name="Bonfire" parent="Actors" instance=ExtResource("21_npc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 2.9)
 dialogue_ids = Array[String](["ev00c_harvest_banquet"])
-required_flag = "soren_sparring_done"
+required_flag = "oakhaven_first_visit_done"
 prompt_key = "banquet"
 
 [node name="Campfire" parent="Actors/Bonfire" instance=ExtResource("23_campfire")]
@@ -627,16 +629,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7, 0, 0.7)
 [node name="FeastSoren" parent="Actors" instance=ExtResource("21_npc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 1.2)
 npc_id = "char_03"
-required_flag = "soren_sparring_done"
+required_flag = "oakhaven_first_visit_done"
 
 [node name="FeastYumi" parent="Actors" instance=ExtResource("21_npc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0, 1.3)
 npc_id = "char_02"
-required_flag = "soren_sparring_done"
+required_flag = "oakhaven_first_visit_done"
 
 [node name="LightTransition" type="Node" parent="." node_paths=PackedStringArray("sun", "world_environment")]
 script = ExtResource("26_lighttransition")
-trigger_flag = "soren_sparring_done"
+trigger_flag = "oakhaven_first_visit_done"
 sun = NodePath("../Sun")
 world_environment = NodePath("../WorldEnvironment")
 sun_color = Color(0.6549, 0.6039, 0.8784, 1)

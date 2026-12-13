@@ -23,7 +23,9 @@ func is_available() -> bool:
 
 
 func get_prompt() -> String:
-	return DataManager.read_string(DataManager.get_entry("field_text", "prompts"), prompt_key, "")
+	return DataManager.read_string(
+		DataManager.get_entry("field_text", "prompts"), prompt_key, "").format(
+			{"button": ControlSettings.get_key_name("interact")})
 
 
 ## Dijalankan saat pemain menekan `interact`; diisi kelas turunan.

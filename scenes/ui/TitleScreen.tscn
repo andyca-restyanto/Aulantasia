@@ -1,0 +1,70 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/TitleScreen.gd" id="1_script"]
+[ext_resource type="Theme" path="res://scenes/ui/GameTheme.tres" id="2_theme"]
+[ext_resource type="PackedScene" path="res://scenes/ui/LoadPanel.tscn" id="3_load"]
+[ext_resource type="PackedScene" path="res://scenes/ui/ControlSettingsUI.tscn" id="4_controls"]
+
+[node name="TitleScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_script")
+new_game_scene_path = "res://scenes/world/RaidenHouseInterior.tscn"
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.04, 0.09, 1)
+
+[node name="Content" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -260.0
+offset_right = 200.0
+offset_bottom = 260.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="Content"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.98, 0.83, 0.5, 1)
+theme_override_font_sizes/font_size = 96
+
+[node name="NewGameButton" type="Button" parent="Content"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="LoadPanel" parent="Content" instance=ExtResource("3_load")]
+unique_name_in_owner = true
+layout_mode = 2
+needs_confirmation = false
+
+[node name="ControlsButton" type="Button" parent="Content"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="QuitButton" type="Button" parent="Content"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ControlSettingsUI" parent="." instance=ExtResource("4_controls")]
+unique_name_in_owner = true

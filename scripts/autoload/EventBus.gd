@@ -140,3 +140,11 @@ signal battle_finished(is_victory: bool)
 ## Dipancarkan saat jumlah sebuah item di inventori berubah.
 @warning_ignore("unused_signal")
 signal item_count_changed(item_id: String, count: int)
+
+## Dipancarkan ControlSettings setelah tombol di InputMap berubah.
+@warning_ignore("unused_signal")
+signal controls_changed
+
+## Minta BarkBubble menampilkan ucapan singkat di atas kepala `speaker` selama `seconds`.
+@warning_ignore("unused_signal")
+signal bark_requested(speaker: Node3D, text: String, seconds: float)

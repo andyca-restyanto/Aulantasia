@@ -51,6 +51,7 @@ func _ready() -> void:
 	_target_heading = _heading
 	EventBus.dialogue_started.connect(_on_event_bus_dialogue_started)
 	EventBus.dialogue_finished.connect(_on_event_bus_dialogue_finished)
+	EventBus.controls_changed.connect(_announce_interaction_prompt)
 
 
 func _physics_process(delta: float) -> void:
@@ -159,7 +160,12 @@ func _set_interaction_target(target: Interactable) -> void:
 	_interaction_target = target
 	if target != null:
 		target.set_highlighted(true)
-	EventBus.interaction_prompt_changed.emit("" if target == null else target.get_prompt())
+	_announce_interaction_prompt()
+
+
+func _announce_interaction_prompt() -> void:
+	EventBus.interaction_prompt_changed.emit(
+		"" if _interaction_target == null else _interaction_target.get_prompt())
 
 
 func _on_event_bus_dialogue_started(_dialogue_id: String) -> void:

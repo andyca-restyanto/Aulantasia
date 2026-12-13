@@ -1,8 +1,11 @@
 class_name LoadPanel
 extends HBoxContainer
-## Tombol Muat beserta pesannya; dipakai PartyMenu dan ChapterTransition.
+## Tombol Muat beserta pesannya; dipakai PartyMenu, ChapterTransition, dan TitleScreen.
 ## Perlu ditekan dua kali karena progres yang belum disimpan akan hilang.
 ## Menyimpan hanya bisa di penginapan (lihat InnUI).
+
+## Matikan bila belum ada progres yang bisa hilang (TitleScreen).
+@export var needs_confirmation: bool = true
 
 var _is_confirming: bool = false
 
@@ -43,7 +46,7 @@ func _get_text(key: String) -> String:
 
 
 func _on_load_button_pressed() -> void:
-	if not _is_confirming:
+	if needs_confirmation and not _is_confirming:
 		_is_confirming = true
 		_load_button.text = _get_text("confirm_load")
 		_status_label.text = _get_text("load_warning")

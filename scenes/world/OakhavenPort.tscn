@@ -236,6 +236,12 @@ instance_count = 4
 mesh = SubResource("QuadMesh_50")
 buffer = PackedFloat32Array(1.108, 0, 0.081, -21.864, 0, 1.111, 0, 0, -0.081, 0, 1.108, -6.275, 1.155, 0, -0.323, -17.168, 0, 1.199, 0, 0, 0.323, 0, 1.155, -6.849, 0.936, 0, -0.074, -20.97, 0, 0.939, 0, 0, 0.074, 0, 0.936, -10.672, 0.949, 0, 0.114, -23.338, 0, 0.956, 0, 0, -0.114, 0, 0.949, -7.487)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_gate"]
+size = Vector3(2, 2, 4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dock"]
+size = Vector3(1, 2, 5.2)
+
 [node name="OakhavenPort" instance=ExtResource("1_fieldbase")]
 map_id = "oakhaven_port"
 
@@ -568,22 +574,26 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 4.6)
 npc_id = "char_06"
 dialogue_ids = Array[String](["ev05_vesper_dock"])
 facing = 1
+required_flag = "kael_joined"
 blocked_by_flag = "vesper_joined"
 
 [node name="GarrisonSoldier" parent="Actors" instance=ExtResource("23_npc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.4, 0, 2.6)
 npc_id = "enemy_imperial_soldier"
 facing = 6
+required_flag = "kael_joined"
 
 [node name="GarrisonSoldier2" parent="Actors" instance=ExtResource("23_npc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.6, 0, 3.6)
 npc_id = "enemy_imperial_soldier"
 facing = 4
+required_flag = "kael_joined"
 
 [node name="GarrisonSoldier3" parent="Actors" instance=ExtResource("23_npc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 0, 0.4)
 npc_id = "enemy_imperial_soldier"
 facing = 2
+required_flag = "kael_joined"
 
 [node name="DocumentDesk" parent="Props" instance=ExtResource("24_documentdesk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.6, 0, 0)
@@ -680,6 +690,57 @@ dialogue_id = "ev04d_drowning_child"
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Story/CanalTrigger"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("BoxShape3D_11")
+
+[node name="VesperFirstVisit" parent="Actors" instance=ExtResource("23_npc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.6, 0, 2)
+npc_id = "char_06"
+facing = 2
+blocked_by_flag = "ishwara_prologue_done"
+
+[node name="CustomsOfficer" parent="Story" instance=ExtResource("27_dialogueactor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.2, 0, 2)
+npc_id = "enemy_imperial_soldier"
+dialogue_id = "ev00_oakhaven_harbor_rumor"
+enter_node_id = "start"
+exit_node_id = "yumi_silent"
+enter_offset = Vector3(-2, 0, 0)
+exit_offset = Vector3(-9, 0, 0)
+move_speed = 3
+facing = 6
+
+[node name="CustomsGuard" parent="Story" instance=ExtResource("27_dialogueactor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.4, 0, 1)
+npc_id = "enemy_imperial_soldier"
+dialogue_id = "ev00_oakhaven_harbor_rumor"
+enter_node_id = "start"
+exit_node_id = "yumi_silent"
+enter_offset = Vector3(-2, 0, 0)
+exit_offset = Vector3(-9, 0, 0)
+move_speed = 3
+facing = 6
+
+[node name="ArrivalTrigger" type="Area3D" parent="Story"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19, 0, 0)
+collision_layer = 0
+monitorable = false
+script = ExtResource("28_storytrigger")
+dialogue_id = "ev00_oakhaven_arrival"
+triggers_on_map_entered = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/ArrivalTrigger"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_gate")
+
+[node name="HarborRumorTrigger" type="Area3D" parent="Story"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.2, 0, 1.5)
+collision_layer = 0
+monitorable = false
+script = ExtResource("28_storytrigger")
+dialogue_id = "ev00_oakhaven_harbor_rumor"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/HarborRumorTrigger"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_dock")
 
 [node name="ShipExit" type="Area3D" parent="Story"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.6, 0, 3.2)
