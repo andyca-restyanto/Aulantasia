@@ -11,15 +11,39 @@
 [ext_resource type="PackedScene" path="res://scenes/world/props/ArmorStand.tscn" id="9_armorstand"]
 [ext_resource type="PackedScene" path="res://scenes/world/NPC.tscn" id="10_npc"]
 [ext_resource type="Script" path="res://scripts/world/StoryTrigger.gd" id="11_storytrigger"]
+[ext_resource type="Script" path="res://scripts/world/BedSleeper.gd" id="12_bedsleeper"]
+[ext_resource type="Script" path="res://scripts/utils/CharacterSprite3D.gd" id="13_charactersprite3d"]
+[ext_resource type="ArrayMesh" path="res://assets/environment/blanket_mesh.res" id="14_blanket_mesh"]
+[ext_resource type="Material" path="res://assets/textures/mat_plaster.tres" id="16_mat_plaster"]
+[ext_resource type="PackedScene" path="res://scenes/world/BlobShadow.tscn" id="17_blobshadow"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1"]
 size = Vector3(1, 2, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_pillow"]
+material = ExtResource("16_mat_plaster")
+radius = 0.17
+height = 0.9
 
 [node name="RaidenHouseInterior" instance=ExtResource("1_houseinterior")]
 map_id = "ishwara_raiden_house"
 
 [node name="Bed" parent="Props" instance=ExtResource("2_bed")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 0, -1.7)
+
+[node name="Blanket" parent="Props/Bed" index="2"]
+visible = false
+
+[node name="Pillow" parent="Props/Bed" index="3"]
+visible = false
+
+[node name="Pillow3D" type="MeshInstance3D" parent="Props/Bed"]
+transform = Transform3D(0, -1, 0, 0.8, 0, 0, 0, 0, 1.25, 0, 0.62, -0.69)
+mesh = SubResource("CapsuleMesh_pillow")
+
+[node name="Blanket3D" type="MeshInstance3D" parent="Props/Bed"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 1.06)
+mesh = ExtResource("14_blanket_mesh")
 
 [node name="Hearth" parent="Props" instance=ExtResource("3_hearth")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0, -2.6)
@@ -73,3 +97,30 @@ triggers_on_map_entered = true
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Story/MorningTrigger"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("BoxShape3D_1")
+
+[node name="BedSleeper" type="Node3D" parent="Story" node_paths=PackedStringArray("blanket", "player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 0.5, -1.15)
+script = ExtResource("12_bedsleeper")
+blanket = NodePath("../../Props/Bed/Blanket3D")
+player = NodePath("../../Player")
+blocked_by_flag = "ch01_morning_started"
+
+[node name="Pivot" type="Node3D" parent="Story/BedSleeper"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 0.7071, 0.7071, 0, -0.7071, 0.7071, 0, -0.08, 0)
+
+[node name="Sprite" type="Sprite3D" parent="Story/BedSleeper/Pivot"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+layers = 2
+pixel_size = 0.0078125
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+script = ExtResource("13_charactersprite3d")
+
+[node name="BlobShadow" parent="Story/BedSleeper" node_paths=PackedStringArray("sprite") instance=ExtResource("17_blobshadow")]
+unique_name_in_owner = true
+sprite = NodePath("../Pivot/Sprite")
+
+[editable path="Props/Bed"]

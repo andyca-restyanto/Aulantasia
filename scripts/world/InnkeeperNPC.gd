@@ -1,7 +1,8 @@
 class_name InnkeeperNPC
 extends FacilityNPC
 ## Penjaga penginapan: setelah dibayar, party tidur, pulih penuh, lalu ditawari menyimpan.
-## Menginap dimulai dari aksi dialog `stay_at_inn`; tarifnya `price` di `shops.json`.
+## Dialognya selalu menawarkan Menginap (aksi `stay_at_inn`), Save Game (aksi `open_save`, langsung
+## membuka layar simpan InnUI), dan Nanti Saja. Tarif menginap = `price` di `shops.json`.
 
 @export var inn_ui: InnUI
 

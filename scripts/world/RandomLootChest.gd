@@ -44,6 +44,8 @@ func interact(_player_position: Vector3) -> void:
 		return
 	var item_id: String = DataManager.read_string(_reward, "item_id", "")
 	GameState.add_item(item_id)
+	if GameState.is_key_item(item_id):
+		return
 	EventBus.field_notice_requested.emit("item_obtained", {
 		"name": DataManager.read_string(DataManager.get_item(item_id), "name", item_id)})
 

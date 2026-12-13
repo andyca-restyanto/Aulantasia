@@ -8,6 +8,7 @@
 [ext_resource type="Script" path="res://scripts/battle/UniteCinematic.gd" id="7_unite_cinematic"]
 [ext_resource type="Texture2D" path="res://assets/textures/tex_cobble.png" id="8_floor"]
 [ext_resource type="Texture2D" path="res://assets/textures/tex_cobble_n.png" id="9_floor_normal"]
+[ext_resource type="PackedScene" path="res://scenes/ui/KeyItemPopup.tscn" id="20_keyitempopup"]
 
 [sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_dof"]
 dof_blur_far_enabled = true
@@ -100,6 +101,7 @@ transform = Transform3D(1, 0, 0, 0, 0.819152, 0.573576, 0, -0.573576, 0.819152, 
 attributes = SubResource("CameraAttributesPractical_dof")
 current = true
 fov = 35.0
+near = 0.25
 
 [node name="UniteCinematic" type="Node3D" parent="." node_paths=PackedStringArray("camera_rig", "sun", "world_environment")]
 script = ExtResource("7_unite_cinematic")
@@ -114,3 +116,5 @@ unite_cinematic = NodePath("../UniteCinematic")
 
 [node name="BattleHUD" parent="." instance=ExtResource("6_hud")]
 unique_name_in_owner = true
+
+[node name="KeyItemPopup" parent="." instance=ExtResource("20_keyitempopup")]

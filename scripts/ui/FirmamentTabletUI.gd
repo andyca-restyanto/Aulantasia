@@ -1,8 +1,8 @@
 class_name FirmamentTabletUI
 extends CanvasLayer
-## Loh batu 108 Gema Cakrawala: menampilkan semua nomor Gema dan siapa yang sudah direkrut.
+## Prasasti 108 Gema Cakrawala: menampilkan semua nomor Gema dan siapa yang sudah direkrut.
 ##
-## Dibuka lewat `EventBus.firmament_tablet_requested`; permainan dijeda selama terbuka.
+## Dibuka lewat `EventBus.firmament_tablet_requested` (Key Item di InventoryUI); permainan dijeda selama terbuka.
 ## Pembagian tingkat Gema berasal dari `data/json/echoes.json`, teks dari `menu_text.json`.
 ## Gema yang belum direkrut sengaja tidak menampilkan nama atau gelarnya.
 
@@ -50,8 +50,11 @@ func _exit_tree() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if visible and event.is_action_pressed(&"ui_cancel"):
-		get_viewport().set_input_as_handled()
+	if not visible:
+		return
+	# Semua input ditahan di sini agar PartyMenu di baliknya tidak ikut menutup.
+	get_viewport().set_input_as_handled()
+	if event.is_action_pressed(&"ui_cancel") or event.is_action_pressed(&"open_menu"):
 		close()
 
 

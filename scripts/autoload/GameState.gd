@@ -10,10 +10,19 @@ const PARTY_SIZE: int = 6
 const FRONT_ROW_SIZE: int = 3
 const EMPTY_SLOT: String = ""
 const STARTING_LEVEL: int = 1
+## Nilai `effect_type` dan `target` di `items_equip.json`.
+const EFFECT_HEAL: String = "heal"
+const EFFECT_RESTORE_CHARGES: String = "restore_charges"
+const FIELD_EFFECTS: Array[String] = [EFFECT_HEAL, EFFECT_RESTORE_CHARGES]
+const TARGET_ALL_ALLIES: String = "all_allies"
 ## Nilai `category` di `items_equip.json`.
 const CATEGORY_CONSUMABLE: String = "consumable"
 const CATEGORY_KEY: String = "key"
 const CATEGORY_EQUIPMENT: String = "equipment"
+## Aliansi: anggota tetap yang dihitung sebagai Gema Cakrawala.
+const RECRUIT_ALLIANCE: String = "alliance"
+## Guest: ikut bertarung selama alur cerita, tidak dihitung sebagai Gema.
+const RECRUIT_GUEST: String = "guest"
 
 const SAVE_PATH: String = "user://savegame.json"
 ## Naikkan bila bentuk simpanan berubah; simpanan versi lain ditolak.
@@ -62,10 +71,10 @@ var active_party: Array[String]:
 var reserve_party: Array[String]:
 	get:
 		return get_recruited_ids().filter(
-			func(id: String) -> bool: return not _party_slots.has(id))
+			func(id: String) -> bool: return not _party_slots.has(id) and not is_absent(id))
 
 ## Gema Cakrawala yang sudah terkumpul: `echo_number` -> ID karakter, urut nomor.
-## Hanya untuk dibaca; karakter tanpa nomor Gema tidak dihitung.
+## Hanya untuk dibaca; Guest dan karakter tanpa nomor Gema tidak dihitung.
 var recruited_echoes: Dictionary[int, String]:
 	get:
 		return _collect_recruited_echoes()
@@ -98,6 +107,10 @@ var potch: int:
 var _flags: Dictionary[String, bool] = {}
 var _roster: Dictionary[String, CharacterState] = {}
 var _party_slots: Array[String] = []
+## Anggota roster yang hanya bergabung sementara (lihat `RECRUIT_GUEST`).
+var _guest_ids: Array[String] = []
+## Anggota yang sedang dipinjam cerita (lihat `remove_temporarily()`): ID -> slot asalnya.
+var _absent_members: Dictionary[String, int] = {}
 var _item_counts: Dictionary[String, int] = {}
 var _potch: int = 0
 ## Rune yang dimiliki party tetapi tidak sedang dipasang: ID rune -> jumlah.
@@ -116,6 +129,8 @@ func _process(delta: float) -> void:
 func reset_new_game() -> void:
 	_flags.clear()
 	_roster.clear()
+	_guest_ids.clear()
+	_absent_members.clear()
 	_item_counts.clear()
 	_rune_stash.clear()
 	_set_potch(0)
@@ -151,9 +166,11 @@ func get_save_summary() -> SaveSummary:
 	summary.map_id = DataManager.read_optional_string(data["location"], "map_id")
 	if data.has("play_seconds"):
 		summary.play_seconds = DataManager.read_float(data, "play_seconds", 0.0)
+	var guest_ids: Array = data.get("guests", [])
 	for character_id: String in data["roster"]:
 		if (
-				DataManager.has_entry("characters", character_id)
+				not guest_ids.has(character_id)
+				and DataManager.has_entry("characters", character_id)
 				and DataManager.get_character(character_id).get("echo_number") != null):
 			summary.echo_count += 1
 	return summary
@@ -181,6 +198,8 @@ func save_game() -> bool:
 		"play_seconds": play_seconds,
 		"flags": _flags,
 		"party_slots": _party_slots,
+		"guests": _guest_ids,
+		"absent_members": _absent_members,
 		"items": _item_counts,
 		"potch": _potch,
 		"loot_seed": loot_seed,
@@ -245,11 +264,22 @@ func load_game() -> bool:
 		DataManager.read_vector3(saved_world, "position", Vector3.ZERO)
 		if saved_world.has("position") else Vector3.ZERO)
 	_restore_roster(data["roster"])
+	_guest_ids.clear()
+	for guest_id: Variant in data["guests"]:
+		if is_recruited(str(guest_id)):
+			_guest_ids.append(str(guest_id))
 	var saved_slots: Array = data["party_slots"]
 	for slot: int in PARTY_SIZE:
 		var character_id: Variant = saved_slots[slot]
 		_party_slots[slot] = (
 			str(character_id) if is_recruited(str(character_id)) else EMPTY_SLOT)
+	_absent_members.clear()
+	# Simpanan dari sebelum ada anggota yang dipinjam cerita tidak punya kunci ini.
+	if data.has("absent_members"):
+		var saved_absent: Dictionary = DataManager.read_dict(data, "absent_members")
+		for absent_id: String in saved_absent:
+			if is_recruited(absent_id):
+				_absent_members[absent_id] = DataManager.read_int(saved_absent, absent_id, 0)
 	EventBus.party_changed.emit(get_party_slots())
 	SceneFlow.restore_location(data["location"])
 	return true
@@ -283,6 +313,9 @@ func _read_save() -> Dictionary:
 	if not has_member or not SceneFlow.is_location_valid(data["location"]):
 		push_warning("GameState: party atau lokasi di simpanan tidak valid.")
 		return {}
+	# Simpanan dari sebelum ada Guest tidak punya kunci ini.
+	if not data.get("guests") is Array:
+		data["guests"] = []
 	_apply_renamed_ids(data)
 	return data
 
@@ -379,8 +412,13 @@ func set_flag(flag_name: String, value: bool = true) -> void:
 
 # --- Roster ---
 
+## `true` untuk semua anggota roster, termasuk Guest.
 func is_recruited(character_id: String) -> bool:
 	return _roster.has(character_id)
+
+
+func is_guest(character_id: String) -> bool:
+	return _guest_ids.has(character_id)
 
 
 func get_recruited_ids() -> Array[String]:
@@ -395,8 +433,17 @@ func get_character_state(character_id: String) -> CharacterState:
 ## Menambahkan karakter ke roster dan ke slot party kosong pertama. Bila 6 slot sudah penuh,
 ## karakter masuk `reserve_party`.
 ## Levelnya menyamai rata-rata party aktif agar anggota baru tidak tertinggal.
+## `recruit_type` = `RECRUIT_ALLIANCE` (tetap) atau `RECRUIT_GUEST` (sementara, sampai
+## `dismiss_guest()`). Guest yang direkrut lagi sebagai Aliansi menjadi anggota tetap.
 ## Mengembalikan `false` jika sudah direkrut, tidak dikenal, atau tidak bisa direkrut.
-func recruit_character(character_id: String) -> bool:
+func recruit_character(character_id: String, recruit_type: String = RECRUIT_ALLIANCE) -> bool:
+	if recruit_type != RECRUIT_ALLIANCE and recruit_type != RECRUIT_GUEST:
+		push_warning("GameState: tipe rekrutmen '%s' tidak dikenal." % recruit_type)
+		return false
+	if is_guest(character_id) and recruit_type == RECRUIT_ALLIANCE:
+		_guest_ids.erase(character_id)
+		EventBus.character_recruited.emit(character_id, recruit_type)
+		return true
 	if is_recruited(character_id):
 		return false
 	var data: Dictionary = DataManager.get_character(character_id)
@@ -407,10 +454,38 @@ func recruit_character(character_id: String) -> bool:
 		return false
 
 	_roster[character_id] = _create_character_state(character_id, data, _get_average_level())
-	EventBus.character_recruited.emit(character_id)
+	if recruit_type == RECRUIT_GUEST:
+		_guest_ids.append(character_id)
+	EventBus.character_recruited.emit(character_id, recruit_type)
 	var empty_slot: int = _party_slots.find(EMPTY_SLOT)
 	if empty_slot != -1:
 		set_party_slot(empty_slot, character_id)
+	return true
+
+
+## Melepas Guest dari roster saat perannya di cerita selesai. Perlengkapan dan Rune pemberian
+## pemain kembali ke tas; bawaannya sendiri ikut pergi.
+func dismiss_guest(character_id: String) -> bool:
+	if not is_guest(character_id):
+		push_warning("GameState: '%s' bukan Guest." % character_id)
+		return false
+	if not _vacate_party_slot(character_id):
+		return false
+	var state: CharacterState = _roster[character_id]
+	var original: CharacterState = _create_character_state(
+		character_id, DataManager.get_character(character_id), state.level)
+	for slot_name: String in state.equipped_gear:
+		var item_id: String = state.equipped_gear[slot_name]
+		if not item_id.is_empty() and item_id != original.equipped_gear[slot_name]:
+			add_item(item_id)
+	for slot_name: String in state.equipped_runes:
+		var rune_id: String = state.equipped_runes[slot_name]
+		if not rune_id.is_empty() and rune_id != original.equipped_runes[slot_name]:
+			add_rune(rune_id)
+	_roster.erase(character_id)
+	_guest_ids.erase(character_id)
+	_absent_members.erase(character_id)
+	EventBus.party_changed.emit(get_party_slots())
 	return true
 
 
@@ -598,6 +673,13 @@ func add_item(item_id: String, amount: int = 1) -> void:
 		push_warning("GameState: tidak bisa menambah %d item '%s'." % [amount, item_id])
 		return
 	_set_item_count(item_id, get_item_count(item_id) + amount)
+	if is_key_item(item_id):
+		EventBus.key_item_obtained.emit(item_id)
+
+
+## Item kunci punya pemberitahuan sendiri (KeyItemPopup) dari mana pun asalnya.
+func is_key_item(item_id: String) -> bool:
+	return DataManager.read_string(DataManager.get_item(item_id), "category", "") == CATEGORY_KEY
 
 
 ## Mengurangi item. Mengembalikan `false` tanpa mengubah apa pun jika jumlahnya kurang.
@@ -606,6 +688,56 @@ func remove_item(item_id: String, amount: int = 1) -> bool:
 		return false
 	_set_item_count(item_id, get_item_count(item_id) - amount)
 	return true
+
+
+## `true` jika `item_id` bisa dipakai di field dan ada gunanya untuk `character_id`
+## (untuk item `all_allies`, cukup satu anggota party aktif yang membutuhkannya).
+func can_use_field_item(item_id: String, character_id: String) -> bool:
+	if get_item_count(item_id) <= 0 or not is_field_item(item_id):
+		return false
+	var effect: String = DataManager.read_string(DataManager.get_item(item_id), "effect_type", "")
+	for target_id: String in _get_item_targets(item_id, character_id):
+		var state: CharacterState = _roster[target_id]
+		if effect == EFFECT_HEAL and state.current_hp < _get_max_hp(state):
+			return true
+		if effect == EFFECT_RESTORE_CHARGES and state.spell_charges != get_max_spell_charges(state):
+			return true
+	return false
+
+
+## Efek lain di `items_equip.json` (racun, keluar dungeon, ikatan) belum punya sistemnya di field.
+func is_field_item(item_id: String) -> bool:
+	var item: Dictionary = DataManager.get_item(item_id)
+	return (
+		item.has("usable_in") and DataManager.read_array(item, "usable_in").has("field")
+		and DataManager.read_string(item, "effect_type", "") in FIELD_EFFECTS)
+
+
+## Memakai satu item di field. `false` tanpa mengurangi item jika tidak ada gunanya.
+func use_field_item(item_id: String, character_id: String) -> bool:
+	if not can_use_field_item(item_id, character_id):
+		return false
+	var item: Dictionary = DataManager.get_item(item_id)
+	var amount: int = DataManager.read_int(item, "amount", 0)
+	var is_heal: bool = DataManager.read_string(item, "effect_type", "") == EFFECT_HEAL
+	for target_id: String in _get_item_targets(item_id, character_id):
+		var state: CharacterState = _roster[target_id]
+		if is_heal:
+			state.current_hp = mini(state.current_hp + amount, _get_max_hp(state))
+		else:
+			for index: int in state.spell_charges.size():
+				state.spell_charges[index] += amount
+			_clamp_spell_charges(state)
+	return remove_item(item_id)
+
+
+func _get_item_targets(item_id: String, character_id: String) -> Array[String]:
+	if DataManager.read_string(DataManager.get_item(item_id), "target", "") == TARGET_ALL_ALLIES:
+		return active_party
+	var targets: Array[String] = []
+	if is_recruited(character_id):
+		targets.append(character_id)
+	return targets
 
 
 func add_potch(amount: int) -> void:
@@ -717,6 +849,9 @@ func set_party_slot(slot: int, character_id: String) -> bool:
 	if not is_recruited(character_id):
 		push_warning("GameState: '%s' belum direkrut." % character_id)
 		return false
+	if is_absent(character_id):
+		push_warning("GameState: '%s' sedang tidak ikut party." % character_id)
+		return false
 	var previous_slot: int = _party_slots.find(character_id)
 	if previous_slot == slot:
 		return true
@@ -735,6 +870,58 @@ func clear_party_slot(slot: int) -> bool:
 		push_warning("GameState: party tidak boleh kosong.")
 		return false
 	_party_slots[slot] = EMPTY_SLOT
+	EventBus.party_changed.emit(get_party_slots())
+	return true
+
+
+## `true` selama karakter dipinjam cerita, mis. muncul sebagai NPC.
+func is_absent(character_id: String) -> bool:
+	return _absent_members.has(character_id)
+
+
+## Mengeluarkan karakter dari party tanpa menghapus level dan perlengkapannya. Ia juga tidak ada
+## di cadangan sampai `return_to_party()`.
+func remove_temporarily(character_id: String) -> bool:
+	if not is_recruited(character_id) or is_absent(character_id):
+		push_warning("GameState: '%s' tidak ada di party." % character_id)
+		return false
+	var slot: int = _party_slots.find(character_id)
+	if not _vacate_party_slot(character_id):
+		return false
+	_absent_members[character_id] = slot
+	EventBus.party_changed.emit(get_party_slots())
+	return true
+
+
+## Mengosongkan slot karakter (bila ada) tanpa mengumumkannya. Party tidak boleh kosong, jadi
+## anggota aktif terakhir digantikan cadangan pertama; `false` jika cadangannya tidak ada.
+func _vacate_party_slot(character_id: String) -> bool:
+	var slot: int = _party_slots.find(character_id)
+	if slot == -1:
+		return true
+	if active_party.size() > 1:
+		_party_slots[slot] = EMPTY_SLOT
+		return true
+	if reserve_party.is_empty():
+		push_warning("GameState: party tidak boleh kosong.")
+		return false
+	_party_slots[slot] = reserve_party[0]
+	return true
+
+
+## Mengembalikan karakter dari `remove_temporarily()` ke slot asalnya, ke slot kosong lain bila
+## sudah terisi, atau ke cadangan bila party penuh.
+func return_to_party(character_id: String) -> bool:
+	if not is_absent(character_id):
+		push_warning("GameState: '%s' tidak sedang dipinjam cerita." % character_id)
+		return false
+	var slot: int = _absent_members[character_id]
+	_absent_members.erase(character_id)
+	# -1 = sebelumnya memang di cadangan.
+	if slot != -1 and _party_slots[slot] != EMPTY_SLOT:
+		slot = _party_slots.find(EMPTY_SLOT)
+	if slot != -1:
+		_party_slots[slot] = character_id
 	EventBus.party_changed.emit(get_party_slots())
 	return true
 
@@ -775,7 +962,7 @@ func is_condition_met(condition: Dictionary) -> bool:
 	return true
 
 
-## Menjalankan `actions` dari sebuah node dialog (node tanpa `actions` diabaikan).
+## Menjalankan `actions` dari sebuah node atau pilihan dialog (yang tanpa `actions` diabaikan).
 func apply_dialogue_actions(node: Dictionary) -> void:
 	if not node.has("actions"):
 		return
@@ -800,7 +987,23 @@ func _apply_action(action: Dictionary) -> void:
 	var type: String = DataManager.read_string(action, "type", "")
 	match type:
 		"recruit_character":
-			recruit_character(DataManager.read_string(action, "target_id", ""))
+			var recruit_type: String = DataManager.read_optional_string(action, "recruit_type")
+			recruit_character(
+				DataManager.read_string(action, "target_id", ""),
+				RECRUIT_ALLIANCE if recruit_type.is_empty() else recruit_type)
+		"dismiss_guest":
+			dismiss_guest(DataManager.read_string(action, "target_id", ""))
+		"temp_remove_party":
+			remove_temporarily(DataManager.read_string(action, "target_id", ""))
+		"return_party":
+			return_to_party(DataManager.read_string(action, "target_id", ""))
+		"wake_up_from_bed":
+			if EventBus.wake_up_requested.has_connections():
+				EventBus.wake_up_requested.emit()
+			else:
+				# Tanpa BedSleeper tidak ada adegannya; jangan biarkan dialog menunggu selamanya.
+				push_warning("GameState: tidak ada yang tidur di map ini.")
+				EventBus.cutscene_action_completed.emit(type)
 		"set_flag":
 			var flag_name: String = DataManager.read_string(action, "flag_name", "")
 			if not flag_name.is_empty():
@@ -825,6 +1028,9 @@ func _apply_action(action: Dictionary) -> void:
 			EventBus.blacksmith_requested.emit()
 		"stay_at_inn":
 			EventBus.inn_stay_requested.emit()
+		"open_save":
+			# Ditunda agar dialog yang memintanya sempat ditutup lebih dulu.
+			EventBus.save_requested.emit.call_deferred()
 		"heal_all_party":
 			heal_all_party()
 		"change_scene":
@@ -865,7 +1071,7 @@ func _collect_recruited_echoes() -> Dictionary[int, String]:
 	var found: Dictionary[int, String] = {}
 	for character_id: String in _roster:
 		var data: Dictionary = DataManager.get_character(character_id)
-		if data.get("echo_number") == null:
+		if is_guest(character_id) or data.get("echo_number") == null:
 			continue
 		var number: int = DataManager.read_int(data, "echo_number", 0)
 		if found.has(number):

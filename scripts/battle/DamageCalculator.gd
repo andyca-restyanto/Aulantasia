@@ -27,7 +27,7 @@ static func is_in_range(
 	return false
 
 
-## Serangan senjata: PWR + serangan senjata melawan DEF. Bisa meleset (SKL vs SPD),
+## Serangan senjata: (PWR + serangan senjata) x `attack_factor` melawan DEF. Bisa meleset (SKL vs SPD),
 ## ditangkis (peluang Block target), dan kritis (LCK).
 static func calculate_attack(
 		attacker: BattleUnit, target: BattleUnit, rng: RandomNumberGenerator) -> HitResult:
@@ -48,13 +48,14 @@ static func calculate_attack(
 		blocked.is_blocked = true
 		return blocked
 
-	var power: float = get_attack_power(attacker)
 	var critical_chance: float = (
 		attacker.get_stat("lck") * DataManager.read_float(rules, "critical_per_luck", 0.0))
 	var is_critical: bool = rng.randf() < critical_chance
-	if is_critical:
-		power *= DataManager.read_float(rules, "critical_multiplier", 1.0)
-	var result: HitResult = _calculate_damage(power, target, "def", rng)
+	var power: float = get_attack_power(attacker) * DataManager.read_float(
+		DataManager.get_entry("battle_rules", "damage"), "attack_factor", 1.0)
+	var multiplier: float = (
+		DataManager.read_float(rules, "critical_multiplier", 1.0) if is_critical else 1.0)
+	var result: HitResult = _calculate_damage(power, target, "def", rng, multiplier)
 	result.is_critical = is_critical
 	return result
 
@@ -100,14 +101,16 @@ static func _get_magic_power(caster: BattleUnit, power_multiplier: float) -> flo
 		* DataManager.read_float(rules, "magic_power_factor", 1.0))
 
 
+## Damage dasar = max(`minimum_damage`, int(power - pertahanan x `defense_factor`)). `multiplier`
+## (kritikal) mengalikan hasil akhirnya, sehingga tidak ikut menembus pertahanan.
 static func _calculate_damage(
 		power: float, target: BattleUnit, defense_stat: String,
-		rng: RandomNumberGenerator) -> HitResult:
+		rng: RandomNumberGenerator, multiplier: float = 1.0) -> HitResult:
 	var rules: Dictionary = DataManager.get_entry("battle_rules", "damage")
-	var damage: float = power - (
-		target.get_stat(defense_stat) * DataManager.read_float(rules, "defense_factor", 1.0))
-	# Zirah setebal apa pun tetap meloloskan sebagian kekuatan serangan.
-	damage = maxf(damage, power * DataManager.read_float(rules, "minimum_power_ratio", 0.0))
+	var minimum_damage: int = DataManager.read_int(rules, "minimum_damage", 1)
+	var base_damage: int = maxi(minimum_damage, int(power - (
+		target.get_stat(defense_stat) * DataManager.read_float(rules, "defense_factor", 1.0))))
+	var damage: float = base_damage * multiplier
 	var variance: float = DataManager.read_float(rules, "variance", 0.0)
 	damage *= rng.randf_range(1.0 - variance, 1.0 + variance)
 	if target.is_defending:
@@ -115,5 +118,5 @@ static func _calculate_damage(
 
 	var result: HitResult = HitResult.new()
 	result.target = target
-	result.amount = maxi(DataManager.read_int(rules, "minimum_damage", 1), roundi(damage))
+	result.amount = maxi(minimum_damage, roundi(damage))
 	return result

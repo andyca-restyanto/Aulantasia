@@ -46,6 +46,9 @@ func show_character(new_character_id: String) -> void:
 	if not is_same_character:
 		_portrait.texture = TextureFallback.load_portrait(data)
 	_name_label.text = DataManager.read_string(data, "name", character_id)
+	if GameState.is_guest(character_id):
+		_name_label.text = DataManager.read_string(texts, "guest", "").format(
+			{"name": _name_label.text})
 	_status_label.text = "%s   %s" % [
 		DataManager.read_string(texts, "level", "").format({"level": state.level}),
 		DataManager.read_string(texts, "hp", "").format({

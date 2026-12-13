@@ -1,7 +1,7 @@
 class_name PartyMenu
 extends CanvasLayer
-## Menu party: menukar posisi Front/Back Row dan karakter cadangan, serta memasang
-## perlengkapan lewat GearPanel.
+## Menu party: menukar posisi Front/Back Row dan karakter cadangan, memasang perlengkapan lewat
+## GearPanel, dan membuka isi tas lewat InventoryUI.
 ##
 ## Dibuka dengan aksi input `open_menu` di field; permainan dijeda selama menu terbuka.
 ## Cara pakai: pilih satu anggota, lalu pilih tujuannya. Formasi disimpan di GameState.
@@ -16,15 +16,14 @@ var _reserve_cards: Array[PartyMemberCard] = []
 ## Kartu yang menunggu tujuan; `null` jika belum ada yang dipilih.
 var _selected: PartyMemberCard
 var _is_in_dialogue: bool = false
-## Menu disembunyikan sementara karena FirmamentTabletUI sedang terbuka di atasnya.
-var _is_waiting_for_tablet: bool = false
 
 @onready var _page: Control = %Page
 @onready var _gear_panel: GearPanel = %GearPanel
 @onready var _gear_button: Button = %GearButton
 @onready var _title_label: Label = %TitleLabel
 @onready var _potch_label: Label = %PotchLabel
-@onready var _tablet_button: Button = %TabletButton
+@onready var _inventory_button: Button = %InventoryButton
+@onready var _inventory: InventoryUI = %InventoryUI
 @onready var _settings_button: Button = %SettingsButton
 @onready var _control_settings: ControlSettingsUI = %ControlSettingsUI
 @onready var _title_button: Button = %ReturnToTitleButton
@@ -48,7 +47,7 @@ var _is_waiting_for_tablet: bool = false
 func _ready() -> void:
 	hide()
 	_title_label.text = _get_text("title")
-	_tablet_button.text = _get_text("open_tablet")
+	_inventory_button.text = _get_text("open_inventory")
 	_settings_button.text = _get_text("settings")
 	_title_button.text = _get_text("return_to_title")
 	_close_button.text = _get_text("close")
@@ -61,7 +60,8 @@ func _ready() -> void:
 		_slot_cards.append(
 			_add_card(_front_row if GameState.is_front_row(slot) else _back_row, slot))
 
-	_tablet_button.pressed.connect(_on_tablet_button_pressed)
+	_inventory_button.pressed.connect(_on_inventory_button_pressed)
+	_inventory.closed.connect(_on_inventory_closed)
 	_settings_button.pressed.connect(_on_settings_button_pressed)
 	_title_button.pressed.connect(_on_title_button_pressed)
 	_control_settings.closed.connect(_on_control_settings_closed)
@@ -72,13 +72,12 @@ func _ready() -> void:
 	EventBus.party_changed.connect(_on_event_bus_party_changed)
 	EventBus.dialogue_started.connect(_on_event_bus_dialogue_started)
 	EventBus.dialogue_finished.connect(_on_event_bus_dialogue_finished)
-	EventBus.firmament_tablet_closed.connect(_on_event_bus_firmament_tablet_closed)
 	if get_tree().current_scene == self:
 		open()
 
 
 func _exit_tree() -> void:
-	if visible or _is_waiting_for_tablet:
+	if visible:
 		get_tree().paused = false
 
 
@@ -103,7 +102,6 @@ func open() -> bool:
 	if visible or _is_in_dialogue or get_tree().paused:
 		return false
 	get_tree().paused = true
-	_tablet_button.disabled = not EventBus.firmament_tablet_requested.has_connections()
 	_select(null)
 	_refresh()
 	_potch_label.text = _get_text("potch").format({"amount": GameState.potch})
@@ -302,18 +300,17 @@ func _on_title_button_pressed() -> void:
 	_title_button.grab_focus()
 
 
-func _on_tablet_button_pressed() -> void:
+func _on_inventory_button_pressed() -> void:
 	_select(null)
-	_is_waiting_for_tablet = true
-	hide()
-	EventBus.firmament_tablet_requested.emit()
+	_page.hide()
+	_inventory.open()
 
 
-func _on_event_bus_firmament_tablet_closed() -> void:
-	if _is_waiting_for_tablet:
-		_is_waiting_for_tablet = false
-		show()
-		_tablet_button.grab_focus()
+## HP anggota bisa berubah karena item yang dipakai.
+func _on_inventory_closed() -> void:
+	_refresh()
+	_page.show()
+	_inventory_button.grab_focus()
 
 
 func _on_event_bus_party_changed(_party_slots: Array[String]) -> void:

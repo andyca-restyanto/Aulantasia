@@ -29,6 +29,11 @@ const STOP_SPEED: float = 0.15
 @export_range(0.0, 0.3, 0.005) var run_squash: float = 0.05
 
 var character_id: String = ""
+## `false` selama pemain dikunci adegan di luar dialog (lihat BedSleeper).
+var is_controllable: bool = true:
+	set(value):
+		is_controllable = value
+		_refresh_control()
 
 var _walk_speed: float = 0.0
 var _run_multiplier: float = 1.0
@@ -112,7 +117,21 @@ func setup(new_character_id: String) -> void:
 	_sprite.setup(data)
 	_run_dust.scale = Vector3.ONE * miniature_scale
 	_stop_animation()
-	set_physics_process(not _is_in_dialogue)
+	_refresh_control()
+
+
+## Langsung menghadap ke satu arah tanpa berputar.
+func look(new_facing: CharacterSprite3D.Facing) -> void:
+	_target_heading = (
+		CharacterSprite3D.OCTANT_TO_FACING.find(new_facing) * CharacterSprite3D.OCTANT_ANGLE)
+	_heading = _target_heading
+	_turn(0.0)
+	_stop_animation()
+
+
+func _refresh_control() -> void:
+	set_physics_process(
+		is_controllable and not _is_in_dialogue and not character_id.is_empty())
 
 
 func _turn(delta: float) -> void:
@@ -181,4 +200,4 @@ func _on_event_bus_dialogue_started(_dialogue_id: String) -> void:
 
 func _on_event_bus_dialogue_finished(_dialogue_id: String) -> void:
 	_is_in_dialogue = false
-	set_physics_process(not character_id.is_empty())
+	_refresh_control()

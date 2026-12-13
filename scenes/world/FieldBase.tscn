@@ -14,6 +14,8 @@
 [ext_resource type="Script" path="res://scripts/world/OcclusionFader.gd" id="12_occlusionfader"]
 [ext_resource type="Script" path="res://scripts/world/AmbientCitizenSpawner.gd" id="13_ambientcitizenspawner"]
 [ext_resource type="PackedScene" path="res://scenes/ui/BarkBubble.tscn" id="14_barkbubble"]
+[ext_resource type="PackedScene" path="res://scenes/ui/KeyItemPopup.tscn" id="15_keyitempopup"]
+[ext_resource type="PackedScene" path="res://scenes/ui/RecruitBanner.tscn" id="16_recruitbanner"]
 
 [sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_1"]
 dof_blur_far_enabled = true
@@ -41,6 +43,7 @@ transform = Transform3D(1, 0, 0, 0, 0.819152, 0.573576, 0, -0.573576, 0.819152, 
 attributes = SubResource("CameraAttributesPractical_1")
 current = true
 fov = 35.0
+near = 0.25
 
 [node name="FieldHUD" parent="." instance=ExtResource("4_fieldhud")]
 
@@ -49,6 +52,10 @@ fov = 35.0
 [node name="LocationBanner" parent="." instance=ExtResource("5_locationbanner")]
 
 [node name="DialogueBox" parent="." instance=ExtResource("6_dialoguebox")]
+
+[node name="KeyItemPopup" parent="." instance=ExtResource("15_keyitempopup")]
+
+[node name="RecruitBanner" parent="." instance=ExtResource("16_recruitbanner")]
 
 [node name="PartyMenu" parent="." instance=ExtResource("7_partymenu")]
 

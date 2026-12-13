@@ -6,6 +6,8 @@ extends CanvasLayer
 ## `speaker_id`, `emotion`, dan `portrait_side` tiap node. `actions` sebuah node dijalankan
 ## GameState saat pemain melewati node itu; aksi yang berpindah scene (`start_battle`,
 ## `change_scene`, `trigger_chapter_end`) baru berjalan setelah dialog ditutup, lewat SceneFlow.
+## Aksi dengan `pause_dialogue: true` menyembunyikan kotak ini sampai scene memancarkan
+## `EventBus.cutscene_action_completed`; selama itu pemain tetap dikunci.
 
 const ACTIVE_TINT: Color = Color.WHITE
 const INACTIVE_TINT: Color = Color(0.45, 0.45, 0.55)
@@ -19,6 +21,10 @@ const INACTIVE_TINT: Color = Color(0.45, 0.45, 0.55)
 var _dialogue_id: String = ""
 var _node: Dictionary = {}
 var _is_typing: bool = false
+## `type` aksi `pause_dialogue` yang adegannya belum selesai.
+var _pending_actions: Array[String] = []
+## Node yang ditampilkan setelah `_pending_actions` habis.
+var _resume_node_id: String = ""
 var _text_tween: Tween
 var _portrait_tween: Tween
 
@@ -34,12 +40,13 @@ func _ready() -> void:
 	hide()
 	EventBus.dialogue_requested.connect(_on_event_bus_dialogue_requested)
 	EventBus.npc_line_requested.connect(_on_event_bus_npc_line_requested)
+	EventBus.cutscene_action_completed.connect(_on_event_bus_cutscene_action_completed)
 	if get_tree().current_scene == self and not preview_dialogue_id.is_empty():
 		start_dialogue(preview_dialogue_id)
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not is_active():
+	if not is_active() or is_paused():
 		return
 	var mouse_button: InputEventMouseButton = event as InputEventMouseButton
 	var is_click: bool = (
@@ -55,6 +62,11 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func is_active() -> bool:
 	return not _dialogue_id.is_empty()
+
+
+## `true` selama dialog disembunyikan menunggu adegan sebuah aksi selesai.
+func is_paused() -> bool:
+	return not _pending_actions.is_empty()
 
 
 ## Memulai dialog dari node pertamanya. Mengembalikan `false` jika tidak bisa dimulai.
@@ -74,7 +86,7 @@ func start_dialogue(dialogue_id: String) -> bool:
 ## Menampilkan sisa teks bila masih mengetik; selain itu lanjut ke node berikutnya.
 ## Tidak berpengaruh saat menunggu pemain memilih jawaban.
 func advance() -> void:
-	if not is_active():
+	if not is_active() or is_paused():
 		return
 	if _is_typing:
 		_finish_typing()
@@ -108,9 +120,33 @@ func _show_node(node: Dictionary) -> void:
 	EventBus.dialogue_node_shown.emit(_dialogue_id, DataManager.read_string(node, "node_id", ""))
 
 
-## Menjalankan aksi node saat ini, lalu pindah ke `next_node_id` (`""` = dialog selesai).
-func _leave_node(next_node_id: String) -> void:
-	GameState.apply_dialogue_actions(_node)
+## Menjalankan aksi pilihan (bila ada) dan node saat ini, lalu pindah ke `next_node_id`
+## (`""` = dialog selesai) setelah semua aksi `pause_dialogue` selesai.
+func _leave_node(next_node_id: String, choice: Dictionary = {}) -> void:
+	_pending_actions = _get_pausing_actions(choice) + _get_pausing_actions(_node)
+	var must_wait: bool = is_paused()
+	if must_wait:
+		_resume_node_id = next_node_id
+		hide()
+	var node: Dictionary = _node
+	GameState.apply_dialogue_actions(choice)
+	GameState.apply_dialogue_actions(node)
+	if not must_wait:
+		_go_to_node(next_node_id)
+
+
+func _get_pausing_actions(source: Dictionary) -> Array[String]:
+	var types: Array[String] = []
+	if source.has("actions"):
+		for action: Variant in DataManager.read_array(source, "actions"):
+			if (
+					action is Dictionary and (action as Dictionary).has("pause_dialogue")
+					and DataManager.read_bool(action, "pause_dialogue", false)):
+				types.append(DataManager.read_string(action, "type", ""))
+	return types
+
+
+func _go_to_node(next_node_id: String) -> void:
 	if next_node_id.is_empty():
 		_finish_dialogue()
 		return
@@ -118,6 +154,7 @@ func _leave_node(next_node_id: String) -> void:
 	if next_node.is_empty():
 		_finish_dialogue()
 	else:
+		show()
 		_show_node(next_node)
 
 
@@ -125,6 +162,7 @@ func _finish_dialogue() -> void:
 	var finished_id: String = _dialogue_id
 	_dialogue_id = ""
 	_node = {}
+	_pending_actions.clear()
 	_clear_choices()
 	hide()
 	EventBus.dialogue_finished.emit(finished_id)
@@ -184,15 +222,18 @@ func _show_choices() -> void:
 		var button: Button = Button.new()
 		button.text = DataManager.read_string(choice, "label", "")
 		button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		button.pressed.connect(
-			_leave_node.bind(DataManager.read_optional_string(choice, "next_node")),
-			CONNECT_ONE_SHOT)
+		button.pressed.connect(_choose.bind(choice), CONNECT_ONE_SHOT)
 		_choices.add_child(button)
 		if first_button == null:
 			first_button = button
 	_choices.show()
 	if first_button != null:
 		first_button.grab_focus()
+
+
+## Pilihan boleh punya `actions` sendiri, dijalankan sebelum pindah ke `next_node`-nya.
+func _choose(choice: Dictionary) -> void:
+	_leave_node(DataManager.read_optional_string(choice, "next_node"), choice)
 
 
 func _clear_choices() -> void:
@@ -222,6 +263,14 @@ func _update_portraits(node: Dictionary, speaker: Dictionary) -> void:
 func _load_portrait(speaker: Dictionary, emotion: String) -> Texture2D:
 	return TextureFallback.load_portrait(
 		speaker, TextureFallback.DEFAULT_EMOTION if emotion.is_empty() else emotion)
+
+
+func _on_event_bus_cutscene_action_completed(action_type: String) -> void:
+	if not _pending_actions.has(action_type):
+		return
+	_pending_actions.erase(action_type)
+	if not is_paused():
+		_go_to_node(_resume_node_id)
 
 
 func _on_event_bus_dialogue_requested(dialogue_id: String) -> void:

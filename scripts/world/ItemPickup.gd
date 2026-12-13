@@ -11,6 +11,8 @@ extends Interactable
 func interact(_player_position: Vector3) -> void:
 	GameState.add_item(item_id, amount)
 	GameState.set_flag(blocked_by_flag)
+	if GameState.is_key_item(item_id):
+		return
 	EventBus.field_notice_requested.emit("item_obtained" if amount == 1 else "items_obtained", {
 		"amount": amount,
 		"name": DataManager.read_string(DataManager.get_item(item_id), "name", item_id)})

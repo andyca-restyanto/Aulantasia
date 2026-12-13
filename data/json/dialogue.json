@@ -11,7 +11,10 @@
           "speaker_name": "Yumi",
           "emotion": "happy",
           "portrait_side": "right",
-          "text": "Raiden! Bangun, woi! Matahari sudah di atas atap dan kamu masih ngiler di bantal.",
+          "text": "Raiden, bangun woi! Matahari sudah di atas atap dan kamu masih ngiler di bantal.",
+          "actions": [
+            { "type": "wake_up_from_bed", "pause_dialogue": true }
+          ],
           "next_node": "raiden_wake"
         },
         {
@@ -83,7 +86,7 @@
           "speaker_name": "Yumi",
           "emotion": "angry",
           "portrait_side": "right",
-          "text": "Nggak ada lima menit! Tongkatku ini bisa manggil angin, lho. Mau kubuat selimutmu terbang?",
+          "text": "Nggak ada lima menit! Selimutnya saja sudah kutarik, masa masih nawar? Tongkatku ini bisa manggil angin, lho.",
           "next_node": "yumi_join"
         },
         {
@@ -142,7 +145,7 @@
           "speaker_name": "Soren",
           "emotion": "neutral",
           "portrait_side": "right",
-          "text": "Makasih. ...Sebenarnya ada yang bikin aku kepikiran. Di perbatasan ada panji Zepharion. Banyak, tapi nggak bawa kereta pajak.",
+          "text": "Makasih. ...Sebenarnya ada yang bikin aku kepikiran. Di perbatasan ada bendera Zepharion. Banyak, tapi nggak bawa kereta pajak.",
           "next_node": "raiden_why"
         },
         {
@@ -823,6 +826,9 @@
           "emotion": "neutral",
           "portrait_side": "right",
           "text": "Nah, ini ramuan buat Tetua. Satu sendok sesudah makan. Bilangin juga, jangan gotong labu lagi. Ingat umur.",
+          "actions": [
+            { "type": "give_item", "item_id": "oakhaven_medicine", "amount": 1 }
+          ],
           "next_node": "yumi_smell"
         },
         {
@@ -878,7 +884,7 @@
           "speaker_name": "Petugas Cukai Zepharion",
           "emotion": "angry",
           "portrait_side": "left",
-          "text": "Buka palkanya, Kapten Vesper! Mulai hari ini semua kapal dagang wajib diperiksa. Perintah Kerajaan!",
+          "text": "Buka ruang muatannya, Kapten Vesper! Mulai hari ini semua kapal dagang wajib diperiksa. Perintah Kerajaan!",
           "next_node": "vesper_joke"
         },
         {
@@ -932,7 +938,7 @@
           "speaker_name": "Petugas Cukai Zepharion",
           "emotion": "angry",
           "portrait_side": "left",
-          "text": "Nikmati saja selagi bisa. Lain kali yang datang bukan aku, tapi satu kompi prajurit.",
+          "text": "Nikmati saja selagi bisa. Lain kali yang datang bukan aku, tapi satu pasukan tentara.",
           "next_node": "yumi_silent"
         },
         {
@@ -1006,6 +1012,119 @@
     "ev00c_harvest_banquet": {
       "trigger_condition": {
         "required_flag": "oakhaven_first_visit_done",
+        "required_item": "oakhaven_medicine",
+        "blocked_by_flag": "harvest_banquet_started"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_village_elder",
+          "speaker_name": "Tetua Desa",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Nah, pulang juga kalian! Alun-alun sudah ramai, tinggal nunggu kalian berdua. Gimana Oakhaven?",
+          "next_node": "yumi_medicine"
+        },
+        {
+          "node_id": "yumi_medicine",
+          "speaker_id": "char_02",
+          "speaker_name": "Yumi",
+          "emotion": "happy",
+          "portrait_side": "left",
+          "text": "Lautnya gede banget, Kek! Oh iya, ini ramuan dari Tabib Mira. Satu sendok, sesudah makan.",
+          "next_node": "elder_taste"
+        },
+        {
+          "node_id": "elder_taste",
+          "speaker_id": "npc_village_elder",
+          "speaker_name": "Tetua Desa",
+          "emotion": "surprised",
+          "portrait_side": "right",
+          "text": "Sini, Kakek cicip sedikit... Uhuk! Pahitnya minta ampun! Ini obat apa air cucian?",
+          "next_node": "raiden_advice"
+        },
+        {
+          "node_id": "raiden_advice",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "happy",
+          "portrait_side": "left",
+          "text": "Ada pesannya juga, Kek. Jangan gotong labu lagi. Ingat umur.",
+          "next_node": "elder_better"
+        },
+        {
+          "node_id": "elder_better",
+          "speaker_id": "npc_village_elder",
+          "speaker_name": "Tetua Desa",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Hah, dasar Mira. ...Eh, tapi beneran, pinggangku langsung enteng! Makasih, ya. Jauh-jauh kalian ambilin.",
+          "next_node": "raiden_choice"
+        },
+        {
+          "node_id": "raiden_choice",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "happy",
+          "portrait_side": "left",
+          "text": "Syukurlah. Berarti besok Kakek nggak perlu kami gotong.",
+          "choices": [
+            {
+              "label": "Ada yang bisa kami bantu, Kek?",
+              "next_node": "ask_help"
+            },
+            {
+              "label": "Supnya sudah matang belum?",
+              "next_node": "ask_soup"
+            }
+          ]
+        },
+        {
+          "node_id": "ask_help",
+          "speaker_id": "npc_village_elder",
+          "speaker_name": "Tetua Desa",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Itu, Bu Sari dari tadi bagiin sup sendirian. Mangkuknya banyak banget, kasihan.",
+          "next_node": "yumi_help"
+        },
+        {
+          "node_id": "ask_soup",
+          "speaker_id": "npc_village_elder",
+          "speaker_name": "Tetua Desa",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Sudah, dong! Tapi Bu Sari bagiinnya sendirian, jadi antrenya panjang.",
+          "next_node": "yumi_help"
+        },
+        {
+          "node_id": "yumi_help",
+          "speaker_id": "char_02",
+          "speaker_name": "Yumi",
+          "emotion": "happy",
+          "portrait_side": "left",
+          "text": "Biar aku yang bantu Bu Sari! Raiden, kamu keliling dulu saja. Nanti kusimpanin tempat di dekat api.",
+          "next_node": "elder_start"
+        },
+        {
+          "node_id": "elder_start",
+          "speaker_id": "npc_village_elder",
+          "speaker_name": "Tetua Desa",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Ya sudah, sana. Malam ini nggak usah mikirin apa-apa dulu. Ayo, pestanya dimulai!",
+          "actions": [
+            { "type": "consume_item", "item_id": "oakhaven_medicine", "amount": 1 },
+            { "type": "temp_remove_party", "target_id": "char_02" },
+            { "type": "set_flag", "flag_name": "harvest_banquet_started", "value": true }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "ev00d_banquet_alarm": {
+      "trigger_condition": {
+        "required_flag": "harvest_banquet_started",
         "blocked_by_flag": "ishwara_prologue_done"
       },
       "nodes": [
@@ -1015,7 +1134,7 @@
           "speaker_name": "",
           "emotion": "neutral",
           "portrait_side": "left",
-          "text": "Api unggun sudah menyala di alun-alun Ishwara. Panennya cuma sedikit, tapi hampir semua orang datang membawa sesuatu.",
+          "text": "Raiden duduk di dekat api unggun, di sebelah Yumi. Panennya cuma sedikit, tapi hampir semua orang datang membawa sesuatu.",
           "next_node": "sari_serve"
         },
         {
@@ -1052,15 +1171,6 @@
           "emotion": "surprised",
           "portrait_side": "left",
           "text": "Pantesan manis.",
-          "next_node": "elder_medicine"
-        },
-        {
-          "node_id": "elder_medicine",
-          "speaker_id": "npc_village_elder",
-          "speaker_name": "Tetua Desa",
-          "emotion": "surprised",
-          "portrait_side": "right",
-          "text": "Ngomong-ngomong, obat dari Mira sudah kuminum. Pahitnya minta ampun! Tapi encokku langsung kabur.",
           "next_node": "elder_story"
         },
         {
@@ -1069,7 +1179,7 @@
           "speaker_name": "Tetua Desa",
           "emotion": "happy",
           "portrait_side": "right",
-          "text": "Waktu aku seumur kalian, labunya sebesar gerobak. Aku sendiri yang gotong, dari ladang sampai balai desa!",
+          "text": "Segini sih kecil. Waktu aku seumur kalian, labunya sebesar gerobak. Aku sendiri yang gotong, dari ladang sampai balai desa!",
           "next_node": "child_protest"
         },
         {
@@ -1251,6 +1361,7 @@
           "portrait_side": "left",
           "text": "Hati-hati, Soren! Yumi, ayo!",
           "actions": [
+            { "type": "return_party", "target_id": "char_02" },
             { "type": "set_flag", "flag_name": "ishwara_prologue_done", "value": true },
             { "type": "change_scene", "scene_path": "res://scenes/world/IshwaraGate.tscn" }
           ],
@@ -1279,7 +1390,7 @@
           "speaker_name": "Perwira Zepharion",
           "emotion": "angry",
           "portrait_side": "right",
-          "text": "Geledah semua rumah! Jenderal Vane mau wadah segel itu ada di tangannya sebelum pagi. Siapa pun yang menghalangi, singkirkan!",
+          "text": "Geledah semua rumah! Perintah Jenderal Vane, segel itu harus ketemu sebelum pagi. Siapa pun yang menghalangi, singkirkan!",
           "next_node": "yumi_chest"
         },
         {
@@ -2047,7 +2158,7 @@
           "speaker_name": "",
           "emotion": "neutral",
           "portrait_side": "left",
-          "text": "Prajurit terakhir kabur ke semak-semak. Di tengah jalan, seorang pria berzirah Zepharion jatuh berlutut sambil berpegangan pada tombaknya.",
+          "text": "Prajurit terakhir kabur ke semak-semak. Di tengah jalan, seorang pria berbaju besi Zepharion jatuh berlutut sambil berpegangan pada tombaknya.",
           "next_node": "soren_aim"
         },
         {
@@ -2056,7 +2167,7 @@
           "speaker_name": "Soren",
           "emotion": "angry",
           "portrait_side": "left",
-          "text": "Jangan gerak. Orang dengan zirah kayak gitu yang bakar desa kami.",
+          "text": "Jangan gerak. Orang berbaju besi kayak kamu yang bakar desa kami.",
           "next_node": "kael_truth"
         },
         {
@@ -2108,7 +2219,7 @@
               "next_node": "welcome"
             },
             {
-              "label": "Jujur, aku belum bisa percaya sama zirah itu.",
+              "label": "Jujur, aku belum bisa percaya sama seragam itu.",
               "next_node": "doubt"
             }
           ]
@@ -2137,7 +2248,7 @@
           "speaker_name": "",
           "emotion": "neutral",
           "portrait_side": "left",
-          "text": "Kael menggoreskan mata tombaknya ke dada zirah, berkali-kali, sampai lambang Zepharion di sana tidak terbaca lagi.",
+          "text": "Kael menggores bagian dada baju besinya dengan ujung tombak, berkali-kali, sampai lambang Zepharion di sana tidak terbaca lagi.",
           "next_node": "kael_join"
         },
         {
@@ -2203,7 +2314,7 @@
           "speaker_name": "Kael",
           "emotion": "neutral",
           "portrait_side": "right",
-          "text": "Jangan. Lihat ke atas menara. Enam pemanah. Di belakang gudang masih ada satu kompi lagi.",
+          "text": "Jangan. Lihat ke atas menara. Enam pemanah. Di belakang gudang masih ada puluhan lagi.",
           "next_node": "raiden_choice"
         },
         {
@@ -2540,7 +2651,7 @@
           "speaker_name": "Mira",
           "emotion": "sad",
           "portrait_side": "right",
-          "text": "Raiden, Yumi! Syukurlah kalian selamat. Iya, dari utara. Lukanya infeksi, dan obatku habis disita garnisun. Kalau nggak dapat Moonleaf Herb malam ini, separuhnya bisa nggak selamat.",
+          "text": "Raiden, Yumi! Syukurlah kalian selamat. Iya, dari utara. Lukanya infeksi, dan obatku habis disita tentara di pos jaga. Kalau nggak dapat Moonleaf Herb malam ini, separuhnya bisa nggak selamat.",
           "next_node": "raiden_choice"
         },
         {
@@ -2760,7 +2871,7 @@
           "speaker_name": "Inkuisitor Malakor",
           "emotion": "happy",
           "portrait_side": "right",
-          "text": "Petugas pelabuhan. Bersepatu bot infanteri, dan dari tadi tangannya memegang gagang pedang.",
+          "text": "Petugas pelabuhan. Tapi sepatunya sepatu tentara, dan dari tadi tangannya memegang gagang pedang.",
           "next_node": "sergeant_trap"
         },
         {
@@ -2865,7 +2976,7 @@
           "speaker_name": "Vesper",
           "emotion": "happy",
           "portrait_side": "right",
-          "text": "Mira! Tiap kamu datang, pasti bawa masalah seru. Oke, kapalku bisa nembus blokade. Tapi nggak gratis, ya.",
+          "text": "Mira! Tiap kamu datang, pasti bawa masalah seru. Oke, kapalku bisa nyelip lewat penjagaan laut. Tapi nggak gratis, ya.",
           "next_node": "vesper_manifest"
         },
         {
@@ -3525,7 +3636,7 @@
           "speaker_name": "Darian",
           "emotion": "surprised",
           "portrait_side": "right",
-          "text": "Kalian... ngelawan satu garnisun cuma buat tukang besi?",
+          "text": "Kalian... nyerbu satu pos jaga cuma buat tukang besi?",
           "next_node": "raiden_fight"
         },
         {
@@ -3621,7 +3732,7 @@
           "speaker_name": "Kael",
           "emotion": "sad",
           "portrait_side": "right",
-          "text": "Itu panji legiun Vane. Berarti Ishwara sudah mereka duduki, Oakhaven ditutup dari laut. Sebelum pagi, Brindle juga terkepung.",
+          "text": "Itu bendera pasukan Vane. Berarti Ishwara sudah mereka duduki, Oakhaven ditutup dari laut. Sebelum pagi, Brindle juga terkepung.",
           "next_node": "yumi_north"
         },
         {
@@ -3998,11 +4109,18 @@
           "text": "Eh, Raiden! Kasurmu patah lagi? Kamar atas kosong, kok. Buku tamunya di meja, isi saja kalau mau.",
           "choices": [
             {
-              "label": "Menginap.",
+              "label": "Menginap",
               "next_node": "stay"
             },
             {
-              "label": "Nanti saja.",
+              "label": "Save Game",
+              "actions": [
+                { "type": "open_save" }
+              ],
+              "next_node": null
+            },
+            {
+              "label": "Nanti Saja",
               "next_node": "later"
             }
           ]
@@ -4065,6 +4183,23 @@
           "emotion": "neutral",
           "portrait_side": "right",
           "text": "Sudah ke rumah Tetua belum? Tenang, dari atas sini kuawasi jalannya. Pulangnya jangan kemalaman, ya.",
+          "next_node": null
+        }
+      ]
+    },
+    "field_ishwara_feast_yumi": {
+      "trigger_condition": {
+        "required_flag": "harvest_banquet_started",
+        "blocked_by_flag": "ishwara_prologue_done"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "char_02",
+          "speaker_name": "Yumi",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Sudah keliling? Kalau sudah lapar, duduk saja di dekat api. Tempatmu kutandain pakai sendok.",
           "next_node": null
         }
       ]
@@ -4156,11 +4291,18 @@
           "text": "Di atas ada kamar. Jangan tanya siapa yang tidur di sebelah, nanti aku juga nggak bilang siapa kalian.",
           "choices": [
             {
-              "label": "Menginap.",
+              "label": "Menginap",
               "next_node": "stay"
             },
             {
-              "label": "Nanti saja.",
+              "label": "Save Game",
+              "actions": [
+                { "type": "open_save" }
+              ],
+              "next_node": null
+            },
+            {
+              "label": "Nanti Saja",
               "next_node": "later"
             }
           ]
@@ -4184,6 +4326,145 @@
           "emotion": "neutral",
           "portrait_side": "right",
           "text": "Santai. Supnya tetap encer kok, kapan pun kalian balik.",
+          "next_node": null
+        }
+      ]
+    },
+    "field_oakhaven_rest_day": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_tavern_keeper",
+          "speaker_name": "Barnaby",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Kedainya belum buka, baru selesai ngepel. Tapi kalau cuma butuh kamar di atas, ada yang kosong.",
+          "choices": [
+            {
+              "label": "Menginap",
+              "next_node": "stay"
+            },
+            {
+              "label": "Save Game",
+              "actions": [
+                { "type": "open_save" }
+              ],
+              "next_node": null
+            },
+            {
+              "label": "Nanti Saja",
+              "next_node": "later"
+            }
+          ]
+        },
+        {
+          "node_id": "stay",
+          "speaker_id": "npc_tavern_keeper",
+          "speaker_name": "Barnaby",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Bayar di muka, ya. Lantainya masih basah, jalan pelan-pelan.",
+          "actions": [
+            { "type": "stay_at_inn" }
+          ],
+          "next_node": null
+        },
+        {
+          "node_id": "later",
+          "speaker_id": "npc_tavern_keeper",
+          "speaker_name": "Barnaby",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Oke. Balik lagi nanti malam, kalau mau dengar pelaut nyanyi fals.",
+          "next_node": null
+        }
+      ]
+    },
+    "field_oakhaven_rest_closed": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_tavern_keeper",
+          "speaker_name": "Barnaby",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Kedainya tutup dulu, nunggu tentara di alun-alun selesai teriak-teriak. Kamar di atas sih masih bisa dipakai.",
+          "choices": [
+            {
+              "label": "Menginap",
+              "next_node": "stay"
+            },
+            {
+              "label": "Save Game",
+              "actions": [
+                { "type": "open_save" }
+              ],
+              "next_node": null
+            },
+            {
+              "label": "Nanti Saja",
+              "next_node": "later"
+            }
+          ]
+        },
+        {
+          "node_id": "stay",
+          "speaker_id": "npc_tavern_keeper",
+          "speaker_name": "Barnaby",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Bayar di muka, ya. Tirainya jangan dibuka.",
+          "actions": [
+            { "type": "stay_at_inn" }
+          ],
+          "next_node": null
+        },
+        {
+          "node_id": "later",
+          "speaker_id": "npc_tavern_keeper",
+          "speaker_name": "Barnaby",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Ya sudah. Nanti balik lagi, ya.",
+          "next_node": null
+        }
+      ]
+    },
+    "hq_firmament_tablet": {
+      "trigger_condition": {
+        "required_flag": "castle_hq_obtained",
+        "blocked_by_flag": "firmament_tablet_received"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_village_elder",
+          "speaker_name": "Tetua Desa",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Nah, akhirnya kita punya tempat sendiri. Sini, Nak. Ada yang mau kukasih. Ini dari arsip desa, umurnya jauh lebih tua dari aku.",
+          "next_node": "raiden_ask"
+        },
+        {
+          "node_id": "raiden_ask",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "surprised",
+          "portrait_side": "left",
+          "text": "Batu? Eh, tunggu... kok ada namaku di sini?",
+          "next_node": "elder_give"
+        },
+        {
+          "node_id": "elder_give",
+          "speaker_id": "npc_village_elder",
+          "speaker_name": "Tetua Desa",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Tiap ada Gema yang ikut kamu, namanya muncul sendiri. Simpan di tas, ya. Kalau lupa siapa saja yang sudah kumpul, tinggal dilihat.",
+          "actions": [
+            { "type": "give_item", "item_id": "firmament_tablet", "amount": 1 },
+            { "type": "set_flag", "flag_name": "firmament_tablet_received", "value": true }
+          ],
           "next_node": null
         }
       ]
@@ -4336,11 +4617,18 @@
           "text": "Jangan berdiri dekat jendela, nanti kelihatan tentara. Kamar ada. Buku tamunya juga ada, tapi kusembunyiin.",
           "choices": [
             {
-              "label": "Menginap.",
+              "label": "Menginap",
               "next_node": "stay"
             },
             {
-              "label": "Nanti saja.",
+              "label": "Save Game",
+              "actions": [
+                { "type": "open_save" }
+              ],
+              "next_node": null
+            },
+            {
+              "label": "Nanti Saja",
               "next_node": "later"
             }
           ]
@@ -4382,11 +4670,18 @@
           "text": "Lho, kalian masih di sini? Obornya sudah sampai bukit. Kalau mau tidur sebentar, masih sempat, sih.",
           "choices": [
             {
-              "label": "Menginap.",
+              "label": "Menginap",
               "next_node": "stay"
             },
             {
-              "label": "Nanti saja.",
+              "label": "Save Game",
+              "actions": [
+                { "type": "open_save" }
+              ],
+              "next_node": null
+            },
+            {
+              "label": "Nanti Saja",
               "next_node": "later"
             }
           ]

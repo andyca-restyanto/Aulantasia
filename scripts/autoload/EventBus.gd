@@ -16,9 +16,10 @@ signal player_moved(world_position: Vector3)
 @warning_ignore("unused_signal")
 signal flag_changed(flag_name: String, value: bool)
 
-## Dipancarkan saat karakter baru bergabung ke roster.
+## Dipancarkan saat karakter baru bergabung, atau saat Guest berubah menjadi Aliansi.
+## `recruit_type` = `GameState.RECRUIT_ALLIANCE` atau `GameState.RECRUIT_GUEST`.
 @warning_ignore("unused_signal")
-signal character_recruited(character_id: String)
+signal character_recruited(character_id: String, recruit_type: String)
 
 ## Dipancarkan setiap kali seorang karakter naik satu level atau lebih.
 @warning_ignore("unused_signal")
@@ -73,7 +74,7 @@ signal battle_requested(request: BattleRequest)
 @warning_ignore("unused_signal")
 signal chapter_ended(chapter_number: int)
 
-## Minta FirmamentTabletUI dibuka (dari PartyMenu, atau nanti dari loh batu di Castle HQ).
+## Minta FirmamentTabletUI dibuka (Key Item "Prasasti Cakrawala" di InventoryUI).
 @warning_ignore("unused_signal")
 signal firmament_tablet_requested
 
@@ -148,3 +149,16 @@ signal controls_changed
 ## Minta BarkBubble menampilkan ucapan singkat di atas kepala `speaker` selama `seconds`.
 @warning_ignore("unused_signal")
 signal bark_requested(speaker: Node3D, text: String, seconds: float)
+
+## Dipancarkan aksi dialog `wake_up_from_bed`; dijalankan BedSleeper di map.
+@warning_ignore("unused_signal")
+signal wake_up_requested
+
+## Dipancarkan scene setelah adegan sebuah aksi dialog selesai. DialogueBox menunggunya sebelum
+## lanjut jika aksi itu memakai `pause_dialogue: true`; `action_type` = `type` aksinya.
+@warning_ignore("unused_signal")
+signal cutscene_action_completed(action_type: String)
+
+## Dipancarkan setiap kali pemain memperoleh item berkategori `key`.
+@warning_ignore("unused_signal")
+signal key_item_obtained(item_id: String)
