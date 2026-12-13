@@ -31,10 +31,12 @@ const OCTANT_TO_FACING: Array[Facing] = [
 	Facing.LEFT, Facing.UP_LEFT, Facing.UP, Facing.UP_RIGHT,
 ]
 ## Pose duduk disusun dari frame diam: mulai baris ini (piksel dari atas) badan diganti kaki yang
-## ditekuk maju sejauh SEATED_REACH piksel ke arah hadapnya.
+## ditekuk maju sejauh SEATED_REACH piksel ke arah hadapnya. Bawah pahanya yang menempel di dudukan,
+## dan betisnya dipanjangkan SEATED_SHIN_EXTRA piksel agar kakinya mendekati lantai.
 const SEATED_HIP_ROW: int = 98
-const SEATED_REACH: int = 13
+const SEATED_REACH: int = 20
 const SEATED_THIGH_HEIGHT: int = 9
+const SEATED_SHIN_EXTRA: int = 12
 ## Skala dunia: 1 unit 3D = 128 px sprite (satu frame standar).
 const WORLD_PIXEL_SIZE: float = 1.0 / 128.0
 ## Satu putaran animasi jalan = dua langkah (kaki kiri dan kanan).
@@ -134,20 +136,27 @@ func show_seated(facing: Facing) -> void:
 	frame = 0
 	hframes = 1
 	vframes = 1
+	var seat_row: int = (SEATED_HIP_ROW + SEATED_THIGH_HEIGHT) * frame_size.y / 128
+	offset.y = seat_row - texture.get_height() * 0.5 - position.y / pixel_size
 
 
-## Kaki dimajukan sejauh `reach` piksel, dan pahanya mengisi celah ke badan.
+## Kaki dimajukan sejauh `reach` piksel, dan pahanya mengisi celah ke badan. Yang menghadap lurus
+## tidak digambar kakinya: dari depan tertutup dudukan dan meja.
 static func _bend_legs(standing: Image, reach: int) -> Image:
-	if reach == 0:
-		return standing
 	var width: int = standing.get_width()
 	var height: int = standing.get_height()
 	var hip: int = SEATED_HIP_ROW * height / 128
-	var seated: Image = Image.create(width, height, false, standing.get_format())
-	var shin: Rect2i = Rect2i(0, hip, width, height - hip)
-	seated.blend_rect(standing, shin, Vector2i(reach, hip))
-	var thigh: Rect2i = Rect2i(0, hip, width, SEATED_THIGH_HEIGHT)
-	for step: int in absi(reach):
+	var knee: int = hip + SEATED_THIGH_HEIGHT * height / 128
+	if reach == 0:
+		return standing.get_region(Rect2i(0, 0, width, knee))
+	var extra: int = SEATED_SHIN_EXTRA * height / 128
+	var seated: Image = Image.create(width, height + extra, false, standing.get_format())
+	seated.blend_rect(
+		standing, Rect2i(0, knee, width, height - knee), Vector2i(reach, knee + extra))
+	for row: int in extra:
+		seated.blend_rect(standing, Rect2i(0, knee, width, 1), Vector2i(reach, knee + row))
+	var thigh: Rect2i = Rect2i(0, hip, width, knee - hip)
+	for step: int in absi(reach) + 1:
 		seated.blend_rect(standing, thigh, Vector2i(signi(reach) * step, hip))
 	seated.blend_rect(standing, Rect2i(0, 0, width, hip), Vector2i.ZERO)
 	return seated

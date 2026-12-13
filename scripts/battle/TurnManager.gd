@@ -71,6 +71,20 @@ func is_limit_reward_available() -> bool:
 		_request.turn_limit <= 0 or round_number <= _request.turn_limit)
 
 
+func get_defeated_enemies() -> Array[BattleUnit]:
+	return _enemies.filter(func(enemy: BattleUnit) -> bool: return not enemy.is_alive())
+
+
+## Jumlah `exp` atau `potch` semua musuh yang dikalahkan, ditambah bonus jumlah musuhnya.
+func get_total_reward(reward: String) -> int:
+	var defeated: Array[BattleUnit] = get_defeated_enemies()
+	var total: int = 0
+	for enemy: BattleUnit in defeated:
+		total += MonsterRules.get_reward(
+			DataManager.get_enemy(enemy.unit_id), reward, enemy.level)
+	return roundi(total * (1.0 + MonsterRules.get_group_bonus(defeated.size())))
+
+
 ## Unit yang sedang giliran, diikuti yang masih menunggu di ronde ini.
 func get_turn_order() -> Array[BattleUnit]:
 	var order: Array[BattleUnit] = _waiting_units.duplicate()

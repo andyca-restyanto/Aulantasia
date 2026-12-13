@@ -120,21 +120,21 @@ func _number_duplicate_enemies() -> void:
 			name_counts[base_name] = name_counts.get(base_name, 0) + 1
 
 
-## Memberi EXP, Potch, dan item jatuhan semua musuh sesuai `monsters.json`.
+## Memberi EXP, Potch, dan item jatuhan semua musuh yang dikalahkan. Jumlahnya dihitung TurnManager.
 func _give_monster_rewards() -> void:
-	var experience: int = 0
-	var potch: int = 0
+	var defeated: Array[BattleUnit] = _turn_manager.get_defeated_enemies()
+	var experience: int = _turn_manager.get_total_reward("exp")
+	var potch: int = _turn_manager.get_total_reward("potch")
 	var drops: Dictionary[String, int] = {}
-	for unit: BattleUnit in _enemy_units:
+	for unit: BattleUnit in defeated:
 		var monster: Dictionary = DataManager.get_enemy(unit.unit_id)
-		experience += MonsterRules.get_reward(monster, "exp", unit.level)
-		potch += MonsterRules.get_reward(monster, "potch", unit.level)
 		for drop: Dictionary in DataManager.read_array(monster, "drop_table"):
 			if randf() < DataManager.read_float(drop, "chance", 0.0):
 				var item_id: String = DataManager.read_string(drop, "item_id", "")
 				drops[item_id] = drops.get(item_id, 0) + 1
 	_hud.show_experience_reward(experience)
 	_hud.show_potch_reward(potch)
+	_hud.show_group_bonus(defeated.size())
 	GameState.add_potch(potch)
 	for item_id: String in drops:
 		GameState.add_item(item_id, drops[item_id])

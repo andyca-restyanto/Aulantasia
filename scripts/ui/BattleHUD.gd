@@ -102,6 +102,14 @@ func show_potch_reward(amount: int) -> void:
 	_message_label.text += " " + _get_text("messages", "potch_reward").format({"amount": amount})
 
 
+## Menambahkan keterangan bonus jumlah musuh, bila ada.
+func show_group_bonus(defeated_count: int) -> void:
+	var bonus: float = MonsterRules.get_group_bonus(defeated_count)
+	if bonus > 0.0:
+		_message_label.text += " " + _get_text("messages", "group_bonus").format(
+			{"count": defeated_count, "percent": roundi(bonus * 100.0)})
+
+
 ## Menambahkan nama item hadiah ke pesan kemenangan.
 func show_reward(item_id: String, amount: int = 1) -> void:
 	var key: String = "reward" if amount == 1 else "reward_many"

@@ -78,6 +78,13 @@ static func get_reward(monster: Dictionary, reward: String, level: int) -> int:
 	return _scale(monster, monster, reward, level)
 
 
+## Bonus EXP dan Potch karena mengalahkan banyak musuh sekaligus: 0.3 berarti +30%. Musuh pertama
+## tidak dihitung.
+static func get_group_bonus(defeated_count: int) -> float:
+	return maxi(0, defeated_count - 1) * DataManager.read_float(
+		DataManager.get_entry("battle_rules", "rewards"), "bonus_per_extra_enemy", 0.0)
+
+
 static func _scale(
 		monster: Dictionary, values: Dictionary, key: String, level: int) -> int:
 	var scaling: Dictionary = DataManager.read_dict(monster, "scaling_per_level")
