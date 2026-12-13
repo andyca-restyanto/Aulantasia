@@ -418,7 +418,9 @@ func _calculate_result(
 			"heal":
 				return DamageCalculator.calculate_magic_heal(action.actor, multiplier, target)
 			"magic_damage":
-				return DamageCalculator.calculate_magic(action.actor, multiplier, target, rng)
+				return DamageCalculator.calculate_magic_damage(
+					action.actor, multiplier,
+					DataManager.read_float(action.data, "spell_power", 0.0), target, rng)
 	push_warning("TurnManager: effect_type '%s' tidak dikenal." % effect_type)
 	return null
 

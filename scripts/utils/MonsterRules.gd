@@ -32,7 +32,7 @@ static func get_weapon_attack(monster: Dictionary, level: int) -> int:
 	return _scale(monster, DataManager.read_dict(monster, "weapon"), "base_attack", level)
 
 
-## Pengali sihir musuh. Pengali spell di `runes.json` dibuat untuk MGC party, jadi boss ber-MGC
+## Pengali sihir musuh. Kekuatan spell di `runes.json` dibuat untuk MGC party, jadi boss ber-MGC
 ## tinggi memakai `spell_power_factor` agar sihir areanya tidak langsung menumbangkan semua.
 static func get_spell_power_factor(monster: Dictionary) -> float:
 	if not monster.has("spell_power_factor"):

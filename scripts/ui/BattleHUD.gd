@@ -173,6 +173,11 @@ func _add_spell_option(spell: Dictionary) -> void:
 				DataManager.read_dict(spell, "unlock_condition")),
 		}), false)
 		return
+	# Level karakter belum cukup untuk punya charge di spell level ini.
+	if _actor.max_spell_charges[level - 1] <= 0:
+		_add_option(_get_text("labels", "unopened_spell_option").format(
+			{"level": level, "name": spell_name}), false)
+		return
 	_add_data_option(_get_text("labels", "spell_option").format({
 		"level": level,
 		"name": spell_name,

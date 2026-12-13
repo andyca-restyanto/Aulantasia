@@ -69,6 +69,8 @@ var slot: int = 0
 var level: int = 1
 var current_hp: int = 0
 var weapon_attack: int = 0
+## `base_magic_damage` senjata: menambah MGC saat menghitung sihir serangan dan penyembuhan.
+var weapon_magic: int = 0
 ## Pengali kekuatan sihir; di bawah 1 untuk musuh yang diatur lewat `spell_power_factor`.
 var spell_power_factor: float = 1.0
 ## Jumlah giliran yang sudah dijalani, untuk jadwal aksi khusus musuh.
@@ -582,6 +584,8 @@ func _setup(new_id: String, data: Dictionary, new_team: Team, formation_slot: in
 
 	var weapon: Dictionary = DataManager.read_dict(data, "weapon")
 	weapon_attack = DataManager.read_int(weapon, "base_attack", 0)
+	if weapon.has("base_magic_damage"):
+		weapon_magic = DataManager.read_int(weapon, "base_magic_damage", 0)
 	weapon_range = DataManager.read_string(weapon, "range", "S")
 	_weapon_style = WeaponStyle.load_for(weapon)
 

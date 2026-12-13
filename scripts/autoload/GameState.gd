@@ -543,11 +543,10 @@ func give_battle_experience(amount: int, survivor_ids: Array[String]) -> void:
 		_add_experience(_roster[character_id], roundi(amount * ratio))
 
 
-## Saat naik level, HP dan spell charge ikut bertambah sebesar kenaikan batasnya.
+## Saat naik level, HP bertambah sebesar kenaikan batasnya dan spell charge terisi penuh.
 func _add_experience(state: CharacterState, amount: int) -> void:
 	var old_level: int = state.level
 	var old_max_hp: int = _get_max_hp(state)
-	var old_charges: Array[int] = get_max_spell_charges(state)
 	state.experience += amount
 	while (
 			state.level < LevelRules.get_maximum_level()
@@ -559,9 +558,7 @@ func _add_experience(state: CharacterState, amount: int) -> void:
 	if state.level == old_level:
 		return
 	state.current_hp += _get_max_hp(state) - old_max_hp
-	var new_charges: Array[int] = get_max_spell_charges(state)
-	for index: int in new_charges.size():
-		state.spell_charges[index] += new_charges[index] - old_charges[index]
+	state.spell_charges = get_max_spell_charges(state)
 	EventBus.character_leveled_up.emit(state.character_id, state.level)
 
 
@@ -641,10 +638,11 @@ func restore_all_charges() -> void:
 		state.spell_charges = get_max_spell_charges(state)
 
 
-## Batas charge per level spell dari MGC (termasuk perlengkapan) dan level karakter.
+## Batas charge per level spell menurut level dan MGC dasar karakter (perlengkapan tidak dihitung).
 ## Indeks 0 = spell level 1.
 func get_max_spell_charges(state: CharacterState) -> Array[int]:
-	return RuneRules.get_max_charges(get_total_stats(state)["mgc"], state.level)
+	return RuneRules.get_max_charges(
+		DataManager.get_character(state.character_id), state.level)
 
 
 func _clamp_spell_charges(state: CharacterState) -> void:
@@ -840,8 +838,6 @@ func equip_gear(character_id: String, slot_name: String, item_id: String) -> boo
 	state.equipped_gear[slot_name] = item_id
 	if not old_item_id.is_empty():
 		add_item(old_item_id)
-	# Bonus MGC bisa mengubah batas charge; memasangnya tidak mengisi ulang charge.
-	_clamp_spell_charges(state)
 	EventBus.gear_equipped.emit(character_id, slot_name, item_id)
 	return true
 

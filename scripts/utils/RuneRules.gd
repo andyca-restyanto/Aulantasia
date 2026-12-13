@@ -30,22 +30,25 @@ static func is_rune_locked(rune_id: String) -> bool:
 	return rune.has("is_locked") and DataManager.read_bool(rune, "is_locked", false)
 
 
-## Batas charge per level spell dari MGC + level karakter; indeks 0 = spell level 1.
-## Charge pertama didapat saat jumlahnya mencapai `first_charge_at`, lalu bertambah satu
-## setiap `points_per_charge`.
-static func get_max_charges(mgc: int, character_level: int) -> Array[int]:
+## Batas charge per level spell menurut level karakter; indeks 0 = spell level 1.
+##
+## `gained_at_levels` berisi satu daftar per spell level: tiap angkanya adalah level karakter saat
+## batasnya bertambah satu. Karakter dengan MGC dasar di bawah `caster_minimum_mgc` hanya mendapat
+## `non_caster_factor` bagiannya, dibulatkan ke bawah.
+static func get_max_charges(character_data: Dictionary, character_level: int) -> Array[int]:
 	var rules: Dictionary = DataManager.get_entry("battle_rules", "spell_charges")
-	var thresholds: Array = DataManager.read_array(rules, "spell_levels")
-	var charge_limit: int = DataManager.read_int(rules, "maximum_per_level", 0)
+	var base_mgc: int = DataManager.read_int(
+		DataManager.read_dict(character_data, "base_stats"), "mgc", 0)
+	var factor: float = 1.0
+	if base_mgc < DataManager.read_int(rules, "caster_minimum_mgc", 0):
+		factor = DataManager.read_float(rules, "non_caster_factor", 1.0)
+	var curves: Array = DataManager.read_array(rules, "gained_at_levels")
 	var max_charges: Array[int] = []
 	max_charges.resize(SPELL_LEVEL_COUNT)
 	max_charges.fill(0)
-	for index: int in mini(SPELL_LEVEL_COUNT, thresholds.size()):
-		var threshold: Dictionary = thresholds[index] if thresholds[index] is Dictionary else {}
-		var surplus: int = (
-			mgc + character_level - DataManager.read_int(threshold, "first_charge_at", 0))
-		if surplus >= 0:
-			var step: float = maxf(
-				1.0, DataManager.read_float(threshold, "points_per_charge", 1.0))
-			max_charges[index] = mini(charge_limit, 1 + floori(surplus / step))
+	for index: int in mini(SPELL_LEVEL_COUNT, curves.size()):
+		var gained_at: Array = curves[index] if curves[index] is Array else []
+		var count: int = gained_at.filter(
+			func(level: float) -> bool: return character_level >= level).size()
+		max_charges[index] = floori(count * factor)
 	return max_charges

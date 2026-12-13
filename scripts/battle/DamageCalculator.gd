@@ -72,16 +72,26 @@ static func calculate_unite(
 	return _calculate_damage(power * power_multiplier, target, "def", rng)
 
 
-## Sihir: MGC x pengali spell (x `spell_power_factor` musuh) melawan MDF, tidak bisa meleset.
-static func calculate_magic(
-		caster: BattleUnit, power_multiplier: float,
+## Sihir serangan: (MGC + sihir senjata) x `attack_factor` x `power_multiplier` spell + `spell_power`
+## spell, lalu dikurangi MDF x `defense_factor` (`magic` di `battle_rules.json`). Tidak bisa meleset.
+## Kekuatan sihir musuh dikali `spell_power_factor`-nya sebelum dikurangi MDF.
+static func calculate_magic_damage(
+		caster: BattleUnit, power_multiplier: float, spell_power: float,
 		target: BattleUnit, rng: RandomNumberGenerator) -> HitResult:
-	return _calculate_damage(_get_magic_power(caster, power_multiplier), target, "mdf", rng)
+	var rules: Dictionary = DataManager.get_entry("battle_rules", "magic")
+	var power: float = (
+		_get_magic_stat(caster) * DataManager.read_float(rules, "attack_factor", 1.0)
+		* power_multiplier + spell_power) * caster.spell_power_factor
+	return _apply_damage(power, target, "mdf", rng, rules)
 
 
+## Penyembuhan: (MGC + sihir senjata) x `power_multiplier` spell-nya x `heal_factor`.
 static func calculate_magic_heal(
 		caster: BattleUnit, power_multiplier: float, target: BattleUnit) -> HitResult:
-	return create_heal(target, roundi(_get_magic_power(caster, power_multiplier)))
+	var heal_factor: float = DataManager.read_float(
+		DataManager.get_entry("battle_rules", "magic"), "heal_factor", 1.0)
+	return create_heal(target, roundi(
+		_get_magic_stat(caster) * power_multiplier * heal_factor * caster.spell_power_factor))
 
 
 static func create_heal(target: BattleUnit, amount: int) -> HitResult:
@@ -117,26 +127,34 @@ static func get_attack_power(unit: BattleUnit) -> float:
 	return unit.get_stat("pwr") + unit.weapon_attack
 
 
-static func _get_magic_power(caster: BattleUnit, power_multiplier: float) -> float:
-	var rules: Dictionary = DataManager.get_entry("battle_rules", "damage")
-	return (caster.get_stat("mgc") * power_multiplier * caster.spell_power_factor
-		* DataManager.read_float(rules, "magic_power_factor", 1.0))
+static func _get_magic_stat(caster: BattleUnit) -> int:
+	return caster.get_stat("mgc") + caster.weapon_magic
 
 
-## Damage dasar = max(`minimum_damage`, int(power - pertahanan x `defense_factor`)). `multiplier`
-## (kritikal) mengalikan hasil akhirnya, sehingga tidak ikut menembus pertahanan.
+## Serangan fisik dan Resonansi, menurut `damage` di `battle_rules.json`.
 static func _calculate_damage(
 		power: float, target: BattleUnit, defense_stat: String,
 		rng: RandomNumberGenerator, multiplier: float = 1.0) -> HitResult:
-	var rules: Dictionary = DataManager.get_entry("battle_rules", "damage")
+	return _apply_damage(
+		power, target, defense_stat, rng, DataManager.get_entry("battle_rules", "damage"),
+		multiplier)
+
+
+## Damage dasar = max(`minimum_damage`, int(power - pertahanan x `defense_factor`)), keduanya dari
+## `rules`. `multiplier` (kritikal) mengalikan hasil akhirnya, sehingga tidak ikut menembus
+## pertahanan. Variasi acak dan pengali bertahan berlaku untuk semua jenis damage.
+static func _apply_damage(
+		power: float, target: BattleUnit, defense_stat: String, rng: RandomNumberGenerator,
+		rules: Dictionary, multiplier: float = 1.0) -> HitResult:
+	var shared_rules: Dictionary = DataManager.get_entry("battle_rules", "damage")
 	var minimum_damage: int = DataManager.read_int(rules, "minimum_damage", 1)
 	var base_damage: int = maxi(minimum_damage, int(power - (
 		target.get_stat(defense_stat) * DataManager.read_float(rules, "defense_factor", 1.0))))
 	var damage: float = base_damage * multiplier
-	var variance: float = DataManager.read_float(rules, "variance", 0.0)
+	var variance: float = DataManager.read_float(shared_rules, "variance", 0.0)
 	damage *= rng.randf_range(1.0 - variance, 1.0 + variance)
 	if target.is_defending:
-		damage *= DataManager.read_float(rules, "defend_multiplier", 1.0)
+		damage *= DataManager.read_float(shared_rules, "defend_multiplier", 1.0)
 
 	var result: HitResult = HitResult.new()
 	result.target = target
