@@ -416,9 +416,15 @@ func _move_to(destination: Vector3, seconds: float, easing: Tween.EaseType) -> v
 
 
 ## Skill musuh: menerjang dengan perisai terangkat, apa pun jangkauan senjatanya. Perisainya
-## disembunyikan lagi oleh `play_recovery()`.
+## disembunyikan lagi oleh `play_recovery()`. Musuh dengan battle sheet memakai ayunan senjatanya
+## sendiri, didahului aura.
 func _play_skill(targets: Array[BattleUnit]) -> void:
 	var color: Color = BattleEffect.get_color("action_colors", "skill")
+	if _sprite.has_battle_sheet():
+		BattleEffect.spawn(AURA_SCENE, get_parent(), global_position, color)
+		await _wait(CAST_SECONDS)
+		await _play_attack(targets)
+		return
 	var focus: Vector3 = UniteCinematic.get_center(targets)
 	var direction: Vector3 = global_position.direction_to(focus)
 	var facing: CharacterSprite3D.Facing = CharacterSprite3D.get_facing(
@@ -452,6 +458,7 @@ func _lunge_to(
 func _play_cast(action: BattleAction, targets: Array[BattleUnit]) -> void:
 	var color: Color = BattleEffect.get_color("element_colors", get_spell_element(action.data))
 	_play_pose(&"cast")
+	_sprite.show_cast(_idle_facing, CAST_SECONDS)
 	BattleEffect.spawn(AURA_SCENE, get_parent(), global_position, color)
 	await _wait(CAST_SECONDS)
 	if DataManager.read_string(action.data, "effect_type", "") == "heal":

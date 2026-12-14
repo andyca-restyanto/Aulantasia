@@ -220,7 +220,7 @@ static func _read_proportion(sprite_data: Dictionary) -> Vector2:
 		return Vector2.ONE
 	var values: Array = DataManager.read_array(sprite_data, "proportion")
 	if values.size() != 2:
-		push_warning("field_sprite.proportion harus berisi [lebar, tinggi].")
+		push_warning("proportion harus berisi [lebar, tinggi].")
 		return Vector2.ONE
 	return Vector2(float(values[0]), float(values[1]))
 

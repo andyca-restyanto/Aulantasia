@@ -4,13 +4,16 @@ Jalankan dari folder proyek, sesudah tools/build_sprite_sheets.py:
 
     python tools/build_placeholder_sprites.py
 
-Semua path dibaca dari `assets` di data/json/characters.json dan npcs.json. Yang dibuat:
+Semua path dibaca dari `assets` di data/json/characters.json, npcs.json, dan monsters.json. Yang
+dibuat:
     - `overworld_sprite`: hanya bila gambar mentahnya baru sebagian arah. Arah yang belum ada
       meminjam arah terdekat. Bila belum ada gambar sama sekali, file ini dibiarkan kosong supaya
       game memakai `sprite_sheet`.
     - `sprite_sheet`: disusun dari sheet overworld bila ada, bila belum berupa boneka berwarna
       kontras dengan inisial namanya.
     - `battle_sheet`: pose menghadap kiri yang dipinjam dari `sprite_sheet`.
+    - `sprite_sheet` musuh yang hanya punya battle sheet (boss): kuda-kudanya, untuk tampil di peta.
+      Arah belakangnya tidak ada, jadi jangan menghadapkannya membelakangi kamera.
 
 File sementara ditandai di metadata PNG-nya. Gambar asli tidak pernah ditimpa, dan setiap kali
 skrip ini dijalankan hanya file bertanda yang dibuat ulang. File asli yang ditaruh dengan nama
@@ -149,6 +152,30 @@ def build_battle(walk: Path, path: Path) -> None:
     save(sheet, path, "pose dipinjam dari sprite_sheet, tanpa senjata")
 
 
+def build_walk_from_battle(battle: Path, path: Path) -> None:
+    """Baris pertama battle sheet untuk semua arah; arah kanan dicerminkan."""
+    sheet = Image.new("RGBA", (FRAME * COLUMNS, FRAME * len(FACING_ROWS)))
+    with Image.open(battle) as source:
+        stance = source.crop((0, 0, FRAME * COLUMNS, FRAME))
+    for row, (_, mirrored) in enumerate(FACING_ROWS):
+        for column in range(COLUMNS):
+            frame = stance.crop((column * FRAME, 0, (column + 1) * FRAME, FRAME))
+            if mirrored:
+                frame = frame.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+            sheet.paste(frame, (column * FRAME, row * FRAME))
+    save(sheet, path, "disusun dari battle sheet")
+
+
+def build_monsters() -> None:
+    with open(DATA / "monsters.json", encoding="utf-8") as file:
+        monsters = json.load(file)["monsters"]
+    for monster in monsters:
+        walk = to_path(monster["assets"], "sprite_sheet")
+        battle = to_path(monster["assets"], "battle_sheet")
+        if walk and battle and battle.exists() and needs_build(walk):
+            build_walk_from_battle(battle, walk)
+
+
 def load_entries() -> list[dict]:
     entries = []
     for file_name, key in (("characters.json", "characters"), ("npcs.json", "npcs")):
@@ -177,7 +204,8 @@ def main() -> None:
         if walk and needs_build(walk):
             if overworld and overworld.exists():
                 build_walk_from_overworld(overworld, walk)
-            else:
+            elif walk.stem == f"{entry['id']}_sheet":
+                # Sheet pinjaman dibuat oleh pemiliknya, jadi tidak boleh ditimpa boneka.
                 dolls.append((walk, entry["name"]))
         if battle and walk and needs_build(battle):
             battles.append((walk, battle))
@@ -185,6 +213,7 @@ def main() -> None:
         build_doll(path, name, index / len(dolls))
     for walk, battle in battles:
         build_battle(walk, battle)
+    build_monsters()
 
 
 if __name__ == "__main__":

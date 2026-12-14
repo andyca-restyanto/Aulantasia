@@ -5,6 +5,7 @@ extends CharacterSprite3D
 ## memakai frame diam dan melangkah dari `sprite_sheet` seperti biasa.
 ##
 ## Susunannya 4x3 frame kecuali `battle_sprite` menulis `hframes` dan `vframes`.
+## `battle_sprite.proportion` (`[lebar, tinggi]`, opsional) memperbesarnya, mis. untuk boss raksasa.
 ## Battle sheet hanya menggambar satu arah (menghadap lawan), jadi arah sebaliknya dicerminkan.
 
 const SHEET_COLUMNS: int = 4
@@ -24,6 +25,8 @@ var _drawn_direction: int = -1
 var _stance_frames: Array[int] = []
 var _windup_frames: Array[int] = []
 var _strike_frames: Array[int] = []
+## Pose merapal, opsional; tanpa ini petarung merapal dari kuda-kudanya.
+var _cast_frames: Array[int] = []
 var _recover_frame: int = 0
 var _stance_fps: float = 0.0
 var _stance_time: float = 0.0
@@ -95,6 +98,15 @@ func show_windup(facing: Facing, seconds: float) -> void:
 	_play_frames(_windup_frames, seconds)
 
 
+## Memainkan pose merapal selama `seconds` lalu menahan frame terakhirnya sampai `show_idle()`.
+func show_cast(facing: Facing, seconds: float) -> void:
+	if not _has_battle_sheet or _cast_frames.is_empty():
+		return
+	_stop_frames()
+	_face(facing)
+	_play_frames(_cast_frames, seconds)
+
+
 ## `stage` melewati frame terakhir akan berhenti di frame terakhir.
 func show_strike(facing: Facing, stage: int) -> void:
 	if not _has_battle_sheet:
@@ -140,6 +152,9 @@ func _load_battle_sheet() -> bool:
 	_stance_frames = _read_frames(frames, "stance")
 	_windup_frames = _read_frames(frames, "windup")
 	_strike_frames = _read_frames(frames, "strike")
+	_cast_frames.clear()
+	if frames.has("cast"):
+		_cast_frames = _read_frames(frames, "cast")
 	if _stance_frames.is_empty() or _windup_frames.is_empty() or _strike_frames.is_empty():
 		push_warning("BattleSprite3D: urutan frame '%s' belum lengkap." % path)
 		return false
@@ -156,6 +171,7 @@ func _load_battle_sheet() -> bool:
 		path, Vector2i(frame_size, frame_size), _grid.x, _grid.y, Color.MAGENTA)
 	hframes = _grid.x
 	vframes = _grid.y
+	_proportion = _read_proportion(frames)
 	_apply_size(frame_size)
 	return true
 

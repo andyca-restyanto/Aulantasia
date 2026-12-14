@@ -1064,15 +1064,266 @@
       "field_sprite": {
         "frame_size": 128,
         "walk_frames": 4,
-        "anim_fps": 8,
+        "anim_fps": 4,
         "proportion": [
-          1.6,
-          1.6
+          1.8,
+          1.8
         ],
         "placeholder_color": "#4fd0b0"
       },
+      "battle_sprite": {
+        "hframes": 4,
+        "vframes": 3,
+        "proportion": [
+          1.8,
+          1.8
+        ],
+        "stance": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "windup": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "strike": [
+          8,
+          9,
+          10
+        ],
+        "cast": [
+          4,
+          5,
+          6,
+          7,
+          9
+        ],
+        "recover": 11,
+        "stance_fps": 3,
+        "drawn_direction": -1
+      },
       "assets": {
-        "sprite_sheet": "res://assets/sprites/enemy_rock_golem_sheet.png"
+        "battle_sheet": "res://assets/sprites/boss_aethelgard_construct_battle_sheet.png",
+        "sprite_sheet": "res://assets/sprites/boss_aethelgard_construct_sheet.png"
+      }
+    },
+    {
+      "id": "boss_ch2_misstown_commander",
+      "name": "Komandan Penyergap Zepharion",
+      "zone": "misstown",
+      "is_boss": true,
+      "base_level": 13,
+      "level_range": {
+        "min": 13,
+        "max": 13
+      },
+      "weapon": {
+        "name": "Pedang Besar Penyergap",
+        "range": "M",
+        "attack_style": "cleave",
+        "base_attack": 57
+      },
+      "base_stats": {
+        "hp": 1300,
+        "pwr": 34,
+        "skl": 20,
+        "def": 38,
+        "spd": 17,
+        "mgc": 8,
+        "mdf": 26,
+        "lck": 12
+      },
+      "skills": [
+        {
+          "id": "ambush_cleave",
+          "name": "Tebasan Penyergap",
+          "target": "single_enemy",
+          "effect_type": "physical_damage",
+          "power_multiplier": 1.5,
+          "description": "Mengayunkan pedang besar sekuat tenaga ke satu lawan."
+        }
+      ],
+      "ai": {
+        "special_interval": 3,
+        "special_actions": [
+          {
+            "skill_id": "ambush_cleave"
+          }
+        ]
+      },
+      "scaling_per_level": {
+        "hp": 0.08,
+        "base_attack": 0.05,
+        "pwr": 0.05,
+        "skl": 0.03,
+        "def": 0.04,
+        "spd": 0.02,
+        "mgc": 0.04,
+        "mdf": 0.04,
+        "lck": 0.01,
+        "exp": 0.12,
+        "potch": 0.1
+      },
+      "exp": 430,
+      "potch": 2000,
+      "drop_table": [
+        {
+          "item_id": "mega_medicine",
+          "chance": 1.0
+        },
+        {
+          "item_id": "kindness_drop",
+          "chance": 1.0
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#7a1620"
+      },
+      "battle_sprite": {
+        "hframes": 4,
+        "vframes": 3,
+        "stance": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "windup": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "strike": [
+          8,
+          9,
+          10
+        ],
+        "recover": 11,
+        "stance_fps": 4,
+        "drawn_direction": -1
+      },
+      "assets": {
+        "battle_sheet": "res://assets/sprites/boss_ch2_misstown_commander_battle_sheet.png",
+        "sprite_sheet": "res://assets/sprites/boss_ch2_misstown_commander_sheet.png"
+      }
+    },
+    {
+      "id": "boss_ch2_sylvanveil_pyromancer",
+      "name": "Pyre-Warden Zepharion",
+      "zone": "sylvanveil",
+      "is_boss": true,
+      "base_level": 14,
+      "level_range": {
+        "min": 14,
+        "max": 14
+      },
+      "weapon": {
+        "name": "Tongkat Api Rune",
+        "range": "L",
+        "attack_style": "fire_orb",
+        "base_attack": 46
+      },
+      "base_stats": {
+        "hp": 1350,
+        "pwr": 30,
+        "skl": 20,
+        "def": 32,
+        "spd": 19,
+        "mgc": 56,
+        "mdf": 34,
+        "lck": 12
+      },
+      "rune_ids": [
+        "rune_solaris_ember"
+      ],
+      "spell_power_factor": 0.5,
+      "ai": {
+        "special_interval": 1,
+        "special_actions": [
+          {},
+          {
+            "rune_id": "rune_solaris_ember",
+            "spell_level": 1
+          },
+          {
+            "rune_id": "rune_solaris_ember",
+            "spell_level": 2
+          }
+        ]
+      },
+      "scaling_per_level": {
+        "hp": 0.08,
+        "base_attack": 0.05,
+        "pwr": 0.05,
+        "skl": 0.03,
+        "def": 0.04,
+        "spd": 0.02,
+        "mgc": 0.04,
+        "mdf": 0.04,
+        "lck": 0.01,
+        "exp": 0.12,
+        "potch": 0.1
+      },
+      "exp": 470,
+      "potch": 2200,
+      "drop_table": [
+        {
+          "item_id": "mega_medicine",
+          "chance": 1.0
+        },
+        {
+          "item_id": "kindness_drop",
+          "chance": 1.0
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#ff8a2a"
+      },
+      "battle_sprite": {
+        "hframes": 4,
+        "vframes": 3,
+        "stance": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "windup": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "strike": [
+          8,
+          9,
+          10
+        ],
+        "cast": [
+          4,
+          5,
+          6,
+          7,
+          9
+        ],
+        "recover": 11,
+        "stance_fps": 4,
+        "drawn_direction": -1
+      },
+      "assets": {
+        "battle_sheet": "res://assets/sprites/boss_ch2_sylvanveil_pyromancer_battle_sheet.png",
+        "sprite_sheet": "res://assets/sprites/boss_ch2_sylvanveil_pyromancer_sheet.png"
       }
     }
   ]
