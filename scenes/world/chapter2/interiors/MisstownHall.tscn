@@ -1,0 +1,70 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/HouseInterior.tscn" id="1_houseinterior"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/DocumentDesk.tscn" id="2_documentdesk"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Shelf.tscn" id="3_shelf"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Hearth.tscn" id="4_hearth"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Table.tscn" id="5_table"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Stool.tscn" id="6_stool"]
+[ext_resource type="PackedScene" path="res://scenes/world/NPC.tscn" id="7_npc"]
+[ext_resource type="PackedScene" path="res://scenes/world/DialogueActor.tscn" id="8_dialogueactor"]
+[ext_resource type="Script" path="res://scripts/world/StoryTrigger.gd" id="9_storytrigger"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1"]
+size = Vector3(8.6, 2, 1)
+
+[node name="MisstownHall" instance=ExtResource("1_houseinterior")]
+map_id = "misstown_hall"
+
+[node name="DocumentDesk" parent="Props" instance=ExtResource("2_documentdesk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9, 0, -1.9)
+
+[node name="Shelf" parent="Props" instance=ExtResource("3_shelf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 0, -2.7)
+
+[node name="Shelf2" parent="Props" instance=ExtResource("3_shelf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9, 0, -2.75)
+
+[node name="Hearth" parent="Props" instance=ExtResource("4_hearth")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 0, -2.6)
+
+[node name="Table" parent="Props" instance=ExtResource("5_table")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 1.1)
+
+[node name="Stool" parent="Props" instance=ExtResource("6_stool")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 1.1)
+
+[node name="ExitDoor" parent="."]
+target_scene_path = "res://scenes/world/chapter2/MisstownPort.tscn"
+spawn_id = "from_hall"
+
+[node name="Actors" type="Node3D" parent="."]
+
+[node name="Story" type="Node3D" parent="."]
+
+[node name="LootChest" parent="."]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 3.9, 0, 1.9)
+
+[node name="Corvin" parent="Actors" instance=ExtResource("7_npc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.6)
+npc_id = "npc_misstown_mayor"
+dialogue_ids = Array[String](["field_ch2_mayor"])
+
+[node name="Lyra" parent="Actors" instance=ExtResource("8_dialogueactor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -0.5)
+npc_id = "char_ch2_lyra"
+dialogue_id = "ch2_ev02_mayor_welcome"
+enter_node_id = "start"
+enter_offset = Vector3(0, 0, 2.6)
+facing = 2
+
+[node name="WelcomeTrigger" type="Area3D" parent="Story"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.7)
+collision_layer = 0
+monitorable = false
+script = ExtResource("9_storytrigger")
+dialogue_id = "ch2_ev02_mayor_welcome"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/WelcomeTrigger"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_1")

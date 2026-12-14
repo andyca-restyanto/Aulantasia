@@ -36,6 +36,14 @@
 [ext_resource type="PackedScene" path="res://scenes/world/LocationPortal3D.tscn" id="34_locationportal3d"]
 [ext_resource type="Script" path="res://scripts/world/EncounterManager.gd" id="35_encountermanager"]
 [ext_resource type="Script" path="res://scripts/world/StoryTrigger.gd" id="36_storytrigger"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter2/WesternRegion.tscn" id="37_westernregion"]
+[ext_resource type="PackedScene" path="res://scenes/world/DialogueActor.tscn" id="38_dialogueactor"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Handcart.tscn" id="39_handcart"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Sack.tscn" id="40_sack"]
+[ext_resource type="Script" path="res://scripts/world/FlagBarrier.gd" id="41_flagbarrier"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_border"]
+size = Vector3(9, 2, 9)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1"]
 size = Vector3(110, 1, 110)
@@ -551,5 +559,130 @@ triggers_on_map_entered = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("BoxShape3D_intro")
 
+[node name="WesternRegion" parent="." instance=ExtResource("37_westernregion")]
+
+[node name="MisstownPortal" parent="Story" instance=ExtResource("34_locationportal3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -86, 0, 12)
+location_id = "misstown"
+
+[node name="VaelenPortal" parent="Story" instance=ExtResource("34_locationportal3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -104, 0, 6)
+location_id = "vaelen"
+
+[node name="AethelgardPortal" parent="Story" instance=ExtResource("34_locationportal3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -112, 0, -14)
+location_id = "aethelgard"
+
+[node name="SylvanveilPortal" parent="Story" instance=ExtResource("34_locationportal3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -130, 0, -10)
+location_id = "sylvanveil"
+
+[node name="MarshTrigger" type="Area3D" parent="Story"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -77.5, 0, 14)
+collision_layer = 0
+monitorable = false
+script = ExtResource("36_storytrigger")
+dialogue_id = "ch2_ev09b_talia_farewell"
+triggers_on_map_entered = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/MarshTrigger"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_intro")
+
+[node name="TaliaFarewell" parent="Story" instance=ExtResource("38_dialogueactor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -78.5, 0, 13.8)
+npc_id = "char_ch2_talia"
+dialogue_id = "ch2_ev09b_talia_farewell"
+enter_node_id = "start"
+enter_offset = Vector3(-2.5, 0, -0.5)
+facing = 6
+miniature_scale = 0.7
+
 [node name="EncounterManager" type="Node" parent="."]
 script = ExtResource("35_encountermanager")
+
+[node name="BorderAmbushTrigger" type="Area3D" parent="Story"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -112, 0, -13.2)
+collision_layer = 0
+monitorable = false
+script = ExtResource("36_storytrigger")
+dialogue_id = "ev_ch2_extra_02_border_ambush"
+blocked_by_flag = "ch2_aethelgard_pledged"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/BorderAmbushTrigger"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_border")
+
+[node name="WreckedWagon" type="StaticBody3D" parent="Story"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -113.6, 0, -10.2)
+script = ExtResource("41_flagbarrier")
+required_flag = "ch2_garrick_joined"
+blocked_by_flag = "ch2_aethelgard_pledged"
+
+[node name="Handcart" parent="Story/WreckedWagon" instance=ExtResource("39_handcart")]
+transform = Transform3D(0.5638, -0.2052, 0, 0.2052, 0.5638, 0, 0, 0, 0.6, 0, 0.06, 0)
+
+[node name="Sack1" parent="Story/WreckedWagon" instance=ExtResource("40_sack")]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0.75, 0, 0.2)
+
+[node name="Sack2" parent="Story/WreckedWagon" instance=ExtResource("40_sack")]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0.95, 0, -0.25)
+
+[node name="Sack3" parent="Story/WreckedWagon" instance=ExtResource("40_sack")]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, -0.1, 0, 0.65)
+
+[node name="CloakLeader" parent="Story" instance=ExtResource("38_dialogueactor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -112.0, 0, -10.7)
+npc_id = "enemy_bandit_scout"
+dialogue_id = "ev_ch2_extra_02_border_ambush"
+enter_node_id = "cloak_shout"
+enter_offset = Vector3(-1.4, 0, -0.6)
+miniature_scale = 0.7
+
+[node name="CloakScout" parent="Story" instance=ExtResource("38_dialogueactor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -111.1, 0, -11.1)
+npc_id = "enemy_bandit_scout"
+dialogue_id = "ev_ch2_extra_02_border_ambush"
+enter_node_id = "cloak_shout"
+enter_offset = Vector3(2, 0, -0.6)
+miniature_scale = 0.7
+
+[node name="CloakArcher" parent="Story" instance=ExtResource("38_dialogueactor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -112.8, 0, -11.4)
+npc_id = "enemy_imperial_archer"
+dialogue_id = "ev_ch2_extra_02_border_ambush"
+enter_node_id = "cloak_fight"
+enter_offset = Vector3(-1.6, 0, -0.8)
+miniature_scale = 0.7
+
+[node name="GarrickAmbush" parent="Story" instance=ExtResource("38_dialogueactor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -111.4, 0, -9.9)
+npc_id = "char_ch2_garrick"
+dialogue_id = "ev_ch2_extra_02_border_ambush"
+enter_node_id = "start"
+facing = 3
+miniature_scale = 0.7
+
+[node name="LyraAmbush" parent="Story" instance=ExtResource("38_dialogueactor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -110.8, 0, -9.3)
+npc_id = "char_ch2_lyra"
+dialogue_id = "ev_ch2_extra_02_border_ambush"
+enter_node_id = "start"
+facing = 2
+miniature_scale = 0.7
+
+[node name="GarrickClue" parent="Story" instance=ExtResource("38_dialogueactor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -111.4, 0, -9.9)
+npc_id = "char_ch2_garrick"
+dialogue_id = "ev_ch2_extra_02b_border_clue"
+enter_node_id = "start"
+facing = 3
+miniature_scale = 0.7
+
+[node name="LyraClue" parent="Story" instance=ExtResource("38_dialogueactor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -110.8, 0, -9.3)
+npc_id = "char_ch2_lyra"
+dialogue_id = "ev_ch2_extra_02b_border_clue"
+enter_node_id = "start"
+facing = 2
+miniature_scale = 0.7

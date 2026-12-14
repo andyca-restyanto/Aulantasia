@@ -58,6 +58,11 @@ signal dialogue_finished(dialogue_id: String)
 @warning_ignore("unused_signal")
 signal scene_change_requested(scene_path: String, spawn_id: String)
 
+## Minta perpindahan scene berikutnya memudar ke hitam dulu selama `seconds`, lalu memudar masuk
+## dengan lama yang sama. Dipancarkan sebelum `scene_change_requested`.
+@warning_ignore("unused_signal")
+signal scene_fade_requested(seconds: float)
+
 ## Dipancarkan saat objek yang bisa dipakai pemain berganti; `""` = tidak ada.
 @warning_ignore("unused_signal")
 signal interaction_prompt_changed(prompt: String)

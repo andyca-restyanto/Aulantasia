@@ -1,0 +1,68 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/textures/mat_planks.tres" id="1_mat_planks"]
+[ext_resource type="Material" path="res://assets/textures/mat_wood.tres" id="2_mat_wood"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_bed"]
+material = ExtResource("1_mat_planks")
+size = Vector3(1.6, 0.1, 0.9)
+
+[sub_resource type="BoxMesh" id="BoxMesh_side"]
+material = ExtResource("1_mat_planks")
+size = Vector3(1.54, 0.34, 0.07)
+
+[sub_resource type="BoxMesh" id="BoxMesh_back"]
+material = ExtResource("1_mat_planks")
+size = Vector3(0.07, 0.3, 0.7)
+
+[sub_resource type="BoxMesh" id="BoxMesh_handle"]
+material = ExtResource("2_mat_wood")
+size = Vector3(1, 0.07, 0.07)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_wheel"]
+material = ExtResource("2_mat_wood")
+top_radius = 0.36
+bottom_radius = 0.36
+height = 0.09
+radial_segments = 20
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cart"]
+size = Vector3(1.7, 1, 1.1)
+
+[node name="Handcart" type="StaticBody3D"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_cart")
+
+[node name="Bed" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("BoxMesh_bed")
+
+[node name="SideFront" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.71, 0.38)
+mesh = SubResource("BoxMesh_side")
+
+[node name="SideBack" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.71, -0.38)
+mesh = SubResource("BoxMesh_side")
+
+[node name="Back" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 0.69, 0)
+mesh = SubResource("BoxMesh_back")
+
+[node name="HandleFront" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.22, 0.52, 0.3)
+mesh = SubResource("BoxMesh_handle")
+
+[node name="HandleBack" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.22, 0.52, -0.3)
+mesh = SubResource("BoxMesh_handle")
+
+[node name="WheelFront" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -0.15, 0.36, 0.54)
+mesh = SubResource("CylinderMesh_wheel")
+
+[node name="WheelBack" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -0.15, 0.36, -0.54)
+mesh = SubResource("CylinderMesh_wheel")

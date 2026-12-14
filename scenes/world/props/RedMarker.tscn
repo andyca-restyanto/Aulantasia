@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/textures/mat_wood.tres" id="1_mat_wood"]
+[ext_resource type="Material" path="res://assets/textures/mat_cloth_red.tres" id="2_mat_cloth_red"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_1"]
+material = ExtResource("1_mat_wood")
+top_radius = 0.03
+bottom_radius = 0.04
+height = 0.9
+radial_segments = 6
+
+[sub_resource type="BoxMesh" id="BoxMesh_2"]
+material = ExtResource("2_mat_cloth_red")
+size = Vector3(0.34, 0.22, 0.03)
+
+[node name="RedMarker" type="StaticBody3D"]
+
+[node name="Stick" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+mesh = SubResource("CylinderMesh_1")
+
+[node name="Cloth" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9418, 0.1324, -0.309, -0.1392, 0.9903, 0, 0.306, 0.043, 0.9511, 0.17, 0.76, 0)
+mesh = SubResource("BoxMesh_2")

@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/InnInterior.tscn" id="1_inninterior"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Shelf.tscn" id="2_shelf"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Hearth.tscn" id="3_hearth"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Bed.tscn" id="4_bed"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Table.tscn" id="5_table"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Stool.tscn" id="6_stool"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/HayBale.tscn" id="7_haybale"]
+
+[node name="VaelenInn" instance=ExtResource("1_inninterior")]
+map_id = "vaelen_inn"
+
+[node name="Innkeeper" parent="."]
+town_id = "vaelen"
+
+[node name="Shelf" parent="Props" instance=ExtResource("2_shelf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 0, -2.7)
+
+[node name="Hearth" parent="Props" instance=ExtResource("3_hearth")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0, -2.6)
+
+[node name="Bed" parent="Props" instance=ExtResource("4_bed")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 0, 0.5)
+
+[node name="Bed2" parent="Props" instance=ExtResource("4_bed")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 0, 0.5)
+
+[node name="Table" parent="Props" instance=ExtResource("5_table")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 0, 1.2)
+
+[node name="Stool" parent="Props" instance=ExtResource("6_stool")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 1.2)
+
+[node name="HayBale" parent="Props" instance=ExtResource("7_haybale")]
+transform = Transform3D(0.9848, 0, 0.1736, 0, 1, 0, -0.1736, 0, 0.9848, -4, 0, -2.4)
+
+[node name="ResidentSpawn" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0, -1.1)
+
+[node name="ExitDoor" parent="."]
+target_scene_path = "res://scenes/world/chapter2/VaelenPlains.tscn"
+spawn_id = "from_inn"

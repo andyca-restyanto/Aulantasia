@@ -1,0 +1,19 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/textures/fog_veil.gdshader" id="1_shader"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_a"]
+frequency = 0.02
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_a"]
+width = 256
+height = 256
+seamless = true
+noise = SubResource("FastNoiseLite_a")
+
+[resource]
+render_priority = 1
+shader = ExtResource("1_shader")
+shader_parameter/noise_texture = SubResource("NoiseTexture2D_a")
+shader_parameter/fog_color = Color(0.17, 0.25, 0.34, 1)
+shader_parameter/strength = 0.75

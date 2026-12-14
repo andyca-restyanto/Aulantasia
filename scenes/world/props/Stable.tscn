@@ -1,0 +1,156 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/textures/mat_wood.tres" id="1_mat_wood"]
+[ext_resource type="Material" path="res://assets/textures/mat_planks.tres" id="2_mat_planks"]
+[ext_resource type="Material" path="res://assets/textures/mat_hay.tres" id="3_mat_hay"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_1"]
+material = ExtResource("1_mat_wood")
+size = Vector3(0.2, 2.2, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2"]
+material = ExtResource("2_mat_planks")
+size = Vector3(6.9, 1.9, 0.12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3"]
+material = ExtResource("2_mat_planks")
+size = Vector3(0.1, 1.3, 2.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4"]
+material = ExtResource("2_mat_planks")
+size = Vector3(0.1, 1.1, 2.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5"]
+material = ExtResource("1_mat_wood")
+size = Vector3(7.2, 0.18, 0.22)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6"]
+material = ExtResource("3_mat_hay")
+size = Vector3(7.7, 0.2, 2.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7"]
+material = ExtResource("1_mat_wood")
+size = Vector3(7.8, 0.16, 0.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8"]
+material = ExtResource("2_mat_planks")
+size = Vector3(1.7, 0.4, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_9"]
+material = ExtResource("3_mat_hay")
+size = Vector3(1.5, 0.1, 0.34)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_10"]
+size = Vector3(7.1, 2.4, 0.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_11"]
+size = Vector3(0.2, 1.6, 2.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_12"]
+size = Vector3(1.7, 0.6, 0.5)
+
+[node name="Stable" type="StaticBody3D"]
+
+[node name="Post" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 1.1, -1.4)
+mesh = SubResource("BoxMesh_1")
+
+[node name="Post2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 1.1, 1.4)
+mesh = SubResource("BoxMesh_1")
+
+[node name="Post3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.15, 1.1, -1.4)
+mesh = SubResource("BoxMesh_1")
+
+[node name="Post4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.15, 1.1, 1.4)
+mesh = SubResource("BoxMesh_1")
+
+[node name="Post5" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.15, 1.1, -1.4)
+mesh = SubResource("BoxMesh_1")
+
+[node name="Post6" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.15, 1.1, 1.4)
+mesh = SubResource("BoxMesh_1")
+
+[node name="Post7" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 1.1, -1.4)
+mesh = SubResource("BoxMesh_1")
+
+[node name="Post8" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 1.1, 1.4)
+mesh = SubResource("BoxMesh_1")
+
+[node name="Back" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, -1.46)
+mesh = SubResource("BoxMesh_2")
+
+[node name="SideL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.46, 0.65, 0)
+mesh = SubResource("BoxMesh_3")
+
+[node name="SideR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.46, 0.65, 0)
+mesh = SubResource("BoxMesh_3")
+
+[node name="Divider" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.15, 0.55, -0.02)
+mesh = SubResource("BoxMesh_4")
+
+[node name="Divider2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.15, 0.55, -0.02)
+mesh = SubResource("BoxMesh_4")
+
+[node name="BeamF" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.28, 1.4)
+mesh = SubResource("BoxMesh_5")
+
+[node name="BeamB" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.28, -1.4)
+mesh = SubResource("BoxMesh_5")
+
+[node name="RoofF" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.848, -0.5299, 0, 0.5299, 0.848, 0, 2.95, 0.92)
+mesh = SubResource("BoxMesh_6")
+
+[node name="RoofB" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.848, 0.5299, 0, -0.5299, 0.848, 0, 2.95, -0.92)
+mesh = SubResource("BoxMesh_6")
+
+[node name="Ridge" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.53, 0)
+mesh = SubResource("BoxMesh_7")
+
+[node name="Trough" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3, 0.22, 1.75)
+mesh = SubResource("BoxMesh_8")
+
+[node name="TroughFeed" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3, 0.4, 1.75)
+mesh = SubResource("BoxMesh_9")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, -1.45)
+shape = SubResource("BoxShape3D_10")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.46, 0.8, 0)
+shape = SubResource("BoxShape3D_11")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.15, 0.8, 0)
+shape = SubResource("BoxShape3D_11")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.15, 0.8, 0)
+shape = SubResource("BoxShape3D_11")
+
+[node name="CollisionShape3D5" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.46, 0.8, 0)
+shape = SubResource("BoxShape3D_11")
+
+[node name="CollisionShape3D6" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3, 0.3, 1.75)
+shape = SubResource("BoxShape3D_12")

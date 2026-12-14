@@ -30,12 +30,17 @@ var _field_position: Vector3 = Vector3.ZERO
 var _spawn_id: String = ""
 var _fade: ColorRect
 var _fade_tween: Tween
+## Lama memudar yang diminta untuk perpindahan berikutnya; 0 = layar langsung berganti.
+var _requested_fade_seconds: float = 0.0
 
 
 func _ready() -> void:
+	# Tetap berjalan saat game dijeda selama layar memudar ke hitam.
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	_create_fade()
 	get_tree().scene_changed.connect(_on_scene_changed)
 	EventBus.scene_change_requested.connect(_on_event_bus_scene_change_requested)
+	EventBus.scene_fade_requested.connect(_on_event_bus_scene_fade_requested)
 	EventBus.battle_requested.connect(_on_event_bus_battle_requested)
 	EventBus.dialogue_started.connect(_on_event_bus_dialogue_started)
 	EventBus.dialogue_finished.connect(_on_event_bus_dialogue_finished)
@@ -119,10 +124,13 @@ func _run_after_dialogue(transition: Callable) -> void:
 func _change_scene(scene_path: String, spawn_id: String) -> void:
 	if not ResourceLoader.exists(scene_path, "PackedScene"):
 		push_warning("SceneFlow: scene '%s' belum ada, tetap di scene sekarang." % scene_path)
+		_requested_fade_seconds = 0.0
 		return
 	_is_changing_map = true
 	_has_field_position = false
 	_spawn_id = spawn_id
+	if _requested_fade_seconds > 0.0:
+		await _fade_out(_requested_fade_seconds)
 	get_tree().change_scene_to_file(scene_path)
 
 
@@ -159,6 +167,17 @@ func _return_to_field(finished_battle: BattleRequest, is_victory: bool) -> void:
 	EventBus.dialogue_requested.emit(finished_battle.on_win_dialogue)
 
 
+## Game dijeda supaya pemain tidak bisa bergerak atau membuka menu selama layar menggelap.
+func _fade_out(seconds: float) -> void:
+	if _fade_tween != null:
+		_fade_tween.kill()
+	get_tree().paused = true
+	_fade_tween = create_tween()
+	_fade_tween.tween_property(_fade, "modulate:a", 1.0, seconds)
+	await _fade_tween.finished
+	get_tree().paused = false
+
+
 func _create_fade() -> void:
 	var layer: CanvasLayer = CanvasLayer.new()
 	layer.layer = FADE_LAYER
@@ -177,11 +196,18 @@ func _on_scene_changed() -> void:
 		_fade_tween.kill()
 	_fade.modulate.a = 1.0
 	_fade_tween = create_tween()
-	_fade_tween.tween_property(_fade, "modulate:a", 0.0, FADE_SECONDS)
+	_fade_tween.tween_property(
+		_fade, "modulate:a", 0.0,
+		_requested_fade_seconds if _requested_fade_seconds > 0.0 else FADE_SECONDS)
+	_requested_fade_seconds = 0.0
 
 
 func _on_event_bus_scene_change_requested(scene_path: String, spawn_id: String) -> void:
 	_run_after_dialogue(_change_scene.bind(scene_path, spawn_id))
+
+
+func _on_event_bus_scene_fade_requested(seconds: float) -> void:
+	_requested_fade_seconds = seconds
 
 
 func _on_event_bus_battle_requested(request: BattleRequest) -> void:

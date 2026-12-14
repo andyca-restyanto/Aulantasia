@@ -1,0 +1,94 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/HouseInterior.tscn" id="1_houseinterior"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Shelf.tscn" id="2_shelf"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Hearth.tscn" id="3_hearth"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/DocumentDesk.tscn" id="4_documentdesk"]
+[ext_resource type="PackedScene" path="res://scenes/world/NPC.tscn" id="5_npc"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Table.tscn" id="6_table"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/MugPair.tscn" id="7_mugpair"]
+[ext_resource type="PackedScene" path="res://scenes/world/DialogueActor.tscn" id="8_dialogueactor"]
+[ext_resource type="Script" path="res://scripts/world/StoryTrigger.gd" id="9_storytrigger"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1"]
+size = Vector3(2, 2, 2)
+
+[node name="MisstownHallBetrayal" instance=ExtResource("1_houseinterior")]
+map_id = "misstown_hall_betrayal"
+
+[node name="Shelf" parent="Props" instance=ExtResource("2_shelf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 0, -2.7)
+
+[node name="Shelf2" parent="Props" instance=ExtResource("2_shelf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9, 0, -2.75)
+
+[node name="Hearth" parent="Props" instance=ExtResource("3_hearth")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 0, -2.6)
+
+[node name="DocumentDesk" parent="Props" instance=ExtResource("4_documentdesk")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -3.5, 0, 1.4)
+
+[node name="ExitDoor" parent="."]
+target_scene_path = "res://scenes/world/chapter2/SylvanveilWoods.tscn"
+spawn_id = "outside_gate"
+
+[node name="Actors" type="Node3D" parent="."]
+
+[node name="Story" type="Node3D" parent="."]
+
+[node name="LootChest" parent="."]
+visible = false
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 3.9, 0, 1.9)
+
+[node name="Player" parent="."]
+visible = false
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.4)
+
+[node name="WorldEnvironment" parent="."]
+ambient_color = Color(0.4353, 0.498, 0.6902, 1)
+ambient_energy = 0.32
+fog_color = Color(0.2824, 0.3137, 0.4235, 1)
+fog_density = 0.02
+
+[node name="Sun" parent="."]
+light_color = Color(0.498, 0.5843, 0.8157, 1)
+light_energy = 0.2
+
+[node name="Lamp" parent="."]
+light_energy = 0.35
+
+[node name="Corvin" parent="Actors" instance=ExtResource("5_npc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1, 0, -0.9)
+npc_id = "npc_misstown_mayor"
+facing = 6
+
+[node name="Vane" parent="Actors" instance=ExtResource("5_npc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 0, -0.9)
+npc_id = "npc_general_vane"
+facing = 2
+
+[node name="TeaTable" parent="Props" instance=ExtResource("6_table")]
+transform = Transform3D(0.7, 0, 0, 0, 1, 0, 0, 0, 0.8, 0, 0, -1.1)
+
+[node name="Tea" parent="Props" instance=ExtResource("7_mugpair")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, -1)
+
+[node name="Officer" parent="Actors" instance=ExtResource("8_dialogueactor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, 0.3)
+npc_id = "npc_zepharion_officer"
+dialogue_id = "ch2_ev07_mayor_betrayal"
+enter_node_id = "vane_order"
+enter_offset = Vector3(-2.3, 0, 2.2)
+facing = 3
+
+[node name="BetrayalTrigger" type="Area3D" parent="Story"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.4)
+collision_layer = 0
+monitorable = false
+script = ExtResource("9_storytrigger")
+dialogue_id = "ch2_ev07_mayor_betrayal"
+triggers_on_map_entered = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/BetrayalTrigger"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_1")

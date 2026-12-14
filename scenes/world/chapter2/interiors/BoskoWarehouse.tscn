@@ -1,0 +1,56 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/HouseInterior.tscn" id="1_houseinterior"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/DocumentDesk.tscn" id="2_documentdesk"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Crate.tscn" id="3_crate"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Barrel.tscn" id="4_barrel"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Sack.tscn" id="5_sack"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Chest.tscn" id="6_chest"]
+[ext_resource type="PackedScene" path="res://scenes/world/NPC.tscn" id="7_npc"]
+[ext_resource type="PackedScene" path="res://scenes/world/DialogueActor.tscn" id="8_dialogueactor"]
+
+[node name="BoskoWarehouse" instance=ExtResource("1_houseinterior")]
+map_id = "bosko_warehouse"
+
+[node name="DocumentDesk" parent="Props" instance=ExtResource("2_documentdesk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 0, -1.5)
+
+[node name="Crate" parent="Props" instance=ExtResource("3_crate")]
+transform = Transform3D(0.9848, 0, 0.1736, 0, 1, 0, -0.1736, 0, 0.9848, -3.9, 0, -2.4)
+
+[node name="Crate2" parent="Props" instance=ExtResource("3_crate")]
+transform = Transform3D(0.9945, 0, -0.1045, 0, 1, 0, 0.1045, 0, 0.9945, -3, 0, -2.5)
+
+[node name="Barrel" parent="Props" instance=ExtResource("4_barrel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 0, -2.5)
+
+[node name="Barrel2" parent="Props" instance=ExtResource("4_barrel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -2.6)
+
+[node name="Sack" parent="Props" instance=ExtResource("5_sack")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 1.6)
+
+[node name="Crate3" parent="Props" instance=ExtResource("3_crate")]
+transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, 3.8, 0, 1.6)
+
+[node name="Chest" parent="Props" instance=ExtResource("6_chest")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9, 0, -2.3)
+
+[node name="ExitDoor" parent="."]
+target_scene_path = "res://scenes/world/chapter2/MisstownPort.tscn"
+spawn_id = "from_bosko"
+
+[node name="Actors" type="Node3D" parent="."]
+
+[node name="Bosko" parent="Actors" instance=ExtResource("7_npc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0, -1.3)
+npc_id = "npc_misstown_moneylender"
+dialogue_ids = Array[String](["ch2_sub_talia_confront", "field_ch2_bosko_done", "field_ch2_bosko"])
+
+[node name="Talia" parent="Actors" instance=ExtResource("8_dialogueactor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -0.4)
+npc_id = "char_ch2_talia"
+dialogue_id = "ch2_sub_talia_confront"
+enter_node_id = "start"
+enter_offset = Vector3(0, 0, 2.6)
+facing = 3

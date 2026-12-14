@@ -1,0 +1,146 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/textures/mat_bark.tres" id="1_mat_bark"]
+[ext_resource type="Material" path="res://assets/textures/mat_rock.tres" id="2_mat_rock"]
+[ext_resource type="Material" path="res://assets/textures/mat_leaf.tres" id="3_mat_leaf"]
+[ext_resource type="Material" path="res://assets/textures/mat_leaf_shell.tres" id="4_mat_leaf_shell"]
+[ext_resource type="Material" path="res://assets/textures/mat_planks.tres" id="5_mat_planks"]
+[ext_resource type="Material" path="res://assets/textures/mat_wood.tres" id="6_mat_wood"]
+[ext_resource type="Material" path="res://assets/textures/mat_gold.tres" id="7_mat_gold"]
+[ext_resource type="Material" path="res://assets/textures/mat_window_glow.tres" id="8_mat_window_glow"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_1"]
+material = ExtResource("1_mat_bark")
+top_radius = 1.45
+bottom_radius = 1.7
+height = 2.3
+radial_segments = 14
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2"]
+material = ExtResource("2_mat_rock")
+top_radius = 1.82
+bottom_radius = 1.95
+height = 0.22
+radial_segments = 14
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3"]
+material = ExtResource("3_mat_leaf")
+top_radius = 0.35
+bottom_radius = 2.35
+height = 1.5
+radial_segments = 14
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_4"]
+material = ExtResource("4_mat_leaf_shell")
+top_radius = 0.42
+bottom_radius = 2.55
+height = 1.5
+radial_segments = 14
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_5"]
+material = ExtResource("3_mat_leaf")
+top_radius = 0.04
+bottom_radius = 0.75
+height = 0.9
+radial_segments = 12
+
+[sub_resource type="BoxMesh" id="BoxMesh_6"]
+material = ExtResource("5_mat_planks")
+size = Vector3(0.8, 1.45, 0.16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7"]
+material = ExtResource("6_mat_wood")
+size = Vector3(0.13, 1.55, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8"]
+material = ExtResource("6_mat_wood")
+size = Vector3(1.2, 0.14, 0.26)
+
+[sub_resource type="SphereMesh" id="SphereMesh_9"]
+material = ExtResource("7_mat_gold")
+radius = 0.045
+height = 0.09
+radial_segments = 10
+rings = 5
+
+[sub_resource type="BoxMesh" id="BoxMesh_10"]
+material = ExtResource("8_mat_window_glow")
+size = Vector3(0.42, 0.5, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_11"]
+material = ExtResource("6_mat_wood")
+size = Vector3(0.56, 0.1, 0.16)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_12"]
+size = Vector3(3.1, 2.4, 2.9)
+
+[node name="ElfHouse" type="StaticBody3D"]
+
+[node name="Body" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
+mesh = SubResource("CylinderMesh_1")
+
+[node name="Base" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11, 0)
+mesh = SubResource("CylinderMesh_2")
+
+[node name="Roof" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9903, 0, 0.1392, 0, 1, 0, -0.1392, 0, 0.9903, 0, 2.85, 0)
+mesh = SubResource("CylinderMesh_3")
+
+[node name="RoofShell" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, 0, 2.78, 0)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_4")
+
+[node name="RoofTop" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.85, 0)
+mesh = SubResource("CylinderMesh_5")
+
+[node name="Door" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 1.58)
+mesh = SubResource("BoxMesh_6")
+
+[node name="DoorPostL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.46, 0.79, 1.6)
+mesh = SubResource("BoxMesh_7")
+
+[node name="DoorPostR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.46, 0.79, 1.6)
+mesh = SubResource("BoxMesh_7")
+
+[node name="DoorLintel" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.62, 1.62)
+mesh = SubResource("BoxMesh_8")
+
+[node name="DoorKnob" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.26, 0.75, 1.69)
+mesh = SubResource("SphereMesh_9")
+
+[node name="Window" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.766, 0, -0.6428, 0, 1, 0, 0.6428, 0, 0.766, -1.02, 1.35, 1.2)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_10")
+
+[node name="WindowFrame" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.766, 0, -0.6428, 0, 1, 0, 0.6428, 0, 0.766, -1.0302, 1.05, 1.23)
+mesh = SubResource("BoxMesh_11")
+
+[node name="Window2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.766, 0, 0.6428, 0, 1, 0, -0.6428, 0, 0.766, 1.02, 1.35, 1.2)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_10")
+
+[node name="WindowFrame2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.766, 0, 0.6428, 0, 1, 0, -0.6428, 0, 0.766, 1.0302, 1.05, 1.23)
+mesh = SubResource("BoxMesh_11")
+
+[node name="Glow" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9, 2.1)
+light_color = Color(0.62, 1, 0.86, 1)
+light_energy = 0.7
+omni_range = 3.2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+shape = SubResource("BoxShape3D_12")

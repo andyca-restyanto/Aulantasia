@@ -1,0 +1,101 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/textures/mat_stone_brick.tres" id="1_mat_stone_brick"]
+[ext_resource type="Material" path="res://assets/textures/mat_rock.tres" id="2_mat_rock"]
+[ext_resource type="Material" path="res://assets/textures/mat_window_glow.tres" id="3_mat_window_glow"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_1"]
+material = ExtResource("1_mat_stone_brick")
+top_radius = 1.5
+bottom_radius = 1.75
+height = 6
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2"]
+material = ExtResource("2_mat_rock")
+top_radius = 1.95
+bottom_radius = 2.05
+height = 0.6
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3"]
+material = ExtResource("2_mat_rock")
+top_radius = 1.85
+bottom_radius = 1.6
+height = 0.5
+radial_segments = 12
+
+[sub_resource type="BoxMesh" id="BoxMesh_4"]
+material = ExtResource("1_mat_stone_brick")
+size = Vector3(0.6, 0.6, 0.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5"]
+material = ExtResource("3_mat_window_glow")
+size = Vector3(0.16, 0.8, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6"]
+material = ExtResource("3_mat_window_glow")
+size = Vector3(0.16, 0.6, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7"]
+size = Vector3(3.2, 4, 3.2)
+
+[node name="FortTower" type="StaticBody3D"]
+
+[node name="Body" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+mesh = SubResource("CylinderMesh_1")
+
+[node name="Footing" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+mesh = SubResource("CylinderMesh_2")
+
+[node name="Ring" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.1, 0)
+mesh = SubResource("CylinderMesh_3")
+
+[node name="Merlon0" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.6, 1.6)
+mesh = SubResource("BoxMesh_4")
+
+[node name="Merlon1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.7071, 0, 0.7071, 0, 1, 0, -0.7071, 0, 0.7071, 1.1314, 6.6, 1.1314)
+mesh = SubResource("BoxMesh_4")
+
+[node name="Merlon2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 1.6, 6.6, 0)
+mesh = SubResource("BoxMesh_4")
+
+[node name="Merlon3" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.7071, 0, 0.7071, 0, 1, 0, -0.7071, 0, -0.7071, 1.1314, 6.6, -1.1314)
+mesh = SubResource("BoxMesh_4")
+
+[node name="Merlon4" type="MeshInstance3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 6.6, -1.6)
+mesh = SubResource("BoxMesh_4")
+
+[node name="Merlon5" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.7071, 0, -0.7071, 0, 1, 0, 0.7071, 0, -0.7071, -1.1314, 6.6, -1.1314)
+mesh = SubResource("BoxMesh_4")
+
+[node name="Merlon6" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -1.6, 6.6, 0)
+mesh = SubResource("BoxMesh_4")
+
+[node name="Merlon7" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.7071, 0, -0.7071, 0, 1, 0, 0.7071, 0, 0.7071, -1.1314, 6.6, 1.1314)
+mesh = SubResource("BoxMesh_4")
+
+[node name="Slit" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.6, 1.63)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_5")
+
+[node name="Slit2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9, 1.69)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_6")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_7")

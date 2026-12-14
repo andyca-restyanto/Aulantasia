@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/ShopInterior.tscn" id="1_shopinterior"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Shelf.tscn" id="2_shelf"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Crystal.tscn" id="3_crystal"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Stump.tscn" id="4_stump"]
+
+[node name="SylvanveilItemShop" instance=ExtResource("1_shopinterior")]
+map_id = "sylvanveil_item_shop"
+
+[node name="Shopkeeper" parent="."]
+town_id = "sylvanveil"
+facility_id = "item_shop"
+
+[node name="Shelf" parent="Props" instance=ExtResource("2_shelf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -2.7)
+
+[node name="Shelf2" parent="Props" instance=ExtResource("2_shelf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 0, -2.7)
+
+[node name="Crystal" parent="Props" instance=ExtResource("3_crystal")]
+transform = Transform3D(0.9063, 0, 0.4226, 0, 1, 0, -0.4226, 0, 0.9063, -3.9, 0, 1.8)
+
+[node name="Crystal2" parent="Props" instance=ExtResource("3_crystal")]
+transform = Transform3D(0.9397, 0, -0.342, 0, 1, 0, 0.342, 0, 0.9397, 1.8, 0, -2.5)
+
+[node name="Stump" parent="Props" instance=ExtResource("4_stump")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8, 0, 0.5)
+
+[node name="ResidentSpawn" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0, -1.1)
+
+[node name="ExitDoor" parent="."]
+target_scene_path = "res://scenes/world/chapter2/SylvanveilWoods.tscn"
+spawn_id = "from_item_shop"

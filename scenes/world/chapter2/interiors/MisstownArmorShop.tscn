@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/ShopInterior.tscn" id="1_shopinterior"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/ArmorStand.tscn" id="2_armorstand"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Shelf.tscn" id="3_shelf"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Barrel.tscn" id="4_barrel"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/FishingNet.tscn" id="5_fishingnet"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Crate.tscn" id="6_crate"]
+
+[node name="MisstownArmorShop" instance=ExtResource("1_shopinterior")]
+map_id = "misstown_armor_shop"
+
+[node name="Shopkeeper" parent="."]
+town_id = "misstown"
+facility_id = "armor_shop"
+
+[node name="ArmorStand" parent="Props" instance=ExtResource("2_armorstand")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 0, -2.5)
+
+[node name="ArmorStand2" parent="Props" instance=ExtResource("2_armorstand")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1, 0, -2.5)
+
+[node name="Shelf" parent="Props" instance=ExtResource("3_shelf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0, -2.7)
+
+[node name="Barrel" parent="Props" instance=ExtResource("4_barrel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0, -2.5)
+
+[node name="FishingNet" parent="Props" instance=ExtResource("5_fishingnet")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -4.2, 0, 1)
+
+[node name="Crate" parent="Props" instance=ExtResource("6_crate")]
+transform = Transform3D(0.9781, 0, 0.2079, 0, 1, 0, -0.2079, 0, 0.9781, -3.9, 0, 1.9)
+
+[node name="ResidentSpawn" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0, -1.1)
+
+[node name="ExitDoor" parent="."]
+target_scene_path = "res://scenes/world/chapter2/MisstownPort.tscn"
+spawn_id = "from_armor_shop"

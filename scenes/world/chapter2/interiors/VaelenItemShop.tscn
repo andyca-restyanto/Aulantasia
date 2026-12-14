@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/ShopInterior.tscn" id="1_shopinterior"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Shelf.tscn" id="2_shelf"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/HayBale.tscn" id="3_haybale"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Sack.tscn" id="4_sack"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Barrel.tscn" id="5_barrel"]
+
+[node name="VaelenItemShop" instance=ExtResource("1_shopinterior")]
+map_id = "vaelen_item_shop"
+
+[node name="Shopkeeper" parent="."]
+town_id = "vaelen"
+facility_id = "item_shop"
+
+[node name="Shelf" parent="Props" instance=ExtResource("2_shelf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -2.7)
+
+[node name="Shelf2" parent="Props" instance=ExtResource("2_shelf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 0, -2.7)
+
+[node name="HayBale" parent="Props" instance=ExtResource("3_haybale")]
+transform = Transform3D(0.9659, 0, 0.2588, 0, 1, 0, -0.2588, 0, 0.9659, -3.8, 0, 1.9)
+
+[node name="Sack" parent="Props" instance=ExtResource("4_sack")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7, 0, -2.5)
+
+[node name="Barrel" parent="Props" instance=ExtResource("5_barrel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 0.5)
+
+[node name="ResidentSpawn" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0, -1.1)
+
+[node name="ExitDoor" parent="."]
+target_scene_path = "res://scenes/world/chapter2/VaelenPlains.tscn"
+spawn_id = "from_item_shop"

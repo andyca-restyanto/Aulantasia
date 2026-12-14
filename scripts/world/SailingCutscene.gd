@@ -10,6 +10,7 @@ extends Node3D
 ## Kunci di `spawns` map tujuan (`maps.json`); kosong = `player_spawn`.
 @export var spawn_id: String = ""
 @export var helm_character_id: String = ""
+@export var crew_facing: CharacterSprite3D.Facing = CharacterSprite3D.Facing.RIGHT
 
 @export_group("Pelayaran")
 @export_range(1.0, 60.0, 0.5, "suffix:s") var sail_seconds: float = 9.0
@@ -68,7 +69,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _board_crew() -> void:
 	var members: Array[String] = []
-	for character_id: String in GameState.active_party + GameState.guest_party:
+	for character_id: String in _get_passengers():
 		if character_id != helm_character_id:
 			members.append(character_id)
 	_seat(_helm, helm_character_id if GameState.is_recruited(helm_character_id) else "")
@@ -76,6 +77,10 @@ func _board_crew() -> void:
 		_seat(
 			_crew.get_child(index) as CharacterSprite3D,
 			members[index] if index < members.size() else "")
+
+
+func _get_passengers() -> Array[String]:
+	return GameState.active_party + GameState.guest_party
 
 
 ## Posisi sprite di scene = telapak kakinya di geladak.
@@ -86,7 +91,7 @@ func _seat(sprite: CharacterSprite3D, character_id: String) -> void:
 	var deck_height: float = sprite.position.y
 	sprite.setup(DataManager.get_character(character_id))
 	sprite.position.y += deck_height
-	sprite.show_idle(CharacterSprite3D.Facing.RIGHT)
+	sprite.show_idle(crew_facing)
 
 
 func _place(progress: float) -> void:

@@ -32,6 +32,8 @@ const SAVE_PATH: String = "user://savegame.json"
 const TABLET_UNLOCKED_FLAG: String = "castle_tablet_unlocked"
 ## Naikkan bila bentuk simpanan berubah; simpanan versi lain ditolak.
 const SAVE_VERSION: int = 1
+## Sub-story yang bisa terlewat; kuncinya flag penyelesaiannya.
+const MISSABLE_TABLE: String = "missables"
 
 
 ## State satu karakter yang sudah direkrut; nilai awalnya dari `characters.json`.
@@ -441,8 +443,36 @@ func get_flag(flag_name: String) -> bool:
 func set_flag(flag_name: String, value: bool = true) -> void:
 	if get_flag(flag_name) == value:
 		return
+	if value and is_missable_locked(flag_name):
+		push_warning("GameState: '%s' sudah terlewat dan tidak bisa dinyalakan lagi." % flag_name)
+		return
 	_flags[flag_name] = value
 	EventBus.flag_changed.emit(flag_name, value)
+	if value:
+		_lock_missables(flag_name)
+
+
+## `true` bila flag penyelesaian sub-story ini (`missables.json`) terkunci karena pemain sudah
+## melewati batas waktunya.
+func is_missable_locked(done_flag: String) -> bool:
+	if not DataManager.has_entry(MISSABLE_TABLE, done_flag):
+		return false
+	return get_flag(DataManager.read_string(
+		DataManager.get_entry(MISSABLE_TABLE, done_flag), "locked_flag", ""))
+
+
+## Mengunci semua sub-story yang belum selesai dan batas waktunya adalah `flag_name`: penandanya
+## dimatikan, dan flag penyelesaiannya tidak bisa menyala lagi. Yang sudah selesai dibiarkan.
+func _lock_missables(flag_name: String) -> void:
+	for done_flag: String in DataManager.get_ids(MISSABLE_TABLE):
+		var missable: Dictionary = DataManager.get_entry(MISSABLE_TABLE, done_flag)
+		if (
+				DataManager.read_string(missable, "locked_by_flag", "") != flag_name
+				or get_flag(done_flag)):
+			continue
+		for open_flag: String in DataManager.read_array(missable, "close_flags"):
+			set_flag(open_flag, false)
+		set_flag(DataManager.read_string(missable, "locked_flag", ""))
 
 
 # --- Roster ---
@@ -1088,18 +1118,30 @@ func _apply_action(action: Dictionary) -> void:
 		"heal_all_party":
 			heal_all_party()
 		"change_scene":
+			_request_scene_fade(action)
 			EventBus.scene_change_requested.emit(
 				DataManager.read_string(action, "scene_path", ""),
 				DataManager.read_optional_string(action, "spawn_id"))
 		"start_battle":
 			EventBus.battle_requested.emit(BattleRequest.from_action(action))
+		"set_chapter":
+			# Chapter yang sedang dimainkan selalu satu di atas chapter terakhir yang tamat.
+			completed_chapter = DataManager.read_int(
+				action, "chapter_number", completed_chapter + 1) - 1
 		"trigger_chapter_end":
 			completed_chapter = DataManager.read_int(action, "chapter_number", completed_chapter)
 			EventBus.chapter_ended.emit(completed_chapter)
+			_request_scene_fade(action)
 			EventBus.scene_change_requested.emit(
 				DataManager.read_string(action, "next_scene", ""), "")
 		_:
 			push_warning("GameState: tipe aksi dialog '%s' tidak dikenal." % type)
+
+
+## Aksi pindah scene boleh punya `fade_seconds`; tanpa itu layarnya langsung berganti.
+func _request_scene_fade(action: Dictionary) -> void:
+	if action.has("fade_seconds"):
+		EventBus.scene_fade_requested.emit(DataManager.read_float(action, "fade_seconds", 0.0))
 
 
 ## Memeriksa `unlock_condition` spell (opsional) di `runes.json`.

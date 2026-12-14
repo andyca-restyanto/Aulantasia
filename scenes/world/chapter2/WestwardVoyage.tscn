@@ -1,0 +1,340 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/VoyageCutscene.gd" id="script"]
+[ext_resource type="Script" path="res://scripts/world/HD2DWorldEnvironment.gd" id="environment"]
+[ext_resource type="Script" path="res://scripts/utils/CharacterSprite3D.gd" id="sprite"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Ship.tscn" id="ship"]
+[ext_resource type="Material" path="res://assets/textures/mat_water.tres" id="water"]
+[ext_resource type="Texture2D" path="res://assets/textures/fx_blob_shadow.png" id="soft"]
+[ext_resource type="Theme" path="res://scenes/ui/GameTheme.tres" id="theme"]
+[ext_resource type="PackedScene" path="res://scenes/ui/DialogueBox.tscn" id="dialoguebox"]
+[ext_resource type="Script" path="res://scripts/world/LightTransition.gd" id="light"]
+[ext_resource type="Script" path="res://scripts/world/FlagVisibility.gd" id="visibility"]
+[ext_resource type="Script" path="res://scripts/world/FlickerLight.gd" id="flicker"]
+
+[sub_resource type="PlaneMesh" id="sea"]
+material = ExtResource("water")
+size = Vector2(240, 160)
+
+[sub_resource type="Curve" id="spread"]
+_data = [Vector2(0, 0.35), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="foam_fade"]
+offsets = PackedFloat32Array(0, 0.2, 1)
+colors = PackedColorArray(0.86, 0.94, 0.96, 0, 0.86, 0.94, 0.96, 0.5, 0.86, 0.94, 0.96, 0)
+
+[sub_resource type="StandardMaterial3D" id="foam_material"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("soft")
+texture_filter = 0
+
+[sub_resource type="PlaneMesh" id="foam"]
+material = SubResource("foam_material")
+size = Vector2(1.3, 0.8)
+
+[sub_resource type="Gradient" id="glow_fade"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="glow"]
+gradient = SubResource("glow_fade")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="smoke_material"]
+transparency = 1
+shading_mode = 0
+disable_fog = true
+albedo_color = Color(0.3, 0.3, 0.34, 0.6)
+albedo_texture = SubResource("glow")
+
+[sub_resource type="StandardMaterial3D" id="haze_material"]
+transparency = 1
+shading_mode = 0
+disable_fog = true
+albedo_color = Color(0.6, 0.68, 0.76, 0.95)
+albedo_texture = SubResource("glow")
+
+[sub_resource type="QuadMesh" id="smoke_column"]
+material = SubResource("smoke_material")
+size = Vector2(4.5, 34)
+
+[sub_resource type="QuadMesh" id="haze"]
+material = SubResource("haze_material")
+size = Vector2(600, 14)
+
+[node name="WestwardVoyage" type="Node3D"]
+script = ExtResource("script")
+dialogue_id = "ev_ch1_to_ch2_bridge"
+bgm_track = "bgm_ishwara_peaceful"
+target_scene_path = "res://scenes/world/chapter2/MisstownPort.tscn"
+spawn_id = "from_ship"
+helm_character_id = "char_06"
+crew_facing = 2
+look_start = Vector3(0, 1.5, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+script = ExtResource("environment")
+background_color = Color(0.66, 0.72, 0.78, 1)
+ambient_color = Color(0.62, 0.7, 0.8, 1)
+ambient_energy = 0.8
+fog_color = Color(0.86, 0.91, 0.96, 1)
+fog_density = 0.022
+glow_intensity = 0.7
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.8192, 0.4394, -0.3687, 0, 0.6428, 0.766, 0.5736, -0.6275, 0.5265, 0, 12, 0)
+light_color = Color(0.86, 0.9, 0.96, 1)
+light_energy = 1.1
+shadow_enabled = true
+shadow_blur = 1.5
+directional_shadow_mode = 2
+directional_shadow_max_distance = 60.0
+
+[node name="Camera" type="Camera3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.4, 15)
+current = true
+fov = 35.0
+near = 0.25
+
+[node name="Sea" type="MeshInstance3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.43, -20)
+cast_shadow = 0
+mesh = SubResource("sea")
+
+[node name="Ship" parent="." instance=ExtResource("ship")]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Helm" type="Sprite3D" parent="Ship"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 0.95, -0.25)
+pixel_size = 0.0078125
+billboard = 2
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+layers = 2
+script = ExtResource("sprite")
+
+[node name="Crew" type="Node3D" parent="Ship"]
+unique_name_in_owner = true
+
+[node name="Seat1" type="Sprite3D" parent="Ship/Crew"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.75, 0.95, -0.15)
+pixel_size = 0.0078125
+billboard = 2
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+layers = 2
+script = ExtResource("sprite")
+
+[node name="Seat2" type="Sprite3D" parent="Ship/Crew"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0, 0.95, -0.6)
+pixel_size = 0.0078125
+billboard = 2
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+layers = 2
+script = ExtResource("sprite")
+
+[node name="Seat3" type="Sprite3D" parent="Ship/Crew"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0.95, -0.7)
+pixel_size = 0.0078125
+billboard = 2
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+layers = 2
+script = ExtResource("sprite")
+
+[node name="Seat4" type="Sprite3D" parent="Ship/Crew"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.95, -0.75)
+pixel_size = 0.0078125
+billboard = 2
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+layers = 2
+script = ExtResource("sprite")
+
+[node name="Seat5" type="Sprite3D" parent="Ship/Crew"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.95, 0.55)
+pixel_size = 0.0078125
+billboard = 2
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+layers = 2
+script = ExtResource("sprite")
+
+[node name="Seat6" type="Sprite3D" parent="Ship/Crew"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0, 0.95, 0.75)
+pixel_size = 0.0078125
+billboard = 2
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+layers = 2
+script = ExtResource("sprite")
+
+[node name="Seat7" type="Sprite3D" parent="Ship/Crew"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 0.95, 0.35)
+pixel_size = 0.0078125
+billboard = 2
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+layers = 2
+script = ExtResource("sprite")
+
+[node name="FoamBow" type="CPUParticles3D" parent="Ship"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, -0.38, -0.55)
+amount = 40
+lifetime = 2.2
+preprocess = 1.0
+local_coords = false
+mesh = SubResource("foam")
+emission_shape = 3
+emission_box_extents = Vector3(0.4, 0, 0.1)
+direction = Vector3(0, 0, -1)
+spread = 25.0
+flatness = 1.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 0.15
+initial_velocity_max = 0.5
+scale_amount_min = 0.7
+scale_amount_max = 1.5
+scale_amount_curve = SubResource("spread")
+color_ramp = SubResource("foam_fade")
+
+[node name="FoamSide" type="CPUParticles3D" parent="Ship"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, -0.38, -1.75)
+amount = 36
+lifetime = 2.0
+preprocess = 1.0
+local_coords = false
+mesh = SubResource("foam")
+emission_shape = 3
+emission_box_extents = Vector3(2.6, 0, 0.1)
+direction = Vector3(0, 0, -1)
+spread = 25.0
+flatness = 1.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 0.15
+initial_velocity_max = 0.5
+scale_amount_min = 0.7
+scale_amount_max = 1.5
+scale_amount_curve = SubResource("spread")
+color_ramp = SubResource("foam_fade")
+
+[node name="FoamWake" type="CPUParticles3D" parent="Ship"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9, -0.38, -0)
+amount = 60
+lifetime = 3.2
+preprocess = 1.0
+local_coords = false
+mesh = SubResource("foam")
+emission_shape = 3
+emission_box_extents = Vector3(0.4, 0, 1.1)
+direction = Vector3(0, 0, 1)
+spread = 180.0
+flatness = 1.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 0.15
+initial_velocity_max = 0.5
+scale_amount_min = 0.7
+scale_amount_max = 1.5
+scale_amount_curve = SubResource("spread")
+color_ramp = SubResource("foam_fade")
+
+[node name="NightLight" type="Node" parent="." node_paths=PackedStringArray("sun", "world_environment")]
+script = ExtResource("light")
+trigger_flag = "ch2_voyage_night"
+sun = NodePath("../Sun")
+world_environment = NodePath("../WorldEnvironment")
+duration_seconds = 3.0
+sun_color = Color(0.45, 0.56, 0.86, 1)
+sun_energy = 0.45
+background_color = Color(0.06, 0.09, 0.17, 1)
+ambient_color = Color(0.36, 0.46, 0.7, 1)
+ambient_energy = 0.5
+fog_color = Color(0.22, 0.3, 0.45, 1)
+fog_density = 0.016
+
+[node name="Lantern" type="Node3D" parent="Ship"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 2.1, -0.5)
+script = ExtResource("visibility")
+required_flag = "ch2_voyage_night"
+
+[node name="Light" type="OmniLight3D" parent="Ship/Lantern"]
+light_color = Color(1, 0.72, 0.4, 1)
+light_energy = 2.6
+omni_range = 6.0
+script = ExtResource("flicker")
+
+[node name="Smokes" type="Node3D" parent="."]
+script = ExtResource("visibility")
+blocked_by_flag = "ch2_voyage_night"
+
+[node name="Column1" type="MeshInstance3D" parent="Smokes"]
+transform = Transform3D(1, 0.18, 0, 0, 1, 0, 0, 0, 1, 14, 9, -90)
+cast_shadow = 0
+mesh = SubResource("smoke_column")
+
+[node name="Column2" type="MeshInstance3D" parent="Smokes"]
+transform = Transform3D(1.15, 0.18, 0, 0, 1.15, 0, 0, 0, 1, 25, 9, -90)
+cast_shadow = 0
+mesh = SubResource("smoke_column")
+
+[node name="Column3" type="MeshInstance3D" parent="Smokes"]
+transform = Transform3D(0.9, 0.18, 0, 0, 0.9, 0, 0, 0, 1, 38, 9, -90)
+cast_shadow = 0
+mesh = SubResource("smoke_column")
+
+[node name="Haze" type="MeshInstance3D" parent="Smokes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -84)
+cast_shadow = 0
+mesh = SubResource("haze")
+
+[node name="DialogueBox" parent="." instance=ExtResource("dialoguebox")]
+
+[node name="Overlay" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="SkipLabel" type="Label" parent="Overlay"]
+unique_name_in_owner = true
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -420.0
+offset_top = -84.0
+offset_right = -48.0
+offset_bottom = -36.0
+grow_horizontal = 0
+grow_vertical = 0
+theme = ExtResource("theme")
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.7)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+horizontal_alignment = 2
+
+[node name="Fade" type="ColorRect" parent="Overlay"]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
