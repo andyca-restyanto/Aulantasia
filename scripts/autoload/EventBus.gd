@@ -95,6 +95,10 @@ signal blacksmith_requested
 @warning_ignore("unused_signal")
 signal shop_requested(town_id: String, facility_id: String)
 
+## Minta daftar anggota di bar markas dibuka (aksi dialog `open_party_bar`); ditangani PartyRosterUI.
+@warning_ignore("unused_signal")
+signal party_bar_requested
+
 ## Minta menginap (aksi dialog `stay_at_inn`); ditangani InnkeeperNPC di penginapan itu.
 @warning_ignore("unused_signal")
 signal inn_stay_requested
@@ -146,6 +150,22 @@ signal battle_unit_changed(unit: BattleUnit)
 ## Dipancarkan saat salah satu pihak habis.
 @warning_ignore("unused_signal")
 signal battle_finished(is_victory: bool)
+
+## Dipancarkan aksi dialog `start_war_battle`; dijalankan SceneFlow.
+@warning_ignore("unused_signal")
+signal war_battle_requested(request: WarBattleRequest)
+
+## Dipancarkan WarBattleArena setelah medannya siap.
+@warning_ignore("unused_signal")
+signal war_battle_started(war_battle_id: String)
+
+## Pemain memilih mengulang War Battle yang baru saja kalah.
+@warning_ignore("unused_signal")
+signal war_battle_retry_requested()
+
+## Dipancarkan setelah War Battle selesai. `false` = kalah dan pemain memilih kembali ke judul.
+@warning_ignore("unused_signal")
+signal war_battle_finished(is_victory: bool)
 
 ## Dipancarkan SceneFlow setelah pesan kalah selesai tampil; GameOverUI membuka layarnya.
 @warning_ignore("unused_signal")

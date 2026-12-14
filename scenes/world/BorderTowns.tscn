@@ -1,0 +1,208 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/textures/mat_patch_snow.tres" id="1_mat_patch_snow"]
+[ext_resource type="Material" path="res://assets/textures/mat_patch_dirt.tres" id="2_mat_patch_dirt"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/NorthGate.tscn" id="3_northgate"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/FortWall.tscn" id="4_fortwall"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Lamp.tscn" id="5_lamp"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Tavern.tscn" id="6_tavern"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/HouseSlate.tscn" id="7_houseslate"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/House.tscn" id="8_house"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/WatchTower.tscn" id="9_watchtower"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Well.tscn" id="10_well"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Stall.tscn" id="11_stall"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/TrailGate.tscn" id="12_trailgate"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Fence.tscn" id="13_fence"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Windmill.tscn" id="14_windmill"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Barricade.tscn" id="15_barricade"]
+[ext_resource type="PackedScene" path="res://scenes/world/WorldSignpost.tscn" id="16_worldsignpost"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_1"]
+material = ExtResource("1_mat_patch_snow")
+size = Vector2(5.4, 9.2)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_2"]
+material = ExtResource("2_mat_patch_dirt")
+size = Vector2(5.8, 1.4)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_3"]
+material = ExtResource("2_mat_patch_dirt")
+size = Vector2(5.6, 1.5)
+
+[node name="BorderTowns" type="Node3D"]
+
+[node name="Frostgate" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -151, 0, 0)
+
+[node name="Snow" type="MeshInstance3D" parent="Frostgate"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_1")
+instance_shader_parameters/half_size = Vector2(2.7, 4.6)
+
+[node name="Street" type="MeshInstance3D" parent="Frostgate"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_2")
+instance_shader_parameters/half_size = Vector2(2.9, 0.7)
+
+[node name="NorthGate" parent="Frostgate" instance=ExtResource("3_northgate")]
+transform = Transform3D(0, 0, 0.4, 0, 0.4, 0, -0.4, 0, 0, -2.75, 0, 0)
+
+[node name="FortWall" parent="Frostgate" instance=ExtResource("4_fortwall")]
+transform = Transform3D(0, 0, 0.36, 0, 0.36, 0, -0.36, 0, 0, -2.75, 0, -2.1)
+
+[node name="FortWall2" parent="Frostgate" instance=ExtResource("4_fortwall")]
+transform = Transform3D(0, 0, 0.36, 0, 0.36, 0, -0.36, 0, 0, -2.75, 0, -3.3)
+
+[node name="FortWall3" parent="Frostgate" instance=ExtResource("4_fortwall")]
+transform = Transform3D(0, 0, 0.36, 0, 0.36, 0, -0.36, 0, 0, -2.75, 0, 2.1)
+
+[node name="FortWall4" parent="Frostgate" instance=ExtResource("4_fortwall")]
+transform = Transform3D(0, 0, 0.36, 0, 0.36, 0, -0.36, 0, 0, -2.75, 0, 3.3)
+
+[node name="Lamp" parent="Frostgate" instance=ExtResource("5_lamp")]
+transform = Transform3D(0.45, 0, 0, 0, 0.45, 0, 0, 0, 0.45, -3.5, 0, -1.3)
+
+[node name="Lamp2" parent="Frostgate" instance=ExtResource("5_lamp")]
+transform = Transform3D(0.45, 0, 0, 0, 0.45, 0, 0, 0, 0.45, -3.5, 0, 1.3)
+
+[node name="NorthGate2" parent="Frostgate" instance=ExtResource("3_northgate")]
+transform = Transform3D(0, 0, 0.4, 0, 0.4, 0, -0.4, 0, 0, 2.75, 0, 0)
+
+[node name="FortWall5" parent="Frostgate" instance=ExtResource("4_fortwall")]
+transform = Transform3D(0, 0, 0.36, 0, 0.36, 0, -0.36, 0, 0, 2.75, 0, -2.1)
+
+[node name="FortWall6" parent="Frostgate" instance=ExtResource("4_fortwall")]
+transform = Transform3D(0, 0, 0.36, 0, 0.36, 0, -0.36, 0, 0, 2.75, 0, -3.3)
+
+[node name="FortWall7" parent="Frostgate" instance=ExtResource("4_fortwall")]
+transform = Transform3D(0, 0, 0.36, 0, 0.36, 0, -0.36, 0, 0, 2.75, 0, 2.1)
+
+[node name="FortWall8" parent="Frostgate" instance=ExtResource("4_fortwall")]
+transform = Transform3D(0, 0, 0.36, 0, 0.36, 0, -0.36, 0, 0, 2.75, 0, 3.3)
+
+[node name="Lamp3" parent="Frostgate" instance=ExtResource("5_lamp")]
+transform = Transform3D(0.45, 0, 0, 0, 0.45, 0, 0, 0, 0.45, 3.5, 0, -1.3)
+
+[node name="Lamp4" parent="Frostgate" instance=ExtResource("5_lamp")]
+transform = Transform3D(0.45, 0, 0, 0, 0.45, 0, 0, 0, 0.45, 3.5, 0, 1.3)
+
+[node name="Tavern" parent="Frostgate" instance=ExtResource("6_tavern")]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, -0.9, 0, -2.3)
+
+[node name="HouseSlate" parent="Frostgate" instance=ExtResource("7_houseslate")]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 1.3, 0, -2.2)
+
+[node name="House" parent="Frostgate" instance=ExtResource("8_house")]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, -4.1)
+
+[node name="HouseSlate2" parent="Frostgate" instance=ExtResource("7_houseslate")]
+transform = Transform3D(-0.3, 0, 0, 0, 0.3, 0, 0, 0, -0.3, -1.2, 0, 2.5)
+
+[node name="WatchTower" parent="Frostgate" instance=ExtResource("9_watchtower")]
+transform = Transform3D(0.34, 0, 0, 0, 0.34, 0, 0, 0, 0.34, 1.1, 0, 2.4)
+
+[node name="Well" parent="Frostgate" instance=ExtResource("10_well")]
+transform = Transform3D(0.36, 0, 0, 0, 0.36, 0, 0, 0, 0.36, 0, 0, 0.6)
+
+[node name="Stall" parent="Frostgate" instance=ExtResource("11_stall")]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, -0.2, 0, -0.8)
+
+[node name="NorthBorder" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -115, 0, -73)
+
+[node name="Street" type="MeshInstance3D" parent="NorthBorder"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_3")
+instance_shader_parameters/half_size = Vector2(2.8, 0.75)
+
+[node name="TrailGate" parent="NorthBorder" instance=ExtResource("12_trailgate")]
+transform = Transform3D(0, 0, 0.42, 0, 0.42, 0, -0.42, 0, 0, -2.7, 0, 0)
+
+[node name="Fence" parent="NorthBorder" instance=ExtResource("13_fence")]
+transform = Transform3D(0, 0, 0.34, 0, 0.34, 0, -0.34, 0, 0, -2.7, 0, -1.45)
+
+[node name="Fence2" parent="NorthBorder" instance=ExtResource("13_fence")]
+transform = Transform3D(0, 0, 0.34, 0, 0.34, 0, -0.34, 0, 0, -2.7, 0, -2.13)
+
+[node name="Fence3" parent="NorthBorder" instance=ExtResource("13_fence")]
+transform = Transform3D(0, 0, 0.34, 0, 0.34, 0, -0.34, 0, 0, -2.7, 0, -2.81)
+
+[node name="Fence4" parent="NorthBorder" instance=ExtResource("13_fence")]
+transform = Transform3D(0, 0, 0.34, 0, 0.34, 0, -0.34, 0, 0, -2.7, 0, -3.49)
+
+[node name="Fence5" parent="NorthBorder" instance=ExtResource("13_fence")]
+transform = Transform3D(0, 0, 0.34, 0, 0.34, 0, -0.34, 0, 0, -2.7, 0, 1.45)
+
+[node name="Fence6" parent="NorthBorder" instance=ExtResource("13_fence")]
+transform = Transform3D(0, 0, 0.34, 0, 0.34, 0, -0.34, 0, 0, -2.7, 0, 2.13)
+
+[node name="Fence7" parent="NorthBorder" instance=ExtResource("13_fence")]
+transform = Transform3D(0, 0, 0.34, 0, 0.34, 0, -0.34, 0, 0, -2.7, 0, 2.81)
+
+[node name="Fence8" parent="NorthBorder" instance=ExtResource("13_fence")]
+transform = Transform3D(0, 0, 0.34, 0, 0.34, 0, -0.34, 0, 0, -2.7, 0, 3.49)
+
+[node name="TrailGate2" parent="NorthBorder" instance=ExtResource("12_trailgate")]
+transform = Transform3D(0, 0, 0.42, 0, 0.42, 0, -0.42, 0, 0, 2.7, 0, 0)
+
+[node name="Fence9" parent="NorthBorder" instance=ExtResource("13_fence")]
+transform = Transform3D(0, 0, 0.34, 0, 0.34, 0, -0.34, 0, 0, 2.7, 0, -1.45)
+
+[node name="Fence10" parent="NorthBorder" instance=ExtResource("13_fence")]
+transform = Transform3D(0, 0, 0.34, 0, 0.34, 0, -0.34, 0, 0, 2.7, 0, -2.13)
+
+[node name="Fence11" parent="NorthBorder" instance=ExtResource("13_fence")]
+transform = Transform3D(0, 0, 0.34, 0, 0.34, 0, -0.34, 0, 0, 2.7, 0, -2.81)
+
+[node name="Fence12" parent="NorthBorder" instance=ExtResource("13_fence")]
+transform = Transform3D(0, 0, 0.34, 0, 0.34, 0, -0.34, 0, 0, 2.7, 0, -3.49)
+
+[node name="Fence13" parent="NorthBorder" instance=ExtResource("13_fence")]
+transform = Transform3D(0, 0, 0.34, 0, 0.34, 0, -0.34, 0, 0, 2.7, 0, 1.45)
+
+[node name="Fence14" parent="NorthBorder" instance=ExtResource("13_fence")]
+transform = Transform3D(0, 0, 0.34, 0, 0.34, 0, -0.34, 0, 0, 2.7, 0, 2.13)
+
+[node name="Fence15" parent="NorthBorder" instance=ExtResource("13_fence")]
+transform = Transform3D(0, 0, 0.34, 0, 0.34, 0, -0.34, 0, 0, 2.7, 0, 2.81)
+
+[node name="Fence16" parent="NorthBorder" instance=ExtResource("13_fence")]
+transform = Transform3D(0, 0, 0.34, 0, 0.34, 0, -0.34, 0, 0, 2.7, 0, 3.49)
+
+[node name="House" parent="NorthBorder" instance=ExtResource("8_house")]
+transform = Transform3D(0.32, 0, 0, 0, 0.32, 0, 0, 0, 0.32, -1, 0, -2.2)
+
+[node name="HouseSlate" parent="NorthBorder" instance=ExtResource("7_houseslate")]
+transform = Transform3D(0.32, 0, 0, 0, 0.32, 0, 0, 0, 0.32, 1.1, 0, -2.4)
+
+[node name="Windmill" parent="NorthBorder" instance=ExtResource("14_windmill")]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, -4.4)
+
+[node name="House2" parent="NorthBorder" instance=ExtResource("8_house")]
+transform = Transform3D(-0.3, 0, 0, 0, 0.3, 0, 0, 0, -0.3, -1.1, 0, 2.3)
+
+[node name="WatchTower" parent="NorthBorder" instance=ExtResource("9_watchtower")]
+transform = Transform3D(0.34, 0, 0, 0, 0.34, 0, 0, 0, 0.34, 1.3, 0, 1.9)
+
+[node name="Well" parent="NorthBorder" instance=ExtResource("10_well")]
+transform = Transform3D(0.34, 0, 0, 0, 0.34, 0, 0, 0, 0.34, 0.1, 0, -0.95)
+
+[node name="Barricade" parent="NorthBorder" instance=ExtResource("15_barricade")]
+transform = Transform3D(0, 0, 0.42, 0, 0.42, 0, -0.42, 0, 0, 3.15, 0, 0)
+
+[node name="Lamp" parent="NorthBorder" instance=ExtResource("5_lamp")]
+transform = Transform3D(0.45, 0, 0, 0, 0.45, 0, 0, 0, 0.45, 3.5, 0, -1.1)
+
+[node name="Lamp2" parent="NorthBorder" instance=ExtResource("5_lamp")]
+transform = Transform3D(0.45, 0, 0, 0, 0.45, 0, 0, 0, 0.45, 3.5, 0, 1.1)
+
+[node name="SignFrostgate" parent="." instance=ExtResource("16_worldsignpost")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -139.2, 0, -3.7)
+signpost_id = "to_central_west"
+
+[node name="SignNorthBorder" parent="." instance=ExtResource("16_worldsignpost")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -104.6, 0, -74.4)
+signpost_id = "to_central_north"

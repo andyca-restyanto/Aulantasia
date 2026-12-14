@@ -10,6 +10,9 @@ Masukan di assets/sprites/:
     {id}_overworld_sheet.jpeg (arah depan) dan {id}_overworld_{arah}.jpeg
         -> {id}_overworld_sheet.png (512x1920), hanya bila semua arah sudah ada
 
+Gambar yang selnya tidak persegi (misalnya rasio 3:2) dipotong persegi mengikuti letak tokohnya,
+jadi badannya tidak menjadi gepeng.
+
 Arah: frontleft, left, backleft, back (front_left dan back_left juga dikenali). Arah kanan tidak
 perlu digambar: CharacterSprite3D mencerminkan arah kiri dengan flip_h.
 """
@@ -28,6 +31,9 @@ DIRECTIONS = ["front", "frontleft", "left", "backleft", "back"]
 ALIASES = {"frontleft": "front_left", "backleft": "back_left"}
 # Tepi sel yang dibuang karena AI sering menggambar garis kisi.
 CELL_INSET = 0.011
+# Beda lebar dan tinggi sel yang masih dianggap persegi.
+SQUARE_TOLERANCE = 0.02
+CHROMA_GREEN = (0, 255, 0)
 # Serpihan yang lebih kecil dari ini (piksel frame) dibuang.
 SPECK_PIXELS = 16
 
@@ -93,8 +99,41 @@ def build_frame(cell: Image.Image) -> Image.Image:
     return Image.fromarray(frame)
 
 
+def find_column_centers(source: Image.Image) -> list[float]:
+    """Titik tengah tiap kolom tokoh; tokohnya bisa digambar lebih rapat daripada kisinya."""
+    _, alpha = key_out_green(np.asarray(source))
+    height = source.height / ROWS
+    rows = []
+    for row in range(ROWS):
+        band = alpha[round((row + CELL_INSET) * height):round((row + 1 - CELL_INSET) * height)]
+        filled = np.nonzero((band > 0.5).sum(axis=0) > 2)[0]
+        figures = np.split(filled, np.nonzero(np.diff(filled) > 6)[0] + 1)
+        rows.append([(part[0] + part[-1]) / 2 for part in figures if len(part) > 12])
+    if any(len(centers) != COLUMNS for centers in rows):
+        return [(column + 0.5) * source.width / COLUMNS for column in range(COLUMNS)]
+    # Jarak antarkolomnya sama; ayunan tangan tidak boleh menggeser badan.
+    slope, start = np.polyfit(np.arange(COLUMNS), np.mean(rows, axis=0), 1)
+    return [start + slope * column for column in range(COLUMNS)]
+
+
+def square_cells(source: Image.Image) -> Image.Image:
+    """Menyusun ulang gambar yang selnya tidak persegi menjadi kisi persegi."""
+    side = source.height // ROWS
+    centers = find_column_centers(source)
+    # Tidak sampai ke kolom sebelah.
+    reach = min(side, centers[1] - centers[0]) / 2
+    result = Image.new("RGB", (side * COLUMNS, side * ROWS), CHROMA_GREEN)
+    for column, center in enumerate(centers):
+        left, right = max(0, round(center - reach)), min(source.width, round(center + reach))
+        strip = source.crop((left, 0, right, side * ROWS))
+        result.paste(strip, (round((column + 0.5) * side - (center - left)), 0))
+    return result
+
+
 def build_sheet(path: Path) -> Image.Image:
-    source = Image.open(path)
+    source = Image.open(path).convert("RGB")
+    if abs(source.width / COLUMNS / (source.height / ROWS) - 1) > SQUARE_TOLERANCE:
+        source = square_cells(source)
     width, height = source.width / COLUMNS, source.height / ROWS
     sheet = Image.new("RGBA", (FRAME * COLUMNS, FRAME * ROWS))
     for row in range(ROWS):

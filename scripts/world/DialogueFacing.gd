@@ -7,7 +7,7 @@ extends Node
 ## Baris dengan `party_facing` (mis. "up") membuat pemain dan anggota party melihat ke arah itu,
 ## misalnya ke kota. Pemeran yang tidak punya baris di dialog itu tidak diubah arahnya.
 
-## Di bawah jarak ini arahnya belum bermakna, mis. saat anggota party baru keluar dari posisi pemain.
+## Di bawah jarak ini (dikalikan `miniature_scale` pemain) arahnya belum bermakna, mis. saat anggota party baru keluar dari posisi pemain.
 const MIN_DISTANCE: float = 0.3
 
 @export var player: PlayerController3D
@@ -41,7 +41,7 @@ func _process(_delta: float) -> void:
 		if target == null or not target.visible:
 			continue
 		var direction: Vector3 = target.global_position - member.global_position
-		if direction.length() > MIN_DISTANCE:
+		if direction.length() > MIN_DISTANCE * player.miniature_scale:
 			_turn(member, CharacterSprite3D.get_facing(Vector2(direction.x, direction.z)))
 
 

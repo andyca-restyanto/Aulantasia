@@ -44,6 +44,7 @@ var _is_in_dialogue: bool = false
 @onready var _reserve_label: Label = %ReserveLabel
 @onready var _reserve_list: VBoxContainer = %ReserveList
 @onready var _reserve_empty_label: Label = %ReserveEmptyLabel
+@onready var _waiting_label: Label = %WaitingLabel
 @onready var _send_to_reserve_button: Button = %SendToReserveButton
 @onready var _hint_label: Label = %HintLabel
 @onready var _detail_name_label: Label = %DetailNameLabel
@@ -163,6 +164,10 @@ func _refresh() -> void:
 		_reserve_cards[index].show_character(reserve[index])
 	_reserve_label.text = _get_text("reserve").format({"count": reserve.size()})
 	_reserve_empty_label.visible = reserve.is_empty()
+	var waiting: Array[String] = GameState.waiting_party
+	_waiting_label.visible = not waiting.is_empty()
+	_waiting_label.text = _get_text("waiting_at_bar").format({"names": ", ".join(
+		PackedStringArray(waiting.map(_get_member_name)))})
 
 
 func _select(card: PartyMemberCard) -> void:
@@ -183,8 +188,11 @@ func _select(card: PartyMemberCard) -> void:
 
 
 func _get_character_name(card: PartyMemberCard) -> String:
-	return DataManager.read_string(
-		DataManager.get_character(card.character_id), "name", card.character_id)
+	return _get_member_name(card.character_id)
+
+
+func _get_member_name(character_id: String) -> String:
+	return DataManager.read_string(DataManager.get_character(character_id), "name", character_id)
 
 
 ## Menampilkan perlengkapan sebuah kartu; fokus kembali kepadanya setelah GearPanel ditutup.

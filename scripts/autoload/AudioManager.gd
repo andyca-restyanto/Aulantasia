@@ -39,6 +39,7 @@ func _ready() -> void:
 	EventBus.map_entered.connect(_on_event_bus_map_entered)
 	EventBus.flag_changed.connect(_on_event_bus_flag_changed)
 	EventBus.battle_started.connect(_on_event_bus_battle_started)
+	EventBus.war_battle_started.connect(_on_event_bus_war_battle_started)
 	EventBus.chapter_ended.connect(_on_event_bus_chapter_ended)
 	EventBus.game_over_requested.connect(stop_bgm)
 
@@ -228,10 +229,21 @@ func _on_event_bus_flag_changed(_flag_name: String, _value: bool) -> void:
 
 
 func _on_event_bus_battle_started(encounter_id: String) -> void:
-	_resume_track = current_track
-	_resume_seconds = _active_player.get_playback_position()
-	var track_id: String = DataManager.read_optional_string(
-		DataManager.get_encounter(encounter_id), "bgm")
+	_play_battle_bgm(DataManager.read_optional_string(
+		DataManager.get_encounter(encounter_id), "bgm"))
+
+
+func _on_event_bus_war_battle_started(war_battle_id: String) -> void:
+	_play_battle_bgm(DataManager.read_optional_string(
+		DataManager.get_entry("war_battles", war_battle_id), "bgm"))
+
+
+## `track_id` kosong = `battle_bgm` di `audio.json`.
+func _play_battle_bgm(track_id: String) -> void:
+	# War Battle yang diulang tidak menggantikan lagu peta yang akan dilanjutkan nanti.
+	if track_id.is_empty() or track_id != current_track:
+		_resume_track = current_track
+		_resume_seconds = _active_player.get_playback_position()
 	if track_id.is_empty():
 		track_id = DataManager.read_string(
 			DataManager.get_entry("audio", "settings"), "battle_bgm", "")

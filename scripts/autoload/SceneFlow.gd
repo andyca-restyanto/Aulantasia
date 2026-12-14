@@ -5,6 +5,7 @@ extends Node
 ## dialog itu ditutup. Setelah bertarung, pemain kembali ke scene dan posisi semula.
 
 const BATTLE_SCENE: PackedScene = preload("res://scenes/battle/BattleArena.tscn")
+const WAR_BATTLE_SCENE: PackedScene = preload("res://scenes/battle/WarBattleArena.tscn")
 ## Lama pesan menang/kalah terlihat sebelum kembali ke field.
 const BATTLE_RESULT_SECONDS: float = 3.5
 
@@ -21,6 +22,8 @@ var _pending: Callable
 var _is_in_dialogue: bool = false
 ## Pertarungan yang sedang berjalan; `null` di luar pertarungan.
 var _battle: BattleRequest
+## War Battle yang sedang berjalan; `null` di luar itu.
+var _war_battle: WarBattleRequest
 var _return_scene_path: String = ""
 ## Gerakan pemain di map lama setelah pindah diminta tidak boleh terbawa ke map baru.
 var _is_changing_map: bool = false
@@ -45,6 +48,9 @@ func _ready() -> void:
 	EventBus.dialogue_started.connect(_on_event_bus_dialogue_started)
 	EventBus.dialogue_finished.connect(_on_event_bus_dialogue_finished)
 	EventBus.battle_finished.connect(_on_event_bus_battle_finished)
+	EventBus.war_battle_requested.connect(_on_event_bus_war_battle_requested)
+	EventBus.war_battle_retry_requested.connect(_on_event_bus_war_battle_retry_requested)
+	EventBus.war_battle_finished.connect(_on_event_bus_war_battle_finished)
 	EventBus.player_moved.connect(_on_event_bus_player_moved)
 
 
@@ -57,6 +63,12 @@ func get_field_position(map_data: Dictionary, fallback: Vector3) -> Vector3:
 		return DataManager.read_vector3(
 			DataManager.read_dict(map_data, "spawns"), _spawn_id, fallback)
 	return DataManager.read_vector3(map_data, "player_spawn", fallback)
+
+
+## `true` sejak pindah map atau pertarungan diminta sampai scene barunya siap.
+func is_changing_scene() -> bool:
+	return (
+		_is_changing_map or _battle != null or _war_battle != null or _pending.is_valid())
 
 
 ## `true` bila pemain sudah punya posisi di map ini, mis. saat kembali dari pertarungan.
@@ -99,7 +111,7 @@ func restore_location(location: Dictionary) -> void:
 ## Kembali ke field seperti sebelum pertarungan yang kalah; dipakai GameOverUI bila belum ada
 ## simpanan. HP dan spell charge party masih seperti sebelum bertarung (lihat TurnManager).
 func return_after_defeat() -> void:
-	_return_to_field(null, false)
+	_return_to_field("")
 
 
 func _restore_position(location: Dictionary) -> void:
@@ -145,26 +157,48 @@ func _start_battle(request: BattleRequest) -> void:
 		push_error("SceneFlow: encounter '%s' tidak ada di encounters.json." % request.encounter_id)
 		return
 	_battle = request
-	var current_scene: Node = get_tree().current_scene
-	_return_scene_path = "" if current_scene == null else current_scene.scene_file_path
-	if _return_scene_path.is_empty():
-		_return_scene_path = ProjectSettings.get_setting("application/run/main_scene", "")
+	_remember_return_scene()
 	var arena: BattleArena = BATTLE_SCENE.instantiate()
 	arena.setup(request)
 	get_tree().change_scene_to_node(arena)
 
 
-func _return_to_field(finished_battle: BattleRequest, is_victory: bool) -> void:
+func _start_war_battle(request: WarBattleRequest) -> void:
+	if _is_changing_map:
+		return
+	if not DataManager.has_entry("war_battles", request.war_battle_id):
+		push_error("SceneFlow: War Battle '%s' tidak ada di war_battles.json." % request.war_battle_id)
+		return
+	_war_battle = request
+	_remember_return_scene()
+	_open_war_arena(false)
+
+
+func _open_war_arena(is_retry: bool) -> void:
+	var arena: WarBattleArena = WAR_BATTLE_SCENE.instantiate()
+	arena.setup(_war_battle.war_battle_id, is_retry)
+	get_tree().change_scene_to_node(arena)
+
+
+func _remember_return_scene() -> void:
+	var current_scene: Node = get_tree().current_scene
+	_return_scene_path = "" if current_scene == null else current_scene.scene_file_path
+	if _return_scene_path.is_empty():
+		_return_scene_path = ProjectSettings.get_setting("application/run/main_scene", "")
+
+
+## `win_dialogue` diputar setelah field dimuat; kosong = tidak ada.
+func _return_to_field(win_dialogue: String) -> void:
 	is_restoring_position = true
 	get_tree().change_scene_to_file(_return_scene_path)
 	await get_tree().scene_changed
 	is_restoring_position = false
-	if not is_victory or finished_battle.on_win_dialogue.is_empty():
+	if win_dialogue.is_empty():
 		return
 	if not EventBus.dialogue_requested.has_connections():
 		push_warning("SceneFlow: '%s' tidak punya DialogueBox untuk dialog '%s'." % [
-			_return_scene_path, finished_battle.on_win_dialogue])
-	EventBus.dialogue_requested.emit(finished_battle.on_win_dialogue)
+			_return_scene_path, win_dialogue])
+	EventBus.dialogue_requested.emit(win_dialogue)
 
 
 ## Game dijeda supaya pemain tidak bisa bergerak atau membuka menu selama layar menggelap.
@@ -238,7 +272,30 @@ func _on_event_bus_battle_finished(is_victory: bool) -> void:
 	if not is_victory and arena != null and arena.is_game_over():
 		EventBus.game_over_requested.emit()
 		return
-	_return_to_field(finished_battle, is_victory)
+	_return_to_field(finished_battle.on_win_dialogue if is_victory else "")
+
+
+func _on_event_bus_war_battle_requested(request: WarBattleRequest) -> void:
+	_run_after_dialogue(_start_war_battle.bind(request))
+
+
+func _on_event_bus_war_battle_retry_requested() -> void:
+	# `null` bila WarBattleArena dijalankan sendirian (F6).
+	if _war_battle == null:
+		get_tree().reload_current_scene()
+		return
+	_open_war_arena(true)
+
+
+func _on_event_bus_war_battle_finished(is_victory: bool) -> void:
+	if _war_battle == null:
+		return
+	var finished_battle: WarBattleRequest = _war_battle
+	_war_battle = null
+	if is_victory:
+		_return_to_field(finished_battle.on_win_dialogue)
+		return
+	_change_scene(ProjectSettings.get_setting("application/run/main_scene", ""), "")
 
 
 func _on_event_bus_player_moved(world_position: Vector3) -> void:

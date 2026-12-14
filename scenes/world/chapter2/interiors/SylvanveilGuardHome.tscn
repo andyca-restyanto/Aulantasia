@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/HouseInterior.tscn" id="1_houseinterior"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Bed.tscn" id="2_bed"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/ArmorStand.tscn" id="3_armorstand"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/PaperLantern.tscn" id="4_paperlantern"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Table.tscn" id="5_table"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Stool.tscn" id="6_stool"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/LogPile.tscn" id="7_logpile"]
+[ext_resource type="PackedScene" path="res://scenes/world/Inspectable.tscn" id="8_inspectable"]
+
+[node name="SylvanveilGuardHome" instance=ExtResource("1_houseinterior")]
+map_id = "sylvanveil_guard_home"
+
+[node name="Bed" parent="Props" instance=ExtResource("2_bed")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -3.8, 0, -1.9)
+
+[node name="Bed2" parent="Props" instance=ExtResource("2_bed")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -2.3, 0, -1.9)
+
+[node name="ArmorStand" parent="Props" instance=ExtResource("3_armorstand")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.6, 0, -2.5)
+
+[node name="PaperLantern" parent="Props" instance=ExtResource("4_paperlantern")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 2.6, 0, -2.4)
+
+[node name="Table" parent="Props" instance=ExtResource("5_table")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -2.8, 0, 1.2)
+
+[node name="Stool" parent="Props" instance=ExtResource("6_stool")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1.7, 0, 1.2)
+
+[node name="LogPile" parent="Props" instance=ExtResource("7_logpile")]
+transform = Transform3D(6.123e-17, 0, 1, 0, 1, 0, -1, 0, 6.123e-17, 3.7, 0, 1.2)
+
+[node name="Inspect" parent="." instance=ExtResource("8_inspectable")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.6, 0, -1.75)
+dialogue_id = "inspect_ch2_sylvanveil_bow"
+
+[node name="ResidentSpawn" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0.4, 0, -1.1)
+
+[node name="LootChest" parent="."]
+chest_id = "sylvanveil_guard_home"
+
+[node name="ExitDoor" parent="."]
+target_scene_path = "res://scenes/world/chapter2/SylvanveilWoods.tscn"
+spawn_id = "from_guard_home"

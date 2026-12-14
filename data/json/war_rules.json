@@ -1,0 +1,494 @@
+{
+  "combat": {
+    "base_damage": 30,
+    "minimum_damage": 4,
+    "strong_multiplier": 1.35,
+    "weak_multiplier": 0.75,
+    "worn_out_power": 0.55,
+    "spread": 0.1,
+    "counter_multiplier": 0.6,
+    "guard_multiplier": 0.5
+  },
+  "terrain": {
+    ".": {
+      "name": "Rumput",
+      "move_cost": 1,
+      "defense": 0.0,
+      "burn": 0
+    },
+    "=": {
+      "name": "Jalan",
+      "move_cost": 1,
+      "defense": 0.0,
+      "burn": 0
+    },
+    "f": {
+      "name": "Semak Lebat",
+      "move_cost": 2,
+      "defense": 0.3,
+      "burn": 0
+    },
+    "E": {
+      "name": "Mulut Lorong Akar",
+      "move_cost": 1,
+      "defense": 0.15,
+      "burn": 0,
+      "is_goal": true
+    },
+    "*": {
+      "name": "Api",
+      "move_cost": 2,
+      "defense": 0.0,
+      "burn": 15
+    },
+    "#": {
+      "name": "Pohon Besar",
+      "move_cost": 0,
+      "defense": 0.0,
+      "burn": 0
+    },
+    "h": {
+      "name": "Rumah Elf",
+      "move_cost": 0,
+      "defense": 0.0,
+      "burn": 0
+    }
+  },
+  "classes": {
+    "infantry": {
+      "name": "Infanteri",
+      "troops": 100,
+      "move": 3,
+      "range": [
+        1,
+        1
+      ],
+      "strong_against": [
+        "archers"
+      ],
+      "weak_against": [
+        "heavy"
+      ]
+    },
+    "heavy": {
+      "name": "Pasukan Berat",
+      "troops": 120,
+      "move": 2,
+      "range": [
+        1,
+        1
+      ],
+      "strong_against": [
+        "infantry"
+      ],
+      "weak_against": [
+        "mages"
+      ]
+    },
+    "cavalry": {
+      "name": "Kavaleri",
+      "troops": 100,
+      "move": 5,
+      "range": [
+        1,
+        1
+      ],
+      "strong_against": [
+        "archers",
+        "mages"
+      ],
+      "weak_against": [
+        "heavy"
+      ]
+    },
+    "archers": {
+      "name": "Pemanah",
+      "troops": 80,
+      "move": 3,
+      "range": [
+        2,
+        3
+      ],
+      "strong_against": [
+        "cavalry"
+      ],
+      "weak_against": [
+        "heavy"
+      ]
+    },
+    "mages": {
+      "name": "Penyihir",
+      "troops": 75,
+      "move": 3,
+      "range": [
+        1,
+        2
+      ],
+      "strong_against": [
+        "heavy"
+      ],
+      "weak_against": [
+        "cavalry"
+      ]
+    }
+  },
+  "skills": {
+    "radiance": {
+      "name": "Cakrawala Radiance",
+      "description": "Cahaya segel menghantam satu area.",
+      "effect": "damage",
+      "target": "enemy",
+      "range": [
+        1,
+        3
+      ],
+      "radius": 1,
+      "power": 1.1,
+      "uses": 1,
+      "color": "#dfe8ff"
+    },
+    "breeze": {
+      "name": "Healing Breeze",
+      "description": "Memulihkan pasukan teman di satu area.",
+      "effect": "heal",
+      "target": "ally",
+      "range": [
+        0,
+        3
+      ],
+      "radius": 1,
+      "power": 30,
+      "uses": 2,
+      "color": "#4fe08a"
+    },
+    "volley": {
+      "name": "Hujan Panah",
+      "description": "Panah ke satu area dari jauh.",
+      "effect": "damage",
+      "target": "enemy",
+      "range": [
+        2,
+        4
+      ],
+      "radius": 1,
+      "power": 0.75,
+      "uses": 2,
+      "color": "#ffe9b0"
+    },
+    "rally": {
+      "name": "Komando",
+      "description": "Teman yang sudah bergerak boleh bergerak lagi.",
+      "effect": "rally",
+      "target": "ally",
+      "range": [
+        1,
+        2
+      ],
+      "radius": 0,
+      "power": 0,
+      "uses": 2,
+      "color": "#ffd98a"
+    },
+    "first_aid": {
+      "name": "Dew Drop",
+      "description": "Memulihkan banyak pasukan satu teman.",
+      "effect": "heal",
+      "target": "ally",
+      "range": [
+        0,
+        2
+      ],
+      "radius": 0,
+      "power": 55,
+      "uses": 2,
+      "color": "#4aa8ff"
+    },
+    "ambush": {
+      "name": "Serangan Kilat",
+      "description": "Serangan keras yang tidak bisa dibalas.",
+      "effect": "damage",
+      "target": "enemy",
+      "range": [
+        1,
+        1
+      ],
+      "radius": 0,
+      "power": 1.5,
+      "uses": 2,
+      "color": "#ffb35c"
+    },
+    "bulwark": {
+      "name": "Dinding Besi",
+      "description": "Pasukan sendiri dan teman di sebelahnya bertahan sampai giliran berikutnya.",
+      "effect": "guard",
+      "target": "ally",
+      "range": [
+        0,
+        0
+      ],
+      "radius": 1,
+      "power": 0,
+      "uses": 2,
+      "color": "#c9934a"
+    },
+    "flame": {
+      "name": "Flaming Arrows",
+      "description": "Api ke satu pasukan dari jauh.",
+      "effect": "damage",
+      "target": "enemy",
+      "range": [
+        1,
+        3
+      ],
+      "radius": 0,
+      "power": 1.4,
+      "uses": 2,
+      "color": "#ff4a26"
+    },
+    "charge": {
+      "name": "Serbuan Berkuda",
+      "description": "Terjangan keras yang tidak bisa dibalas.",
+      "effect": "damage",
+      "target": "enemy",
+      "range": [
+        1,
+        1
+      ],
+      "radius": 0,
+      "power": 1.6,
+      "uses": 2,
+      "color": "#ffb35c"
+    },
+    "mist": {
+      "name": "Selimut Kabut",
+      "description": "Kabut melindungi satu area sampai giliran berikutnya.",
+      "effect": "guard",
+      "target": "ally",
+      "range": [
+        0,
+        3
+      ],
+      "radius": 1,
+      "power": 0,
+      "uses": 3,
+      "color": "#bfe6e0"
+    }
+  },
+  "units": {
+    "hero_01": {
+      "actor_id": "hero_01",
+      "name": "Pasukan Raiden",
+      "class": "infantry",
+      "attack": 11,
+      "defense": 13,
+      "attack_style": "twin_blades",
+      "skill": "radiance",
+      "soldier_id": "npc_gate_guard",
+      "is_commander": true
+    },
+    "char_02": {
+      "actor_id": "char_02",
+      "name": "Pasukan Yumi",
+      "class": "mages",
+      "attack": 10,
+      "defense": 8,
+      "attack_style": "wind_orb",
+      "skill": "breeze",
+      "soldier_id": "npc_gate_guard"
+    },
+    "char_03": {
+      "actor_id": "char_03",
+      "name": "Pasukan Soren",
+      "class": "archers",
+      "attack": 11,
+      "defense": 8,
+      "attack_style": "bow",
+      "skill": "volley",
+      "soldier_id": "npc_gate_guard"
+    },
+    "char_04": {
+      "actor_id": "char_04",
+      "name": "Pasukan Kael",
+      "class": "infantry",
+      "attack": 12,
+      "defense": 12,
+      "attack_style": "cleave",
+      "skill": "rally",
+      "soldier_id": "npc_gate_guard"
+    },
+    "char_05": {
+      "actor_id": "char_05",
+      "name": "Pasukan Mira",
+      "class": "mages",
+      "attack": 9,
+      "defense": 8,
+      "attack_style": "throwing_knives",
+      "skill": "first_aid",
+      "soldier_id": "npc_gate_guard"
+    },
+    "char_06": {
+      "actor_id": "char_06",
+      "name": "Pasukan Vesper",
+      "class": "infantry",
+      "attack": 12,
+      "defense": 10,
+      "attack_style": "blade",
+      "skill": "ambush",
+      "soldier_id": "npc_gate_guard",
+      "move": 4
+    },
+    "char_07": {
+      "actor_id": "char_07",
+      "name": "Pasukan Darian",
+      "class": "heavy",
+      "attack": 13,
+      "defense": 13,
+      "attack_style": "hammer",
+      "skill": "bulwark",
+      "soldier_id": "npc_gate_guard"
+    },
+    "char_08": {
+      "actor_id": "char_08",
+      "name": "Pasukan Garrick",
+      "class": "heavy",
+      "attack": 12,
+      "defense": 13,
+      "attack_style": "blade",
+      "skill": "flame",
+      "soldier_id": "npc_gate_guard"
+    },
+    "char_ch2_lyra": {
+      "actor_id": "char_ch2_lyra",
+      "name": "Pasukan Lyra",
+      "class": "infantry",
+      "attack": 11,
+      "defense": 9,
+      "attack_style": "twin_blades",
+      "skill": "ambush",
+      "soldier_id": "npc_sylvanveil_guard",
+      "move": 4
+    },
+    "char_ch2_garrick": {
+      "actor_id": "char_ch2_garrick",
+      "name": "Kavaleri Garrick",
+      "class": "cavalry",
+      "attack": 13,
+      "defense": 11,
+      "attack_style": "spear",
+      "skill": "charge",
+      "soldier_id": "npc_vaelen_rider"
+    },
+    "char_ch2_elara": {
+      "actor_id": "char_ch2_elara",
+      "name": "Penjaga Kabut Elara",
+      "class": "mages",
+      "attack": 11,
+      "defense": 9,
+      "attack_style": "wind_orb",
+      "skill": "mist",
+      "soldier_id": "npc_sylvanveil_guard"
+    },
+    "char_ch2_bramwell": {
+      "actor_id": "char_ch2_bramwell",
+      "name": "Pasukan Bramwell",
+      "class": "mages",
+      "attack": 12,
+      "defense": 9,
+      "attack_style": "wind_orb",
+      "skill": "flame",
+      "soldier_id": "npc_gate_guard"
+    },
+    "char_ch2_talia": {
+      "actor_id": "char_ch2_talia",
+      "name": "Pasukan Talia",
+      "class": "archers",
+      "attack": 9,
+      "defense": 9,
+      "attack_style": "throwing_knife",
+      "skill": "ambush",
+      "soldier_id": "npc_gate_guard"
+    },
+    "char_ch2_thalion": {
+      "actor_id": "char_ch2_thalion",
+      "name": "Pemanah Thalion",
+      "class": "archers",
+      "attack": 12,
+      "defense": 9,
+      "attack_style": "bow",
+      "skill": "volley",
+      "soldier_id": "npc_sylvanveil_guard"
+    },
+    "elf_wardens": {
+      "actor_id": "npc_sylvanveil_guard",
+      "name": "Penjaga Gerbang Elf",
+      "class": "infantry",
+      "attack": 10,
+      "defense": 11,
+      "attack_style": "spear",
+      "skill": null,
+      "soldier_id": "npc_sylvanveil_guard"
+    },
+    "elf_archers": {
+      "actor_id": "npc_sylvanveil_guard",
+      "name": "Pemanah Elf",
+      "class": "archers",
+      "attack": 10,
+      "defense": 8,
+      "attack_style": "bow",
+      "skill": null,
+      "soldier_id": "npc_sylvanveil_guard"
+    },
+    "zepharion_infantry": {
+      "actor_id": "enemy_imperial_soldier",
+      "name": "Infanteri Zepharion",
+      "class": "infantry",
+      "attack": 9,
+      "defense": 10,
+      "attack_style": "blade",
+      "skill": null,
+      "soldier_id": "enemy_imperial_soldier"
+    },
+    "zepharion_archers": {
+      "actor_id": "enemy_imperial_archer",
+      "name": "Pemanah Zepharion",
+      "class": "archers",
+      "attack": 9,
+      "defense": 8,
+      "attack_style": "bow",
+      "skill": null,
+      "soldier_id": "enemy_imperial_archer"
+    },
+    "zepharion_heavy": {
+      "actor_id": "enemy_zepharion_heavy_guard",
+      "name": "Pasukan Berat Zepharion",
+      "class": "heavy",
+      "attack": 10,
+      "defense": 12,
+      "attack_style": "cleave",
+      "skill": null,
+      "soldier_id": "enemy_zepharion_heavy_guard"
+    },
+    "zepharion_raiders": {
+      "actor_id": "npc_zepharion_scout",
+      "name": "Regu Pengintai Zepharion",
+      "class": "cavalry",
+      "attack": 9,
+      "defense": 9,
+      "attack_style": "blade",
+      "skill": null,
+      "soldier_id": "enemy_zepharion_war_hound",
+      "ai": "rush",
+      "move": 4
+    },
+    "zepharion_torch": {
+      "actor_id": "enemy_zepharion_captain",
+      "name": "Regu Pembakar",
+      "class": "mages",
+      "attack": 10,
+      "defense": 10,
+      "attack_style": "dark_orb",
+      "skill": null,
+      "soldier_id": "enemy_imperial_soldier"
+    }
+  }
+}

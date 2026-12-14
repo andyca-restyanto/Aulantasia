@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/WorldSignpost.gd" id="1_worldsignpost"]
+[ext_resource type="Material" path="res://assets/textures/mat_wood.tres" id="2_mat_wood"]
+[ext_resource type="Material" path="res://assets/textures/mat_planks.tres" id="3_mat_planks"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_1"]
+material = ExtResource("2_mat_wood")
+top_radius = 0.045
+bottom_radius = 0.055
+height = 0.85
+radial_segments = 8
+
+[sub_resource type="BoxMesh" id="BoxMesh_2"]
+material = ExtResource("3_mat_planks")
+size = Vector3(0.95, 0.28, 0.05)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3"]
+material = ExtResource("2_mat_wood")
+size = Vector3(0.16, 0.06, 0.16)
+
+[node name="WorldSignpost" type="Node3D"]
+script = ExtResource("1_worldsignpost")
+
+[node name="Post" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0)
+mesh = SubResource("CylinderMesh_1")
+
+[node name="Board" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0.05)
+mesh = SubResource("BoxMesh_2")
+
+[node name="Cap" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.88, 0)
+mesh = SubResource("BoxMesh_3")
+
+[node name="Label" type="Label3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 0)
+pixel_size = 0.006
+billboard = 1
+no_depth_test = true
+render_priority = 8
+outline_render_priority = 7
+modulate = Color(1, 0.949, 0.8196, 1)
+outline_modulate = Color(0.1216, 0.0784, 0.0588, 1)
+text = "Papan Jalan"
+font_size = 48
+outline_size = 16

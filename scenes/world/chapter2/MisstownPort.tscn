@@ -51,6 +51,8 @@
 [ext_resource type="Script" path="res://scripts/world/DialogueFacing.gd" id="dialoguefacing"]
 [ext_resource type="PackedScene" path="res://scenes/world/NPC.tscn" id="48_npc"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Handcart.tscn" id="49_handcart"]
+[ext_resource type="Script" path="res://scripts/world/TownBoundary.gd" id="tb_townboundary"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Fence.tscn" id="tb_fence"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_dock_tax"]
 size = Vector3(1.4, 2, 5)
@@ -222,6 +224,62 @@ size = Vector3(2.6, 2, 1.8)
 [sub_resource type="BoxShape3D" id="BoxShape3D_44"]
 size = Vector3(3.6, 2, 1)
 
+[sub_resource type="PlaneMesh" id="PlaneMesh_tb1"]
+material = ExtResource("5_mat_patch_grass")
+size = Vector2(31.8, 16.4)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_tb2"]
+material = ExtResource("5_mat_patch_grass")
+size = Vector2(51.8, 16.4)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_tb3"]
+material = ExtResource("5_mat_patch_grass")
+size = Vector2(14.4, 26.4)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_tb4"]
+material = ExtResource("5_mat_patch_grass")
+size = Vector2(14.4, 26.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tb101"]
+size = Vector3(11.4, 3, 21)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tb102"]
+size = Vector3(38, 3, 21)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tb103"]
+size = Vector3(20.6, 3, 17.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_tb104"]
+material = ExtResource("3_mat_cobble")
+size = Vector3(21.6, 1.2, 4)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_tb105"]
+material = ExtResource("6_mat_patch_dirt")
+size = Vector2(2.1, 10.6)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_tb106"]
+material = ExtResource("6_mat_patch_dirt")
+size = Vector2(19.8, 1.9)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_tb107"]
+material = ExtResource("6_mat_patch_dirt")
+size = Vector2(1.5, 9.9)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_tb108"]
+material = ExtResource("6_mat_patch_dirt")
+size = Vector2(1.6, 1.9)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_tb109"]
+material = ExtResource("6_mat_patch_dirt")
+size = Vector2(1.6, 1.9)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_tb110"]
+material = ExtResource("6_mat_patch_dirt")
+size = Vector2(1.6, 1.9)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tb111"]
+size = Vector3(0.3, 2, 27)
+
 [node name="MisstownPort" instance=ExtResource("1_fieldbase")]
 map_id = "misstown_port"
 
@@ -319,8 +377,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37, 1.5, 19.5)
 shape = SubResource("BoxShape3D_14")
 
 [node name="CollisionShape3D6" type="CollisionShape3D" parent="Walls"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 1.5, 19.5)
-shape = SubResource("BoxShape3D_15")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.3, 1.5, 19.5)
+shape = SubResource("BoxShape3D_tb101")
 
 [node name="CollisionShape3D7" type="CollisionShape3D" parent="Walls"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 1.5, 22.7)
@@ -502,7 +560,7 @@ blocked_by_flag = "ch2_misstown_ambushed"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Props/SorenWatch"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-shape = SubResource("BoxShape3D_33")
+shape = SubResource("BoxShape3D_tb111")
 
 [node name="ShopArmor" parent="Props" instance=ExtResource("20_shoparmor")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 0, -8.6)
@@ -544,10 +602,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, 7.3)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.6, 0, 0.6)
 
 [node name="CanalBridge" parent="Props" instance=ExtResource("25_canalbridge")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -19.5, 0, 2)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -19.5, -0.06, 2)
 
 [node name="CanalBridge2" parent="Props" instance=ExtResource("25_canalbridge")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 23.5, 0, 3)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 23.5, -0.06, 3)
 
 [node name="Pier" type="MeshInstance3D" parent="Ground"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, -0.11, 12.2)
@@ -650,7 +708,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 0, -5.6)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.2, 0, 3.6)
 
 [node name="Lamp12" parent="Props" instance=ExtResource("34_lamp")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.8, 0, 5.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.75, 0, 4.6)
 
 [node name="Barrel2" parent="Props" instance=ExtResource("30_barrel")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.1, 0, -6.6)
@@ -668,7 +726,7 @@ transform = Transform3D(0.9945, 0, -0.1045, 0, 1, 0, 0.1045, 0, 0.9945, 20.8, 0,
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -6.4)
 
 [node name="Bush" parent="Props" instance=ExtResource("35_bush")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 0, 5.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.75, 0, 7.6)
 
 [node name="Rock" parent="Props" instance=ExtResource("36_rock")]
 transform = Transform3D(0.766, 0, 0.6428, 0, 1, 0, -0.6428, 0, 0.766, 26.9, 0, 6.4)
@@ -1000,3 +1058,163 @@ dialogue_id = "ev_ch2_extra_01_dock_tax"
 enter_node_id = "start"
 enter_offset = Vector3(-2, 0, 0.6)
 facing = 6
+
+[node name="Boundary" type="Node3D" parent="."]
+
+[node name="NorthWest" type="Node3D" parent="Boundary"]
+script = ExtResource("tb_townboundary")
+points = PackedVector2Array(-29.3, 9, -29.3, -17.3, -12.4, -17.3, -12.4, -21.3)
+piece = ExtResource("15_stonewall")
+piece_length = 4
+trees = Array[PackedScene]([ExtResource("37_tree"), ExtResource("38_pine")])
+tree_rows = 3
+tree_distance = 2.2
+tree_spacing = 2.4
+
+[node name="NorthEast" type="Node3D" parent="Boundary"]
+script = ExtResource("tb_townboundary")
+points = PackedVector2Array(-7.6, -21.3, -7.6, -17.3, 29.3, -17.3, 29.3, 9)
+piece = ExtResource("15_stonewall")
+piece_length = 4
+trees = Array[PackedScene]([ExtResource("37_tree"), ExtResource("38_pine")])
+tree_rows = 3
+tree_distance = 2.2
+tree_spacing = 2.4
+
+[node name="GrassNorthWest" type="MeshInstance3D" parent="Boundary"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.1, 0.005, -25.8)
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_tb1")
+instance_shader_parameters/half_size = Vector2(15.9, 8.2)
+
+[node name="GrassNorthEast" type="MeshInstance3D" parent="Boundary"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.1, 0.005, -25.8)
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_tb2")
+instance_shader_parameters/half_size = Vector2(25.9, 8.2)
+
+[node name="GrassWest" type="MeshInstance3D" parent="Boundary"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.8, 0.005, -4.4)
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_tb3")
+instance_shader_parameters/half_size = Vector2(7.2, 13.2)
+
+[node name="GrassEast" type="MeshInstance3D" parent="Boundary"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.8, 0.005, -4.4)
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_tb4")
+instance_shader_parameters/half_size = Vector2(7.2, 13.2)
+
+[node name="SeaEast" type="CollisionShape3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41, 1.5, 19.5)
+shape = SubResource("BoxShape3D_tb102")
+
+[node name="SeaFront" type="CollisionShape3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.7, 1.5, 21.4)
+shape = SubResource("BoxShape3D_tb103")
+
+[node name="HouseQuay" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.2, -0.6, 11)
+mesh = SubResource("BoxMesh_tb104")
+
+[node name="StoneWallQuay" parent="Props" instance=ExtResource("15_stonewall")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 1, 0, 11.1)
+
+[node name="HousePathWest" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.85, 0.03, 6.5)
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_tb105")
+instance_shader_parameters/half_size = Vector2(1.05, 5.3)
+
+[node name="HousePathQuay" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.8, 0.034, 10.85)
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_tb106")
+instance_shader_parameters/half_size = Vector2(9.9, 0.95)
+
+[node name="HousePathEast" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.15, 0.038, 6.75)
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_tb107")
+instance_shader_parameters/half_size = Vector2(0.75, 4.95)
+
+[node name="DoorPathA" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 0.042, 9.65)
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_tb108")
+instance_shader_parameters/half_size = Vector2(0.8, 0.95)
+
+[node name="DoorPathB" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.4, 0.044, 9.65)
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_tb109")
+instance_shader_parameters/half_size = Vector2(0.8, 0.95)
+
+[node name="DoorPathC" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.2, 0.046, 9.65)
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_tb110")
+instance_shader_parameters/half_size = Vector2(0.8, 0.95)
+
+[node name="QuayFence" type="Node3D" parent="Boundary"]
+script = ExtResource("tb_townboundary")
+points = PackedVector2Array(21.8, 9.2, 21.8, 12.6, 1.6, 12.6)
+piece = ExtResource("tb_fence")
+piece_length = 2
+
+[node name="QuayLamp" parent="Props" instance=ExtResource("34_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0, 12.1)
+
+[node name="QuayLamp2" parent="Props" instance=ExtResource("34_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.8, 0, 12.1)
+
+[node name="QuayLamp3" parent="Props" instance=ExtResource("34_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.9, 0, 12.1)
+
+[node name="QuayLamp4" parent="Props" instance=ExtResource("34_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.2, 0, 12.1)
+
+[node name="QuayBarrel" parent="Props" instance=ExtResource("30_barrel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.7, 0, 9.75)
+
+[node name="QuayCrate" parent="Props" instance=ExtResource("29_crate")]
+transform = Transform3D(0.9703, 0, 0.2419, 0, 1, 0, -0.2419, 0, 0.9703, 15.2, 0, 9.9)
+
+[node name="AmbushQuay" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.75, 0, 5.4)
+script = ExtResource("17_flagbarrier")
+required_flag = "ch2_misstown_ambushed"
+
+[node name="Barricade" parent="Props/AmbushQuay" instance=ExtResource("39_barricade")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="AmbushQuay2" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.4, 0, 11)
+script = ExtResource("17_flagbarrier")
+required_flag = "ch2_misstown_ambushed"
+
+[node name="Barricade" parent="Props/AmbushQuay2" instance=ExtResource("39_barricade")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, 0)
+
+[node name="AmbushQuay3" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.2, 0, 6.6)
+script = ExtResource("17_flagbarrier")
+required_flag = "ch2_misstown_ambushed"
+
+[node name="Barricade" parent="Props/AmbushQuay3" instance=ExtResource("39_barricade")]
+transform = Transform3D(0.62, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="DoorFisherHome" parent="Story" instance=ExtResource("10_doorportal3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -26.8, 0, -12.43)
+target_scene_path = "res://scenes/world/chapter2/interiors/MisstownFisherHome.tscn"
+blocked_by_flag = "ch2_misstown_ambushed"
+
+[node name="DoorDockhandHome" parent="Story" instance=ExtResource("10_doorportal3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -26, 0, -6.9)
+target_scene_path = "res://scenes/world/chapter2/interiors/MisstownDockhandHome.tscn"
+blocked_by_flag = "ch2_misstown_ambushed"
+
+[node name="DoorClerkHome" parent="Story" instance=ExtResource("10_doorportal3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 25.6, 0, -6.6)
+target_scene_path = "res://scenes/world/chapter2/interiors/MisstownClerkHome.tscn"
+blocked_by_flag = "ch2_misstown_ambushed"

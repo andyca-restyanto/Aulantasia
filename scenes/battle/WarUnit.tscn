@@ -1,0 +1,77 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/war/WarUnit.gd" id="1_warunit"]
+[ext_resource type="Script" path="res://scripts/utils/CharacterSprite3D.gd" id="2_charactersprite3d"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_back"]
+shading_mode = 0
+albedo_color = Color(0.05, 0.05, 0.08, 1)
+render_priority = 1
+no_depth_test = true
+transparency = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fill"]
+shading_mode = 0
+render_priority = 2
+no_depth_test = true
+transparency = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ring"]
+shading_mode = 0
+transparency = 1
+
+[sub_resource type="QuadMesh" id="QuadMesh_back"]
+size = Vector2(1.18, 0.2)
+
+[sub_resource type="QuadMesh" id="QuadMesh_fill"]
+size = Vector2(1.1, 0.12)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ring"]
+top_radius = 0.62
+bottom_radius = 0.62
+height = 0.01
+radial_segments = 28
+rings = 1
+
+[node name="WarUnit" type="Node3D"]
+script = ExtResource("1_warunit")
+
+[node name="Ring" type="MeshInstance3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.045, 0)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_ring")
+material_override = SubResource("StandardMaterial3D_ring")
+
+[node name="Soldiers" type="Node3D" parent="."]
+unique_name_in_owner = true
+
+[node name="Leader" type="Sprite3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.14)
+script = ExtResource("2_charactersprite3d")
+
+[node name="Bar" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.642788, 0.766044, 0, -0.766044, 0.642788, 0, 0.12, 0.72)
+
+[node name="BarBack" type="MeshInstance3D" parent="Bar"]
+cast_shadow = 0
+mesh = SubResource("QuadMesh_back")
+material_override = SubResource("StandardMaterial3D_back")
+
+[node name="BarFill" type="MeshInstance3D" parent="Bar"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.01)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_fill")
+material_override = SubResource("StandardMaterial3D_fill")
+
+[node name="TroopsLabel" type="Label3D" parent="Bar"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.02)
+pixel_size = 0.005
+no_depth_test = true
+render_priority = 4
+outline_render_priority = 3
+font_size = 56
+outline_size = 18

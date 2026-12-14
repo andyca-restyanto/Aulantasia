@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/HouseInterior.tscn" id="1_houseinterior"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/AlchemyStill.tscn" id="2_alchemystill"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/RuneStand.tscn" id="3_runestand"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Shelf.tscn" id="4_shelf"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/DocumentDesk.tscn" id="5_documentdesk"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Bed.tscn" id="6_bed"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Crystal.tscn" id="7_crystal"]
+[ext_resource type="PackedScene" path="res://scenes/world/Inspectable.tscn" id="8_inspectable"]
+
+[node name="AethelgardScholarHome" instance=ExtResource("1_houseinterior")]
+map_id = "aethelgard_scholar_home"
+
+[node name="AlchemyStill" parent="Props" instance=ExtResource("2_alchemystill")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3.2, 0, -2.1)
+
+[node name="RuneStand" parent="Props" instance=ExtResource("3_runestand")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -3.6, 0, -2.2)
+
+[node name="Shelf" parent="Props" instance=ExtResource("4_shelf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1.6, 0, -2.7)
+
+[node name="Shelf2" parent="Props" instance=ExtResource("4_shelf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, -2.7)
+
+[node name="DocumentDesk" parent="Props" instance=ExtResource("5_documentdesk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -2.8, 0, 0.7)
+
+[node name="Bed" parent="Props" instance=ExtResource("6_bed")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3.8, 0, 0.9)
+
+[node name="Crystal" parent="Props" instance=ExtResource("7_crystal")]
+transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, 1.5, 0, -2.5)
+
+[node name="Inspect" parent="." instance=ExtResource("8_inspectable")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -2.8, 0, 1.65)
+dialogue_id = "inspect_ch2_aethelgard_notes"
+
+[node name="ResidentSpawn" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0.4, 0, -1)
+
+[node name="ExitDoor" parent="."]
+target_scene_path = "res://scenes/world/chapter2/AethelgardFort.tscn"
+spawn_id = "from_scholar_home"

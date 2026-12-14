@@ -1,54 +1,112 @@
 [gd_scene format=3]
 
-[ext_resource type="Material" path="res://assets/textures/mat_wood.tres" id="1_mat_wood"]
-[ext_resource type="Material" path="res://assets/textures/mat_hay.tres" id="2_mat_hay"]
+[ext_resource type="Texture2D" path="res://assets/textures/tex_burlap.png" id="tex_burlap"]
+[ext_resource type="Texture2D" path="res://assets/textures/tex_burlap_n.png" id="tex_burlap_n"]
+[ext_resource type="Texture2D" path="res://assets/textures/tex_straw.png" id="tex_straw"]
+[ext_resource type="Texture2D" path="res://assets/textures/tex_straw_n.png" id="tex_straw_n"]
+[ext_resource type="Texture2D" path="res://assets/textures/tex_wood.png" id="tex_wood"]
+[ext_resource type="Texture2D" path="res://assets/textures/tex_wood_n.png" id="tex_wood_n"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/training_dummy_wood.res" id="training_dummy_wood"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/training_dummy_burlap.res" id="training_dummy_burlap"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/training_dummy_burlap_head.res" id="training_dummy_burlap_head"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/training_dummy_straw_loose.res" id="training_dummy_straw_loose"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/training_dummy_rope.res" id="training_dummy_rope"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/training_dummy_ink.res" id="training_dummy_ink"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/training_dummy_paint_red.res" id="training_dummy_paint_red"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/training_dummy_paint_white.res" id="training_dummy_paint_white"]
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_1"]
-material = ExtResource("1_mat_wood")
-top_radius = 0.07
-bottom_radius = 0.09
-height = 1.5
-radial_segments = 8
+[sub_resource type="StandardMaterial3D" id="wood"]
+albedo_color = Color(0.95, 0.82, 0.7, 1)
+albedo_texture = ExtResource("tex_wood")
+roughness = 0.95
+normal_enabled = true
+normal_texture = ExtResource("tex_wood_n")
+texture_filter = 2
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_2"]
-material = ExtResource("2_mat_hay")
-top_radius = 0.2
-bottom_radius = 0.24
-height = 0.65
-radial_segments = 10
+[sub_resource type="StandardMaterial3D" id="burlap"]
+albedo_color = Color(0.86, 0.76, 0.62, 1)
+albedo_texture = ExtResource("tex_burlap")
+roughness = 0.95
+normal_enabled = true
+normal_texture = ExtResource("tex_burlap_n")
+texture_filter = 2
 
-[sub_resource type="SphereMesh" id="SphereMesh_3"]
-material = ExtResource("2_mat_hay")
-radius = 0.16
-height = 0.3
-radial_segments = 10
-rings = 5
+[sub_resource type="StandardMaterial3D" id="head"]
+albedo_color = Color(1, 0.94, 0.82, 1)
+albedo_texture = ExtResource("tex_burlap")
+roughness = 0.95
+normal_enabled = true
+normal_texture = ExtResource("tex_burlap_n")
+texture_filter = 2
 
-[sub_resource type="BoxMesh" id="BoxMesh_4"]
-material = ExtResource("1_mat_wood")
-size = Vector3(1, 0.08, 0.08)
+[sub_resource type="StandardMaterial3D" id="loose"]
+albedo_color = Color(1, 0.96, 0.84, 1)
+albedo_texture = ExtResource("tex_straw")
+roughness = 0.95
+normal_enabled = true
+normal_texture = ExtResource("tex_straw_n")
+texture_filter = 2
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_5"]
-size = Vector3(0.5, 1.5, 0.5)
+[sub_resource type="StandardMaterial3D" id="rope"]
+albedo_color = Color(0.36, 0.22, 0.12, 1)
+roughness = 0.95
+texture_filter = 2
+
+[sub_resource type="StandardMaterial3D" id="ink"]
+albedo_color = Color(0.13, 0.08, 0.06, 1)
+roughness = 0.95
+texture_filter = 2
+
+[sub_resource type="StandardMaterial3D" id="red"]
+albedo_color = Color(0.68, 0.16, 0.12, 1)
+roughness = 0.95
+texture_filter = 2
+
+[sub_resource type="StandardMaterial3D" id="white"]
+albedo_color = Color(0.9, 0.86, 0.76, 1)
+roughness = 0.95
+texture_filter = 2
+
+[sub_resource type="BoxShape3D" id="shape"]
+size = Vector3(1.04, 1.5, 0.62)
 
 [node name="TrainingDummy" type="StaticBody3D"]
 
-[node name="Post" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
-mesh = SubResource("CylinderMesh_1")
+[node name="Model" type="Node3D" parent="."]
+transform = Transform3D(0.84, 0, 0, 0, 0.84, 0, 0, 0, 0.84, 0, 0, 0)
 
-[node name="Body" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
-mesh = SubResource("CylinderMesh_2")
+[node name="Stand" type="MeshInstance3D" parent="Model"]
+mesh = ExtResource("training_dummy_wood")
+surface_material_override/0 = SubResource("wood")
 
-[node name="Head" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.42, 0)
-mesh = SubResource("SphereMesh_3")
+[node name="Body" type="MeshInstance3D" parent="Model"]
+mesh = ExtResource("training_dummy_burlap")
+surface_material_override/0 = SubResource("burlap")
 
-[node name="Arms" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.12, 0)
-mesh = SubResource("BoxMesh_4")
+[node name="Head" type="MeshInstance3D" parent="Model"]
+mesh = ExtResource("training_dummy_burlap_head")
+surface_material_override/0 = SubResource("head")
+
+[node name="Straw" type="MeshInstance3D" parent="Model"]
+mesh = ExtResource("training_dummy_straw_loose")
+surface_material_override/0 = SubResource("loose")
+
+[node name="Rope" type="MeshInstance3D" parent="Model"]
+mesh = ExtResource("training_dummy_rope")
+surface_material_override/0 = SubResource("rope")
+
+[node name="Face" type="MeshInstance3D" parent="Model"]
+mesh = ExtResource("training_dummy_ink")
+surface_material_override/0 = SubResource("ink")
+
+[node name="TargetRed" type="MeshInstance3D" parent="Model"]
+mesh = ExtResource("training_dummy_paint_red")
+surface_material_override/0 = SubResource("red")
+
+[node name="TargetWhite" type="MeshInstance3D" parent="Model"]
+mesh = ExtResource("training_dummy_paint_white")
+surface_material_override/0 = SubResource("white")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
-shape = SubResource("BoxShape3D_5")
+shape = SubResource("shape")

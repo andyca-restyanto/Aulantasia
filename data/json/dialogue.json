@@ -3950,7 +3950,7 @@
           "speaker_name": "Vesper",
           "emotion": "neutral",
           "portrait_side": "right",
-          "text": "Anginnya ke barat. Di sana masih ada kota-kota bebas yang belum nurut sama Zepharion. Belum, ya.",
+          "text": "Sungai ini tembus sampai ke barat. Di sana masih ada kota-kota bebas yang belum nurut sama Zepharion. Belum, ya.",
           "next_node": "mira_people"
         },
         {
@@ -4031,7 +4031,7 @@
           "speaker_name": "",
           "emotion": "neutral",
           "portrait_side": "left",
-          "text": "Layar Mistral mengembang. Tujuh Gema pertama meninggalkan utara, menuju barat Benua Aulantasia.",
+          "text": "Mistral lepas dari dermaga dan hanyut mengikuti arus sungai. Tujuh Gema pertama meninggalkan utara, menuju barat Benua Aulantasia.",
           "actions": [
             { "type": "set_flag", "flag_name": "ch01_completed", "value": true },
             { "type": "heal_all_party" },
@@ -4505,6 +4505,43 @@
         }
       ]
     },
+    "hq_bar_keeper": {
+      "trigger_condition": {
+        "required_flag": "castle_hq_obtained"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_hq_bartender",
+          "speaker_name": "Penjaga Bar",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Duduk dulu. Temanmu yang nggak ikut jalan semuanya nongkrong di sini. Mau ganti orang?",
+          "choices": [
+            {
+              "label": "Atur Anggota Party",
+              "actions": [
+                { "type": "open_party_bar" }
+              ],
+              "next_node": null
+            },
+            {
+              "label": "Nanti Saja",
+              "next_node": "later"
+            }
+          ]
+        },
+        {
+          "node_id": "later",
+          "speaker_id": "npc_hq_bartender",
+          "speaker_name": "Penjaga Bar",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Ya sudah. Mereka aman kok di sini. Minumannya saja yang cepat habis.",
+          "next_node": null
+        }
+      ]
+    },
     "hq_firmament_tablet": {
       "trigger_condition": {
         "required_flag": "castle_hq_obtained",
@@ -4846,7 +4883,7 @@
           "speaker_name": "",
           "emotion": "neutral",
           "portrait_side": "left",
-          "text": "Hari pertama di laut. Tiga tiang asap di belakang makin kecil, sampai akhirnya hanya tampak seperti goresan pensil.",
+          "text": "Hari pertama di sungai. Tiga tiang asap di belakang makin kecil, sampai akhirnya hilang di balik bukit.",
           "next_node": "yumi_smoke"
         },
         {
@@ -4891,7 +4928,7 @@
           "speaker_name": "Darian",
           "emotion": "sad",
           "portrait_side": "right",
-          "text": "Setengahku buat Yumi saja. Tukang besi memang nggak cocok di laut.",
+          "text": "Setengahku buat Yumi saja. Tukang besi memang nggak cocok naik perahu.",
           "next_node": "yumi_green"
         },
         {
@@ -4909,7 +4946,7 @@
           "speaker_name": "Kael",
           "emotion": "angry",
           "portrait_side": "right",
-          "text": "Layar hitam di utara. Dua kapal, sepertinya patroli. Mereka belum melihat kita.",
+          "text": "Layar hitam di belakang, dekat teluk. Dua kapal, sepertinya patroli. Mereka belum melihat kita.",
           "next_node": "vesper_turn"
         },
         {
@@ -4918,7 +4955,7 @@
           "speaker_name": "Vesper",
           "emotion": "happy",
           "portrait_side": "right",
-          "text": "Santai. Mistral kecil, dan aku hafal arus di sini. Pegangan, kita belok ke laut dalam!",
+          "text": "Santai. Kapal segede itu bakal kandas di sungai. Mistral kecil, dan aku hafal arus di sini. Pegangan, kita masuk ke balik tebing!",
           "actions": [
             { "type": "set_flag", "flag_name": "ch2_voyage_night", "value": true }
           ],
@@ -4948,7 +4985,7 @@
           "speaker_name": "Vesper",
           "emotion": "neutral",
           "portrait_side": "right",
-          "text": "Misstown, pelabuhan di pantai barat. Orang keluar masuk tiap hari, jadi tujuh muka baru nggak bakal menonjol.",
+          "text": "Misstown, pelabuhan di muara sungai ini. Orang keluar masuk tiap hari, jadi tujuh muka baru nggak bakal menonjol.",
           "next_node": "kael_free"
         },
         {
@@ -5068,7 +5105,7 @@
           "speaker_name": "",
           "emotion": "neutral",
           "portrait_side": "left",
-          "text": "Lentera di haluan dikecilkan. Jauh di depan, garis putih mulai menutup laut, dan Mistral berlayar masuk ke dalamnya.",
+          "text": "Lentera di haluan dikecilkan. Jauh di depan, garis putih mulai menutup sungai, dan Mistral hanyut masuk ke dalamnya.",
           "actions": [
             { "type": "set_chapter", "chapter_number": 2 },
             { "type": "set_flag", "flag_name": "ch2_started", "value": true },
@@ -5092,7 +5129,7 @@
           "emotion": "neutral",
           "portrait_side": "left",
           "party_facing": "up",
-          "text": "Empat hari berlayar. Pagi ini laut hilang ditelan kabut, dan dari dalamnya terdengar lonceng pelabuhan.",
+          "text": "Empat hari menyusuri sungai. Pagi ini muaranya hilang ditelan kabut, dan dari dalamnya terdengar lonceng pelabuhan.",
           "next_node": "vesper_town"
         },
         {
@@ -5120,7 +5157,7 @@
           "speaker_name": "Vesper",
           "emotion": "neutral",
           "portrait_side": "right",
-          "text": "Pakai lonceng. Mistral kuselipin di teluk kecil sebelah selatan, awakku yang jaga. Nama kapalku lagi terlalu terkenal.",
+          "text": "Pakai lonceng. Mistral kuselipin di dermaga muara, sebelah timur kota. Awakku yang jaga. Nama kapalku lagi terlalu terkenal.",
           "next_node": "guard_stop"
         },
         {
@@ -6057,6 +6094,9 @@
           "emotion": "neutral",
           "portrait_side": "right",
           "text": "Hmph. Ya sudah, masuk. Tapi jangan harap Adipati segampang kudaku.",
+          "actions": [
+            { "type": "play_cutscene", "cutscene_id": "vaelen_duke_entrance", "pause_dialogue": true }
+          ],
           "next_node": "duke_refuse"
         },
         {
@@ -6648,6 +6688,311 @@
         }
       ]
     },
+    "ev_ch2_extra_04a_aethelgard_alarm": {
+      "trigger_condition": {
+        "required_flag": "ch2_aethelgard_pledged",
+        "blocked_by_flag": "ch2_aethelgard_boss_cleared"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Tanah di bawah gerbang bergetar. Dari arah bengkel alkimia terdengar ledakan, jauh lebih keras dari yang tadi.",
+          "next_node": "garrick_count"
+        },
+        {
+          "node_id": "garrick_count",
+          "speaker_id": "char_ch2_garrick",
+          "speaker_name": "Garrick",
+          "emotion": "surprised",
+          "portrait_side": "left",
+          "text": "Itu ledakan keempat. Katanya tiga saja sudah jam makan siang.",
+          "next_node": "yumi_smoke"
+        },
+        {
+          "node_id": "yumi_smoke",
+          "speaker_id": "char_02",
+          "speaker_name": "Yumi",
+          "emotion": "surprised",
+          "portrait_side": "left",
+          "text": "Asapnya makin tebal. Tadi nggak sampai setinggi itu.",
+          "next_node": "raiden_back"
+        },
+        {
+          "node_id": "raiden_back",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "angry",
+          "portrait_side": "left",
+          "text": "Bramwell masih di sana. Ayo balik, cepat!",
+          "actions": [
+            { "type": "change_scene", "scene_path": "res://scenes/world/chapter2/AethelgardFort.tscn", "spawn_id": "workshop", "fade_seconds": 0.6 }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "ev_ch2_extra_04_aethelgard_reagent": {
+      "trigger_condition": {
+        "required_flag": "ch2_aethelgard_pledged",
+        "blocked_by_flag": "ch2_aethelgard_boss_cleared"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Asap hijau menutupi halaman bengkel. Cairan di tabung suling mendidih sendiri, dan dari gudang belakang terdengar dengung yang makin kencang.",
+          "next_node": "bramwell_stop"
+        },
+        {
+          "node_id": "bramwell_stop",
+          "speaker_id": "char_ch2_bramwell",
+          "speaker_name": "Bramwell",
+          "emotion": "surprised",
+          "portrait_side": "right",
+          "text": "Jangan ke sini! Eh, jangan pergi juga! Pokoknya jangan sentuh apa pun yang menyala!",
+          "next_node": "mira_burn"
+        },
+        {
+          "node_id": "mira_burn",
+          "speaker_id": "char_05",
+          "speaker_name": "Mira",
+          "emotion": "surprised",
+          "portrait_side": "left",
+          "text": "Tanganmu melepuh! Kamu habis campur apa, sih?",
+          "next_node": "bramwell_reagent"
+        },
+        {
+          "node_id": "bramwell_reagent",
+          "speaker_id": "char_ch2_bramwell",
+          "speaker_name": "Bramwell",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Reagen pendingin, buat laras di gambar kalian. Kucoba dulu ke inti Aether tua di gudang, biar aman.",
+          "next_node": "darian_core"
+        },
+        {
+          "node_id": "darian_core",
+          "speaker_id": "char_07",
+          "speaker_name": "Darian",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Terus, intinya jadi dingin?",
+          "next_node": "bramwell_hot"
+        },
+        {
+          "node_id": "bramwell_hot",
+          "speaker_id": "char_ch2_bramwell",
+          "speaker_name": "Bramwell",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "Luarnya dingin. Dalamnya malah makin panas. Semakin kutambah, semakin marah dia.",
+          "next_node": "hilde_run"
+        },
+        {
+          "node_id": "hilde_run",
+          "speaker_id": "npc_aethelgard_armorer",
+          "speaker_name": "Hilde Palu",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Bramwell! Inti itu masih terpasang di mesin pengangkut batu! Kamu tahu, kan?!",
+          "next_node": "bramwell_oh"
+        },
+        {
+          "node_id": "bramwell_oh",
+          "speaker_id": "char_ch2_bramwell",
+          "speaker_name": "Bramwell",
+          "emotion": "surprised",
+          "portrait_side": "right",
+          "text": "...Masih terpasang? Kukira cuma disimpan di situ.",
+          "next_node": "hilde_machine"
+        },
+        {
+          "node_id": "hilde_machine",
+          "speaker_id": "npc_aethelgard_armorer",
+          "speaker_name": "Hilde Palu",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "Mesin itu yang dulu mengangkat batu buat tembok ini. Sudah nggak ada yang ingat cara matiinnya.",
+          "next_node": "raiden_choice"
+        },
+        {
+          "node_id": "raiden_choice",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "surprised",
+          "portrait_side": "left",
+          "text": "Dengungnya makin keras. Sebentar lagi dia bangun!",
+          "choices": [
+            { "label": "Semuanya mundur! Biar kami yang tahan.", "next_node": "hold" },
+            { "label": "Bramwell, cara matiinnya gimana?", "next_node": "ask" }
+          ]
+        },
+        {
+          "node_id": "hold",
+          "speaker_id": "npc_aethelgard_armorer",
+          "speaker_name": "Hilde Palu",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Orangku sudah kusuruh keluar semua. Tinggal kalian, aku, sama si rambut gosong ini.",
+          "next_node": "construct_wake"
+        },
+        {
+          "node_id": "ask",
+          "speaker_id": "char_ch2_bramwell",
+          "speaker_name": "Bramwell",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Pukul sampai intinya copot! Itu cara ilmiah, kok. Kurang lebih.",
+          "next_node": "construct_wake"
+        },
+        {
+          "node_id": "construct_wake",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Pintu gudang jebol. Mesin batu raksasa melangkah keluar, dan inti Aether di dadanya berdenyut tidak karuan.",
+          "enter_actions": [
+            { "type": "play_cutscene", "cutscene_id": "aethelgard_construct_wake", "pause_dialogue": true }
+          ],
+          "next_node": "kael_pulse"
+        },
+        {
+          "node_id": "kael_pulse",
+          "speaker_id": "char_04",
+          "speaker_name": "Kael",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Perhatikan intinya. Setiap denyut ketiga, cahayanya paling terang. Bersiaplah bertahan waktu itu.",
+          "next_node": "raiden_fight"
+        },
+        {
+          "node_id": "raiden_fight",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "angry",
+          "portrait_side": "left",
+          "text": "Oke. Jangan sampai dia keluar dari halaman ini!",
+          "actions": [
+            { "type": "start_battle", "encounter_id": "enc_ch2_aethelgard_boss", "on_win_dialogue": "ev_ch2_extra_04b_aethelgard_supplies" }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "ev_ch2_extra_04b_aethelgard_supplies": {
+      "trigger_condition": {
+        "required_flag": "ch2_aethelgard_pledged",
+        "blocked_by_flag": "ch2_aethelgard_boss_cleared"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Inti Aether padam dengan bunyi seperti ketel kehabisan air. Mesin itu berlutut, lalu runtuh jadi setumpuk batu.",
+          "next_node": "bramwell_learn"
+        },
+        {
+          "node_id": "bramwell_learn",
+          "speaker_id": "char_ch2_bramwell",
+          "speaker_name": "Bramwell",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Kalian lihat? Begitu intinya retak, dinginnya langsung masuk! Reagennya benar. Cuma harus dari dalam, bukan dari luar!",
+          "next_node": "darian_open"
+        },
+        {
+          "node_id": "darian_open",
+          "speaker_id": "char_07",
+          "speaker_name": "Darian",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Berarti laras meriamnya harus dibuka dulu. Waktu meriamnya lagi menyala.",
+          "next_node": "bramwell_time"
+        },
+        {
+          "node_id": "bramwell_time",
+          "speaker_id": "char_ch2_bramwell",
+          "speaker_name": "Bramwell",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "...Iya. Bagian itu belum kupikirkan. Kasih aku waktu.",
+          "next_node": "hilde_thanks"
+        },
+        {
+          "node_id": "hilde_thanks",
+          "speaker_id": "npc_aethelgard_armorer",
+          "speaker_name": "Hilde Palu",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Halaman bengkelku berantakan, tapi orangku utuh semua. Aku kepala pengrajin di sini, jadi aku yang utang sama kalian.",
+          "next_node": "raiden_even"
+        },
+        {
+          "node_id": "raiden_even",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "happy",
+          "portrait_side": "left",
+          "text": "Nggak usah dihitung utang. Kami juga yang bawa gambarnya ke sini.",
+          "next_node": "hilde_supply"
+        },
+        {
+          "node_id": "hilde_supply",
+          "speaker_id": "npc_aethelgard_armorer",
+          "speaker_name": "Hilde Palu",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Tetap saja. Ini ramuan dari gudang, jatah satu regu. Jalan ke hutan Elf masih jauh, jadi bawa semuanya.",
+          "actions": [
+            { "type": "give_item", "item_id": "mega_medicine", "amount": 3 },
+            { "type": "give_item", "item_id": "healing_herb", "amount": 5 },
+            { "type": "give_item", "item_id": "mana_dew", "amount": 2 }
+          ],
+          "next_node": "mira_neat"
+        },
+        {
+          "node_id": "mira_neat",
+          "speaker_id": "char_05",
+          "speaker_name": "Mira",
+          "emotion": "happy",
+          "portrait_side": "left",
+          "text": "Wah, racikannya rapi banget. Ini bukan buatan Bramwell, kan?",
+          "next_node": "bramwell_hey"
+        },
+        {
+          "node_id": "bramwell_hey",
+          "speaker_id": "char_ch2_bramwell",
+          "speaker_name": "Bramwell",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Hei. ...Bukan, sih.",
+          "next_node": "lyra_go"
+        },
+        {
+          "node_id": "lyra_go",
+          "speaker_id": "char_ch2_lyra",
+          "speaker_name": "Lyra",
+          "emotion": "happy",
+          "portrait_side": "left",
+          "text": "Ayo, sebelum ada ledakan kelima. Gerbang kabut Sylvanveil masih setengah hari dari sini.",
+          "actions": [
+            { "type": "set_flag", "flag_name": "ch2_aethelgard_boss_cleared", "value": true }
+          ],
+          "next_node": null
+        }
+      ]
+    },
     "ch2_sub_thalion_request": {
       "trigger_condition": {
         "required_flag": "ch2_sub_thalion_open"
@@ -7153,7 +7498,7 @@
           "speaker_name": "Elara",
           "emotion": "neutral",
           "portrait_side": "right",
-          "text": "(Berbisik) Dengar. Di bawah pohon tertua ada lorong akar yang tembus ke timur. Kalau suatu hari kabut ini padam, pakai jalan itu.",
+          "text": "(Berbisik) Dengar. Di bawah pohon tertua ada lorong akar yang tembus sampai ke luar hutan. Kalau suatu hari kabut ini padam, pakai jalan itu.",
           "next_node": "raiden_thanks"
         },
         {
@@ -7885,7 +8230,7 @@
           "speaker_name": "Vesper",
           "emotion": "sad",
           "portrait_side": "right",
-          "text": "Mistral masih aman di teluk selatan, awakku tahu kapan harus kabur. Tapi jalan ke sana ketutup pasukan. Kita jalan darat.",
+          "text": "Mistral masih aman, awakku tahu kapan harus kabur. Tapi dermaga muaranya ketutup pasukan. Kita jalan darat.",
           "next_node": "garrick_go"
         },
         {
@@ -8494,8 +8839,539 @@
           "text": "Tahan sampai yang terakhir masuk lorong!",
           "actions": [
             { "type": "set_flag", "flag_name": "ch2_sylvanveil_fire_started", "value": true },
+            { "type": "start_war_battle", "war_battle_id": "war_ch2_sylvanveil", "on_win_dialogue": "ch2_ev12b_sylvanveil_last_line" }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "war_ch2_sylvanveil_start": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "char_ch2_lyra",
+          "speaker_name": "Lyra",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Anak-anak duluan! Yang sudah masuk lorong jalan terus, jangan berhenti di mulutnya!",
+          "next_node": "elara_line"
+        },
+        {
+          "node_id": "elara_line",
+          "speaker_id": "char_ch2_elara",
+          "speaker_name": "Elara",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Barisannya panjang. Kita butuh waktu tujuh giliran jaga. Kabutku bisa menutupi kalian, tapi tidak lama.",
+          "next_node": "raiden_line"
+        },
+        {
+          "node_id": "raiden_line",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Oke. Nggak usah menang. Pokoknya nggak ada yang lewat kita.",
+          "next_node": "elara_tip"
+        },
+        {
+          "node_id": "elara_tip",
+          "speaker_id": "char_ch2_elara",
+          "speaker_name": "Elara",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Pakai semak lebat buat berlindung. Dan jangan sampai mereka menginjak mulut lorong.",
+          "next_node": null
+        }
+      ]
+    },
+    "war_ch2_sylvanveil_west_path": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_sylvanveil_elder_second",
+          "speaker_name": "Tetua Ithiel",
+          "emotion": "surprised",
+          "portrait_side": "right",
+          "text": "Dari barat! Ada yang masuk dari barat! Di sana tidak ada jalan!",
+          "next_node": "lyra_path"
+        },
+        {
+          "node_id": "lyra_path",
+          "speaker_id": "char_ch2_lyra",
+          "speaker_name": "Lyra",
+          "emotion": "sad",
+          "portrait_side": "left",
+          "text": "Ada. Itu jalan ibuku. Aku kasih tanda bintang kecil di petanya, biar gampang dicari.",
+          "next_node": "raiden_path"
+        },
+        {
+          "node_id": "raiden_path",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Berarti kita tahu mereka keluar di mana. Sebelah kiri, siap-siap!",
+          "next_node": null
+        }
+      ]
+    },
+    "war_ch2_sylvanveil_library": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Dari arah perpustakaan, api naik setinggi pohon. Lembaran kertas beterbangan di atas medan perang, menyala satu per satu.",
+          "next_node": "vane_library"
+        },
+        {
+          "node_id": "vane_library",
+          "speaker_id": "npc_general_vane",
+          "speaker_name": "Jenderal Vane",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Seribu tahun catatan, dan tidak satu pun memberi tahu mereka cara lari. Bakar sisanya. Semaknya juga, supaya tidak ada tempat sembunyi.",
+          "next_node": "faelar_library"
+        },
+        {
+          "node_id": "faelar_library",
+          "speaker_id": "npc_sylvanveil_elder",
+          "speaker_name": "Tetua Faelar",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "...Biarkan. Buku bisa ditulis lagi. Tahan barisannya, Nak.",
+          "next_node": "elara_library"
+        },
+        {
+          "node_id": "elara_library",
+          "speaker_id": "char_ch2_elara",
+          "speaker_name": "Elara",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Semaknya terbakar! Jangan berdiri di api, cari tempat lain!",
+          "next_node": null
+        }
+      ]
+    },
+    "war_ch2_sylvanveil_elder_tree": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Pohon tertua itu menyala dari pucuk. Daunnya jatuh seperti hujan, dan tiap helainya membawa api.",
+          "next_node": "faelar_tree"
+        },
+        {
+          "node_id": "faelar_tree",
+          "speaker_id": "npc_sylvanveil_elder",
+          "speaker_name": "Tetua Faelar",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "Ibuku menanamnya waktu aku lahir. Akarnya masih kuat. Lorongnya masih tahan. Sebentar lagi saja.",
+          "next_node": "lyra_tree"
+        },
+        {
+          "node_id": "lyra_tree",
+          "speaker_id": "char_ch2_lyra",
+          "speaker_name": "Lyra",
+          "emotion": "surprised",
+          "portrait_side": "left",
+          "text": "Tinggal barisan paling belakang! Satu giliran lagi, tolong!",
+          "next_node": "raiden_tree"
+        },
+        {
+          "node_id": "raiden_tree",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "angry",
+          "portrait_side": "left",
+          "text": "Semuanya, rapat ke lorong! Ini yang terakhir!",
+          "next_node": null
+        }
+      ]
+    },
+    "ch2_ev12b_sylvanveil_last_line": {
+      "trigger_condition": {
+        "required_flag": "ch2_sylvanveil_war_won",
+        "blocked_by_flag": "ch2_sylvanveil_fallen"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Pasukan Zepharion mundur ke balik asap. Mereka tidak perlu menang. Hutannya sudah habis terbakar sendiri.",
+          "next_node": "faelar_list"
+        },
+        {
+          "node_id": "faelar_list",
+          "speaker_id": "npc_sylvanveil_elder",
+          "speaker_name": "Tetua Faelar",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "Dari seluruh perpustakaan, cuma ini yang sempat kubawa. Daftar nama warga. Ternyata memang cuma ini yang perlu.",
+          "next_node": "lyra_last"
+        },
+        {
+          "node_id": "lyra_last",
+          "speaker_id": "char_ch2_lyra",
+          "speaker_name": "Lyra",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Yang belum masuk tinggal dua belas orang. Mereka jalannya pelan, ada yang digendong.",
+          "next_node": "elara_squad"
+        },
+        {
+          "node_id": "elara_squad",
+          "speaker_id": "char_ch2_elara",
+          "speaker_name": "Elara",
+          "emotion": "surprised",
+          "portrait_side": "right",
+          "text": "Masih ada satu regu di balik asap. Mereka tidak ikut mundur. Mereka ke sini.",
+          "next_node": "soren_squad"
+        },
+        {
+          "node_id": "soren_squad",
+          "speaker_id": "char_03",
+          "speaker_name": "Soren",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Ya iyalah. Selalu ada satu.",
+          "next_node": "raiden_last"
+        },
+        {
+          "node_id": "raiden_last",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "angry",
+          "portrait_side": "left",
+          "text": "Pintunya kita jaga sendiri. Dua belas orang itu harus lewat!",
+          "actions": [
             { "type": "start_battle", "encounter_id": "battle_ch2_sylvanveil_rearguard", "on_win_dialogue": "ch2_ev13_sylvanveil_retreat" }
           ],
+          "next_node": null
+        }
+      ]
+    },
+    "field_ch2_marla": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_ch2_marla",
+          "speaker_name": "Bu Marla",
+          "emotion": "surprised",
+          "portrait_side": "right",
+          "text": "Oh, kirain suamiku. Masuk, masuk. Pintunya memang nggak pernah kukunci.",
+          "next_node": "marla_lamp"
+        },
+        {
+          "node_id": "marla_lamp",
+          "speaker_id": "npc_ch2_marla",
+          "speaker_name": "Bu Marla",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Kabut di sini bikin orang nyasar. Makanya siapa pun yang ngetuk, kukasih bekal. Kalian juga.",
+          "actions": [
+            { "type": "give_item", "item_id": "healing_herb", "amount": 2 },
+            { "type": "set_flag", "flag_name": "ch2_marla_gift_received", "value": true }
+          ],
+          "next_node": "raiden_thanks"
+        },
+        {
+          "node_id": "raiden_thanks",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "happy",
+          "portrait_side": "left",
+          "text": "Makasih, Bu. Semoga Bapak cepat pulang.",
+          "next_node": null
+        }
+      ]
+    },
+    "field_ch2_miller": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_ch2_miller",
+          "speaker_name": "Pak Bram",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Tamu! Pas banget, rotinya baru keluar. Pegang dulu. Panas, ya?",
+          "next_node": "raiden_hot"
+        },
+        {
+          "node_id": "raiden_hot",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "surprised",
+          "portrait_side": "left",
+          "text": "Panas!",
+          "next_node": "miller_gift"
+        },
+        {
+          "node_id": "miller_gift",
+          "speaker_id": "npc_ch2_miller",
+          "speaker_name": "Pak Bram",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Hahaha. Bawa juga ini, dari kebun belakang. Orang jalan jauh itu harus kenyang sama sehat.",
+          "actions": [
+            { "type": "give_item", "item_id": "healing_herb", "amount": 3 },
+            { "type": "set_flag", "flag_name": "ch2_miller_gift_received", "value": true }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "field_ch2_scholar": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_ch2_scholar",
+          "speaker_name": "Profesor Wendel",
+          "emotion": "surprised",
+          "portrait_side": "right",
+          "text": "Jangan injak lingkaran itu! ...Oh, bukan apa-apa. Itu tumpahan teh.",
+          "next_node": "scholar_ore"
+        },
+        {
+          "node_id": "scholar_ore",
+          "speaker_id": "npc_ch2_scholar",
+          "speaker_name": "Profesor Wendel",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Aku lagi meneliti kenapa Rune-Ore yang dipaksa keluar tenaganya selalu pecah dari dalam. Kayak ada yang nggak rela.",
+          "next_node": "raiden_cannon"
+        },
+        {
+          "node_id": "raiden_cannon",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "sad",
+          "portrait_side": "left",
+          "text": "...Kami pernah lihat meriam yang isinya begituan.",
+          "next_node": "scholar_gift"
+        },
+        {
+          "node_id": "scholar_gift",
+          "speaker_id": "npc_ch2_scholar",
+          "speaker_name": "Profesor Wendel",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "Berarti mereka nggak meneliti. Mereka cuma mencuri. Nih, bawa. Ini embun yang dikasih sukarela.",
+          "actions": [
+            { "type": "give_item", "item_id": "mana_dew", "amount": 1 },
+            { "type": "set_flag", "flag_name": "ch2_scholar_gift_received", "value": true }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "field_ch2_isma": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_ch2_isma",
+          "speaker_name": "Nenek Isma",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Nah, telinga bulat! Sudah empat puluh tahun aku nggak lihat yang begitu selain di cermin.",
+          "next_node": "raiden_human"
+        },
+        {
+          "node_id": "raiden_human",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "surprised",
+          "portrait_side": "left",
+          "text": "Nenek manusia? Kok bisa tinggal di sini?",
+          "next_node": "isma_lost"
+        },
+        {
+          "node_id": "isma_lost",
+          "speaker_id": "npc_ch2_isma",
+          "speaker_name": "Nenek Isma",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Nyasar di kabut waktu umur dua puluh. Yang nemuin aku ganteng, jadi aku pura-pura lupa jalan pulang.",
+          "next_node": "isma_gift"
+        },
+        {
+          "node_id": "isma_gift",
+          "speaker_id": "npc_ch2_isma",
+          "speaker_name": "Nenek Isma",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Para Tetua itu kaku, tapi hatinya nggak. Sabar saja. Ini, buat di jalan.",
+          "actions": [
+            { "type": "give_item", "item_id": "mega_medicine", "amount": 1 },
+            { "type": "set_flag", "flag_name": "ch2_isma_gift_received", "value": true }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "inspect_ch2_misstown_three_bowls": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Tiga mangkuk sudah ditata di meja. Satu di antaranya ditutup piring supaya tetap hangat.",
+          "next_node": null
+        }
+      ]
+    },
+    "inspect_ch2_misstown_crate": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Peti kosong dengan cap cukai ungu. Di surat jalannya tertulis \"kain\", tetapi dasar petinya penyok dan penuh serbuk besi.",
+          "next_node": null
+        }
+      ]
+    },
+    "inspect_ch2_misstown_ledger": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Salinan surat lama dari balai kota. Di pinggirnya ada catatan kecil dengan tulisan lain.",
+          "next_node": "line_2"
+        },
+        {
+          "node_id": "line_2",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "\"Corvin selalu menandatangani di kiri kalau ia tidak setuju dengan isinya.\"",
+          "next_node": null
+        }
+      ]
+    },
+    "inspect_ch2_vaelen_saddle": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Sebuah pelana kecil untuk anak-anak, kulitnya sudah retak. Di baliknya terukir empat nama, dan masing-masing dicoret saat pemiliknya pindah ke pelana yang lebih besar.",
+          "next_node": null
+        }
+      ]
+    },
+    "inspect_ch2_vaelen_drawings": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Gambar anak-anak memenuhi sela-sela buku. Kebanyakan gambar kuda. Satu gambar kapal hitam, dan langitnya diwarnai merah.",
+          "next_node": null
+        }
+      ]
+    },
+    "inspect_ch2_aethelgard_armor": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Dua baju zirah yang digosok sampai mengilap. Di bagian dalam salah satunya ada tulisan kapur: \"Jangan lupa makan. Ibu.\"",
+          "next_node": null
+        }
+      ]
+    },
+    "inspect_ch2_aethelgard_notes": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Catatan penelitian yang penuh coretan. Baris terakhirnya digarisbawahi dua kali.",
+          "next_node": "line_2"
+        },
+        {
+          "node_id": "line_2",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "\"Tenaganya bukan habis. Tenaganya pulang. Ke mana?\"",
+          "next_node": null
+        }
+      ]
+    },
+    "inspect_ch2_sylvanveil_bow": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Busur panjang yang sudah tua sekali. Gagangnya aus membentuk jari, dan bukan jari satu orang.",
+          "next_node": null
+        }
+      ]
+    },
+    "inspect_ch2_sylvanveil_cups": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Dua cangkir yang tidak serasi. Yang satu buatan Elf, tipis dan ringan. Yang satu lagi tembikar Misstown, gumpil di bibirnya dan direkat dengan rapi.",
+          "next_node": null
+        }
+      ]
+    },
+    "inspect_ch2_sylvanveil_names": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Sebuah daftar nama yang tebal. Semua warga Sylvanveil ada di sini, dari yang pertama sampai bayi yang lahir bulan lalu.",
+          "next_node": "line_2"
+        },
+        {
+          "node_id": "line_2",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Halaman terakhirnya masih kosong, menunggu nama berikutnya.",
           "next_node": null
         }
       ]
@@ -8629,7 +9505,7 @@
           "speaker_name": "Raiden",
           "emotion": "sad",
           "portrait_side": "left",
-          "text": "Lorongnya ke timur. Kita ikuti saja dulu.",
+          "text": "Lorongnya cuma satu arah. Kita ikuti saja dulu.",
           "actions": [
             { "type": "set_flag", "flag_name": "ch2_sylvanveil_fallen", "value": true },
             { "type": "change_scene", "scene_path": "res://scenes/world/chapter2/EastwardTrail.tscn", "spawn_id": "from_tunnel" }
@@ -8754,7 +9630,7 @@
           "speaker_name": "",
           "emotion": "neutral",
           "portrait_side": "left",
-          "text": "Malam kedua di jalan ke timur. Para pengungsi tidur berdempetan di bawah tebing. Api unggunnya sengaja dibuat kecil.",
+          "text": "Malam kedua di jalan ke perbatasan. Para pengungsi tidur berdempetan di bawah tebing. Api unggunnya sengaja dibuat kecil.",
           "next_node": "soren_awake"
         },
         {
@@ -8835,7 +9711,7 @@
           "speaker_name": "Lyra",
           "emotion": "sad",
           "portrait_side": "right",
-          "text": "Aku belum pernah ke timur. Di sini aku sama nyasarnya kayak kalian. ...Ya sudah. Nyasar bareng, deh.",
+          "text": "Aku belum pernah sampai sejauh ini. Di sini aku sama nyasarnya kayak kalian. ...Ya sudah. Nyasar bareng, deh.",
           "next_node": "child"
         },
         {
@@ -9410,7 +10286,7 @@
           "speaker_name": "Elara",
           "emotion": "neutral",
           "portrait_side": "right",
-          "text": "Ingat lorong akarnya. Di bawah pohon tertua, tembus ke timur. Semoga kalian tidak pernah membutuhkannya.",
+          "text": "Ingat lorong akarnya. Di bawah pohon tertua, tembus sampai ke luar hutan. Semoga kalian tidak pernah membutuhkannya.",
           "next_node": null
         }
       ]
@@ -9524,6 +10400,56 @@
           "emotion": "neutral",
           "portrait_side": "right",
           "text": "Hati-hati di jalan. Tolong, jangan ada yang nggak balik lagi.",
+          "next_node": null
+        }
+      ]
+    },
+    "field_ch2_frostgate_inn": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_frostgate_innkeeper",
+          "speaker_name": "Bu Sigrid",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Masuk, masuk, tutup pintunya! Perapiannya baru kuisi kayu. Mau menginap?",
+          "choices": [
+            {
+              "label": "Menginap",
+              "next_node": "stay"
+            },
+            {
+              "label": "Save Game",
+              "actions": [
+                { "type": "open_save" }
+              ],
+              "next_node": null
+            },
+            {
+              "label": "Nanti Saja",
+              "next_node": "later"
+            }
+          ]
+        },
+        {
+          "node_id": "stay",
+          "speaker_id": "npc_frostgate_innkeeper",
+          "speaker_name": "Bu Sigrid",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Ambil yang dekat perapian. Selimutnya dobel, jangan rebutan.",
+          "actions": [
+            { "type": "stay_at_inn" }
+          ],
+          "next_node": null
+        },
+        {
+          "node_id": "later",
+          "speaker_id": "npc_frostgate_innkeeper",
+          "speaker_name": "Bu Sigrid",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Ya sudah. Pakai syalnya yang rapat, di luar dingin.",
           "next_node": null
         }
       ]

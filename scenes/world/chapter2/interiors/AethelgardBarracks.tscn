@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/HouseInterior.tscn" id="1_houseinterior"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Bed.tscn" id="2_bed"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/ArmorStand.tscn" id="3_armorstand"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/TrainingDummy.tscn" id="4_trainingdummy"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/TavernTable.tscn" id="5_taverntable"]
+[ext_resource type="PackedScene" path="res://scenes/world/Inspectable.tscn" id="6_inspectable"]
+
+[node name="AethelgardBarracks" instance=ExtResource("1_houseinterior")]
+map_id = "aethelgard_barracks"
+
+[node name="Bed" parent="Props" instance=ExtResource("2_bed")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -3.8, 0, -1.9)
+
+[node name="Bed2" parent="Props" instance=ExtResource("2_bed")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -2.4, 0, -1.9)
+
+[node name="Bed3" parent="Props" instance=ExtResource("2_bed")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1, 0, -1.9)
+
+[node name="ArmorStand" parent="Props" instance=ExtResource("3_armorstand")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.4, 0, -2.5)
+
+[node name="ArmorStand2" parent="Props" instance=ExtResource("3_armorstand")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 2.4, 0, -2.5)
+
+[node name="TrainingDummy" parent="Props" instance=ExtResource("4_trainingdummy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3.7, 0, 0.8)
+
+[node name="TavernTable" parent="Props" instance=ExtResource("5_taverntable")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -2.9, 0, 1.2)
+
+[node name="Inspect" parent="." instance=ExtResource("6_inspectable")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.9, 0, -1.75)
+dialogue_id = "inspect_ch2_aethelgard_armor"
+
+[node name="ResidentSpawn" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0.4, 0, -1.1)
+
+[node name="LootChest" parent="."]
+chest_id = "aethelgard_barracks"
+
+[node name="ExitDoor" parent="."]
+target_scene_path = "res://scenes/world/chapter2/AethelgardFort.tscn"
+spawn_id = "from_barracks"

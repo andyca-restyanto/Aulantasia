@@ -19,6 +19,12 @@ size = Vector3(0.16, 0.3, 3.8)
 material = ExtResource("2_mat_wood")
 size = Vector3(0.11, 0.75, 0.11)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_5"]
+size = Vector3(0.16, 1, 3.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6"]
+size = Vector3(0.16, 1, 3.8)
+
 [node name="CanalBridge" type="Node3D"]
 
 [node name="Deck" type="MeshInstance3D" parent="."]
@@ -72,3 +78,13 @@ mesh = SubResource("BoxMesh_4")
 [node name="Post8" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 0.4, 1.8)
 mesh = SubResource("BoxMesh_4")
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 0.5, 0)
+shape = SubResource("BoxShape3D_5")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 0.5, 0)
+shape = SubResource("BoxShape3D_6")

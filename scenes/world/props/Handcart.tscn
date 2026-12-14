@@ -29,6 +29,9 @@ radial_segments = 20
 [sub_resource type="BoxShape3D" id="BoxShape3D_cart"]
 size = Vector3(1.7, 1, 1.1)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_1"]
+size = Vector3(1, 1, 0.7)
+
 [node name="Handcart" type="StaticBody3D"]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
@@ -66,3 +69,7 @@ mesh = SubResource("CylinderMesh_wheel")
 [node name="WheelBack" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -0.15, 0.36, -0.54)
 mesh = SubResource("CylinderMesh_wheel")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.25, 0.5, 0)
+shape = SubResource("BoxShape3D_1")

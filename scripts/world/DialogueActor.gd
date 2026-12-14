@@ -74,6 +74,20 @@ func enter() -> void:
 	_move_to(_stage_position, move_speed * miniature_scale)
 
 
+## Langsung tampil di titik dunia itu, mis. di balik pintu yang masih tertutup.
+func appear_at(point: Vector3) -> void:
+	set_process(false)
+	_is_leaving = false
+	global_position = point
+	_sprite.show_idle(facing)
+	show()
+
+
+## Posisi berdirinya di dunia, seperti dipasang di scene.
+func get_stage_position() -> Vector3:
+	return get_parent_node_3d().to_global(_stage_position)
+
+
 ## Menoleh ke `new_facing`; selama bergerak baru tampak setelah berhenti.
 func look(new_facing: CharacterSprite3D.Facing) -> void:
 	if facing == new_facing:

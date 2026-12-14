@@ -3,35 +3,35 @@
     "display_name": "Dataran Aulantasia",
     "bgm": "bgm_world_map",
     "player_spawn": [
-      -22,
+      -94,
       0,
-      18
+      -70
     ],
     "spawns": {
       "ishwara": [
-        -22,
+        -94,
         0,
-        18
+        -70
       ],
       "north_forest": [
-        -16,
+        -88,
         0,
-        9
+        -79
       ],
       "north_forest_exit": [
-        -10,
+        -82,
         0,
-        -11
+        -99
       ],
       "oakhaven": [
-        12,
+        -60,
         0,
-        -8
+        -96
       ],
       "brindle": [
-        28,
+        -44,
         0,
-        12
+        -76
       ],
       "misstown": [
         -86,
@@ -57,6 +57,26 @@
         -130,
         0,
         -7.6
+      ],
+      "frostgate": [
+        -145.4,
+        0,
+        0.0
+      ],
+      "north_border": [
+        -109.4,
+        0,
+        -72.9
+      ],
+      "river_dock_brindle": [
+        -51.9,
+        0,
+        -71.8
+      ],
+      "river_dock_misstown": [
+        -74.1,
+        0,
+        16.1
       ]
     },
     "locations": {
@@ -201,6 +221,51 @@
             }
           }
         ]
+      },
+      "river_dock_brindle": {
+        "display_name": "Dermaga Sungai Brindle",
+        "locked_notice": "world_river_brindle_locked",
+        "destinations": [
+          {
+            "scene_path": "res://scenes/world/RiverCrossing.tscn",
+            "spawn_id": "river_dock_misstown",
+            "condition": {
+              "required_flag": "ch01_completed"
+            }
+          }
+        ]
+      },
+      "river_dock_misstown": {
+        "display_name": "Dermaga Sungai Misstown",
+        "locked_notice": "world_river_misstown_locked",
+        "destinations": [
+          {
+            "scene_path": "res://scenes/world/RiverCrossing.tscn",
+            "spawn_id": "river_dock_brindle",
+            "condition": {
+              "required_flag": "ch2_lyra_joined",
+              "blocked_by_flag": "ch2_misstown_ambushed"
+            }
+          }
+        ]
+      },
+      "frostgate": {
+        "display_name": "Kota Perbatasan Frostgate",
+        "locked_notice": "world_frostgate_locked",
+        "destinations": [
+          {
+            "scene_path": "res://scenes/world/chapter2/FrostgatePass.tscn",
+            "spawn_id": "from_world",
+            "condition": {
+              "required_flag": "ch2_lyra_joined"
+            }
+          }
+        ]
+      },
+      "north_border": {
+        "display_name": "Desa Perbatasan Utara",
+        "locked_notice": "world_north_border_locked",
+        "destinations": []
       }
     },
     "random_encounters": {
@@ -209,24 +274,24 @@
           "width": 2.2,
           "points": [
             [
-              -22,
-              16
+              -94,
+              -72
             ],
             [
-              -22,
-              18.5
+              -94,
+              -69.5
             ],
             [
-              -17,
-              18
+              -89,
+              -70
             ],
             [
-              -16,
-              13
+              -88,
+              -75
             ],
             [
-              -16,
-              7
+              -88,
+              -81
             ]
           ]
         },
@@ -234,32 +299,32 @@
           "width": 2.2,
           "points": [
             [
-              -17,
-              18
+              -89,
+              -70
             ],
             [
-              -8,
-              15
+              -80,
+              -73
             ],
             [
-              0,
-              10
+              -72,
+              -78
             ],
             [
-              6,
-              3
+              -66,
+              -85
             ],
             [
-              8,
-              -4
+              -64,
+              -92
             ],
             [
-              12,
-              -7.6
+              -60,
+              -95.6
             ],
             [
-              12,
-              -10
+              -60,
+              -98
             ]
           ]
         },
@@ -267,24 +332,24 @@
           "width": 2.2,
           "points": [
             [
-              -10,
-              -9
+              -82,
+              -97
             ],
             [
-              -10,
-              -11.5
+              -82,
+              -99.5
             ],
             [
-              -3,
-              -12
+              -75,
+              -100
             ],
             [
-              4,
-              -8
+              -68,
+              -96
             ],
             [
-              8,
-              -4
+              -64,
+              -92
             ]
           ]
         },
@@ -292,28 +357,28 @@
           "width": 2.2,
           "points": [
             [
-              0,
-              10
+              -72,
+              -78
             ],
             [
-              8,
-              13
+              -64,
+              -75
             ],
             [
-              16,
-              14
+              -56,
+              -74
             ],
             [
-              24,
-              13
+              -48,
+              -75
             ],
             [
-              28,
-              12.4
+              -44,
+              -75.6
             ],
             [
-              28,
-              10
+              -44,
+              -78
             ]
           ]
         },
@@ -408,6 +473,86 @@
               -10
             ]
           ]
+        },
+        {
+          "width": 2.2,
+          "points": [
+            [
+              -130,
+              -7.4
+            ],
+            [
+              -135,
+              -4.6
+            ],
+            [
+              -140,
+              -1.6
+            ],
+            [
+              -145,
+              0
+            ],
+            [
+              -147.1,
+              0
+            ]
+          ]
+        },
+        {
+          "width": 2.2,
+          "points": [
+            [
+              -94,
+              -69.6
+            ],
+            [
+              -100,
+              -70.6
+            ],
+            [
+              -106,
+              -73
+            ],
+            [
+              -111.2,
+              -73
+            ]
+          ]
+        },
+        {
+          "width": 2.2,
+          "points": [
+            [
+              -48,
+              -75
+            ],
+            [
+              -51,
+              -72.6
+            ],
+            [
+              -53.4,
+              -70.6
+            ]
+          ]
+        },
+        {
+          "width": 2.2,
+          "points": [
+            [
+              -77.5,
+              14
+            ],
+            [
+              -75,
+              15.4
+            ],
+            [
+              -72.6,
+              17.2
+            ]
+          ]
         }
       ],
       "zones": [
@@ -417,14 +562,14 @@
           "max_distance": 22,
           "area": {
             "from": [
-              -48,
+              -120,
               0,
-              -40
+              -128
             ],
             "to": [
-              2,
+              -70,
               0,
-              34
+              -54
             ]
           }
         },
@@ -434,14 +579,14 @@
           "max_distance": 22,
           "area": {
             "from": [
-              2,
+              -70,
               0,
-              -40
+              -128
             ],
             "to": [
-              48,
+              -24,
               0,
-              34
+              -54
             ]
           }
         },
@@ -572,7 +717,13 @@
           "required_flag": "brindle_hostages_freed"
         }
       }
-    ]
+    ],
+    "signposts": {
+      "to_central_west": "◀  Frostgate dan Wilayah Central",
+      "to_central_north": "◀  Desa Perbatasan, Wilayah Central",
+      "river_south": "▼  Sungai ke Misstown",
+      "river_north": "Sungai ke Brindle  ▶"
+    }
   },
   "ishwara_raiden_house": {
     "display_name": "Rumah Raiden",
@@ -719,7 +870,8 @@
       {
         "text": "Ikuti Soren ke jalan rahasia di utara.",
         "condition": {
-          "required_flag": "soren_joined"
+          "required_flag": "soren_joined",
+          "blocked_by_flag": "ch01_completed"
         }
       }
     ],
@@ -993,7 +1145,8 @@
       {
         "text": "Naik ke kapal Mistral di ujung dermaga.",
         "condition": {
-          "required_flag": "vesper_joined"
+          "required_flag": "vesper_joined",
+          "blocked_by_flag": "ch01_completed"
         }
       }
     ],
@@ -1257,7 +1410,8 @@
       {
         "text": "Lari ke tebing pelabuhan barat, di seberang jembatan!",
         "condition": {
-          "required_flag": "soul_cannon_blueprint_found"
+          "required_flag": "soul_cannon_blueprint_found",
+          "blocked_by_flag": "ch01_completed"
         }
       }
     ],
@@ -1552,6 +1706,21 @@
         18.0,
         0,
         -6.56
+      ],
+      "from_fisher_home": [
+        -26.8,
+        0,
+        -11.49
+      ],
+      "from_dockhand_home": [
+        -26,
+        0,
+        -5.96
+      ],
+      "from_clerk_home": [
+        25.6,
+        0,
+        -5.66
       ]
     },
     "objectives": [
@@ -1624,6 +1793,21 @@
         14.6,
         0,
         -0.58
+      ],
+      "from_rider_home": [
+        -15.4,
+        0,
+        -8.69
+      ],
+      "from_miller_home": [
+        -22.2,
+        0,
+        -9.09
+      ],
+      "from_school_house": [
+        21.6,
+        0,
+        -6.89
       ]
     },
     "objectives": [
@@ -1690,6 +1874,21 @@
         -15.8,
         0,
         3.02
+      ],
+      "from_barracks": [
+        11.8,
+        0,
+        7.91
+      ],
+      "from_scholar_home": [
+        18.2,
+        0,
+        7.91
+      ],
+      "workshop": [
+        10.2,
+        0,
+        -0.4
       ]
     },
     "objectives": [
@@ -1715,10 +1914,24 @@
         }
       },
       {
+        "text": "Kembali ke Misstown. Keluar lewat gerbang selatan.",
+        "condition": {
+          "required_flag": "ch2_betrayal_shown",
+          "blocked_by_flag": "ch2_misstown_escaped"
+        }
+      },
+      {
         "text": "Pergi ke gerbang kabut Sylvanveil, di barat Aethelgard.",
         "condition": {
-          "required_flag": "ch2_aethelgard_pledged",
+          "required_flag": "ch2_aethelgard_boss_cleared",
           "blocked_by_flag": "ch2_sylvanveil_arrived"
+        }
+      },
+      {
+        "text": "Bengkel alkimia di timur halaman berasap tebal. Periksa Bramwell di sana.",
+        "condition": {
+          "required_flag": "ch2_aethelgard_pledged",
+          "blocked_by_flag": "ch2_aethelgard_boss_cleared"
         }
       }
     ]
@@ -1761,6 +1974,21 @@
         15.2,
         0,
         -4.06
+      ],
+      "from_guard_home": [
+        -15.6,
+        0,
+        0.74
+      ],
+      "from_human_home": [
+        16,
+        0,
+        0.94
+      ],
+      "from_copy_room": [
+        -7.8,
+        0,
+        -10.46
       ]
     },
     "objectives": [
@@ -1795,7 +2023,7 @@
     ]
   },
   "eastward_trail": {
-    "display_name": "Jalan ke Timur",
+    "display_name": "Jalan Pengungsian",
     "bgm": "bgm_eastward_trail",
     "player_spawn": [
       -23.8,
@@ -1811,14 +2039,14 @@
     },
     "objectives": [
       {
-        "text": "Ikuti jalan ke timur dan cari tempat berkemah.",
+        "text": "Ikuti jalan setapak dan cari tempat berkemah.",
         "condition": {
           "required_flag": "ch2_sylvanveil_fallen",
           "blocked_by_flag": "ch2_retreat_started"
         }
       },
       {
-        "text": "Terus ke timur sampai hutannya habis.",
+        "text": "Terus ikuti jalan sampai hutannya habis.",
         "condition": {
           "required_flag": "ch2_retreat_started",
           "blocked_by_flag": "ch2_central_reached"
@@ -1845,6 +2073,16 @@
         -13,
         0,
         1
+      ],
+      "from_frostgate": [
+        13.4,
+        0,
+        0.6
+      ],
+      "from_castle_bar": [
+        -4.8,
+        0,
+        -4.4
       ]
     },
     "objectives": [
@@ -1854,6 +2092,15 @@
           "blocked_by_flag": "ch2_completed"
         }
       }
+    ]
+  },
+  "castle_bar": {
+    "display_name": "Bar Markas",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
     ]
   },
   "misstown_item_shop": {
@@ -2021,6 +2268,154 @@
   "bosko_warehouse": {
     "display_name": "Gudang Juragan Bosko",
     "bgm": "bgm_misstown_port",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "frostgate_pass": {
+    "display_name": "Kota Perbatasan Frostgate",
+    "bgm": "bgm_world_map",
+    "player_spawn": [
+      17.2,
+      0,
+      0
+    ],
+    "spawns": {
+      "from_world": [
+        17.2,
+        0,
+        0
+      ],
+      "from_central": [
+        -12.2,
+        0,
+        0
+      ],
+      "from_inn": [
+        -7.5,
+        0,
+        -2.38
+      ],
+      "from_item_shop": [
+        -0.2,
+        0,
+        -3.29
+      ]
+    }
+  },
+  "frostgate_inn": {
+    "display_name": "Pondok Perapian",
+    "bgm": "bgm_world_map",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "frostgate_item_shop": {
+    "display_name": "Toko Perbekalan Celah",
+    "bgm": "bgm_world_map",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "misstown_fisher_home": {
+    "display_name": "Rumah Nelayan Kabut",
+    "bgm": "bgm_misstown_port",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "misstown_dockhand_home": {
+    "display_name": "Rumah Kuli Dermaga",
+    "bgm": "bgm_misstown_port",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "misstown_clerk_home": {
+    "display_name": "Rumah Juru Tulis",
+    "bgm": "bgm_misstown_port",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "vaelen_rider_home": {
+    "display_name": "Rumah Keluarga Penunggang",
+    "bgm": "bgm_vaelen_plains",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "vaelen_miller_home": {
+    "display_name": "Rumah Tukang Giling",
+    "bgm": "bgm_vaelen_plains",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "vaelen_school_house": {
+    "display_name": "Rumah Bu Maren",
+    "bgm": "bgm_vaelen_plains",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "aethelgard_barracks": {
+    "display_name": "Barak Prajurit",
+    "bgm": "bgm_aethelgard_fort",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "aethelgard_scholar_home": {
+    "display_name": "Rumah Peneliti Rune",
+    "bgm": "bgm_aethelgard_fort",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "sylvanveil_guard_home": {
+    "display_name": "Rumah Penjaga Gerbang",
+    "bgm": "bgm_sylvanveil_woods",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "sylvanveil_human_home": {
+    "display_name": "Rumah Nenek Isma",
+    "bgm": "bgm_sylvanveil_woods",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "sylvanveil_copy_room": {
+    "display_name": "Ruang Salin",
+    "bgm": "bgm_sylvanveil_woods",
     "player_spawn": [
       0,
       0,

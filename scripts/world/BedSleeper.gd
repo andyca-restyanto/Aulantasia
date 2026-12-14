@@ -46,6 +46,7 @@ func _ready() -> void:
 
 
 func _lie_down() -> void:
+	_sprite.faces_camera = false
 	_sprite.setup(DataManager.get_character(player.character_id))
 	_sprite.show_idle(CharacterSprite3D.Facing.DOWN)
 	player.is_controllable = false

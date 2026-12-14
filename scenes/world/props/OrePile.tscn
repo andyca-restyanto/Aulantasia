@@ -48,7 +48,7 @@ height = 0.4
 radial_segments = 12
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7"]
-size = Vector3(1.4, 0.8, 1)
+size = Vector3(1.14, 0.8, 1.2)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8"]
 transparency = 1
@@ -83,6 +83,9 @@ scale_min = 0.5
 scale_max = 1.2
 scale_curve = SubResource("CurveTexture_11")
 color = Color(0.6235, 0.8784, 1, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_13"]
+size = Vector3(0.7608, 0.6, 0.8)
 
 [node name="OrePile" type="StaticBody3D"]
 
@@ -132,3 +135,7 @@ lifetime = 1.6
 preprocess = 1.6
 process_material = SubResource("ParticleProcessMaterial_12")
 draw_pass_1 = SubResource("QuadMesh_9")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0.3, 0)
+shape = SubResource("BoxShape3D_13")

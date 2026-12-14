@@ -5,7 +5,8 @@ extends Sprite3D
 ##
 ## Bila berkas `assets.overworld_sprite` (tanpa senjata) sudah ada, sheet itu yang dipakai. Isinya
 ## lima arah dari depan, kiri, sampai belakang; arah kanan dicerminkan dengan `flip_h`. Tiap arah
-## punya satu baris per State, masing-masing 4 frame.
+## punya satu baris per State, masing-masing 4 frame. Susunan lain bisa ditulis di `field_sprite`:
+## `hframes`, `vframes`, dan `animations` (`idle`, `walk`, `run`: nomor frame arah depan).
 
 ## Urutan nilai = urutan baris di spritesheet.
 enum Facing { DOWN, DOWN_LEFT, LEFT, UP_LEFT, UP, UP_RIGHT, RIGHT, DOWN_RIGHT }
@@ -13,6 +14,8 @@ enum Facing { DOWN, DOWN_LEFT, LEFT, UP_LEFT, UP, UP_RIGHT, RIGHT, DOWN_RIGHT }
 ## Keadaan animasi; urutan nilai = urutan baris tiap arah di sheet overworld.
 enum State { IDLE, WALK, RUN }
 
+## Kunci tiap State di `field_sprite.animations`.
+const STATE_KEYS: Array[String] = ["idle", "walk", "run"]
 const DIRECTION_ROWS: int = 8
 const OVERWORLD_COLUMNS: int = 4
 ## DOWN sampai UP; sisanya cerminan.
@@ -39,6 +42,8 @@ const SEATED_THIGH_HEIGHT: int = 9
 const SEATED_SHIN_EXTRA: int = 12
 ## Skala dunia: 1 unit 3D = 128 px sprite (satu frame standar).
 const WORLD_PIXEL_SIZE: float = 1.0 / 128.0
+## Lapisan render khusus karakter, agar sprite tidak terkena bayangannya sendiri.
+const RENDER_LAYER: int = 2
 ## Satu putaran animasi jalan = dua langkah (kaki kiri dan kanan).
 const STEPS_PER_CYCLE: float = 2.0
 
@@ -46,8 +51,14 @@ const STEPS_PER_CYCLE: float = 2.0
 var display_scale: float = 1.0
 ## Atur sebelum `setup()`.
 var uses_overworld_sheet: bool = true
+## `false` untuk sprite yang diputar scene-nya sendiri, misalnya saat berbaring. Atur sebelum
+## `setup()`.
+var faces_camera: bool = true
 
 var _has_overworld_sheet: bool = false
+## Nomor frame tiap State untuk arah depan; arah berikutnya digeser `_frames_per_direction`.
+var _state_frames: Array[PackedInt32Array] = []
+var _frames_per_direction: int = OVERWORLD_COLUMNS * STATE_KEYS.size()
 var _state: State = State.IDLE
 var _facing: Facing = Facing.DOWN
 var _walk_frames: int = 1
@@ -56,6 +67,9 @@ var _run_anim_scale: float = DEFAULT_RUN_ANIM_SCALE
 var _anim_time: float = 0.0
 ## Tinggi pusat sprite saat berdiri, agar kaki menapak di origin.
 var _stand_height: float = 0.0
+## Pengali lebar dan tinggi dari `field_sprite.proportion`, untuk `sprite_sheet` yang badannya
+## terlalu gepeng dibanding tokoh lain. Sheet overworld tidak memakainya.
+var _proportion: Vector2 = Vector2.ONE
 
 
 ## Oktan terdekat (0-7) dari arah di layar.
@@ -75,6 +89,7 @@ func _process(delta: float) -> void:
 
 ## Memuat sheet dan parameter animasi dari entri karakter atau musuh.
 func setup(data: Dictionary) -> void:
+	_apply_rendering()
 	var assets: Dictionary = DataManager.read_dict(data, "assets")
 	var sprite_data: Dictionary = DataManager.read_dict(data, "field_sprite")
 	var frame_size: int = DataManager.read_int(sprite_data, "frame_size", 128)
@@ -85,12 +100,14 @@ func setup(data: Dictionary) -> void:
 		_run_anim_scale = DataManager.read_float(
 			sprite_data, "run_anim_scale", DEFAULT_RUN_ANIM_SCALE)
 	_anim_time = 0.0
+	_proportion = Vector2.ONE
 
 	frame = 0
 	flip_h = false
-	_has_overworld_sheet = uses_overworld_sheet and _load_overworld_sheet(assets, frame_size)
+	_has_overworld_sheet = uses_overworld_sheet and _load_overworld_sheet(assets, sprite_data, frame_size)
 	if _has_overworld_sheet:
 		return
+	_proportion = _read_proportion(sprite_data)
 	texture = TextureFallback.load_sprite_sheet(
 		DataManager.read_string(assets, "sprite_sheet", ""),
 		Vector2i(frame_size, frame_size),
@@ -188,30 +205,71 @@ func apply_stride(bob_height: float, squash: float) -> void:
 	var lift: float = absf(sin(step_phase * PI))
 	# 1 saat menapak, -1 di puncak langkah.
 	var weight: float = 1.0 - 2.0 * lift
-	scale = Vector3(1.0 + squash * weight, 1.0 - squash * weight, 1.0)
+	scale = Vector3(
+		_proportion.x * (1.0 + squash * weight), _proportion.y * (1.0 - squash * weight), 1.0)
 	position.y = _stand_height * scale.y + bob_height * lift
 
 
 func reset_stride() -> void:
-	scale = Vector3.ONE
-	position.y = _stand_height
+	scale = Vector3(_proportion.x, _proportion.y, 1.0)
+	position.y = _stand_height * _proportion.y
+
+
+static func _read_proportion(sprite_data: Dictionary) -> Vector2:
+	if not sprite_data.has("proportion"):
+		return Vector2.ONE
+	var values: Array = DataManager.read_array(sprite_data, "proportion")
+	if values.size() != 2:
+		push_warning("field_sprite.proportion harus berisi [lebar, tinggi].")
+		return Vector2.ONE
+	return Vector2(float(values[0]), float(values[1]))
 
 
 ## `false` bila sheet-nya belum lengkap, sehingga `sprite_sheet` yang dipakai.
-func _load_overworld_sheet(assets: Dictionary, frame_size: int) -> bool:
+func _load_overworld_sheet(
+		assets: Dictionary, sprite_data: Dictionary, frame_size: int) -> bool:
 	if not assets.has("overworld_sprite"):
 		return false
 	var path: String = DataManager.read_string(assets, "overworld_sprite", "")
 	if not ResourceLoader.exists(path, "Texture2D"):
 		return false
+	var grid: Vector2i = read_grid(
+		sprite_data, Vector2i(OVERWORLD_COLUMNS, OVERWORLD_DIRECTIONS * State.size()))
 	texture = TextureFallback.load_sprite_sheet(
-		path, Vector2i(frame_size, frame_size), OVERWORLD_COLUMNS,
-		OVERWORLD_DIRECTIONS * State.size(), Color.MAGENTA)
-	_walk_frames = OVERWORLD_COLUMNS
-	hframes = OVERWORLD_COLUMNS
-	vframes = OVERWORLD_DIRECTIONS * State.size()
+		path, Vector2i(frame_size, frame_size), grid.x, grid.y, Color.MAGENTA)
+	hframes = grid.x
+	vframes = grid.y
+	_frames_per_direction = maxi(1, grid.x * grid.y / OVERWORLD_DIRECTIONS)
+	_read_state_frames(sprite_data)
+	_walk_frames = _state_frames[State.WALK].size()
 	_apply_size(frame_size)
 	return true
+
+
+## Jumlah kolom dan baris sheet dari `hframes` dan `vframes`; `fallback` bila tidak ditulis.
+static func read_grid(sprite_data: Dictionary, fallback: Vector2i) -> Vector2i:
+	if not sprite_data.has("hframes") or not sprite_data.has("vframes"):
+		return fallback
+	return Vector2i(
+		maxi(1, DataManager.read_int(sprite_data, "hframes", fallback.x)),
+		maxi(1, DataManager.read_int(sprite_data, "vframes", fallback.y)))
+
+
+func _read_state_frames(sprite_data: Dictionary) -> void:
+	var animations: Dictionary = {}
+	if sprite_data.has("animations"):
+		animations = DataManager.read_dict(sprite_data, "animations")
+	_state_frames.clear()
+	for state: int in STATE_KEYS.size():
+		var frames: PackedInt32Array = []
+		if animations.has(STATE_KEYS[state]):
+			for value: Variant in DataManager.read_array(animations, STATE_KEYS[state]):
+				if value is float or value is int:
+					frames.append(clampi(int(value), 0, _frames_per_direction - 1))
+		if frames.is_empty():
+			for column: int in OVERWORLD_COLUMNS:
+				frames.append(mini(state * hframes + column, _frames_per_direction - 1))
+		_state_frames.append(frames)
 
 
 func _set_pose(state: State, facing: Facing) -> void:
@@ -223,10 +281,23 @@ func _set_pose(state: State, facing: Facing) -> void:
 func _show_overworld_frame() -> void:
 	flip_h = _facing > Facing.UP
 	var direction: int = DIRECTION_ROWS - int(_facing) if flip_h else int(_facing)
-	var column: int = int(_anim_time) % OVERWORLD_COLUMNS
+	var frames: PackedInt32Array = _state_frames[_state]
+	var step: int = int(_anim_time) % frames.size()
 	if _state == State.RUN and (_facing == Facing.DOWN or _facing == Facing.UP):
-		column = STRAIGHT_RUN_COLUMNS[column]
-	frame = (direction * State.size() + int(_state)) * OVERWORLD_COLUMNS + column
+		step = mini(STRAIGHT_RUN_COLUMNS[step % STRAIGHT_RUN_COLUMNS.size()], frames.size() - 1)
+	frame = direction * _frames_per_direction + frames[step]
+
+
+## Setelan sprite HD-2D yang sama di semua peta dan arena, apa pun yang tertulis di scene. Latar
+## hijau gambarnya sudah dihapus `tools/build_sprite_sheets.py`, jadi cukup alpha-nya yang dipotong.
+func _apply_rendering() -> void:
+	billboard = (
+		BaseMaterial3D.BILLBOARD_FIXED_Y if faces_camera else BaseMaterial3D.BILLBOARD_DISABLED)
+	shaded = true
+	alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
+	texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+	layers = RENDER_LAYER
 
 
 func _apply_size(frame_size: int) -> void:

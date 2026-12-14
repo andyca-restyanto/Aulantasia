@@ -17,7 +17,10 @@ radial_segments = 10
 rings = 5
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_3"]
-size = Vector3(1.4, 1, 1.2)
+size = Vector3(1.52, 1, 1.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4"]
+size = Vector3(0.7608, 0.6, 0.8)
 
 [node name="Rock" type="StaticBody3D"]
 
@@ -32,3 +35,7 @@ mesh = SubResource("SphereMesh_2")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("BoxShape3D_3")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.3, 0.3)
+shape = SubResource("BoxShape3D_4")

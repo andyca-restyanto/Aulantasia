@@ -4,6 +4,7 @@ extends CharacterSprite3D
 ## senjatanya dimainkan dari sheet itu; urutan framenya ada di `battle_sprite`. Petarung lain
 ## memakai frame diam dan melangkah dari `sprite_sheet` seperti biasa.
 ##
+## Susunannya 4x3 frame kecuali `battle_sprite` menulis `hframes` dan `vframes`.
 ## Battle sheet hanya menggambar satu arah (menghadap lawan), jadi arah sebaliknya dicerminkan.
 
 const SHEET_COLUMNS: int = 4
@@ -17,6 +18,7 @@ const FOLLOW_THROUGH_SECONDS: float = 0.14
 
 var _data: Dictionary = {}
 var _has_battle_sheet: bool = false
+var _grid: Vector2i = Vector2i(SHEET_COLUMNS, SHEET_ROWS)
 ## Arah mendatar gambar aslinya: -1 ke kiri (party), 1 ke kanan (musuh).
 var _drawn_direction: int = -1
 var _stance_frames: Array[int] = []
@@ -46,6 +48,7 @@ func _process(delta: float) -> void:
 
 func setup(data: Dictionary) -> void:
 	_data = data
+	_apply_rendering()
 	_has_battle_sheet = _load_battle_sheet()
 	if not _has_battle_sheet:
 		super(data)
@@ -133,6 +136,7 @@ func _load_battle_sheet() -> bool:
 		push_warning("BattleSprite3D: '%s' belum ada, memakai sheet jalan." % path)
 		return false
 	var frames: Dictionary = DataManager.read_dict(_data, "battle_sprite")
+	_grid = read_grid(frames, Vector2i(SHEET_COLUMNS, SHEET_ROWS))
 	_stance_frames = _read_frames(frames, "stance")
 	_windup_frames = _read_frames(frames, "windup")
 	_strike_frames = _read_frames(frames, "strike")
@@ -149,9 +153,9 @@ func _load_battle_sheet() -> bool:
 		DataManager.read_dict(_data, "field_sprite"), "frame_size", 128)
 	frame = 0
 	texture = TextureFallback.load_sprite_sheet(
-		path, Vector2i(frame_size, frame_size), SHEET_COLUMNS, SHEET_ROWS, Color.MAGENTA)
-	hframes = SHEET_COLUMNS
-	vframes = SHEET_ROWS
+		path, Vector2i(frame_size, frame_size), _grid.x, _grid.y, Color.MAGENTA)
+	hframes = _grid.x
+	vframes = _grid.y
 	_apply_size(frame_size)
 	return true
 
@@ -165,7 +169,7 @@ func _read_frames(data: Dictionary, key: String) -> Array[int]:
 
 
 func _clamp_frame(index: int) -> int:
-	return clampi(index, 0, SHEET_COLUMNS * SHEET_ROWS - 1)
+	return clampi(index, 0, _grid.x * _grid.y - 1)
 
 
 func _face(facing: Facing) -> void:

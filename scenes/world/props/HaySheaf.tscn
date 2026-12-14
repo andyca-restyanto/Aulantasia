@@ -1,0 +1,51 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/tex_straw.png" id="tex_straw"]
+[ext_resource type="Texture2D" path="res://assets/textures/tex_straw_n.png" id="tex_straw_n"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/hay_sheaf_straw.res" id="hay_sheaf_straw"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/hay_sheaf_straw_loose.res" id="hay_sheaf_straw_loose"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/hay_sheaf_rope.res" id="hay_sheaf_rope"]
+
+[sub_resource type="StandardMaterial3D" id="straw"]
+albedo_texture = ExtResource("tex_straw")
+roughness = 0.95
+normal_enabled = true
+normal_texture = ExtResource("tex_straw_n")
+texture_filter = 2
+
+[sub_resource type="StandardMaterial3D" id="loose"]
+albedo_color = Color(1, 0.96, 0.84, 1)
+albedo_texture = ExtResource("tex_straw")
+roughness = 0.95
+normal_enabled = true
+normal_texture = ExtResource("tex_straw_n")
+texture_filter = 2
+
+[sub_resource type="StandardMaterial3D" id="rope"]
+albedo_color = Color(0.36, 0.22, 0.12, 1)
+roughness = 0.95
+texture_filter = 2
+
+[sub_resource type="BoxShape3D" id="shape"]
+size = Vector3(0.56, 1, 0.56)
+
+[node name="HaySheaf" type="StaticBody3D"]
+
+[node name="Model" type="Node3D" parent="."]
+transform = Transform3D(0.85, 0, 0, 0, 0.85, 0, 0, 0, 0.85, 0, 0, 0)
+
+[node name="Straw" type="MeshInstance3D" parent="Model"]
+mesh = ExtResource("hay_sheaf_straw")
+surface_material_override/0 = SubResource("straw")
+
+[node name="LooseStraw" type="MeshInstance3D" parent="Model"]
+mesh = ExtResource("hay_sheaf_straw_loose")
+surface_material_override/0 = SubResource("loose")
+
+[node name="Twine" type="MeshInstance3D" parent="Model"]
+mesh = ExtResource("hay_sheaf_rope")
+surface_material_override/0 = SubResource("rope")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("shape")

@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/HouseInterior.tscn" id="1_houseinterior"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Sack.tscn" id="2_sack"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/HayBale.tscn" id="3_haybale"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Hearth.tscn" id="4_hearth"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Bed.tscn" id="5_bed"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Table.tscn" id="6_table"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Barrel.tscn" id="7_barrel"]
+
+[node name="VaelenMillerHome" instance=ExtResource("1_houseinterior")]
+map_id = "vaelen_miller_home"
+
+[node name="Sack" parent="Props" instance=ExtResource("2_sack")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3.9, 0, -2.4)
+
+[node name="Sack2" parent="Props" instance=ExtResource("2_sack")]
+transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, 3.1, 0, -2.5)
+
+[node name="Sack3" parent="Props" instance=ExtResource("2_sack")]
+transform = Transform3D(0.5, 0, 0.866, 0, 1, 0, -0.866, 0, 0.5, 3.9, 0, -1.6)
+
+[node name="Sack4" parent="Props" instance=ExtResource("2_sack")]
+transform = Transform3D(0.9659, 0, 0.2588, 0, 1, 0, -0.2588, 0, 0.9659, -4, 0, 1.6)
+
+[node name="HayBale" parent="Props" instance=ExtResource("3_haybale")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3.6, 0, 1.4)
+
+[node name="Hearth" parent="Props" instance=ExtResource("4_hearth")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1.4, 0, -2.6)
+
+[node name="Bed" parent="Props" instance=ExtResource("5_bed")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -3.8, 0, -1.6)
+
+[node name="Table" parent="Props" instance=ExtResource("6_table")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -2.5, 0, 1.3)
+
+[node name="Barrel" parent="Props" instance=ExtResource("7_barrel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.6, 0, -2.6)
+
+[node name="ResidentSpawn" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0.2, 0, -1.1)
+
+[node name="ExitDoor" parent="."]
+target_scene_path = "res://scenes/world/chapter2/VaelenPlains.tscn"
+spawn_id = "from_miller_home"

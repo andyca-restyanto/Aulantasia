@@ -1,0 +1,441 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/FieldBase.tscn" id="1_fieldbase"]
+[ext_resource type="Script" path="res://scripts/world/HD2DWorldEnvironment.gd" id="2_hd2dworldenvironment"]
+[ext_resource type="Material" path="res://assets/textures/mat_snow.tres" id="3_mat_snow"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/NorthGate.tscn" id="4_northgate"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/StoneWall.tscn" id="5_stonewall"]
+[ext_resource type="Material" path="res://assets/textures/mat_patch_dirt.tres" id="6_mat_patch_dirt"]
+[ext_resource type="Material" path="res://assets/textures/mat_patch_cobble.tres" id="7_mat_patch_cobble"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Cliff.tscn" id="8_cliff"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Tavern.tscn" id="9_tavern"]
+[ext_resource type="PackedScene" path="res://scenes/world/DoorPortal3D.tscn" id="10_doorportal3d"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/ShopItem.tscn" id="11_shopitem"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/House.tscn" id="12_house"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/HouseSlate.tscn" id="13_houseslate"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/WatchTower.tscn" id="14_watchtower"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Well.tscn" id="15_well"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Stall.tscn" id="16_stall"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Tent.tscn" id="17_tent"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Campfire.tscn" id="18_campfire"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Handcart.tscn" id="19_handcart"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Sack.tscn" id="20_sack"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/LogPile.tscn" id="21_logpile"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Crate.tscn" id="22_crate"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Barrel.tscn" id="23_barrel"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Lamp.tscn" id="24_lamp"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Pine.tscn" id="25_pine"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Rock.tscn" id="26_rock"]
+[ext_resource type="Script" path="res://scripts/world/MapExit.gd" id="27_mapexit"]
+[ext_resource type="Script" path="res://scripts/world/TownBoundary.gd" id="28_townboundary"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Fence.tscn" id="29_fence"]
+[ext_resource type="Script" path="res://scripts/world/FlagBarrier.gd" id="cb_flagbarrier"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1"]
+size = Vector3(110, 1, 110)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2"]
+material = ExtResource("3_mat_snow")
+size = Vector3(120, 1.2, 80)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3"]
+size = Vector3(39.4, 3, 80)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4"]
+size = Vector3(41.2, 3, 32)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5"]
+size = Vector3(5.2, 3, 4.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6"]
+size = Vector3(0.8, 3, 6)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_7"]
+material = ExtResource("6_mat_patch_dirt")
+size = Vector2(52, 3)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_8"]
+material = ExtResource("7_mat_patch_cobble")
+size = Vector2(8, 7.4)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_9"]
+material = ExtResource("6_mat_patch_dirt")
+size = Vector2(7.6, 4.6)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_10"]
+material = ExtResource("6_mat_patch_dirt")
+size = Vector2(3.8, 2.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_11"]
+size = Vector3(1, 2, 6.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_SnowSlide"]
+size = Vector3(1, 3, 6.4)
+
+[node name="FrostgatePass" instance=ExtResource("1_fieldbase")]
+map_id = "frostgate_pass"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+script = ExtResource("2_hd2dworldenvironment")
+background_color = Color(0.7255, 0.7961, 0.8627, 1)
+ambient_color = Color(0.7647, 0.8157, 0.902, 1)
+ambient_energy = 0.55
+fog_color = Color(0.8745, 0.9098, 0.9412, 1)
+fog_density = 0.012
+glow_intensity = 0.6
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.8192, 0.4394, -0.3687, 0, 0.6428, 0.766, 0.5736, -0.6275, 0.5265, 0, 12, 0)
+light_color = Color(1, 0.9451, 0.8627, 1)
+light_energy = 1.25
+shadow_enabled = true
+shadow_blur = 1.5
+directional_shadow_mode = 2
+directional_shadow_max_distance = 60
+
+[node name="Ground" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_1")
+
+[node name="Props" type="Node3D" parent="."]
+
+[node name="Actors" type="Node3D" parent="."]
+
+[node name="Story" type="Node3D" parent="."]
+
+[node name="Walls" type="StaticBody3D" parent="."]
+
+[node name="Land" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6, 0)
+mesh = SubResource("BoxMesh_2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.3, 1.5, 0)
+shape = SubResource("BoxShape3D_3")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.3, 1.5, 0)
+shape = SubResource("BoxShape3D_3")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -24)
+shape = SubResource("BoxShape3D_4")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 24)
+shape = SubResource("BoxShape3D_4")
+
+[node name="CollisionShape3D5" type="CollisionShape3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 1.5, -5.6)
+shape = SubResource("BoxShape3D_5")
+
+[node name="CollisionShape3D6" type="CollisionShape3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 1.5, 5.6)
+shape = SubResource("BoxShape3D_5")
+
+[node name="CollisionShape3D7" type="CollisionShape3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 1.5, -5.6)
+shape = SubResource("BoxShape3D_5")
+
+[node name="CollisionShape3D8" type="CollisionShape3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 1.5, 5.6)
+shape = SubResource("BoxShape3D_5")
+
+[node name="NorthGate" parent="Props" instance=ExtResource("4_northgate")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -15, 0, 0)
+
+[node name="CollisionShape3D9" type="CollisionShape3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 1.5, -5)
+shape = SubResource("BoxShape3D_6")
+
+[node name="CollisionShape3D10" type="CollisionShape3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 1.5, 5)
+shape = SubResource("BoxShape3D_6")
+
+[node name="StoneWall" parent="Props" instance=ExtResource("5_stonewall")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -15, 0, -5.6)
+
+[node name="StoneWall2" parent="Props" instance=ExtResource("5_stonewall")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -15, 0, -9.4)
+
+[node name="StoneWall3" parent="Props" instance=ExtResource("5_stonewall")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -15, 0, 5.6)
+
+[node name="StoneWall4" parent="Props" instance=ExtResource("5_stonewall")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -15, 0, 8.4)
+
+[node name="NorthGate2" parent="Props" instance=ExtResource("4_northgate")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 15, 0, 0)
+
+[node name="CollisionShape3D11" type="CollisionShape3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 1.5, -5)
+shape = SubResource("BoxShape3D_6")
+
+[node name="CollisionShape3D12" type="CollisionShape3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 1.5, 5)
+shape = SubResource("BoxShape3D_6")
+
+[node name="StoneWall5" parent="Props" instance=ExtResource("5_stonewall")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 15, 0, -5.6)
+
+[node name="StoneWall6" parent="Props" instance=ExtResource("5_stonewall")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 15, 0, -9.4)
+
+[node name="StoneWall7" parent="Props" instance=ExtResource("5_stonewall")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 15, 0, 5.6)
+
+[node name="StoneWall8" parent="Props" instance=ExtResource("5_stonewall")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 15, 0, 8.4)
+
+[node name="Road" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_7")
+instance_shader_parameters/half_size = Vector2(26, 1.5)
+
+[node name="Square" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.012, 0.1)
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_8")
+instance_shader_parameters/half_size = Vector2(4, 3.7)
+
+[node name="CampGround" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 0.014, 3.5)
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_9")
+instance_shader_parameters/half_size = Vector2(3.8, 2.3)
+
+[node name="InnPath" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 0.016, -2.2)
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_10")
+instance_shader_parameters/half_size = Vector2(1.9, 1.4)
+
+[node name="Cliff" parent="Props" instance=ExtResource("8_cliff")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.4, 0, -10.8)
+
+[node name="Cliff2" parent="Props" instance=ExtResource("8_cliff")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0, -10.8)
+
+[node name="Cliff3" parent="Props" instance=ExtResource("8_cliff")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.6, 0, -10.8)
+
+[node name="Cliff4" parent="Props" instance=ExtResource("8_cliff")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 0, -10.8)
+
+[node name="Cliff5" parent="Props" instance=ExtResource("8_cliff")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 0, -10.8)
+
+[node name="Cliff6" parent="Props" instance=ExtResource("8_cliff")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.6, 0, -10.8)
+
+[node name="Cliff7" parent="Props" instance=ExtResource("8_cliff")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, -10.8)
+
+[node name="Cliff8" parent="Props" instance=ExtResource("8_cliff")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.4, 0, -10.8)
+
+[node name="Tavern" parent="Props" instance=ExtResource("9_tavern")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 0, -5.2)
+
+[node name="Door" parent="Story" instance=ExtResource("10_doorportal3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 0, -3.32)
+target_scene_path = "res://scenes/world/chapter2/interiors/FrostgateInn.tscn"
+
+[node name="ShopItem" parent="Props" instance=ExtResource("11_shopitem")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0, -5.6)
+
+[node name="Door2" parent="Story" instance=ExtResource("10_doorportal3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0, -4.23)
+target_scene_path = "res://scenes/world/chapter2/interiors/FrostgateItemShop.tscn"
+
+[node name="House" parent="Props" instance=ExtResource("12_house")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, 0, -5.6)
+
+[node name="HouseSlate" parent="Props" instance=ExtResource("13_houseslate")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.6, 0, -5.4)
+
+[node name="WatchTower" parent="Props" instance=ExtResource("14_watchtower")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.9, 0, -5.8)
+
+[node name="Well" parent="Props" instance=ExtResource("15_well")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0, 2.4)
+
+[node name="Stall" parent="Props" instance=ExtResource("16_stall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 0, 3.2)
+
+[node name="Tent" parent="Props" instance=ExtResource("17_tent")]
+transform = Transform3D(-0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, -0.9397, -10, 0, 4.8)
+
+[node name="Tent2" parent="Props" instance=ExtResource("17_tent")]
+transform = Transform3D(-0.9397, 0, -0.342, 0, 1, 0, 0.342, 0, -0.9397, -5, 0, 5.2)
+
+[node name="Campfire" parent="Props" instance=ExtResource("18_campfire")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.4, 0, 3.2)
+
+[node name="Handcart" parent="Props" instance=ExtResource("19_handcart")]
+transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, -12.6, 0, 3.4)
+
+[node name="Sack" parent="Props" instance=ExtResource("20_sack")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.8, 0, 5.6)
+
+[node name="Sack2" parent="Props" instance=ExtResource("20_sack")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 0, 4.4)
+
+[node name="LogPile" parent="Props" instance=ExtResource("21_logpile")]
+transform = Transform3D(0.1736, 0, 0.9848, 0, 1, 0, -0.9848, 0, 0.1736, 10, 0, 3.8)
+
+[node name="LogPile2" parent="Props" instance=ExtResource("21_logpile")]
+transform = Transform3D(0.1045, 0, 0.9945, 0, 1, 0, -0.9945, 0, 0.1045, 10.2, 0, 5.2)
+
+[node name="Crate" parent="Props" instance=ExtResource("22_crate")]
+transform = Transform3D(0.9781, 0, 0.2079, 0, 1, 0, -0.2079, 0, 0.9781, 7.6, 0, 3)
+
+[node name="Barrel" parent="Props" instance=ExtResource("23_barrel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.8, 0, 4.1)
+
+[node name="Barrel2" parent="Props" instance=ExtResource("23_barrel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0, -4)
+
+[node name="Crate2" parent="Props" instance=ExtResource("22_crate")]
+transform = Transform3D(0.9848, 0, -0.1736, 0, 1, 0, 0.1736, 0, 0.9848, -2.6, 0, -5)
+
+[node name="Sack3" parent="Props" instance=ExtResource("20_sack")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.4, 0, 5)
+
+[node name="Lamp" parent="Props" instance=ExtResource("24_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.6, 0, -2.2)
+
+[node name="Lamp2" parent="Props" instance=ExtResource("24_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 0, -3)
+
+[node name="Lamp3" parent="Props" instance=ExtResource("24_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 0, -3)
+
+[node name="Lamp4" parent="Props" instance=ExtResource("24_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.6, 0, -2.2)
+
+[node name="Lamp5" parent="Props" instance=ExtResource("24_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.6, 0, 2.2)
+
+[node name="Lamp6" parent="Props" instance=ExtResource("24_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.6, 0, 2.2)
+
+[node name="Pine" parent="Props" instance=ExtResource("25_pine")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 13.4, 0, 6.4)
+
+[node name="Pine2" parent="Props" instance=ExtResource("25_pine")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 2.6, 0, 6.8)
+
+[node name="Pine3" parent="Props" instance=ExtResource("25_pine")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -13.4, 0, 6.6)
+
+[node name="Rock" parent="Props" instance=ExtResource("26_rock")]
+transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, 9, 0, -2.7)
+
+[node name="Rock2" parent="Props" instance=ExtResource("26_rock")]
+transform = Transform3D(0.1736, 0, 0.9848, 0, 1, 0, -0.9848, 0, 0.1736, -0.6, 0, 5.4)
+
+[node name="CentralExit" type="Area3D" parent="Story"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.2, 0, 0)
+collision_layer = 0
+monitorable = false
+script = ExtResource("27_mapexit")
+target_scene_path = "res://scenes/world/chapter2/CentralVillage.tscn"
+spawn_id = "from_frostgate"
+required_flag = "ch2_completed"
+locked_notice_key = "frostgate_central_locked"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/CentralExit"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_11")
+
+[node name="EastExit" type="Area3D" parent="Story"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.4, 0, 0)
+collision_layer = 0
+monitorable = false
+script = ExtResource("27_mapexit")
+target_scene_path = "res://scenes/world/WorldMap.tscn"
+spawn_id = "frostgate"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/EastExit"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_11")
+
+[node name="Boundary" type="Node3D" parent="."]
+
+[node name="South" type="Node3D" parent="Boundary"]
+script = ExtResource("28_townboundary")
+points = PackedVector2Array(14.7, 8.3, -14.7, 8.3)
+piece = ExtResource("29_fence")
+piece_length = 2
+trees = Array[PackedScene]([ExtResource("25_pine")])
+tree_rows = 2
+tree_distance = 6
+tree_spacing = 2.2
+
+[node name="WestRoadNorth" type="Node3D" parent="Boundary"]
+script = ExtResource("28_townboundary")
+points = PackedVector2Array(-24, -3.5, -15.5, -3.5)
+piece = ExtResource("29_fence")
+piece_length = 2
+trees = Array[PackedScene]([ExtResource("25_pine")])
+tree_rows = 2
+tree_distance = 1.8
+tree_spacing = 2.2
+
+[node name="WestRoadSouth" type="Node3D" parent="Boundary"]
+script = ExtResource("28_townboundary")
+points = PackedVector2Array(-15.5, 3.5, -24, 3.5)
+piece = ExtResource("29_fence")
+piece_length = 2
+trees = Array[PackedScene]([ExtResource("25_pine")])
+tree_rows = 2
+tree_distance = 6
+tree_spacing = 2.2
+
+[node name="EastRoadNorth" type="Node3D" parent="Boundary"]
+script = ExtResource("28_townboundary")
+points = PackedVector2Array(15.5, -3.5, 24, -3.5)
+piece = ExtResource("29_fence")
+piece_length = 2
+trees = Array[PackedScene]([ExtResource("25_pine")])
+tree_rows = 2
+tree_distance = 1.8
+tree_spacing = 2.2
+
+[node name="EastRoadSouth" type="Node3D" parent="Boundary"]
+script = ExtResource("28_townboundary")
+points = PackedVector2Array(24, 3.5, 15.5, 3.5)
+piece = ExtResource("29_fence")
+piece_length = 2
+trees = Array[PackedScene]([ExtResource("25_pine")])
+tree_rows = 2
+tree_distance = 6
+tree_spacing = 2.2
+
+[node name="SnowSlide" type="StaticBody3D" parent="Story"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.9, 0, 0)
+script = ExtResource("cb_flagbarrier")
+blocked_by_flag = "ch2_completed"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/SnowSlide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("BoxShape3D_SnowSlide")
+
+[node name="Rock1" parent="Story/SnowSlide" instance=ExtResource("26_rock")]
+transform = Transform3D(1.299, 0, 0.75, 0, 1.5, 0, -0.75, 0, 1.299, 0.2, -0.1, -1.5)
+
+[node name="Rock2" parent="Story/SnowSlide" instance=ExtResource("26_rock")]
+transform = Transform3D(-1.3789, 0, 1.157, 0, 1.8, 0, -1.157, 0, -1.3789, -0.1, -0.15, 0.5)
+
+[node name="Rock3" parent="Story/SnowSlide" instance=ExtResource("26_rock")]
+transform = Transform3D(-0.4446, 0, -1.2216, 0, 1.3, 0, 1.2216, 0, -0.4446, 0.1, -0.1, 2.1)
+
+[node name="LogPile4" parent="Story/SnowSlide" instance=ExtResource("21_logpile")]
+transform = Transform3D(0.2756, 0, 0.9613, 0, 1, 0, -0.9613, 0, 0.2756, 0.9, 0, -0.4)
+
+[node name="Sack5" parent="Story/SnowSlide" instance=ExtResource("20_sack")]
+transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, 1, 0, 1.7)

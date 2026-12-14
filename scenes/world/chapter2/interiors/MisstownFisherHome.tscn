@@ -1,0 +1,52 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/HouseInterior.tscn" id="1_houseinterior"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Bed.tscn" id="2_bed"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/FishingNet.tscn" id="3_fishingnet"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Hearth.tscn" id="4_hearth"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Table.tscn" id="5_table"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Stool.tscn" id="6_stool"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Barrel.tscn" id="7_barrel"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Crate.tscn" id="8_crate"]
+[ext_resource type="PackedScene" path="res://scenes/world/Inspectable.tscn" id="9_inspectable"]
+
+[node name="MisstownFisherHome" instance=ExtResource("1_houseinterior")]
+map_id = "misstown_fisher_home"
+
+[node name="Bed" parent="Props" instance=ExtResource("2_bed")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -3.8, 0, -1.9)
+
+[node name="FishingNet" parent="Props" instance=ExtResource("3_fishingnet")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, -2.8)
+
+[node name="Hearth" parent="Props" instance=ExtResource("4_hearth")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -2.1, 0, -2.6)
+
+[node name="Table" parent="Props" instance=ExtResource("5_table")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 2.6, 0, 0.4)
+
+[node name="Stool" parent="Props" instance=ExtResource("6_stool")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.5, 0, 0.4)
+
+[node name="Stool2" parent="Props" instance=ExtResource("6_stool")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3.7, 0, 0.4)
+
+[node name="Barrel" parent="Props" instance=ExtResource("7_barrel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 2, 0, -2.6)
+
+[node name="Crate" parent="Props" instance=ExtResource("8_crate")]
+transform = Transform3D(0.9848, 0, 0.1736, 0, 1, 0, -0.1736, 0, 0.9848, -4, 0, 1.4)
+
+[node name="Inspect" parent="." instance=ExtResource("9_inspectable")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 2.6, 0, 1.15)
+dialogue_id = "inspect_ch2_misstown_three_bowls"
+
+[node name="ResidentSpawn" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1.2, 0, -0.9)
+
+[node name="LootChest" parent="."]
+chest_id = "misstown_fisher_home"
+
+[node name="ExitDoor" parent="."]
+target_scene_path = "res://scenes/world/chapter2/MisstownPort.tscn"
+spawn_id = "from_fisher_home"

@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/HouseInterior.tscn" id="1_houseinterior"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Hearth.tscn" id="2_hearth"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Bed.tscn" id="3_bed"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Table.tscn" id="4_table"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Stool.tscn" id="5_stool"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Shelf.tscn" id="6_shelf"]
+[ext_resource type="PackedScene" path="res://scenes/world/Inspectable.tscn" id="7_inspectable"]
+
+[node name="VaelenRiderHome" instance=ExtResource("1_houseinterior")]
+map_id = "vaelen_rider_home"
+
+[node name="Hearth" parent="Props" instance=ExtResource("2_hearth")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -2.1, 0, -2.6)
+
+[node name="Bed" parent="Props" instance=ExtResource("3_bed")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -3.8, 0, -1.9)
+
+[node name="Bed2" parent="Props" instance=ExtResource("3_bed")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3.8, 0, 0.7)
+
+[node name="Table" parent="Props" instance=ExtResource("4_table")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -2.9, 0, 1.2)
+
+[node name="Stool" parent="Props" instance=ExtResource("5_stool")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1.8, 0, 1.2)
+
+[node name="Shelf" parent="Props" instance=ExtResource("6_shelf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.4, 0, -2.7)
+
+[node name="Inspect" parent="." instance=ExtResource("7_inspectable")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.4, 0, -2)
+dialogue_id = "inspect_ch2_vaelen_saddle"
+
+[node name="ResidentSpawn" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -0.9, 0, -1)
+
+[node name="LootChest" parent="."]
+chest_id = "vaelen_rider_home"
+
+[node name="ExitDoor" parent="."]
+target_scene_path = "res://scenes/world/chapter2/VaelenPlains.tscn"
+spawn_id = "from_rider_home"
