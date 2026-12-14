@@ -1039,10 +1039,10 @@ func is_condition_met(condition: Dictionary) -> bool:
 
 
 ## Menjalankan `actions` dari sebuah node atau pilihan dialog (yang tanpa `actions` diabaikan).
-func apply_dialogue_actions(node: Dictionary) -> void:
-	if not node.has("actions"):
+func apply_dialogue_actions(node: Dictionary, key: String = "actions") -> void:
+	if not node.has(key):
 		return
-	for action: Variant in DataManager.read_array(node, "actions"):
+	for action: Variant in DataManager.read_array(node, key):
 		if action is Dictionary:
 			_apply_action(action)
 		else:

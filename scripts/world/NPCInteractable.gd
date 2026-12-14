@@ -54,6 +54,16 @@ func interact(player_position: Vector3) -> void:
 		EventBus.dialogue_requested.emit(dialogue_id)
 
 
+## Menoleh sementara, mis. selama dialog cerita.
+func look(new_facing: CharacterSprite3D.Facing) -> void:
+	_sprite.show_idle(new_facing)
+
+
+func restore_facing() -> void:
+	if not npc_id.is_empty():
+		_sprite.show_idle(facing)
+
+
 func set_highlighted(is_highlighted: bool) -> void:
 	_bubble.set_active(is_highlighted and not npc_id.is_empty())
 

@@ -1,62 +1,73 @@
 [gd_scene format=3]
 
-[ext_resource type="Material" path="res://assets/textures/mat_planks.tres" id="1_mat_planks"]
-[ext_resource type="Material" path="res://assets/textures/mat_wood.tres" id="2_mat_wood"]
+[ext_resource type="Texture2D" path="res://assets/textures/tex_planks.png" id="planks"]
+[ext_resource type="Texture2D" path="res://assets/textures/tex_planks_n.png" id="planks_n"]
+[ext_resource type="Texture2D" path="res://assets/textures/tex_wood.png" id="wood"]
+[ext_resource type="Texture2D" path="res://assets/textures/tex_wood_n.png" id="wood_n"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/rowboat_hull.res" id="mesh_hull"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/rowboat_inside.res" id="mesh_inside"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/rowboat_trim.res" id="mesh_trim"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/rowboat_accent.res" id="mesh_accent"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/rowboat_oar.res" id="mesh_oar"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_1"]
-material = ExtResource("1_mat_planks")
-size = Vector3(2.2, 0.1, 0.8)
+[sub_resource type="StandardMaterial3D" id="hull"]
+albedo_color = Color(0.66, 0.46, 0.33, 1)
+albedo_texture = ExtResource("planks")
+roughness = 0.95
+normal_enabled = true
+normal_texture = ExtResource("planks_n")
+texture_filter = 2
 
-[sub_resource type="BoxMesh" id="BoxMesh_2"]
-material = ExtResource("2_mat_wood")
-size = Vector3(2.4, 0.36, 0.09)
+[sub_resource type="StandardMaterial3D" id="inside"]
+albedo_color = Color(0.98, 0.8, 0.6, 1)
+albedo_texture = ExtResource("planks")
+roughness = 0.95
+normal_enabled = true
+normal_texture = ExtResource("planks_n")
+texture_filter = 2
 
-[sub_resource type="BoxMesh" id="BoxMesh_3"]
-material = ExtResource("2_mat_wood")
-size = Vector3(0.1, 0.46, 0.84)
+[sub_resource type="StandardMaterial3D" id="trim"]
+albedo_color = Color(0.72, 0.5, 0.34, 1)
+albedo_texture = ExtResource("wood")
+roughness = 0.95
+normal_enabled = true
+normal_texture = ExtResource("wood_n")
+texture_filter = 2
 
-[sub_resource type="BoxMesh" id="BoxMesh_4"]
-material = ExtResource("2_mat_wood")
-size = Vector3(0.1, 0.4, 0.84)
+[sub_resource type="StandardMaterial3D" id="accent"]
+albedo_color = Color(0.5, 0.33, 0.22, 1)
+albedo_texture = ExtResource("wood")
+roughness = 0.95
+normal_enabled = true
+normal_texture = ExtResource("wood_n")
+texture_filter = 2
 
-[sub_resource type="BoxMesh" id="BoxMesh_5"]
-material = ExtResource("1_mat_planks")
-size = Vector3(0.24, 0.06, 0.8)
-
-[sub_resource type="BoxMesh" id="BoxMesh_6"]
-material = ExtResource("2_mat_wood")
-size = Vector3(1.9, 0.05, 0.07)
+[sub_resource type="StandardMaterial3D" id="oar"]
+albedo_color = Color(1.25, 1.1, 0.85, 1)
+albedo_texture = ExtResource("wood")
+roughness = 0.95
+normal_enabled = true
+normal_texture = ExtResource("wood_n")
+texture_filter = 2
 
 [node name="Rowboat" type="StaticBody3D"]
 
-[node name="Bottom" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
-mesh = SubResource("BoxMesh_1")
+[node name="Hull" type="MeshInstance3D" parent="."]
+material_override = SubResource("hull")
+mesh = ExtResource("mesh_hull")
 
-[node name="SideF" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.9703, -0.2419, 0, 0.2419, 0.9703, 0, 0.24, 0.43)
-mesh = SubResource("BoxMesh_2")
+[node name="Inside" type="MeshInstance3D" parent="."]
+material_override = SubResource("inside")
+mesh = ExtResource("mesh_inside")
 
-[node name="SideB" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.9703, 0.2419, 0, -0.2419, 0.9703, 0, 0.24, -0.43)
-mesh = SubResource("BoxMesh_2")
+[node name="Trim" type="MeshInstance3D" parent="."]
+material_override = SubResource("trim")
+mesh = ExtResource("mesh_trim")
 
-[node name="Bow" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.9613, 0.2756, 0, -0.2756, 0.9613, 0, 0, 0, 1, 1.22, 0.28, 0)
-mesh = SubResource("BoxMesh_3")
-
-[node name="Stern" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.9781, -0.2079, 0, 0.2079, 0.9781, 0, 0, 0, 1, -1.22, 0.26, 0)
-mesh = SubResource("BoxMesh_4")
-
-[node name="Seat" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.3, 0)
-mesh = SubResource("BoxMesh_5")
-
-[node name="Seat2" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 0.3, 0)
-mesh = SubResource("BoxMesh_5")
+[node name="Accent" type="MeshInstance3D" parent="."]
+material_override = SubResource("accent")
+mesh = ExtResource("mesh_accent")
 
 [node name="Oar" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.9877, 0, 0.1564, 0, 1, 0, -0.1564, 0, 0.9877, 0.1, 0.4, 0.2)
-mesh = SubResource("BoxMesh_6")
+material_override = SubResource("oar")
+mesh = ExtResource("mesh_oar")

@@ -47,6 +47,8 @@
 [ext_resource type="Script" path="res://scripts/world/StoryTrigger.gd" id="45_storytrigger"]
 [ext_resource type="Script" path="res://scripts/world/MapExit.gd" id="46_mapexit"]
 [ext_resource type="PackedScene" path="res://scenes/world/DialogueActor.tscn" id="47_dialogueactor"]
+[ext_resource type="Script" path="res://scripts/world/ActorEntranceCutscene.gd" id="actorentrance"]
+[ext_resource type="Script" path="res://scripts/world/DialogueFacing.gd" id="dialoguefacing"]
 [ext_resource type="PackedScene" path="res://scenes/world/NPC.tscn" id="48_npc"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Handcart.tscn" id="49_handcart"]
 
@@ -875,11 +877,21 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("BoxShape3D_44")
 
 [node name="LyraArrival" parent="Actors" instance=ExtResource("47_dialogueactor")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.2, 0, 8.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, 0, 9)
 npc_id = "char_ch2_lyra"
 dialogue_id = "ch2_ev01_misstown_arrival"
-enter_node_id = "lyra_voice"
-enter_offset = Vector3(-4, 0, -2.5)
+enter_offset = Vector3(12.5, 0, 0)
+move_speed = 9.0
+facing = 6
+
+[node name="DialogueFacing" type="Node" parent="Story" node_paths=PackedStringArray("player")]
+script = ExtResource("dialoguefacing")
+player = NodePath("../../Player")
+
+[node name="LyraRushIn" type="Node3D" parent="Story" node_paths=PackedStringArray("actor")]
+script = ExtResource("actorentrance")
+cutscene_id = "lyra_rush_in"
+actor = NodePath("../../Actors/LyraArrival")
 
 [node name="CorvinAmbush" parent="Actors" instance=ExtResource("47_dialogueactor")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 0, 0.2)

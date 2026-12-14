@@ -17,10 +17,12 @@ const SETTLE_FRAMES: int = 10
 ## `false` bila pemain kembali dari pertarungan atau memuat simpanan di dalam area ini,
 ## agar pemain yang kalah tidak langsung bertarung lagi sebelum keluar dan masuk kembali.
 var _is_armed: bool = true
+var _loaded_at_frame: int = 0
 
 
 func _ready() -> void:
 	_is_armed = not SceneFlow.is_restoring_position
+	_loaded_at_frame = Engine.get_physics_frames()
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
 	if triggers_on_map_entered and _is_armed:
@@ -54,8 +56,15 @@ func _trigger() -> void:
 
 
 func _on_body_entered(body: Node3D) -> void:
-	if _is_armed and body is PlayerController3D:
-		_trigger()
+	if not _is_armed or not body is PlayerController3D:
+		return
+	# Saat map baru dimuat, pemain sesaat tercatat di titik nol map sebelum dipindah ke pintu
+	# masuknya. Pastikan ia memang masih di sini.
+	while Engine.get_physics_frames() - _loaded_at_frame < SETTLE_FRAMES:
+		await get_tree().physics_frame
+		if not is_inside_tree() or not overlaps_body(body):
+			return
+	_trigger()
 
 
 func _on_body_exited(body: Node3D) -> void:

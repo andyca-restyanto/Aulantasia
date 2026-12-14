@@ -8,6 +8,9 @@ extends CanvasLayer
 ## `change_scene`, `trigger_chapter_end`) baru berjalan setelah dialog ditutup, lewat SceneFlow.
 ## Aksi dengan `pause_dialogue: true` menyembunyikan kotak ini sampai scene memancarkan
 ## `EventBus.cutscene_action_completed`; selama itu pemain tetap dikunci.
+##
+## `enter_actions` sebuah node dijalankan saat barisnya mulai tampil. Di sini `pause_dialogue: true`
+## tidak menyembunyikan kotaknya; barisnya hanya belum bisa dilewati sampai adegannya selesai.
 
 const ACTIVE_TINT: Color = Color.WHITE
 const INACTIVE_TINT: Color = Color(0.45, 0.45, 0.55)
@@ -23,6 +26,8 @@ var _node: Dictionary = {}
 var _is_typing: bool = false
 ## `type` aksi `pause_dialogue` yang adegannya belum selesai.
 var _pending_actions: Array[String] = []
+## Sama, untuk `enter_actions` node yang sedang tampil.
+var _pending_enter_actions: Array[String] = []
 ## Node yang ditampilkan setelah `_pending_actions` habis.
 var _resume_node_id: String = ""
 var _text_tween: Tween
@@ -64,9 +69,9 @@ func is_active() -> bool:
 	return not _dialogue_id.is_empty()
 
 
-## `true` selama dialog disembunyikan menunggu adegan sebuah aksi selesai.
+## `true` selama dialog menunggu adegan sebuah aksi selesai.
 func is_paused() -> bool:
-	return not _pending_actions.is_empty()
+	return not (_pending_actions.is_empty() and _pending_enter_actions.is_empty())
 
 
 ## Memulai dialog dari node pertamanya. Mengembalikan `false` jika tidak bisa dimulai.
@@ -116,8 +121,10 @@ func _show_node(node: Dictionary) -> void:
 		speaker_name = DataManager.read_optional_string(speaker, "name")
 	_name_label.text = speaker_name
 	_update_portraits(node, speaker)
+	_pending_enter_actions = _get_pausing_actions(node, "enter_actions")
 	_start_typing(DataManager.read_string(node, "text", ""))
 	EventBus.dialogue_node_shown.emit(_dialogue_id, DataManager.read_string(node, "node_id", ""))
+	GameState.apply_dialogue_actions(node, "enter_actions")
 
 
 ## Menjalankan aksi pilihan (bila ada) dan node saat ini, lalu pindah ke `next_node_id`
@@ -135,10 +142,10 @@ func _leave_node(next_node_id: String, choice: Dictionary = {}) -> void:
 		_go_to_node(next_node_id)
 
 
-func _get_pausing_actions(source: Dictionary) -> Array[String]:
+func _get_pausing_actions(source: Dictionary, key: String = "actions") -> Array[String]:
 	var types: Array[String] = []
-	if source.has("actions"):
-		for action: Variant in DataManager.read_array(source, "actions"):
+	if source.has(key):
+		for action: Variant in DataManager.read_array(source, key):
 			if (
 					action is Dictionary and (action as Dictionary).has("pause_dialogue")
 					and DataManager.read_bool(action, "pause_dialogue", false)):
@@ -163,6 +170,7 @@ func _finish_dialogue() -> void:
 	_dialogue_id = ""
 	_node = {}
 	_pending_actions.clear()
+	_pending_enter_actions.clear()
 	_clear_choices()
 	hide()
 	EventBus.dialogue_finished.emit(finished_id)
@@ -189,6 +197,8 @@ func _finish_typing() -> void:
 		_text_tween.kill()
 	_is_typing = false
 	_text_label.visible_ratio = 1.0
+	if is_paused():
+		return
 	if _has_choices():
 		_show_choices()
 	else:
@@ -266,6 +276,12 @@ func _load_portrait(speaker: Dictionary, emotion: String) -> Texture2D:
 
 
 func _on_event_bus_cutscene_action_completed(action_type: String) -> void:
+	if _pending_enter_actions.has(action_type):
+		_pending_enter_actions.erase(action_type)
+		# Teksnya sudah selesai lebih dulu: baru sekarang tanda lanjut atau pilihannya muncul.
+		if not is_paused() and not _is_typing:
+			_finish_typing()
+		return
 	if not _pending_actions.has(action_type):
 		return
 	_pending_actions.erase(action_type)

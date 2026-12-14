@@ -74,6 +74,15 @@ func enter() -> void:
 	_move_to(_stage_position, move_speed * miniature_scale)
 
 
+## Menoleh ke `new_facing`; selama bergerak baru tampak setelah berhenti.
+func look(new_facing: CharacterSprite3D.Facing) -> void:
+	if facing == new_facing:
+		return
+	facing = new_facing
+	if not is_moving():
+		_sprite.show_idle(facing)
+
+
 func is_moving() -> bool:
 	return is_processing()
 
