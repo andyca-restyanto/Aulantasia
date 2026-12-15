@@ -12,6 +12,9 @@ const LABEL_FADE_SECONDS: float = 0.25
 const RETURN_DISTANCE: float = 1.5
 
 @export var location_id: String = ""
+## Titik kembali tetap dari titik masuk ini, mis. tepat di depan gerbang. Panjangnya minimal
+## `RETURN_DISTANCE`. Nol = di arah datangnya pemain.
+@export var return_offset: Vector3 = Vector3.ZERO
 
 var _label_tween: Tween
 
@@ -44,8 +47,10 @@ func _get_destination() -> Dictionary:
 	return {}
 
 
-## Titik kembali: di arah datangnya pemain, sedikit di luar titik masuk.
+## Titik kembali: `return_offset`, atau di arah datangnya pemain, sedikit di luar titik masuk.
 func _get_return_position(player_position: Vector3) -> Vector3:
+	if not return_offset.is_zero_approx():
+		return global_position + return_offset
 	var direction: Vector3 = player_position - global_position
 	direction.y = 0.0
 	if direction.is_zero_approx():
