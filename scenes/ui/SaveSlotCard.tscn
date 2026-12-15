@@ -1,0 +1,69 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/SaveSlotCard.gd" id="1_card"]
+[ext_resource type="Theme" path="res://scenes/ui/GameTheme.tres" id="2_theme"]
+
+[node name="SaveSlotCard" type="Button"]
+custom_minimum_size = Vector2(1120, 130)
+theme = ExtResource("2_theme")
+theme_type_variation = &"CompactButton"
+script = ExtResource("1_card")
+
+[node name="Content" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 28.0
+offset_top = 12.0
+offset_right = -28.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 32
+
+[node name="SlotLabel" type="Label" parent="Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.83, 0.5, 1)
+theme_override_font_sizes/font_size = 36
+
+[node name="Info" type="VBoxContainer" parent="Content"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="PlaceLabel" type="Label" parent="Content/Info"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text_overrun_behavior = 3
+
+[node name="ProgressLabel" type="Label" parent="Content/Info"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.85, 1, 1)
+theme_override_font_sizes/font_size = 22
+
+[node name="Time" type="VBoxContainer" parent="Content"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="SavedAtLabel" type="Label" parent="Content/Time"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 2
+
+[node name="LatestLabel" type="Label" parent="Content/Time"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.83, 0.5, 1)
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 2

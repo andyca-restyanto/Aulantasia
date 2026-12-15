@@ -171,6 +171,7 @@ func _load_battle_sheet() -> bool:
 		path, Vector2i(frame_size, frame_size), _grid.x, _grid.y, Color.MAGENTA)
 	hframes = _grid.x
 	vframes = _grid.y
+	_apply_lit_material(path)
 	_proportion = _read_proportion(frames)
 	_apply_size(frame_size)
 	return true
@@ -195,7 +196,7 @@ func _face(facing: Facing) -> void:
 			direction = -1
 		Facing.RIGHT, Facing.UP_RIGHT, Facing.DOWN_RIGHT:
 			direction = 1
-	flip_h = direction != _drawn_direction
+	_set_mirrored(direction != _drawn_direction)
 
 
 func _play_frames(frames: Array[int], seconds: float) -> void:

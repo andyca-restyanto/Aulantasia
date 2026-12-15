@@ -10,6 +10,8 @@ signal arrived
 
 ## Di atas kecepatan ini pemeran memakai animasi lari.
 const RUN_SPEED: float = 4.0
+## Kecepatan terendah saat mengerem, dibanding kecepatan penuhnya.
+const MIN_BRAKE_RATIO: float = 0.35
 const FALL_SECONDS: float = 0.28
 const LIE_SECONDS: float = 0.5
 const FADE_SECONDS: float = 0.35
@@ -27,6 +29,8 @@ const KNOCKBACK: float = 0.45
 ## Titik tujuan pergi, relatif terhadap posisi node ini. Nol = langsung hilang.
 @export var exit_offset: Vector3 = Vector3.ZERO
 @export_range(0.1, 20.0, 0.1) var move_speed: float = 3.5
+## Mulai melambat pada jarak ini sebelum tujuan, dan berganti ke langkah jalan. 0 = berhenti seketika.
+@export_range(0.0, 3.0, 0.05, "suffix:m") var brake_distance: float = 0.0
 ## Arah hadap setelah sampai.
 @export var facing: CharacterSprite3D.Facing = CharacterSprite3D.Facing.DOWN
 ## Skala tampilan dan kecepatan; di bawah 1 untuk World Map.
@@ -52,7 +56,10 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	var direction: Vector3 = _destination - position
-	position = position.move_toward(_destination, _speed * delta)
+	var speed: float = _speed
+	if brake_distance > 0.0:
+		speed *= clampf(direction.length() / brake_distance, MIN_BRAKE_RATIO, 1.0)
+	position = position.move_toward(_destination, speed * delta)
 	if position.is_equal_approx(_destination):
 		_stop()
 		return
@@ -62,7 +69,7 @@ func _process(delta: float) -> void:
 		_sprite.show_idle(facing)
 	else:
 		_sprite.advance_walk(
-			CharacterSprite3D.get_facing(ground_direction), delta, _speed > RUN_SPEED)
+			CharacterSprite3D.get_facing(ground_direction), delta, speed > RUN_SPEED)
 
 
 ## Tampil dan masuk dari `enter_offset` ke posisinya.
@@ -97,6 +104,11 @@ func look(new_facing: CharacterSprite3D.Facing) -> void:
 		_sprite.show_idle(facing)
 
 
+## Sprite-nya, untuk adegan yang menganimasikan badannya sendiri.
+func get_sprite() -> CharacterSprite3D:
+	return _sprite
+
+
 func is_moving() -> bool:
 	return is_processing()
 
@@ -113,6 +125,7 @@ func collapse(direction: float) -> void:
 	set_process(false)
 	_sprite.show_idle(facing)
 	# Billboard mengabaikan rotasi, sedangkan kamera field tidak pernah berputar.
+	_sprite.use_plain_material()
 	_sprite.billboard = BaseMaterial3D.BILLBOARD_DISABLED
 	var tween: Tween = create_tween().set_parallel().set_trans(Tween.TRANS_QUAD)
 	tween.tween_property(_sprite, "rotation:z", -direction * PI * 0.5, FALL_SECONDS)

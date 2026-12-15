@@ -53,6 +53,9 @@
 [ext_resource type="Script" path="res://scripts/world/TownBoundary.gd" id="tb_townboundary"]
 [ext_resource type="Script" path="res://scripts/world/DoorEntranceCutscene.gd" id="doorentrance"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Handcart.tscn" id="tb_handcart"]
+[ext_resource type="MultiMesh" path="res://assets/meshes/vaelen_ground_grass.res" id="gd_grass"]
+[ext_resource type="MultiMesh" path="res://assets/meshes/vaelen_ground_stones.res" id="gd_stones"]
+[ext_resource type="MultiMesh" path="res://assets/meshes/vaelen_ground_mounds.res" id="gd_mounds"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1"]
 size = Vector3(110, 1, 110)
@@ -131,15 +134,15 @@ map_id = "vaelen_plains"
 script = ExtResource("2_hd2dworldenvironment")
 background_color = Color(0.6118, 0.7686, 0.8706, 1)
 ambient_color = Color(0.7608, 0.8118, 0.8863, 1)
-ambient_energy = 0.52
+ambient_energy = 0.42
 fog_color = Color(0.8275, 0.8745, 0.902, 1)
 fog_density = 0.006
 glow_intensity = 0.6
 
 [node name="Sun" type="DirectionalLight3D" parent="."]
-transform = Transform3D(0.8192, 0.4394, -0.3687, 0, 0.6428, 0.766, 0.5736, -0.6275, 0.5265, 0, 12, 0)
+transform = Transform3D(0.6428, 0.5693, -0.5126, 0, 0.6691, 0.7431, 0.766, -0.4777, 0.4301, 0, 12, 0)
 light_color = Color(1, 0.9137, 0.7216, 1)
-light_energy = 1.5
+light_energy = 1.6
 shadow_enabled = true
 shadow_blur = 1.5
 directional_shadow_mode = 2
@@ -874,6 +877,16 @@ fog_density = 0.03
 [node name="Tufts" type="MultiMeshInstance3D" parent="Ground"]
 cast_shadow = 0
 multimesh = ExtResource("42_grass")
+
+[node name="EdgeGrass" type="MultiMeshInstance3D" parent="Ground"]
+cast_shadow = 0
+multimesh = ExtResource("gd_grass")
+
+[node name="EdgeStones" type="MultiMeshInstance3D" parent="Ground"]
+multimesh = ExtResource("gd_stones")
+
+[node name="EdgeMounds" type="MultiMeshInstance3D" parent="Ground"]
+multimesh = ExtResource("gd_mounds")
 
 [node name="Wheat" type="MultiMeshInstance3D" parent="Ground"]
 cast_shadow = 0

@@ -1,16 +1,20 @@
 class_name InnUI
 extends CanvasLayer
-## Layar penginapan: konfirmasi menginap, transisi tidur, dan konfirmasi simpan.
+## Layar penginapan: konfirmasi menginap, transisi tidur, dan memilih slot simpan (SaveLoadMenu).
 ##
 ## Simpan diminta lewat `EventBus.save_requested`, baik dari GuestLedger, setelah menginap,
-## maupun dari titik simpan di dungeon. Permainan dijeda selama layar ini terbuka.
+## dari titik simpan di dungeon, maupun dari PartyMenu. Map yang memuat layar ini = titik simpan.
+## Permainan dijeda selama layar ini terbuka.
 ## Teks dari `inn` di `menu_text.json`.
 
 signal _answered(is_confirmed: bool)
 
+## Dipakai PartyMenu untuk mengetahui apakah pemain sedang berada di titik simpan.
+const GROUP: StringName = &"save_points"
+
 @export var fade_seconds: float = 0.8
 @export var sleep_seconds: float = 1.6
-## Kunci judul layar simpan di `inn` pada `menu_text.json`.
+## Kunci judul daftar slot simpan di `inn` pada `menu_text.json`.
 @export var save_title_key: String = "ledger"
 
 @onready var _panel: Control = %Panel
@@ -21,10 +25,12 @@ signal _answered(is_confirmed: bool)
 @onready var _cancel_button: Button = %CancelButton
 @onready var _sleep_overlay: Control = %SleepOverlay
 @onready var _sleep_label: Label = %SleepLabel
+@onready var _save_menu: SaveLoadMenu = %SaveLoadMenu
 
 
 func _ready() -> void:
 	hide()
+	add_to_group(GROUP)
 	_sleep_overlay.hide()
 	_sleep_label.text = _get_text("sleeping")
 	_confirm_button.pressed.connect(_answered.emit.bind(true))
@@ -112,9 +118,12 @@ func _on_event_bus_save_requested() -> void:
 	if get_tree().paused:
 		return
 	_title_label.text = _get_text(save_title_key)
-	_message_label.text = _get_text("ask_overwrite" if GameState.has_save() else "ask_save")
 	_potch_label.hide()
-	if not await _ask("save", "skip"):
+	_open(_save_menu)
+	var slot_id: int = await _save_menu.choose_slot(SaveLoadMenu.Mode.SAVE, _title_label.text)
+	_close()
+	if slot_id == GameState.NO_SAVE_SLOT:
 		return
-	_message_label.text = _get_text("saved" if GameState.save_game() else "save_failed")
+	_message_label.text = _get_text(
+		"saved" if GameState.save_game(slot_id) else "save_failed").format({"number": slot_id})
 	await _ask("", "close")

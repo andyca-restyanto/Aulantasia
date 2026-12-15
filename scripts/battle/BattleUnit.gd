@@ -518,6 +518,7 @@ func _get_resonance_color() -> Color:
 func _play_defeat() -> void:
 	_stagger_label.hide()
 	# Alpha cut hanya mengenal tampak atau hilang, jadi dimatikan agar bisa memudar.
+	_sprite.use_plain_material()
 	_sprite.alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED
 	_tint_tween = _restart_tween(_tint_tween)
 	_tint_tween.tween_interval(HURT_SECONDS * 0.5)

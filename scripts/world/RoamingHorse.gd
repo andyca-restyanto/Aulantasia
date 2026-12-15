@@ -56,6 +56,7 @@ var _time_left: float = 0.0
 var _state_time: float = 0.0
 var _walked: float = 0.0
 var _is_in_dialogue: bool = false
+var _material: ShaderMaterial
 
 @onready var _sprite: Sprite3D = %Sprite
 @onready var _shape: CollisionShape3D = %CollisionShape
@@ -64,6 +65,8 @@ var _is_in_dialogue: bool = false
 
 func _ready() -> void:
 	_home = global_position
+	_material = CharacterSprite3D.create_lit_material(_sprite.texture)
+	_sprite.material_override = _material
 	add_to_group(GROUP)
 	EventBus.dialogue_started.connect(_on_event_bus_dialogue_started)
 	EventBus.dialogue_finished.connect(_on_event_bus_dialogue_finished)
@@ -209,6 +212,7 @@ func _update_frame() -> void:
 		State.WALK:
 			column = FRAME_WALK + int(_walked / STRIDE_LENGTH * WALK_FRAMES) % WALK_FRAMES
 	_sprite.flip_h = MIRRORED_OCTANTS.has(_octant)
+	_material.set_shader_parameter("is_mirrored", _sprite.flip_h)
 	_sprite.frame_coords = Vector2i(column, OCTANT_ROWS[_octant])
 
 

@@ -6,8 +6,8 @@ extends CanvasLayer
 ## Dibuka dengan aksi input `open_menu` di field; permainan dijeda selama menu terbuka.
 ## Guest punya bagian sendiri: tidak bisa dipindahkan dan perlengkapannya hanya bisa dilihat.
 ## Cara pakai: pilih satu anggota, lalu pilih tujuannya. Formasi disimpan di GameState.
-## Pemain tidak bisa menyimpan atau memuat di sini: menyimpan di penginapan (InnUI), memuat di
-## TitleScreen lewat tombol Return to Title.
+## Tombol Save Game hanya tampil di titik simpan (map yang memuat InnUI) dan membuka daftar slot.
+## Memuat tidak bisa di sini, hanya di TitleScreen lewat tombol Return to Title.
 ## Semua teks berasal dari `data/json/menu_text.json`.
 
 const CARD_SCENE: PackedScene = preload("res://scenes/ui/PartyMemberCard.tscn")
@@ -30,6 +30,7 @@ var _is_in_dialogue: bool = false
 @onready var _potch_label: Label = %PotchLabel
 @onready var _inventory_button: Button = %InventoryButton
 @onready var _inventory: InventoryUI = %InventoryUI
+@onready var _save_button: Button = %SaveButton
 @onready var _settings_button: Button = %SettingsButton
 @onready var _control_settings: ControlSettingsUI = %ControlSettingsUI
 @onready var _title_button: Button = %ReturnToTitleButton
@@ -57,6 +58,7 @@ func _ready() -> void:
 	hide()
 	_title_label.text = _get_text("title")
 	_inventory_button.text = _get_text("open_inventory")
+	_save_button.text = _get_text("save_game")
 	_settings_button.text = _get_text("settings")
 	_title_button.text = _get_text("return_to_title")
 	_close_button.text = _get_text("close")
@@ -74,6 +76,7 @@ func _ready() -> void:
 
 	_inventory_button.pressed.connect(_on_inventory_button_pressed)
 	_inventory.closed.connect(_on_inventory_closed)
+	_save_button.pressed.connect(_on_save_button_pressed)
 	_settings_button.pressed.connect(_on_settings_button_pressed)
 	_title_button.pressed.connect(_on_title_button_pressed)
 	_control_settings.closed.connect(_on_control_settings_closed)
@@ -116,6 +119,7 @@ func open() -> bool:
 	get_tree().paused = true
 	_select(null)
 	_refresh()
+	_save_button.visible = get_tree().get_first_node_in_group(InnUI.GROUP) != null
 	_potch_label.text = _get_text("potch").format({"amount": GameState.potch})
 	show()
 	_slot_cards[0].grab_focus()
@@ -317,6 +321,12 @@ func _on_gear_button_pressed() -> void:
 func _on_gear_panel_closed() -> void:
 	_page.show()
 	_gear_card.grab_focus()
+
+
+## InnUI menolak selama permainan dijeda, jadi menu ini ditutup dulu.
+func _on_save_button_pressed() -> void:
+	close()
+	EventBus.save_requested.emit()
 
 
 func _on_settings_button_pressed() -> void:

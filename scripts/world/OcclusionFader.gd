@@ -4,8 +4,12 @@ extends Node
 ##
 ## Memeriksa isi node `Props` di peta. Tiap bagian benda diuji dengan kotak batasnya sendiri, jadi
 ## atap miring pun terdeteksi tepat. Bayangan bendanya tetap ada.
+##
+## `GeometryInstance3D.transparency` hanya berlaku di Forward+. Di renderer Compatibility (Web)
+## materialnya diganti sementara dengan salinan yang tembus pandang (`AlphaMesh`).
 
 const PROPS_NODE: NodePath = ^"Props"
+const COMPATIBILITY_METHOD: String = "gl_compatibility"
 ## Titik pada badan pemain (unit dari tanah) yang diperiksa: kaki, dada, dan kepala.
 const BODY_HEIGHTS: Array[float] = [0.15, 0.5, 0.85]
 ## Banyaknya titik yang harus tertutup agar bendanya memudar.
@@ -57,6 +61,8 @@ class FadingProp:
 	var bounds: AABB = AABB()
 	var transparency: float = 0.0
 	var _meshes: Array[MeshInstance3D] = []
+	## Hanya terisi di renderer Compatibility, dibuat saat bendanya pertama kali memudar.
+	var _alpha_meshes: Array[AlphaMesh] = []
 	## Mesh yang dihitung sebagai penghalang; hiasan tanpa bayangan (tepi daun, sinar) tidak termasuk.
 	var _solids: Array[MeshInstance3D] = []
 
@@ -77,8 +83,15 @@ class FadingProp:
 
 	func set_transparency(value: float) -> void:
 		transparency = value
-		for mesh: MeshInstance3D in _meshes:
-			mesh.transparency = value
+		if RenderingServer.get_current_rendering_method() != COMPATIBILITY_METHOD:
+			for mesh: MeshInstance3D in _meshes:
+				mesh.transparency = value
+			return
+		if _alpha_meshes.is_empty():
+			for mesh: MeshInstance3D in _meshes:
+				_alpha_meshes.append(AlphaMesh.new(mesh))
+		for alpha_mesh: AlphaMesh in _alpha_meshes:
+			alpha_mesh.set_transparency(value)
 
 	func _collect(node: Node) -> void:
 		var mesh: MeshInstance3D = node as MeshInstance3D
@@ -88,3 +101,76 @@ class FadingProp:
 				_solids.append(mesh)
 		for child: Node in node.get_children():
 			_collect(child)
+
+
+## Memudarkan satu mesh lewat salinan materialnya. Material asli dipasang lagi begitu bendanya
+## kembali padat, jadi material bersama tidak pernah berubah.
+class AlphaMesh:
+	## Material dengan shader sendiri tidak bisa dipudarkan, jadi mesh-nya hilang di titik ini.
+	const HIDE_POINT: float = 0.5
+
+	var _mesh: MeshInstance3D
+	## Benda tembus pandang tidak berbayangan di Compatibility; kembaran ini yang menjatuhkannya.
+	var _shadow: MeshInstance3D
+	var _is_faded: bool = false
+	var _can_fade: bool = true
+	var _base_layers: int = 0
+	var _base_override: Material
+	var _base_surfaces: Array[Material] = []
+	var _faded_surfaces: Array[BaseMaterial3D] = []
+	var _base_alphas: Array[float] = []
+
+	func _init(mesh: MeshInstance3D) -> void:
+		_mesh = mesh
+		_base_layers = mesh.layers
+		for surface: int in mesh.mesh.get_surface_count():
+			var base: BaseMaterial3D = mesh.get_active_material(surface) as BaseMaterial3D
+			if base == null:
+				_can_fade = false
+				return
+			var faded: BaseMaterial3D = base.duplicate()
+			faded.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+			_faded_surfaces.append(faded)
+			_base_alphas.append(base.albedo_color.a)
+
+	func set_transparency(value: float) -> void:
+		if not is_instance_valid(_mesh):
+			return
+		if not _can_fade:
+			_mesh.layers = _base_layers if value < HIDE_POINT else 0
+			return
+		var is_faded: bool = value > 0.0
+		if is_faded != _is_faded:
+			_is_faded = is_faded
+			if is_faded:
+				_swap_in()
+			else:
+				_restore()
+		for surface: int in _faded_surfaces.size():
+			_faded_surfaces[surface].albedo_color.a = _base_alphas[surface] * (1.0 - value)
+
+	func _swap_in() -> void:
+		_add_shadow()
+		_base_override = _mesh.material_override
+		_mesh.material_override = null
+		_base_surfaces.clear()
+		for surface: int in _faded_surfaces.size():
+			_base_surfaces.append(_mesh.get_surface_override_material(surface))
+			_mesh.set_surface_override_material(surface, _faded_surfaces[surface])
+
+	func _restore() -> void:
+		_mesh.material_override = _base_override
+		for surface: int in _base_surfaces.size():
+			_mesh.set_surface_override_material(surface, _base_surfaces[surface])
+		if _shadow != null:
+			_shadow.hide()
+
+	func _add_shadow() -> void:
+		if _mesh.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF:
+			return
+		if _shadow == null:
+			_shadow = MeshInstance3D.new()
+			_shadow.mesh = _mesh.mesh
+			_shadow.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+			_mesh.add_child(_shadow)
+		_shadow.show()

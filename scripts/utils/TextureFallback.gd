@@ -8,6 +8,8 @@ extends RefCounted
 ## dengan layout grid yang sama persis dengan spritesheet asli.
 
 const DEFAULT_EMOTION: String = "neutral"
+## Sama dengan akhiran normal map di `assets/textures/` (`tex_{nama}_n.png`).
+const NORMAL_MAP_SUFFIX: String = "_n"
 const PORTRAIT_SIZE: Vector2i = Vector2i(512, 512)
 
 ## Format gambar yang dicari untuk potret, urut prioritas.
@@ -45,6 +47,15 @@ static func load_sprite_sheet(
 		return texture
 	push_warning("TextureFallback: '%s' belum ada, memakai placeholder." % path)
 	return create_placeholder_sheet(frame_size, columns, rows, color)
+
+
+## Normal map opsional sebuah sheet: file bernama sama dengan akhiran `NORMAL_MAP_SUFFIX`. `null` bila
+## normal map atau sheet-nya sendiri belum ada, tanpa peringatan karena keduanya boleh kosong.
+static func load_normal_map(sheet_path: String) -> Texture2D:
+	if sheet_path.is_empty() or not ResourceLoader.exists(sheet_path):
+		return null
+	return load_texture("%s%s.%s" % [
+		sheet_path.get_basename(), NORMAL_MAP_SUFFIX, sheet_path.get_extension()])
 
 
 ## Memuat potret dari entri `characters.json`: `{portrait_prefix}_{emotion}` dengan salah satu

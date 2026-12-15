@@ -2,11 +2,11 @@ class_name BlobShadow
 extends Decal
 ## Bayangan lingkaran halus di bawah telapak kaki karakter.
 ##
-## Mengikuti Sprite3D milik karakter: ikut hilang bersamanya, melebar sesuai ukuran frame-nya, dan
+## Mengikuti Sprite3D milik karakter: ikut hilang bersamanya, melebar sesuai ukuran dan skalanya, dan
 ## mengecil saat karakter melompat.
 
 ## Lebar bayangan dibanding lebar satu frame sprite (badan karakter tidak memenuhi frame).
-const WIDTH_RATIO: float = 0.62
+const WIDTH_RATIO: float = 0.56
 ## Perspektif kamera membuat lingkaran di tanah tampak lonjong; kedalamannya dibuat sedikit lebih kecil.
 const DEPTH_RATIO: float = 0.75
 const PROJECTION_HEIGHT: float = 0.5
@@ -14,7 +14,7 @@ const PROJECTION_HEIGHT: float = 0.5
 const HALF_SIZE_HEIGHT: float = 1.2
 
 @export var sprite: Sprite3D
-@export_range(0.0, 1.0, 0.05) var opacity: float = 0.75
+@export_range(0.0, 1.0, 0.05) var opacity: float = 0.95
 
 
 func _process(_delta: float) -> void:
@@ -24,7 +24,8 @@ func _process(_delta: float) -> void:
 	var lift: float = maxf(0.0, _get_lift())
 	var ratio: float = HALF_SIZE_HEIGHT / (HALF_SIZE_HEIGHT + lift)
 	var width: float = (
-		sprite.texture.get_width() * sprite.pixel_size / sprite.hframes * WIDTH_RATIO * ratio)
+		sprite.texture.get_width() * sprite.pixel_size / sprite.hframes * sprite.scale.x
+		* WIDTH_RATIO * ratio)
 	size = Vector3(width, PROJECTION_HEIGHT, width * DEPTH_RATIO)
 	modulate.a = opacity * ratio * sprite.modulate.a
 

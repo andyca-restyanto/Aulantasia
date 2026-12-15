@@ -63,16 +63,7 @@ func _get_items() -> Dictionary[String, int]:
 
 ## Semua isi peti dalam satu pemberitahuan. Key Item punya popup sendiri (KeyItemPopup).
 func _announce(items: Dictionary[String, int]) -> void:
-	var names: Array[String] = []
-	for item_id: String in items:
-		if GameState.is_key_item(item_id):
-			continue
-		var item_name: String = DataManager.read_string(
-			DataManager.get_item(item_id), "name", item_id)
-		if items[item_id] > 1:
-			item_name = _get_notice("loot_item").format(
-				{"name": item_name, "amount": items[item_id]})
-		names.append(item_name)
+	var names: Array[String] = GameState.describe_items(items)
 	if _potch > 0:
 		names.append(_get_notice("loot_potch").format({"amount": _potch}))
 	if not names.is_empty():

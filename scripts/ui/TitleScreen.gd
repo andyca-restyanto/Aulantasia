@@ -2,7 +2,8 @@ class_name TitleScreen
 extends Control
 ## Layar judul, scene pertama game: New Game, Load Game, Settings, dan keluar.
 ##
-## Selain layar Game Over (GameOverUI), ini satu-satunya tempat memuat simpanan. Ringkasannya dari `GameState.get_save_summary()`.
+## Selain layar Game Over (GameOverUI), ini satu-satunya tempat memuat simpanan. Load Game
+## membuka daftar slot (SaveLoadMenu); di bawah tombolnya tertulis simpanan yang terbaru.
 
 @export_file("*.tscn") var new_game_scene_path: String = ""
 
@@ -15,6 +16,7 @@ extends Control
 @onready var _settings_button: Button = %SettingsButton
 @onready var _quit_button: Button = %QuitButton
 @onready var _control_settings: ControlSettingsUI = %ControlSettingsUI
+@onready var _save_menu: SaveLoadMenu = %SaveLoadMenu
 
 
 func _ready() -> void:
@@ -44,24 +46,19 @@ func _ready() -> void:
 		_load_button.grab_focus()
 
 
-## Tombol Load Game hanya aktif bila simpanannya ada dan bisa dibaca.
+## Tombol Load Game hanya aktif bila ada slot yang bisa dimuat.
 func _refresh_save() -> void:
-	var summary: GameState.SaveSummary = GameState.get_save_summary()
-	_load_button.disabled = summary == null
-	_load_button.focus_mode = Control.FOCUS_NONE if summary == null else Control.FOCUS_ALL
-	if summary == null:
-		_save_info_label.text = _get_text("save_broken" if GameState.has_save() else "save_empty")
+	var latest_slot: int = GameState.get_latest_slot()
+	var can_load: bool = latest_slot != GameState.NO_SAVE_SLOT
+	_load_button.disabled = not can_load
+	_load_button.focus_mode = Control.FOCUS_ALL if can_load else Control.FOCUS_NONE
+	if can_load:
+		_save_info_label.text = _get_text("save_latest").format({
+			"number": latest_slot,
+			"place": SaveSlotCard.describe_place(GameState.get_slot_summary(latest_slot))})
 		return
-	var parts: PackedStringArray = [_get_text("save_chapter").format({"number": summary.chapter})]
-	if DataManager.has_entry("maps", summary.map_id):
-		parts.append(DataManager.read_string(
-			DataManager.get_entry("maps", summary.map_id), "display_name", summary.map_id))
-	if summary.play_seconds >= 0.0:
-		var minutes: int = floori(summary.play_seconds / 60.0)
-		parts.append(_get_text("save_time").format(
-			{"hours": floori(minutes / 60.0), "minutes": "%02d" % (minutes % 60)}))
-	parts.append(_get_text("save_echoes").format({"count": summary.echo_count}))
-	_save_info_label.text = _get_text("save_separator").join(parts)
+	var has_broken_save: bool = range(1, GameState.SAVE_SLOT_COUNT + 1).any(GameState.has_save)
+	_save_info_label.text = _get_text("save_broken" if has_broken_save else "save_empty")
 
 
 func _get_text(key: String) -> String:
@@ -82,11 +79,14 @@ func _on_new_game_button_pressed() -> void:
 
 
 func _on_load_button_pressed() -> void:
-	if GameState.load_game():
+	_content.hide()
+	var slot_id: int = await _save_menu.choose_slot(SaveLoadMenu.Mode.LOAD)
+	_content.show()
+	if slot_id != GameState.NO_SAVE_SLOT and GameState.load_game(slot_id):
 		_lock_menu()
-	else:
-		_refresh_save()
-		_new_game_button.grab_focus()
+		return
+	_refresh_save()
+	(_new_game_button if _load_button.disabled else _load_button).grab_focus()
 
 
 func _on_settings_button_pressed() -> void:

@@ -103,7 +103,7 @@ signal party_bar_requested
 @warning_ignore("unused_signal")
 signal inn_stay_requested
 
-## Minta konfirmasi simpan ditampilkan; hanya InnUI di penginapan yang menanganinya.
+## Minta daftar slot simpan ditampilkan; ditangani InnUI, yang hanya ada di titik simpan.
 @warning_ignore("unused_signal")
 signal save_requested
 
@@ -199,3 +199,7 @@ signal cutscene_action_completed(action_type: String)
 ## Dipancarkan setiap kali pemain memperoleh item berkategori `key`.
 @warning_ignore("unused_signal")
 signal key_item_obtained(item_id: String)
+
+## Dipancarkan saat dialog memberi item biasa: ID item -> jumlahnya. Key Item tidak termasuk.
+@warning_ignore("unused_signal")
+signal gift_received(items: Dictionary[String, int])

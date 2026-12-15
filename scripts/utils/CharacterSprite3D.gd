@@ -7,6 +7,9 @@ extends Sprite3D
 ## lima arah dari depan, kiri, sampai belakang; arah kanan dicerminkan dengan `flip_h`. Tiap arah
 ## punya satu baris per State, masing-masing 4 frame. Susunan lain bisa ditulis di `field_sprite`:
 ## `hframes`, `vframes`, dan `animations` (`idle`, `walk`, `run`: nomor frame arah depan).
+##
+## Bila di samping sheet ada normal map-nya (`{nama_sheet}_n.png`, susunan frame yang sama), badannya
+## ikut berlekuk terkena cahaya. Tanpa file itu tampilannya seperti biasa.
 
 ## Urutan nilai = urutan baris di spritesheet.
 enum Facing { DOWN, DOWN_LEFT, LEFT, UP_LEFT, UP, UP_RIGHT, RIGHT, DOWN_RIGHT }
@@ -23,6 +26,10 @@ const OVERWORLD_DIRECTIONS: int = 5
 ## Lari lurus ke depan atau belakang hanya memakai frame yang badannya menghadap lurus. Dua frame
 ## lainnya menoleh ke kiri dan kanan bergantian, sehingga badannya tampak mengibas.
 const STRAIGHT_RUN_COLUMNS: Array[int] = [1, 1, 3, 3]
+## Lari lurus untuk sheet yang kedua langkah larinya menapak dengan kaki yang sama
+## (`field_sprite.mirrored_run`): dua frame pertama, lalu cerminannya sebagai langkah kaki satunya.
+const MIRRORED_RUN_COLUMNS: Array[int] = [0, 1, 0, 1]
+const MIRRORED_RUN_START: int = 2
 ## Irama lari dibanding jalan bila `field_sprite.run_anim_scale` tidak diisi.
 const DEFAULT_RUN_ANIM_SCALE: float = 1.4
 ## Irama napas saat diam, dalam frame per detik.
@@ -46,6 +53,7 @@ const WORLD_PIXEL_SIZE: float = 1.0 / 128.0
 const RENDER_LAYER: int = 2
 ## Satu putaran animasi jalan = dua langkah (kaki kiri dan kanan).
 const STEPS_PER_CYCLE: float = 2.0
+const LIT_SHADER: Shader = preload("res://assets/textures/character_sprite.gdshader")
 
 ## Ukuran sprite dibanding standar; di bawah 1 untuk World Map. Atur sebelum `setup()`.
 var display_scale: float = 1.0
@@ -64,12 +72,18 @@ var _facing: Facing = Facing.DOWN
 var _walk_frames: int = 1
 var _anim_fps: float = 0.0
 var _run_anim_scale: float = DEFAULT_RUN_ANIM_SCALE
+var _mirrors_straight_run: bool = false
+## Irama napas saat diam untuk `sprite_sheet` (bukan sheet overworld); 0 = diam total.
+var _sheet_idle_fps: float = 0.0
+var _is_sheet_idle: bool = false
 var _anim_time: float = 0.0
 ## Tinggi pusat sprite saat berdiri, agar kaki menapak di origin.
 var _stand_height: float = 0.0
 ## Pengali lebar dan tinggi dari `field_sprite.proportion`, untuk `sprite_sheet` yang badannya
 ## terlalu gepeng dibanding tokoh lain. Sheet overworld tidak memakainya.
 var _proportion: Vector2 = Vector2.ONE
+## `null` selama memakai material bawaan (lihat `use_plain_material()`).
+var _lit_material: ShaderMaterial
 
 
 ## Oktan terdekat (0-7) dari arah di layar.
@@ -85,6 +99,9 @@ func _process(delta: float) -> void:
 	if _has_overworld_sheet and _state == State.IDLE:
 		_anim_time += delta * IDLE_FPS
 		_show_overworld_frame()
+	elif _is_sheet_idle and _sheet_idle_fps > 0.0:
+		_anim_time += delta * _sheet_idle_fps
+		frame = int(_facing) * _walk_frames + int(_anim_time) % _walk_frames
 
 
 ## Memuat sheet dan parameter animasi dari entri karakter atau musuh.
@@ -99,24 +116,49 @@ func setup(data: Dictionary) -> void:
 	if sprite_data.has("run_anim_scale"):
 		_run_anim_scale = DataManager.read_float(
 			sprite_data, "run_anim_scale", DEFAULT_RUN_ANIM_SCALE)
+	_mirrors_straight_run = (
+		sprite_data.has("mirrored_run") and DataManager.read_bool(sprite_data, "mirrored_run", false))
+	_sheet_idle_fps = (
+		DataManager.read_float(sprite_data, "idle_fps", 0.0) if sprite_data.has("idle_fps") else 0.0)
+	_is_sheet_idle = false
 	_anim_time = 0.0
 	_proportion = Vector2.ONE
 
 	frame = 0
-	flip_h = false
+	_set_mirrored(false)
 	_has_overworld_sheet = uses_overworld_sheet and _load_overworld_sheet(assets, sprite_data, frame_size)
 	if _has_overworld_sheet:
 		return
 	_proportion = _read_proportion(sprite_data)
+	var path: String = DataManager.read_string(assets, "sprite_sheet", "")
 	texture = TextureFallback.load_sprite_sheet(
-		DataManager.read_string(assets, "sprite_sheet", ""),
+		path,
 		Vector2i(frame_size, frame_size),
 		_walk_frames,
 		DIRECTION_ROWS,
 		DataManager.read_color(sprite_data, "placeholder_color", Color.MAGENTA))
 	hframes = _walk_frames
 	vframes = DIRECTION_ROWS
+	_apply_lit_material(path)
 	_apply_size(frame_size)
+
+
+## Material sprite tegak yang tepinya menangkap arah cahaya. `normal_map` boleh `null`. Pemakainya
+## wajib menyamakan parameter `is_mirrored` dengan `flip_h`.
+static func create_lit_material(albedo: Texture2D, normal_map: Texture2D = null) -> ShaderMaterial:
+	var material: ShaderMaterial = ShaderMaterial.new()
+	material.shader = LIT_SHADER
+	material.set_shader_parameter("albedo_texture", albedo)
+	if normal_map != null:
+		material.set_shader_parameter("normal_texture", normal_map)
+	return material
+
+
+## Kembali ke material bawaan Sprite3D. Panggil sebelum memudarkan sprite (alpha cut dimatikan) atau
+## memutarnya, karena material cahaya selalu memotong alpha dan menghadap kamera.
+func use_plain_material() -> void:
+	_lit_material = null
+	material_override = null
 
 
 func show_idle(facing: Facing) -> void:
@@ -126,6 +168,8 @@ func show_idle(facing: Facing) -> void:
 		_set_pose(State.IDLE, facing)
 		return
 	_anim_time = 0.0
+	_facing = facing
+	_is_sheet_idle = true
 	frame = int(facing) * _walk_frames
 
 
@@ -149,7 +193,10 @@ func show_seated(facing: Facing) -> void:
 		reach = SEATED_REACH
 	texture = ImageTexture.create_from_image(_bend_legs(standing, reach))
 	_has_overworld_sheet = false
-	flip_h = false
+	_is_sheet_idle = false
+	_set_mirrored(false)
+	# Normal map-nya mengikuti susunan sheet, jadi tidak berlaku untuk pose yang baru disusun ini.
+	_apply_lit_material()
 	frame = 0
 	hframes = 1
 	vframes = 1
@@ -181,6 +228,7 @@ static func _bend_legs(standing: Image, reach: int) -> Image:
 
 ## Frame melangkah diam, dipakai untuk pose menyerang.
 func show_step(facing: Facing) -> void:
+	_is_sheet_idle = false
 	if _has_overworld_sheet:
 		_anim_time = 0.0
 		_set_pose(State.WALK, facing)
@@ -191,6 +239,7 @@ func show_step(facing: Facing) -> void:
 ## Irama lari `run_anim_scale` kali irama jalan, jadi `delta` tidak perlu dikali kecepatan. Baris
 ## larinya sendiri hanya ada di sheet overworld.
 func advance_walk(facing: Facing, delta: float, is_running: bool = false) -> void:
+	_is_sheet_idle = false
 	_anim_time += delta * _anim_fps * (_run_anim_scale if is_running else 1.0)
 	if _has_overworld_sheet:
 		_set_pose(State.RUN if is_running else State.WALK, facing)
@@ -205,14 +254,18 @@ func apply_stride(bob_height: float, squash: float) -> void:
 	var lift: float = absf(sin(step_phase * PI))
 	# 1 saat menapak, -1 di puncak langkah.
 	var weight: float = 1.0 - 2.0 * lift
-	scale = Vector3(
-		_proportion.x * (1.0 + squash * weight), _proportion.y * (1.0 - squash * weight), 1.0)
-	position.y = _stand_height * scale.y + bob_height * lift
+	apply_weight(bob_height * lift, squash * weight)
+
+
+## Kaki terangkat `lift` unit dari tanah, dan badan memendek serta melebar sebesar `squash` (negatif =
+## meregang). Dengan keduanya 0 kakinya tepat menapak, sama seperti `reset_stride()`.
+func apply_weight(lift: float, squash: float) -> void:
+	scale = Vector3(_proportion.x * (1.0 + squash), _proportion.y * (1.0 - squash), 1.0)
+	position.y = _stand_height * scale.y + lift
 
 
 func reset_stride() -> void:
-	scale = Vector3(_proportion.x, _proportion.y, 1.0)
-	position.y = _stand_height * _proportion.y
+	apply_weight(0.0, 0.0)
 
 
 static func _read_proportion(sprite_data: Dictionary) -> Vector2:
@@ -242,6 +295,7 @@ func _load_overworld_sheet(
 	_frames_per_direction = maxi(1, grid.x * grid.y / OVERWORLD_DIRECTIONS)
 	_read_state_frames(sprite_data)
 	_walk_frames = _state_frames[State.WALK].size()
+	_apply_lit_material(path)
 	_apply_size(frame_size)
 	return true
 
@@ -279,11 +333,16 @@ func _set_pose(state: State, facing: Facing) -> void:
 
 
 func _show_overworld_frame() -> void:
-	flip_h = _facing > Facing.UP
+	_set_mirrored(_facing > Facing.UP)
 	var direction: int = DIRECTION_ROWS - int(_facing) if flip_h else int(_facing)
 	var frames: PackedInt32Array = _state_frames[_state]
 	var step: int = int(_anim_time) % frames.size()
-	if _state == State.RUN and (_facing == Facing.DOWN or _facing == Facing.UP):
+	var is_straight: bool = _facing == Facing.DOWN or _facing == Facing.UP
+	if _state == State.RUN and is_straight and _mirrors_straight_run:
+		var stride: int = int(_anim_time) % MIRRORED_RUN_COLUMNS.size()
+		_set_mirrored(stride >= MIRRORED_RUN_START)
+		step = mini(MIRRORED_RUN_COLUMNS[stride], frames.size() - 1)
+	elif _state == State.RUN and is_straight:
 		step = mini(STRAIGHT_RUN_COLUMNS[step % STRAIGHT_RUN_COLUMNS.size()], frames.size() - 1)
 	frame = direction * _frames_per_direction + frames[step]
 
@@ -298,6 +357,24 @@ func _apply_rendering() -> void:
 	texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
 	cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 	layers = RENDER_LAYER
+	use_plain_material()
+
+
+## Panggil setiap kali `texture` diganti. `sheet_path` menentukan normal map opsionalnya.
+func _apply_lit_material(sheet_path: String = "") -> void:
+	use_plain_material()
+	# Sprite yang diputar scene-nya sendiri (berbaring) tidak memakai material menghadap kamera.
+	if not faces_camera:
+		return
+	_lit_material = create_lit_material(texture, TextureFallback.load_normal_map(sheet_path))
+	_lit_material.set_shader_parameter("is_mirrored", flip_h)
+	material_override = _lit_material
+
+
+func _set_mirrored(is_mirrored: bool) -> void:
+	flip_h = is_mirrored
+	if _lit_material != null:
+		_lit_material.set_shader_parameter("is_mirrored", is_mirrored)
 
 
 func _apply_size(frame_size: int) -> void:

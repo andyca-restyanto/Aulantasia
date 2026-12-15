@@ -1,6 +1,7 @@
 extends Node
 ## State runtime permainan: flag cerita, roster karakter yang direkrut, Gema Cakrawala,
-## formasi party, inventori, dan uang. Juga menyimpan dan memuatnya dari `SAVE_PATH`.
+## formasi party, inventori, dan uang. Juga menyimpan dan memuatnya dari
+## `SAVE_SLOT_COUNT` slot (`SAVE_PATH_FORMAT`).
 ##
 ## Data statis dibaca dari DataManager (harus terdaftar lebih dulu di autoload).
 ## Setiap perubahan diumumkan lewat EventBus.
@@ -27,7 +28,13 @@ const RECRUIT_ALLIANCE: String = "alliance"
 ## perlengkapannya tidak bisa diubah, dan tidak dihitung sebagai Gema.
 const RECRUIT_GUEST: String = "guest"
 
-const SAVE_PATH: String = "user://savegame.json"
+const SAVE_SLOT_COUNT: int = 3
+const SAVE_PATH_FORMAT: String = "user://save_slot_%d.save"
+## Nilai nomor slot yang berarti "tidak ada"; slot dihitung dari 1.
+const NO_SAVE_SLOT: int = 0
+## Simpanan tunggal dari sebelum ada slot: disalin ke slot 1 bila semua slot masih kosong, dan
+## tidak pernah diubah atau dihapus.
+const LEGACY_SAVE_PATH: String = "user://savegame.json"
 ## Menyala saat Prasasti Cakrawala pertama kali dibuka; sejak itu Nama Gema tampil di PartyMenu.
 const TABLET_UNLOCKED_FLAG: String = "castle_tablet_unlocked"
 ## Naikkan bila bentuk simpanan berubah; simpanan versi lain ditolak.
@@ -58,7 +65,7 @@ class CharacterState extends RefCounted:
 	var awaiting_hq_bar: bool = false
 
 
-## Ringkasan simpanan untuk TitleScreen.
+## Ringkasan satu slot simpanan untuk SaveLoadMenu dan TitleScreen.
 class SaveSummary extends RefCounted:
 	## Chapter yang sedang dimainkan.
 	var chapter: int = 1
@@ -67,6 +74,8 @@ class SaveSummary extends RefCounted:
 	## -1 pada simpanan dari sebelum waktu bermain dicatat.
 	var play_seconds: float = -1.0
 	var echo_count: int = 0
+	## Waktu simpan (detik Unix, UTC).
+	var saved_at: int = 0
 
 
 ## Anggota party aktif (maksimal `PARTY_SIZE`) tanpa slot kosong, urut dari slot 0.
@@ -117,6 +126,10 @@ var completed_chapter: int = 0
 ## Lama bermain (detik), tidak termasuk saat permainan dijeda.
 var play_seconds: float = 0.0
 
+## Slot yang terakhir disimpan atau dimuat di permainan ini, atau `NO_SAVE_SLOT`. Inilah "save
+## point terakhir" bagi `retry_from_save()`, supaya simpanan perjalanan lain tidak ikut termuat.
+var active_slot: int = NO_SAVE_SLOT
+
 ## Penentu isi peti acak (lihat RandomLootChest): diundi sekali saat permainan baru dimulai.
 var loot_seed: int = 0
 
@@ -147,6 +160,7 @@ var _rune_stash: Dictionary[String, int] = {}
 
 
 func _ready() -> void:
+	_import_legacy_save()
 	reset_new_game()
 
 
@@ -167,6 +181,7 @@ func reset_new_game() -> void:
 	loot_seed = randi()
 	completed_chapter = 0
 	play_seconds = 0.0
+	active_slot = NO_SAVE_SLOT
 	remember_world_position("", Vector3.ZERO)
 	for item_id: String in DataManager.get_ids(DataManager.ITEM_TABLE):
 		_item_counts[item_id] = DataManager.read_int(
@@ -182,13 +197,27 @@ func reset_new_game() -> void:
 
 # --- Simpan & muat ---
 
-func has_save() -> bool:
-	return FileAccess.file_exists(SAVE_PATH)
+## `true` bila slot itu punya file, termasuk yang rusak. Untuk tahu apakah isinya bisa dimuat,
+## pakai `get_slot_summary()`.
+func has_save(slot_id: int) -> bool:
+	return FileAccess.file_exists(_get_save_path(slot_id))
 
 
-## Isi singkat simpanan, atau `null` jika tidak ada atau tidak bisa dimuat.
-func get_save_summary() -> SaveSummary:
-	var data: Dictionary = _read_save()
+## Slot terbaru yang bisa dimuat, atau `NO_SAVE_SLOT` bila tidak ada.
+func get_latest_slot() -> int:
+	var latest_slot: int = NO_SAVE_SLOT
+	var latest_time: int = -1
+	for slot_id: int in range(1, SAVE_SLOT_COUNT + 1):
+		var summary: SaveSummary = get_slot_summary(slot_id)
+		if summary != null and summary.saved_at > latest_time:
+			latest_slot = slot_id
+			latest_time = summary.saved_at
+	return latest_slot
+
+
+## Isi singkat sebuah slot, atau `null` jika kosong atau tidak bisa dimuat.
+func get_slot_summary(slot_id: int) -> SaveSummary:
+	var data: Dictionary = _read_save(slot_id)
 	if data.is_empty():
 		return null
 	var summary: SaveSummary = SaveSummary.new()
@@ -196,6 +225,10 @@ func get_save_summary() -> SaveSummary:
 	summary.map_id = DataManager.read_optional_string(data["location"], "map_id")
 	if data.has("play_seconds"):
 		summary.play_seconds = DataManager.read_float(data, "play_seconds", 0.0)
+	# Hanya simpanan dari sebelum ada slot yang tidak punya kunci ini.
+	summary.saved_at = (
+		DataManager.read_int(data, "saved_at", 0) if data.has("saved_at")
+		else FileAccess.get_modified_time(LEGACY_SAVE_PATH))
 	var guest_ids: Array = data["guest_party"]
 	for character_id: String in data["roster"]:
 		if (
@@ -206,9 +239,9 @@ func get_save_summary() -> SaveSummary:
 	return summary
 
 
-## Menyimpan seluruh state beserta lokasi pemain. Pemain hanya bisa menyimpan di penginapan,
-## jadi ini hanya dipanggil InnUI. Mengembalikan `false` jika gagal ditulis.
-func save_game() -> bool:
+## Menyimpan seluruh state beserta lokasi pemain ke sebuah slot. Pemain hanya bisa menyimpan di
+## titik simpan, jadi ini hanya dipanggil InnUI. Mengembalikan `false` jika gagal ditulis.
+func save_game(slot_id: int) -> bool:
 	var roster: Dictionary = {}
 	for character_id: String in _roster:
 		var state: CharacterState = _roster[character_id]
@@ -224,6 +257,7 @@ func save_game() -> bool:
 		}
 	var data: Dictionary = {
 		"version": SAVE_VERSION,
+		"saved_at": int(Time.get_unix_time_from_system()),
 		"location": SceneFlow.get_location(),
 		"completed_chapter": completed_chapter,
 		"play_seconds": play_seconds,
@@ -242,7 +276,8 @@ func save_game() -> bool:
 		},
 	}
 	# Ditulis ke file sementara dulu agar simpanan lama tetap utuh bila penulisan gagal.
-	var temporary_path: String = SAVE_PATH + ".tmp"
+	var save_path: String = _get_save_path(slot_id)
+	var temporary_path: String = save_path + ".tmp"
 	var file: FileAccess = FileAccess.open(temporary_path, FileAccess.WRITE)
 	if file == null:
 		push_warning("GameState: gagal menulis simpanan (%s)." % error_string(
@@ -251,15 +286,19 @@ func save_game() -> bool:
 	# Urutan kunci dipertahankan: urutan roster = urutan perekrutan.
 	var is_written: bool = file.store_string(JSON.stringify(data, "\t", false))
 	file.close()
-	return is_written and DirAccess.rename_absolute(temporary_path, SAVE_PATH) == OK
+	if not is_written or DirAccess.rename_absolute(temporary_path, save_path) != OK:
+		return false
+	active_slot = slot_id
+	return true
 
 
-## Mengganti seluruh state dengan isi simpanan, lalu pindah ke lokasinya.
+## Mengganti seluruh state dengan isi sebuah slot, lalu pindah ke lokasinya.
 ## Mengembalikan `false` tanpa mengubah apa pun jika simpanan tidak ada atau rusak.
-func load_game() -> bool:
-	var data: Dictionary = _read_save()
+func load_game(slot_id: int) -> bool:
+	var data: Dictionary = _read_save(slot_id)
 	if data.is_empty():
 		return false
+	active_slot = slot_id
 	completed_chapter = DataManager.read_int(data, "completed_chapter", 0)
 	# Simpanan dari sebelum waktu bermain dicatat tidak punya kunci ini.
 	play_seconds = (
@@ -319,14 +358,14 @@ func load_game() -> bool:
 	return true
 
 
-## Mengulang dari simpanan terakhir setelah Game Over. Peta, flag, item, Potch, dan anggota kembali
+## Mengulang dari simpanan terakhir permainan ini (`active_slot`) setelah Game Over. Peta, flag, item, Potch, dan anggota kembali
 ## seperti saat disimpan, tetapi level, EXP, dan level senjata yang sudah diraih tetap dibawa, lalu
 ## HP dan spell charge dipulihkan penuh. Anggota yang baru bergabung setelah menyimpan ikut hilang;
 ## saat direkrut lagi levelnya menyamai rata-rata party. File simpanannya tidak diubah.
 ## Mengembalikan `false` tanpa mengubah apa pun jika simpanan tidak ada atau rusak.
 func retry_from_save() -> bool:
 	var earned: Dictionary[String, CharacterState] = _roster.duplicate()
-	if not load_game():
+	if not load_game(active_slot):
 		return false
 	for character_id: String in _roster:
 		if not earned.has(character_id):
@@ -340,12 +379,28 @@ func retry_from_save() -> bool:
 	return true
 
 
-## Membaca dan memeriksa simpanan. Mengembalikan `{}` jika tidak bisa dipakai.
-func _read_save() -> Dictionary:
-	if not has_save():
+func _get_save_path(slot_id: int) -> String:
+	return SAVE_PATH_FORMAT % slot_id
+
+
+func _import_legacy_save() -> void:
+	if not FileAccess.file_exists(LEGACY_SAVE_PATH):
+		return
+	for slot_id: int in range(1, SAVE_SLOT_COUNT + 1):
+		if has_save(slot_id):
+			return
+	var error: Error = DirAccess.copy_absolute(LEGACY_SAVE_PATH, _get_save_path(1))
+	if error != OK:
+		push_warning("GameState: simpanan lama gagal disalin ke slot 1 (%s)." % error_string(error))
+
+
+## Membaca dan memeriksa sebuah slot. Mengembalikan `{}` jika tidak bisa dipakai.
+func _read_save(slot_id: int) -> Dictionary:
+	if not has_save(slot_id):
 		return {}
 	var json: JSON = JSON.new()
-	if json.parse(FileAccess.get_file_as_string(SAVE_PATH)) != OK or not json.data is Dictionary:
+	var text: String = FileAccess.get_file_as_string(_get_save_path(slot_id))
+	if json.parse(text) != OK or not json.data is Dictionary:
 		push_warning("GameState: isi simpanan bukan JSON yang valid.")
 		return {}
 	var data: Dictionary = json.data
@@ -763,13 +818,31 @@ func get_battle_item_ids() -> Array[String]:
 			return DataManager.read_array(DataManager.get_item(item_id), "usable_in").has("battle"))
 
 
-func add_item(item_id: String, amount: int = 1) -> void:
+## `false` tanpa mengubah apa pun jika itemnya tidak ada di `items_equip.json`.
+func add_item(item_id: String, amount: int = 1) -> bool:
 	if amount <= 0 or not DataManager.has_entry(DataManager.ITEM_TABLE, item_id):
 		push_warning("GameState: tidak bisa menambah %d item '%s'." % [amount, item_id])
-		return
+		return false
 	_set_item_count(item_id, get_item_count(item_id) + amount)
 	if is_key_item(item_id):
 		EventBus.key_item_obtained.emit(item_id)
+	return true
+
+
+## Nama tiap item beserta jumlahnya (bila lebih dari satu) untuk teks pemberitahuan. Key Item
+## dilewati karena punya pemberitahuan sendiri.
+func describe_items(items: Dictionary[String, int]) -> Array[String]:
+	var pattern: String = DataManager.read_string(
+		DataManager.get_entry("field_text", "notices"), "loot_item", "")
+	var names: Array[String] = []
+	for item_id: String in items:
+		if is_key_item(item_id):
+			continue
+		var item_name: String = DataManager.read_string(
+			DataManager.get_item(item_id), "name", item_id)
+		names.append(item_name if items[item_id] == 1 else pattern.format(
+			{"name": item_name, "amount": items[item_id]}))
+	return names
 
 
 ## Item kunci punya pemberitahuan sendiri (KeyItemPopup) dari mana pun asalnya.
@@ -1120,11 +1193,24 @@ func is_condition_met(condition: Dictionary) -> bool:
 func apply_dialogue_actions(node: Dictionary, key: String = "actions") -> void:
 	if not node.has(key):
 		return
+	var gifts: Dictionary[String, int] = {}
 	for action: Variant in DataManager.read_array(node, key):
-		if action is Dictionary:
-			_apply_action(action)
-		else:
+		if not action is Dictionary:
 			push_warning("GameState: aksi dialog harus berupa object.")
+		elif (action as Dictionary).get("type") == "give_item":
+			_give_item(action, gifts)
+		else:
+			_apply_action(action)
+	if not gifts.is_empty():
+		EventBus.gift_received.emit(gifts)
+
+
+## Item biasa dicatat di `gifts` supaya semua pemberian satu baris dialog diumumkan sekaligus.
+func _give_item(action: Dictionary, gifts: Dictionary[String, int]) -> void:
+	var item_id: String = DataManager.read_string(action, "item_id", "")
+	var amount: int = DataManager.read_int(action, "amount", 1)
+	if add_item(item_id, amount) and not is_key_item(item_id):
+		gifts[item_id] = gifts.get(item_id, 0) + amount
 
 
 func _set_potch(amount: int) -> void:
@@ -1170,10 +1256,6 @@ func _apply_action(action: Dictionary) -> void:
 			var flag_name: String = DataManager.read_string(action, "flag_name", "")
 			if not flag_name.is_empty():
 				set_flag(flag_name, DataManager.read_bool(action, "value", true))
-		"give_item":
-			add_item(
-				DataManager.read_string(action, "item_id", ""),
-				DataManager.read_int(action, "amount", 1))
 		"consume_item":
 			var item_id: String = DataManager.read_string(action, "item_id", "")
 			if not remove_item(item_id, DataManager.read_int(action, "amount", 1)):

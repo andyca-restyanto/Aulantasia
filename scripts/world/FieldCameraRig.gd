@@ -33,6 +33,8 @@ extends Node3D
 @export var dof_far_transition: float = 7.0
 @export_range(0.0, 1.0, 0.01) var dof_blur_amount: float = 0.12
 
+var _shake_tween: Tween
+
 @onready var _camera: Camera3D = %Camera
 
 
@@ -57,6 +59,17 @@ func _physics_process(delta: float) -> void:
 func snap_to_target() -> void:
 	if target != null:
 		global_position = target.global_position + target_offset
+
+
+## Getaran yang mereda sendiri; `strength` dalam unit.
+func shake(strength: float, seconds: float) -> void:
+	if _shake_tween != null:
+		_shake_tween.kill()
+	_shake_tween = create_tween()
+	_shake_tween.tween_method(func(remaining: float) -> void:
+		_camera.h_offset = randf_range(-strength, strength) * remaining
+		_camera.v_offset = randf_range(-strength, strength) * remaining,
+		1.0, 0.0, seconds)
 
 
 func _apply_camera_pose() -> void:

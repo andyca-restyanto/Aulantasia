@@ -53,6 +53,9 @@
 [ext_resource type="PackedScene" path="res://scenes/world/props/Handcart.tscn" id="49_handcart"]
 [ext_resource type="Script" path="res://scripts/world/TownBoundary.gd" id="tb_townboundary"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Fence.tscn" id="tb_fence"]
+[ext_resource type="MultiMesh" path="res://assets/meshes/misstown_ground_grass.res" id="gd_grass"]
+[ext_resource type="MultiMesh" path="res://assets/meshes/misstown_ground_stones.res" id="gd_stones"]
+[ext_resource type="MultiMesh" path="res://assets/meshes/misstown_ground_mounds.res" id="gd_mounds"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_dock_tax"]
 size = Vector3(1.4, 2, 5)
@@ -287,15 +290,15 @@ map_id = "misstown_port"
 script = ExtResource("2_hd2dworldenvironment")
 background_color = Color(0.5608, 0.6471, 0.698, 1)
 ambient_color = Color(0.7059, 0.7608, 0.8157, 1)
-ambient_energy = 0.6
+ambient_energy = 0.48
 fog_color = Color(0.8118, 0.8667, 0.8863, 1)
 fog_density = 0.03
 glow_intensity = 0.65
 
 [node name="Sun" type="DirectionalLight3D" parent="."]
-transform = Transform3D(0.8192, 0.4394, -0.3687, 0, 0.6428, 0.766, 0.5736, -0.6275, 0.5265, 0, 12, 0)
+transform = Transform3D(0.6428, 0.5693, -0.5126, 0, 0.6691, 0.7431, 0.766, -0.4777, 0.4301, 0, 12, 0)
 light_color = Color(1, 0.9137, 0.8, 1)
-light_energy = 1.05
+light_energy = 1.3
 shadow_enabled = true
 shadow_blur = 1.5
 directional_shadow_mode = 2
@@ -882,6 +885,16 @@ multimesh = SubResource("MultiMesh_37")
 [node name="Tufts2" type="MultiMeshInstance3D" parent="Ground"]
 cast_shadow = 0
 multimesh = SubResource("MultiMesh_38")
+
+[node name="EdgeGrass" type="MultiMeshInstance3D" parent="Ground"]
+cast_shadow = 0
+multimesh = ExtResource("gd_grass")
+
+[node name="EdgeStones" type="MultiMeshInstance3D" parent="Ground"]
+multimesh = ExtResource("gd_stones")
+
+[node name="EdgeMounds" type="MultiMeshInstance3D" parent="Ground"]
+multimesh = ExtResource("gd_mounds")
 
 [node name="TanneryTufts" type="MultiMeshInstance3D" parent="Ground"]
 cast_shadow = 0

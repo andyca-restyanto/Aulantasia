@@ -50,7 +50,8 @@
 [ext_resource type="PackedScene" path="res://scenes/world/DialogueActor.tscn" id="47_dialogueactor"]
 [ext_resource type="Script" path="res://scripts/world/TownBoundary.gd" id="tb_townboundary"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Fence.tscn" id="tb_fence"]
-[ext_resource type="Script" path="res://scripts/world/ActorEntranceCutscene.gd" id="actorentrance"]
+[ext_resource type="Script" path="res://scripts/world/HeavyEntranceCutscene.gd" id="heavyentrance"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/StepDust.tscn" id="stepdust"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1"]
 size = Vector3(110, 1, 110)
@@ -132,7 +133,7 @@ fog_density = 0.009
 glow_intensity = 0.65
 
 [node name="Sun" type="DirectionalLight3D" parent="."]
-transform = Transform3D(0.8192, 0.4394, -0.3687, 0, 0.6428, 0.766, 0.5736, -0.6275, 0.5265, 0, 12, 0)
+transform = Transform3D(0.6428, 0.5693, -0.5126, 0, 0.6691, 0.7431, 0.766, -0.4777, 0.4301, 0, 12, 0)
 light_color = Color(1, 0.8902, 0.7608, 1)
 light_energy = 1.3
 shadow_enabled = true
@@ -806,12 +807,13 @@ enter_offset = Vector3(7, 0, 1.5)
 move_speed = 5
 
 [node name="HildeReagent" parent="Actors" instance=ExtResource("47_dialogueactor")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.4, 0, -0.3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.3, 0, -0.3)
 npc_id = "npc_aethelgard_armorer"
 dialogue_id = "ev_ch2_extra_04_aethelgard_reagent"
 enter_node_id = "hilde_run"
-enter_offset = Vector3(5, 0, 0)
+enter_offset = Vector3(1.7, 0, -5.8)
 move_speed = 5
+brake_distance = 1.1
 
 [node name="HildeSupplies" parent="Actors" instance=ExtResource("47_dialogueactor")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.9, 0, -0.9)
@@ -823,8 +825,7 @@ enter_node_id = "start"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.7, 0, -1.2)
 npc_id = "boss_aethelgard_construct"
 dialogue_id = "ev_ch2_extra_04_aethelgard_reagent"
-enter_offset = Vector3(0, 0, -4.6)
-move_speed = 1.6
+enter_offset = Vector3(0.3, 0, -4.7)
 
 [node name="BramwellFall" parent="Actors" instance=ExtResource("47_dialogueactor")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 2.8)
@@ -897,7 +898,10 @@ blocked_by_flag = "ch2_vaelen_fallen"
 script = ExtResource("dialoguefacing")
 player = NodePath("../../Player")
 
-[node name="ConstructWake" type="Node3D" parent="Story" node_paths=PackedStringArray("actor")]
-script = ExtResource("actorentrance")
-cutscene_id = "aethelgard_construct_wake"
+[node name="ConstructWake" type="Node3D" parent="Story" node_paths=PackedStringArray("actor", "camera_rig")]
+script = ExtResource("heavyentrance")
 actor = NodePath("../../Actors/ConstructReagent")
+camera_rig = NodePath("../../CameraRig")
+dust_scene = ExtResource("stepdust")
+camera_shift = Vector3(2.8, 0, -0.9)
+cutscene_id = "aethelgard_construct_wake"
