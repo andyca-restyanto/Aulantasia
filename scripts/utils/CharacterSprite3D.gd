@@ -348,7 +348,8 @@ func _show_overworld_frame() -> void:
 
 
 ## Setelan sprite HD-2D yang sama di semua peta dan arena, apa pun yang tertulis di scene. Latar
-## hijau gambarnya sudah dihapus `tools/build_sprite_sheets.py`, jadi cukup alpha-nya yang dipotong.
+## hijau gambarnya sudah dihapus `tools/build_sprite_sheets.py` (atau TextureFallback saat dimuat),
+## jadi cukup alpha-nya yang dipotong.
 func _apply_rendering() -> void:
 	billboard = (
 		BaseMaterial3D.BILLBOARD_FIXED_Y if faces_camera else BaseMaterial3D.BILLBOARD_DISABLED)

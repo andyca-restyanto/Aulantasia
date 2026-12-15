@@ -189,14 +189,14 @@ func _clamp_frame(index: int) -> int:
 	return clampi(index, 0, _grid.x * _grid.y - 1)
 
 
+## Battle sheet hanya punya satu arah, jadi lurus ke atas atau ke bawah mempertahankan arah
+## hadap terakhir: target yang tepat di depan atau di belakang tidak membuatnya berbalik badan.
 func _face(facing: Facing) -> void:
-	var direction: int = _drawn_direction
 	match facing:
 		Facing.LEFT, Facing.UP_LEFT, Facing.DOWN_LEFT:
-			direction = -1
+			_set_mirrored(_drawn_direction != -1)
 		Facing.RIGHT, Facing.UP_RIGHT, Facing.DOWN_RIGHT:
-			direction = 1
-	_set_mirrored(direction != _drawn_direction)
+			_set_mirrored(_drawn_direction != 1)
 
 
 func _play_frames(frames: Array[int], seconds: float) -> void:

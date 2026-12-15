@@ -14,6 +14,12 @@ const PORTRAIT_SIZE: Vector2i = Vector2i(512, 512)
 
 ## Format gambar yang dicari untuk potret, urut prioritas.
 const _PORTRAIT_EXTENSIONS: Array[String] = ["png", "webp", "jpg", "jpeg"]
+## Hijau melebihi merah dan biru sebanyak ini (0-255) dianggap latar #00FF00; sama dengan titik
+## tengah `key_out_green()` di `tools/build_sprite_sheets.py`.
+const _CHROMA_EXCESS: int = 70
+## Sisa rona hijau yang dibiarkan di tepi badan, dan lebar tepi yang dibersihkan (piksel).
+const _SPILL_EXCESS: int = 8
+const _SPILL_REACH: int = 2
 const _OUTLINE_DARKEN: float = 0.55
 const _PORTRAIT_BACKGROUND_DARKEN: float = 0.6
 ## Warna latar placeholder potret agar pergantian emosi tetap terlihat tanpa gambar asli.
@@ -26,6 +32,10 @@ const _EMOTION_COLORS: Dictionary[String, Color] = {
 }
 
 
+## Sheet yang latarnya sudah diperiksa: path -> hasil pembersihannya, atau `null` bila memang bersih.
+static var _chroma_checks: Dictionary[String, Texture2D] = {}
+
+
 ## Memuat Texture2D dari path, atau `null` jika path kosong/file belum ada.
 static func load_texture(path: String) -> Texture2D:
 	if path.is_empty() or not ResourceLoader.exists(path):
@@ -36,11 +46,13 @@ static func load_texture(path: String) -> Texture2D:
 ## Memuat spritesheet `columns` x `rows` frame; fallback ke placeholder bila belum ada.
 ## Baris ke-i placeholder menghadap arah `Vector2.DOWN` diputar `i * TAU / rows`
 ## (urutan: bawah, bawah-kiri, kiri, atas-kiri, atas, atas-kanan, kanan, bawah-kanan).
+## Sheet yang masih berlatar hijau dibersihkan dulu; lihat `_remove_chroma()`.
 static func load_sprite_sheet(
 		path: String, frame_size: Vector2i, columns: int, rows: int, color: Color) -> Texture2D:
 	var expected_size: Vector2i = Vector2i(frame_size.x * columns, frame_size.y * rows)
 	var texture: Texture2D = load_texture(path)
 	if texture != null:
+		texture = _remove_chroma(path, texture, expected_size)
 		if Vector2i(texture.get_size()) != expected_size:
 			push_warning("TextureFallback: ukuran %s adalah %s, seharusnya %s." % [
 				path, Vector2i(texture.get_size()), expected_size])
@@ -112,6 +124,66 @@ static func create_placeholder_portrait(
 	_fill_ellipse(image, Vector2(size.x * 0.5, size.y * 1.05), Vector2(size.x * 0.42, size.y * 0.4), color)
 	_fill_ellipse(image, center, Vector2(size.x * 0.24, size.y * 0.28), color.lightened(0.25))
 	return ImageTexture.create_from_image(image)
+
+
+## Pengaman untuk sheet yang dipasang tanpa melewati `tools/build_sprite_sheets.py`: latar #00FF00
+## dijadikan tembus pandang dan ukurannya disesuaikan ke `expected_size`. Hasil skrip tetap lebih
+## rapi karena juga meratakan telapak kaki. Tiap file hanya diperiksa sekali.
+static func _remove_chroma(path: String, texture: Texture2D, expected_size: Vector2i) -> Texture2D:
+	if not _chroma_checks.has(path):
+		_chroma_checks[path] = null
+		var image: Image = texture.get_image()
+		if image != null and not image.is_empty() and _has_chroma_background(image):
+			push_warning(
+				"TextureFallback: '%s' masih berlatar hijau. Jalankan tools/build_sprite_sheets.py."
+				% path)
+			_chroma_checks[path] = _key_out_chroma(image, expected_size)
+	var cleaned: Texture2D = _chroma_checks[path]
+	return texture if cleaned == null else cleaned
+
+
+## `true` bila keempat sudut gambarnya hijau padat.
+static func _has_chroma_background(image: Image) -> bool:
+	if image.is_compressed() and image.decompress() != OK:
+		return false
+	var last: Vector2i = image.get_size() - Vector2i.ONE
+	for corner: Vector2i in [Vector2i.ZERO, Vector2i(last.x, 0), Vector2i(0, last.y), last]:
+		var color: Color = image.get_pixelv(corner)
+		if color.a < 0.5 or color.g8 - maxi(color.r8, color.b8) < _CHROMA_EXCESS:
+			return false
+	return true
+
+
+static func _key_out_chroma(source: Image, size: Vector2i) -> ImageTexture:
+	var image: Image = source.duplicate()
+	image.clear_mipmaps()
+	image.convert(Image.FORMAT_RGBA8)
+	if image.get_size() != size:
+		image.resize(size.x, size.y, Image.INTERPOLATE_NEAREST)
+	var pixels: PackedByteArray = image.get_data()
+	var edges: PackedInt32Array = []
+	for index: int in range(0, pixels.size(), 4):
+		var excess: int = pixels[index + 1] - maxi(pixels[index], pixels[index + 2])
+		if excess >= _CHROMA_EXCESS:
+			pixels[index + 3] = 0
+		elif excess > _SPILL_EXCESS:
+			edges.append(index)
+	# Hanya tepi yang dekat latar yang dikurangi hijaunya; hijau di dalam badan dibiarkan.
+	for index: int in edges:
+		if _is_near_transparent(pixels, index / 4, size):
+			pixels[index + 1] = maxi(pixels[index], pixels[index + 2]) + _SPILL_EXCESS
+	return ImageTexture.create_from_image(
+		Image.create_from_data(size.x, size.y, false, Image.FORMAT_RGBA8, pixels))
+
+
+static func _is_near_transparent(pixels: PackedByteArray, pixel: int, size: Vector2i) -> bool:
+	var x: int = pixel % size.x
+	var y: int = pixel / size.x
+	for near_y: int in range(maxi(0, y - _SPILL_REACH), mini(size.y, y + _SPILL_REACH + 1)):
+		for near_x: int in range(maxi(0, x - _SPILL_REACH), mini(size.x, x + _SPILL_REACH + 1)):
+			if pixels[(near_y * size.x + near_x) * 4 + 3] == 0:
+				return true
+	return false
 
 
 static func _find_portrait(prefix: String, emotion: String) -> Texture2D:
