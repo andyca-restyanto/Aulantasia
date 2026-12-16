@@ -779,6 +779,8 @@ BACKGROUND: clean flat solid light gray #DFE1E5. No text, no frame, no weapon, n
 
 ### Sembilan karakter baru
 
+Versi lengkap dengan lima emosi untuk tiap karakter ada di [ch3_dialogue_portrait_prompts.md](ch3_dialogue_portrait_prompts.md).
+
 Cassian adalah Key Character, jadi dahulukan. Selama potret mereka belum ada, game menampilkan kotak warna polos.
 
 **Lord Cassian Vance**

@@ -17,6 +17,7 @@ import base64
 import difflib
 import os
 import re
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -37,10 +38,13 @@ GROUPS = ["character", "npc", "horse"]
 RETRY_STATUSES = {429, 503, 529}
 # Kesalahan yang pasti terulang di gambar berikutnya; batch langsung berhenti.
 FATAL_STATUSES = {401, 402, 403, 404}
+# OpenRouter menahan saldo sebesar batas ini selama gambar dikerjakan. Satu gambar 1K memakai
+# sekitar 2.000 token; tanpa batas, saldo yang masih cukup pun ditolak.
+MAX_TOKENS = {"512": 8192, "1K": 8192, "2K": 12288}
 RATIO_TOLERANCE = 0.04
 HINTS = {
     401: f"Kunci ditolak. Periksa {API_KEY_VARIABLE} di environment variable atau .env.",
-    402: "Saldo atau batas kunci habis. Isi di https://openrouter.ai/settings/credits.",
+    402: "Saldo kurang (gambar butuh saldo akun minimal $1.00) atau batas kunci habis. Isi di https://openrouter.ai/settings/credits.",
     403: "Permintaan diblokir: izin kunci, atau isi prompt ditolak moderasi.",
     408: "Waktu habis di OpenRouter. Coba lagi.",
     413: "Gambar referensi terlalu besar. Perkecil dulu.",
@@ -62,7 +66,21 @@ def read_env_file(path: Path) -> dict[str, str]:
     return values
 
 
+def check_env_ignored() -> None:
+    """Berkas .env yang bisa ter-commit membocorkan kunci, jadi dihentikan sebelum dipakai."""
+    if not ENV_FILE.is_file():
+        return
+    try:
+        result = subprocess.run(
+            ["git", "check-ignore", "-q", ENV_FILE.name], cwd=ENV_FILE.parent, check=False)
+    except OSError:
+        return  # Tanpa git tidak ada yang bisa ter-commit dari sini.
+    if result.returncode == 1:
+        raise FatalError("Berkas .env belum diabaikan git. Tambahkan baris .env di .gitignore dulu.")
+
+
 def get_api_key() -> str:
+    check_env_ignored()
     key = os.environ.get(API_KEY_VARIABLE, "").strip()
     key = key or read_env_file(ENV_FILE).get(API_KEY_VARIABLE, "")
     if not key:
@@ -103,10 +121,13 @@ class Client:
             except self.requests.RequestException as error:
                 # Tidak diulang sendiri: gambarnya mungkin sudah dikerjakan dan ditagih.
                 raise ImageError(f"Tidak bisa menghubungi OpenRouter: {error}") from error
-            if response.status_code not in RETRY_STATUSES or attempt == core.ATTEMPTS - 1:
+            # Saldo masih tertahan permintaan sebelumnya, bukan benar-benar habis.
+            is_held = response.status_code == 402 and "in-flight" in response.text
+            if not (response.status_code in RETRY_STATUSES or is_held) or attempt == core.ATTEMPTS - 1:
                 break
             delay = response.headers.get("Retry-After", "")
-            time.sleep(min(int(delay), 60) if delay.isdigit() else 3 * 2 ** attempt)
+            time.sleep(min(int(delay), 60) if delay.isdigit() else (
+                20 if is_held else 3 * 2 ** attempt))
         try:
             data = response.json()
         except ValueError:
@@ -197,11 +218,14 @@ def build_request(task: ImageTask) -> dict:
         image_config["aspect_ratio"] = task.aspect_ratio
     if task.background != "auto":
         image_config["background"] = task.background
-    return {
+    request = {
         "model": task.model,
         "messages": [{"role": "user", "content": content}],
         "modalities": ["image", "text"],
         "image_config": image_config}
+    if task.image_size in MAX_TOKENS:
+        request["max_tokens"] = MAX_TOKENS[task.image_size]
+    return request
 
 
 def get_text(message: dict) -> str:
@@ -336,28 +360,35 @@ def run_batch(options: argparse.Namespace) -> int:
         print("Dibatalkan.")
         return 0
 
-    failures = done = 0
+    failed: list[str] = []
+    made: list[str] = []
     # Baru disusun saat gilirannya: arah lain memakai gambar arah depan yang baru jadi.
     makers = [lambda item=item: batch.create_task(*item) for items in stages for item in items]
     makers += [lambda task=task: task for task in extra]
-    for make in makers:
+    for index, make in enumerate(makers):
+        if index:
+            time.sleep(options.delay)
         task = make()
         try:
             core.check_task(task)
             run_task(client, task)
-            done += 1
+            made.append(show_path(task.output))
         except (ImageError, OSError) as error:
-            failures += 1
+            failed.append(show_path(task.output))
             print(f"GAGAL  {show_path(task.output)}: {error}", file=sys.stderr, flush=True)
             if isinstance(error, FatalError):
                 print("Batch dihentikan; gambar berikutnya akan gagal karena sebab yang sama.",
                       file=sys.stderr)
                 break
-    print(f"Selesai: {done} berhasil, {failures} gagal, {count - done - failures} belum dicoba. "
-          f"Biaya ${client.spent:.4f}.")
-    if failures:
+    print(f"\nSelesai: {len(made)} berhasil, {len(failed)} gagal, "
+          f"{count - len(made) - len(failed)} belum dicoba. Biaya ${client.spent:.4f}.")
+    for title, names in (("Berhasil", made), ("Gagal", failed)):
+        if names:
+            print(f"{title}:")
+            print("\n".join(f"  {name}" for name in names))
+    if failed:
         print("Jalankan lagi tanpa --force untuk membuat yang belum ada saja.")
-    return 1 if failures else 0
+    return 1 if failed else 0
 
 
 def confirm() -> bool:
@@ -386,7 +417,10 @@ def parse_arguments() -> argparse.Namespace:
                     "Panduan: docs/openrouter.md")
     parser.add_argument("--model", default=DEFAULT_MODEL, help=f"bawaan: {DEFAULT_MODEL}")
     parser.add_argument("--size", choices=core.IMAGE_SIZES, help="bawaan: 1K")
-    parser.add_argument("--force", action="store_true", help="timpa hasil yang sudah ada")
+    existing = parser.add_mutually_exclusive_group()
+    existing.add_argument("--skip-existing", action="store_true",
+                          help="batch melewati gambar yang sudah ada (sudah bawaannya)")
+    existing.add_argument("--force", action="store_true", help="timpa hasil yang sudah ada")
     parser.add_argument("--dry-run", action="store_true", help="periksa saja, tanpa biaya")
     parser.add_argument("--check", action="store_true",
                         help="periksa kunci dan nama model, tanpa biaya")
@@ -408,6 +442,8 @@ def parse_arguments() -> argparse.Namespace:
     batch.add_argument("--sheet", nargs="+", metavar="SHEET",
                        help="hanya sheet ini, misalnya overworld_sheet")
     batch.add_argument("--show-prompts", action="store_true", help="tampilkan juga promptnya")
+    batch.add_argument("--delay", type=float, default=2.0, metavar="DETIK",
+                       help="jeda antarpermintaan (bawaan: 2)")
     batch.add_argument("--yes", action="store_true", help="jangan bertanya sebelum mulai")
     return parser.parse_args()
 

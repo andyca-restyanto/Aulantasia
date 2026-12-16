@@ -206,7 +206,10 @@ def main() -> None:
         if overworld and needs_build(overworld):
             build_partial_overworld(overworld)
         if walk and needs_build(walk):
-            if overworld and overworld.exists():
+            # Sheet pinjaman (mis. NPC Chapter 3 yang memakai sheet NPC lain) milik pemiliknya.
+            is_own_sheet = overworld and (
+                walk.stem.removesuffix("_sheet") == overworld.stem.removesuffix("_overworld_sheet"))
+            if is_own_sheet and overworld.exists():
                 build_walk_from_overworld(overworld, walk)
             elif walk.stem == f"{entry['id']}_sheet":
                 # Sheet pinjaman dibuat oleh pemiliknya, jadi tidak boleh ditimpa boneka.

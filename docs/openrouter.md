@@ -46,18 +46,19 @@ python tools/openrouter_nanobanana3.py --batch                                  
 | `horse` | 4 acuan kuda, dari `tools/openrouter_ch3.json` | `assets/references/ch3/` |
 
 - Gambar dibuat berurutan: semua arah depan dulu, lalu arah lain dan battle sheet yang menirunya, lalu kuda. Periksa arah depannya sebelum melanjutkan.
-- Yang sudah ada dilewati, jadi perintah yang sama aman diulang setelah gagal atau saldo habis.
-- Satu gambar 1K sekitar $0,0336 (Desember 2026). Biaya sebenarnya dicetak di akhir.
+- Yang sudah ada dilewati, jadi perintah yang sama aman diulang setelah gagal atau saldo habis. `--skip-existing` menuliskan aturan bawaan ini; `--force` menimpanya.
+- Ada jeda 2 detik antarpermintaan; ubah lewat `--delay`.
+- Satu gambar 1K memakan sekitar $0,042 (Desember 2026), sedikit di atas perkiraan skrip karena token prompt juga ditagih. OpenRouter menolak permintaan gambar bila saldo akun di bawah $1,00. Biaya sebenarnya dicetak di akhir.
 - Kuda hanya menjadi acuan bentuk untuk `tools/build_horse_sprites.py`; game tidak memuatnya.
 
-Setelah kelima arah seorang tokoh lengkap, jalankan `python tools/build_sprite_sheets.py`, lalu buka Godot. Pemeriksaan gambarnya ada di [ch3_manual_asset_prompts.md](ch3_manual_asset_prompts.md#11-memasang-ke-godot-4).
+Setelah kelima arah seorang tokoh lengkap, jalankan `python tools/build_sprite_sheets.py`, lalu `python tools/build_placeholder_sprites.py` (arah yang belum ada dipinjam dari arah terdekat), lalu buka Godot. Pemeriksaan gambarnya ada di [ch3_manual_asset_prompts.md](ch3_manual_asset_prompts.md#11-memasang-ke-godot-4).
 
 ## 4. Bila gagal
 
 | Pesan | Penyebab |
 |---|---|
 | `menolak (401)` | Kunci salah atau sudah dihapus |
-| `menolak (402)` | Saldo atau batas kunci habis |
+| `menolak (402)` | Saldo akun di bawah $1,00, atau batas kunci habis |
 | `menolak (404)`, atau `Model ... tidak ada` | Nama model berubah. Skrip menampilkan nama yang mirip; pakai lewat `--model` |
 | `menolak (429)` | Terlalu cepat. Skrip sudah mencoba ulang tiga kali; tunggu sebentar |
 | `Model tidak mengembalikan gambar` | Prompt ditolak, atau modelnya bukan model gambar |
