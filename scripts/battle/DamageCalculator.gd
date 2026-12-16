@@ -88,10 +88,14 @@ static func calculate_magic_damage(
 ## Penyembuhan: (MGC + sihir senjata) x `power_multiplier` spell-nya x `heal_factor`.
 static func calculate_magic_heal(
 		caster: BattleUnit, power_multiplier: float, target: BattleUnit) -> HitResult:
-	var heal_factor: float = DataManager.read_float(
-		DataManager.get_entry("battle_rules", "magic"), "heal_factor", 1.0)
 	return create_heal(target, roundi(
-		_get_magic_stat(caster) * power_multiplier * heal_factor * caster.spell_power_factor))
+		get_magic_heal_power(_get_magic_stat(caster), power_multiplier) * caster.spell_power_factor))
+
+
+## `magic` = MGC + sihir senjata. Dipakai juga oleh sihir penyembuh di luar pertarungan (GameState).
+static func get_magic_heal_power(magic: int, power_multiplier: float) -> float:
+	return magic * power_multiplier * DataManager.read_float(
+		DataManager.get_entry("battle_rules", "magic"), "heal_factor", 1.0)
 
 
 static func create_heal(target: BattleUnit, amount: int) -> HitResult:

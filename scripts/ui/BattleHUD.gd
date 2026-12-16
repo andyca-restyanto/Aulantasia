@@ -135,10 +135,7 @@ func _show_commands() -> void:
 	_set_enabled(_rune_button, _actor.get_spells().any(_actor.can_cast))
 	_set_enabled(_item_button, not GameState.get_battle_item_ids().is_empty())
 	_set_enabled(_unite_button, not _turn_manager.get_available_unites(_actor).is_empty())
-	var can_flee: bool = _turn_manager.can_flee()
-	_set_enabled(_flee_button, can_flee)
-	_flee_button.text = _get_text("commands", "flee")
-	if can_flee:
+	if _turn_manager.can_flee():
 		_flee_button.text = _get_text("labels", "flee_option").format(
 			{"chance": roundi(_turn_manager.get_flee_chance() * 100.0)})
 	_refresh_command_panel(true)
@@ -248,6 +245,8 @@ func _refresh_command_panel(is_choosing: bool) -> void:
 	var is_auto: bool = _auto_button.button_pressed
 	for button: Button in _manual_buttons:
 		button.visible = is_choosing
+	# Di luar pertarungan acak, Kabur tidak ditawarkan sama sekali.
+	_flee_button.visible = is_choosing and _turn_manager.can_flee()
 	_auto_button.text = (
 		_get_text("labels", "auto_on") if is_auto else _get_text("commands", "auto"))
 	_command_panel.visible = is_choosing or is_auto

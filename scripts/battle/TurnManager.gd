@@ -97,13 +97,9 @@ func has_fled() -> bool:
 	return _has_fled
 
 
-## `false` melawan boss, atau bila encounter melarangnya (`can_flee: false`) karena ceritanya
-## tidak bisa diulang.
+## Hanya `true` di pertarungan acak (`BattleRequest.can_escape`), dan tidak pernah melawan boss.
 func can_flee() -> bool:
-	var encounter: Dictionary = DataManager.get_encounter(_request.encounter_id)
-	if encounter.has("can_flee") and not DataManager.read_bool(encounter, "can_flee", true):
-		return false
-	return not _enemies.any(func(enemy: BattleUnit) -> bool:
+	return _request.can_escape and not _enemies.any(func(enemy: BattleUnit) -> bool:
 		return DataManager.read_bool(DataManager.get_enemy(enemy.unit_id), "is_boss", false))
 
 

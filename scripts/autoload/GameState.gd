@@ -6,6 +6,8 @@ extends Node
 ## Data statis dibaca dari DataManager (harus terdaftar lebih dulu di autoload).
 ## Setiap perubahan diumumkan lewat EventBus.
 
+## Biaya satu kali memakai sihir, dari jatah charge di level sihirnya.
+const SPELL_CHARGE_COST: int = 1
 const PARTY_SIZE: int = 6
 ## Batas `guest_party`.
 const GUEST_SIZE: int = 2
@@ -644,15 +646,16 @@ func get_total_stats(state: CharacterState) -> Dictionary[String, int]:
 		DataManager.get_character(state.character_id), state.level, state.equipped_gear)
 
 
-## Membagikan EXP kemenangan: penuh untuk `survivor_ids`, sebagian untuk anggota cadangan dan
-## yang menunggu di bar markas (`reserve_experience_ratio`) supaya tidak tertinggal jauh, dan tidak
-## ada untuk anggota aktif yang tumbang.
+## Membagikan EXP kemenangan: penuh untuk `survivor_ids` dan sebagian untuk `reserve_party`
+## (`reserve_experience_ratio`). Anggota aktif yang tumbang, yang menunggu di bar markas, yang
+## sedang pergi, dan Guest tidak mendapat apa-apa.
 func give_battle_experience(amount: int, survivor_ids: Array[String]) -> void:
 	for character_id: String in survivor_ids:
-		_add_experience(_roster[character_id], amount)
+		if active_party.has(character_id):
+			_add_experience(_roster[character_id], amount)
 	var ratio: float = DataManager.read_float(
 		DataManager.get_entry("battle_rules", "leveling"), "reserve_experience_ratio", 0.0)
-	for character_id: String in reserve_party + waiting_party:
+	for character_id: String in reserve_party:
 		_add_experience(_roster[character_id], roundi(amount * ratio))
 
 
@@ -864,7 +867,7 @@ func can_use_field_item(item_id: String, character_id: String) -> bool:
 	if get_item_count(item_id) <= 0 or not is_field_item(item_id):
 		return false
 	var effect: String = DataManager.read_string(DataManager.get_item(item_id), "effect_type", "")
-	for target_id: String in _get_item_targets(item_id, character_id):
+	for target_id: String in _get_field_targets(DataManager.get_item(item_id), character_id):
 		var state: CharacterState = _roster[target_id]
 		if effect == EFFECT_HEAL and state.current_hp < _get_max_hp(state):
 			return true
@@ -888,7 +891,7 @@ func use_field_item(item_id: String, character_id: String) -> bool:
 	var item: Dictionary = DataManager.get_item(item_id)
 	var amount: int = DataManager.read_int(item, "amount", 0)
 	var is_heal: bool = DataManager.read_string(item, "effect_type", "") == EFFECT_HEAL
-	for target_id: String in _get_item_targets(item_id, character_id):
+	for target_id: String in _get_field_targets(item, character_id):
 		var state: CharacterState = _roster[target_id]
 		if is_heal:
 			state.current_hp = mini(state.current_hp + amount, _get_max_hp(state))
@@ -899,8 +902,77 @@ func use_field_item(item_id: String, character_id: String) -> bool:
 	return remove_item(item_id)
 
 
-func _get_item_targets(item_id: String, character_id: String) -> Array[String]:
-	if DataManager.read_string(DataManager.get_item(item_id), "target", "") == TARGET_ALL_ALLIES:
+## Sihir penyembuh milik anggota yang bisa dipakai di luar pertarungan: sudah terbuka, `usable_in`-nya
+## berisi `field`, dan level karakternya cukup untuk punya charge di level sihir itu.
+func get_field_spells(character_id: String) -> Array[Dictionary]:
+	var spells: Array[Dictionary] = []
+	if not (active_party + reserve_party).has(character_id):
+		return spells
+	var state: CharacterState = _roster[character_id]
+	var max_charges: Array[int] = get_max_spell_charges(state)
+	for spell: Dictionary in get_equipped_spells(state):
+		if (
+				spell.has("usable_in") and DataManager.read_array(spell, "usable_in").has("field")
+				and DataManager.read_string(spell, "effect_type", "") == EFFECT_HEAL
+				and max_charges[DataManager.read_int(spell, "spell_level", 1) - 1] > 0):
+			spells.append(spell)
+	return spells
+
+
+## Rune terpasang yang memuat `spell`; `""` jika tidak ada.
+func get_spell_rune_id(character_id: String, spell: Dictionary) -> String:
+	for rune_id: String in _roster[character_id].equipped_runes.values():
+		if not rune_id.is_empty() and DataManager.read_array(
+				DataManager.get_rune(rune_id), "spells").has(spell):
+			return rune_id
+	return ""
+
+
+## HP yang dipulihkan sihir ini per sasaran; rumusnya sama dengan di pertarungan.
+func get_field_heal_amount(character_id: String, spell: Dictionary) -> int:
+	var magic: int = get_total_stats(_roster[character_id])["mgc"]
+	var weapon: Dictionary = DataManager.read_dict(
+		DataManager.get_character(character_id), "weapon")
+	if weapon.has("base_magic_damage"):
+		magic += DataManager.read_int(weapon, "base_magic_damage", 0)
+	return roundi(DamageCalculator.get_magic_heal_power(
+		magic, DataManager.read_float(spell, "power_multiplier", 1.0)))
+
+
+## `true` jika charge-nya cukup dan ada sasaran yang HP-nya belum penuh. `target_id` diabaikan
+## untuk sihir `all_allies`, yang mengenai seluruh party aktif.
+func can_cast_field_spell(caster_id: String, spell: Dictionary, target_id: String) -> bool:
+	if not get_field_spells(caster_id).has(spell):
+		return false
+	var charge_index: int = DataManager.read_int(spell, "spell_level", 1) - 1
+	if _roster[caster_id].spell_charges[charge_index] < SPELL_CHARGE_COST:
+		return false
+	return _get_field_targets(spell, target_id).any(func(id: String) -> bool:
+		return _roster[id].current_hp < _get_max_hp(_roster[id]))
+
+
+## Memakai sihir penyembuh di luar pertarungan. Mengembalikan HP yang pulih per karakter; kosong
+## tanpa mengurangi charge jika tidak ada gunanya.
+func cast_field_spell(
+		caster_id: String, spell: Dictionary, target_id: String) -> Dictionary[String, int]:
+	var healed: Dictionary[String, int] = {}
+	if not can_cast_field_spell(caster_id, spell, target_id):
+		return healed
+	var amount: int = get_field_heal_amount(caster_id, spell)
+	_roster[caster_id].spell_charges[
+		DataManager.read_int(spell, "spell_level", 1) - 1] -= SPELL_CHARGE_COST
+	for id: String in _get_field_targets(spell, target_id):
+		var state: CharacterState = _roster[id]
+		var old_hp: int = state.current_hp
+		state.current_hp = mini(old_hp + amount, _get_max_hp(state))
+		if state.current_hp > old_hp:
+			healed[id] = state.current_hp - old_hp
+	return healed
+
+
+## Sasaran item atau sihir `data` di luar pertarungan, menurut `target`-nya.
+func _get_field_targets(data: Dictionary, character_id: String) -> Array[String]:
+	if DataManager.read_string(data, "target", "") == TARGET_ALL_ALLIES:
 		return active_party
 	var targets: Array[String] = []
 	if is_recruited(character_id):

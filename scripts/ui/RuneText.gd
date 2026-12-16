@@ -1,6 +1,6 @@
 class_name RuneText
 extends RefCounted
-## Teks elemen dan sihir sebuah Rune, dipakai ShopUI dan RunePanel.
+## Teks elemen dan sihir sebuah Rune, dipakai toko, tas, dan menu party.
 ## Formatnya dari `runes` di `menu_text.json`.
 
 
@@ -25,6 +25,31 @@ static func describe_spells(rune: Dictionary) -> PackedStringArray:
 			"name": DataManager.read_string(data, "name", ""),
 			"description": DataManager.read_string(data, "description", "")}))
 	return lines
+
+
+## Sihir dari semua Rune yang dipakai karakter, dikelompokkan per level beserta sisa MP-nya.
+## Kosong bila Rune-nya tidak punya sihir.
+static func describe_character_spells(state: GameState.CharacterState) -> String:
+	var max_charges: Array[int] = GameState.get_max_spell_charges(state)
+	var known: Array[Dictionary] = GameState.get_equipped_spells(state)
+	var groups: PackedStringArray = []
+	for level: int in range(1, RuneRules.SPELL_LEVEL_COUNT + 1):
+		var names: PackedStringArray = []
+		for spell: Dictionary in known + GameState.get_locked_spells(state):
+			if DataManager.read_int(spell, "spell_level", 0) != level:
+				continue
+			var spell_name: String = DataManager.read_string(spell, "name", "")
+			# Level karakternya belum cukup, atau syarat sihirnya sendiri belum terpenuhi.
+			if max_charges[level - 1] <= 0 or not known.has(spell):
+				spell_name = get_text("rune_locked").format({"name": spell_name})
+			names.append(spell_name)
+		if not names.is_empty():
+			groups.append(get_text("spell_group").format({
+				"level": level,
+				"charges": state.spell_charges[level - 1],
+				"max_charges": max_charges[level - 1],
+				"names": ", ".join(names)}))
+	return "     ".join(groups)
 
 
 static func get_rune_name(rune_id: String) -> String:

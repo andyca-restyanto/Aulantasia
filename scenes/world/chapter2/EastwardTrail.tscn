@@ -27,6 +27,8 @@
 [ext_resource type="PackedScene" path="res://scenes/world/DialogueActor.tscn" id="24_dialogueactor"]
 [ext_resource type="Script" path="res://scripts/world/MapExit.gd" id="25_mapexit"]
 [ext_resource type="Script" path="res://scripts/world/TownBoundary.gd" id="tb_townboundary"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/MistDeer.tscn" id="mistdeer"]
+[ext_resource type="Script" path="res://scripts/world/DeerCutscene.gd" id="deercutscene"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1"]
 size = Vector3(110, 1, 110)
@@ -432,3 +434,35 @@ tree_spacing = 2.6
 [node name="DialogueFacing" type="Node" parent="Story" node_paths=PackedStringArray("player")]
 script = ExtResource("dialoguefacing")
 player = NodePath("../../Player")
+
+[node name="MistDeer" parent="Actors" instance=ExtResource("mistdeer")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.3, 0, -0.9)
+starts_hidden = true
+
+[node name="DeerStart" type="Marker3D" parent="Story"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.6, 0, -1.2)
+
+[node name="DeerBehindSpot" type="Marker3D" parent="Story"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.3, 0, -0.9)
+
+[node name="DeerLeaveSpot" type="Marker3D" parent="Story"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.2, 0, -1.4)
+
+[node name="DeerArrive" type="Node3D" parent="Story" node_paths=PackedStringArray("deer", "player", "dialogue_facing", "start", "target")]
+script = ExtResource("deercutscene")
+act = 3
+deer = NodePath("../../Actors/MistDeer")
+player = NodePath("../../Player")
+dialogue_facing = NodePath("../DialogueFacing")
+start = NodePath("../DeerStart")
+target = NodePath("../DeerBehindSpot")
+cutscene_id = "thalion_deer_arrive"
+
+[node name="DeerLeave" type="Node3D" parent="Story" node_paths=PackedStringArray("deer", "player", "dialogue_facing", "target")]
+script = ExtResource("deercutscene")
+act = 4
+deer = NodePath("../../Actors/MistDeer")
+player = NodePath("../../Player")
+dialogue_facing = NodePath("../DialogueFacing")
+target = NodePath("../DeerLeaveSpot")
+cutscene_id = "thalion_deer_leave"

@@ -12,6 +12,10 @@ const MIN_DISTANCE: float = 0.3
 
 @export var player: PlayerController3D
 
+## Selama diisi, semua pemeran melihat ke sini, mis. hewan yang tidak berbicara. Kosong lagi di baris
+## berikutnya.
+var focus: Node3D
+
 ## Pemeran yang berbicara di dialog ini: ID -> PlayerController3D, DialogueActor, atau NPCInteractable.
 var _cast: Dictionary[String, Node3D] = {}
 var _nodes: Array = []
@@ -33,11 +37,13 @@ func _process(_delta: float) -> void:
 		var member: Node3D = _cast[id]
 		if not is_instance_valid(member) or not member.visible:
 			continue
-		if not _party_facing.is_empty():
+		if focus == null and not _party_facing.is_empty():
 			if party.has(id):
 				_turn(member, CharacterSprite3D.Facing[_party_facing])
 			continue
-		var target: Node3D = _cast.get(_listener_id if id == _speaker_id else _speaker_id)
+		var target: Node3D = focus
+		if target == null:
+			target = _cast.get(_listener_id if id == _speaker_id else _speaker_id)
 		if target == null or not target.visible:
 			continue
 		var direction: Vector3 = target.global_position - member.global_position
@@ -96,6 +102,7 @@ func _on_event_bus_dialogue_node_shown(dialogue_id: String, node_id: String) -> 
 		_nodes = DataManager.read_array(DataManager.get_dialogue(dialogue_id), "nodes")
 		_gather_cast(dialogue_id)
 		set_process(true)
+	focus = null
 	var node: Dictionary = _find_node(node_id)
 	_party_facing = DataManager.read_optional_string(node, "party_facing").to_upper()
 	if not _party_facing.is_empty() and not CharacterSprite3D.Facing.has(_party_facing):
@@ -115,6 +122,7 @@ func _on_event_bus_dialogue_finished(_dialogue_id: String) -> void:
 		if is_instance_valid(member) and member is NPCInteractable:
 			(member as NPCInteractable).restore_facing()
 	_cast.clear()
+	focus = null
 	_speaker_id = ""
 	_listener_id = ""
 	_party_facing = ""

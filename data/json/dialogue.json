@@ -6552,16 +6552,25 @@
     "ch2_ev04_aethelgard_council": {
       "trigger_condition": {
         "required_flag": "ch2_garrick_joined",
-        "blocked_by_flag": "ch2_aethelgard_pledged"
+        "blocked_by_flag": "ch2_aethelgard_intro_done"
       },
       "nodes": [
         {
           "node_id": "start",
+          "speaker_id": "npc_aethelgard_commander",
+          "speaker_name": "Komandan Isolde",
+          "emotion": "surprised",
+          "portrait_side": "right",
+          "text": "Garrick? Tumben kamu mau masuk ke balik tembok. Dan tamumu banyak juga.",
+          "next_node": "tower_blast"
+        },
+        {
+          "node_id": "tower_blast",
           "speaker_id": "narrator",
           "speaker_name": "",
           "emotion": "neutral",
           "portrait_side": "left",
-          "text": "Tembok Aethelgard menjulang lebih tinggi dari pohon mana pun. Dari salah satu menaranya tiba-tiba keluar asap hijau, disusul bunyi ledakan.",
+          "text": "Belum sempat ada yang menjawab, asap hijau keluar dari salah satu menara, disusul bunyi ledakan.",
           "next_node": "isolde_calm"
         },
         {
@@ -6718,7 +6727,8 @@
           "actions": [
             { "type": "set_flag", "flag_name": "ch2_thalion_escape_locked", "value": true },
             { "type": "set_flag", "flag_name": "ch2_sub_thalion_open", "value": true },
-            { "type": "set_flag", "flag_name": "ch2_aethelgard_pledged", "value": true }
+            { "type": "set_flag", "flag_name": "ch2_aethelgard_pledged", "value": true },
+            { "type": "set_flag", "flag_name": "ch2_aethelgard_intro_done", "value": true }
           ],
           "next_node": null
         }
@@ -7158,6 +7168,9 @@
           "emotion": "happy",
           "portrait_side": "left",
           "text": "Sini, kutiup pelan-pelan, biar dia tenang. Nah... pinter. Tahan sebentar, ya.",
+          "enter_actions": [
+            { "type": "play_cutscene", "cutscene_id": "thalion_deer_calm", "pause_dialogue": true }
+          ],
           "next_node": "thalion_free"
         },
         {
@@ -7167,6 +7180,9 @@
           "emotion": "happy",
           "portrait_side": "right",
           "text": "Lepas. Dia nggak lari jauh, lho. Dia nungguin kalian.",
+          "enter_actions": [
+            { "type": "play_cutscene", "cutscene_id": "thalion_deer_free", "pause_dialogue": true }
+          ],
           "next_node": "scout_back"
         },
         {
@@ -7277,6 +7293,9 @@
           "emotion": "neutral",
           "portrait_side": "left",
           "text": "Rusa kabut itu menempelkan moncongnya ke tangan kanan Raiden, pas di atas segelnya. Lalu ia berjalan masuk ke kabut tanpa suara.",
+          "enter_actions": [
+            { "type": "play_cutscene", "cutscene_id": "thalion_deer_farewell", "pause_dialogue": true }
+          ],
           "next_node": "yumi_deer"
         },
         {
@@ -8482,6 +8501,42 @@
           "emotion": "angry",
           "portrait_side": "right",
           "text": "Tuan Roderic! Siapa saja! Ini Garrick! Jawab!",
+          "next_node": "hoofbeats"
+        },
+        {
+          "node_id": "hoofbeats",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Yang menjawab derap kaki kuda. Seorang penunggang Vaelen memacu kudanya ke gerbang, dan dua pasukan berkuda Zepharion mengejar di belakangnya.",
+          "enter_actions": [
+            { "type": "play_cutscene", "cutscene_id": "vaelen_gate_chase", "pause_dialogue": true }
+          ],
+          "next_node": "guard_shout"
+        },
+        {
+          "node_id": "guard_shout",
+          "speaker_id": "npc_vaelen_gate_guard",
+          "speaker_name": "Penjaga Gerbang",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Itu orang kita! Tahan yang di belakangnya! Menara, panah!",
+          "enter_actions": [
+            { "type": "play_cutscene", "cutscene_id": "vaelen_gate_volley", "pause_dialogue": true }
+          ],
+          "next_node": "guard_hold"
+        },
+        {
+          "node_id": "guard_hold",
+          "speaker_id": "npc_vaelen_gate_guard",
+          "speaker_name": "Penjaga Gerbang",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Mereka mundur! Jangan dikejar, jaga gerbangnya! Kapten Garrick sudah pulang!",
+          "enter_actions": [
+            { "type": "play_cutscene", "cutscene_id": "vaelen_gate_retreat", "pause_dialogue": true }
+          ],
           "next_node": "rider_found"
         },
         {
@@ -8491,6 +8546,9 @@
           "emotion": "sad",
           "portrait_side": "right",
           "text": "Kapten... Maaf. Mereka datang sebelum subuh. Mereka tahu jam ganti jaga kami, tahu kandang mana yang duluan. Kayak sudah punya jadwalnya.",
+          "enter_actions": [
+            { "type": "play_cutscene", "cutscene_id": "vaelen_rider_dismount", "pause_dialogue": true }
+          ],
           "next_node": "raiden_schedule"
         },
         {
@@ -8563,6 +8621,9 @@
           "emotion": "neutral",
           "portrait_side": "left",
           "text": "Dari balik asap, seekor kuda berjalan pincang. Si Bintang. Ia menggigit lengan baju Garrick, pelan sekali, lalu tidak mau melepaskannya.",
+          "enter_actions": [
+            { "type": "play_cutscene", "cutscene_id": "vaelen_star_returns", "pause_dialogue": true }
+          ],
           "next_node": "mira_rider"
         },
         {
@@ -9662,6 +9723,9 @@
           "emotion": "neutral",
           "portrait_side": "right",
           "text": "Di ujung lorong ini aman. Sudah kucek dua kali. Jangan kaget, yang napas di belakangmu itu rusa.",
+          "enter_actions": [
+            { "type": "play_cutscene", "cutscene_id": "thalion_deer_arrive", "pause_dialogue": true }
+          ],
           "next_node": "yumi_deer"
         },
         {
@@ -9670,6 +9734,7 @@
           "speaker_name": "Yumi",
           "emotion": "happy",
           "portrait_side": "left",
+          "party_facing": "up_left",
           "text": "Rusa yang waktu itu! Dia yang nuntun orang-orang keluar?",
           "next_node": "thalion_deer"
         },
@@ -9746,6 +9811,9 @@
           "emotion": "happy",
           "portrait_side": "right",
           "text": "Oh iya. Yang kelima itu, yang lewat di antara ranting. Bilang ke temanmu yang pemanah, nanti kuajari caranya.",
+          "enter_actions": [
+            { "type": "play_cutscene", "cutscene_id": "thalion_deer_leave", "pause_dialogue": true }
+          ],
           "actions": [
             { "type": "set_flag", "flag_name": "ch2_thalion_escape_locked", "value": true }
           ],
@@ -10393,6 +10461,56 @@
           "emotion": "neutral",
           "portrait_side": "right",
           "text": "Keputusan kami tidak berubah. Istirahatlah, lalu pergi.",
+          "next_node": null
+        }
+      ]
+    },
+    "field_ch2_isolde_workshop": {
+      "trigger_condition": {
+        "required_flag": "ch2_aethelgard_pledged",
+        "blocked_by_flag": "ch2_aethelgard_boss_cleared"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_aethelgard_commander",
+          "speaker_name": "Komandan Isolde",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Asap di bengkel timur itu makin tebal. Tolong tengok Bramwell sebelum kalian berangkat. Ledakannya sudah lewat jatah hari ini.",
+          "next_node": null
+        }
+      ]
+    },
+    "field_ch2_isolde_rejected": {
+      "trigger_condition": {
+        "required_flag": "ch2_sylvanveil_rejected"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_aethelgard_commander",
+          "speaker_name": "Komandan Isolde",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Jadi para Elf menolak. Ya sudah, sisi barat kujaga sendiri dulu. Kalau kalian dapat cara lain, kabari aku.",
+          "next_node": null
+        }
+      ]
+    },
+    "field_ch2_isolde_gate": {
+      "trigger_condition": {
+        "required_flag": "ch2_aethelgard_fallen",
+        "blocked_by_flag": "ch2_sylvanveil_fallen"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_aethelgard_commander",
+          "speaker_name": "Komandan Isolde",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Kalian masih di sini? Sylvanveil lebih butuh kalian. Pintu ini urusanku. Sana, lari!",
           "next_node": null
         }
       ]

@@ -203,6 +203,7 @@ func _on_event_bus_player_moved(world_position: Vector3) -> void:
 	_reset_distance()
 	var request: BattleRequest = BattleRequest.new()
 	request.encounter_id = DataManager.read_string(_zones[_zone_index], "encounter_id", "")
+	request.can_escape = true
 	request.enemy_slots = create_formation(
 		DataManager.get_encounter(request.encounter_id), GameState.active_party.size())
 	request.enemy_level_range = _get_level_range(_zones[_zone_index])

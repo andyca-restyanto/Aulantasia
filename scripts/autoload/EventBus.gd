@@ -159,6 +159,10 @@ signal war_battle_requested(request: WarBattleRequest)
 @warning_ignore("unused_signal")
 signal war_battle_started(war_battle_id: String)
 
+## Dipancarkan WarBattleArena begitu menang, saat pesannya mulai tampil.
+@warning_ignore("unused_signal")
+signal war_battle_won(war_battle_id: String)
+
 ## Pemain memilih mengulang War Battle yang baru saja kalah.
 @warning_ignore("unused_signal")
 signal war_battle_retry_requested()

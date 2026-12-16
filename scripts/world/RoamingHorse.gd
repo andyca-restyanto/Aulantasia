@@ -19,8 +19,9 @@ const WALK_FRAMES: int = 6
 ## Oktan layar (0 = kanan, searah jarum jam) -> baris sheet; oktan kiri memakai cerminannya.
 const OCTANT_ROWS: Array[int] = [0, 1, 2, 1, 0, 3, 4, 3]
 const MIRRORED_OCTANTS: Array[int] = [3, 4, 5]
-## Jarak tempuh satu putaran animasi jalan, supaya kukunya tidak tampak meluncur.
-const STRIDE_LENGTH: float = 0.56
+## Sprite berdiri di atas kuku yang paling dekat ke kamera, jadi tengah badannya sedikit di belakang.
+## Sebesar ini bayangannya digeser di tiap baris sheet, dalam kali panjang bayangan.
+const SHADOW_SETBACK: Array[float] = [0.07, 0.22, 0.26, 0.24, 0.28]
 const TURN_SECONDS: float = 0.14
 const LOWER_SECONDS: float = 0.22
 ## Lama satu kunyahan.
@@ -37,6 +38,8 @@ const GROUP: StringName = &"roaming_horses"
 ## Batas di peta (X, Z) yang tidak pernah dilewati, mis. bagian dalam pagar. Kosong = tanpa batas.
 @export var roam_area: Rect2 = Rect2()
 @export_range(0.1, 4.0, 0.05) var walk_speed: float = 0.65
+## Jarak tempuh satu putaran animasi jalan, supaya kukunya tidak tampak meluncur.
+@export_range(0.1, 2.0, 0.01) var stride_length: float = 0.56
 ## Ruang kosong yang dibutuhkan badannya ke segala arah.
 @export_range(0.2, 2.0, 0.01) var body_radius: float = 0.72
 
@@ -60,7 +63,7 @@ var _material: ShaderMaterial
 
 @onready var _sprite: Sprite3D = %Sprite
 @onready var _shape: CollisionShape3D = %CollisionShape
-@onready var _shadow: Node3D = %Shadow
+@onready var _shadow: Decal = %Shadow
 
 
 func _ready() -> void:
@@ -195,10 +198,15 @@ func _is_crowding(step: Vector3) -> bool:
 
 func _face(octant: int) -> void:
 	_octant = octant
-	var angle: float = -octant * CharacterSprite3D.OCTANT_ANGLE
-	_shape.rotation.y = angle
-	_shadow.rotation.y = angle
+	_shape.rotation.y = -octant * CharacterSprite3D.OCTANT_ANGLE
+	place_shadow(_shadow, octant)
 	_update_frame()
+
+
+## Memutar bayangan searah badan dan meletakkannya di bawah tengah badan; juga dipakai MountedRider.
+static func place_shadow(shadow: Decal, octant: int) -> void:
+	shadow.rotation.y = -octant * CharacterSprite3D.OCTANT_ANGLE
+	shadow.position.z = -shadow.size.x * SHADOW_SETBACK[OCTANT_ROWS[octant]]
 
 
 func _update_frame() -> void:
@@ -210,7 +218,7 @@ func _update_frame() -> void:
 			else:
 				column = FRAME_GRAZE + int(_state_time / CHEW_SECONDS) % 2
 		State.WALK:
-			column = FRAME_WALK + int(_walked / STRIDE_LENGTH * WALK_FRAMES) % WALK_FRAMES
+			column = FRAME_WALK + int(_walked / stride_length * WALK_FRAMES) % WALK_FRAMES
 	_sprite.flip_h = MIRRORED_OCTANTS.has(_octant)
 	_material.set_shader_parameter("is_mirrored", _sprite.flip_h)
 	_sprite.frame_coords = Vector2i(column, OCTANT_ROWS[_octant])

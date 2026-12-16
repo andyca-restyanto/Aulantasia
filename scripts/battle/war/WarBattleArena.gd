@@ -24,6 +24,8 @@ const GOAL_COLOR: Color = Color(1.0, 0.82, 0.3, 0.3)
 const ENEMY_BANNER_COLOR: Color = Color(1.0, 0.45, 0.38)
 const ALLY_BANNER_COLOR: Color = Color(0.6, 0.85, 1.0)
 const VICTORY_COLOR: Color = Color(1.0, 0.86, 0.5)
+## Pesan menang tampil cukup lama supaya lagu kemenangannya sampai ke puncak.
+const VICTORY_SECONDS: float = 4.2
 const BURNING_SUN_COLOR: Color = Color(1.0, 0.36, 0.14)
 const TEXT_LIFT: Vector3 = Vector3(0.0, 1.7, 0.0)
 const HIT_LIFT: Vector3 = Vector3(0.0, 0.6, 0.0)
@@ -397,8 +399,10 @@ func _win() -> void:
 	GameState.set_flag(DataManager.read_string(_data, "victory_flag", ""), true)
 	var potch: int = DataManager.read_int(_data, "reward_potch", 0)
 	GameState.add_potch(potch)
+	EventBus.war_battle_won.emit(war_battle_id)
 	await _hud.play_banner(
-		"victory", VICTORY_COLOR, _hud.get_text("victory_reward").format({"potch": potch}))
+		"victory", VICTORY_COLOR, _hud.get_text("victory_reward").format({"potch": potch}),
+		VICTORY_SECONDS)
 	EventBus.war_battle_finished.emit(true)
 
 

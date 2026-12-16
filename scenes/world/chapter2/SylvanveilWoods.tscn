@@ -43,6 +43,9 @@
 [ext_resource type="PackedScene" path="res://scenes/world/props/FogWallNight.tscn" id="91_fogwallnight"]
 [ext_resource type="Script" path="res://scripts/world/FlickerLight.gd" id="92_flickerlight"]
 [ext_resource type="Script" path="res://scripts/world/TownBoundary.gd" id="tb_townboundary"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/MistDeer.tscn" id="mistdeer"]
+[ext_resource type="Script" path="res://scripts/world/DeerCutscene.gd" id="deercutscene"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/IronSnare.tscn" id="ironsnare"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_mist_light"]
 material = ExtResource("32_mat_ember")
@@ -1412,3 +1415,48 @@ blocked_by_flag = "ch2_aethelgard_fallen"
 [node name="DialogueFacing" type="Node" parent="Story" node_paths=PackedStringArray("player")]
 script = ExtResource("dialoguefacing")
 player = NodePath("../../Player")
+
+[node name="DeerSnare" parent="Actors" instance=ExtResource("ironsnare")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 14.75, 0, 10.18)
+
+[node name="MistDeer" parent="Actors" node_paths=PackedStringArray("snare") instance=ExtResource("mistdeer")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.9, 0, 10.1)
+required_flag = "ch2_aethelgard_pledged"
+blocked_by_flag = "ch2_misstown_ambushed"
+freed_by_flags = Array[String](["ch2_thalion_deer_freed", "ch2_sub_thalion_done"])
+snare = NodePath("../DeerSnare")
+roam_radius = 1.6
+
+[node name="DeerFreeSpot" type="Marker3D" parent="Story"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.9, 0, 9.7)
+
+[node name="DeerMistSpot" type="Marker3D" parent="Story"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.6, 0, 8.6)
+
+[node name="DeerCalm" type="Node3D" parent="Story" node_paths=PackedStringArray("deer", "player", "dialogue_facing")]
+script = ExtResource("deercutscene")
+act = 0
+deer = NodePath("../../Actors/MistDeer")
+player = NodePath("../../Player")
+dialogue_facing = NodePath("../DialogueFacing")
+helper_id = "char_02"
+cutscene_id = "thalion_deer_calm"
+
+[node name="DeerFree" type="Node3D" parent="Story" node_paths=PackedStringArray("deer", "player", "dialogue_facing", "target")]
+script = ExtResource("deercutscene")
+act = 1
+deer = NodePath("../../Actors/MistDeer")
+player = NodePath("../../Player")
+dialogue_facing = NodePath("../DialogueFacing")
+target = NodePath("../DeerFreeSpot")
+cutscene_id = "thalion_deer_free"
+
+[node name="DeerFarewell" type="Node3D" parent="Story" node_paths=PackedStringArray("deer", "player", "dialogue_facing", "target")]
+script = ExtResource("deercutscene")
+act = 2
+deer = NodePath("../../Actors/MistDeer")
+player = NodePath("../../Player")
+dialogue_facing = NodePath("../DialogueFacing")
+target = NodePath("../DeerMistSpot")
+return_seconds = 6.0
+cutscene_id = "thalion_deer_farewell"

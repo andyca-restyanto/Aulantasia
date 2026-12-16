@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/StageHorse.gd" id="stagehorse"]
+[ext_resource type="Texture2D" path="res://assets/sprites/prop_horse_saddled.png" id="1_prop_horse_saddled"]
+[ext_resource type="Texture2D" path="res://assets/textures/fx_blob_shadow.png" id="2_fx_blob_shadow"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1"]
+size = Vector3(1.3, 1.2, 0.5)
+
+[node name="HorseSaddled" type="CharacterBody3D"]
+script = ExtResource("stagehorse")
+
+[node name="Sprite" type="Sprite3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.115, 0)
+layers = 2
+pixel_size = 0.0078125
+billboard = 2
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+cast_shadow = 1
+texture = ExtResource("1_prop_horse_saddled")
+hframes = 10
+vframes = 5
+
+[node name="Shadow" type="Decal" parent="."]
+unique_name_in_owner = true
+size = Vector3(1.45, 0.5, 0.7)
+texture_albedo = ExtResource("2_fx_blob_shadow")
+modulate = Color(1, 1, 1, 0.75)
+upper_fade = 0.5
+lower_fade = 0.5
+normal_fade = 0.6
+cull_mask = 1048573
+
+[node name="CollisionShape" type="CollisionShape3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("BoxShape3D_1")

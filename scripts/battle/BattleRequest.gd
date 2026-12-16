@@ -19,6 +19,9 @@ var turn_limit: int = 0
 var on_win_in_limit_item: String = ""
 ## Kunci di tabel `debuffs` pada `battle_rules.json`; `""` jika tidak ada.
 var initial_enemy_debuff: String = ""
+## Party hanya boleh kabur dari pertarungan acak (EncounterManager). Pertarungan cerita, patroli, dan
+## boss memakai nilai bawaan ini.
+var can_escape: bool = false
 
 
 static func from_action(action: Dictionary) -> BattleRequest:

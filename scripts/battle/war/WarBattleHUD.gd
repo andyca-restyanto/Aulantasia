@@ -121,13 +121,14 @@ func hide_actions() -> void:
 		button.queue_free()
 
 
-func play_banner(key: String, color: Color, subtitle: String = "") -> void:
+func play_banner(
+		key: String, color: Color, subtitle: String = "", hold_seconds: float = BANNER_SECONDS) -> void:
 	_banner_label.text = get_text(key) if subtitle.is_empty() else "%s\n%s" % [
 		get_text(key), subtitle]
 	_banner_label.add_theme_color_override(&"font_color", color)
 	var tween: Tween = create_tween()
 	tween.tween_property(_banner, "modulate:a", 1.0, 0.2)
-	tween.tween_interval(BANNER_SECONDS)
+	tween.tween_interval(hold_seconds)
 	tween.tween_property(_banner, "modulate:a", 0.0, 0.25)
 	await tween.finished
 

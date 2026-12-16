@@ -1,7 +1,7 @@
 class_name PartyMenu
 extends CanvasLayer
 ## Menu party: menukar posisi Front/Back Row dan karakter cadangan, memasang perlengkapan lewat
-## GearPanel, dan membuka isi tas lewat InventoryUI.
+## GearPanel, membuka isi tas lewat InventoryUI, dan memakai sihir penyembuh lewat FieldSpellUI.
 ##
 ## Dibuka dengan aksi input `open_menu` di field; permainan dijeda selama menu terbuka.
 ## Guest punya bagian sendiri: tidak bisa dipindahkan dan perlengkapannya hanya bisa dilihat.
@@ -30,6 +30,8 @@ var _is_in_dialogue: bool = false
 @onready var _potch_label: Label = %PotchLabel
 @onready var _inventory_button: Button = %InventoryButton
 @onready var _inventory: InventoryUI = %InventoryUI
+@onready var _field_spell_button: Button = %FieldSpellButton
+@onready var _field_spells: FieldSpellUI = %FieldSpellUI
 @onready var _save_button: Button = %SaveButton
 @onready var _settings_button: Button = %SettingsButton
 @onready var _control_settings: ControlSettingsUI = %ControlSettingsUI
@@ -51,6 +53,7 @@ var _is_in_dialogue: bool = false
 @onready var _detail_name_label: Label = %DetailNameLabel
 @onready var _detail_stats_label: Label = %DetailStatsLabel
 @onready var _detail_rune_label: Label = %DetailRuneLabel
+@onready var _detail_spell_label: Label = %DetailSpellLabel
 @onready var _detail_range_label: Label = %DetailRangeLabel
 
 
@@ -58,6 +61,7 @@ func _ready() -> void:
 	hide()
 	_title_label.text = _get_text("title")
 	_inventory_button.text = _get_text("open_inventory")
+	_field_spell_button.text = _get_text("open_field_spells")
 	_save_button.text = _get_text("save_game")
 	_settings_button.text = _get_text("settings")
 	_title_button.text = _get_text("return_to_title")
@@ -75,7 +79,9 @@ func _ready() -> void:
 		_guest_cards.append(_add_card(_guest_row, PartyMemberCard.GUEST))
 
 	_inventory_button.pressed.connect(_on_inventory_button_pressed)
-	_inventory.closed.connect(_on_inventory_closed)
+	_inventory.closed.connect(_on_sub_page_closed.bind(_inventory_button))
+	_field_spell_button.pressed.connect(_on_field_spell_button_pressed)
+	_field_spells.closed.connect(_on_sub_page_closed.bind(_field_spell_button))
 	_save_button.pressed.connect(_on_save_button_pressed)
 	_settings_button.pressed.connect(_on_settings_button_pressed)
 	_title_button.pressed.connect(_on_title_button_pressed)
@@ -226,6 +232,8 @@ func _show_detail(card: PartyMemberCard) -> void:
 		_detail_name_label.text = _get_text("empty_slot")
 		_detail_stats_label.text = ""
 		_detail_rune_label.text = ""
+		_detail_spell_label.text = ""
+		_detail_spell_label.hide()
 		_detail_range_label.text = ""
 		return
 	var data: Dictionary = DataManager.get_character(card.character_id)
@@ -252,6 +260,8 @@ func _show_detail(card: PartyMemberCard) -> void:
 			GearText.get_block_name(), GearText.format_percent(block_chance)])
 	_detail_stats_label.text = "     ".join(parts)
 	_detail_rune_label.text = _describe_runes(card.character_id)
+	_detail_spell_label.text = RuneText.describe_character_spells(state)
+	_detail_spell_label.visible = not _detail_spell_label.text.is_empty()
 	_detail_range_label.text = DataManager.read_string(
 		DataManager.get_entry("menu_text", "ranges"),
 		DataManager.read_string(DataManager.read_dict(data, "weapon"), "range", ""), "")
@@ -363,13 +373,20 @@ func _on_inventory_button_pressed() -> void:
 	_inventory.open()
 
 
-## HP anggota bisa berubah karena item yang dipakai, dan Nama Gema muncul setelah Prasasti dibuka.
-func _on_inventory_closed() -> void:
+func _on_field_spell_button_pressed() -> void:
+	_select(null)
+	_page.hide()
+	_field_spells.open()
+
+
+## HP dan MP bisa berubah karena item atau sihir yang dipakai, dan Nama Gema muncul setelah Prasasti
+## dibuka. Fokusnya kembali ke `button`, yang membuka halaman itu.
+func _on_sub_page_closed(button: Button) -> void:
 	_refresh()
 	if is_instance_valid(_detail_card):
 		_show_detail(_detail_card)
 	_page.show()
-	_inventory_button.grab_focus()
+	button.grab_focus()
 
 
 func _on_event_bus_party_changed(_party_slots: Array[String]) -> void:

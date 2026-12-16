@@ -1,10 +1,16 @@
 extends Node
-## Memutar BGM dan berpindah lagu dengan crossfade.
+## Memutar BGM, berpindah lagu dengan crossfade, dan memutar efek suara (`play_sfx()`).
 ##
 ## Lagu tiap peta diambil dari `bgm` di `maps.json`, lagu pertarungan dari `bgm` di
 ## `encounters.json` (opsional) atau `battle_bgm` di `audio.json`. Daftar file dan volumenya
 ## ada di `tracks` pada `audio.json`. Lagu peta bisa berganti menurut cerita lewat `variants`
 ## (`track` + `condition`, yang pertama terpenuhi dipakai), juga saat pemain sedang di peta itu.
+##
+## Menang memutar lagu kemenangan sekali: `victory_bgm` atau `war_victory_bgm` di `audio.json`, kecuali
+## pertarungannya punya `victory_bgm` sendiri. Lagu dengan `"loops": false` tidak berulang dan langsung
+## terdengar penuh, sementara lagu sebelumnya memudar.
+##
+## Efek suara ada di `sfx` pada `audio.json`.
 ##
 ## Volume pilihan pemain (`volumes` di `audio.json`, kuncinya nama bus) disimpan di `CONFIG_PATH`
 ## dan diatur lewat ControlSettingsUI.
@@ -12,6 +18,9 @@ extends Node
 const CONFIG_PATH: String = "user://audio.cfg"
 const CONFIG_SECTION: String = "volume"
 const BGM_BUS: StringName = &"BGM"
+const SFX_BUS: StringName = &"SFX"
+## Suara yang sama boleh terdengar bertumpuk sebanyak ini.
+const SFX_POLYPHONY: int = 4
 ## Ekstensi yang dicoba untuk tiap lagu, urut prioritas.
 const EXTENSIONS: Array[String] = ["ogg", "mp3", "wav"]
 
@@ -21,10 +30,17 @@ var current_track: String = ""
 ## Lagu peta yang sedang ditempati sebelum `variants` diperiksa; `""` di luar peta.
 var _map_track: String = ""
 
+## Lagu peta yang dikembalikan `end_scene_bgm()`.
+var _scene_map_track: String = ""
+## Lagu kemenangan pertarungan yang sedang berjalan.
+var _victory_track: String = ""
+
 ## Dua pemutar bergantian: satu untuk lagu sekarang, satu untuk lagu yang memudar.
 var _active_player: AudioStreamPlayer
 var _fading_player: AudioStreamPlayer
 var _fade_tween: Tween
+## ID efek suara -> pemutarnya, dibuat saat pertama kali dipakai.
+var _sfx_players: Dictionary[String, AudioStreamPlayer] = {}
 ## Lagu field sebelum pertarungan beserta posisinya, agar berlanjut setelah kembali.
 var _resume_track: String = ""
 var _resume_seconds: float = 0.0
@@ -39,7 +55,9 @@ func _ready() -> void:
 	EventBus.map_entered.connect(_on_event_bus_map_entered)
 	EventBus.flag_changed.connect(_on_event_bus_flag_changed)
 	EventBus.battle_started.connect(_on_event_bus_battle_started)
+	EventBus.battle_finished.connect(_on_event_bus_battle_finished)
 	EventBus.war_battle_started.connect(_on_event_bus_war_battle_started)
+	EventBus.war_battle_won.connect(_on_event_bus_war_battle_won)
 	EventBus.chapter_ended.connect(_on_event_bus_chapter_ended)
 	EventBus.game_over_requested.connect(stop_bgm)
 
@@ -65,16 +83,57 @@ func play_bgm(track_id: String, from_seconds: float = 0.0) -> void:
 	var stream: AudioStream = _load_stream(track_id)
 	if stream != null:
 		_active_player.stream = stream
-		_active_player.volume_linear = 0.0
 		_active_player.play(from_seconds)
-		_fade_tween.tween_property(
-			_active_player, "volume_linear", _get_volume_linear(track_id), fade_seconds
-		).set_ease(Tween.EASE_OUT)
+		if _is_looping(track_id):
+			_active_player.volume_linear = 0.0
+			_fade_tween.tween_property(
+				_active_player, "volume_linear", _get_volume_linear(track_id), fade_seconds
+			).set_ease(Tween.EASE_OUT)
+		else:
+			# Pembukanya tidak boleh tertelan crossfade.
+			_active_player.volume_linear = _get_volume_linear(track_id)
 	_fade_tween.chain().tween_callback(_fading_player.stop)
 
 
 func stop_bgm() -> void:
 	play_bgm("")
+
+
+## Lagu sementara selama adegan di peta; `end_scene_bgm()` mengembalikan lagu petanya.
+func play_scene_bgm(track_id: String) -> void:
+	if not _map_track.is_empty():
+		_scene_map_track = _map_track
+	play_bgm(track_id)
+
+
+func end_scene_bgm() -> void:
+	if _scene_map_track.is_empty():
+		return
+	var map_track: String = _scene_map_track
+	_scene_map_track = ""
+	play_bgm(_get_variant(map_track))
+	_map_track = map_track
+
+
+## Lagu kemenangan, menggantikan musik pertarungan. Bila filenya belum ada dipakai `victory_bgm`
+## bawaan, dan bila itu pun belum ada musik pertarungannya memudar sampai hening.
+func play_victory(track_id: String) -> void:
+	for candidate: String in [track_id, _get_setting("victory_bgm")]:
+		if not candidate.is_empty() and _has_stream(candidate):
+			play_bgm(candidate)
+			return
+	push_warning("AudioManager: lagu kemenangan '%s' belum ada, diputar hening." % track_id)
+	stop_bgm()
+
+
+## Memutar satu efek suara dari `sfx` di `audio.json`; hening bila filenya belum ada.
+func play_sfx(sfx_id: String) -> void:
+	if sfx_id.is_empty():
+		return
+	if not _sfx_players.has(sfx_id):
+		_sfx_players[sfx_id] = _create_sfx_player(sfx_id)
+	if _sfx_players[sfx_id].stream != null:
+		_sfx_players[sfx_id].play()
 
 
 # --- Volume ---
@@ -156,17 +215,51 @@ func _create_player() -> AudioStreamPlayer:
 	return player
 
 
-## Memuat lagu yang selalu berulang, atau `null` (hening) bila filenya belum ada.
+func _create_sfx_player(sfx_id: String) -> AudioStreamPlayer:
+	var data: Dictionary = DataManager.read_dict(DataManager.get_entry("audio", "sfx"), sfx_id)
+	var player: AudioStreamPlayer = AudioStreamPlayer.new()
+	player.bus = SFX_BUS
+	player.max_polyphony = SFX_POLYPHONY
+	player.volume_db = DataManager.read_float(data, "volume_db", 0.0)
+	player.stream = _find_stream(DataManager.read_string(data, "path", ""))
+	if player.stream == null:
+		push_warning("AudioManager: efek suara '%s' belum ada, dilewati." % sfx_id)
+	add_child(player)
+	return player
+
+
+## File pertama yang ada menurut urutan `EXTENSIONS`, atau `null`.
+func _find_stream(base_path: String) -> AudioStream:
+	for extension: String in EXTENSIONS:
+		var path: String = "%s.%s" % [base_path, extension]
+		if ResourceLoader.exists(path, "AudioStream"):
+			return load(path)
+	return null
+
+
+func _has_stream(track_id: String) -> bool:
+	return _find_stream(DataManager.read_optional_string(_get_track(track_id), "path")) != null
+
+
+func _is_looping(track_id: String) -> bool:
+	var track: Dictionary = _get_track(track_id)
+	return not track.has("loops") or DataManager.read_bool(track, "loops", true)
+
+
+func _get_setting(key: String) -> String:
+	return DataManager.read_optional_string(DataManager.get_entry("audio", "settings"), key)
+
+
+## Memuat lagu (berulang, kecuali `"loops": false`), atau `null` (hening) bila filenya belum ada.
 func _load_stream(track_id: String) -> AudioStream:
 	if track_id.is_empty():
 		return null
 	var base_path: String = DataManager.read_string(_get_track(track_id), "path", "")
-	for extension: String in EXTENSIONS:
-		var path: String = "%s.%s" % [base_path, extension]
-		if ResourceLoader.exists(path, "AudioStream"):
-			var stream: AudioStream = load(path)
+	var stream: AudioStream = _find_stream(base_path)
+	if stream != null:
+		if _is_looping(track_id):
 			_enable_loop(stream)
-			return stream
+		return stream
 	push_warning("AudioManager: file lagu '%s' belum ada (%s), diputar hening." % [
 		track_id, base_path])
 	return null
@@ -218,6 +311,7 @@ func _on_event_bus_map_entered(map_id: String, _display_name: String) -> void:
 	play_bgm(track_id, _resume_seconds if track_id == _resume_track else 0.0)
 	_map_track = map_track
 	_resume_track = ""
+	_scene_map_track = ""
 
 
 func _on_event_bus_flag_changed(_flag_name: String, _value: bool) -> void:
@@ -229,17 +323,29 @@ func _on_event_bus_flag_changed(_flag_name: String, _value: bool) -> void:
 
 
 func _on_event_bus_battle_started(encounter_id: String) -> void:
-	_play_battle_bgm(DataManager.read_optional_string(
-		DataManager.get_encounter(encounter_id), "bgm"))
+	_play_battle_bgm(DataManager.get_encounter(encounter_id), "victory_bgm")
+
+
+func _on_event_bus_battle_finished(is_victory: bool) -> void:
+	if is_victory:
+		play_victory(_victory_track)
 
 
 func _on_event_bus_war_battle_started(war_battle_id: String) -> void:
-	_play_battle_bgm(DataManager.read_optional_string(
-		DataManager.get_entry("war_battles", war_battle_id), "bgm"))
+	_play_battle_bgm(DataManager.get_entry("war_battles", war_battle_id), "war_victory_bgm")
 
 
-## `track_id` kosong = `battle_bgm` di `audio.json`.
-func _play_battle_bgm(track_id: String) -> void:
+func _on_event_bus_war_battle_won(_war_battle_id: String) -> void:
+	play_victory(_victory_track)
+
+
+## `bgm` dan `victory_bgm` di data pertarungannya boleh kosong; bawaannya `battle_bgm` dan
+## `victory_key` di `audio.json`.
+func _play_battle_bgm(battle: Dictionary, victory_key: String) -> void:
+	var track_id: String = DataManager.read_optional_string(battle, "bgm")
+	_victory_track = DataManager.read_optional_string(battle, "victory_bgm")
+	if _victory_track.is_empty():
+		_victory_track = _get_setting(victory_key)
 	# War Battle yang diulang tidak menggantikan lagu peta yang akan dilanjutkan nanti.
 	if track_id.is_empty() or track_id != current_track:
 		_resume_track = current_track

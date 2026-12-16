@@ -37,7 +37,7 @@ const FLEE_SECONDS: float = 0.9
 const FLEE_DISTANCE: float = 5.0
 const FAILED_FLEE_SECONDS: float = 0.3
 const FAILED_FLEE_DISTANCE: float = 0.7
-## Aura Rune berputar selama ini sebelum sihirnya meledak.
+## Lama aura skill musuh, dan lama merapal bila `cast_style`-nya tidak menyebutnya.
 const CAST_SECONDS: float = 0.6
 const ITEM_SECONDS: float = 0.5
 const DEFEND_SECONDS: float = 0.3
@@ -207,13 +207,18 @@ func apply_result(result: DamageCalculator.HitResult, shows_amount: bool = true)
 	EventBus.battle_unit_changed.emit(self)
 
 
-## Elemen rune yang memuat `spell`; `""` jika rune-nya tidak berelemen.
-func get_spell_element(spell: Dictionary) -> String:
+## Warna sihir: warna elemen rune yang memuatnya, atau `vfx_color` rune yang tidak berelemen.
+func get_spell_color(spell: Dictionary) -> Color:
 	for rune_id: String in _rune_ids:
 		var rune: Dictionary = DataManager.get_rune(rune_id)
-		if DataManager.read_array(rune, "spells").has(spell):
-			return DataManager.read_optional_string(rune, "element")
-	return ""
+		if not DataManager.read_array(rune, "spells").has(spell):
+			continue
+		var element: String = DataManager.read_optional_string(rune, "element")
+		if not element.is_empty():
+			return BattleEffect.get_color("element_colors", element)
+		if rune.has("vfx_color"):
+			return DataManager.read_color(rune, "vfx_color", Color.WHITE)
+	return Color.WHITE
 
 
 # --- Animasi aksi ---
@@ -453,19 +458,30 @@ func _lunge_to(
 	await tween.finished
 
 
-## Aura berputar di bawah kaki, jeda, lalu sihirnya meledak di tiap target. Efek sihir
-## penyembuh ditampilkan target sendiri lewat `apply_result()`.
+## Merapal menurut `cast_style` sihirnya, lalu SpellVfx memainkan efeknya sampai mengenai target.
+## Efek pulih ditampilkan target sendiri lewat `apply_result()`.
 func _play_cast(action: BattleAction, targets: Array[BattleUnit]) -> void:
-	var color: Color = BattleEffect.get_color("element_colors", get_spell_element(action.data))
-	_play_pose(&"cast")
-	_sprite.show_cast(_idle_facing, CAST_SECONDS)
-	BattleEffect.spawn(AURA_SCENE, get_parent(), global_position, color)
-	await _wait(CAST_SECONDS)
-	if DataManager.read_string(action.data, "effect_type", "") == "heal":
-		return
+	var style: Dictionary = SpellVfx.get_cast_style(action.data)
+	var seconds: float = DataManager.read_float(style, "seconds", CAST_SECONDS)
+	var step: float = DataManager.read_float(style, "step", 0.0)
+	var direction: Vector3 = global_position.direction_to(UniteCinematic.get_center(targets))
+	var points: Array[Vector3] = []
 	for target: BattleUnit in targets:
-		BattleEffect.spawn(BURST_SCENE, get_parent(), target.global_position, color)
-	await _wait(STRIKE_SECONDS)
+		points.append(target.global_position)
+	var vfx: SpellVfx = SpellVfx.create(get_parent(), action.data, get_spell_color(action.data))
+	_play_pose(StringName(DataManager.read_string(style, "pose", "cast")))
+	_sprite.show_cast(_idle_facing, seconds)
+	vfx.play_cast(global_position, style, seconds)
+	if step > 0.0:
+		var stand: Vector3 = global_position
+		await _move_to(stand - direction * step * 0.4, seconds, Tween.EASE_OUT)
+		await _move_to(stand + direction * step, SWING_SECONDS, Tween.EASE_IN)
+	else:
+		await _wait(seconds)
+	await vfx.play_travel(
+		global_position + Vector3.UP * BODY_HEIGHT + direction * MUZZLE_DISTANCE, points)
+	vfx.play_impact(points)
+	vfx.finish()
 
 
 func _play_hurt(is_critical: bool) -> void:

@@ -1,7 +1,7 @@
 class_name DialogueActor
 extends Node3D
 ## Pemeran yang hanya tampil selama satu dialog: masuk pada `enter_node_id`,
-## pergi pada `exit_node_id` (opsional), dan selalu hilang saat dialog selesai.
+## pergi pada `exit_node_id` (opsional), dan hilang saat dialog selesai.
 ##
 ## FieldCutscene bisa menggerakkannya langsung lewat `enter()`, `run_to()`, dan `collapse()`.
 
@@ -24,6 +24,8 @@ const KNOCKBACK: float = 0.45
 @export var enter_node_id: String = ""
 ## Kosong = tetap di tempat sampai dialog selesai.
 @export var exit_node_id: String = ""
+## Saat dialog selesai ia berjalan dulu ke `exit_offset`, bukan langsung hilang.
+@export var leaves_after_dialogue: bool = false
 ## Titik awal masuk, relatif terhadap posisi node ini. Nol = langsung muncul.
 @export var enter_offset: Vector3 = Vector3.ZERO
 ## Titik tujuan pergi, relatif terhadap posisi node ini. Nol = langsung hilang.
@@ -145,6 +147,11 @@ func _move_to(destination: Vector3, speed: float) -> void:
 	set_process(true)
 
 
+func _leave() -> void:
+	_is_leaving = true
+	_move_to(_stage_position + exit_offset, move_speed)
+
+
 func _stop() -> void:
 	set_process(false)
 	_sprite.show_idle(facing)
@@ -159,11 +166,14 @@ func _on_event_bus_dialogue_node_shown(shown_dialogue_id: String, node_id: Strin
 	if node_id == enter_node_id:
 		enter()
 	elif node_id == exit_node_id:
-		_is_leaving = true
-		_move_to(_stage_position + exit_offset, move_speed)
+		_leave()
 
 
 func _on_event_bus_dialogue_finished(finished_dialogue_id: String) -> void:
-	if finished_dialogue_id == dialogue_id:
-		set_process(false)
-		hide()
+	if finished_dialogue_id != dialogue_id:
+		return
+	if leaves_after_dialogue and visible:
+		_leave()
+		return
+	set_process(false)
+	hide()
