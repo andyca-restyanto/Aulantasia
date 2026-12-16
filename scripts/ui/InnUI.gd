@@ -60,7 +60,8 @@ func ask_stay(inn: Dictionary) -> bool:
 	var price: int = DataManager.read_int(inn, "price", 0)
 	var can_afford: bool = GameState.potch >= price
 	_title_label.text = DataManager.read_string(inn, "name", "")
-	_message_label.text = _get_text("ask_stay" if can_afford else "not_enough").format(
+	var message_key: String = "ask_stay" if can_afford else "not_enough"
+	_message_label.text = _get_text("ask_stay_free" if price == 0 else message_key).format(
 		{"price": price})
 	_potch_label.text = _get_text("potch").format({"amount": GameState.potch})
 	_potch_label.show()

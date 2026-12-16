@@ -18,6 +18,16 @@ func _ready() -> void:
 	EventBus.map_entered.emit(map_id, DataManager.read_string(map_data, "display_name", map_id))
 
 
+## ID map yang memuat `node`, juga bila node itu ada di scene bagian. Aman dipanggil dari `_ready()`.
+static func find_map_id(node: Node) -> String:
+	var parent: Node = node.get_parent()
+	while parent != null:
+		if parent is WorldMap:
+			return (parent as WorldMap).map_id
+		parent = parent.get_parent()
+	return "world_map"
+
+
 ## Bisa diganti kelas turunan (lihat WorldMapController).
 func _get_start_position(map_data: Dictionary) -> Vector3:
 	return SceneFlow.get_field_position(map_data, _player.global_position)

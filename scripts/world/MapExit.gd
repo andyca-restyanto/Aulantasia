@@ -4,7 +4,8 @@ extends Area3D
 ## mendapat pemberitahuan kenapa belum bisa lewat.
 ##
 ## Tujuannya bisa dialihkan tanpa mengubah scene lewat `exit_redirects` di `maps.json`: kuncinya
-## `spawn_id` pintu ini, isinya `scene_path` dan `spawn_id` baru.
+## `spawn_id` pintu ini, isinya `scene_path` dan `spawn_id` baru. `condition` (opsional) membatasi
+## pengalihannya pada masa cerita tertentu.
 
 @export_file("*.tscn") var target_scene_path: String = ""
 ## Kunci di `spawns` map tujuan (`maps.json`); kosong = `player_spawn`.
@@ -41,8 +42,11 @@ func _request_exit() -> void:
 		var redirects: Dictionary = DataManager.read_dict(map_data, "exit_redirects")
 		if redirects.has(spawn_id):
 			var redirect: Dictionary = DataManager.read_dict(redirects, spawn_id)
-			EventBus.scene_change_requested.emit(
-				DataManager.read_string(redirect, "scene_path", target_scene_path),
-				DataManager.read_optional_string(redirect, "spawn_id"))
-			return
+			if (
+					not redirect.has("condition")
+					or GameState.is_condition_met(DataManager.read_dict(redirect, "condition"))):
+				EventBus.scene_change_requested.emit(
+					DataManager.read_string(redirect, "scene_path", target_scene_path),
+					DataManager.read_optional_string(redirect, "spawn_id"))
+				return
 	EventBus.scene_change_requested.emit(target_scene_path, spawn_id)

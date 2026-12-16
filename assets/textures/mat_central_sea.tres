@@ -1,0 +1,20 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/textures/world_sea.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" path="res://assets/textures/central_height.png" id="2_height_map"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_a"]
+frequency = 0.03
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_a"]
+width = 256
+height = 256
+seamless = true
+noise = SubResource("FastNoiseLite_a")
+
+[resource]
+shader = ExtResource("1_shader")
+shader_parameter/height_map = ExtResource("2_height_map")
+shader_parameter/noise_texture = SubResource("NoiseTexture2D_a")
+shader_parameter/map_origin = Vector2(-64, -60)
+shader_parameter/map_size = Vector2(128, 112)

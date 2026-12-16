@@ -1,0 +1,320 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/FieldBase.tscn" id="fieldbase"]
+[ext_resource type="Script" path="res://scripts/world/HD2DWorldEnvironment.gd" id="hd2dworldenvironment"]
+[ext_resource type="Material" path="res://assets/textures/mat_cobble.tres" id="mat_cobble"]
+[ext_resource type="Material" path="res://assets/textures/mat_stone_brick.tres" id="mat_stone_brick"]
+[ext_resource type="Material" path="res://assets/textures/mat_wood.tres" id="mat_wood"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Counter.tscn" id="counter"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Shelf.tscn" id="shelf"]
+[ext_resource type="Script" path="res://scripts/world/ShopkeeperNPC.gd" id="shopkeepernpc"]
+[ext_resource type="PackedScene" path="res://scenes/world/NPC.tscn" id="npc"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Stall.tscn" id="stall"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Crate.tscn" id="crate"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Barrel.tscn" id="barrel"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Sack.tscn" id="sack"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Torch.tscn" id="torch"]
+[ext_resource type="Material" path="res://assets/textures/mat_water.tres" id="mat_water"]
+[ext_resource type="PackedScene" path="res://scenes/world/Inspectable.tscn" id="inspectable"]
+[ext_resource type="Script" path="res://scripts/world/RecruitableNPC.gd" id="recruitablenpc"]
+[ext_resource type="Script" path="res://scripts/world/MapExit.gd" id="mapexit"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_1"]
+material = ExtResource("mat_cobble")
+size = Vector3(14, 0.2, 8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2"]
+material = ExtResource("mat_stone_brick")
+size = Vector3(14.4, 2.8, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3"]
+material = ExtResource("mat_stone_brick")
+size = Vector3(0.2, 2.8, 8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4"]
+material = ExtResource("mat_wood")
+size = Vector3(0.3, 0.2, 8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5"]
+material = ExtResource("mat_wood")
+size = Vector3(0.06, 0.9, 7.86)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6"]
+material = ExtResource("mat_stone_brick")
+size = Vector3(0.2, 2.8, 8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7"]
+material = ExtResource("mat_wood")
+size = Vector3(0.3, 0.2, 8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8"]
+material = ExtResource("mat_wood")
+size = Vector3(0.06, 0.9, 7.86)
+
+[sub_resource type="BoxMesh" id="BoxMesh_9"]
+material = ExtResource("mat_wood")
+size = Vector3(14, 0.9, 0.06)
+
+[sub_resource type="BoxMesh" id="BoxMesh_10"]
+material = ExtResource("mat_wood")
+size = Vector3(14.4, 0.2, 0.34)
+
+[sub_resource type="BoxMesh" id="BoxMesh_11"]
+material = ExtResource("mat_wood")
+size = Vector3(0.2, 2.72, 0.26)
+
+[sub_resource type="BoxMesh" id="BoxMesh_12"]
+material = ExtResource("mat_wood")
+size = Vector3(0.2, 2.72, 0.26)
+
+[sub_resource type="BoxMesh" id="BoxMesh_13"]
+material = ExtResource("mat_wood")
+size = Vector3(0.2, 2.72, 0.26)
+
+[sub_resource type="BoxMesh" id="BoxMesh_14"]
+material = ExtResource("mat_wood")
+size = Vector3(0.2, 2.72, 0.26)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_15"]
+size = Vector3(18, 1, 14)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_16"]
+size = Vector3(1, 4, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_17"]
+size = Vector3(1, 4, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_18"]
+size = Vector3(14, 4, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_19"]
+material = ExtResource("mat_wood")
+size = Vector3(6.2, 0.22, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_20"]
+size = Vector3(6.2, 4, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_21"]
+material = ExtResource("mat_wood")
+size = Vector3(6.2, 0.22, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_22"]
+size = Vector3(6.2, 4, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_23"]
+material = ExtResource("mat_cobble")
+size = Vector3(1.6, 0.2, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_24"]
+size = Vector3(1.6, 4, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_25"]
+material = ExtResource("mat_water")
+size = Vector3(1.2, 0.04, 2.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_26"]
+size = Vector3(1.4, 2, 0.5)
+
+[node name="GildencrossMarket" instance=ExtResource("fieldbase")]
+map_id = "gildencross_item_shop"
+
+[node name="Player" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 2.9)
+facing = 4
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+script = ExtResource("hd2dworldenvironment")
+background_color = Color(0.0392, 0.0314, 0.0275, 1)
+ambient_color = Color(0.8, 0.78, 0.78, 1)
+ambient_energy = 0.44
+fog_color = Color(0.7, 0.66, 0.62, 1)
+fog_density = 0.008
+glow_intensity = 0.6
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.9063, -0.3584, 0.224, 0, 0.5299, 0.848, -0.4226, -0.7686, 0.4803, 0, 8, 0)
+light_color = Color(1, 0.8863, 0.7216, 1)
+light_energy = 0.4
+shadow_enabled = true
+shadow_blur = 1.5
+directional_shadow_mode = 2
+directional_shadow_max_distance = 60.0
+
+[node name="Room" type="StaticBody3D" parent="."]
+
+[node name="Props" type="Node3D" parent="."]
+
+[node name="Actors" type="Node3D" parent="."]
+
+[node name="Story" type="Node3D" parent="."]
+
+[node name="Floor" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, -0.1, 0)
+mesh = SubResource("BoxMesh_1")
+
+[node name="WallBack" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1.4, -4.1)
+mesh = SubResource("BoxMesh_2")
+
+[node name="WallLeft" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -7.1, 1.4, 0)
+mesh = SubResource("BoxMesh_3")
+
+[node name="BeamLeft" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -7, 2.83, 0)
+mesh = SubResource("BoxMesh_4")
+
+[node name="WainscotLeft" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6.97, 0.45, 0)
+mesh = SubResource("BoxMesh_5")
+
+[node name="WallRight" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 7.1, 1.4, 0)
+mesh = SubResource("BoxMesh_6")
+
+[node name="BeamRight" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 7, 2.83, 0)
+mesh = SubResource("BoxMesh_7")
+
+[node name="WainscotRight" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 6.97, 0.45, 0)
+mesh = SubResource("BoxMesh_8")
+
+[node name="Wainscot" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.45, -3.97)
+mesh = SubResource("BoxMesh_9")
+
+[node name="Beam" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2.86, -4)
+mesh = SubResource("BoxMesh_10")
+
+[node name="Post" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6.88, 1.36, -3.9)
+mesh = SubResource("BoxMesh_11")
+
+[node name="Post2" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -2.2933, 1.36, -3.9)
+mesh = SubResource("BoxMesh_12")
+
+[node name="Post3" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 2.2933, 1.36, -3.9)
+mesh = SubResource("BoxMesh_13")
+
+[node name="Post4" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 6.88, 1.36, -3.9)
+mesh = SubResource("BoxMesh_14")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_15")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -7.5, 2, 0)
+shape = SubResource("BoxShape3D_16")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 7.5, 2, 0)
+shape = SubResource("BoxShape3D_17")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2, -4.5)
+shape = SubResource("BoxShape3D_18")
+
+[node name="Sill" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -3.9, 0.11, 4.1)
+mesh = SubResource("BoxMesh_19")
+
+[node name="CollisionShape3D5" type="CollisionShape3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -3.9, 2, 4.5)
+shape = SubResource("BoxShape3D_20")
+
+[node name="Sill2" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3.9, 0.11, 4.1)
+mesh = SubResource("BoxMesh_21")
+
+[node name="CollisionShape3D6" type="CollisionShape3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3.9, 2, 4.5)
+shape = SubResource("BoxShape3D_22")
+
+[node name="Threshold" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, -0.1, 4.3)
+mesh = SubResource("BoxMesh_23")
+
+[node name="CollisionShape3D7" type="CollisionShape3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2, 5.1)
+shape = SubResource("BoxShape3D_24")
+
+[node name="RoomLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -3.5, 2.4, 0.2)
+light_color = Color(1, 0.7843, 0.5412, 1)
+light_energy = 0.95
+omni_range = 6.5
+shadow_enabled = true
+
+[node name="RoomLight2" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3.5, 2.4, 0.2)
+light_color = Color(1, 0.7843, 0.5412, 1)
+light_energy = 0.95
+omni_range = 6.5
+
+[node name="Counter" parent="Props" instance=ExtResource("counter")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -3.6, 0, -1.2)
+
+[node name="Shelf" parent="Props" instance=ExtResource("shelf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -4.6, 0, -3.6)
+
+[node name="Shelf2" parent="Props" instance=ExtResource("shelf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -2.9, 0, -3.6)
+
+[node name="Dealer" parent="Actors" instance=ExtResource("npc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -3.6, 0, -2.1)
+script = ExtResource("shopkeepernpc")
+town_id = "gildencross"
+facility_id = "item_shop"
+
+[node name="Stall" parent="Props" instance=ExtResource("stall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5, 0, 1.6)
+
+[node name="Crate" parent="Props" instance=ExtResource("crate")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 6, 0, -3)
+
+[node name="Barrel" parent="Props" instance=ExtResource("barrel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5.2, 0, -3.2)
+
+[node name="Sack" parent="Props" instance=ExtResource("sack")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6, 0, 1.4)
+
+[node name="Torch" parent="Props" instance=ExtResource("torch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0.6, 0, -3.6)
+
+[node name="Drain" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3.4, 0.02, -2.4)
+mesh = SubResource("BoxMesh_25")
+
+[node name="Satchel" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3.4, 0, -1)
+dialogue_id = "ch3_sub_toby_satchel"
+prompt_key = "inspect"
+required_flag = "ch3_sub_toby_active"
+blocked_by_flag = "ch3_sub_toby_satchel_found"
+
+[node name="Kaelen" parent="Actors" instance=ExtResource("npc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.4, 0, -1.8)
+script = ExtResource("recruitablenpc")
+npc_id = "char_ch3_kaelen"
+dialogue_ids = Array[String](["ch3_sub_kaelen_coin"])
+facing = 0
+required_flag = "ch3_spire_saved"
+blocked_by_flag = "ch3_sub_kaelen_locked"
+
+[node name="ExitDoor" type="Area3D" parent="Story"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 4.2)
+collision_layer = 0
+monitorable = false
+script = ExtResource("mapexit")
+target_scene_path = "res://scenes/world/chapter3/Gildencross.tscn"
+spawn_id = "from_shop"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/ExitDoor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_26")

@@ -268,9 +268,17 @@
         ]
       },
       "north_border": {
-        "display_name": "Desa Perbatasan Utara",
+        "display_name": "Gerbang Northwatch",
         "locked_notice": "world_north_border_locked",
-        "destinations": []
+        "destinations": [
+          {
+            "scene_path": "res://scenes/world/chapter3/NorthwatchGate.tscn",
+            "spawn_id": "from_north",
+            "condition": {
+              "required_flag": "ch3_northwatch_opened"
+            }
+          }
+        ]
       },
       "hearthwell": {
         "display_name": "Desa Hearthwell",
@@ -891,7 +899,7 @@
     ],
     "signposts": {
       "to_central_west": "◀  Frostgate dan Wilayah Central",
-      "to_central_north": "◀  Desa Perbatasan, Wilayah Central",
+      "to_central_north": "◀  Gerbang Northwatch, Wilayah Central",
       "river_south": "▼  Sungai ke Misstown",
       "river_north": "Sungai ke Brindle  ▶",
       "hearthwell": "H..r..well  ▶",
@@ -2328,11 +2336,6 @@
         0,
         0.6
       ],
-      "from_castle_bar": [
-        -4.8,
-        0,
-        -4.4
-      ],
       "from_barn": [
         6.8,
         0,
@@ -2417,7 +2420,7 @@
     ]
   },
   "castle_bar": {
-    "display_name": "Bar Markas",
+    "display_name": "Sudut Istirahat",
     "bgm": "bgm_ishwara_peaceful",
     "player_spawn": [
       0,
@@ -2629,13 +2632,41 @@
         -9.0,
         0,
         -0.3
+      ],
+      "from_digger_home": [
+        5.4,
+        0,
+        -3.1
+      ],
+      "from_weaver_home": [
+        10.8,
+        0,
+        -2.9
+      ],
+      "from_guard_home": [
+        9.6,
+        0,
+        7.5
+      ],
+      "chapter3_arrival": [
+        -9.9,
+        0,
+        0
       ]
     },
     "objectives": [
       {
-        "text": "Siapkan perbekalan, lalu masuk ke Central lewat gerbang barat.",
+        "text": "Ada terompet di gerbang timur. Lihat apa yang terjadi.",
         "condition": {
-          "required_flag": "ch3_started"
+          "required_flag": "ch3_started",
+          "blocked_by_flag": "ch3_decree_seen"
+        }
+      },
+      {
+        "text": "Keluar lewat gerbang barat, menuju wilayah Central.",
+        "condition": {
+          "required_flag": "ch3_decree_seen",
+          "blocked_by_flag": "ch3_frostgate_escaped"
         }
       },
       {
@@ -2658,6 +2689,33 @@
   },
   "frostgate_item_shop": {
     "display_name": "Toko Perbekalan Celah",
+    "bgm": "bgm_world_map",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "frostgate_digger_home": {
+    "display_name": "Rumah Penggali Salju",
+    "bgm": "bgm_world_map",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "frostgate_weaver_home": {
+    "display_name": "Rumah Penjahit Mantel",
+    "bgm": "bgm_world_map",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "frostgate_guard_home": {
+    "display_name": "Rumah Penjaga Gerbang",
     "bgm": "bgm_world_map",
     "player_spawn": [
       0,
@@ -2762,6 +2820,1123 @@
       0,
       0,
       1.9
+    ]
+  },
+  "valenport": {
+    "display_name": "Valenport",
+    "bgm": "bgm_oakhaven_port",
+    "player_spawn": [
+      16.8,
+      0,
+      1.4
+    ],
+    "spawns": {
+      "from_world": [
+        16.8,
+        0,
+        1.4
+      ],
+      "from_hall": [
+        0,
+        0,
+        -6.97
+      ],
+      "from_shop": [
+        -10.6,
+        0,
+        -6.3
+      ],
+      "from_inn": [
+        8.6,
+        0,
+        -6.19
+      ]
+    },
+    "objectives_of": "central_map"
+  },
+  "valenport_inn": {
+    "display_name": "Penginapan Meja Tinggi",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "valenport_item_shop": {
+    "display_name": "Apotek Balai Kota",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "valenport_hall": {
+    "display_name": "Balai Sidang Valenport",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      0,
+      0,
+      3.4
+    ],
+    "spawns": {
+      "from_archive": [
+        5.4,
+        0,
+        -3
+      ]
+    },
+    "objectives_of": "central_map"
+  },
+  "valenport_archive": {
+    "display_name": "Gudang Arsip",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      0,
+      0,
+      2.9
+    ],
+    "objectives_of": "central_map"
+  },
+  "solis_acre": {
+    "display_name": "Solis-Acre",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      -11.8
+    ],
+    "spawns": {
+      "from_world": [
+        0.0,
+        0,
+        -11.8
+      ],
+      "from_shop": [
+        -9.6,
+        0,
+        -6.1
+      ],
+      "from_inn": [
+        9,
+        0,
+        -5.99
+      ]
+    },
+    "objectives_of": "central_map"
+  },
+  "solis_acre_inn": {
+    "display_name": "Pondok Gandum",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "solis_acre_item_shop": {
+    "display_name": "Toko Lumbung",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "ironhollow": {
+    "display_name": "Ironhollow",
+    "bgm": "bgm_brindle_mine",
+    "player_spawn": [
+      16.8,
+      0,
+      1.4
+    ],
+    "spawns": {
+      "from_world": [
+        16.8,
+        0,
+        1.4
+      ],
+      "from_shop": [
+        -9.6,
+        0,
+        -6.3
+      ],
+      "from_inn": [
+        8.6,
+        0,
+        -6.19
+      ]
+    },
+    "objectives_of": "central_map"
+  },
+  "ironhollow_inn": {
+    "display_name": "Asrama Tungku",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "ironhollow_armor_shop": {
+    "display_name": "Gudang Baja Ironhollow",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "caelum_spire": {
+    "display_name": "Caelum-Spire",
+    "bgm": "bgm_world_map",
+    "player_spawn": [
+      0,
+      0,
+      8.8
+    ],
+    "spawns": {
+      "from_world": [
+        0.0,
+        0,
+        8.8
+      ],
+      "from_shop": [
+        -9.6,
+        0,
+        -6.3
+      ],
+      "from_inn": [
+        8.6,
+        0,
+        -6.19
+      ],
+      "from_basement": [
+        0,
+        0,
+        -5.27
+      ]
+    },
+    "objectives_of": "central_map"
+  },
+  "caelum_spire_inn": {
+    "display_name": "Kamar Tamu Menara",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "caelum_spire_rune_shop": {
+    "display_name": "Etalase Rune Menara",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "spire_basement": {
+    "display_name": "Ruang Bawah Menara",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      0,
+      0,
+      2.9
+    ],
+    "objectives_of": "central_map"
+  },
+  "gildencross": {
+    "display_name": "Gildencross",
+    "bgm": "bgm_oakhaven_port",
+    "player_spawn": [
+      -17.3,
+      0,
+      1.4
+    ],
+    "spawns": {
+      "from_world": [
+        -17.3,
+        0,
+        1.4
+      ],
+      "from_auction": [
+        0,
+        0,
+        -6.87
+      ],
+      "from_inn": [
+        -9,
+        0,
+        -6.19
+      ],
+      "from_vault": [
+        11.4,
+        0,
+        -6.37
+      ],
+      "from_shop": [
+        2.4,
+        0,
+        10.4
+      ]
+    },
+    "objectives_of": "central_map"
+  },
+  "gildencross_inn": {
+    "display_name": "Hotel Kristal",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "gildencross_item_shop": {
+    "display_name": "Pasar Bawah Jembatan",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      0,
+      0,
+      2.9
+    ],
+    "objectives_of": "central_map"
+  },
+  "gildencross_vault": {
+    "display_name": "Ruang Lemari Besi",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      0,
+      0,
+      2.9
+    ],
+    "objectives_of": "central_map"
+  },
+  "gildencross_auction": {
+    "display_name": "Balai Lelang Gildencross",
+    "bgm": "bgm_oakhaven_port",
+    "player_spawn": [
+      0,
+      0,
+      3.4
+    ],
+    "objectives_of": "central_map"
+  },
+  "castle_floor_1": {
+    "display_name": "Aula Aethel-Crown",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      4.8
+    ],
+    "spawns": {
+      "from_up": [
+        -7.4,
+        0,
+        -4.08
+      ],
+      "from_down": [
+        7.4,
+        0,
+        -4.08
+      ],
+      "from_bar": [
+        -4.1,
+        0,
+        -4.87
+      ],
+      "first_night": [
+        0,
+        0,
+        1.6
+      ],
+      "entry": [
+        0,
+        0,
+        4.8
+      ]
+    },
+    "objectives_of": "central_map"
+  },
+  "castle_floor_2": {
+    "display_name": "Lantai Dua Aethel-Crown",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      -14.2,
+      0,
+      -4.08
+    ],
+    "spawns": {
+      "from_down": [
+        -14.2,
+        0,
+        -4.08
+      ],
+      "from_up": [
+        14.2,
+        0,
+        -4.08
+      ]
+    },
+    "objectives_of": "central_map"
+  },
+  "castle_floor_3": {
+    "display_name": "Lantai Tiga Aethel-Crown",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      -11.6,
+      0,
+      -4.08
+    ],
+    "spawns": {
+      "from_down": [
+        -11.6,
+        0,
+        -4.08
+      ],
+      "from_up": [
+        11.6,
+        0,
+        -4.08
+      ]
+    },
+    "objectives_of": "central_map"
+  },
+  "castle_floor_4": {
+    "display_name": "Lantai Empat Aethel-Crown",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      -9.6,
+      0,
+      -4.08
+    ],
+    "spawns": {
+      "from_down": [
+        -9.6,
+        0,
+        -4.08
+      ]
+    },
+    "objectives_of": "central_map"
+  },
+  "castle_basement": {
+    "display_name": "Dermaga Bawah Tanah",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      2.7,
+      0,
+      -3.58
+    ],
+    "spawns": {
+      "from_up": [
+        2.7,
+        0,
+        -3.58
+      ]
+    },
+    "objectives_of": "central_map"
+  },
+  "aethel_crown_gate": {
+    "display_name": "Gerbang Aethel-Crown",
+    "bgm": "bgm_world_map",
+    "player_spawn": [
+      0,
+      0,
+      7.8
+    ],
+    "spawns": {
+      "from_world": [
+        0.0,
+        0,
+        7.8
+      ],
+      "from_castle": [
+        0,
+        0,
+        -7.17
+      ]
+    },
+    "objectives_of": "central_map"
+  },
+  "aethel_crown_ruins": {
+    "display_name": "Reruntuhan Aethel-Crown",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -10.4,
+      0,
+      5.6
+    ],
+    "spawns": {
+      "from_gallery": [
+        8,
+        0,
+        -5.9
+      ]
+    },
+    "objectives_of": "central_map",
+    "random_encounters": {
+      "encounter_id": "random_ch3_crown_ruins",
+      "min_distance": 20,
+      "max_distance": 34,
+      "level_range": {
+        "min": 17,
+        "max": 18
+      },
+      "condition": {
+        "blocked_by_flag": "castle_hq_obtained"
+      }
+    }
+  },
+  "aethel_crown_gallery": {
+    "display_name": "Galeri Mahkota",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -9,
+      0,
+      5
+    ],
+    "spawns": {
+      "from_throne": [
+        8,
+        0,
+        -4.9
+      ]
+    },
+    "objectives_of": "central_map",
+    "random_encounters": {
+      "encounter_id": "random_ch3_crown_ruins",
+      "min_distance": 20,
+      "max_distance": 34,
+      "level_range": {
+        "min": 17,
+        "max": 18
+      },
+      "condition": {
+        "blocked_by_flag": "castle_hq_obtained"
+      }
+    }
+  },
+  "aethel_crown_throne": {
+    "display_name": "Aula Singgasana",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      0,
+      0,
+      5.4
+    ],
+    "objectives_of": "central_map"
+  },
+  "northwatch_gate": {
+    "display_name": "Gerbang Northwatch",
+    "bgm": "bgm_ishwara_siege",
+    "player_spawn": [
+      0,
+      0,
+      8.8
+    ],
+    "spawns": {
+      "from_north": [
+        0.0,
+        0,
+        -11.8
+      ],
+      "from_world": [
+        0.0,
+        0,
+        8.8
+      ]
+    },
+    "objectives_of": "central_map"
+  },
+  "central_map": {
+    "display_name": "Wilayah Central",
+    "bgm": "bgm_world_map",
+    "player_spawn": [
+      53.4,
+      0,
+      6
+    ],
+    "spawns": {
+      "central_frostgate": [
+        53.4,
+        0,
+        6
+      ],
+      "valenport": [
+        33,
+        0,
+        1.8
+      ],
+      "solis_acre": [
+        8,
+        0,
+        29.4
+      ],
+      "ironhollow": [
+        -37.4,
+        0,
+        26
+      ],
+      "caelum_spire": [
+        -43,
+        0,
+        -18.2
+      ],
+      "gildencross": [
+        28.4,
+        0,
+        -30
+      ],
+      "aethel_crown": [
+        -2,
+        0,
+        5.2
+      ],
+      "northwatch": [
+        -2,
+        0,
+        -42.2
+      ]
+    },
+    "locations": {
+      "central_frostgate": {
+        "display_name": "Frostgate",
+        "destinations": [
+          {
+            "scene_path": "res://scenes/world/chapter2/FrostgatePass.tscn",
+            "spawn_id": "from_central"
+          }
+        ]
+      },
+      "valenport": {
+        "display_name": "Valenport",
+        "locked_notice": "central_valenport_locked",
+        "destinations": [
+          {
+            "scene_path": "res://scenes/world/chapter3/Valenport.tscn",
+            "spawn_id": "from_world",
+            "condition": {
+              "required_flag": "ch3_frostgate_escaped"
+            }
+          }
+        ]
+      },
+      "solis_acre": {
+        "display_name": "Solis-Acre",
+        "locked_notice": "central_solis_locked",
+        "destinations": [
+          {
+            "scene_path": "res://scenes/world/chapter3/SolisAcre.tscn",
+            "spawn_id": "from_world",
+            "condition": {
+              "required_flag": "ch3_central_attacked"
+            }
+          }
+        ]
+      },
+      "ironhollow": {
+        "display_name": "Ironhollow",
+        "locked_notice": "central_ironhollow_locked",
+        "destinations": [
+          {
+            "scene_path": "res://scenes/world/chapter3/Ironhollow.tscn",
+            "spawn_id": "from_world",
+            "condition": {
+              "required_flag": "ch3_solis_saved"
+            }
+          }
+        ]
+      },
+      "caelum_spire": {
+        "display_name": "Caelum-Spire",
+        "locked_notice": "central_spire_locked",
+        "destinations": [
+          {
+            "scene_path": "res://scenes/world/chapter3/CaelumSpire.tscn",
+            "spawn_id": "from_world",
+            "condition": {
+              "required_flag": "ch3_ironhollow_saved"
+            }
+          }
+        ]
+      },
+      "gildencross": {
+        "display_name": "Gildencross",
+        "locked_notice": "central_gilden_locked",
+        "destinations": [
+          {
+            "scene_path": "res://scenes/world/chapter3/Gildencross.tscn",
+            "spawn_id": "from_world",
+            "condition": {
+              "required_flag": "ch3_spire_saved"
+            }
+          }
+        ]
+      },
+      "aethel_crown": {
+        "display_name": "Aethel-Crown",
+        "locked_notice": "central_crown_locked",
+        "destinations": [
+          {
+            "scene_path": "res://scenes/world/chapter3/AethelCrownGate.tscn",
+            "spawn_id": "from_world",
+            "condition": {
+              "required_flag": "ch3_crown_expedition"
+            }
+          }
+        ]
+      },
+      "northwatch": {
+        "display_name": "Gerbang Northwatch",
+        "locked_notice": "central_northwatch_locked",
+        "destinations": [
+          {
+            "scene_path": "res://scenes/world/chapter3/NorthwatchGate.tscn",
+            "spawn_id": "from_world",
+            "condition": {
+              "required_flag": "ch3_northwatch_march"
+            }
+          }
+        ]
+      }
+    },
+    "signposts": {
+      "to_frostgate": "Frostgate, Wilayah Barat  ▶",
+      "crossroads": "▲  Valenport     ◀  Solis-Acre, Ironhollow",
+      "to_solis": "▼  Solis-Acre",
+      "to_ironhollow": "◀  Ironhollow     ▲  Caelum-Spire",
+      "to_crown": "▲  Aethel-Crown (runtuh, jangan masuk)",
+      "to_spire": "▲  Caelum-Spire     Northwatch  ▶",
+      "to_northwatch": "▲  Gerbang Northwatch     Gildencross  ▶",
+      "to_gildencross": "Gildencross  ▶     ▼  Valenport"
+    },
+    "random_encounters": {
+      "safe_paths": [
+        {
+          "width": 2.2,
+          "points": [
+            [
+              57,
+              6
+            ],
+            [
+              50,
+              6.4
+            ],
+            [
+              42,
+              5
+            ],
+            [
+              33,
+              4.2
+            ]
+          ]
+        },
+        {
+          "width": 2.2,
+          "points": [
+            [
+              33,
+              4.2
+            ],
+            [
+              33,
+              0
+            ]
+          ]
+        },
+        {
+          "width": 2.2,
+          "points": [
+            [
+              33,
+              4.2
+            ],
+            [
+              24,
+              8
+            ],
+            [
+              15,
+              13
+            ],
+            [
+              6,
+              15
+            ],
+            [
+              -2,
+              14.6
+            ]
+          ]
+        },
+        {
+          "width": 2.2,
+          "points": [
+            [
+              -2,
+              14.6
+            ],
+            [
+              -2,
+              3
+            ]
+          ]
+        },
+        {
+          "width": 2.2,
+          "points": [
+            [
+              15,
+              13
+            ],
+            [
+              14,
+              20
+            ],
+            [
+              10,
+              25
+            ],
+            [
+              8,
+              32
+            ]
+          ]
+        },
+        {
+          "width": 2.2,
+          "points": [
+            [
+              6,
+              15
+            ],
+            [
+              -8,
+              20
+            ],
+            [
+              -20,
+              26
+            ],
+            [
+              -30,
+              27
+            ],
+            [
+              -40,
+              26
+            ]
+          ]
+        },
+        {
+          "width": 2.2,
+          "points": [
+            [
+              -30,
+              27
+            ],
+            [
+              -33,
+              16
+            ],
+            [
+              -38,
+              5
+            ],
+            [
+              -41,
+              -6
+            ],
+            [
+              -43,
+              -13
+            ],
+            [
+              -43,
+              -21
+            ]
+          ]
+        },
+        {
+          "width": 2.2,
+          "points": [
+            [
+              -43,
+              -13
+            ],
+            [
+              -32,
+              -21
+            ],
+            [
+              -20,
+              -29
+            ],
+            [
+              -10,
+              -35
+            ],
+            [
+              -2,
+              -38
+            ]
+          ]
+        },
+        {
+          "width": 2.2,
+          "points": [
+            [
+              -2,
+              -38
+            ],
+            [
+              -2,
+              -45
+            ]
+          ]
+        },
+        {
+          "width": 2.2,
+          "points": [
+            [
+              -2,
+              -38
+            ],
+            [
+              10,
+              -36
+            ],
+            [
+              20,
+              -31
+            ],
+            [
+              31,
+              -30
+            ]
+          ]
+        },
+        {
+          "width": 2.2,
+          "points": [
+            [
+              22,
+              -30.6
+            ],
+            [
+              27,
+              -18
+            ],
+            [
+              31,
+              -6
+            ],
+            [
+              33,
+              4.2
+            ]
+          ]
+        }
+      ],
+      "zones": [
+        {
+          "encounter_id": "random_ch3_central_north",
+          "min_distance": 16,
+          "max_distance": 28,
+          "level_range": {
+            "min": 17,
+            "max": 18
+          },
+          "area": {
+            "from": [
+              -64,
+              0,
+              -60
+            ],
+            "to": [
+              64,
+              0,
+              -24
+            ]
+          }
+        },
+        {
+          "encounter_id": "random_ch3_central_highlands",
+          "min_distance": 16,
+          "max_distance": 28,
+          "level_range": {
+            "min": 16,
+            "max": 17
+          },
+          "area": {
+            "from": [
+              -64,
+              0,
+              -24
+            ],
+            "to": [
+              -22,
+              0,
+              52
+            ]
+          }
+        },
+        {
+          "encounter_id": "random_ch3_central_plains",
+          "min_distance": 16,
+          "max_distance": 28,
+          "level_range": {
+            "min": 14,
+            "max": 16
+          },
+          "area": {
+            "from": [
+              -22,
+              0,
+              -24
+            ],
+            "to": [
+              64,
+              0,
+              52
+            ]
+          }
+        }
+      ]
+    },
+    "objectives": [
+      {
+        "text": "Aula utama Aethel-Crown: bicara dengan Cassian di meja peta.",
+        "condition": {
+          "required_flag": "ch3_eastern_call_heard",
+          "blocked_by_flag": "ch3_completed"
+        }
+      },
+      {
+        "text": "Gerbang Utara terbuka. Pulang ke Aethel-Crown.",
+        "condition": {
+          "required_flag": "ch3_northwatch_opened",
+          "blocked_by_flag": "ch3_eastern_call_heard"
+        }
+      },
+      {
+        "text": "Kalahkan penjaga tuas di Gerbang Northwatch.",
+        "condition": {
+          "required_flag": "ch3_northwatch_war_won",
+          "blocked_by_flag": "ch3_northwatch_opened"
+        }
+      },
+      {
+        "text": "Rebut Gerbang Northwatch di ujung atas Central.",
+        "condition": {
+          "required_flag": "ch3_northwatch_march",
+          "blocked_by_flag": "ch3_northwatch_war_won"
+        }
+      },
+      {
+        "text": "Bersiap, lalu bicara dengan Cassian di aula Aethel-Crown untuk berangkat ke Northwatch.",
+        "condition": {
+          "required_flag": "ch3_war_council_done",
+          "blocked_by_flag": "ch3_northwatch_march"
+        }
+      },
+      {
+        "text": "Berkumpul di meja peta, aula utama Aethel-Crown.",
+        "condition": {
+          "required_flag": "ch3_hq_first_night",
+          "blocked_by_flag": "ch3_war_council_done"
+        }
+      },
+      {
+        "text": "Cari aula singgasana di dalam reruntuhan Aethel-Crown.",
+        "condition": {
+          "required_flag": "ch3_stonehand_joined",
+          "blocked_by_flag": "castle_hq_obtained"
+        }
+      },
+      {
+        "text": "Orang-orang butuh tempat tinggal. Periksa benteng Aethel-Crown di tengah danau.",
+        "condition": {
+          "required_flag": "ch3_crown_expedition",
+          "blocked_by_flag": "ch3_stonehand_joined"
+        }
+      },
+      {
+        "text": "Bacakan buku hitam Corvus di balai lelang Gildencross.",
+        "condition": {
+          "required_flag": "ch3_vault_opened",
+          "blocked_by_flag": "ch3_council_exposed"
+        }
+      },
+      {
+        "text": "Cari lemari besi nomor 14 di bank Gildencross, kanan atas peta.",
+        "condition": {
+          "required_flag": "ch3_spire_saved",
+          "blocked_by_flag": "ch3_vault_opened"
+        }
+      },
+      {
+        "text": "Caelum-Spire masih dikepung. Pergi ke menara di kiri atas peta.",
+        "condition": {
+          "required_flag": "ch3_ironhollow_saved",
+          "blocked_by_flag": "ch3_spire_saved"
+        }
+      },
+      {
+        "text": "Cari tahu apa yang ditempa di Ironhollow, kiri bawah peta.",
+        "condition": {
+          "required_flag": "ch3_solis_saved",
+          "blocked_by_flag": "ch3_ironhollow_saved"
+        }
+      },
+      {
+        "text": "Selamatkan lumbung Solis-Acre, di bawah Valenport.",
+        "condition": {
+          "required_flag": "ch3_central_attacked",
+          "blocked_by_flag": "ch3_solis_saved"
+        }
+      },
+      {
+        "text": "Keluar dari Valenport sebelum penjaga datang.",
+        "condition": {
+          "required_flag": "ch3_cassian_joined",
+          "blocked_by_flag": "ch3_central_attacked"
+        }
+      },
+      {
+        "text": "Temui orang yang menyela sidang di gudang arsip, pintu kanan balai sidang.",
+        "condition": {
+          "required_flag": "ch3_valenport_rejected",
+          "blocked_by_flag": "ch3_cassian_joined"
+        }
+      },
+      {
+        "text": "Minta bantuan Konsil di balai sidang Valenport.",
+        "condition": {
+          "required_flag": "ch3_valenport_arrived",
+          "blocked_by_flag": "ch3_valenport_rejected"
+        }
+      },
+      {
+        "text": "Pergi ke Valenport, pusat pemerintahan Central.",
+        "condition": {
+          "required_flag": "ch3_frostgate_escaped",
+          "blocked_by_flag": "ch3_valenport_arrived"
+        }
+      },
+      {
+        "text": "Tinggalkan Frostgate. Ikuti jalan ke arah Valenport.",
+        "condition": {
+          "required_flag": "ch3_decree_seen",
+          "blocked_by_flag": "ch3_frostgate_escaped"
+        }
+      }
     ]
   }
 }

@@ -1,0 +1,53 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/chapter2/interiors/FrostgateHouse.tscn" id="1_frostgatehouse"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/TavernTable.tscn" id="2_taverntable"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Stool.tscn" id="3_stool"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/ArmorStand.tscn" id="4_armorstand"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/LogPile.tscn" id="5_logpile"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Bed.tscn" id="6_bed"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Crate.tscn" id="7_crate"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Barrel.tscn" id="8_barrel"]
+[ext_resource type="PackedScene" path="res://scenes/world/Inspectable.tscn" id="9_inspectable"]
+
+[node name="FrostgateGuardHome" instance=ExtResource("1_frostgatehouse")]
+map_id = "frostgate_guard_home"
+
+[node name="TavernTable" parent="Props" instance=ExtResource("2_taverntable")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -2.5, 0, 0.4)
+
+[node name="Stool" parent="Props" instance=ExtResource("3_stool")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -3.6, 0, 0.4)
+
+[node name="ArmorStand" parent="Props" instance=ExtResource("4_armorstand")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 2, 0, -2.3)
+
+[node name="Wood" parent="Props" instance=ExtResource("5_logpile")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -3.6, 0, -1.4)
+
+[node name="Bed" parent="Props" instance=ExtResource("6_bed")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3.7, 0, 0.2)
+
+[node name="Crate" parent="Props" instance=ExtResource("7_crate")]
+transform = Transform3D(0.9848, 0, 0.1736, 0, 1, 0, -0.1736, 0, 0.9848, 3.8, 0, 2.1)
+
+[node name="Barrel" parent="Props" instance=ExtResource("8_barrel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -3.9, 0, 2)
+
+[node name="Inspect1" parent="." instance=ExtResource("9_inspectable")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -2.5, 0, 1.3)
+dialogue_id = "inspect_ch2_frostgate_ledger"
+
+[node name="Inspect2" parent="." instance=ExtResource("9_inspectable")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 2, 0, -1.6)
+dialogue_id = "inspect_ch2_frostgate_armor"
+
+[node name="ResidentSpawn" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1.2, 0, -0.9)
+
+[node name="LootChest" parent="."]
+chest_id = "frostgate_guard_home"
+
+[node name="ExitDoor" parent="."]
+target_scene_path = "res://scenes/world/chapter2/FrostgatePass.tscn"
+spawn_id = "from_guard_home"

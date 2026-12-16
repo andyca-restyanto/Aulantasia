@@ -1,6 +1,7 @@
 class_name WorldMapController
 extends WorldMap
-## World Map 2.5D: wilayah luas berskala miniatur yang menghubungkan semua kota.
+## World Map 2.5D: wilayah luas berskala miniatur yang menghubungkan semua kota. Dipakai peta Utara
+## dan Barat (`world_map`) serta peta Central (`central_map`); ID lokasinya tidak boleh kembar.
 ##
 ## Pemain muncul di tempat terakhirnya di World Map (GameState) bila keluar dari lokasi yang tadi
 ## dimasukinya, atau di depan lokasi lain bila cerita membawanya ke sana lewat jalan lain.

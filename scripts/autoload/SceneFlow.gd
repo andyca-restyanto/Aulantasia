@@ -175,7 +175,10 @@ func _start_war_battle(request: WarBattleRequest) -> void:
 
 
 func _open_war_arena(is_retry: bool) -> void:
-	var arena: WarBattleArena = WAR_BATTLE_SCENE.instantiate()
+	var data: Dictionary = DataManager.get_entry("war_battles", _war_battle.war_battle_id)
+	var scene_path: String = DataManager.read_optional_string(data, "scene_path")
+	var scene: PackedScene = WAR_BATTLE_SCENE if scene_path.is_empty() else load(scene_path)
+	var arena: WarBattleArena = scene.instantiate()
 	arena.setup(_war_battle.war_battle_id, is_retry)
 	get_tree().change_scene_to_node(arena)
 

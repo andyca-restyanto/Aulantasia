@@ -1,0 +1,71 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/HouseInterior.tscn" id="1_houseinterior"]
+[ext_resource type="Material" path="res://assets/textures/mat_stone_brick.tres" id="2_mat_stone_brick"]
+[ext_resource type="Material" path="res://assets/textures/mat_cloth_cream.tres" id="3_mat_cloth_cream"]
+[ext_resource type="Material" path="res://assets/textures/mat_planks.tres" id="4_mat_planks"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Hearth.tscn" id="5_hearth"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/LogPile.tscn" id="6_logpile"]
+[ext_resource type="Script" path="res://scripts/world/FlickerLight.gd" id="7_flickerlight"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_frost"]
+albedo_color = Color(0.7255, 0.8471, 0.9608, 1)
+roughness = 0.8
+emission_enabled = true
+emission = Color(0.6471, 0.7961, 0.9608, 1)
+emission_energy_multiplier = 1.1
+
+[node name="FrostgateHouse" instance=ExtResource("1_houseinterior")]
+map_id = "frostgate_house"
+
+[node name="WorldEnvironment" parent="."]
+background_color = Color(0.0314, 0.0353, 0.0471, 1)
+ambient_color = Color(0.7451, 0.7882, 0.8706, 1)
+ambient_energy = 0.42
+
+[node name="Wainscot" parent="Room"]
+material_override = ExtResource("2_mat_stone_brick")
+
+[node name="WallLeft" parent="Room"]
+material_override = ExtResource("4_mat_planks")
+
+[node name="WallRight" parent="Room"]
+material_override = ExtResource("4_mat_planks")
+
+[node name="Window" parent="Room"]
+material_override = SubResource("StandardMaterial3D_frost")
+
+[node name="Window2" parent="Room"]
+material_override = SubResource("StandardMaterial3D_frost")
+
+[node name="Rug" parent="Room"]
+material_override = ExtResource("3_mat_cloth_cream")
+
+[node name="RugCenter" parent="Room"]
+material_override = ExtResource("3_mat_cloth_cream")
+
+[node name="Hearth" parent="Props" instance=ExtResource("5_hearth")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, -2.6)
+
+[node name="LogPile" parent="Props" instance=ExtResource("6_logpile")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1.9, 0, -2.45)
+
+[node name="FireGlow" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1, -1.5)
+light_color = Color(1, 0.6353, 0.3333, 1)
+light_energy = 1.6
+shadow_enabled = true
+omni_range = 7.0
+script = ExtResource("7_flickerlight")
+
+[node name="FrostLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -3, 1.7, -2.3)
+light_color = Color(0.6471, 0.7961, 1, 1)
+light_energy = 0.6
+omni_range = 2.6
+
+[node name="FrostLight2" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3, 1.7, -2.3)
+light_color = Color(0.6471, 0.7961, 1, 1)
+light_energy = 0.6
+omni_range = 2.6

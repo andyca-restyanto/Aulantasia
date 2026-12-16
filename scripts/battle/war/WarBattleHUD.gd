@@ -7,6 +7,8 @@ signal action_chosen(action_key: String)
 
 const BANNER_SECONDS: float = 0.9
 
+var _battle_texts: Dictionary = {}
+
 @onready var _turn_label: Label = %TurnLabel
 @onready var _objective_label: Label = %ObjectiveLabel
 @onready var _evacuated_label: Label = %EvacuatedLabel
@@ -36,7 +38,14 @@ func _ready() -> void:
 	EventBus.dialogue_finished.connect(_on_event_bus_dialogue_finished)
 
 
+## Teks khusus pertempuran ini (`texts` di `war_battles.json`), mengganti teks `war` yang kuncinya sama.
+func set_battle_texts(texts: Dictionary) -> void:
+	_battle_texts = texts
+
+
 func get_text(key: String) -> String:
+	if _battle_texts.has(key):
+		return DataManager.read_string(_battle_texts, key, "")
 	return DataManager.read_string(DataManager.get_entry("menu_text", "war"), key, "")
 
 
@@ -45,6 +54,7 @@ func show_turn(turn: int, total: int, evacuated: int) -> void:
 	_objective_label.text = get_text("objective" if turn < total else "objective_last").format(
 		{"turns": total - turn + 1})
 	_evacuated_label.text = get_text("evacuated").format({"count": evacuated})
+	_evacuated_label.visible = not _evacuated_label.text.is_empty()
 
 
 func set_hint(key: String) -> void:

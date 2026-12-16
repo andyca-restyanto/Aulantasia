@@ -187,7 +187,9 @@ func _select(card: PartyMemberCard) -> void:
 ## berarti ia sendiri yang pergi dulu.
 func _choose(card: PartyMemberCard) -> void:
 	var is_new_member: bool = card.slot == PartyMemberCard.RESERVE
-	if not is_new_member and card.character_id == GameState.get_protagonist_id():
+	if (
+			not is_new_member and card.character_id != GameState.EMPTY_SLOT
+			and not GameState.can_leave_party(card.character_id)):
 		_hint_label.text = _get_text("must_stay").format({"name": _get_name(card.character_id)})
 		return
 	_select(null)

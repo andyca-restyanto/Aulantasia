@@ -76,6 +76,7 @@ func _ready() -> void:
 	_data = DataManager.get_entry("war_battles", war_battle_id)
 	_hold_turns = maxi(1, DataManager.read_int(_data, "hold_turns", 1))
 	_hud.action_chosen.connect(_on_hud_action_chosen)
+	_hud.set_battle_texts(DataManager.read_dict(_data, "texts") if _data.has("texts") else {})
 	_grid.build(DataManager.read_array(_data, "map"))
 	_grid.add_markers(_grid.get_goals(), GOAL_COLOR)
 	_landmark.show()

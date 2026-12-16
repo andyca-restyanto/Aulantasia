@@ -43,6 +43,8 @@ const TABLET_UNLOCKED_FLAG: String = "castle_tablet_unlocked"
 const SAVE_VERSION: int = 1
 ## Sub-story yang bisa terlewat; kuncinya flag penyelesaiannya.
 const MISSABLE_TABLE: String = "missables"
+## Fase cerita beserta tokoh kunci yang wajib ada di party aktif.
+const STORY_PARTY_TABLE: String = "story_party"
 
 
 ## State satu karakter yang sudah direkrut; nilai awalnya dari `characters.json`.
@@ -91,7 +93,7 @@ var active_party: Array[String]:
 ## (`EventBus.character_recruited`) atau perubahan formasi (`EventBus.party_changed`).
 var reserve_party: Array[String]:
 	get:
-		return get_recruited_ids().filter(
+		return get_recruited_ids().filter(is_combatant).filter(
 			func(id: String) -> bool:
 				return (
 					not _party_slots.has(id) and not is_absent(id) and not is_guest(id)
@@ -104,6 +106,14 @@ var waiting_party: Array[String]:
 	get:
 		return get_recruited_ids().filter(
 			func(id: String) -> bool: return is_awaiting_hq_bar(id) and not is_absent(id))
+
+## Spesialis markas yang sudah direkrut (`is_combatant()` = `false`), urut waktu perekrutan. Mereka
+## dihitung sebagai Gema dan tetap berbicara di cerita, tetapi tidak pernah bertarung.
+var hq_specialists: Array[String]:
+	get:
+		return get_recruited_ids().filter(
+			func(id: String) -> bool:
+				return not is_combatant(id) and not is_guest(id) and not is_absent(id))
 
 ## Guest yang sedang ikut (maksimal `GUEST_SIZE`), urut waktu bergabung. Terpisah dari party aktif
 ## dan cadangan. Hanya untuk dibaca; ubah lewat `recruit_character()` dan `remove_guest()`.
@@ -346,6 +356,7 @@ func load_game(slot_id: int) -> bool:
 		_party_slots[slot] = (
 			str(character_id)
 			if is_recruited(str(character_id)) and not is_guest(str(character_id))
+			and is_combatant(str(character_id))
 			else EMPTY_SLOT)
 	_pending_party_choices.clear()
 	_absent_members.clear()
@@ -355,6 +366,7 @@ func load_game(slot_id: int) -> bool:
 		for absent_id: String in saved_absent:
 			if is_recruited(absent_id):
 				_absent_members[absent_id] = DataManager.read_int(saved_absent, absent_id, 0)
+	_seat_story_members()
 	EventBus.party_changed.emit(get_party_slots())
 	SceneFlow.restore_location(data["location"])
 	return true
@@ -528,6 +540,7 @@ func set_flag(flag_name: String, value: bool = true) -> void:
 	EventBus.flag_changed.emit(flag_name, value)
 	if value:
 		_lock_missables(flag_name)
+	_seat_story_members()
 
 
 ## `true` bila flag penyelesaian sub-story ini (`missables.json`) terkunci karena pemain sudah
@@ -562,6 +575,13 @@ func is_recruited(character_id: String) -> bool:
 
 func is_guest(character_id: String) -> bool:
 	return _guest_ids.has(character_id)
+
+
+## `false` untuk spesialis markas (`"combatant": false` di `characters.json`): tetap direkrut dan
+## dihitung sebagai Gema, tetapi tidak pernah masuk party, cadangan, maupun bar markas.
+func is_combatant(character_id: String) -> bool:
+	var data: Dictionary = DataManager.get_character(character_id)
+	return not data.has("combatant") or DataManager.read_bool(data, "combatant", true)
 
 
 func get_recruited_ids() -> Array[String]:
@@ -618,7 +638,7 @@ func recruit_character(character_id: String, recruit_type: String = RECRUIT_ALLI
 ## pemain memutuskan siapa yang tetap ikut, jadi ia tidak pernah hilang walau pilihannya tertunda.
 func _join_party(character_id: String) -> void:
 	var empty_slot: int = _party_slots.find(EMPTY_SLOT)
-	if is_absent(character_id):
+	if is_absent(character_id) or not is_combatant(character_id):
 		EventBus.party_changed.emit(get_party_slots())
 	elif empty_slot == -1:
 		_roster[character_id].awaiting_hq_bar = true
@@ -626,6 +646,7 @@ func _join_party(character_id: String) -> void:
 		EventBus.party_changed.emit(get_party_slots())
 	else:
 		set_party_slot(empty_slot, character_id)
+	_seat_story_members()
 
 
 ## Melepas Guest dari roster saat ia berpisah di cerita.
@@ -746,6 +767,13 @@ func heal_all_party() -> void:
 	for state: CharacterState in _roster.values():
 		state.current_hp = _get_max_hp(state)
 	restore_all_charges()
+
+
+## Bermalam di penginapan atau markas: party pulih, dan kastil boleh naik level (CastleProgress).
+func pass_night() -> void:
+	heal_all_party()
+	if CastleRules.is_owned():
+		set_flag(CastleRules.NIGHT_FLAG)
 
 
 ## Mengisi penuh spell charge semua karakter yang direkrut, termasuk cadangan.
@@ -1101,9 +1129,15 @@ func set_party_slot(slot: int, character_id: String) -> bool:
 	if is_absent(character_id) or is_awaiting_hq_bar(character_id):
 		push_warning("GameState: '%s' sedang tidak ikut party." % character_id)
 		return false
+	if not is_combatant(character_id):
+		push_warning("GameState: '%s' bertugas di markas, bukan anggota tempur." % character_id)
+		return false
 	var previous_slot: int = _party_slots.find(character_id)
 	if previous_slot == slot:
 		return true
+	# Penghuni lamanya baru keluar dari party bila penggantinya datang dari cadangan.
+	if previous_slot == -1 and is_story_member(_party_slots[slot]):
+		return false
 	if previous_slot != -1:
 		_party_slots[previous_slot] = _party_slots[slot]
 	_party_slots[slot] = character_id
@@ -1114,6 +1148,8 @@ func set_party_slot(slot: int, character_id: String) -> bool:
 ## Memindahkan penghuni slot ke `reserve_party`. Anggota terakhir tidak bisa dikeluarkan.
 func clear_party_slot(slot: int) -> bool:
 	if slot < 0 or slot >= PARTY_SIZE or _party_slots[slot] == EMPTY_SLOT:
+		return false
+	if is_story_member(_party_slots[slot]):
 		return false
 	if active_party.size() <= 1:
 		push_warning("GameState: party tidak boleh kosong.")
@@ -1138,9 +1174,71 @@ func finish_party_choice() -> void:
 	_pending_party_choices.pop_front()
 
 
-## Tokoh utama selalu ikut karena ia yang tampil di peta.
+## Tokoh utama selalu ikut karena ia yang tampil di peta, begitu juga tokoh kunci fase cerita ini.
 func can_leave_party(character_id: String) -> bool:
-	return character_id != EMPTY_SLOT and character_id != get_protagonist_id()
+	return (
+		character_id != EMPTY_SLOT and character_id != get_protagonist_id()
+		and not is_story_member(character_id))
+
+
+## Tokoh kunci yang wajib ada di party aktif selama fase cerita sekarang: `members` fase pertama di
+## `story_party.json` yang `condition`-nya terpenuhi. Yang belum direkrut, sedang dipinjam cerita,
+## atau bukan anggota tempur dilewati.
+func get_story_members() -> Array[String]:
+	var members: Array[String] = []
+	for phase_id: String in DataManager.get_ids(STORY_PARTY_TABLE):
+		var phase: Dictionary = DataManager.get_entry(STORY_PARTY_TABLE, phase_id)
+		if not is_condition_met(DataManager.read_dict(phase, "condition")):
+			continue
+		for member: Variant in DataManager.read_array(phase, "members"):
+			var character_id: String = str(member)
+			if (
+					is_recruited(character_id) and is_combatant(character_id)
+					and not is_guest(character_id) and not is_absent(character_id)):
+				members.append(character_id)
+		break
+	return members
+
+
+func is_story_member(character_id: String) -> bool:
+	return character_id != EMPTY_SLOT and get_story_members().has(character_id)
+
+
+## Memasukkan tokoh kunci yang belum ada di party aktif, dari cadangan maupun bar markas. Bila party
+## penuh, satu anggota yang bukan tokoh kunci pindah ke cadangan.
+func _seat_story_members() -> void:
+	var has_changed: bool = false
+	for character_id: String in get_story_members():
+		if _party_slots.has(character_id):
+			continue
+		var slot: int = _find_story_slot(character_id)
+		if slot == -1:
+			push_warning("GameState: tidak ada tempat untuk tokoh kunci '%s'." % character_id)
+			continue
+		_party_slots[slot] = character_id
+		_roster[character_id].awaiting_hq_bar = false
+		_pending_party_choices.erase(character_id)
+		has_changed = true
+	if has_changed:
+		EventBus.party_changed.emit(get_party_slots())
+
+
+## Slot untuk tokoh kunci: yang kosong dulu, lalu yang penghuninya boleh pergi. Keduanya mengutamakan
+## baris yang cocok dengan jangkauan senjatanya. -1 = tidak ada.
+func _find_story_slot(character_id: String) -> int:
+	var weapon: Dictionary = DataManager.read_dict(DataManager.get_character(character_id), "weapon")
+	var fits_front: bool = DataManager.read_string(weapon, "range", "") == "S"
+	var slots: Array = range(PARTY_SIZE).filter(
+		func(slot: int) -> bool: return is_front_row(slot) == fits_front)
+	slots.append_array(range(PARTY_SIZE).filter(
+		func(slot: int) -> bool: return is_front_row(slot) != fits_front))
+	for slot: int in slots:
+		if _party_slots[slot] == EMPTY_SLOT:
+			return slot
+	for slot: int in slots:
+		if can_leave_party(_party_slots[slot]):
+			return slot
+	return -1
 
 
 ## Memasukkan anggota cadangan atau yang menunggu di bar ke sebuah slot. Penghuni lamanya (bila ada)
@@ -1222,6 +1320,7 @@ func return_to_party(character_id: String) -> bool:
 	if slot != -1:
 		_party_slots[slot] = character_id
 	EventBus.party_changed.emit(get_party_slots())
+	_seat_story_members()
 	return true
 
 

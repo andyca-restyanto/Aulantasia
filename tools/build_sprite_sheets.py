@@ -4,7 +4,8 @@ Jalankan dari folder proyek (butuh Python dengan Pillow dan NumPy):
 
     python tools/build_sprite_sheets.py
 
-Masukan di assets/sprites/:
+Masukan di assets/sprites/ atau assets/sprites/ch3/ (hasil tools/nano_banana.py); hasilnya selalu
+ditulis ke assets/sprites/:
     {id}_battle_sheet.jpeg, {id}_battle_enemy_sheet.jpeg
         -> {id}_battle_sheet.png (512x384)
     {id}_overworld_sheet.jpeg (arah depan) dan {id}_overworld_{arah}.jpeg
@@ -24,6 +25,8 @@ import numpy as np
 from PIL import Image, ImageFilter
 
 SPRITES = Path("assets/sprites")
+# Folder gambar mentah; yang lebih awal didahulukan bila nama berkasnya sama.
+SOURCES = [SPRITES / "ch3", SPRITES]
 FRAME = 128
 COLUMNS, ROWS = 4, 3
 # Urutan baris = CharacterSprite3D.Facing dari DOWN sampai UP.
@@ -147,10 +150,11 @@ def build_sheet(path: Path) -> Image.Image:
 
 
 def find_source(stem: str) -> Path | None:
-    for extension in ("jpeg", "jpg", "webp"):
-        path = SPRITES / f"{stem}.{extension}"
-        if path.exists():
-            return path
+    for folder in SOURCES:
+        for extension in ("jpeg", "jpg", "webp"):
+            path = folder / f"{stem}.{extension}"
+            if path.exists():
+                return path
     return None
 
 
@@ -172,15 +176,19 @@ def build_overworld(character_id: str) -> None:
     print(f"BUAT   {output}")
 
 
+def find_stems(pattern: str) -> list[str]:
+    return sorted({path.stem for folder in SOURCES for path in folder.glob(pattern)})
+
+
 def main() -> None:
     if not SPRITES.is_dir():
         sys.exit("Jalankan dari folder proyek (assets/sprites tidak ditemukan).")
-    for source in sorted(SPRITES.glob("*_battle*_sheet.jp*g")):
-        output = source.with_suffix(".png")
-        build_sheet(source).save(output)
+    for stem in find_stems("*_battle*_sheet.jp*g"):
+        output = SPRITES / f"{stem}.png"
+        build_sheet(find_source(stem)).save(output)
         print(f"BUAT   {output}")
-    for source in sorted(SPRITES.glob("*_overworld_sheet.jp*g")):
-        build_overworld(source.name.split("_overworld_")[0])
+    for stem in find_stems("*_overworld_sheet.jp*g"):
+        build_overworld(stem.removesuffix("_overworld_sheet"))
 
 
 if __name__ == "__main__":

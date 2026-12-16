@@ -3,10 +3,9 @@ extends Area3D
 ## Titik masuk kota atau wilayah di World Map. Namanya muncul saat pemain mendekat, dan pemain masuk
 ## begitu menginjaknya.
 ##
-## Nama, tujuan, dan pesan terkuncinya dari `locations` milik map `world_map` di `maps.json`.
+## Nama, tujuan, dan pesan terkuncinya dari `locations` milik World Map yang memuatnya di `maps.json`.
 ## Tujuan pertama yang `condition`-nya terpenuhi yang dipakai.
 
-const MAP_ID: String = "world_map"
 const LABEL_FADE_SECONDS: float = 0.25
 ## Jarak aman dari titik masuk saat pemain kembali, agar tidak langsung masuk lagi.
 const RETURN_DISTANCE: float = 1.5
@@ -45,8 +44,8 @@ func _refresh_presence() -> void:
 
 
 func _get_location() -> Dictionary:
-	return DataManager.read_dict(
-		DataManager.read_dict(DataManager.get_entry("maps", MAP_ID), "locations"), location_id)
+	return DataManager.read_dict(DataManager.read_dict(
+		DataManager.get_entry("maps", WorldMap.find_map_id(self)), "locations"), location_id)
 
 
 ## Tujuan yang terbuka sekarang; `{}` bila lokasi ini masih terkunci.

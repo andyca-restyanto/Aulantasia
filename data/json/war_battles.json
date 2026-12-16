@@ -308,6 +308,217 @@
           ]
         }
       ]
+    },
+    "war_ch3_northwatch": {
+      "name": "Gerbang Northwatch",
+      "bgm": "bgm_battle_boss",
+      "victory_flag": "ch3_northwatch_war_won",
+      "reward_potch": 2500,
+      "map": [
+        "#####GGG#####",
+        "##.f.===.f.##",
+        "#..f..=..f..#",
+        "#...#.=.#...#",
+        ".f....=....f.",
+        ".ff...=...ff.",
+        "#.....=.....#",
+        "##.f..=..f.##",
+        "##....=....##",
+        "###...=...###"
+      ],
+      "hold_turns": 8,
+      "evacuated_by_turn": [],
+      "party_limit": 6,
+      "party_cells": [
+        [
+          6,
+          3
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          6,
+          1
+        ]
+      ],
+      "fallback_units": [
+        "solis_militia",
+        "aethelgard_heavy",
+        "vaelen_lancers",
+        "solis_militia",
+        "elf_archers"
+      ],
+      "allies": [
+        {
+          "unit": "aethelgard_heavy",
+          "cell": [
+            6,
+            2
+          ]
+        },
+        {
+          "unit": "elf_archers",
+          "cell": [
+            3,
+            2
+          ]
+        },
+        {
+          "unit": "vaelen_lancers",
+          "cell": [
+            8,
+            4
+          ]
+        }
+      ],
+      "enemies": [
+        {
+          "unit": "zepharion_infantry",
+          "cell": [
+            5,
+            8
+          ]
+        },
+        {
+          "unit": "zepharion_infantry",
+          "cell": [
+            7,
+            8
+          ]
+        },
+        {
+          "unit": "zepharion_heavy",
+          "cell": [
+            6,
+            8
+          ]
+        },
+        {
+          "unit": "zepharion_archers",
+          "cell": [
+            6,
+            9
+          ]
+        }
+      ],
+      "intro_dialogue": "war_ch3_northwatch_start",
+      "events": [
+        {
+          "turn": 3,
+          "steps": [
+            {
+              "type": "dialogue",
+              "dialogue_id": "war_ch3_northwatch_flank"
+            },
+            {
+              "type": "spawn",
+              "units": [
+                {
+                  "unit": "zepharion_raiders",
+                  "cell": [
+                    0,
+                    4
+                  ]
+                },
+                {
+                  "unit": "zepharion_raiders",
+                  "cell": [
+                    0,
+                    5
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "turn": 5,
+          "steps": [
+            {
+              "type": "dialogue",
+              "dialogue_id": "war_ch3_northwatch_cannon"
+            },
+            {
+              "type": "ignite",
+              "cells": [
+                [
+                  5,
+                  7
+                ],
+                [
+                  6,
+                  7
+                ],
+                [
+                  7,
+                  7
+                ]
+              ]
+            },
+            {
+              "type": "spawn",
+              "units": [
+                {
+                  "unit": "zepharion_torch",
+                  "cell": [
+                    6,
+                    9
+                  ]
+                },
+                {
+                  "unit": "zepharion_infantry",
+                  "cell": [
+                    12,
+                    5
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "turn": 8,
+          "steps": [
+            {
+              "type": "dialogue",
+              "dialogue_id": "war_ch3_northwatch_last"
+            },
+            {
+              "type": "spawn",
+              "units": [
+                {
+                  "unit": "zepharion_infantry",
+                  "cell": [
+                    6,
+                    9
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "scene_path": "res://scenes/battle/WarBattleNorthwatch.tscn",
+      "texts": {
+        "objective": "Tahan {turns} giliran lagi. Jangan sampai musuh masuk rumah derek!",
+        "evacuated": "",
+        "victory": "Rumah Derek Bertahan",
+        "defeat_goal": "Zepharion merebut rumah derek. Ulangi pertempuran ini?"
+      }
     }
   }
 }

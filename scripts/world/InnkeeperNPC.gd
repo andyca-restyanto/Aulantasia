@@ -17,7 +17,7 @@ func _offer_stay() -> void:
 		return
 	if not GameState.spend_potch(DataManager.read_int(_facility, "price", 0)):
 		return
-	await inn_ui.play_sleep(GameState.heal_all_party)
+	await inn_ui.play_sleep(GameState.pass_night)
 	EventBus.save_requested.emit()
 
 

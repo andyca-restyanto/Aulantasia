@@ -1,7 +1,8 @@
 class_name FieldHUD
 extends CanvasLayer
 ## Informasi di field: tujuan cerita saat ini, petunjuk interaksi, dan pemberitahuan singkat.
-## Tujuan berasal dari `objectives` di `maps.json`, teks lain dari `field_text.json`.
+## Tujuan berasal dari `objectives` di `maps.json`, teks lain dari `field_text.json`. Peta bisa memakai
+## daftar tujuan milik peta lain lewat `objectives_of` (ID petanya).
 
 @export var notice_seconds: float = 2.5
 
@@ -35,6 +36,9 @@ func _refresh_objective() -> void:
 	if _map_id.is_empty():
 		return
 	var map_data: Dictionary = DataManager.get_entry("maps", _map_id)
+	if map_data.has("objectives_of"):
+		map_data = DataManager.get_entry(
+			"maps", DataManager.read_string(map_data, "objectives_of", ""))
 	if not map_data.has("objectives"):
 		return
 	for objective: Variant in DataManager.read_array(map_data, "objectives"):

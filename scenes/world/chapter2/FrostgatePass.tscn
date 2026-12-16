@@ -33,6 +33,7 @@
 [ext_resource type="Script" path="res://scripts/world/StoryTrigger.gd" id="ch2_storytrigger"]
 [ext_resource type="Script" path="res://scripts/world/DialogueFacing.gd" id="dialoguefacing"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/HorseSaddled.tscn" id="horsesaddled"]
+[ext_resource type="PackedScene" path="res://scenes/world/DialogueActor.tscn" id="ch3_dialogueactor"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1"]
 size = Vector3(110, 1, 110)
@@ -77,6 +78,9 @@ size = Vector3(1, 3, 6.4)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_refuge"]
 size = Vector3(1, 2, 6.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ch3_ultimatum"]
+size = Vector3(1, 2, 16)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_morning"]
 size = Vector3(1, 2, 1)
@@ -294,10 +298,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.8, 0, 5.6)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 0, 4.4)
 
 [node name="LogPile" parent="Props" instance=ExtResource("21_logpile")]
-transform = Transform3D(0.1736, 0, 0.9848, 0, 1, 0, -0.9848, 0, 0.1736, 10, 0, 3.8)
+transform = Transform3D(0.1736, 0, 0.9848, 0, 1, 0, -0.9848, 0, 0.1736, 13, 0, 4.7)
 
 [node name="LogPile2" parent="Props" instance=ExtResource("21_logpile")]
-transform = Transform3D(0.1045, 0, 0.9945, 0, 1, 0, -0.9945, 0, 0.1045, 10.2, 0, 5.2)
+transform = Transform3D(0.1045, 0, 0.9945, 0, 1, 0, -0.9945, 0, 0.1045, 13, 0, 3.4)
 
 [node name="Crate" parent="Props" instance=ExtResource("22_crate")]
 transform = Transform3D(0.9781, 0, 0.2079, 0, 1, 0, -0.2079, 0, 0.9781, 7.6, 0, 3)
@@ -312,7 +316,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0, -4)
 transform = Transform3D(0.9848, 0, -0.1736, 0, 1, 0, 0.1736, 0, 0.9848, -2.6, 0, -5)
 
 [node name="Sack3" parent="Props" instance=ExtResource("20_sack")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.4, 0, 5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 12.9, 0, 6.3)
 
 [node name="Lamp" parent="Props" instance=ExtResource("24_lamp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.6, 0, -2.2)
@@ -333,7 +337,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.6, 0, 2.2)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.6, 0, 2.2)
 
 [node name="Pine" parent="Props" instance=ExtResource("25_pine")]
-transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 13.4, 0, 6.4)
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 13.6, 0, 7.5)
 
 [node name="Pine2" parent="Props" instance=ExtResource("25_pine")]
 transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 2.6, 0, 6.8)
@@ -356,8 +360,23 @@ target_scene_path = "res://scenes/world/chapter2/CentralVillage.tscn"
 spawn_id = "from_frostgate"
 required_flag = "ch2_frostgate_called"
 locked_notice_key = "frostgate_central_locked"
+blocked_by_flag = "ch3_started"
+blocked_notice_key = "frostgate_trumpet"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Story/CentralExit"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_11")
+
+[node name="CentralExitChapter3" type="Area3D" parent="Story"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -14.2, 0, 0)
+collision_layer = 0
+monitorable = false
+script = ExtResource("27_mapexit")
+target_scene_path = "res://scenes/world/chapter3/CentralMap.tscn"
+spawn_id = "central_frostgate"
+required_flag = "ch3_decree_seen"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/CentralExitChapter3"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("BoxShape3D_11")
 
@@ -459,6 +478,7 @@ collision_layer = 0
 monitorable = false
 script = ExtResource("ch2_storytrigger")
 dialogue_id = "ch2_ev18_frostgate_refuge"
+blocked_by_flag = "ch3_frostgate_arrived"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Story/RefugeTrigger"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -479,3 +499,51 @@ shape = SubResource("BoxShape3D_morning")
 [node name="HorseBintang" parent="Actors" instance=ExtResource("horsesaddled")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.8, 0, 2.5)
 required_flag = "ch2_frostgate_called"
+
+[node name="HouseGuard" parent="Props" instance=ExtResource("13_houseslate")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 10.4, 0, 5)
+
+[node name="DoorDigger" parent="Story" instance=ExtResource("10_doorportal3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5.4, 0, -4.03)
+target_scene_path = "res://scenes/world/chapter2/interiors/FrostgateDiggerHome.tscn"
+
+[node name="DoorWeaver" parent="Story" instance=ExtResource("10_doorportal3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 10.8, 0, -3.83)
+target_scene_path = "res://scenes/world/chapter2/interiors/FrostgateWeaverHome.tscn"
+
+[node name="DoorGuard" parent="Story" instance=ExtResource("10_doorportal3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 9.6, 0, 6.57)
+target_scene_path = "res://scenes/world/chapter2/interiors/FrostgateGuardHome.tscn"
+
+[node name="UltimatumTrigger" type="Area3D" parent="Story"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 4.2, 0, 0)
+collision_layer = 0
+monitorable = false
+script = ExtResource("ch2_storytrigger")
+dialogue_id = "ch3_ev02_frostgate_ultimatum"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/UltimatumTrigger"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_ch3_ultimatum")
+
+[node name="CouncilEnvoy" parent="Actors" instance=ExtResource("ch3_dialogueactor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 8.4, 0, 0)
+npc_id = "npc_ch3_council_envoy"
+dialogue_id = "ch3_ev02_frostgate_ultimatum"
+enter_node_id = "start"
+facing = 2
+
+[node name="EnvoyOfficer" parent="Actors" instance=ExtResource("ch3_dialogueactor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 9.6, 0, 1.1)
+npc_id = "npc_zepharion_officer"
+dialogue_id = "ch3_ev02_frostgate_ultimatum"
+enter_node_id = "start"
+facing = 2
+
+[node name="HaldenAnswers" parent="Actors" instance=ExtResource("ch3_dialogueactor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 6.4, 0, -1.4)
+npc_id = "npc_frostgate_captain"
+dialogue_id = "ch3_ev02_frostgate_ultimatum"
+enter_node_id = "halden_burn"
+enter_offset = Vector3(-4, 0, 0)
+facing = 6

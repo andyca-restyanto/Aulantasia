@@ -1,0 +1,639 @@
+{
+  "rules": {
+    "name": "Kastil Aethel-Crown",
+    "obtained_flag": "castle_hq_obtained",
+    "starting_level": 1,
+    "counts": "recruited_echoes"
+  },
+  "levels": {
+    "1": {
+      "min_echoes": 1,
+      "max_echoes": 10,
+      "flag": "castle_hq_obtained",
+      "dialogue_id": "ch3_ev13b_castle_claimed",
+      "summary": "Aula utama dibersihkan dari reruntuhan, dengan satu tempat istirahat sederhana dan meja peta taktis.",
+      "opens": [
+        "main_hall"
+      ],
+      "expands": []
+    },
+    "2": {
+      "min_echoes": 11,
+      "max_echoes": 25,
+      "flag": "castle_level_2",
+      "dialogue_id": "hq_castle_level_2",
+      "summary": "Lantai dua terbuka. Sayap kiri selesai direnovasi.",
+      "opens": [
+        "second_floor",
+        "left_wing"
+      ],
+      "expands": []
+    },
+    "3": {
+      "min_echoes": 26,
+      "max_echoes": 50,
+      "flag": "castle_level_3",
+      "dialogue_id": "hq_castle_level_3",
+      "summary": "Lantai tiga dan ruang bawah tanah terbuka. Sayap kanan selesai direnovasi.",
+      "opens": [
+        "third_floor",
+        "basement",
+        "right_wing"
+      ],
+      "expands": []
+    },
+    "4": {
+      "min_echoes": 51,
+      "max_echoes": 80,
+      "flag": "castle_level_4",
+      "dialogue_id": "hq_castle_level_4",
+      "summary": "Lantai empat terbuka. Lantai satu, dua, dan tiga bertambah luas.",
+      "opens": [
+        "fourth_floor"
+      ],
+      "expands": [
+        "first_floor",
+        "second_floor",
+        "third_floor"
+      ]
+    },
+    "5": {
+      "min_echoes": 81,
+      "max_echoes": 108,
+      "flag": "castle_level_5",
+      "dialogue_id": "hq_castle_level_5",
+      "summary": "Semua lantai selesai, termasuk area tambahan di lantai satu sampai empat.",
+      "opens": [],
+      "expands": [
+        "first_floor",
+        "second_floor",
+        "third_floor",
+        "fourth_floor"
+      ]
+    }
+  },
+  "areas": {
+    "main_hall": {
+      "name": "Aula Utama",
+      "floor": 1
+    },
+    "left_wing": {
+      "name": "Sayap Kiri",
+      "floor": 1
+    },
+    "right_wing": {
+      "name": "Sayap Kanan",
+      "floor": 1
+    },
+    "first_floor": {
+      "name": "Lantai Satu",
+      "floor": 1
+    },
+    "second_floor": {
+      "name": "Lantai Dua",
+      "floor": 2
+    },
+    "third_floor": {
+      "name": "Lantai Tiga",
+      "floor": 3
+    },
+    "fourth_floor": {
+      "name": "Lantai Empat",
+      "floor": 4
+    },
+    "basement": {
+      "name": "Ruang Bawah Tanah",
+      "floor": -1
+    }
+  },
+  "facilities": {
+    "Command Room": {
+      "name": "Meja Komando",
+      "area": "main_hall",
+      "unlock_level": 1,
+      "specialists": {
+        "hero_01": "Memimpin rapat dan memilih tujuan berikutnya."
+      }
+    },
+    "Strategy Room": {
+      "name": "Meja Peta Taktis",
+      "area": "main_hall",
+      "unlock_level": 1,
+      "specialists": {
+        "char_ch3_cassian": "Mengatur War Battle: susunan pasukan dan kabar kekuatan musuh sebelum bertempur."
+      },
+      "position": [
+        2.6,
+        0,
+        -1.5
+      ],
+      "facing": "down",
+      "dialogues": {
+        "char_ch3_cassian": [
+          {
+            "condition": {},
+            "dialogue_id": "ch3_ev19_preparations"
+          },
+          {
+            "condition": {},
+            "dialogue_id": "ch3_ev15b_northwatch_march"
+          },
+          {
+            "condition": {
+              "required_flag": "ch3_northwatch_march",
+              "blocked_by_flag": "ch3_northwatch_opened"
+            },
+            "text": "Gerbang Northwatch di ujung atas peta. Pelan-pelan saja, yang penting sampai."
+          },
+          {
+            "condition": {
+              "required_flag": "ch3_northwatch_opened"
+            },
+            "text": "Utara sudah terbuka. Sekarang aku menggeser sendoknya ke Timur."
+          },
+          {
+            "condition": {
+              "required_flag": "castle_hq_obtained"
+            },
+            "text": "Rapat dulu di meja peta. Lalu tidur. Urutannya jangan dibalik."
+          }
+        ]
+      }
+    },
+    "Rest Corner": {
+      "name": "Sudut Istirahat",
+      "area": "main_hall",
+      "unlock_level": 1,
+      "specialists": {
+        "npc_hq_bartender": "Tempat tidur sederhana, titik simpan, dan bar untuk mengganti anggota party."
+      }
+    },
+    "Foundry": {
+      "name": "Bengkel Tempa Utama",
+      "area": "left_wing",
+      "unlock_level": 2,
+      "specialists": {
+        "char_ch3_stonehand": "Kepala bengkel tempa: menaikkan batas level senjata dan memimpin perluasan kastil."
+      },
+      "position": [
+        -11.6,
+        0,
+        -2.1
+      ],
+      "facing": "down",
+      "dialogues": {
+        "char_ch3_stonehand": [
+          {
+            "condition": {
+              "required_flag": "castle_level_2",
+              "blocked_by_flag": "castle_level_3"
+            },
+            "text": "Sayap kanan masih ambruk. Bawa lebih banyak orang, nanti kubuka."
+          },
+          {
+            "condition": {},
+            "text": "Temboknya sehat. Tiap ada orang baru yang tinggal, aku jadi punya alasan menambah kamar."
+          }
+        ]
+      }
+    },
+    "Blacksmith": {
+      "name": "Landasan Senjata",
+      "area": "left_wing",
+      "unlock_level": 2,
+      "specialists": {
+        "char_07": "Menempa senjata seluruh party."
+      },
+      "position": [
+        -16.8,
+        0,
+        -2.1
+      ],
+      "facing": "down",
+      "dialogues": {
+        "char_07": [
+          {
+            "condition": {},
+            "dialogue_id": "field_brindle_darian_forge"
+          }
+        ],
+        "char_08": [
+          {
+            "condition": {},
+            "text": "Tungkunya bagus. Aku cuma butuh waktu dan sedikit tenang."
+          }
+        ]
+      }
+    },
+    "Alchemy Lab": {
+      "name": "Lab Alkimia",
+      "area": "left_wing",
+      "unlock_level": 2,
+      "specialists": {
+        "char_ch2_bramwell": "Meracik item pertarungan dan Penjinak, cairan yang mematikan Soul Cannon."
+      },
+      "position": [
+        -22,
+        0,
+        -2.1
+      ],
+      "facing": "down",
+      "dialogues": {
+        "char_ch2_bramwell": [
+          {
+            "condition": {
+              "required_flag": "ch3_northwatch_opened"
+            },
+            "text": "Penjinak nomor empat puluh satu nggak meledak. Tercatat, ya. Nggak. Meledak."
+          },
+          {
+            "condition": {},
+            "text": "Jangan sentuh botol yang biru. Yang hijau juga. Pokoknya jangan sentuh."
+          }
+        ]
+      }
+    },
+    "Trading Post": {
+      "name": "Gudang Dagang",
+      "area": "left_wing",
+      "unlock_level": 2,
+      "specialists": {
+        "char_ch2_talia": "Toko barang, taksiran barang langka, dan harga jual yang lebih baik."
+      },
+      "position": [
+        -27.2,
+        0,
+        -2.1
+      ],
+      "facing": "down",
+      "dialogues": {
+        "char_ch2_talia": [
+          {
+            "condition": {},
+            "text": "Harga teman. Bukan gratis, harga teman. Lihat-lihat dulu saja."
+          }
+        ]
+      },
+      "shop": {
+        "town_id": "aethel_crown",
+        "facility_id": "item_shop"
+      }
+    },
+    "Supply Depot": {
+      "name": "Gudang Logistik dan Dapur Umum",
+      "area": "left_wing",
+      "unlock_level": 2,
+      "specialists": {
+        "char_ch3_dorian": "Mengatur bekal pasukan dan dapur umum: bekal yang menguatkan party untuk beberapa pertarungan."
+      },
+      "position": [
+        -32.4,
+        0,
+        -2.1
+      ],
+      "facing": "down",
+      "dialogues": {
+        "char_ch3_dorian": [
+          {
+            "condition": {},
+            "text": "Gandum cukup buat dua bulan, bawang cuma tiga minggu. Ambil mangkuk, antre. Iya, kamu juga."
+          }
+        ]
+      }
+    },
+    "Stables": {
+      "name": "Kandang Kuda",
+      "area": "left_wing",
+      "unlock_level": 2,
+      "specialists": {
+        "char_ch2_garrick": "Merawat kuda Vaelen dan melatih pasukan berkuda."
+      },
+      "position": [
+        -27.2,
+        0,
+        3.1
+      ],
+      "facing": "down",
+      "dialogues": {
+        "char_ch2_garrick": [
+          {
+            "condition": {},
+            "text": "Bintang sudah akur sama kuda Solis-Acre. Tinggal penunggangnya yang belum."
+          }
+        ]
+      }
+    },
+    "Boatworks": {
+      "name": "Bengkel Dermaga dan Rekayasa",
+      "area": "left_wing",
+      "unlock_level": 2,
+      "specialists": {
+        "char_ch3_toby": "Membuat perahu dan memperbaiki jembatan: membuka jalan pintas dan jalur air."
+      },
+      "position": [
+        -11.6,
+        0,
+        3.1
+      ],
+      "facing": "down",
+      "dialogues": {
+        "char_ch3_toby": [
+          {
+            "condition": {},
+            "text": "Kolonel sudah nggak bocor! Sekarang aku bikin yang lebih besar. Jangan dinaiki dulu, ya. Lemnya belum kering."
+          }
+        ]
+      }
+    },
+    "Training Ground": {
+      "name": "Lapangan Latihan",
+      "area": "left_wing",
+      "unlock_level": 2,
+      "specialists": {
+        "char_04": "Latihan tanding untuk anggota yang levelnya tertinggal."
+      },
+      "position": [
+        -16.8,
+        0,
+        3.1
+      ],
+      "facing": "down",
+      "dialogues": {
+        "char_04": [
+          {
+            "condition": {},
+            "text": "Kalau ada yang ketinggalan latihan, kirim ke sini. Aku tidak galak. Kata orang begitu."
+          }
+        ]
+      }
+    },
+    "Infirmary": {
+      "name": "Balai Pengobatan",
+      "area": "left_wing",
+      "unlock_level": 2,
+      "specialists": {
+        "char_05": "Merawat pengungsi dan menjual obat buatan sendiri."
+      },
+      "position": [
+        -22,
+        0,
+        3.1
+      ],
+      "facing": "down",
+      "dialogues": {
+        "char_05": [
+          {
+            "condition": {},
+            "text": "Yang batuk di kiri, yang keseleo di kanan. Kamu di mana? Nah, berarti sehat. Minggir dulu."
+          }
+        ]
+      }
+    },
+    "Rune Sanctum": {
+      "name": "Ruang Rune",
+      "area": "second_floor",
+      "unlock_level": 2,
+      "specialists": {
+        "char_02": "Memasang dan melepas Rune."
+      },
+      "position": [
+        -10.4,
+        0,
+        -2.1
+      ],
+      "facing": "down",
+      "dialogues": {
+        "char_02": [
+          {
+            "condition": {},
+            "text": "Mau lihat Rune? Aku sudah hafal semua letaknya. Hampir semua."
+          }
+        ]
+      },
+      "shop": {
+        "town_id": "aethel_crown",
+        "facility_id": "rune_shop"
+      }
+    },
+    "Rune Sanctuary": {
+      "name": "Sanctuary Rune",
+      "area": "second_floor",
+      "unlock_level": 2,
+      "specialists": {
+        "char_ch3_vespera": "Meneliti Rune: membuka keterangan Rune langka dan memperkuat efeknya."
+      },
+      "position": [
+        -5.2,
+        0,
+        -2.1
+      ],
+      "facing": "down",
+      "dialogues": {
+        "char_ch3_vespera": [
+          {
+            "condition": {},
+            "text": "Lensanya pas lagi. Semalam aku lihat bintang yang belum pernah dicatat siapa pun. Kunamai \"Jangan Ganggu\"."
+          }
+        ]
+      }
+    },
+    "Cartography Room": {
+      "name": "Kamar Peta",
+      "area": "second_floor",
+      "unlock_level": 2,
+      "specialists": {
+        "char_ch2_lyra": "Menggambar peta wilayah baru dan menandai peti yang belum dibuka."
+      },
+      "position": [
+        0,
+        0,
+        -2.1
+      ],
+      "facing": "down",
+      "dialogues": {
+        "char_ch2_lyra": [
+          {
+            "condition": {},
+            "text": "Petanya kugambar ulang dari awal. Kali ini yang pegang cuma kita."
+          }
+        ]
+      }
+    },
+    "Treasury": {
+      "name": "Ruang Perbendaharaan",
+      "area": "second_floor",
+      "unlock_level": 2,
+      "specialists": {
+        "char_ch3_evelyn": "Memegang kas kastil dan jalur dagang lima kota Central: harga khusus di toko kota."
+      },
+      "position": [
+        5.2,
+        0,
+        -2.1
+      ],
+      "facing": "down",
+      "dialogues": {
+        "char_ch3_evelyn": [
+          {
+            "condition": {},
+            "text": "Kas kita naik dua ratus Potch minggu ini. Jangan dirayakan. Begitu dirayakan, turun lagi."
+          }
+        ]
+      }
+    },
+    "Chapel": {
+      "name": "Kapel Pemulihan",
+      "area": "second_floor",
+      "unlock_level": 2,
+      "specialists": {
+        "char_ch3_helena": "Doa pemulihan sebelum berangkat dan merawat siapa pun yang terluka, termasuk tawanan."
+      },
+      "position": [
+        10.4,
+        0,
+        -2.1
+      ],
+      "facing": "down",
+      "dialogues": {
+        "char_ch3_helena": [
+          {
+            "condition": {},
+            "text": "Duduk sebentar di sini. Nggak usah berdoa kalau nggak mau. Duduk saja sudah cukup."
+          }
+        ]
+      }
+    },
+    "Courier Post": {
+      "name": "Pos Kurir",
+      "area": "second_floor",
+      "unlock_level": 2,
+      "specialists": {
+        "char_ch3_sera": "Surat dan peta dari seluruh benua: kabar sub-story baru dan petunjuk letak calon Gema."
+      },
+      "position": [
+        -10.4,
+        0,
+        3.1
+      ],
+      "facing": "down",
+      "dialogues": {
+        "char_ch3_sera": [
+          {
+            "condition": {},
+            "text": "Suratmu ada tiga. Dua sudah kubalas, satu lagi alamatnya cuma \"buat siapa saja yang dengar\". Yang itu kusimpan."
+          }
+        ]
+      }
+    },
+    "Archery Field": {
+      "name": "Lapangan Panah",
+      "area": "second_floor",
+      "unlock_level": 2,
+      "specialists": {
+        "char_ch3_kaelen": "Melatih pemanah bayangan: tembakan cepat dan penyergapan."
+      },
+      "position": [
+        -5.2,
+        0,
+        3.1
+      ],
+      "facing": "down",
+      "dialogues": {
+        "char_ch3_kaelen": [
+          {
+            "condition": {},
+            "text": "Berdiri di belakang garis. Murid yang kemarin hampir kena telingaku. Bakatnya ada."
+          }
+        ]
+      }
+    },
+    "Scout Post": {
+      "name": "Pos Pengintai",
+      "area": "second_floor",
+      "unlock_level": 2,
+      "specialists": {
+        "char_03": "Mengintai daerah sekitar dan melatih pengintai."
+      },
+      "position": [
+        0,
+        0,
+        3.1
+      ],
+      "facing": "down",
+      "dialogues": {
+        "char_03": [
+          {
+            "condition": {},
+            "text": "Dari jendela ini kelihatan semua jalan ke danau. Nggak ada yang bisa datang diam-diam."
+          }
+        ]
+      }
+    },
+    "Archery Range": {
+      "name": "Balkon Panahan",
+      "area": "second_floor",
+      "unlock_level": 2,
+      "specialists": {
+        "char_ch2_thalion": "Melatih pasukan pemanah."
+      },
+      "position": [
+        5.2,
+        0,
+        3.1
+      ],
+      "facing": "down",
+      "dialogues": {
+        "char_ch2_thalion": [
+          {
+            "condition": {},
+            "text": "Anginnya dari danau, agak ke kiri. Muridku sudah berhenti kena ember."
+          }
+        ]
+      }
+    },
+    "Mist Observatory": {
+      "name": "Balkon Kabut",
+      "area": "second_floor",
+      "unlock_level": 2,
+      "specialists": {
+        "char_ch2_elara": "Menyembunyikan kastil dalam kabut dan menjaga catatan Sylvanveil."
+      },
+      "position": [
+        10.4,
+        0,
+        3.1
+      ],
+      "facing": "down",
+      "dialogues": {
+        "char_ch2_elara": [
+          {
+            "condition": {},
+            "text": "Kabutnya tipis saja malam ini. Dari jauh, kastil ini terlihat seperti bukit biasa."
+          }
+        ]
+      }
+    },
+    "Harbor": {
+      "name": "Dermaga Bawah Tanah",
+      "area": "basement",
+      "unlock_level": 3,
+      "specialists": {
+        "char_06": "Tempat Mistral bersandar dan jalur perjalanan lewat air."
+      },
+      "position": [
+        -3,
+        0,
+        -0.6
+      ],
+      "facing": "down",
+      "dialogues": {
+        "char_06": [
+          {
+            "condition": {},
+            "text": "Mistral muat pas lewat gua bawah. Kubilang juga apa, kapal kecil itu kapal pintar."
+          }
+        ]
+      }
+    }
+  }
+}

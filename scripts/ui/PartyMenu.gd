@@ -174,10 +174,15 @@ func _refresh() -> void:
 		_reserve_cards[index].show_character(reserve[index])
 	_reserve_label.text = _get_text("reserve").format({"count": reserve.size()})
 	_reserve_empty_label.visible = reserve.is_empty()
-	var waiting: Array[String] = GameState.waiting_party
-	_waiting_label.visible = not waiting.is_empty()
-	_waiting_label.text = _get_text("waiting_at_bar").format({"names": ", ".join(
-		PackedStringArray(waiting.map(_get_member_name)))})
+	var lines: PackedStringArray = []
+	var away: Dictionary[String, Array] = {
+		"waiting_at_bar": GameState.waiting_party, "on_hq_duty": GameState.hq_specialists}
+	for key: String in away:
+		if not away[key].is_empty():
+			lines.append(_get_text(key).format({"names": ", ".join(
+				PackedStringArray(away[key].map(_get_member_name)))}))
+	_waiting_label.visible = not lines.is_empty()
+	_waiting_label.text = "\n".join(lines)
 
 
 func _select(card: PartyMemberCard) -> void:
@@ -189,7 +194,8 @@ func _select(card: PartyMemberCard) -> void:
 	_send_to_reserve_button.disabled = (
 		card == null
 		or card.slot == PartyMemberCard.RESERVE
-		or GameState.active_party.size() <= 1)
+		or GameState.active_party.size() <= 1
+		or GameState.is_story_member(card.character_id))
 	if card == null:
 		_hint_label.text = _get_text("hint_pick")
 		return
@@ -213,12 +219,20 @@ func _open_gear(card: PartyMemberCard) -> void:
 	_gear_panel.open(card.character_id, card.slot == PartyMemberCard.GUEST)
 
 
-## Memindahkan isi kartu `from` ke `to`; penghuni lama `to` mengisi tempat `from`.
+## Memindahkan isi kartu `from` ke `to`; penghuni lama `to` mengisi tempat `from`. Tokoh kunci fase
+## cerita ini hanya bisa bertukar tempat dengan sesama anggota aktif.
 func _move(from: PartyMemberCard, to: PartyMemberCard) -> void:
-	if to.slot == PartyMemberCard.RESERVE:
-		GameState.set_party_slot(from.slot, to.character_id)
-	else:
-		GameState.set_party_slot(to.slot, from.character_id)
+	var active: PartyMemberCard = from if to.slot == PartyMemberCard.RESERVE else to
+	var other: PartyMemberCard = to if active == from else from
+	var is_locked: bool = (
+		other.slot == PartyMemberCard.RESERVE
+		and GameState.is_story_member(active.character_id))
+	if not is_locked:
+		GameState.set_party_slot(active.slot, other.character_id)
+	_show_detail(to)
+	if is_locked:
+		_hint_label.text = _get_text("story_locked").format(
+			{"name": _get_character_name(active)})
 
 
 func _show_detail(card: PartyMemberCard) -> void:
@@ -314,7 +328,6 @@ func _on_card_pressed(card: PartyMemberCard) -> void:
 		var from: PartyMemberCard = _selected
 		_select(null)
 		_move(from, card)
-		_show_detail(card)
 
 
 func _on_send_to_reserve_button_pressed() -> void:

@@ -22,6 +22,7 @@ var character_id: String = GameState.EMPTY_SLOT
 @onready var _status_label: Label = %StatusLabel
 @onready var _weapon_label: Label = %WeaponLabel
 @onready var _range_warning: Label = %RangeWarning
+@onready var _story_label: Label = %StoryLabel
 @onready var _empty_label: Label = %EmptyLabel
 
 
@@ -29,6 +30,7 @@ func _ready() -> void:
 	var texts: Dictionary = DataManager.get_entry("menu_text", "party")
 	_empty_label.text = DataManager.read_string(texts, "empty_slot", "")
 	_range_warning.text = DataManager.read_string(texts, "out_of_range", "")
+	_story_label.text = DataManager.read_string(texts, "story_member", "")
 	if slot == GUEST:
 		custom_minimum_size.y = GUEST_HEIGHT
 		_portrait.custom_minimum_size = Vector2.ONE * GUEST_PORTRAIT_SIZE
@@ -55,6 +57,7 @@ func show_character(new_character_id: String) -> void:
 	if not is_same_character:
 		_portrait.texture = TextureFallback.load_portrait(data)
 	_name_label.text = DataManager.read_string(data, "name", character_id)
+	_story_label.visible = slot >= 0 and GameState.is_story_member(character_id)
 	if slot == GUEST:
 		_status_label.text = DataManager.read_string(texts, "guest_status", "").format(
 			{"level": state.level})

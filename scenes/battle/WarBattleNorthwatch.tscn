@@ -1,0 +1,139 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/battle/WarBattleArena.tscn" id="arena"]
+[ext_resource type="Material" path="res://assets/textures/mat_snow.tres" id="snow"]
+[ext_resource type="Material" path="res://assets/textures/mat_cobble.tres" id="road"]
+[ext_resource type="Material" path="res://assets/textures/mat_black_hull.tres" id="dark"]
+[ext_resource type="Material" path="res://assets/textures/mat_wood.tres" id="wood"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/FortWall.tscn" id="fortwall"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/FortTower.tscn" id="forttower"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/WatchTower.tscn" id="watchtower"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Pine.tscn" id="pine"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Rock.tscn" id="rock"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Barricade.tscn" id="barricade"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Torch.tscn" id="torch"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Warehouse.tscn" id="warehouse"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Crate.tscn" id="crate"]
+
+[sub_resource type="BoxMesh" id="door"]
+size = Vector3(5.6, 2.2, 0.2)
+
+[node name="WarBattleNorthwatch" instance=ExtResource("arena")]
+
+[node name="WorldEnvironment" parent="."]
+background_color = Color(0.66, 0.74, 0.82, 1)
+ambient_color = Color(0.74, 0.79, 0.9, 1)
+ambient_energy = 0.55
+fog_color = Color(0.84, 0.89, 0.94, 1)
+
+[node name="Sun" parent="."]
+light_color = Color(1, 0.94, 0.86, 1)
+light_energy = 1.2
+
+[node name="Ground" parent="."]
+material_override = ExtResource("snow")
+
+[node name="Grid" parent="."]
+tall_props = Array[PackedScene]([ExtResource("pine"), ExtResource("rock")])
+low_props = Array[PackedScene]([ExtResource("rock"), ExtResource("barricade")])
+road_material = ExtResource("road")
+
+[node name="TunnelMouth" parent="."]
+visible = false
+
+[node name="RootArch" parent="."]
+visible = false
+
+[node name="Landmark" parent="."]
+visible = false
+
+[node name="Forest" parent="."]
+visible = false
+
+[node name="Embers" parent="."]
+visible = false
+
+[node name="Embers2" parent="."]
+visible = false
+
+[node name="Fort" type="Node3D" parent="."]
+
+[node name="Warehouse1" parent="Fort" instance=ExtResource("warehouse")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, -0, 0, 1.5, 0, 0, -12.2)
+
+[node name="FortWall2" parent="Fort" instance=ExtResource("fortwall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -18, 0, -13.4)
+
+[node name="FortWall3" parent="Fort" instance=ExtResource("fortwall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -14, 0, -13.4)
+
+[node name="FortWall4" parent="Fort" instance=ExtResource("fortwall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -10, 0, -13.4)
+
+[node name="FortWall5" parent="Fort" instance=ExtResource("fortwall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6, 0, -13.4)
+
+[node name="FortWall6" parent="Fort" instance=ExtResource("fortwall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 6, 0, -13.4)
+
+[node name="FortWall7" parent="Fort" instance=ExtResource("fortwall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 10, 0, -13.4)
+
+[node name="FortWall8" parent="Fort" instance=ExtResource("fortwall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 14, 0, -13.4)
+
+[node name="FortWall9" parent="Fort" instance=ExtResource("fortwall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 18, 0, -13.4)
+
+[node name="FortTower10" parent="Fort" instance=ExtResource("forttower")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -5, 0, -13)
+
+[node name="FortTower11" parent="Fort" instance=ExtResource("forttower")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5, 0, -13)
+
+[node name="FortWall12" parent="Fort" instance=ExtResource("fortwall")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -14.4, 0, -10)
+
+[node name="FortWall13" parent="Fort" instance=ExtResource("fortwall")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 14.4, 0, -10)
+
+[node name="FortWall14" parent="Fort" instance=ExtResource("fortwall")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -14.4, 0, -6)
+
+[node name="FortWall15" parent="Fort" instance=ExtResource("fortwall")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 14.4, 0, -6)
+
+[node name="FortWall16" parent="Fort" instance=ExtResource("fortwall")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -14.4, 0, -2)
+
+[node name="FortWall17" parent="Fort" instance=ExtResource("fortwall")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 14.4, 0, -2)
+
+[node name="FortWall18" parent="Fort" instance=ExtResource("fortwall")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -14.4, 0, 2)
+
+[node name="FortWall19" parent="Fort" instance=ExtResource("fortwall")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 14.4, 0, 2)
+
+[node name="FortWall20" parent="Fort" instance=ExtResource("fortwall")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -14.4, 0, 6)
+
+[node name="FortWall21" parent="Fort" instance=ExtResource("fortwall")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 14.4, 0, 6)
+
+[node name="WatchTower22" parent="Fort" instance=ExtResource("watchtower")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -11.6, 0, -11)
+
+[node name="WatchTower23" parent="Fort" instance=ExtResource("watchtower")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 11.6, 0, -11)
+
+[node name="Torch24" parent="Fort" instance=ExtResource("torch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -3.6, 0, -9.6)
+
+[node name="Torch25" parent="Fort" instance=ExtResource("torch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3.6, 0, -9.6)
+
+[node name="WinchDoor" type="MeshInstance3D" parent="Fort"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1.1, -9)
+mesh = SubResource("door")
+material_override = ExtResource("dark")

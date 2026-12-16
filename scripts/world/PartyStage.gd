@@ -14,6 +14,8 @@ const CAST_GROUP: StringName = &"cast"
 const SOLID_MASK: int = 1
 const BODY_RADIUS: float = 0.28
 const BODY_HEIGHT: float = 0.5
+## Penghuni kastil yang lebih jauh dari ini dipanggil mendekat bila ikut berbicara.
+const TALKING_DISTANCE: float = 6.0
 
 @export var player: PlayerController3D
 ## Tempat berdiri di sekitar pemain, dari yang diutamakan. Dikalikan `miniature_scale` pemain.
@@ -35,9 +37,10 @@ func _ready() -> void:
 	EventBus.dialogue_finished.connect(_on_event_bus_dialogue_finished)
 
 
-## Anggota party dan Guest yang berbicara di dialog itu, urut kemunculannya.
+## Anggota party, Guest, dan spesialis markas yang berbicara di dialog itu, urut kemunculannya.
 func _get_speaking_members(dialogue_id: String) -> Array[String]:
-	var party: Array[String] = GameState.active_party + GameState.guest_party
+	var party: Array[String] = (
+		GameState.active_party + GameState.guest_party + GameState.hq_specialists)
 	var speakers: Array[String] = []
 	for node: Variant in DataManager.read_array(DataManager.get_dialogue(dialogue_id), "nodes"):
 		if not node is Dictionary:
@@ -60,6 +63,10 @@ func _stage_party(dialogue_id: String) -> void:
 			members.erase(actor.npc_id)
 			taken.append(actor.global_position)
 		elif npc != null and npc.visible:
+			if npc is CastleResidentNPC and members.has(npc.npc_id) and _is_far(npc):
+				# Posnya di ujung lain kastil: ia datang ke dekat pemain, jadi posnya kosong dulu.
+				(npc as CastleResidentNPC).step_aside()
+				continue
 			members.erase(npc.npc_id)
 			taken.append(npc.global_position)
 	var origin: Vector3 = player.global_position
@@ -70,6 +77,10 @@ func _stage_party(dialogue_id: String) -> void:
 		if _is_free(origin, place, taken):
 			taken.append(place)
 			_add_actor(members.pop_front(), dialogue_id, origin, place)
+
+
+func _is_far(npc: Node3D) -> bool:
+	return npc.global_position.distance_to(player.global_position) > TALKING_DISTANCE
 
 
 func _is_free(origin: Vector3, place: Vector3, taken: Array[Vector3]) -> bool:

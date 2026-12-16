@@ -41,6 +41,19 @@
           "condition": {
             "required_flag": "oakhaven_first_visit_done"
           }
+        },
+        {
+          "scene_path": "res://scenes/castle/CastleFloor1.tscn",
+          "area": "interior",
+          "position": [
+            -3.4,
+            0,
+            -1.9
+          ],
+          "facing": "down",
+          "condition": {
+            "required_flag": "ch3_hq_first_night"
+          }
         }
       ],
       "dialogues": [
@@ -50,6 +63,12 @@
             "blocked_by_flag": "firmament_tablet_received"
           },
           "dialogue_id": "hq_firmament_tablet"
+        },
+        {
+          "condition": {
+            "required_flag": "castle_hq_obtained"
+          },
+          "text": "Arsip desa sudah kutaruh di rak yang nggak bocor. Sekarang tinggal rakmu sendiri yang diisi, Nak."
         },
         {
           "condition": {
@@ -279,9 +298,28 @@
           "condition": {
             "required_flag": "oakhaven_first_visit_done"
           }
+        },
+        {
+          "scene_path": "res://scenes/castle/CastleFloor1.tscn",
+          "area": "interior",
+          "position": [
+            -5.4,
+            0,
+            2.6
+          ],
+          "facing": "right",
+          "condition": {
+            "required_flag": "ch3_northwatch_opened"
+          }
         }
       ],
       "dialogues": [
+        {
+          "condition": {
+            "required_flag": "ch3_northwatch_opened"
+          },
+          "text": "Dorian itu masaknya enak. Jangan bilang dia aku ngomong begitu."
+        },
         {
           "condition": {
             "required_flag": "ch01_ishwara_attacked"
@@ -3273,6 +3311,12 @@
       "dialogues": [
         {
           "condition": {
+            "required_flag": "ch3_decree_seen"
+          },
+          "text": "Maklumat itu sudah jadi abu. Kalau ada yang tanya, aku nggak pernah lihat kalian lewat."
+        },
+        {
+          "condition": {
             "required_flag": "ch2_completed"
           },
           "text": "Gerbang barat terbuka sampai Hearthwell. Pakai mantel, anginnya masih jahat."
@@ -3484,24 +3528,270 @@
       }
     },
     {
+      "id": "npc_frostgate_digger_wife",
+      "name": "Bu Astrid",
+      "role": "Istri penggali salju",
+      "town": "Kota Perbatasan Frostgate",
+      "sprite_id": "npc_misstown_innkeeper",
+      "placements": [
+        {
+          "scene_path": "res://scenes/world/chapter2/interiors/FrostgateDiggerHome.tscn",
+          "area": "interior",
+          "spawn_point": "ResidentSpawn",
+          "facing": "down",
+          "condition": {}
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {
+            "required_flag": "ch2_completed"
+          },
+          "text": "Gerbang baratnya sudah buka, tapi suamiku masih bangun subuh. Katanya tangannya gatal kalau nggak pegang sekop."
+        },
+        {
+          "condition": {
+            "required_flag": "ch2_frostgate_called"
+          },
+          "text": "Longsornya sudah kebuka! Suamiku tidur dua belas jam, masih pakai sepatu."
+        },
+        {
+          "condition": {},
+          "text": "Masuk, masuk. Tutup pintunya yang rapat, ya. Suamiku lagi menggali salju di luar, supnya kujaga biar tetap panas."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#9c8a78"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_misstown_innkeeper_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_misstown_innkeeper_sheet.png"
+      }
+    },
+    {
+      "id": "npc_frostgate_digger_child",
+      "name": "Lumi",
+      "role": "Anak penggali salju",
+      "town": "Kota Perbatasan Frostgate",
+      "sprite_id": "npc_refugee_child",
+      "placements": [
+        {
+          "scene_path": "res://scenes/world/chapter2/interiors/FrostgateDiggerHome.tscn",
+          "area": "interior",
+          "position": [
+            2.3,
+            0,
+            1.2
+          ],
+          "facing": "left",
+          "condition": {}
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {
+            "required_flag": "ch2_frostgate_called"
+          },
+          "text": "Anak Vaelen di tenda itu belum pernah bikin boneka salju. Besok kuajari."
+        },
+        {
+          "condition": {},
+          "text": "Aku nggak boleh keluar sampai kaus kakiku kering. Padahal kaus kakiku keringnya lama banget."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#b8a48c"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_refugee_child_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_refugee_child_sheet.png"
+      }
+    },
+    {
+      "id": "npc_frostgate_weaver",
+      "name": "Nek Runa",
+      "role": "Penjahit mantel",
+      "town": "Kota Perbatasan Frostgate",
+      "sprite_id": "npc_ishwara_innkeeper",
+      "placements": [
+        {
+          "scene_path": "res://scenes/world/chapter2/interiors/FrostgateWeaverHome.tscn",
+          "area": "interior",
+          "spawn_point": "ResidentSpawn",
+          "facing": "down",
+          "condition": {}
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {
+            "required_flag": "ch2_completed"
+          },
+          "text": "Mau ke Central? Di sana juga dingin, cuma orangnya nggak mau ngaku. Bawa kaus kaki dua."
+        },
+        {
+          "condition": {
+            "required_flag": "ch2_frostgate_called"
+          },
+          "text": "Tiga puluh mantel dalam empat hari. Jahitannya miring semua, tapi yang pakai nggak ada yang protes."
+        },
+        {
+          "condition": {},
+          "text": "Mantelmu tipis sekali. Siapa yang menyuruhmu ke gunung pakai itu?"
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#8c8494"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_ishwara_innkeeper_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_ishwara_innkeeper_sheet.png"
+      }
+    },
+    {
+      "id": "npc_frostgate_cartographer",
+      "name": "Pak Haldor",
+      "role": "Pemandu jalan gunung",
+      "town": "Kota Perbatasan Frostgate",
+      "sprite_id": "npc_misstown_ferryman",
+      "placements": [
+        {
+          "scene_path": "res://scenes/world/chapter2/interiors/FrostgateWeaverHome.tscn",
+          "area": "interior",
+          "position": [
+            2.6,
+            0,
+            -1.0
+          ],
+          "facing": "left",
+          "condition": {}
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {
+            "required_flag": "ch2_frostgate_called"
+          },
+          "text": "Jalan ke Hearthwell sudah kutandai lagi. Ikuti tiang kayunya, jangan ikuti jejak kakinya."
+        },
+        {
+          "condition": {},
+          "text": "Dulu aku mengantar orang lewat celah ini. Sekarang lututku cuma sanggup mengantar sampai pintu."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#6c7484"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_misstown_ferryman_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_misstown_ferryman_sheet.png"
+      }
+    },
+    {
+      "id": "npc_frostgate_guard_home",
+      "name": "Torvin",
+      "role": "Penjaga yang lepas tugas",
+      "town": "Kota Perbatasan Frostgate",
+      "sprite_id": "npc_dock_guard",
+      "placements": [
+        {
+          "scene_path": "res://scenes/world/chapter2/interiors/FrostgateGuardHome.tscn",
+          "area": "interior",
+          "spawn_point": "ResidentSpawn",
+          "facing": "down",
+          "condition": {}
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {
+            "required_flag": "ch2_completed"
+          },
+          "text": "Kapten Halden belum tidur dari kemarin. Kalau ketemu, suruh dia duduk. Dia nggak mau dengar aku."
+        },
+        {
+          "condition": {
+            "required_flag": "ch2_frostgate_called"
+          },
+          "text": "Utusan yang bawa bendera hitam itu senyum terus. Justru itu yang bikin aku nggak bisa tidur."
+        },
+        {
+          "condition": {},
+          "text": "Giliranku jaga nanti malam. Sekarang aku cuma mau duduk dekat api."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#5c6c84"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_dock_guard_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_dock_guard_sheet.png"
+      }
+    },
+    {
+      "id": "npc_frostgate_woodcutter",
+      "name": "Pak Eskil",
+      "role": "Penebang kayu",
+      "town": "Kota Perbatasan Frostgate",
+      "sprite_id": "npc_misstown_armorer",
+      "placements": [
+        {
+          "scene_path": "res://scenes/world/chapter2/interiors/FrostgateGuardHome.tscn",
+          "area": "interior",
+          "position": [
+            1.4,
+            0,
+            -0.3
+          ],
+          "facing": "left",
+          "condition": {}
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {
+            "required_flag": "ch2_frostgate_called"
+          },
+          "text": "Kayu bakar jatah tenda sudah kuantar dua gerobak. Kalau kurang, pagar rumahku juga boleh."
+        },
+        {
+          "condition": {},
+          "text": "Pinus gunung itu susah ditebang, tapi sekali nyala, tahan sampai pagi."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#7c6850"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_misstown_armorer_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_misstown_armorer_sheet.png"
+      }
+    },
+    {
       "id": "npc_hq_bartender",
       "name": "Penjaga Bar",
       "role": "Penjaga bar markas, mengurus anggota yang menunggu",
       "town": "Markas, Central Aulantasia",
       "sprite_id": "npc_hq_bartender",
-      "placements": [
-        {
-          "scene_path": "res://scenes/castle/CastleBar.tscn",
-          "area": "interior",
-          "position": [
-            0.7,
-            0,
-            -1.1
-          ],
-          "facing": "down",
-          "condition": {}
-        }
-      ],
+      "placements": [],
       "dialogues": [
         {
           "condition": {},
@@ -4143,6 +4433,712 @@
       "assets": {
         "overworld_sprite": "res://assets/sprites/npc_sylvanveil_rune_seller_overworld_sheet.png",
         "sprite_sheet": "res://assets/sprites/npc_sylvanveil_rune_seller_sheet.png"
+      }
+    },
+    {
+      "id": "npc_ch3_corvus",
+      "name": "Kanselir Corvus",
+      "role": "Kanselir Central",
+      "town": "Valenport",
+      "sprite_id": "npc_ch3_corvus",
+      "placements": [],
+      "dialogues": [],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "hframes": 4,
+        "vframes": 15,
+        "animations": {
+          "idle": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "walk": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "run": [
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "placeholder_color": "#3c3350"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_ch3_corvus_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_misstown_moneylender_sheet.png"
+      }
+    },
+    {
+      "id": "npc_ch3_council_envoy",
+      "name": "Utusan Konsil",
+      "role": "Utusan Konsil Bangsawan Central",
+      "town": "Valenport",
+      "sprite_id": "npc_ch3_council_envoy",
+      "placements": [],
+      "dialogues": [],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "hframes": 4,
+        "vframes": 15,
+        "animations": {
+          "idle": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "walk": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "run": [
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "placeholder_color": "#3f6ca8"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_ch3_council_envoy_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_misstown_customs_sheet.png"
+      }
+    },
+    {
+      "id": "npc_ch3_council_clerk",
+      "name": "Petugas Konsil",
+      "role": "Pencatat pengungsi",
+      "town": "Valenport",
+      "sprite_id": "npc_ch3_council_clerk",
+      "placements": [],
+      "dialogues": [],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "hframes": 4,
+        "vframes": 15,
+        "animations": {
+          "idle": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "walk": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "run": [
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "placeholder_color": "#6c8cac"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_ch3_council_clerk_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_ishwara_tailor_sheet.png"
+      }
+    },
+    {
+      "id": "npc_ch3_banker",
+      "name": "Pegawai Bank",
+      "role": "Penjaga lemari besi",
+      "town": "Gildencross",
+      "sprite_id": "npc_ch3_banker",
+      "placements": [],
+      "dialogues": [],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "hframes": 4,
+        "vframes": 15,
+        "animations": {
+          "idle": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "walk": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "run": [
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "placeholder_color": "#b89a4c"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_ch3_banker_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_oakhaven_rune_seller_sheet.png"
+      }
+    },
+    {
+      "id": "npc_ch3_pawnbroker",
+      "name": "Juru Gadai",
+      "role": "Pemilik pegadaian",
+      "town": "Gildencross",
+      "sprite_id": "npc_ch3_pawnbroker",
+      "placements": [],
+      "dialogues": [],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "hframes": 4,
+        "vframes": 15,
+        "animations": {
+          "idle": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "walk": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "run": [
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "placeholder_color": "#7c5c3c"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_ch3_pawnbroker_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_tavern_keeper_sheet.png"
+      }
+    },
+    {
+      "id": "npc_ch3_ren",
+      "name": "Ren",
+      "role": "Pelari dari Timur",
+      "town": "Wilayah Timur",
+      "sprite_id": "npc_ch3_ren",
+      "placements": [],
+      "dialogues": [],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "hframes": 4,
+        "vframes": 15,
+        "animations": {
+          "idle": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "walk": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "run": [
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "placeholder_color": "#9c5c4c"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_ch3_ren_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_wounded_villager_sheet.png"
+      }
+    },
+    {
+      "id": "npc_ch3_valenport_innkeeper",
+      "name": "Bu Adela",
+      "role": "Penjaga penginapan",
+      "town": "Valenport",
+      "sprite_id": "npc_misstown_innkeeper",
+      "placements": [],
+      "dialogues": [
+        {
+          "condition": {},
+          "dialogue_id": "field_ch3_valenport_inn"
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "hframes": 4,
+        "vframes": 15,
+        "animations": {
+          "idle": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "walk": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "run": [
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "placeholder_color": "#5a7896"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_ch3_valenport_innkeeper_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_misstown_innkeeper_sheet.png"
+      }
+    },
+    {
+      "id": "npc_ch3_solis_innkeeper",
+      "name": "Pak Jarek",
+      "role": "Penjaga penginapan",
+      "town": "Solis-Acre",
+      "sprite_id": "npc_vaelen_grocer",
+      "placements": [],
+      "dialogues": [
+        {
+          "condition": {},
+          "dialogue_id": "field_ch3_solis_inn"
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "hframes": 4,
+        "vframes": 15,
+        "animations": {
+          "idle": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "walk": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "run": [
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "placeholder_color": "#677f8e"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_ch3_solis_innkeeper_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_vaelen_grocer_sheet.png"
+      }
+    },
+    {
+      "id": "npc_ch3_ironhollow_innkeeper",
+      "name": "Bu Magda",
+      "role": "Penjaga asrama",
+      "town": "Ironhollow",
+      "sprite_id": "npc_brindle_innkeeper",
+      "placements": [],
+      "dialogues": [
+        {
+          "condition": {},
+          "dialogue_id": "field_ch3_ironhollow_inn"
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "hframes": 4,
+        "vframes": 15,
+        "animations": {
+          "idle": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "walk": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "run": [
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "placeholder_color": "#748686"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_ch3_ironhollow_innkeeper_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_brindle_innkeeper_sheet.png"
+      }
+    },
+    {
+      "id": "npc_ch3_spire_innkeeper",
+      "name": "Orla",
+      "role": "Pengurus kamar tamu",
+      "town": "Caelum-Spire",
+      "sprite_id": "npc_sylvanveil_innkeeper",
+      "placements": [],
+      "dialogues": [
+        {
+          "condition": {},
+          "dialogue_id": "field_ch3_spire_inn"
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "hframes": 4,
+        "vframes": 15,
+        "animations": {
+          "idle": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "walk": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "run": [
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "placeholder_color": "#818d7e"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_ch3_spire_innkeeper_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_sylvanveil_innkeeper_sheet.png"
+      }
+    },
+    {
+      "id": "npc_ch3_gildencross_innkeeper",
+      "name": "Tuan Lucan",
+      "role": "Pelayan hotel",
+      "town": "Gildencross",
+      "sprite_id": "npc_misstown_mayor",
+      "placements": [],
+      "dialogues": [
+        {
+          "condition": {},
+          "dialogue_id": "field_ch3_gildencross_inn"
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "hframes": 4,
+        "vframes": 15,
+        "animations": {
+          "idle": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "walk": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "run": [
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "placeholder_color": "#8e9476"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_ch3_gildencross_innkeeper_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_misstown_mayor_sheet.png"
+      }
+    },
+    {
+      "id": "npc_ch3_valenport_grocer",
+      "name": "Pak Emil",
+      "role": "Apoteker",
+      "town": "Valenport",
+      "sprite_id": "npc_ishwara_rune_seller",
+      "placements": [],
+      "dialogues": [
+        {
+          "condition": {},
+          "text": "Semua obat di sini bercap resmi. Capnya lebih mahal dari obatnya."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "hframes": 4,
+        "vframes": 15,
+        "animations": {
+          "idle": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "walk": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "run": [
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "placeholder_color": "#9b9b6e"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_ch3_valenport_grocer_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_ishwara_rune_seller_sheet.png"
+      }
+    },
+    {
+      "id": "npc_ch3_solis_grocer",
+      "name": "Bu Tilda",
+      "role": "Penjaga toko",
+      "town": "Solis-Acre",
+      "sprite_id": "npc_oakhaven_grocer",
+      "placements": [],
+      "dialogues": [
+        {
+          "condition": {},
+          "text": "Gandum nggak kujual dulu, itu buat semua orang. Obat boleh."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "hframes": 4,
+        "vframes": 15,
+        "animations": {
+          "idle": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "walk": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "run": [
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "placeholder_color": "#a8a266"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_ch3_solis_grocer_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_oakhaven_grocer_sheet.png"
+      }
+    },
+    {
+      "id": "npc_ch3_ironhollow_armorer",
+      "name": "Brann",
+      "role": "Penjual baju besi",
+      "town": "Ironhollow",
+      "sprite_id": "npc_aethelgard_armorer",
+      "placements": [],
+      "dialogues": [
+        {
+          "condition": {},
+          "text": "Baja Ironhollow. Penyoknya baru kelihatan setelah lawannya menyerah."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "hframes": 4,
+        "vframes": 15,
+        "animations": {
+          "idle": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "walk": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "run": [
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "placeholder_color": "#b5a95e"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_ch3_ironhollow_armorer_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_aethelgard_armorer_sheet.png"
+      }
+    },
+    {
+      "id": "npc_ch3_spire_rune_seller",
+      "name": "Ceren",
+      "role": "Penjaga etalase Rune",
+      "town": "Caelum-Spire",
+      "sprite_id": "npc_aethelgard_rune_seller",
+      "placements": [],
+      "dialogues": [
+        {
+          "condition": {},
+          "text": "Rune-nya jangan digoyang. Yang ungu gampang tersinggung."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "hframes": 4,
+        "vframes": 15,
+        "animations": {
+          "idle": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "walk": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "run": [
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "placeholder_color": "#c2b056"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_ch3_spire_rune_seller_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_aethelgard_rune_seller_sheet.png"
+      }
+    },
+    {
+      "id": "npc_ch3_gildencross_dealer",
+      "name": "Si Tanpa Nama",
+      "role": "Pedagang pasar gelap",
+      "town": "Gildencross",
+      "sprite_id": "npc_misstown_rune_seller",
+      "placements": [],
+      "dialogues": [
+        {
+          "condition": {},
+          "text": "Barang bagus, harga wajar. Asalnya? Kamu nggak nanya, aku nggak bohong."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "hframes": 4,
+        "vframes": 15,
+        "animations": {
+          "idle": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "walk": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "run": [
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "placeholder_color": "#cfb74e"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_ch3_gildencross_dealer_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_misstown_rune_seller_sheet.png"
       }
     }
   ]

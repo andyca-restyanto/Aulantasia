@@ -172,7 +172,11 @@ def build_monsters() -> None:
     for monster in monsters:
         walk = to_path(monster["assets"], "sprite_sheet")
         battle = to_path(monster["assets"], "battle_sheet")
-        if walk and battle and battle.exists() and needs_build(walk):
+        if not walk or not battle or not battle.exists():
+            continue
+        # Sheet pinjaman (mis. musuh yang memakai sheet NPC) tetap milik pemiliknya.
+        is_own_sheet = walk.stem.removesuffix("_sheet") == battle.stem.removesuffix("_battle_sheet")
+        if is_own_sheet and needs_build(walk):
             build_walk_from_battle(battle, walk)
 
 

@@ -1,0 +1,386 @@
+{
+  "description": "Gambar mentah 13 karakter Chapter 3 untuk tools/nano_banana.py. Panduan: docs/nano_banana.md",
+  "output_dir": "assets/sprites/ch3",
+  "existing_dir": "assets/sprites",
+  "defaults": {
+    "model": "gemini-nano-banana-3",
+    "aspect_ratio": "4:3",
+    "image_size": "1K",
+    "background": "opaque",
+    "extension": "jpeg",
+    "thinking": "medium"
+  },
+  "price_per_image_usd": {
+    "1K": 0.0336,
+    "2K": 0.0504,
+    "4K": 0.113,
+    "8K": 0.3402
+  },
+  "texts": {
+    "style": "STYLE: 16-bit and 32-bit HD-2D JRPG character sprite sheet in the look of a remastered 1990s classic, clean hand-placed pixels, crisp pixel edges, dark outline, rich cel-shaded ramps, soft top-left key light, full body, top-down 35-degree isometric camera, body upright, compact heroic proportions about 4 heads tall.",
+    "rows": [
+      "Row 1, IDLE (4 frames, seamless loop): standing still and breathing; the feet never move.",
+      "Row 2, WALK (4 frames, seamless loop): 1 left foot forward, 2 passing pose, 3 right foot forward, 4 passing pose. Free arms swing opposite to the legs.",
+      "Row 3, RUN (4 frames, seamless loop): 1 left foot driving forward with a long stride, 2 passing pose, 3 right foot driving forward with a long stride, 4 passing pose. The torso leans forward while the chest keeps facing the same direction."
+    ],
+    "layout": "LAYOUT: one image, 4:3 landscape, exactly 4 columns x 3 rows = 12 equal square cells. One full-body figure centred in each cell, feet on the same baseline near the bottom of every cell, identical scale in all 12 cells, figure height about 85% of the cell, empty margin on every side. Nothing may touch or cross into a neighbouring cell.",
+    "anatomy": "ANATOMY: natural body proportions, natural clearly drawn eyes of equal size, symmetrical face, two arms, two legs, five-fingered hands.",
+    "background": "BACKGROUND: perfectly flat solid chroma green #00FF00 in every cell. No text, no numbers, no grid lines, no borders, no shadow, no ground, no scenery, no glow. No bright or saturated green on the character."
+  },
+  "sheets": {
+    "overworld_sheet": {
+      "stage": 1,
+      "references": [
+        "assets/sprites/char_ch2_bramwell_overworld_sheet.jpeg"
+      ],
+      "prompt": [
+        "{style}",
+        "Use the attached sheet ONLY as the reference for pixel art style, pixel size, outline, lighting, body proportions, figure height, the 4 x 3 layout and the pose of every cell. Replace the person with a completely NEW character; nothing of the hair, face, glasses or clothes in the attached sheet remains.",
+        "CHARACTER: {look}",
+        "HANDS: {hands}",
+        "PALETTE: {palette}.",
+        "DIRECTION: all 12 cells face straight toward the viewer (front view).",
+        "{rows}",
+        "{layout}",
+        "{anatomy}",
+        "{background}"
+      ],
+      "redraw": {
+        "references": [
+          "@overworld_sheet"
+        ],
+        "prompt": [
+          "{style}",
+          "Redraw the SAME character as in the attached sheet with the same face, hair, outfit, colors, pixel size and 4 x 3 layout, pose by pose. Only clean up the drawing: natural proportions, clear eyes, consistent lighting.",
+          "CHARACTER: {look}",
+          "HANDS: {hands}",
+          "PALETTE: {palette}.",
+          "DIRECTION: all 12 cells face straight toward the viewer (front view).",
+          "{rows}",
+          "{layout}",
+          "{anatomy}",
+          "{background}"
+        ]
+      }
+    },
+    "overworld_frontleft": {
+      "stage": 2,
+      "references": [
+        "@overworld_sheet"
+      ],
+      "values": {
+        "direction": "three-quarter front view turned 45 degrees to the LEFT: face and chest are visible, pointing to the lower-left of the image"
+      },
+      "prompt": [
+        "Use the attached sprite sheet as the exact reference. Redraw the SAME character with the same face, hair, outfit, colors, proportions, pixel size, held items (or empty hands) and the same 4 columns x 3 rows layout, pose by pose: cell 1 stays cell 1, cell 12 stays cell 12.",
+        "ONLY CHANGE the facing direction. In all 12 cells the character now faces: {direction}.",
+        "Keep identical figure height and foot baseline in every cell. Clothing details continue naturally on the parts that were hidden before. Never turn toward the right.",
+        "{style}",
+        "{background}"
+      ]
+    },
+    "overworld_left": {
+      "stage": 2,
+      "references": [
+        "@overworld_sheet"
+      ],
+      "values": {
+        "direction": "exact side profile facing LEFT: only one side of the face is visible"
+      },
+      "prompt": [
+        "Use the attached sprite sheet as the exact reference. Redraw the SAME character with the same face, hair, outfit, colors, proportions, pixel size, held items (or empty hands) and the same 4 columns x 3 rows layout, pose by pose: cell 1 stays cell 1, cell 12 stays cell 12.",
+        "ONLY CHANGE the facing direction. In all 12 cells the character now faces: {direction}.",
+        "Keep identical figure height and foot baseline in every cell. Clothing details continue naturally on the parts that were hidden before. Never turn toward the right.",
+        "{style}",
+        "{background}"
+      ]
+    },
+    "overworld_backleft": {
+      "stage": 2,
+      "references": [
+        "@overworld_sheet"
+      ],
+      "values": {
+        "direction": "three-quarter back view turned 45 degrees to the LEFT: mostly the back, with a sliver of the cheek on the left side, pointing to the upper-left of the image"
+      },
+      "prompt": [
+        "Use the attached sprite sheet as the exact reference. Redraw the SAME character with the same face, hair, outfit, colors, proportions, pixel size, held items (or empty hands) and the same 4 columns x 3 rows layout, pose by pose: cell 1 stays cell 1, cell 12 stays cell 12.",
+        "ONLY CHANGE the facing direction. In all 12 cells the character now faces: {direction}.",
+        "Keep identical figure height and foot baseline in every cell. Clothing details continue naturally on the parts that were hidden before. Never turn toward the right.",
+        "{style}",
+        "{background}"
+      ]
+    },
+    "overworld_back": {
+      "stage": 2,
+      "references": [
+        "@overworld_sheet"
+      ],
+      "values": {
+        "direction": "straight back view: the face is not visible at all"
+      },
+      "prompt": [
+        "Use the attached sprite sheet as the exact reference. Redraw the SAME character with the same face, hair, outfit, colors, proportions, pixel size, held items (or empty hands) and the same 4 columns x 3 rows layout, pose by pose: cell 1 stays cell 1, cell 12 stays cell 12.",
+        "ONLY CHANGE the facing direction. In all 12 cells the character now faces: {direction}.",
+        "Keep identical figure height and foot baseline in every cell. Clothing details continue naturally on the parts that were hidden before. Never turn toward the right.",
+        "{style}",
+        "{background}"
+      ]
+    },
+    "battle_sheet": {
+      "stage": 2,
+      "needs_weapon": true,
+      "references": [
+        "@overworld_sheet",
+        "assets/sprites/char_ch2_bramwell_battle_sheet.jpeg"
+      ],
+      "prompt": [
+        "{style}",
+        "The FIRST attached sheet is the character: keep the same face, hair, outfit, colors, proportions and pixel size. The SECOND attached sheet shows ONLY the battle layout, camera angle and figure height; nothing of the man in it or of his flask remains.",
+        "CHARACTER: {look}",
+        "Ignore any item carried in the hands in the first sheet.",
+        "WEAPON: {weapon} Same design and same size in every cell where it is visible. It stays fully inside its own cell and never points lower than the feet.",
+        "PALETTE: {palette}.",
+        "DIRECTION: every one of the 12 cells is a three-quarter side view facing LEFT, toward an unseen enemy beyond the left edge. Never flip.",
+        "Cells 1 to 4 (row 1) are the BATTLE STANCE loop. Cells 5 to 12 (rows 2 and 3) are ONE ATTACK in 8 consecutive frames:",
+        "{attack}",
+        "{layout}",
+        "{anatomy}",
+        "{background}"
+      ],
+      "redraw": {
+        "references": [
+          "@battle_sheet"
+        ],
+        "prompt": [
+          "{style}",
+          "Redraw the SAME character as in the attached battle sheet with the same face, hair, outfit, weapon, colors, pixel size and 4 x 3 layout, pose by pose. Only clean up the drawing: natural proportions, clear eyes, consistent lighting.",
+          "CHARACTER: {look}",
+          "WEAPON: {weapon}",
+          "PALETTE: {palette}.",
+          "DIRECTION: every one of the 12 cells faces LEFT. Never flip.",
+          "{layout}",
+          "{anatomy}",
+          "{background}"
+        ]
+      }
+    }
+  },
+  "characters": [
+    {
+      "id": "char_ch2_talia",
+      "name": "Talia",
+      "has_sheets": true,
+      "look": "a 22-year-old human merchant girl, petite and lively, shoulder-length wavy honey-blond hair, bright hazel eyes, a pencil tucked behind one ear. Wearing a soft maroon beret, a cream blouse with puffed sleeves, a fitted maroon waistcoat with small brass buttons, a mustard-brown calf-length skirt, brown lace-up ankle boots, a coin pouch at the belt.",
+      "hands": "a thick closed ledger book with a dark plum cover, held flat against her chest with one arm in every cell; the other arm is empty and swings naturally. NO weapon anywhere.",
+      "palette": "#CFA35A, #7A2E3A, #F0E6D2, #9A7A3E, #4A3550",
+      "weapon": "a small slim throwing knife with a plain steel blade and a maroon-wrapped handle, about as long as her hand; the ledger hangs closed at her belt.",
+      "attack": [
+        "1. light ready stance facing left, knife held up between two fingers in the front hand, other hand on her hip",
+        "2. same stance, body sinks slightly on the inhale",
+        "3. same stance, lowest point of the breath",
+        "4. same stance, rising back toward frame 1",
+        "5. draws the knife back beside her ear",
+        "6. leans back, front arm pointing left as if measuring the distance",
+        "7. deepest wind-up, weight on the back foot",
+        "8. steps forward, throwing arm starts coming over",
+        "9. throwing arm whips forward to the left, knife still in hand",
+        "10. arm fully extended to the left, hand OPEN and EMPTY, the knife is already gone and NOT drawn anywhere",
+        "11. follow-through, body leaning forward, throwing hand still empty",
+        "12. a fresh knife already in hand, returning to stance"
+      ]
+    },
+    {
+      "id": "char_ch2_thalion",
+      "name": "Thalion",
+      "has_sheets": true,
+      "look": "an elf archer who looks in his mid-twenties, tall and lean, long pointed elf ears, straight ash-blond hair tied low behind the neck with loose strands framing the face, narrow grey-violet eyes, sharp calm features. Wearing a muted forest-green hooded cloak reaching the calves with the hood DOWN on the shoulders, a dark brown leather jerkin over a grey-beige tunic, brown leather bracers on both forearms, dark grey trousers, soft tall brown boots, a brown quiver worn centered on the back.",
+      "hands": "completely empty and relaxed. NO bow and NO visible arrows; only the closed quiver on the back.",
+      "palette": "#C9B98C, #465A40, #5A3F2A, #B5AA94, #45464C",
+      "weapon": "an arcane longbow of pale runewood with faint silver-blue runes along the limbs; the bow is no taller than three quarters of his body height.",
+      "attack": [
+        "1. side-on archer stance facing left, bow lowered diagonally in the front hand, rear hand near the quiver",
+        "2. same stance, shoulders rise slightly",
+        "3. same stance, top of the breath, cloak shifts",
+        "4. same stance, settling back toward frame 1",
+        "5. pulls an arrow from the quiver",
+        "6. arrow nocked, bow rising toward the left",
+        "7. bow raised to the left, string half drawn",
+        "8. full draw, string at the cheek, aiming left",
+        "9. string just released, fingers open, arrow still touching the bow",
+        "10. bow arm straight to the left, string slack, the arrow is already gone and NOT drawn anywhere",
+        "11. follow-through, rear hand drifting behind the ear, bow tipping forward",
+        "12. lowering the bow back to the stance"
+      ]
+    },
+    {
+      "id": "char_ch2_bramwell",
+      "name": "Bramwell",
+      "has_sheets": true,
+      "look": "a 41-year-old human alchemist, thin and slightly stooped, messy curly reddish-brown hair sticking out at the sides, light stubble, round wire-rimmed glasses, curious amber-brown eyes, faint soot smudges on the cheeks. Wearing a knee-length ochre coat with singed hems and rolled cuffs, a cream shirt with a loose dark-brown neck ribbon, a brown leather bandolier of small corked vials across the chest, dark brown trousers, scuffed ankle boots, thick brown work gloves.",
+      "hands": "completely empty and relaxed. NO weapon anywhere: not in hand, not on the belt, not on the back.",
+      "palette": "#8A4F30, #C08A3A, #EFE6CF, #6A4527, #D8C24A",
+      "weapon": "one round glass alchemy flask filled with amber-yellow liquid, about the size of his fist, cork sealed.",
+      "attack": [
+        "1. nervous crouched stance facing left, flask held up in the front hand, other hand shielding it",
+        "2. same stance, flask bobs slightly",
+        "3. same stance, top of the breath, head tilts",
+        "4. same stance, settling back toward frame 1",
+        "5. shakes the flask, liquid swirling",
+        "6. arm pulls back behind the head",
+        "7. deepest wind-up, front arm out for balance, weight on the back foot",
+        "8. stepping forward, throwing arm starts coming over",
+        "9. throwing arm whips forward to the left, flask still in hand",
+        "10. arm fully extended to the left, hand OPEN and EMPTY, the flask is already gone and NOT drawn anywhere",
+        "11. follow-through, body bent forward, throwing hand still empty",
+        "12. a fresh flask from the bandolier already in hand, returning to stance"
+      ]
+    },
+    {
+      "id": "char_ch2_elara",
+      "name": "Elara",
+      "has_sheets": true,
+      "look": "an elf mist mage who looks in her early twenties, slender and graceful, long pointed elf ears, very long straight silver-white hair reaching the waist with a soft pale-blue tint at the tips, calm ice-blue eyes, fair skin. Wearing a flowing ankle-length white gown with sky-blue panels down the front and wide sky-blue sleeve cuffs, a thin silver circlet with one small pale-blue gem at the center of the forehead, a narrow silver belt, soft white shoes.",
+      "hands": "completely empty and relaxed. NO weapon anywhere: not in hand, not on the belt, not on the back.",
+      "palette": "#E4EAF2, #F2F4F8, #8EBFE6, #B8C2CE, #A9DDF5",
+      "weapon": "a tall slender mist staff of pale willow wood whose top curls around one pale-blue crystal; the staff is no taller than she is.",
+      "attack": [
+        "1. upright casting stance facing left, staff held vertical in front, free hand open toward the left",
+        "2. same stance, staff rises slightly",
+        "3. same stance, top of the breath, sleeves and hair lift softly",
+        "4. same stance, settling back toward frame 1",
+        "5. free hand draws back toward the crystal",
+        "6. staff tilts back over the shoulder, body turning away",
+        "7. staff raised, both hands on it, sleeves falling open",
+        "8. weight moves to the front foot, staff starts to swing down",
+        "9. staff sweeps forward to the left",
+        "10. staff pointed straight to the left, arm fully extended, hair and sleeves blown forward; the crystal itself is brighter but NOTHING leaves it",
+        "11. holding the point, sleeves settling",
+        "12. drawing the staff back upright to the casting stance"
+      ]
+    },
+    {
+      "id": "char_ch3_cassian",
+      "name": "Lord Cassian Vance",
+      "look": "a 38-year-old nobleman and master strategist, tall, slim and upright, neat swept-back black hair with a grey streak at each temple, short trimmed goatee, sharp wise grey eyes, calm commanding look. Wearing a long midnight-navy nobleman's coat with a high stand collar and antique-gold embroidery along the edges and cuffs, a silver-grey waistcoat, a white cravat, a short half-cape on his left shoulder, slim charcoal trousers, polished black knee boots.",
+      "hands": "a rolled parchment map held at his side in his left hand in every cell; the right hand is empty. No weapon.",
+      "palette": "#1F2A4A navy, #B8964A antique gold, #A9AFBA silver grey, #2A2A30 charcoal, #E9DFC6 parchment"
+    },
+    {
+      "id": "char_ch3_stonehand",
+      "name": "Garrick Stonehand",
+      "look": "a 57-year-old master weaponsmith, stocky and very muscular with a broad chest and thick forearms, bald on top with a full iron-grey beard tied once at the end, heavy brows, warm brown eyes, soot smudges on his cheeks and arms. Wearing a thick scorched dark-brown leather forge apron over a sleeveless rust-red shirt, wide leather wrist guards, a tool belt with tongs, coarse grey trousers, heavy steel-capped boots.",
+      "hands": "a short-handled heavy iron forging hammer held at his side in his right hand in every cell, its head above knee height; the left hand is empty.",
+      "palette": "#5A3A26 leather, #8A3B2A rust red, #7C7F86 iron grey, #3A3A40 soot, #D9A27A skin"
+    },
+    {
+      "id": "char_ch3_sera",
+      "name": "Sera",
+      "look": "a 42-year-old express courier and map keeper, lean and athletic, sun-tanned, auburn hair in a practical high ponytail with a few loose strands, bright alert amber eyes, confident quick look. Wearing a short sky-blue travel jacket with rolled sleeves over a cream shirt, a light tan scarf, fitted brown trousers with knee patches, light laced running boots, a large leather courier satchel worn across the body with two map scrolls sticking out of it.",
+      "hands": "both hands empty and swinging freely; the satchel stays on her left hip. No weapon.",
+      "palette": "#9A4F2C auburn, #5C86A8 sky blue, #EFE3C8 cream, #B89468 tan, #5B4030 brown"
+    },
+    {
+      "id": "char_ch3_toby",
+      "name": "Toby",
+      "look": "a cheerful 13-year-old apprentice boat builder and bridge mechanic, small and wiry with a boyish face, messy sandy-blond hair held by a pair of brass work goggles pushed up on the forehead, big friendly hazel eyes, a smear of wood dust on one cheek. Wearing a worn canvas carpenter apron with a folding ruler and pencils in the front pocket over a striped blue-and-cream shirt with rolled sleeves, a tool belt with a small mallet, patched brown knee-length trousers, thick socks, sturdy little boots.",
+      "hands": "a rolled measuring tape in his right hand in every cell; the left hand is empty. No weapon.",
+      "palette": "#C9A060 sandy blond, #B59A70 canvas, #4F6F94 blue, #EDE2C8 cream, #B08A45 brass"
+    },
+    {
+      "id": "char_ch3_evelyn",
+      "name": "Lady Evelyn",
+      "look": "an elegant 64-year-old noblewoman, slender with very upright posture, silver-white hair in a neat high chignon with a gold comb, fine wrinkles, shrewd watchful dark-brown eyes, a faint knowing smile. Wearing a long burgundy court gown with a high collar and antique-gold brocade panels, narrow sleeves with gold cuffs, a short burgundy shoulder cape with gold trim, a ring of vault keys on a gold chain at the waist.",
+      "hands": "a closed dark account book with gold corners held against her chest with her left arm in every cell; the right hand is empty. No weapon.",
+      "palette": "#6E1F33 burgundy, #B8964A antique gold, #E4E2E0 silver white, #3A2028 dark plum, #F0DCC8 skin"
+    },
+    {
+      "id": "char_ch3_dorian",
+      "name": "Dorian",
+      "look": "a 34-year-old cavalry guard captain, tall and broad-shouldered with a firm upright stance, short wheat-brown hair, light stubble, steady blue-grey eyes, a thin old scar across the chin. Wearing medium cavalry armour: a plain steel breastplate with a small sun emblem, one steel pauldron on the left shoulder, a mustard-yellow tabard with a wheat-coloured hem, brown leather sleeves and gloves, tan riding trousers, tall brown riding boots with steel knee guards.",
+      "hands": "both hands empty. No weapon and no shield.",
+      "palette": "#A8843C mustard, #9AA3AE steel, #6B4A30 leather, #C2AA7C tan, #8A6A42 wheat brown",
+      "weapon": "a straight one-handed cavalry sword in the front hand and a small round steel shield with a sun emblem on the rear arm.",
+      "attack": [
+        "1. braced stance facing left, sword raised at chest height, shield close to the body",
+        "2. same stance, body sinks slightly on the inhale",
+        "3. same stance, lowest point of the breath",
+        "4. same stance, rising back toward frame 1",
+        "5. shield comes forward, sword pulls back to the hip",
+        "6. torso twists away from the enemy, sword drawn back",
+        "7. deepest coil behind the shield, weight on the back leg",
+        "8. front foot pushes off, hips begin to turn",
+        "9. broad slash across to the left",
+        "10. full extension to the left, sword at the end of its cut",
+        "11. follow-through, sword low in front but above the feet, shield guarding",
+        "12. pulling the sword back to the braced stance"
+      ]
+    },
+    {
+      "id": "char_ch3_vespera",
+      "name": "Archmage Vespera",
+      "look": "a 61-year-old archmage and scholar of ancient runes, tall and dignified, long straight steel-grey hair falling behind the shoulders with a dark violet streak, thin round gold spectacles, calm piercing violet eyes, refined aged face. Wearing a long deep-violet scholar robe with indigo lining, silver rune embroidery along the hem and wide sleeves, a high collar, a broad silver sash with small crystal vials, soft dark boots.",
+      "hands": "both hands empty, sleeves hanging naturally. No staff.",
+      "palette": "#4B3472 deep violet, #2B2F5C indigo, #B9BDC9 silver, #7FB2D9 crystal blue, #8C8F99 steel grey",
+      "weapon": "a slender dark-wood staff topped with one pale-blue crystal lens inside a silver ring; the staff is no taller than she is.",
+      "attack": [
+        "1. upright casting stance facing left, staff held vertical in front, free hand open toward the left",
+        "2. same stance, body sinks slightly on the inhale",
+        "3. same stance, lowest point of the breath",
+        "4. same stance, rising back toward frame 1",
+        "5. free hand draws back toward the crystal",
+        "6. staff tilts back over the shoulder, body turning away",
+        "7. staff raised, both hands on it, sleeves falling open",
+        "8. weight moves to the front foot, staff starts to swing down",
+        "9. staff sweeps forward to the left",
+        "10. staff pointed straight to the left, arm fully extended; the crystal is brighter but NOTHING leaves it",
+        "11. holding the point, sleeves settling",
+        "12. drawing the staff back upright to the casting stance"
+      ]
+    },
+    {
+      "id": "char_ch3_kaelen",
+      "name": "Kaelen",
+      "look": "a 27-year-old shadow archer and former council guard, lean and agile, chin-length dark ash-brown hair partly covering one brow, narrow cool teal eyes, a serious guarded face that is fully visible. Wearing a dark charcoal hooded tactical coat with the hood down, muted wine-red lining, a fitted black leather chest guard, an archer bracer on the left forearm, dark grey trousers, soft black boots, a quiver of arrows on the back.",
+      "hands": "both hands empty; only the quiver is on the back, no bow.",
+      "palette": "#2E3138 charcoal, #6A2B36 wine red, #1E1E22 black leather, #6F5A4A ash brown, #8FA3A8 steel teal",
+      "weapon": "a dark recurve bow with plain steel tips; the bow is no taller than three quarters of his body height.",
+      "attack": [
+        "1. low side-on archer stance facing left, bow lowered diagonally in the front hand, rear hand near the quiver",
+        "2. same stance, body sinks slightly on the inhale",
+        "3. same stance, lowest point of the breath",
+        "4. same stance, rising back toward frame 1",
+        "5. pulls an arrow from the quiver",
+        "6. arrow nocked, bow rising toward the left",
+        "7. bow raised to the left, string half drawn",
+        "8. full draw, string at the cheek, aiming left",
+        "9. string just released, fingers open, arrow still touching the bow",
+        "10. bow arm straight to the left, string slack, the arrow is already gone and NOT drawn anywhere",
+        "11. follow-through, rear hand drifting behind the ear",
+        "12. lowering the bow back to the stance"
+      ]
+    },
+    {
+      "id": "char_ch3_helena",
+      "name": "Sister Helena",
+      "look": "a 31-year-old priestess who protects refugees, average build, gentle oval face, soft honey-brown hair mostly under a short cream veil, kind calm brown eyes, a serene smile. Wearing a long cream-white healer habit with a pale-gold sun emblem on the chest, a soft sage-grey mantle over the shoulders, a simple rope belt with a small bandage pouch, wrapped forearms, sturdy brown travel boots.",
+      "hands": "a small brass healing lantern with a soft amber flame held at her side in her right hand in every cell, with no glow around it; the left hand is empty. No weapon.",
+      "palette": "#F1E9D8 cream, #C9A95A pale gold, #8B9488 sage grey, #A87B4C honey brown, #6B4A30 leather",
+      "weapon": "a sturdy wooden pilgrim staff-mace whose head is a small brass sun lantern; it is no taller than her shoulder.",
+      "attack": [
+        "1. calm guarded stance facing left, staff-mace held across the body in both hands",
+        "2. same stance, body sinks slightly on the inhale",
+        "3. same stance, lowest point of the breath",
+        "4. same stance, rising back toward frame 1",
+        "5. mace pulls back past the hip",
+        "6. mace lifts over the rear shoulder, body turning away",
+        "7. deepest wind-up, both hands on the shaft, weight on the back leg",
+        "8. front foot steps in, mace starts to come down",
+        "9. mace swings down and across to the left",
+        "10. full extension to the left, mace head at chest height",
+        "11. follow-through, mace low in front but above the feet",
+        "12. drawing the mace back across the body to the stance"
+      ]
+    }
+  ]
+}
