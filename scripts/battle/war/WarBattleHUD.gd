@@ -76,6 +76,14 @@ func show_cell(unit: WarUnit, terrain: Dictionary, forecast: String = "") -> voi
 	_unit_info.text = forecast if not forecast.is_empty() else _describe(unit)
 
 
+## Keunggulan tipe untuk perkiraan serangan; kosong bila seimbang.
+func describe_matchup(multiplier: float) -> String:
+	if is_equal_approx(multiplier, 1.0):
+		return ""
+	return get_text("forecast_strong" if multiplier > 1.0 else "forecast_weak").format(
+		{"multiplier": String.num(multiplier, 2).replace(".", ",")})
+
+
 func _describe(unit: WarUnit) -> String:
 	var limits: Vector2i = unit.attack_range
 	var lines: PackedStringArray = [
@@ -86,6 +94,10 @@ func _describe(unit: WarUnit) -> String:
 		get_text("unit_stats").format({
 			"troops": unit.troops, "max": unit.max_troops,
 			"attack": int(unit.attack), "defense": int(unit.defense)})]
+	var strong: String = WarRules.get_class_names(unit.class_key, "strong_against")
+	var weak: String = WarRules.get_class_names(unit.class_key, "weak_against")
+	if not strong.is_empty() and not weak.is_empty():
+		lines.append(get_text("unit_matchup").format({"strong": strong, "weak": weak}))
 	if not unit.skill_key.is_empty():
 		var skill: Dictionary = WarRules.get_skill(unit.skill_key)
 		lines.append(get_text("unit_skill").format({

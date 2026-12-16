@@ -620,7 +620,10 @@ func _get_forecast(cell: Vector2i, target: WarUnit) -> String:
 	var counter: String = _hud.get_text("no_counter")
 	if _aimed_skill.is_empty() and damage < target.troops and _can_counter(_selected, target):
 		counter = str(_estimate_counter(_selected, target, damage))
-	return _hud.get_text("forecast").format({"damage": damage, "counter": counter})
+	var text: String = _hud.get_text("forecast").format({"damage": damage, "counter": counter})
+	var matchup: String = _hud.describe_matchup(
+		WarRules.get_class_multiplier(_selected.class_key, target.class_key))
+	return text if matchup.is_empty() else "%s\n%s" % [text, matchup]
 
 
 ## `false` bila `screen_position` di luar papan.

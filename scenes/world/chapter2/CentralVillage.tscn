@@ -22,7 +22,6 @@
 [ext_resource type="Material" path="res://assets/textures/mat_tuft.tres" id="19_mat_tuft"]
 [ext_resource type="Material" path="res://assets/textures/mat_flower.tres" id="20_mat_flower"]
 [ext_resource type="Script" path="res://scripts/world/StoryTrigger.gd" id="21_storytrigger"]
-[ext_resource type="PackedScene" path="res://scenes/world/NPC.tscn" id="22_npc"]
 [ext_resource type="Script" path="res://scripts/world/LightTransition.gd" id="23_lighttransition"]
 [ext_resource type="Script" path="res://scripts/world/TownBoundary.gd" id="tb_townboundary"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Handcart.tscn" id="tb_handcart"]
@@ -30,6 +29,9 @@
 [ext_resource type="Script" path="res://scripts/world/FlagBarrier.gd" id="cb_flagbarrier"]
 
 [ext_resource type="PackedScene" path="res://scenes/world/DoorPortal3D.tscn" id="cb_doorportal3d"]
+[ext_resource type="Script" path="res://scripts/world/ActorEntranceCutscene.gd" id="actorentrance"]
+[ext_resource type="Script" path="res://scripts/world/StoryTrigger.gd" id="ch2_storytrigger"]
+[ext_resource type="PackedScene" path="res://scenes/world/DialogueActor.tscn" id="dialogueactor"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1"]
 size = Vector3(110, 1, 110)
@@ -93,6 +95,19 @@ size = Vector2(18, 3.2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ClosedEastRoad"]
 size = Vector3(1, 3, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_morning"]
+size = Vector3(1, 2, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_westexit"]
+size = Vector3(1, 2, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_worldexit"]
+size = Vector3(3.6, 2, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_southroad"]
+material = ExtResource("4_mat_patch_dirt")
+size = Vector2(2.8, 18)
 
 [node name="CentralVillage" instance=ExtResource("1_fieldbase")]
 map_id = "central_village"
@@ -180,7 +195,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0, -7)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.6, 0, 6.4)
 
 [node name="House3" parent="Props" instance=ExtResource("5_house")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0, 7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.8, 0, 6.8)
 
 [node name="OldBarn" parent="Props" instance=ExtResource("7_warehouse")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.4, 0, -6.4)
@@ -211,7 +226,7 @@ transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -15, 0, 1)
 
 [node name="CrookedLantern" type="Node3D" parent="Props"]
 script = ExtResource("14_flagvisibility")
-required_flag = "ch2_village_night"
+required_flag = "ch2_village_lantern"
 
 [node name="PaperLantern" parent="Props/CrookedLantern" instance=ExtResource("15_paperlantern")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.6, 0, -3.2)
@@ -274,7 +289,7 @@ transform = Transform3D(0.2748, 0, -0.8989, 0, 0.94, 0, 0.8989, 0, 0.2748, 7.7, 
 transform = Transform3D(1.1098, 0, -0.0194, 0, 1.11, 0, 0.0194, 0, 1.1098, -8.76, 0, 11.16)
 
 [node name="Tree13" parent="Props" instance=ExtResource("17_tree")]
-transform = Transform3D(-0.3821, 0, 0.9457, 0, 1.02, 0, -0.9457, 0, -0.3821, -5.59, 0, 11.47)
+transform = Transform3D(-0.3821, 0, 0.9457, 0, 1.02, 0, -0.9457, 0, -0.3821, -7.0, 0, 11.97)
 
 [node name="Bush2" parent="Props" instance=ExtResource("18_bush")]
 transform = Transform3D(-0.3784, 0, 0.9365, 0, 1.01, 0, -0.9365, 0, -0.3784, -12.85, 0, 9.36)
@@ -292,7 +307,7 @@ transform = Transform3D(0.5091, 0, -0.9184, 0, 1.05, 0, 0.9184, 0, 0.5091, 5.15,
 transform = Transform3D(0.1545, 0, -1.0992, 0, 1.11, 0, 1.0992, 0, 0.1545, 16.3, 0, 10.98)
 
 [node name="Bush4" parent="Props" instance=ExtResource("18_bush")]
-transform = Transform3D(1.2212, 0, 0.2153, 0, 1.24, 0, -0.2153, 0, 1.2212, -1.04, 0, 9.93)
+transform = Transform3D(1.2212, 0, 0.2153, 0, 1.24, 0, -0.2153, 0, 1.2212, 0.4, 0, 10.43)
 
 [node name="Bush5" parent="Props" instance=ExtResource("18_bush")]
 transform = Transform3D(-0.2227, 0, -0.9646, 0, 0.99, 0, 0.9646, 0, -0.2227, 6.63, 0, 11.96)
@@ -306,7 +321,7 @@ cast_shadow = 0
 multimesh = SubResource("MultiMesh_12")
 
 [node name="VillageTrigger" type="Area3D" parent="Story"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0, 0)
 collision_layer = 0
 monitorable = false
 script = ExtResource("21_storytrigger")
@@ -315,11 +330,6 @@ dialogue_id = "ch2_ev16_remote_village"
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Story/VillageTrigger"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("BoxShape3D_13")
-
-[node name="Villager" parent="Actors" instance=ExtResource("22_npc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 0, 0.9)
-npc_id = "npc_central_villager"
-facing = 2
 
 [node name="NightLight" type="Node" parent="." node_paths=PackedStringArray("sun", "world_environment")]
 script = ExtResource("23_lighttransition")
@@ -339,7 +349,7 @@ fog_density = 0.014
 
 [node name="NorthSide" type="Node3D" parent="Boundary"]
 script = ExtResource("tb_townboundary")
-points = PackedVector2Array(-18.4, 9.7, -18.4, -10.2, 17.4, -10.2, 17.4, -1.9)
+points = PackedVector2Array(-18.4, -1.2, -18.4, -10.2, 17.4, -10.2, 17.4, -1.9)
 piece = ExtResource("16_fence")
 piece_length = 2
 trees = Array[PackedScene]([ExtResource("17_tree")])
@@ -379,19 +389,13 @@ tree_spacing = 2.5
 
 [node name="SouthSide" type="Node3D" parent="Boundary"]
 script = ExtResource("tb_townboundary")
-points = PackedVector2Array(17.4, 9.7, -18.4, 9.7)
+points = PackedVector2Array(17.4, 9.7, -1.8, 9.7)
 piece = ExtResource("16_fence")
 piece_length = 2
 trees = Array[PackedScene]([ExtResource("17_tree")])
 tree_rows = 2
 tree_distance = 6.2
 tree_spacing = 2.5
-
-[node name="ClosedHandcart" parent="Props" instance=ExtResource("tb_handcart")]
-transform = Transform3D(0.1736, 0, 0.9848, 0, 1, 0, -0.9848, 0, 0.1736, -17, 0, 0.6)
-
-[node name="ClosedLogPile" parent="Props" instance=ExtResource("10_logpile")]
-transform = Transform3D(0.9976, 0, 0.0698, 0, 1, 0, -0.0698, 0, 0.9976, -17, 0, 2.2)
 
 [node name="EastRoad" type="MeshInstance3D" parent="Ground"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 0.018, 0.6)
@@ -406,7 +410,7 @@ monitorable = false
 script = ExtResource("cb_mapexit")
 target_scene_path = "res://scenes/world/chapter2/FrostgatePass.tscn"
 spawn_id = "from_central"
-required_flag = "ch2_completed"
+required_flag = "ch2_frostgate_called"
 locked_notice_key = "central_frostgate_locked"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Story/FrostgateExit"]
@@ -416,7 +420,7 @@ shape = SubResource("BoxShape3D_eastexit")
 [node name="ClosedEastRoad" type="StaticBody3D" parent="Story"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.2, 0, 0.5)
 script = ExtResource("cb_flagbarrier")
-blocked_by_flag = "ch2_completed"
+blocked_by_flag = "ch2_frostgate_called"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Story/ClosedEastRoad"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
@@ -436,3 +440,132 @@ required_flag = "castle_hq_obtained"
 [node name="DialogueFacing" type="Node" parent="Story" node_paths=PackedStringArray("player")]
 script = ExtResource("dialoguefacing")
 player = NodePath("../../Player")
+
+[node name="MorningTrigger" type="Area3D" parent="Story"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.8, 0, 0.5)
+collision_layer = 0
+monitorable = false
+script = ExtResource("ch2_storytrigger")
+dialogue_id = "ch2_ev17_frostgate_call"
+triggers_on_map_entered = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/MorningTrigger"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_morning")
+
+[node name="RiderMorning" parent="Actors" instance=ExtResource("dialogueactor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.2, 0, 0.7)
+npc_id = "npc_vaelen_rider"
+dialogue_id = "ch2_ev17_frostgate_call"
+enter_offset = Vector3(7, 0, 0)
+move_speed = 5.0
+brake_distance = 0.8
+facing = 2
+
+[node name="RiderMorningEnter" type="Node3D" parent="Story" node_paths=PackedStringArray("actor")]
+script = ExtResource("actorentrance")
+actor = NodePath("../../Actors/RiderMorning")
+cutscene_id = "hearthwell_rider_enter"
+
+[node name="WestSide" type="Node3D" parent="Boundary"]
+script = ExtResource("tb_townboundary")
+points = PackedVector2Array(-18.4, 9.7, -18.4, 3.2)
+piece = ExtResource("16_fence")
+piece_length = 2
+trees = Array[PackedScene]([ExtResource("17_tree")])
+tree_rows = 3
+tree_distance = 2.2
+tree_spacing = 2.5
+
+[node name="WestRoadNorth" type="Node3D" parent="Boundary"]
+script = ExtResource("tb_townboundary")
+points = PackedVector2Array(-29, -1.2, -19.2, -1.2)
+piece = ExtResource("16_fence")
+piece_length = 2
+trees = Array[PackedScene]([ExtResource("17_tree")])
+tree_rows = 3
+tree_distance = 2.2
+tree_spacing = 2.5
+
+[node name="WestRoadSouth" type="Node3D" parent="Boundary"]
+script = ExtResource("tb_townboundary")
+points = PackedVector2Array(-19.2, 3.2, -29, 3.2)
+piece = ExtResource("16_fence")
+piece_length = 2
+trees = Array[PackedScene]([ExtResource("17_tree")])
+tree_rows = 3
+tree_distance = 2.2
+tree_spacing = 2.5
+
+[node name="WestExit" type="Area3D" parent="Story"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 0, 1)
+collision_layer = 0
+monitorable = false
+script = ExtResource("cb_mapexit")
+target_scene_path = "res://scenes/world/chapter2/HearthwellRoad.tscn"
+spawn_id = "from_village"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/WestExit"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_westexit")
+
+[node name="DoorWellKeeper" parent="Story" instance=ExtResource("cb_doorportal3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.8, 0, -3.43)
+target_scene_path = "res://scenes/world/chapter2/interiors/HearthwellWellKeeperHome.tscn"
+
+[node name="DoorBaker" parent="Story" instance=ExtResource("cb_doorportal3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.8, 0, -5.43)
+target_scene_path = "res://scenes/world/chapter2/interiors/HearthwellBakerHome.tscn"
+blocked_by_flag = "castle_hq_obtained"
+
+[node name="DoorCarpenter" parent="Story" instance=ExtResource("cb_doorportal3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 0, -5.43)
+target_scene_path = "res://scenes/world/chapter2/interiors/HearthwellCarpenterHome.tscn"
+
+[node name="DoorBarn" parent="Story" instance=ExtResource("cb_doorportal3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.4, 0, -4.34)
+target_scene_path = "res://scenes/world/chapter2/interiors/HearthwellBarn.tscn"
+
+[node name="SouthSideWest" type="Node3D" parent="Boundary"]
+script = ExtResource("tb_townboundary")
+points = PackedVector2Array(-5, 9.7, -18.4, 9.7)
+piece = ExtResource("16_fence")
+piece_length = 2
+trees = Array[PackedScene]([ExtResource("17_tree")])
+tree_rows = 2
+tree_distance = 6.2
+tree_spacing = 2.5
+
+[node name="SouthRoadEast" type="Node3D" parent="Boundary"]
+script = ExtResource("tb_townboundary")
+points = PackedVector2Array(-1.8, 10.4, -1.8, 18.4)
+piece = ExtResource("16_fence")
+piece_length = 2
+tree_rows = 0
+
+[node name="SouthRoadWest" type="Node3D" parent="Boundary"]
+script = ExtResource("tb_townboundary")
+points = PackedVector2Array(-5, 18.4, -5, 10.4)
+piece = ExtResource("16_fence")
+piece_length = 2
+tree_rows = 0
+
+[node name="SouthRoad" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, -3.4, 0.016, 11.4)
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_southroad")
+instance_shader_parameters/half_size = Vector2(1.4, 9)
+
+[node name="WorldExit" type="Area3D" parent="Story"]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, -3.4, 0, 9.1)
+collision_layer = 0
+monitorable = false
+script = ExtResource("cb_mapexit")
+target_scene_path = "res://scenes/world/WorldMap.tscn"
+spawn_id = "hearthwell"
+required_flag = "ch2_frostgate_called"
+locked_notice_key = "central_world_locked"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/WorldExit"]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 0, 1, 0)
+shape = SubResource("BoxShape3D_worldexit")

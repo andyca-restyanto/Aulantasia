@@ -1,6 +1,7 @@
 shader_type spatial;
 // Daratan World Map. Tinggi medan dibaca dari `height_map`, jenis tanahnya dari `ground_map`
-// (R = jalan setapak, G = pasir, B = lantai hutan). Batas antarjenis bergerigi per piksel.
+// (R = jalan setapak, G = pasir, B = lantai hutan,
+// A = jalan tersembunyi, makin kecil makin jelas). Batas antarjenis bergerigi per piksel.
 
 const float TEXELS_PER_UNIT = 32.0;
 /// Pengodean `height_map`.R: 0 unit = nilai 25, tiap tingkat 0,04 unit.
@@ -25,6 +26,9 @@ uniform float snow_height = 2.0;
 /// Kedalaman lekuk permukaan yang tampak saat terkena cahaya.
 uniform float relief_strength = 2.0;
 uniform float rock_relief_strength = 3.0;
+
+/// 1 = jalan tersembunyi di petak ini tampil (diatur FlagTrail.gd).
+instance uniform float trail_visibility = 0.0;
 
 varying vec3 world_position;
 varying vec3 world_normal;
@@ -59,7 +63,9 @@ void vertex() {
 void fragment() {
 	vec2 snapped = floor(world_position.xz * TEXELS_PER_UNIT) / TEXELS_PER_UNIT;
 	float noise = texture(edge_noise, snapped * 0.35).r - 0.5;
-	vec3 kind = texture(ground_map, (snapped - map_origin) / map_size).rgb + noise * 0.35;
+	vec4 ground = texture(ground_map, (snapped - map_origin) / map_size);
+	ground.r = max(ground.r, (1.0 - ground.a) * 1.18 * trail_visibility);
+	vec3 kind = ground.rgb + noise * 0.35;
 	vec2 uv = world_position.xz * texture_scale;
 
 	// Arah dunia dari sumbu U dan V, untuk mengubah kemiringan tekstur menjadi normal.

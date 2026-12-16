@@ -77,6 +77,11 @@
         -62.1,
         0,
         26.1
+      ],
+      "hearthwell": [
+        -157,
+        0,
+        -17.4
       ]
     },
     "locations": {
@@ -266,6 +271,15 @@
         "display_name": "Desa Perbatasan Utara",
         "locked_notice": "world_north_border_locked",
         "destinations": []
+      },
+      "hearthwell": {
+        "display_name": "Desa Hearthwell",
+        "destinations": [
+          {
+            "scene_path": "res://scenes/world/chapter2/CentralVillage.tscn",
+            "spawn_id": "from_world"
+          }
+        ]
       }
     },
     "random_encounters": {
@@ -605,6 +619,39 @@
               27.2
             ]
           ]
+        },
+        {
+          "width": 2.2,
+          "points": [
+            [
+              -137.7,
+              -11.3
+            ],
+            [
+              -142,
+              -10.3
+            ],
+            [
+              -147,
+              -10.7
+            ],
+            [
+              -151.5,
+              -13
+            ],
+            [
+              -155.4,
+              -15.6
+            ],
+            [
+              -157,
+              -17.4
+            ],
+            [
+              -157,
+              -19.4
+            ]
+          ]
         }
       ],
       "zones": [
@@ -731,6 +778,13 @@
     },
     "objectives": [
       {
+        "text": "Pergi ke Frostgate, di selatan Hearthwell. Temui Kapten Halden di gerbang baratnya.",
+        "condition": {
+          "required_flag": "ch2_frostgate_called",
+          "blocked_by_flag": "ch2_completed"
+        }
+      },
+      {
         "text": "Peringatkan Vaelen sebelum pasukan Vane sampai! Ikuti jalan ke barat laut.",
         "condition": {
           "required_flag": "ch2_misstown_escaped",
@@ -839,7 +893,9 @@
       "to_central_west": "◀  Frostgate dan Wilayah Central",
       "to_central_north": "◀  Desa Perbatasan, Wilayah Central",
       "river_south": "▼  Sungai ke Misstown",
-      "river_north": "Sungai ke Brindle  ▶"
+      "river_north": "Sungai ke Brindle  ▶",
+      "hearthwell": "H..r..well  ▶",
+      "to_hearthwell": "◀  Desa Hearthwell"
     }
   },
   "ishwara_raiden_house": {
@@ -2187,6 +2243,11 @@
         -23.8,
         0,
         0.2
+      ],
+      "from_hearthwell_road": [
+        25,
+        0,
+        0.3
       ]
     },
     "objectives": [
@@ -2194,6 +2255,13 @@
         "text": "Bawa para pengungsi ke Central. Cari tempat berkemah dulu.",
         "condition": {
           "required_flag": "ch2_sylvanveil_fallen",
+          "blocked_by_flag": "ch2_camp_started"
+        }
+      },
+      {
+        "text": "Lyra menyendiri di samping tenda, jauh dari api unggun. Temani dia.",
+        "condition": {
+          "required_flag": "ch2_camp_started",
           "blocked_by_flag": "ch2_retreat_started"
         }
       },
@@ -2205,15 +2273,44 @@
         }
       },
       {
-        "text": "Cari desa di balik bukit untuk para pengungsi.",
+        "text": "Ikuti jalan ladang sampai ke desa di ujungnya.",
         "condition": {
           "required_flag": "ch2_central_reached"
         }
       }
     ]
   },
+  "hearthwell_road": {
+    "display_name": "Jalan Ladang Hearthwell",
+    "bgm": "bgm_eastward_trail",
+    "player_spawn": [
+      -20,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_trail": [
+        -20,
+        0,
+        0.5
+      ],
+      "from_village": [
+        20,
+        0,
+        0.5
+      ]
+    },
+    "objectives": [
+      {
+        "text": "Antar para pengungsi ke desa di ujung jalan. Seberangi jembatannya.",
+        "condition": {
+          "blocked_by_flag": "ch2_village_rested"
+        }
+      }
+    ]
+  },
   "central_village": {
-    "display_name": "Desa Tanpa Nama",
+    "display_name": "Desa Hearthwell",
     "bgm": "bgm_ishwara_peaceful",
     "player_spawn": [
       -13,
@@ -2222,7 +2319,7 @@
     ],
     "spawns": {
       "from_west": [
-        -13,
+        -14,
         0,
         1
       ],
@@ -2235,15 +2332,88 @@
         -4.8,
         0,
         -4.4
+      ],
+      "from_barn": [
+        6.8,
+        0,
+        0.5
+      ],
+      "from_well_keeper_home": [
+        -10.8,
+        0,
+        -2.5
+      ],
+      "from_baker_home": [
+        -4.8,
+        0,
+        -4.4
+      ],
+      "from_carpenter_home": [
+        2.6,
+        0,
+        -4.4
+      ],
+      "from_barn_door": [
+        11.4,
+        0,
+        -3.3
+      ],
+      "from_world": [
+        -3.4,
+        0,
+        7.2
       ]
     },
     "objectives": [
       {
-        "text": "Minta tempat berteduh untuk para pengungsi.",
+        "text": "Pergi ke Frostgate, kota penghubung Barat dan Central. Jalannya di timur desa.",
         "condition": {
+          "required_flag": "ch2_frostgate_called",
           "blocked_by_flag": "ch2_completed"
         }
+      },
+      {
+        "text": "Minta tempat berteduh untuk para pengungsi.",
+        "condition": {
+          "blocked_by_flag": "ch2_village_rested"
+        }
       }
+    ]
+  },
+  "hearthwell_well_keeper_home": {
+    "display_name": "Rumah Nenek Penjaga Sumur",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "hearthwell_baker_home": {
+    "display_name": "Dapur Bu Ellin",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "hearthwell_carpenter_home": {
+    "display_name": "Rumah Tukang Kayu",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "hearthwell_barn": {
+    "display_name": "Lumbung Tua",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
     ]
   },
   "castle_bar": {
@@ -2454,8 +2624,28 @@
         -0.2,
         0,
         -3.29
+      ],
+      "chapter3_start": [
+        -9.0,
+        0,
+        -0.3
       ]
-    }
+    },
+    "objectives": [
+      {
+        "text": "Siapkan perbekalan, lalu masuk ke Central lewat gerbang barat.",
+        "condition": {
+          "required_flag": "ch3_started"
+        }
+      },
+      {
+        "text": "Temui Kapten Halden di dekat gerbang barat.",
+        "condition": {
+          "required_flag": "ch2_frostgate_called",
+          "blocked_by_flag": "ch2_completed"
+        }
+      }
+    ]
   },
   "frostgate_inn": {
     "display_name": "Pondok Perapian",

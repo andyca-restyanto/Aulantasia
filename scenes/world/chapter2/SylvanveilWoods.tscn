@@ -46,6 +46,8 @@
 [ext_resource type="PackedScene" path="res://scenes/world/props/MistDeer.tscn" id="mistdeer"]
 [ext_resource type="Script" path="res://scripts/world/DeerCutscene.gd" id="deercutscene"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/IronSnare.tscn" id="ironsnare"]
+[ext_resource type="Script" path="res://scripts/world/ActorEntranceCutscene.gd" id="actorentrance"]
+[ext_resource type="Script" path="res://scripts/world/CameraZone.gd" id="camerazone"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_mist_light"]
 material = ExtResource("32_mat_ember")
@@ -146,6 +148,9 @@ size = Vector3(9, 2, 1.4)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_23"]
 size = Vector3(4.4, 2, 1)
+
+[sub_resource type="BoxShape3D" id="BoxElderCameraZone"]
+size = Vector3(10, 2, 6)
 
 [node name="SylvanveilWoods" instance=ExtResource("1_fieldbase")]
 map_id = "sylvanveil_woods"
@@ -1202,23 +1207,21 @@ move_speed = 5
 facing = 2
 
 [node name="ElaraBurning" parent="Actors" instance=ExtResource("39_dialogueactor")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9, 0, -8.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -7)
 npc_id = "char_ch2_elara"
 dialogue_id = "ch2_ev12_sylvanveil_burning"
-enter_node_id = "elara_hold"
-
-[node name="FaelarBurning" parent="Actors" instance=ExtResource("39_dialogueactor")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 0, -9.6)
-npc_id = "npc_sylvanveil_elder"
-dialogue_id = "ch2_ev12_sylvanveil_burning"
-enter_node_id = "start"
+enter_offset = Vector3(4.6, 0, 1.2)
+move_speed = 5.0
+brake_distance = 0.8
 
 [node name="IthielBurning" parent="Actors" instance=ExtResource("39_dialogueactor")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8, 0, -8.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9, 0, -6.8)
 npc_id = "npc_sylvanveil_elder_second"
 dialogue_id = "ch2_ev12_sylvanveil_burning"
-enter_node_id = "ithiel_map"
+enter_offset = Vector3(-4.2, 0, 1)
+move_speed = 3.6
 facing = 7
+brake_distance = 0.8
 
 [node name="VaneBurning" parent="Actors" instance=ExtResource("39_dialogueactor")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0, -2.2)
@@ -1247,14 +1250,8 @@ enter_offset = Vector3(0, 0, 4.5)
 facing = 4
 
 [node name="ElaraRetreat" parent="Actors" instance=ExtResource("39_dialogueactor")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9, 0, -8.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -7)
 npc_id = "char_ch2_elara"
-dialogue_id = "ch2_ev13_sylvanveil_retreat"
-enter_node_id = "start"
-
-[node name="FaelarRetreat" parent="Actors" instance=ExtResource("39_dialogueactor")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 0, -9.6)
-npc_id = "npc_sylvanveil_elder"
 dialogue_id = "ch2_ev13_sylvanveil_retreat"
 enter_node_id = "start"
 
@@ -1377,7 +1374,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("BoxShape3D_22")
 
 [node name="ElaraLastLine" parent="Actors" instance=ExtResource("39_dialogueactor")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9, 0, -8.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -7)
 npc_id = "char_ch2_elara"
 dialogue_id = "ch2_ev12b_sylvanveil_last_line"
 enter_node_id = "start"
@@ -1390,12 +1387,6 @@ enter_node_id = "elara_squad"
 enter_offset = Vector3(4.5, 0, 2)
 move_speed = 3
 facing = 3
-
-[node name="FaelarLastLine" parent="Actors" instance=ExtResource("39_dialogueactor")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 0, -9.6)
-npc_id = "npc_sylvanveil_elder"
-dialogue_id = "ch2_ev12b_sylvanveil_last_line"
-enter_node_id = "start"
 
 [node name="DoorGuardHome" parent="Story" instance=ExtResource("15_doorportal3d")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -15.6, 0, -0.2)
@@ -1460,3 +1451,56 @@ dialogue_facing = NodePath("../DialogueFacing")
 target = NodePath("../DeerMistSpot")
 return_seconds = 6.0
 cutscene_id = "thalion_deer_farewell"
+
+[node name="ElaraBurningEnter" type="Node3D" parent="Story" node_paths=PackedStringArray("actor")]
+script = ExtResource("actorentrance")
+actor = NodePath("../../Actors/ElaraBurning")
+cutscene_id = "sylvanveil_elara_enter"
+
+[node name="IthielBurningEnter" type="Node3D" parent="Story" node_paths=PackedStringArray("actor")]
+script = ExtResource("actorentrance")
+actor = NodePath("../../Actors/IthielBurning")
+cutscene_id = "sylvanveil_ithiel_enter"
+
+[node name="IthielLastLine" parent="Actors" instance=ExtResource("39_dialogueactor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9, 0, -6.8)
+npc_id = "npc_sylvanveil_elder_second"
+dialogue_id = "ch2_ev12b_sylvanveil_last_line"
+enter_node_id = "start"
+exit_node_id = "elara_squad"
+exit_offset = Vector3(2.4, 0, -3)
+facing = 7
+
+[node name="FaelarBurning" parent="Actors" instance=ExtResource("38_npc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, 0, -7.3)
+required_flag = "ch2_aethelgard_fallen"
+blocked_by_flag = "ch2_sylvanveil_fallen"
+npc_id = "npc_sylvanveil_elder"
+
+[node name="BurningActorLight" type="Node3D" parent="Story"]
+script = ExtResource("8_flagvisibility")
+required_flag = "ch2_aethelgard_fallen"
+
+[node name="ActorFill" type="OmniLight3D" parent="Story/BurningActorLight"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.4, -3.2)
+light_color = Color(0.92, 0.95, 1, 1)
+light_energy = 3.4
+light_specular = 0.0
+light_cull_mask = 2
+omni_range = 9
+omni_attenuation = 0.6
+
+[node name="ElderCameraZone" type="Area3D" parent="Story" node_paths=PackedStringArray("camera_rig")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5.5)
+collision_layer = 0
+monitorable = false
+script = ExtResource("camerazone")
+camera_rig = NodePath("../../CameraRig")
+distance = 10.0
+target_offset = Vector3(0, 0.5, -0.9)
+required_flag = "ch2_aethelgard_fallen"
+blocked_by_flag = "ch2_sylvanveil_fallen"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/ElderCameraZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxElderCameraZone")

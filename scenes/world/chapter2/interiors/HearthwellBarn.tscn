@@ -1,0 +1,57 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/HouseInterior.tscn" id="houseinterior"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/HayBale.tscn" id="haybale"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/HaySheaf.tscn" id="haysheaf"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Crate.tscn" id="crate"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Sack.tscn" id="sack"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Barrel.tscn" id="barrel"]
+
+[node name="HearthwellBarn" instance=ExtResource("houseinterior")]
+map_id = "hearthwell_barn"
+
+[node name="HayBale" parent="Props" instance=ExtResource("haybale")]
+transform = Transform3D(0.9848, 0, 0.1736, 0, 1.0, 0, -0.1736, 0, 0.9848, -3.4, 0, -2.2)
+
+[node name="HayBale2" parent="Props" instance=ExtResource("haybale")]
+transform = Transform3D(0.0, 0, 1.0, 0, 1.0, 0, -1.0, 0, 0.0, -3.6, 0, 0.9)
+
+[node name="HayBale3" parent="Props" instance=ExtResource("haybale")]
+transform = Transform3D(1.0, 0, 0.0, 0, 1.0, 0, -0.0, 0, 1.0, 0.4, 0, -2.3)
+
+[node name="HaySheaf" parent="Props" instance=ExtResource("haysheaf")]
+transform = Transform3D(1.0, 0, 0.0, 0, 1.0, 0, -0.0, 0, 1.0, -1.6, 0, -2.4)
+
+[node name="HaySheaf2" parent="Props" instance=ExtResource("haysheaf")]
+transform = Transform3D(0.766, 0, 0.6428, 0, 1.0, 0, -0.6428, 0, 0.766, 2.1, 0, -2.5)
+
+[node name="Crate" parent="Props" instance=ExtResource("crate")]
+transform = Transform3D(0.9397, 0, 0.342, 0, 1.0, 0, -0.342, 0, 0.9397, 3.7, 0, 0.9)
+
+[node name="Sack" parent="Props" instance=ExtResource("sack")]
+transform = Transform3D(1.0, 0, 0.0, 0, 1.0, 0, -0.0, 0, 1.0, 3.8, 0, 1.8)
+
+[node name="Barrel" parent="Props" instance=ExtResource("barrel")]
+transform = Transform3D(1.0, 0, 0.0, 0, 1.0, 0, -0.0, 0, 1.0, 2.9, 0, -2.4)
+
+[node name="ResidentSpawn" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 0, -0.8)
+
+[node name="LootChest" parent="."]
+chest_id = "hearthwell_barn"
+
+[node name="ExitDoor" parent="."]
+target_scene_path = "res://scenes/world/chapter2/CentralVillage.tscn"
+spawn_id = "from_barn_door"
+
+[node name="RugTrim" parent="Room"]
+visible = false
+
+[node name="Rug" parent="Room"]
+visible = false
+
+[node name="RugInner" parent="Room"]
+visible = false
+
+[node name="RugCenter" parent="Room"]
+visible = false

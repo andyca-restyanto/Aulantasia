@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/HouseInterior.tscn" id="houseinterior"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Table.tscn" id="table"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Stool.tscn" id="stool"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/LogPile.tscn" id="logpile"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Shelf.tscn" id="shelf"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Crate.tscn" id="crate"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Bed.tscn" id="bed"]
+[ext_resource type="PackedScene" path="res://scenes/world/Inspectable.tscn" id="inspectable"]
+
+[node name="HearthwellCarpenterHome" instance=ExtResource("houseinterior")]
+map_id = "hearthwell_carpenter_home"
+
+[node name="Table" parent="Props" instance=ExtResource("table")]
+transform = Transform3D(1.0, 0, 0.0, 0, 1.0, 0, -0.0, 0, 1.0, -2.6, 0, -1.6)
+
+[node name="Stool" parent="Props" instance=ExtResource("stool")]
+transform = Transform3D(1.0, 0, 0.0, 0, 1.0, 0, -0.0, 0, 1.0, 2.4, 0, -0.4)
+
+[node name="LogPile" parent="Props" instance=ExtResource("logpile")]
+transform = Transform3D(0.0, 0, 1.0, 0, 1.0, 0, -1.0, 0, 0.0, -3.2, 0, 1)
+
+[node name="Shelf" parent="Props" instance=ExtResource("shelf")]
+transform = Transform3D(1.0, 0, 0.0, 0, 1.0, 0, -0.0, 0, 1.0, 0.2, 0, -2.7)
+
+[node name="Crate" parent="Props" instance=ExtResource("crate")]
+transform = Transform3D(0.9781, 0, 0.2079, 0, 1.0, 0, -0.2079, 0, 0.9781, 2.2, 0, -2.4)
+
+[node name="Bed" parent="Props" instance=ExtResource("bed")]
+transform = Transform3D(1.0, 0, 0.0, 0, 1.0, 0, -0.0, 0, 1.0, 3.7, 0, 1.2)
+
+[node name="Inspect" parent="." instance=ExtResource("inspectable")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 0, -0.8)
+dialogue_id = "inspect_ch2_hearthwell_signboard"
+
+[node name="ResidentSpawn" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.2)
+
+[node name="LootChest" parent="."]
+chest_id = "hearthwell_carpenter_home"
+
+[node name="ExitDoor" parent="."]
+target_scene_path = "res://scenes/world/chapter2/CentralVillage.tscn"
+spawn_id = "from_carpenter_home"

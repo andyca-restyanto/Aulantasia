@@ -3,7 +3,7 @@ extends Node3D
 ## Pemeran yang hanya tampil selama satu dialog: masuk pada `enter_node_id`,
 ## pergi pada `exit_node_id` (opsional), dan hilang saat dialog selesai.
 ##
-## FieldCutscene bisa menggerakkannya langsung lewat `enter()`, `run_to()`, dan `collapse()`.
+## FieldCutscene bisa menggerakkannya langsung lewat `enter()`, `run_to()`, `sit()`, dan `collapse()`.
 
 ## Dipancarkan setiap kali pemeran sampai di tujuannya.
 signal arrived
@@ -40,6 +40,7 @@ const KNOCKBACK: float = 0.45
 
 var _destination: Vector3 = Vector3.ZERO
 var _is_leaving: bool = false
+var _is_seated: bool = false
 var _speed: float = 0.0
 
 @onready var _stage_position: Vector3 = position
@@ -99,7 +100,7 @@ func get_stage_position() -> Vector3:
 
 ## Menoleh ke `new_facing`; selama bergerak baru tampak setelah berhenti.
 func look(new_facing: CharacterSprite3D.Facing) -> void:
-	if facing == new_facing:
+	if facing == new_facing or _is_seated:
 		return
 	facing = new_facing
 	if not is_moving():
@@ -120,6 +121,15 @@ func run_to(destination: Vector3, speed: float) -> void:
 	_is_leaving = false
 	_move_to(get_parent_node_3d().to_local(destination), speed)
 	await arrived
+
+
+## Duduk di tempatnya menghadap kamera sampai dialog selesai. `seat_height` = tinggi pinggulnya.
+func sit(seat_height: float) -> void:
+	set_process(false)
+	_is_seated = true
+	facing = CharacterSprite3D.Facing.DOWN
+	position.y = _stage_position.y + seat_height
+	_sprite.show_seated(facing)
 
 
 ## Terpental ke `direction` (-1 kiri, 1 kanan), jatuh, lalu menghilang.

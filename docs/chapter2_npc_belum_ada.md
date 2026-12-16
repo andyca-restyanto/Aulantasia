@@ -227,7 +227,7 @@ BACKGROUND: flat solid chroma green #00FF00 in every cell. No grid lines, no bor
 
 ### 3.8 Nenek Penjaga Sumur (`npc_central_villager`)
 
-Warga desa tanpa nama, Central Aulantasia. Warna kunci: selendang `#A8674A`, gaun `#8A7A66`, rambut `#D8D4CC`.
+Warga Desa Hearthwell, Central Aulantasia. Warna kunci: selendang `#A8674A`, gaun `#8A7A66`, rambut `#D8D4CC`.
 
 **Overworld arah depan** → `assets/sprites/npc_central_villager_overworld_sheet.jpeg`
 
@@ -327,6 +327,27 @@ Row 2, WALK (4 frames, seamless loop): 1 left foot forward contact, 2 passing po
 Row 3, BRISK WALK (4 frames, seamless loop): same order as row 2 but quicker: slightly longer stride, body leaning forward a little. Still a walk, not a run.
 MOTION: steady heavy steps as if walking through snow.
 VIEW: top-down 35-degree isometric JRPG camera, body upright, compact heroic proportions about 4 heads tall. Natural standing height, arms close to the body, total figure width no more than half of its height; never squashed or squat.
+BACKGROUND: flat solid chroma green #00FF00 in every cell. No grid lines, no borders, no frame numbers, no text, no logo, no cast shadow, no ground, no scenery, no glow spilling onto the background. Do not use any bright or saturated green on the character; all greens are muted and dark.
+```
+
+### 3.13 Fenn (`npc_sylvanveil_child`)
+
+Anak Elf, cucu Tetua Ithiel, Hutan Sylvanveil. Warna kunci: tunik `#7F8F72`, selimut `#B9A98C`, rambut `#D9CDB0`. Selama gambarnya belum ada, peta meminjam `npc_refugee_child_sheet.png`.
+
+**Overworld arah depan** → `assets/sprites/npc_sylvanveil_child_overworld_sheet.jpeg`
+
+```text
+16-bit and 32-bit HD-2D JRPG character sprite sheet, Suikoden 2 remaster pixel art style, clean hand-placed pixels, crisp pixel edges, dark outline, rich cel-shaded ramps, soft top-left key light, full body, overworld field sprite.
+CHARACTER: a small slender elf child about seven years old, long pointed elf ears, messy chin-length pale blond hair, large grey-blue eyes, soot smudge on one cheek. Wearing a muted sage tunic too long at the sleeves, a worn beige blanket tied around the shoulders like a cape, brown leggings, soft leather ankle shoes.
+HANDS: empty; one hand loosely holds the knot of the blanket while idle.
+PALETTE: #7F8F72, #B9A98C, #D9CDB0.
+DIRECTION: every one of the 12 cells faces straight toward the viewer (front view).
+LAYOUT: one image, 4:3 landscape, exactly 4 columns x 3 rows = 12 equal square cells. One full-body figure per cell, centered horizontally, feet on the same baseline near the bottom of every cell, identical scale in all 12 cells, figure height about 85% of the cell, empty margin on every side. Nothing may touch or cross a cell border.
+Row 1, IDLE (4 frames, seamless loop): standing still and breathing; only chest, shoulders and cloth move by a pixel or two, feet never move.
+Row 2, WALK (4 frames, seamless loop): 1 left foot forward contact, 2 passing pose with feet together, 3 right foot forward contact, 4 passing pose. Free arms swing opposite to the legs.
+Row 3, BRISK WALK (4 frames, seamless loop): same order as row 2 but quicker: slightly longer stride, body leaning forward a little. Still a walk, not a run.
+MOTION: light, quick little steps, the blanket bouncing behind.
+VIEW: top-down 35-degree isometric JRPG camera, body upright, compact heroic proportions of a child, about 3 heads tall. Natural standing height, arms close to the body, total figure width no more than half of its height; never squashed or squat.
 BACKGROUND: flat solid chroma green #00FF00 in every cell. No grid lines, no borders, no frame numbers, no text, no logo, no cast shadow, no ground, no scenery, no glow spilling onto the background. Do not use any bright or saturated green on the character; all greens are muted and dark.
 ```
 

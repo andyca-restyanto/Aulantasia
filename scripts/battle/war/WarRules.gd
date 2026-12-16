@@ -2,6 +2,9 @@ class_name WarRules
 extends RefCounted
 ## Aturan War Battle dari `war_rules.json`: kelas pasukan, medan, skill, dan rumus damage.
 ##
+## Penyihir unggul atas Pasukan Berat, Pasukan Berat atas Infanteri, Infanteri atas Pemanah, dan
+## Pemanah atas Penyihir (`strong_multiplier`, sebaliknya `weak_multiplier`). Kavaleri netral.
+##
 ## Damage = `base_damage` x (serang / tahan) x kelas x kekuatan sisa pasukan x medan. Level dan
 ## statistik karakter tidak berpengaruh, jadi tingkat kesulitannya sama untuk semua simpanan.
 
@@ -53,6 +56,14 @@ static func get_class_multiplier(attacker_class: String, defender_class: String)
 	if DataManager.read_array(data, "weak_against").has(defender_class):
 		return get_constant("weak_multiplier")
 	return 1.0
+
+
+## Nama kelas di daftar `key` (`strong_against` atau `weak_against`), dipisah koma.
+static func get_class_names(class_key: String, key: String) -> String:
+	var names: PackedStringArray = []
+	for other: Variant in DataManager.read_array(get_class_data(class_key), key):
+		names.append(DataManager.read_string(get_class_data(str(other)), "name", ""))
+	return ", ".join(names)
 
 
 ## Damage tanpa unsur acak, untuk perkiraan dan AI. `troops` = sisa pasukan penyerang.

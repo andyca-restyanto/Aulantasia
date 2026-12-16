@@ -1658,8 +1658,35 @@
       "role": "Penunggang kuda yang selamat",
       "town": "Padang Vaelen",
       "sprite_id": "npc_vaelen_rider",
-      "placements": [],
-      "dialogues": [],
+      "placements": [
+        {
+          "scene_path": "res://scenes/world/chapter2/FrostgatePass.tscn",
+          "area": "exterior",
+          "position": [
+            -3.2,
+            0,
+            2.6
+          ],
+          "facing": "left",
+          "condition": {
+            "required_flag": "ch2_frostgate_called"
+          }
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {
+            "required_flag": "ch3_started"
+          },
+          "text": "Sembilan belas penunggang, dua puluh tiga kuda. Kalau Kapten panggil, kami tinggal naik."
+        },
+        {
+          "condition": {
+            "required_flag": "ch2_frostgate_called"
+          },
+          "text": "Bintang sudah makan. Penjaga yang kasih makan juga sudah diobati."
+        }
+      ],
       "field_sprite": {
         "frame_size": 128,
         "walk_frames": 4,
@@ -1822,8 +1849,76 @@
       "role": "Tetua Sylvanveil",
       "town": "Hutan Sylvanveil",
       "sprite_id": "npc_sylvanveil_elder_second",
-      "placements": [],
-      "dialogues": [],
+      "placements": [
+        {
+          "scene_path": "res://scenes/world/chapter2/EastwardTrail.tscn",
+          "area": "exterior",
+          "position": [
+            -6.4,
+            0,
+            -1.8
+          ],
+          "facing": "down",
+          "condition": {
+            "required_flag": "ch2_sylvanveil_fallen",
+            "blocked_by_flag": "ch2_central_reached"
+          }
+        },
+        {
+          "scene_path": "res://scenes/world/chapter2/CentralVillage.tscn",
+          "area": "exterior",
+          "position": [
+            5.0,
+            0,
+            -0.9
+          ],
+          "facing": "right",
+          "condition": {
+            "required_flag": "ch2_village_rested"
+          }
+        },
+        {
+          "scene_path": "res://scenes/world/chapter2/HearthwellRoad.tscn",
+          "area": "exterior",
+          "position": [
+            7.4,
+            0,
+            -0.8
+          ],
+          "facing": "right",
+          "condition": {
+            "required_flag": "ch2_central_reached",
+            "blocked_by_flag": "ch2_village_rested"
+          }
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {
+            "required_flag": "ch2_central_reached",
+            "blocked_by_flag": "ch2_village_rested"
+          },
+          "text": "Jembatan kayu, dan tidak ada yang menjaganya. Desa ini percaya sekali pada tamu."
+        },
+        {
+          "condition": {
+            "required_flag": "ch2_frostgate_called"
+          },
+          "text": "Sudah ketemu yang selamat di Frostgate? Sebutkan namanya. Kutulis sekarang juga."
+        },
+        {
+          "condition": {
+            "required_flag": "ch2_retreat_started"
+          },
+          "text": "Fenn bangun, makan dua mangkuk, lalu bertanya di mana Lyra. Biasanya dia tidak mau makan apa-apa."
+        },
+        {
+          "condition": {
+            "required_flag": "ch2_sylvanveil_fallen"
+          },
+          "text": "Yang tidak sempat masuk lorong kutandai dengan titik. Semoga Elara dan Faelar menemukan mereka."
+        }
+      ],
       "field_sprite": {
         "frame_size": 128,
         "walk_frames": 4,
@@ -1858,13 +1953,131 @@
       }
     },
     {
+      "id": "npc_sylvanveil_child",
+      "name": "Fenn",
+      "role": "Anak Elf, cucu Tetua Ithiel",
+      "town": "Hutan Sylvanveil",
+      "sprite_id": "npc_sylvanveil_child",
+      "placements": [
+        {
+          "scene_path": "res://scenes/world/chapter2/EastwardTrail.tscn",
+          "area": "exterior",
+          "position": [
+            -1.4,
+            0,
+            0.3
+          ],
+          "facing": "right",
+          "condition": {
+            "required_flag": "ch2_retreat_started",
+            "blocked_by_flag": "ch2_central_reached"
+          }
+        },
+        {
+          "scene_path": "res://scenes/world/chapter2/CentralVillage.tscn",
+          "area": "exterior",
+          "position": [
+            2.7,
+            0,
+            1.5
+          ],
+          "facing": "right",
+          "condition": {
+            "required_flag": "ch2_village_rested"
+          }
+        },
+        {
+          "scene_path": "res://scenes/world/chapter2/HearthwellRoad.tscn",
+          "area": "exterior",
+          "position": [
+            8.8,
+            0,
+            -0.9
+          ],
+          "facing": "right",
+          "condition": {
+            "required_flag": "ch2_central_reached",
+            "blocked_by_flag": "ch2_village_rested"
+          }
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {
+            "required_flag": "ch2_central_reached",
+            "blocked_by_flag": "ch2_village_rested"
+          },
+          "text": "Kerikilku dapat tiga lagi. Yang ini mirip ikan."
+        },
+        {
+          "condition": {
+            "required_flag": "ch2_frostgate_called"
+          },
+          "text": "Kak Lyra bilang cuma pergi sebentar. Aku hitung pakai kerikil. Baru dua."
+        },
+        {
+          "condition": {
+            "required_flag": "ch2_village_rested"
+          },
+          "text": "Nenek sumur bilang aku boleh menimba. Embernya lebih besar dari aku!"
+        },
+        {
+          "condition": {},
+          "text": "Aku jalan di belakang Kak Lyra. Aku sudah bilang duluan, jadi jangan diserobot."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#b8c8a0"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_sylvanveil_child_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_refugee_child_sheet.png"
+      }
+    },
+    {
       "id": "npc_central_villager",
       "name": "Nenek Penjaga Sumur",
-      "role": "Warga desa tanpa nama",
-      "town": "Central Aulantasia",
+      "role": "Warga Desa Hearthwell",
+      "town": "Desa Hearthwell",
       "sprite_id": "npc_central_villager",
-      "placements": [],
+      "placements": [
+        {
+          "scene_path": "res://scenes/world/chapter2/CentralVillage.tscn",
+          "area": "exterior",
+          "position": [
+            -1.3,
+            0,
+            -0.9
+          ],
+          "facing": "down",
+          "condition": {
+            "blocked_by_flag": "ch2_village_rested"
+          }
+        },
+        {
+          "scene_path": "res://scenes/world/chapter2/CentralVillage.tscn",
+          "area": "exterior",
+          "position": [
+            4.6,
+            0,
+            1.9
+          ],
+          "facing": "right",
+          "condition": {
+            "required_flag": "ch2_village_rested"
+          }
+        }
+      ],
       "dialogues": [
+        {
+          "condition": {
+            "required_flag": "ch2_village_rested"
+          },
+          "text": "Papan namanya dicat ulang sama si tukang palu. Sekarang orang nyasar pun tahu kalau ini Hearthwell."
+        },
         {
           "condition": {},
           "text": "Timbanya pelan-pelan. Sumurnya sudah tua, kayak aku."
@@ -1901,6 +2114,204 @@
       "assets": {
         "overworld_sprite": "res://assets/sprites/npc_central_villager_overworld_sheet.png",
         "sprite_sheet": "res://assets/sprites/npc_central_villager_sheet.png"
+      }
+    },
+    {
+      "id": "npc_hearthwell_refugee_hurt",
+      "name": "Rowan",
+      "role": "Pengungsi Vaelen",
+      "town": "Desa Hearthwell",
+      "sprite_id": "npc_wounded_villager",
+      "placements": [
+        {
+          "scene_path": "res://scenes/world/chapter2/interiors/HearthwellBarn.tscn",
+          "area": "interior",
+          "position": [
+            2.1,
+            0,
+            -0.6
+          ],
+          "facing": "down",
+          "condition": {
+            "required_flag": "ch2_village_rested"
+          }
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {
+            "required_flag": "ch2_village_rested"
+          },
+          "text": "Kakiku sudah bisa ditekuk. Minggu depan aku mau bantu di ladang. Nggak enak makan gratis terus."
+        },
+        {
+          "condition": {},
+          "text": "Jeraminya kering. Terakhir aku tidur di tempat kering itu di Vaelen."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#8c7c70"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_wounded_villager_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_wounded_villager_sheet.png"
+      }
+    },
+    {
+      "id": "npc_hearthwell_refugee_elf",
+      "name": "Maelin",
+      "role": "Pengungsi Sylvanveil",
+      "town": "Desa Hearthwell",
+      "sprite_id": "npc_brindle_rune_seller",
+      "placements": [
+        {
+          "scene_path": "res://scenes/world/chapter2/interiors/HearthwellBarn.tscn",
+          "area": "interior",
+          "spawn_point": "ResidentSpawn",
+          "facing": "down",
+          "condition": {
+            "required_flag": "ch2_village_rested"
+          }
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {
+            "required_flag": "ch2_village_rested"
+          },
+          "text": "Semalam ada yang mendengkur, manusia. Anehnya, justru itu yang bikin aku bisa tidur."
+        },
+        {
+          "condition": {},
+          "text": "Lumbung ini hangat. Baunya seperti rumput yang sudah lama dijemur."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#9cb0a4"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_brindle_rune_seller_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_brindle_rune_seller_sheet.png"
+      }
+    },
+    {
+      "id": "npc_hearthwell_baker",
+      "name": "Bu Ellin",
+      "role": "Juru masak desa",
+      "town": "Desa Hearthwell",
+      "sprite_id": "npc_brindle_grocer",
+      "placements": [
+        {
+          "scene_path": "res://scenes/world/chapter2/interiors/HearthwellBakerHome.tscn",
+          "area": "interior",
+          "spawn_point": "ResidentSpawn",
+          "facing": "down",
+          "condition": {}
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {
+            "required_flag": "ch2_village_rested"
+          },
+          "text": "Tiga panci bubur, habis sebelum matahari naik. Besok aku bikin empat."
+        },
+        {
+          "condition": {},
+          "text": "Rombonganmu berapa orang? Nggak apa-apa, sebut saja. Airnya tinggal kutambah."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#a08060"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_brindle_grocer_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_brindle_grocer_sheet.png"
+      }
+    },
+    {
+      "id": "npc_hearthwell_carpenter",
+      "name": "Pak Torben",
+      "role": "Tukang kayu",
+      "town": "Desa Hearthwell",
+      "sprite_id": "npc_mine_foreman",
+      "placements": [
+        {
+          "scene_path": "res://scenes/world/chapter2/interiors/HearthwellCarpenterHome.tscn",
+          "area": "interior",
+          "spawn_point": "ResidentSpawn",
+          "facing": "down",
+          "condition": {}
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {
+            "required_flag": "ch2_village_rested"
+          },
+          "text": "Papan nama desa sudah kupasang lagi. Temanmu yang bawa palu itu mengecat hurufnya. Besar-besar, sih."
+        },
+        {
+          "condition": {},
+          "text": "Papan nama desa lagi kuperbaiki. Dua puluh tahun nggak ada yang baca, jadi nggak buru-buru."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#7c6248"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_mine_foreman_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_mine_foreman_sheet.png"
+      }
+    },
+    {
+      "id": "npc_hearthwell_grandpa",
+      "name": "Kakek Osk",
+      "role": "Suami Nenek Penjaga Sumur",
+      "town": "Desa Hearthwell",
+      "sprite_id": "npc_oakhaven_armorer",
+      "placements": [
+        {
+          "scene_path": "res://scenes/world/chapter2/interiors/HearthwellWellKeeperHome.tscn",
+          "area": "interior",
+          "spawn_point": "ResidentSpawn",
+          "facing": "down",
+          "condition": {}
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {
+            "required_flag": "ch2_village_rested"
+          },
+          "text": "Istriku sudah di sumur sebelum ayam bangun. Katanya, sekarang yang minum lebih banyak."
+        },
+        {
+          "condition": {},
+          "text": "Tamu? Wah. Duduk, duduk. Kursinya goyang, tapi belum pernah menjatuhkan siapa-siapa."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#8a7a5c"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_oakhaven_armorer_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_oakhaven_armorer_sheet.png"
       }
     },
     {
@@ -2474,8 +2885,75 @@
       "role": "Penjaga toko barang",
       "town": "Hutan Sylvanveil",
       "sprite_id": "npc_sylvanveil_grocer",
-      "placements": [],
+      "placements": [
+        {
+          "scene_path": "res://scenes/world/chapter2/EastwardTrail.tscn",
+          "area": "exterior",
+          "position": [
+            -7.5,
+            0,
+            -2.3
+          ],
+          "facing": "right",
+          "condition": {
+            "required_flag": "ch2_sylvanveil_fallen",
+            "blocked_by_flag": "ch2_central_reached"
+          }
+        },
+        {
+          "scene_path": "res://scenes/world/chapter2/CentralVillage.tscn",
+          "area": "exterior",
+          "position": [
+            -5.6,
+            0,
+            -1.2
+          ],
+          "facing": "down",
+          "condition": {
+            "required_flag": "ch2_village_rested"
+          }
+        },
+        {
+          "scene_path": "res://scenes/world/chapter2/HearthwellRoad.tscn",
+          "area": "exterior",
+          "position": [
+            -9.2,
+            0,
+            -2.6
+          ],
+          "facing": "down",
+          "condition": {
+            "required_flag": "ch2_central_reached",
+            "blocked_by_flag": "ch2_village_rested"
+          }
+        }
+      ],
       "dialogues": [
+        {
+          "condition": {
+            "required_flag": "ch2_central_reached",
+            "blocked_by_flag": "ch2_village_rested"
+          },
+          "text": "Ladang seluas ini, dan pagarnya cuma setinggi lutut. Aku mulai suka tempat ini."
+        },
+        {
+          "condition": {
+            "required_flag": "ch2_village_rested"
+          },
+          "text": "Nenek di sini kasih aku lapak kosong. Isinya belum ada. Papan harganya sudah kubuat, biar semangat."
+        },
+        {
+          "condition": {
+            "required_flag": "ch2_retreat_started"
+          },
+          "text": "Lyra tidur juga akhirnya. Aku kasih selimut nomor sebelas. Jangan bilang siapa-siapa."
+        },
+        {
+          "condition": {
+            "required_flag": "ch2_sylvanveil_fallen"
+          },
+          "text": "Tokoku hangus, jadi semua ini gratis. Sebenarnya cuma selimut. Ambil satu buat anak-anak."
+        },
         {
           "condition": {
             "required_flag": "ch2_sylvanveil_rejected"
@@ -2526,8 +3004,56 @@
       "role": "Penjaga toko perlengkapan",
       "town": "Hutan Sylvanveil",
       "sprite_id": "npc_sylvanveil_armorer",
-      "placements": [],
+      "placements": [
+        {
+          "scene_path": "res://scenes/world/chapter2/EastwardTrail.tscn",
+          "area": "exterior",
+          "position": [
+            -7.6,
+            0,
+            1.6
+          ],
+          "facing": "right",
+          "condition": {
+            "required_flag": "ch2_sylvanveil_fallen",
+            "blocked_by_flag": "ch2_central_reached"
+          }
+        },
+        {
+          "scene_path": "res://scenes/world/chapter2/HearthwellRoad.tscn",
+          "area": "exterior",
+          "position": [
+            -11.2,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "condition": {
+            "required_flag": "ch2_central_reached",
+            "blocked_by_flag": "ch2_village_rested"
+          }
+        }
+      ],
       "dialogues": [
+        {
+          "condition": {
+            "required_flag": "ch2_central_reached",
+            "blocked_by_flag": "ch2_village_rested"
+          },
+          "text": "Berhenti sebentar. Yang kugendong minta turun, katanya malu sama ladangnya."
+        },
+        {
+          "condition": {
+            "required_flag": "ch2_retreat_started"
+          },
+          "text": "Tandunya sudah kuikat ulang. Yang luka jalan di tengah, yang kuat di pinggir."
+        },
+        {
+          "condition": {
+            "required_flag": "ch2_sylvanveil_fallen"
+          },
+          "text": "Baju kulit kayuku kubongkar buat tandu. Lebih berguna begitu."
+        },
         {
           "condition": {},
           "text": "Besi bikin hutan ini nggak nyaman. Punyaku dari kulit kayu, ringan, dan nggak berisik."
@@ -2618,8 +3144,75 @@
       "role": "Penjaga penginapan",
       "town": "Hutan Sylvanveil",
       "sprite_id": "npc_sylvanveil_innkeeper",
-      "placements": [],
+      "placements": [
+        {
+          "scene_path": "res://scenes/world/chapter2/EastwardTrail.tscn",
+          "area": "exterior",
+          "position": [
+            -4.0,
+            0,
+            0.9
+          ],
+          "facing": "left",
+          "condition": {
+            "required_flag": "ch2_sylvanveil_fallen",
+            "blocked_by_flag": "ch2_central_reached"
+          }
+        },
+        {
+          "scene_path": "res://scenes/world/chapter2/CentralVillage.tscn",
+          "area": "exterior",
+          "position": [
+            2.6,
+            0,
+            -2.0
+          ],
+          "facing": "left",
+          "condition": {
+            "required_flag": "ch2_village_rested"
+          }
+        },
+        {
+          "scene_path": "res://scenes/world/chapter2/HearthwellRoad.tscn",
+          "area": "exterior",
+          "position": [
+            -7.6,
+            0,
+            -1.3
+          ],
+          "facing": "left",
+          "condition": {
+            "required_flag": "ch2_central_reached",
+            "blocked_by_flag": "ch2_village_rested"
+          }
+        }
+      ],
       "dialogues": [
+        {
+          "condition": {
+            "required_flag": "ch2_central_reached",
+            "blocked_by_flag": "ch2_village_rested"
+          },
+          "text": "Duluan saja. Begitu yang tua-tua selesai minum, kami menyusul."
+        },
+        {
+          "condition": {
+            "required_flag": "ch2_village_rested"
+          },
+          "text": "Dulu aku menyeduh teh pakai embun. Sekarang pakai air sumur. Ternyata enak juga."
+        },
+        {
+          "condition": {
+            "required_flag": "ch2_retreat_started"
+          },
+          "text": "Supnya habis. Baru kali ini aku lega lihat panci kosong."
+        },
+        {
+          "condition": {
+            "required_flag": "ch2_sylvanveil_fallen"
+          },
+          "text": "Banyak yang masih marah sama Lyra. Aku juga, kemarin. Tapi yang menggandeng ibuku di lorong itu dia."
+        },
         {
           "condition": {},
           "dialogue_id": "field_ch2_sylvanveil_inn"
@@ -2682,7 +3275,7 @@
           "condition": {
             "required_flag": "ch2_completed"
           },
-          "text": "Longsornya sudah kami gali. Jalan ke Central terbuka lagi. Pakai mantel, anginnya masih jahat."
+          "text": "Gerbang barat terbuka sampai Hearthwell. Pakai mantel, anginnya masih jahat."
         },
         {
           "condition": {
@@ -2748,6 +3341,12 @@
         }
       ],
       "dialogues": [
+        {
+          "condition": {
+            "required_flag": "ch2_frostgate_called"
+          },
+          "text": "Semalam ada yang nyanyi lagu panen Ishwara di tenda sebelah. Orang Vaelen ikut nyanyi, padahal nggak hafal."
+        },
         {
           "condition": {
             "required_flag": "ch2_misstown_escaped"
@@ -3369,9 +3968,35 @@
           "spawn_point": "ResidentSpawn",
           "facing": "down",
           "condition": {}
+        },
+        {
+          "scene_path": "res://scenes/world/chapter2/EastwardTrail.tscn",
+          "area": "exterior",
+          "position": [
+            1.8,
+            0,
+            0.9
+          ],
+          "facing": "right",
+          "condition": {
+            "required_flag": "ch2_sylvanveil_fallen",
+            "blocked_by_flag": "ch2_central_reached"
+          }
         }
       ],
       "dialogues": [
+        {
+          "condition": {
+            "required_flag": "ch2_retreat_started"
+          },
+          "text": "Jalan ke depan sudah kuperiksa sampai tikungan. Kosong. Kalian boleh duluan."
+        },
+        {
+          "condition": {
+            "required_flag": "ch2_sylvanveil_fallen"
+          },
+          "text": "Dua ratus tahun aku menjaga gerbang. Sekarang kujaga tenda. Tugasnya sama, pintunya saja yang kecil."
+        },
         {
           "condition": {
             "required_flag": "ch2_sylvanveil_rejected"

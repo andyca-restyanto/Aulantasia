@@ -15,6 +15,9 @@ const RETURN_DISTANCE: float = 1.5
 ## Titik kembali tetap dari titik masuk ini, mis. tepat di depan gerbang. Panjangnya minimal
 ## `RETURN_DISTANCE`. Nol = di arah datangnya pemain.
 @export var return_offset: Vector3 = Vector3.ZERO
+## Titik masuk ini tidak ada sama sekali (nama dan pemicunya mati) sebelum flag ini menyala;
+## kosong = selalu ada. Untuk kota yang terlihat tetapi terkunci, pakai `destinations` saja.
+@export var required_flag: String = ""
 
 var _label_tween: Tween
 
@@ -29,6 +32,16 @@ func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 	_near_area.body_entered.connect(_on_near_area_body_entered)
 	_near_area.body_exited.connect(_on_near_area_body_exited)
+	if not required_flag.is_empty():
+		EventBus.flag_changed.connect(_on_event_bus_flag_changed)
+		_refresh_presence()
+
+
+func _refresh_presence() -> void:
+	var is_present: bool = GameState.get_flag(required_flag)
+	visible = is_present
+	set_deferred(&"monitoring", is_present)
+	_near_area.set_deferred(&"monitoring", is_present)
 
 
 func _get_location() -> Dictionary:
@@ -78,6 +91,11 @@ func _on_body_entered(body: Node3D) -> void:
 	EventBus.scene_change_requested.emit(
 		DataManager.read_string(destination, "scene_path", ""),
 		DataManager.read_optional_string(destination, "spawn_id"))
+
+
+func _on_event_bus_flag_changed(flag_name: String, _value: bool) -> void:
+	if flag_name == required_flag:
+		_refresh_presence()
 
 
 func _on_near_area_body_entered(body: Node3D) -> void:
