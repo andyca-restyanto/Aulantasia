@@ -58,6 +58,7 @@ func _ready() -> void:
 	EventBus.battle_unite_started.connect(_on_event_bus_battle_unite_started)
 	EventBus.battle_action_resolved.connect(_on_event_bus_battle_action_resolved)
 	EventBus.battle_flee_attempted.connect(_on_event_bus_battle_flee_attempted)
+	EventBus.battle_effect_triggered.connect(_on_event_bus_battle_effect_triggered)
 	EventBus.battle_finished.connect(_on_event_bus_battle_finished)
 	EventBus.character_leveled_up.connect(_on_event_bus_character_leveled_up)
 	_message_label.text = ""
@@ -416,6 +417,11 @@ func _on_event_bus_battle_flee_attempted(actor: BattleUnit, is_success: bool) ->
 	_message_label.text = _get_text(
 		"messages", "flee_success" if is_success else "flee_failed").format(
 		{"actor": actor.display_name})
+
+
+## Menyambung pesan aksi yang memicunya.
+func _on_event_bus_battle_effect_triggered(message_key: String, values: Dictionary) -> void:
+	_message_label.text += " " + _get_text("messages", message_key).format(values)
 
 
 func _on_event_bus_battle_finished(is_victory: bool) -> void:

@@ -14,6 +14,19 @@
 [ext_resource type="Script" path="res://scripts/world/MapExit.gd" id="mapexit"]
 [ext_resource type="Script" path="res://scripts/world/DialogueFacing.gd" id="dialoguefacing"]
 
+[ext_resource type="Material" path="res://assets/textures/mat_black_hull.tres" id="mat_black_hull"]
+[ext_resource type="PackedScene" path="res://scenes/world/DoorPortal3D.tscn" id="doorportal3d"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/StepDust.tscn" id="stepdust"]
+[ext_resource type="Script" path="res://scripts/world/SlidingPropCutscene.gd" id="slidingprop"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_secret"]
+material = ExtResource("mat_black_hull")
+size = Vector3(1.1, 1.64, 0.06)
+
+[sub_resource type="BoxMesh" id="BoxMesh_scratch"]
+material = ExtResource("mat_black_hull")
+size = Vector3(1.9, 0.012, 0.035)
+
 [sub_resource type="BoxMesh" id="BoxMesh_1"]
 material = ExtResource("mat_cobble")
 size = Vector3(12, 0.2, 8)
@@ -191,7 +204,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1.96, 1.36, -3.9)
 mesh = SubResource("BoxMesh_12")
 
 [node name="Post3" type="MeshInstance3D" parent="Room"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.96, 1.36, -3.9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3.3, 1.36, -3.9)
 mesh = SubResource("BoxMesh_13")
 
 [node name="Post4" type="MeshInstance3D" parent="Room"]
@@ -318,10 +331,65 @@ monitorable = false
 script = ExtResource("mapexit")
 target_scene_path = "res://scenes/world/chapter3/interiors/ValenportHall.tscn"
 spawn_id = "from_archive"
+blocked_by_flag = "ch3_valenport_lockdown"
+blocked_notice_key = "archive_guarded"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Story/ExitDoor"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1, 0)
 shape = SubResource("BoxShape3D_26")
+
+[node name="SecretOpening" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 0.82, -3.9)
+mesh = SubResource("BoxMesh_secret")
+
+[node name="Scratch" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(0.9998, 0, 0.0175, 0, 1, 0, -0.0175, 0, 0.9998, 2.75, 0.004, -3.24)
+mesh = SubResource("BoxMesh_scratch")
+
+[node name="Scratch2" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(0.9994, 0, -0.0349, 0, 1, 0, 0.0349, 0, 0.9994, 2.6, 0.004, -3.1)
+mesh = SubResource("BoxMesh_scratch")
+
+[node name="ShelfTaxes" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9, 0, -2.95)
+dialogue_id = "inspect_ch3_shelf_taxes"
+required_flag = "ch3_valenport_lockdown"
+blocked_by_flag = "ch3_archive_shelf_open"
+
+[node name="ShelfComplaints" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 0, 0.85)
+dialogue_id = "inspect_ch3_shelf_complaints"
+required_flag = "ch3_valenport_lockdown"
+blocked_by_flag = "ch3_archive_shelf_open"
+
+[node name="ShelfDusty" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0, -2.95)
+dialogue_id = "inspect_ch3_shelf_dusty"
+required_flag = "ch3_valenport_lockdown"
+blocked_by_flag = "ch3_archive_shelf_open"
+
+[node name="SecretShelf" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 0, -2.95)
+dialogue_id = "ch3_ev05b_secret_shelf"
+required_flag = "ch3_valenport_lockdown"
+blocked_by_flag = "ch3_archive_shelf_open"
+
+[node name="PassageDoor" parent="Story" instance=ExtResource("doorportal3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 0, -3.6)
+target_scene_path = "res://scenes/world/chapter3/interiors/ValenportPassage.tscn"
+prompt_key = "enter"
+required_flag = "ch3_archive_shelf_open"
+
+[node name="ShelfSlide" type="Node3D" parent="Story" node_paths=PackedStringArray("prop", "camera_rig")]
+script = ExtResource("slidingprop")
+prop = NodePath("../../Props/Shelf5")
+slide_offset = Vector3(1.65, 0, 0)
+slide_seconds = 2.2
+moved_flag = "ch3_archive_shelf_open"
+sound_id = "sfx_impact"
+camera_rig = NodePath("../../CameraRig")
+dust_scene = ExtResource("stepdust")
+cutscene_id = "archive_shelf_slide"
 
 [node name="DialogueFacing" type="Node" parent="Story" node_paths=PackedStringArray("player")]
 script = ExtResource("dialoguefacing")

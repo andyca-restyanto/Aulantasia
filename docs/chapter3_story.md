@@ -64,8 +64,11 @@ Tiap dialog menyalakan flag yang menjadi syarat dialog berikutnya. Baris bertand
 | 2 | `ch3_ev02_frostgate_ultimatum` | Frostgate, gerbang timur | Maklumat Konsil menyebut Raiden buron; Halden membiarkan mereka pergi | `ch3_decree_seen` |
 | 3 | `ch3_ev02b_frostgate_pursuit` → `ch3_ev02c_into_central` | Jalan setelah gerbang barat | Dikejar regu pemburu | `ch3_frostgate_escaped` |
 | 4 | `ch3_ev03_valenport_arrival` | Valenport, pintu masuk | Poster buron dan gerobak pengungsi ke Timur | `ch3_valenport_arrived` |
-| 5 | `ch3_ev04_council_hearing` | Valenport, balai sidang | Permohonan ditolak; Cassian menyela dengan Pasal 9 | `ch3_valenport_rejected` |
+| 5 | `ch3_ev04_council_hearing` | Valenport, balai sidang | Dua belas kursi terisi. Permohonan ditolak sebelas tangan, kursi ketujuh diam; Cassian menyela dengan Pasal 9 | `ch3_valenport_rejected` |
 | 6 | `ch3_ev05_cassian_archive` | Valenport, gudang arsip | Maklumatnya ditulis tiga hari sebelum Vaelen diserang. **Cassian bergabung** | `ch3_cassian_joined` |
+| 6b | `ch3_ev05b_secret_shelf` | Gudang arsip | Pintu keluar dijaga; mencari rak huruf W lewat goresan lantai, lalu raknya bergeser | `ch3_archive_shelf_open` |
+| 6c | `ch3_ev05c_behind_shelf`, `ch3_ev05d_under_the_hall` | `ValenportPassage.tscn` | Harus keluar sebelum lonceng kedua. Dari bawah balai terdengar Corvus mengancam kursi ketujuh dan memberangkatkan enam gerobak | `ch3_passage_entered`, `ch3_passage_overheard` |
+| 6d | `ch3_ev05e_waterway` → `ch3_ev05f_waterway_clear`, `ch3_ev05g_sluice_gate`, `ch3_ev05h_out_of_valenport` | `ValenportWaterway.tscn` | Pertarungan di saluran air, lonceng kedua berbunyi, pintu air dibuka, keluar ke luar tembok | `ch3_waterway_cleared`, `ch3_waterway_open`, `ch3_valenport_escaped` |
 | 7 | `ch3_ev06_smoke_over_central` | Peta Central, luar Valenport | Tiga kota diserang bersamaan | `ch3_central_attacked` |
 | 8 | `ch3_ev07_solis_acre_raid` → `ch3_ev07b_solis_saved` | Solis-Acre, lumbung | Menyelamatkan lumbung. **Dorian bergabung** | `ch3_solis_saved` |
 | 9 | `ch3_ev08_ironhollow_furnace` → `ch3_ev08b_ironhollow_silent` | Ironhollow, halaman tungku | Laras Soul Cannon dibuat di Central. **Bramwell bergabung** | `ch3_ironhollow_saved` |
@@ -81,6 +84,8 @@ Tiap dialog menyalakan flag yang menjadi syarat dialog berikutnya. Baris bertand
 | 19 | `ch3_ev18_eastern_call` | Aula utama | Ren datang dari Timur: pengungsi masih hidup, Soul Cannon besar sudah dicoba | `ch3_eastern_call_heard` |
 | 20 | `ch3_ev19_preparations` | Meja peta, malam | Persiapan membantu Timur | `ch3_completed`, lalu layar akhir chapter |
 
+**Pelarian Valenport.** `ch3_valenport_lockdown` menyala saat Cassian bergabung dan mati saat rombongan keluar; selama itu pintu arsip tertutup penjaga. Simpanan lama yang Cassian-nya sudah bergabung tidak pernah mendapat flag ini, jadi tidak terjebak. Setelah lolos, lorong dan saluran airnya bisa dilewati bolak-balik. Nota dan lilin di lorong hanya memberi petunjuk; nasib pengungsinya baru dijelaskan di `ch3_ev09b`.
+
 ## 4. Rekrutan
 
 Tiga belas rekrutan: empat dari Chapter 2 dan sembilan baru. Yang bukan petarung bertanda `"combatant": false`: dihitung sebagai Gema, tetapi tidak masuk party maupun bar.
@@ -89,7 +94,7 @@ Tiga belas rekrutan: empat dari Chapter 2 dan sembilan baru. Yang bukan petarung
 |---|---|---|---|---|---|
 | Lord Cassian Vance | Langit 8 | Spesialis | Event utama, Valenport | Strategy Room | Komandan Dewan Perang: mengatur War Battle |
 | Garrick Stonehand | Bumi 43 | Spesialis | Event utama, Aethel-Crown | Foundry (Bengkel Tempa Utama) | Empu senjata: batas level senjata, dan memimpin perluasan kastil |
-| Sera | Bumi 44 | Spesialis | Auto-join, malam pertama | Courier Post (Pos Kurir) | Kurir dan kurator peta: kabar sub-story, letak calon Gema |
+| Sera | Bumi 44 | Spesialis | Auto-join, malam pertama | Courier Post (Pos Kurir) | Wanita muda 23 tahun, kurir dan kurator peta: kabar sub-story, letak calon Gema |
 | Toby | Bumi 45 | Spesialis | Side-quest Gildencross | Boatworks (Bengkel Dermaga dan Rekayasa) | Pengrajin perahu dan mekanik jembatan: jalan pintas dan jalur air |
 | Lady Evelyn | Langit 10 | Spesialis, **bisa terlewat** | Side-quest Valenport | Treasury (Ruang Perbendaharaan) | Bangsawan pembelot dari Gildencross: kas kastil dan jalur dagang |
 | Dorian | Langit 11 | Petarung | Auto-join, Solis-Acre | Supply Depot (Gudang Logistik dan Dapur Umum) | Pengawal berkuda: bekal penguat party |
@@ -154,12 +159,29 @@ Diuji dengan simulasi: party enam orang setingkat boss, perlengkapan toko Chapte
 | `battle_ch3_crown_sentinel` | Penjaga Mahkota, Lv 18 | 12/12, 8 ronde | 12/12 |
 | `battle_ch3_northwatch_warden` | Panglima Gerbang, Lv 19 | 12/12, 10 ronde | 0/12 |
 
+**Monster liar** (`mon_ch3_*`, hanya di Central). Pertarungan acak Chapter 3 tidak lagi memakai monster Chapter 1 dan 2.
+
+| Monster | Lv | Tempat | Kekhasan |
+|---|---|---|---|
+| Vellum Moth | 15 | Saluran air, dataran, reruntuhan | Menghabiskan MP Rune |
+| Sluice Lamprey | 15 | Saluran air Valenport | Menyedot HP |
+| Hollow Scarecrow | 15 | Dataran, dataran tinggi | Membalas serangan jarak dekat |
+| Gilded Locust | 15 | Dataran, jalan utara | Mencuri Potch, kabur di giliran kelima |
+| Slag Snail | 16 | Dataran tinggi | Masuk cangkang; lawan dengan sihir |
+| Prism Jelly | 16 | Dataran tinggi | Menyerap sihir; lawan dengan senjata |
+| Rime Weaver | 17 | Jalan utara | Menjerat satu giliran |
+| Lantern Wraith | 17 | Jalan utara, reruntuhan | Menyembuhkan teman |
+| Crownless Armor | 17 | Reruntuhan Aethel-Crown | Bangkit sekali |
+
+Diuji dengan Auto Battle, lima anggota setingkat, perlengkapan toko Chapter 1, dan senjata Lv 3 atau 5, sepuluh kali tiap susunan: selalu menang dalam 5-15 ronde dengan sisa HP 65-88%. Senjata Lv 1 belum diuji lagi setelah angkanya diturunkan. `battle_ch3_waterway` memberi Mega Medicine tambahan bila selesai dalam 7 ronde.
+
 **War Battle `war_ch3_northwatch`:** bertahan 8 giliran di depan rumah derek (petak `G`), yang hanya bisa dimasuki dari tiga petak di depannya. Giliran 3 pengintai datang dari kiri, giliran 5 Soul Cannon dilumpuhkan Bramwell, giliran 8 serangan terakhir. Pemain simulasi yang tidak selalu menjaga ketiga petak itu menang 18 dari 20, dan 20 dari 20 bila Dorian dan Kaelen ikut.
 
 ## 8. Yang belum dibuat
 
-1. Gambar sembilan karakter, NPC `npc_ch3_*`, dan tiga boss baru (`boss_ch3_furnace_overseer`, `boss_ch3_crown_sentinel`, `boss_ch3_northwatch_warden`). Sekarang mereka memakai sheet NPC atau musuh lain (`sprite_sheet`), dan potretnya placeholder.
-2. Fungsi ruangan kastil selain toko, pandai besi, tempat istirahat, bar, dan meja peta. Penghuni lainnya baru bisa diajak bicara.
-3. Rekrutan untuk Level 3 ke atas. Chapter 3 berakhir dengan paling banyak 22 Gema, jadi lantai tiga, lantai empat, ruang bawah tanah, dan sayap kanan baru dipakai mulai chapter berikutnya.
-4. Desa Perbatasan Utara yang sebenarnya. Di World Map lama, `north_border` langsung masuk ke Gerbang Northwatch.
-5. Chapter 4, beserta `continue` milik Chapter 3 di `chapters.json`.
+1. Battle sheet tiga boss baru (`boss_ch3_furnace_overseer`, `boss_ch3_crown_sentinel`, `boss_ch3_northwatch_warden`), yang sekarang memakai sheet musuh lain (`sprite_sheet`), dan gambar belakang `npc_ch3_solis_grocer`.
+2. Battle sheet sembilan monster liar (`docs/chapter3_monsters_prompts.md`), yang sekarang memakai gambar sementara, dan gambar khusus para bangsawan sidang, yang sekarang meminjam sheet NPC lain.
+3. Fungsi ruangan kastil selain toko, pandai besi, tempat istirahat, bar, dan meja peta. Penghuni lainnya baru bisa diajak bicara.
+4. Rekrutan untuk Level 3 ke atas. Chapter 3 berakhir dengan paling banyak 22 Gema, jadi lantai tiga, lantai empat, ruang bawah tanah, dan sayap kanan baru dipakai mulai chapter berikutnya.
+5. Desa Perbatasan Utara yang sebenarnya. Di World Map lama, `north_border` langsung masuk ke Gerbang Northwatch.
+6. Chapter 4, beserta `continue` milik Chapter 3 di `chapters.json`.

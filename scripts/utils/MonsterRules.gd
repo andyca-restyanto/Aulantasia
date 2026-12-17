@@ -63,6 +63,15 @@ static func get_skill(monster: Dictionary, skill_id: String) -> Dictionary:
 	return {}
 
 
+## Sifat bawaan monster dari `traits` (mis. `counter`, `magic_absorb`, `revive`), atau kosong bila
+## ia tidak memilikinya.
+static func get_trait(monster: Dictionary, trait_id: String) -> Dictionary:
+	if not monster.has("traits"):
+		return {}
+	var traits: Dictionary = DataManager.read_dict(monster, "traits")
+	return DataManager.read_dict(traits, trait_id) if traits.has(trait_id) else {}
+
+
 ## Spell level tertentu dari rune yang dibawa monster (`rune_ids`), atau kosong bila tidak ada.
 static func get_spell(monster: Dictionary, rune_id: String, spell_level: int) -> Dictionary:
 	if DataManager.read_array(monster, "rune_ids").has(rune_id):

@@ -77,6 +77,18 @@ var spell_power_factor: float = 1.0
 var turns_taken: int = 0
 ## Peluang menangkis serangan fisik (0-1), dari perlengkapan.
 var block_chance: float = 0.0
+## Pengali damage fisik selama masuk cangkang (skill `harden`); 1 = tidak bercangkang.
+var shell_multiplier: float = 1.0
+## Sihir yang mengenainya menjadi HP sebesar rasio ini; 0 = sihir melukainya seperti biasa.
+var magic_absorb_ratio: float = 0.0
+## Kehilangan giliran berikutnya karena terjerat.
+var is_bound: bool = false:
+	set(value):
+		if is_bound != value:
+			is_bound = value
+			_refresh_bound_look()
+## Musuh ini kabur dari arena: tidak hidup lagi, tetapi juga tidak memberi hadiah.
+var has_escaped: bool = false
 ## Jangkauan senjata: `S`, `M`, atau `L`.
 var weapon_range: String = ""
 
@@ -99,6 +111,8 @@ var _locked_spells: Array[Dictionary] = []
 var _idle_facing: CharacterSprite3D.Facing = CharacterSprite3D.Facing.DOWN
 ## Warna sprite di luar kedipan.
 var _base_tint: Color = Color.WHITE
+## HP saat bangkit dibanding HP penuhnya; 0 = tidak bisa bangkit (lagi).
+var _revive_ratio: float = 0.0
 var _tint_tween: Tween
 
 @onready var _sprite: BattleSprite3D = %Sprite
@@ -140,6 +154,12 @@ func setup_enemy(enemy_id: String, formation_slot: int, enemy_level: int) -> voi
 	spell_power_factor = MonsterRules.get_spell_power_factor(data)
 	if data.has("rune_ids"):
 		_rune_ids.assign(DataManager.read_array(data, "rune_ids"))
+	var absorb: Dictionary = MonsterRules.get_trait(data, "magic_absorb")
+	if not absorb.is_empty():
+		magic_absorb_ratio = DataManager.read_float(absorb, "ratio", 0.0)
+	var revival: Dictionary = MonsterRules.get_trait(data, "revive")
+	if not revival.is_empty():
+		_revive_ratio = DataManager.read_float(revival, "hp_ratio", 0.0)
 	current_hp = get_max_hp()
 
 
@@ -187,6 +207,43 @@ func spend_charge(spell: Dictionary) -> void:
 	EventBus.battle_unit_changed.emit(self)
 
 
+## Mengurangi satu charge dari level spell tertinggi yang masih punya sisa. `false` bila sudah habis.
+func lose_charge() -> bool:
+	for index: int in range(spell_charges.size() - 1, -1, -1):
+		if spell_charges[index] > 0:
+			spell_charges[index] -= 1
+			EventBus.battle_unit_changed.emit(self)
+			return true
+	return false
+
+
+func can_revive() -> bool:
+	return not is_alive() and not has_escaped and _revive_ratio > 0.0
+
+
+## Bangkit sekali dengan sebagian HP.
+func revive() -> void:
+	current_hp = maxi(1, roundi(get_max_hp() * _revive_ratio))
+	_revive_ratio = 0.0
+	_tint_tween = _restart_tween(_tint_tween)
+	_sprite.restore_lit_material()
+	_sprite.modulate = Color(_base_tint, 1.0)
+	show()
+	_tint_tween.tween_interval(HURT_SECONDS)
+	BattleEffect.spawn(
+		AURA_SCENE, get_parent(), global_position, BattleEffect.get_color("action_colors", "skill"))
+	EventBus.battle_unit_changed.emit(self)
+
+
+## Berlari keluar arena dan tidak kembali.
+func escape(threat: Vector3) -> void:
+	has_escaped = true
+	await play_flee(threat)
+	current_hp = 0
+	hide()
+	EventBus.battle_unit_changed.emit(self)
+
+
 ## Menerapkan hasil aksi beserta reaksinya: angka melayang, bergetar, atau memudar.
 ## `shows_amount` dimatikan saat angkanya sudah tampil lewat `flinch()`.
 func apply_result(result: DamageCalculator.HitResult, shows_amount: bool = true) -> void:
@@ -230,7 +287,13 @@ func play_windup(action: BattleAction, targets: Array[BattleUnit]) -> void:
 		BattleAction.Type.ATTACK:
 			await _play_attack(targets)
 		BattleAction.Type.SKILL:
-			await _play_skill(targets)
+			if action.get_target_type() in ["self", "single_ally"]:
+				_play_pose(&"cast")
+				BattleEffect.spawn(AURA_SCENE, get_parent(), global_position,
+					BattleEffect.get_color("action_colors", "skill"))
+				await _wait(CAST_SECONDS)
+			else:
+				await _play_skill(targets)
 		BattleAction.Type.RUNE:
 			await _play_cast(action, targets)
 		BattleAction.Type.ITEM:
@@ -542,10 +605,19 @@ func _play_defeat() -> void:
 	_tint_tween.tween_callback(hide)
 
 
+func _refresh_bound_look() -> void:
+	_stagger_label.text = DataManager.read_string(
+		DataManager.get_entry("battle_text", "labels"), "bound" if is_bound else "staggered", "")
+	_stagger_label.visible = is_bound
+	_base_tint = STAGGERED_TINT if is_bound else Color.WHITE
+	if is_alive():
+		_flash(_base_tint)
+
+
 func _refresh_defend_pose() -> void:
 	if not is_node_ready():
 		return
-	_shield.visible = is_defending
+	_shield.visible = is_defending or shell_multiplier < 1.0
 	_play_pose(&"brace" if is_defending else &"RESET")
 
 

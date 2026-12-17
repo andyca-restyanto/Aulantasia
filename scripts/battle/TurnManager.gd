@@ -43,6 +43,8 @@ var _request: BattleRequest
 ## Musuh kehilangan giliran sampai ronde ini selesai.
 var _enemy_stagger_rounds: int = 0
 var _has_fled: bool = false
+## Potch yang dibawa tiap musuh pencuri; kembali ke pemain saat musuhnya tumbang.
+var _stolen_potch: Dictionary[BattleUnit, int] = {}
 
 
 func start_battle(
@@ -72,7 +74,8 @@ func is_limit_reward_available() -> bool:
 
 
 func get_defeated_enemies() -> Array[BattleUnit]:
-	return _enemies.filter(func(enemy: BattleUnit) -> bool: return not enemy.is_alive())
+	return _enemies.filter(func(enemy: BattleUnit) -> bool:
+		return not enemy.is_alive() and not enemy.has_escaped)
 
 
 ## Jumlah `exp` atau `potch` semua musuh yang dikalahkan, ditambah bonus jumlah musuhnya.
@@ -167,7 +170,14 @@ func _run_battle() -> void:
 		if not _current_unit.is_alive():
 			continue
 
+		_current_unit.shell_multiplier = 1.0
 		_current_unit.is_defending = false
+		if _current_unit.is_bound:
+			_current_unit.is_bound = false
+			EventBus.battle_effect_triggered.emit(
+				"bound_skip", {"target": _current_unit.display_name})
+			await get_tree().create_timer(action_delay_seconds).timeout
+			continue
 		var action: BattleAction = null
 		if _current_unit.team == BattleUnit.Team.ENEMY:
 			EventBus.battle_turn_started.emit(_current_unit)
@@ -182,6 +192,8 @@ func _run_battle() -> void:
 					push_warning("TurnManager: perintah tidak valid, pilih ulang.")
 
 		await _perform_action(action)
+		_return_stolen_potch()
+		await _revive_fallen()
 		await get_tree().create_timer(action_delay_seconds).timeout
 	_finish_battle()
 
@@ -205,6 +217,9 @@ func _finish_battle() -> void:
 	_waiting_units.clear()
 	var is_victory: bool = not _has_fled and _has_living(_party)
 	# Kalah mengembalikan keadaan party seperti semula, sedangkan kabur membawa lukanya.
+	if not is_victory and not _has_fled:
+		for thief: BattleUnit in _stolen_potch:
+			GameState.add_potch(_stolen_potch[thief])
 	if is_victory or _has_fled:
 		for unit: BattleUnit in _party:
 			unit.save_to_game_state()
@@ -258,12 +273,26 @@ func _create_special_action(enemy: BattleUnit) -> BattleAction:
 		targets = _get_living(_get_opponents(enemy))
 	else:
 		data = MonsterRules.get_skill(monster, DataManager.read_string(entry, "skill_id", ""))
-		targets = get_attack_targets(enemy)
+		targets = _get_skill_targets(enemy, data)
 	if data.is_empty() or targets.is_empty():
 		return null
 	var action: BattleAction = BattleAction.create(type, enemy, data)
 	action.target = targets[rng.randi_range(0, targets.size() - 1)]
 	return action
+
+
+## Skill untuk diri sendiri, untuk teman yang lukanya paling parah, atau untuk lawan yang terjangkau.
+func _get_skill_targets(enemy: BattleUnit, skill: Dictionary) -> Array[BattleUnit]:
+	match DataManager.read_optional_string(skill, "target"):
+		"self":
+			return [enemy]
+		"single_ally":
+			var wounded: Array[BattleUnit] = get_living_allies(enemy).filter(
+				func(unit: BattleUnit) -> bool: return unit.current_hp < unit.get_max_hp())
+			wounded.sort_custom(func(a: BattleUnit, b: BattleUnit) -> bool:
+				return a.current_hp * b.get_max_hp() < b.current_hp * a.get_max_hp())
+			return wounded.slice(0, 1)
+	return get_attack_targets(enemy)
 
 
 ## Membayar biaya aksi, memainkan animasinya, dan menerapkan efeknya tepat saat aksinya kena.
@@ -273,6 +302,13 @@ func _perform_action(action: BattleAction) -> void:
 		return
 	if action.type == BattleAction.Type.UNITE:
 		await _perform_unite(action)
+		return
+	var skill_effect: String = (
+		DataManager.read_optional_string(action.data, "effect_type")
+		if action.type == BattleAction.Type.SKILL else "")
+	if skill_effect == "escape":
+		EventBus.battle_action_resolved.emit(action, [] as Array[DamageCalculator.HitResult])
+		await action.actor.escape(UniteCinematic.get_center(_get_living(_party)))
 		return
 	match action.type:
 		BattleAction.Type.RUNE:
@@ -294,8 +330,93 @@ func _perform_action(action: BattleAction) -> void:
 			target.apply_result(result)
 			results.append(result)
 	EventBus.battle_action_resolved.emit(action, results)
+	if skill_effect == "harden":
+		action.actor.shell_multiplier = DataManager.read_float(
+			action.data, "physical_damage_multiplier", 1.0)
+	if action.type == BattleAction.Type.SKILL and action.data.has("on_hit"):
+		for result: DamageCalculator.HitResult in results:
+			_apply_on_hit(
+				action.actor, result, DataManager.read_dict(action.data, "on_hit"))
 
 	await action.actor.play_recovery()
+	if action.type == BattleAction.Type.ATTACK:
+		for result: DamageCalculator.HitResult in results:
+			await _perform_counter(action.actor, result)
+
+
+## Akibat tambahan skill yang kena, menurut `on_hit`-nya di `monsters.json`.
+func _apply_on_hit(
+		actor: BattleUnit, result: DamageCalculator.HitResult, effect: Dictionary) -> void:
+	var target: BattleUnit = result.target
+	if result.is_miss or result.is_blocked:
+		return
+	if effect.has("chance") and rng.randf() >= DataManager.read_float(effect, "chance", 1.0):
+		return
+	var values: Dictionary = {"actor": actor.display_name, "target": target.display_name}
+	var type: String = DataManager.read_string(effect, "type", "")
+	match type:
+		"drain_hp":
+			actor.apply_result(DamageCalculator.create_heal(
+				actor, roundi(result.amount * DataManager.read_float(effect, "ratio", 0.0))))
+		"drain_charge":
+			if not target.is_alive() or not target.lose_charge():
+				return
+		"bind":
+			if not target.is_alive():
+				return
+			target.is_bound = true
+		"steal_potch":
+			var amount: int = mini(GameState.potch, DataManager.read_int(effect, "amount", 0))
+			if amount <= 0 or not GameState.spend_potch(amount):
+				return
+			_stolen_potch[actor] = _stolen_potch.get(actor, 0) + amount
+			values["amount"] = amount
+		_:
+			push_warning("TurnManager: on_hit '%s' tidak dikenal." % type)
+			return
+	EventBus.battle_effect_triggered.emit(type, values)
+
+
+## Sifat `counter`: membalas senjata jarak dekat (S) yang mengenainya, bila ia masih berdiri.
+func _perform_counter(attacker: BattleUnit, hit: DamageCalculator.HitResult) -> void:
+	var defender: BattleUnit = hit.target
+	if hit.is_miss or not defender.is_alive() or attacker.weapon_range != "S":
+		return
+	if defender.team != BattleUnit.Team.ENEMY:
+		return
+	var counter: Dictionary = MonsterRules.get_trait(
+		DataManager.get_enemy(defender.unit_id), "counter")
+	if counter.is_empty() or rng.randf() >= DataManager.read_float(counter, "chance", 0.0):
+		return
+	await get_tree().create_timer(action_delay_seconds).timeout
+	var action: BattleAction = BattleAction.create(BattleAction.Type.ATTACK, defender)
+	action.target = attacker
+	await defender.play_windup(action, [attacker])
+	var result: DamageCalculator.HitResult = DamageCalculator.calculate_attack(
+		defender, attacker, rng, DataManager.read_float(counter, "power_multiplier", 1.0))
+	attacker.apply_result(result)
+	EventBus.battle_action_resolved.emit(action, [result] as Array[DamageCalculator.HitResult])
+	EventBus.battle_effect_triggered.emit("counter", {"actor": defender.display_name})
+	await defender.play_recovery()
+
+
+## Musuh bersifat `revive` bangkit sekali setelah tumbang.
+func _revive_fallen() -> void:
+	for enemy: BattleUnit in _enemies:
+		if enemy.can_revive():
+			await get_tree().create_timer(action_delay_seconds).timeout
+			enemy.revive()
+			EventBus.battle_effect_triggered.emit("revive", {"target": enemy.display_name})
+
+
+func _return_stolen_potch() -> void:
+	for thief: BattleUnit in _stolen_potch.keys():
+		if thief.is_alive() or thief.has_escaped:
+			continue
+		GameState.add_potch(_stolen_potch[thief])
+		EventBus.battle_effect_triggered.emit(
+			"potch_returned", {"target": thief.display_name, "amount": _stolen_potch[thief]})
+		_stolen_potch.erase(thief)
 
 
 ## Berhasil: seluruh party berlari keluar dan pertarungan selesai. Gagal: giliran `actor` hangus.
@@ -319,6 +440,7 @@ func _perform_unite(action: BattleAction) -> void:
 	var members: Array[BattleUnit] = UniteSystem.get_members(action.data, _party)
 	for member: BattleUnit in members:
 		member.is_defending = false
+		member.is_bound = false
 		_waiting_units.erase(member)
 	var targets: Array[BattleUnit] = _get_affected_units(action)
 	var power_multiplier: float = DataManager.read_float(action.data, "power_multiplier", 1.0)
@@ -400,12 +522,18 @@ func _calculate_result(
 		action: BattleAction, target: BattleUnit) -> DamageCalculator.HitResult:
 	if action.type == BattleAction.Type.ATTACK:
 		return DamageCalculator.calculate_attack(action.actor, target, rng)
+	var effect_type: String = DataManager.read_string(action.data, "effect_type", "")
 	if action.type == BattleAction.Type.SKILL:
+		match effect_type:
+			"harden":
+				return null
+			"mend":
+				return DamageCalculator.create_heal(target, roundi(
+					target.get_max_hp() * DataManager.read_float(action.data, "hp_ratio", 0.0)))
 		return DamageCalculator.calculate_attack(
 			action.actor, target, rng,
 			DataManager.read_float(action.data, "power_multiplier", 1.0))
 
-	var effect_type: String = DataManager.read_string(action.data, "effect_type", "")
 	if action.type == BattleAction.Type.ITEM and effect_type == "heal":
 		return DamageCalculator.create_heal(target, DataManager.read_int(action.data, "amount", 0))
 	if action.type == BattleAction.Type.RUNE:

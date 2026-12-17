@@ -143,6 +143,11 @@ signal battle_unite_started(action: BattleAction)
 @warning_ignore("unused_signal")
 signal battle_flee_attempted(actor: BattleUnit, is_success: bool)
 
+## Dipancarkan saat kemampuan khusus monster bekerja. `message_key` = kunci di `messages` pada
+## `battle_text.json`, `values` = isi teksnya.
+@warning_ignore("unused_signal")
+signal battle_effect_triggered(message_key: String, values: Dictionary)
+
 ## Dipancarkan saat HP atau spell charge sebuah unit berubah.
 @warning_ignore("unused_signal")
 signal battle_unit_changed(unit: BattleUnit)

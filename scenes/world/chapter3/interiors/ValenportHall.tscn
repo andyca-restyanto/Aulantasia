@@ -17,6 +17,7 @@
 [ext_resource type="Material" path="res://assets/textures/mat_black_hull.tres" id="mat_black_hull"]
 [ext_resource type="Script" path="res://scripts/world/MapExit.gd" id="mapexit"]
 [ext_resource type="Script" path="res://scripts/world/DialogueFacing.gd" id="dialoguefacing"]
+[ext_resource type="PackedScene" path="res://scenes/world/NPC.tscn" id="npc"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_1"]
 material = ExtResource("mat_planks")
@@ -155,6 +156,10 @@ size = Vector3(1.1, 2, 0.14)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_37"]
 size = Vector3(1.4, 2, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_step"]
+material = ExtResource("mat_wood")
+size = Vector3(9.2, 0.44, 1.18)
 
 [node name="ValenportHall" instance=ExtResource("fieldbase")]
 map_id = "valenport_hall"
@@ -330,6 +335,10 @@ light_color = Color(1, 0.7843, 0.5412, 1)
 light_energy = 0.95
 omni_range = 6.5
 
+[node name="SeatStep" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.43, -3.25)
+mesh = SubResource("BoxMesh_step")
+
 [node name="Dais" type="MeshInstance3D" parent="Room"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.1, -2.9)
 mesh = SubResource("BoxMesh_33")
@@ -339,22 +348,22 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.5, -2.9)
 shape = SubResource("BoxShape3D_34")
 
 [node name="Chair" parent="Props" instance=ExtResource("chair")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -4, 0.2, -3.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -4, 0.65, -3.1)
 
 [node name="Chair2" parent="Props" instance=ExtResource("chair")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -2.4, 0.2, -3.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -2.4, 0.65, -3.1)
 
 [node name="Chair3" parent="Props" instance=ExtResource("chair")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -0.8, 0.2, -3.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -0.8, 0.65, -3.1)
 
 [node name="Chair4" parent="Props" instance=ExtResource("chair")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0.8, 0.2, -3.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0.8, 0.65, -3.1)
 
 [node name="Chair5" parent="Props" instance=ExtResource("chair")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 2.4, 0.2, -3.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 2.4, 0.65, -3.1)
 
 [node name="Chair6" parent="Props" instance=ExtResource("chair")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 4, 0.2, -3.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 4, 0.65, -3.1)
 
 [node name="Counter" parent="Props" instance=ExtResource("counter")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -3, 0.2, -2.2)
@@ -410,7 +419,19 @@ enter_node_id = "start"
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 4.2, 0, 0.6)
 npc_id = "char_ch3_cassian"
 dialogue_id = "ch3_ev04_council_hearing"
-enter_node_id = "start"
+enter_node_id = "side_door"
+exit_node_id = "raiden_out"
+enter_offset = Vector3(1.2, 0, -4.3)
+exit_offset = Vector3(1.2, 0, -4.3)
+move_speed = 2.2
+facing = 2
+
+[node name="CorvusStaying" parent="Actors" instance=ExtResource("npc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.35)
+npc_id = "npc_ch3_corvus"
+dialogue_ids = Array[String](["field_ch3_corvus_hall"])
+required_flag = "ch3_valenport_rejected"
+blocked_by_flag = "ch3_cassian_joined"
 
 [node name="ArchiveDoor" parent="Story" instance=ExtResource("doorportal3d")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5.4, 0, -4.2)

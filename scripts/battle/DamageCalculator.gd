@@ -82,7 +82,10 @@ static func calculate_magic_damage(
 	var power: float = (
 		_get_magic_stat(caster) * DataManager.read_float(rules, "attack_factor", 1.0)
 		* power_multiplier + spell_power) * caster.spell_power_factor
-	return _apply_damage(power, target, "mdf", rng, rules)
+	var result: HitResult = _apply_damage(power, target, "mdf", rng, rules)
+	if target.magic_absorb_ratio > 0.0:
+		return create_heal(target, roundi(result.amount * target.magic_absorb_ratio))
+	return result
 
 
 ## Penyembuhan: (MGC + sihir senjata) x `power_multiplier` spell-nya x `heal_factor`.
@@ -159,6 +162,9 @@ static func _apply_damage(
 	damage *= rng.randf_range(1.0 - variance, 1.0 + variance)
 	if target.is_defending:
 		damage *= DataManager.read_float(shared_rules, "defend_multiplier", 1.0)
+	# Cangkang hanya menahan serangan fisik, jadi sihir tetap masuk penuh.
+	if defense_stat == "def":
+		damage *= target.shell_multiplier
 
 	var result: HitResult = HitResult.new()
 	result.target = target

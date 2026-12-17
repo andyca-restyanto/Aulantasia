@@ -1,0 +1,613 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/HD2DWorldEnvironment.gd" id="hd2dworldenvironment"]
+[ext_resource type="Material" path="res://assets/textures/mat_cobble.tres" id="mat_cobble"]
+[ext_resource type="Material" path="res://assets/textures/mat_cave.tres" id="mat_cave"]
+[ext_resource type="Material" path="res://assets/textures/mat_water.tres" id="mat_water"]
+[ext_resource type="Material" path="res://assets/textures/mat_stone_brick.tres" id="mat_stone_brick"]
+[ext_resource type="Material" path="res://assets/textures/mat_cave_rock.tres" id="mat_cave_rock"]
+[ext_resource type="Material" path="res://assets/textures/mat_black_hull.tres" id="mat_black_hull"]
+[ext_resource type="Material" path="res://assets/textures/mat_iron.tres" id="mat_iron"]
+[ext_resource type="Material" path="res://assets/textures/mat_window_glow.tres" id="mat_window_glow"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/LightShaft.tscn" id="lightshaft"]
+[ext_resource type="Material" path="res://assets/textures/mat_wood.tres" id="mat_wood"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Torch.tscn" id="torch"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Barrel.tscn" id="barrel"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Crate.tscn" id="crate"]
+[ext_resource type="PackedScene" path="res://scenes/world/DoorPortal3D.tscn" id="doorportal3d"]
+[ext_resource type="Script" path="res://scripts/world/StoryTrigger.gd" id="storytrigger"]
+[ext_resource type="PackedScene" path="res://scenes/world/Inspectable.tscn" id="inspectable"]
+[ext_resource type="Script" path="res://scripts/world/MapExit.gd" id="mapexit"]
+[ext_resource type="Script" path="res://scripts/world/SlidingPropCutscene.gd" id="slidingpropcutscene"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/StepDust.tscn" id="stepdust"]
+[ext_resource type="Script" path="res://scripts/world/DialogueFacing.gd" id="dialoguefacing"]
+[ext_resource type="PackedScene" path="res://scenes/world/FieldBase.tscn" id="fieldbase"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_1"]
+material = ExtResource("mat_cobble")
+size = Vector3(20, 0.6, 3.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2"]
+material = ExtResource("mat_cobble")
+size = Vector3(3.6, 0.6, 3.9)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3"]
+material = ExtResource("mat_cobble")
+size = Vector3(4.8, 0.6, 5.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4"]
+material = ExtResource("mat_cave")
+size = Vector3(11.6, 0.2, 3.9)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_5"]
+material = ExtResource("mat_water")
+size = Vector2(11.6, 3.9)
+subdivide_width = 8
+subdivide_depth = 4
+
+[sub_resource type="BoxMesh" id="BoxMesh_6"]
+material = ExtResource("mat_stone_brick")
+size = Vector3(11.2, 0.14, 0.22)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7"]
+material = ExtResource("mat_stone_brick")
+size = Vector3(0.22, 0.18, 3.7)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8"]
+material = ExtResource("mat_stone_brick")
+size = Vector3(0.22, 0.18, 3.7)
+
+[sub_resource type="BoxMesh" id="BoxMesh_9"]
+material = ExtResource("mat_stone_brick")
+size = Vector3(16.7, 3, 0.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_10"]
+material = ExtResource("mat_stone_brick")
+size = Vector3(1.8, 3, 0.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_11"]
+material = ExtResource("mat_stone_brick")
+size = Vector3(1.72, 0.7, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_12"]
+material = ExtResource("mat_stone_brick")
+size = Vector3(0.2, 2.96, 7.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_13"]
+material = ExtResource("mat_stone_brick")
+size = Vector3(0.2, 2.96, 7.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_14"]
+material = ExtResource("mat_stone_brick")
+size = Vector3(20.4, 0.3, 0.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_15"]
+material = ExtResource("mat_cave_rock")
+size = Vector3(20.4, 0.2, 1.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_16"]
+material = ExtResource("mat_stone_brick")
+size = Vector3(0.5, 3.5, 0.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_17"]
+material = ExtResource("mat_stone_brick")
+size = Vector3(0.5, 3.5, 0.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_18"]
+material = ExtResource("mat_stone_brick")
+size = Vector3(0.5, 3.5, 0.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_19"]
+material = ExtResource("mat_black_hull")
+size = Vector3(1.1, 0.9, 0.06)
+
+[sub_resource type="BoxMesh" id="BoxMesh_20"]
+material = ExtResource("mat_iron")
+size = Vector3(1.3, 0.12, 0.16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_21"]
+material = ExtResource("mat_black_hull")
+size = Vector3(1.1, 0.9, 0.06)
+
+[sub_resource type="BoxMesh" id="BoxMesh_22"]
+material = ExtResource("mat_iron")
+size = Vector3(1.3, 0.12, 0.16)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_23"]
+size = Vector3(24, 1, 16)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_24"]
+size = Vector3(11.9, 3, 4.0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_25"]
+size = Vector3(16.6, 4, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_26"]
+size = Vector3(2.4, 4, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_27"]
+size = Vector3(3, 4, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_28"]
+size = Vector3(22, 4, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_29"]
+size = Vector3(1, 4, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_30"]
+size = Vector3(1, 4, 10)
+
+[sub_resource type="BoxMesh" id="BoxMesh_31"]
+material = ExtResource("mat_window_glow")
+size = Vector3(2.6, 1.5, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_32"]
+material = ExtResource("mat_stone_brick")
+size = Vector3(2.2, 1.2, 0.6)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_33"]
+material = ExtResource("mat_iron")
+top_radius = 0.05
+bottom_radius = 0.05
+height = 2.3
+radial_segments = 8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_34"]
+material = ExtResource("mat_iron")
+top_radius = 0.05
+bottom_radius = 0.05
+height = 2.3
+radial_segments = 8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_35"]
+material = ExtResource("mat_iron")
+top_radius = 0.05
+bottom_radius = 0.05
+height = 2.3
+radial_segments = 8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_36"]
+material = ExtResource("mat_iron")
+top_radius = 0.05
+bottom_radius = 0.05
+height = 2.3
+radial_segments = 8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_37"]
+material = ExtResource("mat_iron")
+top_radius = 0.05
+bottom_radius = 0.05
+height = 2.3
+radial_segments = 8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_38"]
+material = ExtResource("mat_iron")
+top_radius = 0.05
+bottom_radius = 0.05
+height = 2.3
+radial_segments = 8
+
+[sub_resource type="BoxMesh" id="BoxMesh_39"]
+material = ExtResource("mat_iron")
+size = Vector3(1.6, 0.12, 0.14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_40"]
+material = ExtResource("mat_iron")
+size = Vector3(1.6, 0.12, 0.14)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_41"]
+size = Vector3(1.7, 2.3, 0.3)
+
+[sub_resource type="TorusMesh" id="TorusMesh_42"]
+material = ExtResource("mat_iron")
+inner_radius = 0.3
+outer_radius = 0.4
+rings = 20
+ring_segments = 8
+
+[sub_resource type="BoxMesh" id="BoxMesh_43"]
+material = ExtResource("mat_iron")
+size = Vector3(0.68, 0.07, 0.06)
+
+[sub_resource type="BoxMesh" id="BoxMesh_44"]
+material = ExtResource("mat_iron")
+size = Vector3(0.68, 0.07, 0.06)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_45"]
+material = ExtResource("mat_wood")
+top_radius = 0.09
+bottom_radius = 0.09
+height = 0.34
+radial_segments = 10
+
+[sub_resource type="BoxMesh" id="BoxMesh_46"]
+material = ExtResource("mat_black_hull")
+size = Vector3(1.1, 2.0, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_47"]
+material = ExtResource("mat_wood")
+size = Vector3(0.2, 2.1, 0.26)
+
+[sub_resource type="BoxMesh" id="BoxMesh_48"]
+material = ExtResource("mat_wood")
+size = Vector3(0.2, 2.1, 0.26)
+
+[sub_resource type="BoxMesh" id="BoxMesh_49"]
+material = ExtResource("mat_wood")
+size = Vector3(1.7, 0.22, 0.32)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_50"]
+size = Vector3(1.2, 2, 3.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_51"]
+size = Vector3(1.5, 2, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_52"]
+size = Vector3(1.5, 2, 0.5)
+
+[node name="ValenportWaterway" instance=ExtResource("fieldbase")]
+map_id = "valenport_waterway"
+
+[node name="Player" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.4, 0, -2.2)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+script = ExtResource("hd2dworldenvironment")
+background_color = Color(0.012, 0.014, 0.024, 1)
+ambient_color = Color(0.46, 0.58, 0.76, 1)
+ambient_energy = 0.36
+fog_color = Color(0.36, 0.5, 0.6, 1)
+fog_density = 0.012
+glow_intensity = 0.8
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.9063, -0.3584, 0.224, 0, 0.5299, 0.848, -0.4226, -0.7686, 0.4803, 0, 8, 0)
+light_color = Color(0.6, 0.72, 0.95, 1)
+light_energy = 0.28
+shadow_enabled = true
+shadow_blur = 1.5
+directional_shadow_mode = 2
+directional_shadow_max_distance = 60.0
+
+[node name="Room" type="StaticBody3D" parent="."]
+
+[node name="Props" type="Node3D" parent="."]
+
+[node name="Actors" type="Node3D" parent="."]
+
+[node name="Story" type="Node3D" parent="."]
+
+[node name="FloorFront" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 1.75)
+mesh = SubResource("BoxMesh_1")
+
+[node name="FloorLeft" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.2, -0.3, -1.95)
+mesh = SubResource("BoxMesh_2")
+
+[node name="FloorRight" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.6, -0.3, -2.8)
+mesh = SubResource("BoxMesh_3")
+
+[node name="Bed" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, -0.7, -1.95)
+mesh = SubResource("BoxMesh_4")
+
+[node name="Water" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, -0.16, -1.95)
+mesh = SubResource("PlaneMesh_5")
+
+[node name="EdgeFront" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0.07, -0.02)
+mesh = SubResource("BoxMesh_6")
+
+[node name="EdgeLeft" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.45, 0.09, -1.95)
+mesh = SubResource("BoxMesh_7")
+
+[node name="EdgeRight" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.25, 0.09, -1.95)
+mesh = SubResource("BoxMesh_8")
+
+[node name="WallBack" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.75, 1.5, -4.02)
+mesh = SubResource("BoxMesh_9")
+
+[node name="WallBackR" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.2, 1.5, -4.02)
+mesh = SubResource("BoxMesh_10")
+
+[node name="GateLintel" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.45, 2.62, -4.02)
+mesh = SubResource("BoxMesh_11")
+
+[node name="WallL" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.1, 1.48, -0.2)
+mesh = SubResource("BoxMesh_12")
+
+[node name="WallR" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.1, 1.48, -0.2)
+mesh = SubResource("BoxMesh_13")
+
+[node name="Curb" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 3.62)
+mesh = SubResource("BoxMesh_14")
+
+[node name="FrontEarth" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.18, 4.54)
+mesh = SubResource("BoxMesh_15")
+
+[node name="Pier0" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 1.28, -3.74)
+mesh = SubResource("BoxMesh_16")
+
+[node name="Pier1" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 1.28, -3.74)
+mesh = SubResource("BoxMesh_17")
+
+[node name="Pier2" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1.28, -3.74)
+mesh = SubResource("BoxMesh_18")
+
+[node name="Drain0" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 0.35, -3.86)
+mesh = SubResource("BoxMesh_19")
+
+[node name="DrainSill0" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 0.86, -3.8)
+mesh = SubResource("BoxMesh_20")
+
+[node name="Drain1" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 0.35, -3.86)
+mesh = SubResource("BoxMesh_21")
+
+[node name="DrainSill1" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 0.86, -3.8)
+mesh = SubResource("BoxMesh_22")
+
+[node name="FloorShape" type="CollisionShape3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -1)
+shape = SubResource("BoxShape3D_23")
+
+[node name="WaterShape" type="CollisionShape3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 1.5, -1.95)
+shape = SubResource("BoxShape3D_24")
+
+[node name="BackShape" type="CollisionShape3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.75, 2, -4.4)
+shape = SubResource("BoxShape3D_25")
+
+[node name="BackShapeR" type="CollisionShape3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 2, -4.4)
+shape = SubResource("BoxShape3D_26")
+
+[node name="OutShape" type="CollisionShape3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.45, 2, -6)
+shape = SubResource("BoxShape3D_27")
+
+[node name="FrontShape" type="CollisionShape3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 4.02)
+shape = SubResource("BoxShape3D_28")
+
+[node name="LeftShape" type="CollisionShape3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.5, 2, 0)
+shape = SubResource("BoxShape3D_29")
+
+[node name="RightShape" type="CollisionShape3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 2, 0)
+shape = SubResource("BoxShape3D_30")
+
+[node name="Daylight" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.45, 0.72, -5.75)
+mesh = SubResource("BoxMesh_31")
+
+[node name="GateHouse" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.45, 3.57, -4.02)
+mesh = SubResource("BoxMesh_32")
+
+[node name="DayShaft" parent="Room" instance=ExtResource("lightshaft")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.45, 0, -3.1)
+
+[node name="DayLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.45, 1.9, -3.1)
+light_color = Color(1, 0.8, 0.56, 1)
+light_energy = 2.0
+omni_range = 5.2
+light_specular = 0.1
+shadow_enabled = true
+
+[node name="Gate" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.45, 0, -4.02)
+
+[node name="Bar0" type="MeshInstance3D" parent="Props/Gate"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 1.15, 0)
+mesh = SubResource("CylinderMesh_33")
+
+[node name="Bar1" type="MeshInstance3D" parent="Props/Gate"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42, 1.15, 0)
+mesh = SubResource("CylinderMesh_34")
+
+[node name="Bar2" type="MeshInstance3D" parent="Props/Gate"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14, 1.15, 0)
+mesh = SubResource("CylinderMesh_35")
+
+[node name="Bar3" type="MeshInstance3D" parent="Props/Gate"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14, 1.15, 0)
+mesh = SubResource("CylinderMesh_36")
+
+[node name="Bar4" type="MeshInstance3D" parent="Props/Gate"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42, 1.15, 0)
+mesh = SubResource("CylinderMesh_37")
+
+[node name="Bar5" type="MeshInstance3D" parent="Props/Gate"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 1.15, 0)
+mesh = SubResource("CylinderMesh_38")
+
+[node name="Cross0" type="MeshInstance3D" parent="Props/Gate"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("BoxMesh_39")
+
+[node name="Cross1" type="MeshInstance3D" parent="Props/Gate"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+mesh = SubResource("BoxMesh_40")
+
+[node name="Shape" type="CollisionShape3D" parent="Props/Gate"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
+shape = SubResource("BoxShape3D_41")
+
+[node name="Wheel" type="Node3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.05, 1.15, -3.62)
+
+[node name="Rim" type="MeshInstance3D" parent="Props/Wheel"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
+mesh = SubResource("TorusMesh_42")
+
+[node name="Spoke0" type="MeshInstance3D" parent="Props/Wheel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("BoxMesh_43")
+
+[node name="Spoke1" type="MeshInstance3D" parent="Props/Wheel"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0.035)
+mesh = SubResource("BoxMesh_44")
+
+[node name="Axle" type="MeshInstance3D" parent="Props/Wheel"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, -0.1)
+mesh = SubResource("CylinderMesh_45")
+
+[node name="Torch0" parent="Props" instance=ExtResource("torch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.4, 0, 1)
+
+[node name="Torch1" parent="Props" instance=ExtResource("torch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0, 2.9)
+
+[node name="Barrel" parent="Props" instance=ExtResource("barrel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.4, 0, 2.8)
+
+[node name="Crate" parent="Props" instance=ExtResource("crate")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.3, 0, 1.9)
+
+[node name="Crate2" parent="Props" instance=ExtResource("crate")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.3, 0, 0.7)
+
+[node name="FillLeft" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 2.6, 1.4)
+light_color = Color(0.62, 0.78, 1, 1)
+light_energy = 0.6
+omni_range = 6.5
+light_specular = 0.1
+
+[node name="FillMid" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 2.6, 1.4)
+light_color = Color(0.62, 0.78, 1, 1)
+light_energy = 0.6
+omni_range = 6.5
+light_specular = 0.1
+
+[node name="WaterGlow" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0.6, -2)
+light_color = Color(0.4, 0.8, 0.9, 1)
+light_energy = 0.7
+omni_range = 4.5
+light_specular = 0.1
+
+[node name="PassageDoorDark" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.4, 1, -3.8)
+mesh = SubResource("BoxMesh_46")
+
+[node name="PassageDoorJambL" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.05, 1.05, -3.72)
+mesh = SubResource("BoxMesh_47")
+
+[node name="PassageDoorJambR" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.75, 1.05, -3.72)
+mesh = SubResource("BoxMesh_48")
+
+[node name="PassageDoorLintel" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.4, 2.2, -3.69)
+mesh = SubResource("BoxMesh_49")
+
+[node name="PassageDoor" parent="Story" instance=ExtResource("doorportal3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.4, 0, -3.45)
+target_scene_path = "res://scenes/world/chapter3/interiors/ValenportPassage.tscn"
+spawn_id = "from_waterway"
+prompt_key = "tunnel_back"
+
+[node name="WaterTrigger" type="Area3D" parent="Story"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 1.75)
+collision_layer = 0
+monitorable = false
+script = ExtResource("storytrigger")
+dialogue_id = "ch3_ev05e_waterway"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/WaterTrigger"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_50")
+
+[node name="WheelSpot" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.05, 0, -3.15)
+dialogue_id = "ch3_ev05g_sluice_gate"
+required_flag = "ch3_waterway_cleared"
+blocked_by_flag = "ch3_waterway_open"
+
+[node name="OutTrigger" type="Area3D" parent="Story"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.45, 0, -4.75)
+collision_layer = 0
+monitorable = false
+script = ExtResource("storytrigger")
+dialogue_id = "ch3_ev05h_out_of_valenport"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/OutTrigger"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_51")
+
+[node name="WorldExit" type="Area3D" parent="Story"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.45, 0, -5.15)
+collision_layer = 0
+monitorable = false
+script = ExtResource("mapexit")
+target_scene_path = "res://scenes/world/chapter3/CentralMap.tscn"
+spawn_id = "from_waterway"
+required_flag = "ch3_valenport_escaped"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/WorldExit"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_52")
+
+[node name="SluiceLift" type="Node3D" parent="Story" node_paths=PackedStringArray("prop", "camera_rig")]
+script = ExtResource("slidingpropcutscene")
+prop = NodePath("../../Props/Gate")
+slide_offset = Vector3(0, 1.75, 0)
+slide_seconds = 1.8
+moved_flag = "ch3_waterway_open"
+sound_id = "sfx_impact"
+camera_rig = NodePath("../../CameraRig")
+dust_scene = ExtResource("stepdust")
+cutscene_id = "sluice_gate_lift"
+
+[node name="ActorFill0" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 2.6, 3.4)
+light_color = Color(1, 0.9, 0.78, 1)
+light_energy = 1.0
+light_specular = 0.0
+light_cull_mask = 2
+omni_range = 6.5
+
+[node name="ActorFill1" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 2.6, 3.4)
+light_color = Color(1, 0.9, 0.78, 1)
+light_energy = 1.0
+light_specular = 0.0
+light_cull_mask = 2
+omni_range = 6.5
+
+[node name="ActorFill2" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 2.6, 3.4)
+light_color = Color(1, 0.9, 0.78, 1)
+light_energy = 1.0
+light_specular = 0.0
+light_cull_mask = 2
+omni_range = 6.5
+
+[node name="DialogueFacing" type="Node" parent="Story" node_paths=PackedStringArray("player")]
+script = ExtResource("dialoguefacing")
+player = NodePath("../../Player")

@@ -1,6 +1,6 @@
 # Prompt potret dialog karakter Chapter 3
 
-Potret ini tampil di sudut kotak dialog. Sembilan karakter baru belum punya satu pun, jadi sekarang game menampilkan kotak warna polos untuk mereka. Tiap karakter punya lima emosi: 9 x 5 = 45 gambar.
+Potret ini tampil di sudut kotak dialog. Ke-45 gambar sembilan karakter baru (9 x 5 emosi) sudah ada di `assets/portraits/ch3/`; prompt ini dipakai bila ada yang perlu dibuat ulang.
 
 Tokoh lain tidak perlu dibuat. Potret Raiden, Lyra, Mira, Yumi, Bramwell, Talia, Thalion, dan Elara sudah lengkap, sedangkan NPC biasa tampil tanpa potret.
 
@@ -16,7 +16,7 @@ Jangan menyimpannya sebagai `.jpeg`: potretnya tampil di editor, tetapi berkas `
 Contoh lewat OpenRouter, dengan prompt disimpan di `prompt.txt`:
 
 ```powershell
-python tools/openrouter_nanobanana3.py --prompt-file prompt.txt --ref-image assets/sprites/ch3/char_ch3_cassian_overworld_sheet.jpeg --ref-image assets/portraits/hero_01_neutral.jpg --output assets/portraits/char_ch3_cassian_neutral.jpg --aspect-ratio 1:1
+python tools/openrouter_nanobanana3.py --prompt-file prompt.txt --ref-image assets/sprites/ch3/char_ch3_cassian_overworld_sheet.jpeg --ref-image assets/portraits/hero_01_neutral.jpg --output assets/portraits/ch3/char_ch3_cassian_neutral.jpg --aspect-ratio 1:1
 ```
 
 ## Urutan pengerjaan
@@ -43,7 +43,7 @@ Ahli strategi; tenang, sarkas tipis.
 
 **Lampirkan:** (1) `assets/sprites/ch3/char_ch3_cassian_overworld_sheet.jpeg` untuk ciri tokoh, (2) `assets/portraits/hero_01_neutral.jpg` untuk gaya lukisan.
 
-**Simpan ke:** `assets/portraits/char_ch3_cassian_neutral.jpg`
+**Simpan ke:** `assets/portraits/ch3/char_ch3_cassian_neutral.jpg`
 
 ```text
 STYLE: dialogue portrait for a game in 16-bit and 32-bit HD-2D JRPG pixel art style like Suikoden II Remaster; the portrait itself is a hand-painted 1990s JRPG bust illustration with crisp cel-shaded lineart, painterly watercolor shading, natural proportions and natural clearly drawn eyes of equal size.
@@ -57,9 +57,9 @@ BACKGROUND: clean flat solid light gray #DFE1E5. No text, no frame, no weapon, n
 
 ### `angry`
 
-**Lampirkan:** `assets/portraits/char_ch3_cassian_neutral.jpg`
+**Lampirkan:** `assets/portraits/ch3/char_ch3_cassian_neutral.jpg`
 
-**Simpan ke:** `assets/portraits/char_ch3_cassian_angry.jpg`
+**Simpan ke:** `assets/portraits/ch3/char_ch3_cassian_angry.jpg`
 
 ```text
 STYLE: dialogue portrait for a game in 16-bit and 32-bit HD-2D JRPG pixel art style like Suikoden II Remaster; the portrait itself is a hand-painted 1990s JRPG bust illustration with crisp cel-shaded lineart, painterly watercolor shading, natural proportions and natural clearly drawn eyes of equal size.
@@ -72,9 +72,9 @@ BACKGROUND: clean flat solid light gray #DFE1E5. No text, no frame, no weapon, n
 
 ### `sad`
 
-**Lampirkan:** `assets/portraits/char_ch3_cassian_neutral.jpg`
+**Lampirkan:** `assets/portraits/ch3/char_ch3_cassian_neutral.jpg`
 
-**Simpan ke:** `assets/portraits/char_ch3_cassian_sad.jpg`
+**Simpan ke:** `assets/portraits/ch3/char_ch3_cassian_sad.jpg`
 
 ```text
 STYLE: dialogue portrait for a game in 16-bit and 32-bit HD-2D JRPG pixel art style like Suikoden II Remaster; the portrait itself is a hand-painted 1990s JRPG bust illustration with crisp cel-shaded lineart, painterly watercolor shading, natural proportions and natural clearly drawn eyes of equal size.
@@ -87,9 +87,9 @@ BACKGROUND: clean flat solid light gray #DFE1E5. No text, no frame, no weapon, n
 
 ### `surprised`
 
-**Lampirkan:** `assets/portraits/char_ch3_cassian_neutral.jpg`
+**Lampirkan:** `assets/portraits/ch3/char_ch3_cassian_neutral.jpg`
 
-**Simpan ke:** `assets/portraits/char_ch3_cassian_surprised.jpg`
+**Simpan ke:** `assets/portraits/ch3/char_ch3_cassian_surprised.jpg`
 
 ```text
 STYLE: dialogue portrait for a game in 16-bit and 32-bit HD-2D JRPG pixel art style like Suikoden II Remaster; the portrait itself is a hand-painted 1990s JRPG bust illustration with crisp cel-shaded lineart, painterly watercolor shading, natural proportions and natural clearly drawn eyes of equal size.
@@ -102,9 +102,9 @@ BACKGROUND: clean flat solid light gray #DFE1E5. No text, no frame, no weapon, n
 
 ### `happy`
 
-**Lampirkan:** `assets/portraits/char_ch3_cassian_neutral.jpg`
+**Lampirkan:** `assets/portraits/ch3/char_ch3_cassian_neutral.jpg`
 
-**Simpan ke:** `assets/portraits/char_ch3_cassian_happy.jpg`
+**Simpan ke:** `assets/portraits/ch3/char_ch3_cassian_happy.jpg`
 
 ```text
 STYLE: dialogue portrait for a game in 16-bit and 32-bit HD-2D JRPG pixel art style like Suikoden II Remaster; the portrait itself is a hand-painted 1990s JRPG bust illustration with crisp cel-shaded lineart, painterly watercolor shading, natural proportions and natural clearly drawn eyes of equal size.
@@ -123,7 +123,7 @@ Pandai besi; pernah membuat senjata untuk Zepharion.
 
 **Lampirkan:** (1) `assets/sprites/ch3/char_ch3_stonehand_overworld_sheet.jpeg` untuk ciri tokoh, (2) `assets/portraits/hero_01_neutral.jpg` untuk gaya lukisan.
 
-**Simpan ke:** `assets/portraits/char_ch3_stonehand_neutral.jpg`
+**Simpan ke:** `assets/portraits/ch3/char_ch3_stonehand_neutral.jpg`
 
 ```text
 STYLE: dialogue portrait for a game in 16-bit and 32-bit HD-2D JRPG pixel art style like Suikoden II Remaster; the portrait itself is a hand-painted 1990s JRPG bust illustration with crisp cel-shaded lineart, painterly watercolor shading, natural proportions and natural clearly drawn eyes of equal size.
@@ -137,9 +137,9 @@ BACKGROUND: clean flat solid light gray #DFE1E5. No text, no frame, no weapon, n
 
 ### `angry`
 
-**Lampirkan:** `assets/portraits/char_ch3_stonehand_neutral.jpg`
+**Lampirkan:** `assets/portraits/ch3/char_ch3_stonehand_neutral.jpg`
 
-**Simpan ke:** `assets/portraits/char_ch3_stonehand_angry.jpg`
+**Simpan ke:** `assets/portraits/ch3/char_ch3_stonehand_angry.jpg`
 
 ```text
 STYLE: dialogue portrait for a game in 16-bit and 32-bit HD-2D JRPG pixel art style like Suikoden II Remaster; the portrait itself is a hand-painted 1990s JRPG bust illustration with crisp cel-shaded lineart, painterly watercolor shading, natural proportions and natural clearly drawn eyes of equal size.
@@ -152,9 +152,9 @@ BACKGROUND: clean flat solid light gray #DFE1E5. No text, no frame, no weapon, n
 
 ### `sad`
 
-**Lampirkan:** `assets/portraits/char_ch3_stonehand_neutral.jpg`
+**Lampirkan:** `assets/portraits/ch3/char_ch3_stonehand_neutral.jpg`
 
-**Simpan ke:** `assets/portraits/char_ch3_stonehand_sad.jpg`
+**Simpan ke:** `assets/portraits/ch3/char_ch3_stonehand_sad.jpg`
 
 ```text
 STYLE: dialogue portrait for a game in 16-bit and 32-bit HD-2D JRPG pixel art style like Suikoden II Remaster; the portrait itself is a hand-painted 1990s JRPG bust illustration with crisp cel-shaded lineart, painterly watercolor shading, natural proportions and natural clearly drawn eyes of equal size.
@@ -167,9 +167,9 @@ BACKGROUND: clean flat solid light gray #DFE1E5. No text, no frame, no weapon, n
 
 ### `surprised`
 
-**Lampirkan:** `assets/portraits/char_ch3_stonehand_neutral.jpg`
+**Lampirkan:** `assets/portraits/ch3/char_ch3_stonehand_neutral.jpg`
 
-**Simpan ke:** `assets/portraits/char_ch3_stonehand_surprised.jpg`
+**Simpan ke:** `assets/portraits/ch3/char_ch3_stonehand_surprised.jpg`
 
 ```text
 STYLE: dialogue portrait for a game in 16-bit and 32-bit HD-2D JRPG pixel art style like Suikoden II Remaster; the portrait itself is a hand-painted 1990s JRPG bust illustration with crisp cel-shaded lineart, painterly watercolor shading, natural proportions and natural clearly drawn eyes of equal size.
@@ -182,9 +182,9 @@ BACKGROUND: clean flat solid light gray #DFE1E5. No text, no frame, no weapon, n
 
 ### `happy`
 
-**Lampirkan:** `assets/portraits/char_ch3_stonehand_neutral.jpg`
+**Lampirkan:** `assets/portraits/ch3/char_ch3_stonehand_neutral.jpg`
 
-**Simpan ke:** `assets/portraits/char_ch3_stonehand_happy.jpg`
+**Simpan ke:** `assets/portraits/ch3/char_ch3_stonehand_happy.jpg`
 
 ```text
 STYLE: dialogue portrait for a game in 16-bit and 32-bit HD-2D JRPG pixel art style like Suikoden II Remaster; the portrait itself is a hand-painted 1990s JRPG bust illustration with crisp cel-shaded lineart, painterly watercolor shading, natural proportions and natural clearly drawn eyes of equal size.
@@ -203,7 +203,7 @@ Pemanah bayangan; waspada, sedikit bicara.
 
 **Lampirkan:** (1) `assets/sprites/ch3/char_ch3_kaelen_overworld_sheet.jpeg` untuk ciri tokoh, (2) `assets/portraits/hero_01_neutral.jpg` untuk gaya lukisan.
 
-**Simpan ke:** `assets/portraits/char_ch3_kaelen_neutral.jpg`
+**Simpan ke:** `assets/portraits/ch3/char_ch3_kaelen_neutral.jpg`
 
 ```text
 STYLE: dialogue portrait for a game in 16-bit and 32-bit HD-2D JRPG pixel art style like Suikoden II Remaster; the portrait itself is a hand-painted 1990s JRPG bust illustration with crisp cel-shaded lineart, painterly watercolor shading, natural proportions and natural clearly drawn eyes of equal size.
@@ -217,9 +217,9 @@ BACKGROUND: clean flat solid light gray #DFE1E5. No text, no frame, no weapon, n
 
 ### `angry`
 
-**Lampirkan:** `assets/portraits/char_ch3_kaelen_neutral.jpg`
+**Lampirkan:** `assets/portraits/ch3/char_ch3_kaelen_neutral.jpg`
 
-**Simpan ke:** `assets/portraits/char_ch3_kaelen_angry.jpg`
+**Simpan ke:** `assets/portraits/ch3/char_ch3_kaelen_angry.jpg`
 
 ```text
 STYLE: dialogue portrait for a game in 16-bit and 32-bit HD-2D JRPG pixel art style like Suikoden II Remaster; the portrait itself is a hand-painted 1990s JRPG bust illustration with crisp cel-shaded lineart, painterly watercolor shading, natural proportions and natural clearly drawn eyes of equal size.
@@ -232,9 +232,9 @@ BACKGROUND: clean flat solid light gray #DFE1E5. No text, no frame, no weapon, n
 
 ### `sad`
 
-**Lampirkan:** `assets/portraits/char_ch3_kaelen_neutral.jpg`
+**Lampirkan:** `assets/portraits/ch3/char_ch3_kaelen_neutral.jpg`
 
-**Simpan ke:** `assets/portraits/char_ch3_kaelen_sad.jpg`
+**Simpan ke:** `assets/portraits/ch3/char_ch3_kaelen_sad.jpg`
 
 ```text
 STYLE: dialogue portrait for a game in 16-bit and 32-bit HD-2D JRPG pixel art style like Suikoden II Remaster; the portrait itself is a hand-painted 1990s JRPG bust illustration with crisp cel-shaded lineart, painterly watercolor shading, natural proportions and natural clearly drawn eyes of equal size.
@@ -247,9 +247,9 @@ BACKGROUND: clean flat solid light gray #DFE1E5. No text, no frame, no weapon, n
 
 ### `surprised`
 
-**Lampirkan:** `assets/portraits/char_ch3_kaelen_neutral.jpg`
+**Lampirkan:** `assets/portraits/ch3/char_ch3_kaelen_neutral.jpg`
 
-**Simpan ke:** `assets/portraits/char_ch3_kaelen_surprised.jpg`
+**Simpan ke:** `assets/portraits/ch3/char_ch3_kaelen_surprised.jpg`
 
 ```text
 STYLE: dialogue portrait for a game in 16-bit and 32-bit HD-2D JRPG pixel art style like Suikoden II Remaster; the portrait itself is a hand-painted 1990s JRPG bust illustration with crisp cel-shaded lineart, painterly watercolor shading, natural proportions and natural clearly drawn eyes of equal size.
@@ -262,9 +262,9 @@ BACKGROUND: clean flat solid light gray #DFE1E5. No text, no frame, no weapon, n
 
 ### `happy`
 
-**Lampirkan:** `assets/portraits/char_ch3_kaelen_neutral.jpg`
+**Lampirkan:** `assets/portraits/ch3/char_ch3_kaelen_neutral.jpg`
 
-**Simpan ke:** `assets/portraits/char_ch3_kaelen_happy.jpg`
+**Simpan ke:** `assets/portraits/ch3/char_ch3_kaelen_happy.jpg`
 
 ```text
 STYLE: dialogue portrait for a game in 16-bit and 32-bit HD-2D JRPG pixel art style like Suikoden II Remaster; the portrait itself is a hand-painted 1990s JRPG bust illustration with crisp cel-shaded lineart, painterly watercolor shading, natural proportions and natural clearly drawn eyes of equal size.
@@ -283,7 +283,7 @@ Bangsawan bankir; cerdik, selalu tahu lebih banyak.
 
 **Lampirkan:** (1) `assets/sprites/ch3/char_ch3_evelyn_overworld_sheet.jpeg` untuk ciri tokoh, (2) `assets/portraits/hero_01_neutral.jpg` untuk gaya lukisan.
 
-**Simpan ke:** `assets/portraits/char_ch3_evelyn_neutral.jpg`
+**Simpan ke:** `assets/portraits/ch3/char_ch3_evelyn_neutral.jpg`
 
 ```text
 STYLE: dialogue portrait for a game in 16-bit and 32-bit HD-2D JRPG pixel art style like Suikoden II Remaster; the portrait itself is a hand-painted 1990s JRPG bust illustration with crisp cel-shaded lineart, painterly watercolor shading, natural proportions and natural clearly drawn eyes of equal size.
@@ -297,9 +297,9 @@ BACKGROUND: clean flat solid light gray #DFE1E5. No text, no frame, no weapon, n
 
 ### `angry`
 
-**Lampirkan:** `assets/portraits/char_ch3_evelyn_neutral.jpg`
+**Lampirkan:** `assets/portraits/ch3/char_ch3_evelyn_neutral.jpg`
 
-**Simpan ke:** `assets/portraits/char_ch3_evelyn_angry.jpg`
+**Simpan ke:** `assets/portraits/ch3/char_ch3_evelyn_angry.jpg`
 
 ```text
 STYLE: dialogue portrait for a game in 16-bit and 32-bit HD-2D JRPG pixel art style like Suikoden II Remaster; the portrait itself is a hand-painted 1990s JRPG bust illustration with crisp cel-shaded lineart, painterly watercolor shading, natural proportions and natural clearly drawn eyes of equal size.
@@ -312,9 +312,9 @@ BACKGROUND: clean flat solid light gray #DFE1E5. No text, no frame, no weapon, n
 
 ### `sad`
 
-**Lampirkan:** `assets/portraits/char_ch3_evelyn_neutral.jpg`
+**Lampirkan:** `assets/portraits/ch3/char_ch3_evelyn_neutral.jpg`
 
-**Simpan ke:** `assets/portraits/char_ch3_evelyn_sad.jpg`
+**Simpan ke:** `assets/portraits/ch3/char_ch3_evelyn_sad.jpg`
 
 ```text
 STYLE: dialogue portrait for a game in 16-bit and 32-bit HD-2D JRPG pixel art style like Suikoden II Remaster; the portrait itself is a hand-painted 1990s JRPG bust illustration with crisp cel-shaded lineart, painterly watercolor shading, natural proportions and natural clearly drawn eyes of equal size.
@@ -327,9 +327,9 @@ BACKGROUND: clean flat solid light gray #DFE1E5. No text, no frame, no weapon, n
 
 ### `surprised`
 
-**Lampirkan:** `assets/portraits/char_ch3_evelyn_neutral.jpg`
+**Lampirkan:** `assets/portraits/ch3/char_ch3_evelyn_neutral.jpg`
 
-**Simpan ke:** `assets/portraits/char_ch3_evelyn_surprised.jpg`
+**Simpan ke:** `assets/portraits/ch3/char_ch3_evelyn_surprised.jpg`
 
 ```text
 STYLE: dialogue portrait for a game in 16-bit and 32-bit HD-2D JRPG pixel art style like Suikoden II Remaster; the portrait itself is a hand-painted 1990s JRPG bust illustration with crisp cel-shaded lineart, painterly watercolor shading, natural proportions and natural clearly drawn eyes of equal size.
@@ -342,9 +342,9 @@ BACKGROUND: clean flat solid light gray #DFE1E5. No text, no frame, no weapon, n
 
 ### `happy`
 
-**Lampirkan:** `assets/portraits/char_ch3_evelyn_neutral.jpg`
+**Lampirkan:** `assets/portraits/ch3/char_ch3_evelyn_neutral.jpg`
 
-**Simpan ke:** `assets/portraits/char_ch3_evelyn_happy.jpg`
+**Simpan ke:** `assets/portraits/ch3/char_ch3_evelyn_happy.jpg`
 
 ```text
 STYLE: dialogue portrait for a game in 16-bit and 32-bit HD-2D JRPG pixel art style like Suikoden II Remaster; the portrait itself is a hand-painted 1990s JRPG bust illustration with crisp cel-shaded lineart, painterly watercolor shading, natural proportions and natural clearly drawn eyes of equal size.
@@ -363,7 +363,7 @@ Penyihir agung; dingin, haus pengetahuan.
 
 **Lampirkan:** (1) `assets/sprites/ch3/char_ch3_vespera_overworld_sheet.jpeg` untuk ciri tokoh, (2) `assets/portraits/hero_01_neutral.jpg` untuk gaya lukisan.
 
-**Simpan ke:** `assets/portraits/char_ch3_vespera_neutral.jpg`
+**Simpan ke:** `assets/portraits/ch3/char_ch3_vespera_neutral.jpg`
 
 ```text
 STYLE: dialogue portrait for a game in 16-bit and 32-bit HD-2D JRPG pixel art style like Suikoden II Remaster; the portrait itself is a hand-painted 1990s JRPG bust illustration with crisp cel-shaded lineart, painterly watercolor shading, natural proportions and natural clearly drawn eyes of equal size.
@@ -377,9 +377,9 @@ BACKGROUND: clean flat solid light gray #DFE1E5. No text, no frame, no weapon, n
 
 ### `angry`
 
-**Lampirkan:** `assets/portraits/char_ch3_vespera_neutral.jpg`
+**Lampirkan:** `assets/portraits/ch3/char_ch3_vespera_neutral.jpg`
 
-**Simpan ke:** `assets/portraits/char_ch3_vespera_angry.jpg`
+**Simpan ke:** `assets/portraits/ch3/char_ch3_vespera_angry.jpg`
 
 ```text
 STYLE: dialogue portrait for a game in 16-bit and 32-bit HD-2D JRPG pixel art style like Suikoden II Remaster; the portrait itself is a hand-painted 1990s JRPG bust illustration with crisp cel-shaded lineart, painterly watercolor shading, natural proportions and natural clearly drawn eyes of equal size.
@@ -392,9 +392,9 @@ BACKGROUND: clean flat solid light gray #DFE1E5. No text, no frame, no weapon, n
 
 ### `sad`
 
-**Lampirkan:** `assets/portraits/char_ch3_vespera_neutral.jpg`
+**Lampirkan:** `assets/portraits/ch3/char_ch3_vespera_neutral.jpg`
 
-**Simpan ke:** `assets/portraits/char_ch3_vespera_sad.jpg`
+**Simpan ke:** `assets/portraits/ch3/char_ch3_vespera_sad.jpg`
 
 ```text
 STYLE: dialogue portrait for a game in 16-bit and 32-bit HD-2D JRPG pixel art style like Suikoden II Remaster; the portrait itself is a hand-painted 1990s JRPG bust illustration with crisp cel-shaded lineart, painterly watercolor shading, natural proportions and natural clearly drawn eyes of equal size.
@@ -407,9 +407,9 @@ BACKGROUND: clean flat solid light gray #DFE1E5. No text, no frame, no weapon, n
 
 ### `surprised`
 
-**Lampirkan:** `assets/portraits/char_ch3_vespera_neutral.jpg`
+**Lampirkan:** `assets/portraits/ch3/char_ch3_vespera_neutral.jpg`
 
-**Simpan ke:** `assets/portraits/char_ch3_vespera_surprised.jpg`
+**Simpan ke:** `assets/portraits/ch3/char_ch3_vespera_surprised.jpg`
 
 ```text
 STYLE: dialogue portrait for a game in 16-bit and 32-bit HD-2D JRPG pixel art style like Suikoden II Remaster; the portrait itself is a hand-painted 1990s JRPG bust illustration with crisp cel-shaded lineart, painterly watercolor shading, natural proportions and natural clearly drawn eyes of equal size.
@@ -422,9 +422,9 @@ BACKGROUND: clean flat solid light gray #DFE1E5. No text, no frame, no weapon, n
 
 ### `happy`
 
-**Lampirkan:** `assets/portraits/char_ch3_vespera_neutral.jpg`
+**Lampirkan:** `assets/portraits/ch3/char_ch3_vespera_neutral.jpg`
 
-**Simpan ke:** `assets/portraits/char_ch3_vespera_happy.jpg`
+**Simpan ke:** `assets/portraits/ch3/char_ch3_vespera_happy.jpg`
 
 ```text
 STYLE: dialogue portrait for a game in 16-bit and 32-bit HD-2D JRPG pixel art style like Suikoden II Remaster; the portrait itself is a hand-painted 1990s JRPG bust illustration with crisp cel-shaded lineart, painterly watercolor shading, natural proportions and natural clearly drawn eyes of equal size.
@@ -443,7 +443,7 @@ Pelindung pengungsi; lembut tetapi teguh.
 
 **Lampirkan:** (1) `assets/sprites/ch3/char_ch3_helena_overworld_sheet.jpeg` untuk ciri tokoh, (2) `assets/portraits/hero_01_neutral.jpg` untuk gaya lukisan.
 
-**Simpan ke:** `assets/portraits/char_ch3_helena_neutral.jpg`
+**Simpan ke:** `assets/portraits/ch3/char_ch3_helena_neutral.jpg`
 
 ```text
 STYLE: dialogue portrait for a game in 16-bit and 32-bit HD-2D JRPG pixel art style like Suikoden II Remaster; the portrait itself is a hand-painted 1990s JRPG bust illustration with crisp cel-shaded lineart, painterly watercolor shading, natural proportions and natural clearly drawn eyes of equal size.
@@ -457,9 +457,9 @@ BACKGROUND: clean flat solid light gray #DFE1E5. No text, no frame, no weapon, n
 
 ### `angry`
 
-**Lampirkan:** `assets/portraits/char_ch3_helena_neutral.jpg`
+**Lampirkan:** `assets/portraits/ch3/char_ch3_helena_neutral.jpg`
 
-**Simpan ke:** `assets/portraits/char_ch3_helena_angry.jpg`
+**Simpan ke:** `assets/portraits/ch3/char_ch3_helena_angry.jpg`
 
 ```text
 STYLE: dialogue portrait for a game in 16-bit and 32-bit HD-2D JRPG pixel art style like Suikoden II Remaster; the portrait itself is a hand-painted 1990s JRPG bust illustration with crisp cel-shaded lineart, painterly watercolor shading, natural proportions and natural clearly drawn eyes of equal size.
@@ -472,9 +472,9 @@ BACKGROUND: clean flat solid light gray #DFE1E5. No text, no frame, no weapon, n
 
 ### `sad`
 
-**Lampirkan:** `assets/portraits/char_ch3_helena_neutral.jpg`
+**Lampirkan:** `assets/portraits/ch3/char_ch3_helena_neutral.jpg`
 
-**Simpan ke:** `assets/portraits/char_ch3_helena_sad.jpg`
+**Simpan ke:** `assets/portraits/ch3/char_ch3_helena_sad.jpg`
 
 ```text
 STYLE: dialogue portrait for a game in 16-bit and 32-bit HD-2D JRPG pixel art style like Suikoden II Remaster; the portrait itself is a hand-painted 1990s JRPG bust illustration with crisp cel-shaded lineart, painterly watercolor shading, natural proportions and natural clearly drawn eyes of equal size.
@@ -487,9 +487,9 @@ BACKGROUND: clean flat solid light gray #DFE1E5. No text, no frame, no weapon, n
 
 ### `surprised`
 
-**Lampirkan:** `assets/portraits/char_ch3_helena_neutral.jpg`
+**Lampirkan:** `assets/portraits/ch3/char_ch3_helena_neutral.jpg`
 
-**Simpan ke:** `assets/portraits/char_ch3_helena_surprised.jpg`
+**Simpan ke:** `assets/portraits/ch3/char_ch3_helena_surprised.jpg`
 
 ```text
 STYLE: dialogue portrait for a game in 16-bit and 32-bit HD-2D JRPG pixel art style like Suikoden II Remaster; the portrait itself is a hand-painted 1990s JRPG bust illustration with crisp cel-shaded lineart, painterly watercolor shading, natural proportions and natural clearly drawn eyes of equal size.
@@ -502,9 +502,9 @@ BACKGROUND: clean flat solid light gray #DFE1E5. No text, no frame, no weapon, n
 
 ### `happy`
 
-**Lampirkan:** `assets/portraits/char_ch3_helena_neutral.jpg`
+**Lampirkan:** `assets/portraits/ch3/char_ch3_helena_neutral.jpg`
 
-**Simpan ke:** `assets/portraits/char_ch3_helena_happy.jpg`
+**Simpan ke:** `assets/portraits/ch3/char_ch3_helena_happy.jpg`
 
 ```text
 STYLE: dialogue portrait for a game in 16-bit and 32-bit HD-2D JRPG pixel art style like Suikoden II Remaster; the portrait itself is a hand-painted 1990s JRPG bust illustration with crisp cel-shaded lineart, painterly watercolor shading, natural proportions and natural clearly drawn eyes of equal size.
@@ -517,18 +517,18 @@ BACKGROUND: clean flat solid light gray #DFE1E5. No text, no frame, no weapon, n
 
 ## Sera (`char_ch3_sera`)
 
-Kurir kilat; cepat bicara, tidak sabar.
+Kurir kilat, wanita muda 23 tahun; cepat bicara, tidak sabar.
 
 ### `neutral`
 
 **Lampirkan:** (1) `assets/sprites/ch3/char_ch3_sera_overworld_sheet.jpeg` untuk ciri tokoh, (2) `assets/portraits/hero_01_neutral.jpg` untuk gaya lukisan.
 
-**Simpan ke:** `assets/portraits/char_ch3_sera_neutral.jpg`
+**Simpan ke:** `assets/portraits/ch3/char_ch3_sera_neutral.jpg`
 
 ```text
 STYLE: dialogue portrait for a game in 16-bit and 32-bit HD-2D JRPG pixel art style like Suikoden II Remaster; the portrait itself is a hand-painted 1990s JRPG bust illustration with crisp cel-shaded lineart, painterly watercolor shading, natural proportions and natural clearly drawn eyes of equal size.
 The FIRST attached image shows the character: keep the same face, age, hair, outfit and colors. The SECOND attached image shows ONLY the painting style, framing and background; nothing of the young man in it remains.
-CHARACTER: a 42-year-old express courier and map keeper, lean and athletic, sun-tanned, auburn hair in a practical high ponytail with a few loose strands, bright alert amber eyes, confident quick look. Wearing a short sky-blue travel jacket with rolled sleeves over a cream shirt, a light tan scarf, fitted brown trousers with knee patches, light laced running boots, a large leather courier satchel worn across the body with two map scrolls sticking out of it. Show only the head and upper chest; ignore clothing details below the chest.
+CHARACTER: a 23-year-old young woman, an express courier and map keeper, lean and athletic, sun-tanned, a youthful, clearly feminine face with smooth skin, a soft jawline and no wrinkles, auburn hair in a practical high ponytail with a few loose strands, bright alert amber eyes, confident quick look. Wearing a short sky-blue travel jacket with rolled sleeves over a cream shirt, a light tan scarf, fitted brown trousers with knee patches, light laced running boots, a large leather courier satchel worn across the body with two map scrolls sticking out of it. Show only the head and upper chest; ignore clothing details below the chest.
 PALETTE: #9A4F2C auburn, #5C86A8 sky blue, #EFE3C8 cream, #B89468 tan, #5B4030 brown.
 EXPRESSION: quick, confident and ready to leave, a light half-smile.
 COMPOSITION: square 1:1, head and upper chest, head centered with a small margin above the hair, three-quarter view turned slightly to the left of the image, soft key light from the upper left.
@@ -537,60 +537,60 @@ BACKGROUND: clean flat solid light gray #DFE1E5. No text, no frame, no weapon, n
 
 ### `angry`
 
-**Lampirkan:** `assets/portraits/char_ch3_sera_neutral.jpg`
+**Lampirkan:** `assets/portraits/ch3/char_ch3_sera_neutral.jpg`
 
-**Simpan ke:** `assets/portraits/char_ch3_sera_angry.jpg`
+**Simpan ke:** `assets/portraits/ch3/char_ch3_sera_angry.jpg`
 
 ```text
 STYLE: dialogue portrait for a game in 16-bit and 32-bit HD-2D JRPG pixel art style like Suikoden II Remaster; the portrait itself is a hand-painted 1990s JRPG bust illustration with crisp cel-shaded lineart, painterly watercolor shading, natural proportions and natural clearly drawn eyes of equal size.
-Use the attached portrait as the exact reference. Redraw the SAME person with the same face, age, hair, outfit, colors, brush style, framing, size and light gray background.
+Use the attached portrait as the exact reference. Redraw the SAME young woman with the same face, age, hair, outfit, colors, brush style, framing, size and light gray background.
 ONLY CHANGE the facial expression to angry: sharp impatience: brows angled down, amber eyes flashing, mouth open mid-retort, chin pushed forward.
-Keep the eyes natural and equal in size, looking like the same person. No streaming tears, no comic symbols, no hands in the picture.
+Keep the eyes natural and equal in size, looking like the same young woman. No streaming tears, no comic symbols, no hands in the picture.
 COMPOSITION: square 1:1, head and upper chest, head centered with a small margin above the hair, three-quarter view turned slightly to the left of the image, soft key light from the upper left.
 BACKGROUND: clean flat solid light gray #DFE1E5. No text, no frame, no weapon, no scenery.
 ```
 
 ### `sad`
 
-**Lampirkan:** `assets/portraits/char_ch3_sera_neutral.jpg`
+**Lampirkan:** `assets/portraits/ch3/char_ch3_sera_neutral.jpg`
 
-**Simpan ke:** `assets/portraits/char_ch3_sera_sad.jpg`
+**Simpan ke:** `assets/portraits/ch3/char_ch3_sera_sad.jpg`
 
 ```text
 STYLE: dialogue portrait for a game in 16-bit and 32-bit HD-2D JRPG pixel art style like Suikoden II Remaster; the portrait itself is a hand-painted 1990s JRPG bust illustration with crisp cel-shaded lineart, painterly watercolor shading, natural proportions and natural clearly drawn eyes of equal size.
-Use the attached portrait as the exact reference. Redraw the SAME person with the same face, age, hair, outfit, colors, brush style, framing, size and light gray background.
+Use the attached portrait as the exact reference. Redraw the SAME young woman with the same face, age, hair, outfit, colors, brush style, framing, size and light gray background.
 ONLY CHANGE the facial expression to sad: worry for someone on the road: brows drawn up in the middle, eyes looking away into the distance, lips pressed together.
-Keep the eyes natural and equal in size, looking like the same person. No streaming tears, no comic symbols, no hands in the picture.
+Keep the eyes natural and equal in size, looking like the same young woman. No streaming tears, no comic symbols, no hands in the picture.
 COMPOSITION: square 1:1, head and upper chest, head centered with a small margin above the hair, three-quarter view turned slightly to the left of the image, soft key light from the upper left.
 BACKGROUND: clean flat solid light gray #DFE1E5. No text, no frame, no weapon, no scenery.
 ```
 
 ### `surprised`
 
-**Lampirkan:** `assets/portraits/char_ch3_sera_neutral.jpg`
+**Lampirkan:** `assets/portraits/ch3/char_ch3_sera_neutral.jpg`
 
-**Simpan ke:** `assets/portraits/char_ch3_sera_surprised.jpg`
+**Simpan ke:** `assets/portraits/ch3/char_ch3_sera_surprised.jpg`
 
 ```text
 STYLE: dialogue portrait for a game in 16-bit and 32-bit HD-2D JRPG pixel art style like Suikoden II Remaster; the portrait itself is a hand-painted 1990s JRPG bust illustration with crisp cel-shaded lineart, painterly watercolor shading, natural proportions and natural clearly drawn eyes of equal size.
-Use the attached portrait as the exact reference. Redraw the SAME person with the same face, age, hair, outfit, colors, brush style, framing, size and light gray background.
+Use the attached portrait as the exact reference. Redraw the SAME young woman with the same face, age, hair, outfit, colors, brush style, framing, size and light gray background.
 ONLY CHANGE the facial expression to surprised: startled: brows high, amber eyes wide, mouth open in a short "oh", loose strands of hair swinging.
-Keep the eyes natural and equal in size, looking like the same person. No streaming tears, no comic symbols, no hands in the picture.
+Keep the eyes natural and equal in size, looking like the same young woman. No streaming tears, no comic symbols, no hands in the picture.
 COMPOSITION: square 1:1, head and upper chest, head centered with a small margin above the hair, three-quarter view turned slightly to the left of the image, soft key light from the upper left.
 BACKGROUND: clean flat solid light gray #DFE1E5. No text, no frame, no weapon, no scenery.
 ```
 
 ### `happy`
 
-**Lampirkan:** `assets/portraits/char_ch3_sera_neutral.jpg`
+**Lampirkan:** `assets/portraits/ch3/char_ch3_sera_neutral.jpg`
 
-**Simpan ke:** `assets/portraits/char_ch3_sera_happy.jpg`
+**Simpan ke:** `assets/portraits/ch3/char_ch3_sera_happy.jpg`
 
 ```text
 STYLE: dialogue portrait for a game in 16-bit and 32-bit HD-2D JRPG pixel art style like Suikoden II Remaster; the portrait itself is a hand-painted 1990s JRPG bust illustration with crisp cel-shaded lineart, painterly watercolor shading, natural proportions and natural clearly drawn eyes of equal size.
-Use the attached portrait as the exact reference. Redraw the SAME person with the same face, age, hair, outfit, colors, brush style, framing, size and light gray background.
+Use the attached portrait as the exact reference. Redraw the SAME young woman with the same face, age, hair, outfit, colors, brush style, framing, size and light gray background.
 ONLY CHANGE the facial expression to happy: a bright wide grin with the upper teeth showing, eyes crinkled, head tilted a little.
-Keep the eyes natural and equal in size, looking like the same person. No streaming tears, no comic symbols, no hands in the picture.
+Keep the eyes natural and equal in size, looking like the same young woman. No streaming tears, no comic symbols, no hands in the picture.
 COMPOSITION: square 1:1, head and upper chest, head centered with a small margin above the hair, three-quarter view turned slightly to the left of the image, soft key light from the upper left.
 BACKGROUND: clean flat solid light gray #DFE1E5. No text, no frame, no weapon, no scenery.
 ```
@@ -603,7 +603,7 @@ Murid pembuat kapal, 13 tahun; polos dan bersemangat.
 
 **Lampirkan:** (1) `assets/sprites/ch3/char_ch3_toby_overworld_sheet.jpeg` untuk ciri tokoh, (2) `assets/portraits/hero_01_neutral.jpg` untuk gaya lukisan.
 
-**Simpan ke:** `assets/portraits/char_ch3_toby_neutral.jpg`
+**Simpan ke:** `assets/portraits/ch3/char_ch3_toby_neutral.jpg`
 
 ```text
 STYLE: dialogue portrait for a game in 16-bit and 32-bit HD-2D JRPG pixel art style like Suikoden II Remaster; the portrait itself is a hand-painted 1990s JRPG bust illustration with crisp cel-shaded lineart, painterly watercolor shading, natural proportions and natural clearly drawn eyes of equal size.
@@ -617,9 +617,9 @@ BACKGROUND: clean flat solid light gray #DFE1E5. No text, no frame, no weapon, n
 
 ### `angry`
 
-**Lampirkan:** `assets/portraits/char_ch3_toby_neutral.jpg`
+**Lampirkan:** `assets/portraits/ch3/char_ch3_toby_neutral.jpg`
 
-**Simpan ke:** `assets/portraits/char_ch3_toby_angry.jpg`
+**Simpan ke:** `assets/portraits/ch3/char_ch3_toby_angry.jpg`
 
 ```text
 STYLE: dialogue portrait for a game in 16-bit and 32-bit HD-2D JRPG pixel art style like Suikoden II Remaster; the portrait itself is a hand-painted 1990s JRPG bust illustration with crisp cel-shaded lineart, painterly watercolor shading, natural proportions and natural clearly drawn eyes of equal size.
@@ -632,9 +632,9 @@ BACKGROUND: clean flat solid light gray #DFE1E5. No text, no frame, no weapon, n
 
 ### `sad`
 
-**Lampirkan:** `assets/portraits/char_ch3_toby_neutral.jpg`
+**Lampirkan:** `assets/portraits/ch3/char_ch3_toby_neutral.jpg`
 
-**Simpan ke:** `assets/portraits/char_ch3_toby_sad.jpg`
+**Simpan ke:** `assets/portraits/ch3/char_ch3_toby_sad.jpg`
 
 ```text
 STYLE: dialogue portrait for a game in 16-bit and 32-bit HD-2D JRPG pixel art style like Suikoden II Remaster; the portrait itself is a hand-painted 1990s JRPG bust illustration with crisp cel-shaded lineart, painterly watercolor shading, natural proportions and natural clearly drawn eyes of equal size.
@@ -647,9 +647,9 @@ BACKGROUND: clean flat solid light gray #DFE1E5. No text, no frame, no weapon, n
 
 ### `surprised`
 
-**Lampirkan:** `assets/portraits/char_ch3_toby_neutral.jpg`
+**Lampirkan:** `assets/portraits/ch3/char_ch3_toby_neutral.jpg`
 
-**Simpan ke:** `assets/portraits/char_ch3_toby_surprised.jpg`
+**Simpan ke:** `assets/portraits/ch3/char_ch3_toby_surprised.jpg`
 
 ```text
 STYLE: dialogue portrait for a game in 16-bit and 32-bit HD-2D JRPG pixel art style like Suikoden II Remaster; the portrait itself is a hand-painted 1990s JRPG bust illustration with crisp cel-shaded lineart, painterly watercolor shading, natural proportions and natural clearly drawn eyes of equal size.
@@ -662,9 +662,9 @@ BACKGROUND: clean flat solid light gray #DFE1E5. No text, no frame, no weapon, n
 
 ### `happy`
 
-**Lampirkan:** `assets/portraits/char_ch3_toby_neutral.jpg`
+**Lampirkan:** `assets/portraits/ch3/char_ch3_toby_neutral.jpg`
 
-**Simpan ke:** `assets/portraits/char_ch3_toby_happy.jpg`
+**Simpan ke:** `assets/portraits/ch3/char_ch3_toby_happy.jpg`
 
 ```text
 STYLE: dialogue portrait for a game in 16-bit and 32-bit HD-2D JRPG pixel art style like Suikoden II Remaster; the portrait itself is a hand-painted 1990s JRPG bust illustration with crisp cel-shaded lineart, painterly watercolor shading, natural proportions and natural clearly drawn eyes of equal size.
@@ -683,7 +683,7 @@ Kapten pengawal berkuda; lurus dan bertanggung jawab.
 
 **Lampirkan:** (1) `assets/sprites/ch3/char_ch3_dorian_overworld_sheet.jpeg` untuk ciri tokoh, (2) `assets/portraits/hero_01_neutral.jpg` untuk gaya lukisan.
 
-**Simpan ke:** `assets/portraits/char_ch3_dorian_neutral.jpg`
+**Simpan ke:** `assets/portraits/ch3/char_ch3_dorian_neutral.jpg`
 
 ```text
 STYLE: dialogue portrait for a game in 16-bit and 32-bit HD-2D JRPG pixel art style like Suikoden II Remaster; the portrait itself is a hand-painted 1990s JRPG bust illustration with crisp cel-shaded lineart, painterly watercolor shading, natural proportions and natural clearly drawn eyes of equal size.
@@ -697,9 +697,9 @@ BACKGROUND: clean flat solid light gray #DFE1E5. No text, no frame, no weapon, n
 
 ### `angry`
 
-**Lampirkan:** `assets/portraits/char_ch3_dorian_neutral.jpg`
+**Lampirkan:** `assets/portraits/ch3/char_ch3_dorian_neutral.jpg`
 
-**Simpan ke:** `assets/portraits/char_ch3_dorian_angry.jpg`
+**Simpan ke:** `assets/portraits/ch3/char_ch3_dorian_angry.jpg`
 
 ```text
 STYLE: dialogue portrait for a game in 16-bit and 32-bit HD-2D JRPG pixel art style like Suikoden II Remaster; the portrait itself is a hand-painted 1990s JRPG bust illustration with crisp cel-shaded lineart, painterly watercolor shading, natural proportions and natural clearly drawn eyes of equal size.
@@ -712,9 +712,9 @@ BACKGROUND: clean flat solid light gray #DFE1E5. No text, no frame, no weapon, n
 
 ### `sad`
 
-**Lampirkan:** `assets/portraits/char_ch3_dorian_neutral.jpg`
+**Lampirkan:** `assets/portraits/ch3/char_ch3_dorian_neutral.jpg`
 
-**Simpan ke:** `assets/portraits/char_ch3_dorian_sad.jpg`
+**Simpan ke:** `assets/portraits/ch3/char_ch3_dorian_sad.jpg`
 
 ```text
 STYLE: dialogue portrait for a game in 16-bit and 32-bit HD-2D JRPG pixel art style like Suikoden II Remaster; the portrait itself is a hand-painted 1990s JRPG bust illustration with crisp cel-shaded lineart, painterly watercolor shading, natural proportions and natural clearly drawn eyes of equal size.
@@ -727,9 +727,9 @@ BACKGROUND: clean flat solid light gray #DFE1E5. No text, no frame, no weapon, n
 
 ### `surprised`
 
-**Lampirkan:** `assets/portraits/char_ch3_dorian_neutral.jpg`
+**Lampirkan:** `assets/portraits/ch3/char_ch3_dorian_neutral.jpg`
 
-**Simpan ke:** `assets/portraits/char_ch3_dorian_surprised.jpg`
+**Simpan ke:** `assets/portraits/ch3/char_ch3_dorian_surprised.jpg`
 
 ```text
 STYLE: dialogue portrait for a game in 16-bit and 32-bit HD-2D JRPG pixel art style like Suikoden II Remaster; the portrait itself is a hand-painted 1990s JRPG bust illustration with crisp cel-shaded lineart, painterly watercolor shading, natural proportions and natural clearly drawn eyes of equal size.
@@ -742,9 +742,9 @@ BACKGROUND: clean flat solid light gray #DFE1E5. No text, no frame, no weapon, n
 
 ### `happy`
 
-**Lampirkan:** `assets/portraits/char_ch3_dorian_neutral.jpg`
+**Lampirkan:** `assets/portraits/ch3/char_ch3_dorian_neutral.jpg`
 
-**Simpan ke:** `assets/portraits/char_ch3_dorian_happy.jpg`
+**Simpan ke:** `assets/portraits/ch3/char_ch3_dorian_happy.jpg`
 
 ```text
 STYLE: dialogue portrait for a game in 16-bit and 32-bit HD-2D JRPG pixel art style like Suikoden II Remaster; the portrait itself is a hand-painted 1990s JRPG bust illustration with crisp cel-shaded lineart, painterly watercolor shading, natural proportions and natural clearly drawn eyes of equal size.

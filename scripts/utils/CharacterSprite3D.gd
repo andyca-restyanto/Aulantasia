@@ -161,6 +161,12 @@ func use_plain_material() -> void:
 	material_override = null
 
 
+## Kebalikan `use_plain_material()`, setelah sprite yang dipudarkan tampil lagi.
+func restore_lit_material() -> void:
+	alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
+	_apply_lit_material()
+
+
 func show_idle(facing: Facing) -> void:
 	if _has_overworld_sheet:
 		if _state != State.IDLE:
