@@ -13197,7 +13197,7 @@
           "speaker_id": "char_ch2_lyra",
           "speaker_name": "Lyra",
           "emotion": "surprised",
-          "portrait_side": "left",
+          "portrait_side": "right",
           "text": "Itu laras Soul Cannon. Banyak banget. Mereka bikin di sini, di Central!",
           "next_node": "stone_contract"
         },
@@ -13253,6 +13253,43 @@
           "emotion": "neutral",
           "portrait_side": "right",
           "text": "Bapak kan nggak tahu. Nah, dengar, aku sudah ketemu kuncinya. Larasnya selalu panas. Kalau didinginkan mendadak di titik yang pas, dia retak sendiri!",
+          "next_node": "stone_stamp"
+        },
+        {
+          "node_id": "stone_stamp",
+          "speaker_id": "char_ch3_stonehand",
+          "speaker_name": "Stonehand",
+          "emotion": "surprised",
+          "portrait_side": "right",
+          "text": "Sebentar. Tiap barang yang lolos dari tungkuku kucap sendiri, pakai cap baja. Laras ini ada capnya. Tapi aku belum pernah melihatnya.",
+          "next_node": "kaelen_stamp"
+        },
+        {
+          "node_id": "kaelen_stamp",
+          "condition": { "recruited": "char_ch3_kaelen" },
+          "speaker_id": "char_ch3_kaelen",
+          "speaker_name": "Kaelen",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Bintangnya patah satu ujung. Sama persis seperti di koinku.",
+          "next_node": "bram_clamp"
+        },
+        {
+          "node_id": "bram_clamp",
+          "speaker_id": "char_ch2_bramwell",
+          "speaker_name": "Bramwell",
+          "emotion": "surprised",
+          "portrait_side": "right",
+          "text": "Berarti ada cap kembarannya! Dan... eh, Pak. Klem penutup Tungku Inti juga pakai cap yang patah itu, lho. Bajanya murahan. Sudah retak!",
+          "next_node": "stone_core"
+        },
+        {
+          "node_id": "stone_core",
+          "speaker_id": "char_ch3_stonehand",
+          "speaker_name": "Stonehand",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Tungku Inti itu yang memanaskan semua tungku di sini. Kalau klemnya lepas, separuh kota ikut lepas.",
           "next_node": "overseer_enter"
         },
         {
@@ -13262,6 +13299,15 @@
           "emotion": "angry",
           "portrait_side": "right",
           "text": "Siapa yang menyuruh tungku berhenti?! Pesanan Konsil belum selesai. Dan kau, tukang sapu, kau ternyata banyak bicara.",
+          "next_node": "overseer_clamp"
+        },
+        {
+          "node_id": "overseer_clamp",
+          "speaker_id": "boss_ch3_furnace_overseer",
+          "speaker_name": "Mandor Zepharion",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Klem itu memang dipesan supaya lepas. Begitu Tungku Inti meledak, tidak ada lagi yang bisa membaca cap siapa itu.",
           "next_node": "stone_stop"
         },
         {
@@ -13279,7 +13325,7 @@
           "speaker_name": "Raiden",
           "emotion": "angry",
           "portrait_side": "left",
-          "text": "Bramwell, di belakangku! Kita tutup tungku ini!",
+          "text": "Bramwell, jaga klemnya! Mandor itu biar kami yang urus!",
           "actions": [
             { "type": "start_battle", "encounter_id": "battle_ch3_ironhollow_overseer", "on_win_dialogue": "ch3_ev08b_ironhollow_silent" }
           ],
@@ -13298,9 +13344,84 @@
           "speaker_name": "",
           "emotion": "neutral",
           "portrait_side": "left",
-          "text": "Mandor Zepharion itu tumbang. Satu per satu, tungku Ironhollow dipadamkan. Untuk pertama kalinya, orang bisa mendengar burung di sana.",
+          "text": "Mandor itu tumbang, tapi Tungku Inti masih mengerang. Klem bajanya tinggal satu, dan yang satu itu pun mulai bengkok.",
+          "next_node": "bram_core"
+        },
+        {
+          "node_id": "bram_core",
+          "speaker_id": "char_ch2_bramwell",
+          "speaker_name": "Bramwell",
+          "emotion": "surprised",
+          "portrait_side": "right",
+          "text": "Harus didinginkan sekarang juga! Pak, dari mana?!",
+          "next_node": "stone_ways"
+        },
+        {
+          "node_id": "stone_ways",
+          "speaker_id": "char_ch3_stonehand",
+          "speaker_name": "Stonehand",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Ada dua jalan. Buka pintu kanal, atau lepas katup uapnya. Dua-duanya belum pernah kucoba.",
+          "next_node": "core_choice"
+        },
+        {
+          "node_id": "core_choice",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "(Panasnya sudah sampai ke muka. Harus pilih sekarang.)",
+          "choices": [
+            {
+              "label": "Buka pintu kanalnya!",
+              "next_node": "canal"
+            },
+            {
+              "label": "Lepas uapnya!",
+              "next_node": "steam"
+            }
+          ]
+        },
+        {
+          "node_id": "canal",
+          "speaker_id": "char_ch2_bramwell",
+          "speaker_name": "Bramwell",
+          "emotion": "surprised",
+          "portrait_side": "right",
+          "text": "Airnya masuk! Tiarap semua! ...Eh. Cuma basah.",
+          "next_node": "core_quiet"
+        },
+        {
+          "node_id": "steam",
+          "speaker_id": "char_ch2_bramwell",
+          "speaker_name": "Bramwell",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Topiku terbang! Nggak apa-apa, itu topi tukang sapu!",
+          "next_node": "core_quiet"
+        },
+        {
+          "node_id": "core_quiet",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Satu per satu, tungku Ironhollow ikut padam. Untuk pertama kalinya, orang bisa mendengar burung di sana.",
           "actions": [
             { "type": "set_flag", "flag_name": "ch3_furnace_boss_won", "value": true }
+          ],
+          "next_node": "stone_copy"
+        },
+        {
+          "node_id": "stone_copy",
+          "speaker_id": "char_ch3_stonehand",
+          "speaker_name": "Stonehand",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Ini dia cap kembarannya, di sabuk si Mandor. Ujung bintangnya patah karena bikinnya buru-buru. Di gagangnya ada angka. Empat belas.",
+          "actions": [
+            { "type": "give_item", "item_id": "false_steel_stamp", "amount": 1 }
           ],
           "next_node": "stone_hammer"
         },
@@ -13318,7 +13439,7 @@
           "speaker_id": "char_07",
           "speaker_name": "Darian",
           "emotion": "sad",
-          "portrait_side": "left",
+          "portrait_side": "right",
           "text": "Pak Stonehand. Waktu magang, aku belajar dari pedang buatan Bapak. Aku juga pernah menempa buat orang yang salah. Nanti kalau palunya terasa berat, cari aku.",
           "next_node": "cassian_contract"
         },
@@ -13328,7 +13449,7 @@
           "speaker_name": "Cassian",
           "emotion": "neutral",
           "portrait_side": "right",
-          "text": "Kontraknya boleh kubawa? Ada cap Konsil, ada nomor pembayarannya. Dibayar lewat bank di Gildencross.",
+          "text": "Kontraknya boleh kubawa? Nomor pembayarannya juga empat belas, lewat bank di Gildencross. Jadi yang pesan cap palsu dan yang bayar laras itu orang yang sama.",
           "next_node": "lyra_garrick"
         },
         {
@@ -13336,7 +13457,7 @@
           "speaker_id": "char_ch2_lyra",
           "speaker_name": "Lyra",
           "emotion": "happy",
-          "portrait_side": "left",
+          "portrait_side": "right",
           "text": "Eh, nama depan Bapak Garrick juga? Kami sudah punya satu. Yang satunya galak sama kuda.",
           "next_node": "stone_name"
         },
@@ -13684,7 +13805,7 @@
           "speaker_name": "Lyra",
           "emotion": "neutral",
           "portrait_side": "left",
-          "text": "Nomor di kontrak Pak Stonehand cocok sama lemari besi nomor empat belas. Penyewanya cuma ditulis \"K.C.\"",
+          "text": "Nomor di kontrak Pak Stonehand dan di cap palsunya cocok sama lemari besi nomor empat belas. Penyewanya cuma ditulis \"K.C.\"",
           "next_node": "yumi_kc"
         },
         {
@@ -13779,6 +13900,16 @@
             { "type": "give_item", "item_id": "council_ledger", "amount": 1 },
             { "type": "set_flag", "flag_name": "ch3_vault_opened", "value": true }
           ],
+          "next_node": "cassian_chapel"
+        },
+        {
+          "node_id": "cassian_chapel",
+          "condition": { "not_recruited": "char_ch3_helena" },
+          "speaker_id": "char_ch3_cassian",
+          "speaker_name": "Cassian",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Begitu buku ini dibacakan, gerobak Corvus bakal mengosongkan tempat yang belum sempat dia ambil. Kapel Suster Helena di ujung kota ini salah satunya. Kalau mau menolong dia, sekarang waktunya.",
           "next_node": null
         }
       ]
@@ -14050,6 +14181,32 @@
         }
       ]
     },
+    "field_ch3_stonehand_furnace": {
+      "trigger_condition": {
+        "required_flag": "ch3_ironhollow_saved",
+        "blocked_by_flag": "ch3_crown_expedition"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "char_ch3_stonehand",
+          "speaker_name": "Stonehand",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Sudah tiga puluh laras kupecahkan. Bunyinya lebih enak dari waktu membuatnya.",
+          "next_node": "promise"
+        },
+        {
+          "node_id": "promise",
+          "speaker_id": "char_ch3_stonehand",
+          "speaker_name": "Stonehand",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Janjiku masih berlaku. Kalau ada yang perlu dibangun dengan benar, kirim kabar.",
+          "next_node": null
+        }
+      ]
+    },
     "ch3_ev12_aethel_crown_gate": {
       "trigger_condition": {
         "required_flag": "ch3_crown_expedition",
@@ -14175,6 +14332,16 @@
             { "type": "recruit_character", "target_id": "char_ch3_stonehand" },
             { "type": "set_flag", "flag_name": "ch3_stonehand_joined", "value": true }
           ],
+          "next_node": "cassian_evelyn_last"
+        },
+        {
+          "node_id": "cassian_evelyn_last",
+          "condition": { "not_recruited": "char_ch3_evelyn" },
+          "speaker_id": "char_ch3_cassian",
+          "speaker_name": "Cassian",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Satu hal lagi. Begitu benteng ini kita pegang, orang Corvus pasti buru-buru memindahkan Lady Evelyn dari Gildencross. Kalau kalian masih mau menjemput dia, jangan sesudah ini.",
           "next_node": null
         }
       ]
@@ -14670,7 +14837,7 @@
           "portrait_side": "left",
           "text": "Buat Ishwara. Buat Barat. Maju!",
           "actions": [
-            { "type": "start_war_battle", "war_battle_id": "war_ch3_northwatch", "on_win_dialogue": "ch3_ev16b_gate_warden" }
+            { "type": "start_war_battle", "war_battle_id": "war_ch3_northwatch", "on_win_dialogue": "ch3_ev16b_gate_warden", "return_spawn_id": "courtyard" }
           ],
           "next_node": null
         }
@@ -15297,6 +15464,16 @@
           "actions": [
             { "type": "recruit_character", "target_id": "char_ch2_thalion" }
           ],
+          "next_node": "thalion_archer"
+        },
+        {
+          "node_id": "thalion_archer",
+          "condition": { "recruited": "char_ch3_kaelen" },
+          "speaker_id": "char_ch2_thalion",
+          "speaker_name": "Thalion",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Loh, sudah ada pemanah lain? Bagus, akhirnya ada teman jaga malam. Tali busurnya kubantu kencangkan nanti.",
           "next_node": null
         }
       ]
@@ -15366,6 +15543,45 @@
         }
       ]
     },
+    "inspect_ch3_evelyn_missed": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Rumahnya kosong. Satu kursi terguling, dan tehnya baru diminum separuh. Bekas roda kereta di halaman belakang mengarah ke utara.",
+          "next_node": null
+        }
+      ]
+    },
+    "inspect_ch3_helena_missed": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Semua tikarnya sudah digulung. Di pintu tertempel kertas Konsil: \"Pasien dipindahkan ke Timur.\" Tidak ada yang tertinggal selain satu kaus kaki bayi.",
+          "next_node": null
+        }
+      ]
+    },
+    "inspect_ch3_kaelen_missed": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Satu panah menancap di tiang lampu. Di batangnya terikat koin emas Zepharion yang baru dicetak, dan ujungnya dibungkus kain. Pemiliknya sudah pergi.",
+          "next_node": null
+        }
+      ]
+    },
     "ch3_sub_evelyn_request": {
       "trigger_condition": {
         "required_flag": "ch3_sub_evelyn_open"
@@ -15377,7 +15593,17 @@
           "speaker_name": "Lady Evelyn",
           "emotion": "neutral",
           "portrait_side": "right",
-          "text": "Jangan menoleh. Pura-pura saja melihat bunga. Aku Evelyn dari Gildencross, kursi ketujuh di Konsil. Waktu kalian ditolak, aku satu-satunya yang nggak angkat tangan.",
+          "text": "Duduk saja, dan jangan keras-keras. Rumah ini dindingnya juga punya telinga. Aku Evelyn, kursi ketujuh di Konsil. Waktu kalian ditolak, aku satu-satunya yang nggak angkat tangan.",
+          "next_node": "evelyn_ledger"
+        },
+        {
+          "node_id": "evelyn_ledger",
+          "condition": { "required_flag": "ch3_side_ledger_done" },
+          "speaker_id": "char_ch3_evelyn",
+          "speaker_name": "Lady Evelyn",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Kudengar kalian yang menutup buku utang bayangan itu. Tetanggaku sampai menangis di depan pagar. Berarti aku nggak salah pilih tamu.",
           "next_node": "evelyn_watch"
         },
         {
@@ -15404,7 +15630,7 @@
           "speaker_name": "Lady Evelyn",
           "emotion": "neutral",
           "portrait_side": "right",
-          "text": "Di ruang barang sitaan, di bawah balai sidang. Dengan cap itu, pedagang di lima kota mau mendengarku. Tanpa itu, aku cuma perempuan tua yang banyak pendapat.",
+          "text": "Di Valenport, rak barang sitaan di gudang arsip. Dengan cap itu, pedagang di lima kota mau mendengarku. Tanpa itu, aku cuma perempuan tua yang banyak pendapat.",
           "next_node": "raiden_choice"
         },
         {
@@ -15413,7 +15639,7 @@
           "speaker_name": "Raiden",
           "emotion": "neutral",
           "portrait_side": "left",
-          "text": "(Kalau nanti Corvus terdesak, dia pasti membawa orang ini duluan.)",
+          "text": "(Ada kereta di belakang rumah, kudanya sudah dipasang. Kalau kami kelamaan, dia pasti dibawa pergi.)",
           "choices": [
             {
               "label": "Kami ambilkan capnya.",
@@ -15431,7 +15657,7 @@
           "speaker_name": "Lady Evelyn",
           "emotion": "happy",
           "portrait_side": "right",
-          "text": "Bagus. Lewat lorong Cassian saja. Tapi jangan lama-lama. Corvus nggak akan membiarkanku minum teh selamanya.",
+          "text": "Bagus. Kalian tahu jalannya, kan? Tapi jangan lama-lama. Begitu kalian menduduki tempat yang penting, keretanya pasti berangkat, dan aku di dalamnya.",
           "actions": [
             { "type": "set_flag", "flag_name": "ch3_sub_evelyn_open", "value": false },
             { "type": "set_flag", "flag_name": "ch3_sub_evelyn_active", "value": true }
@@ -15444,7 +15670,7 @@
           "speaker_name": "Lady Evelyn",
           "emotion": "neutral",
           "portrait_side": "right",
-          "text": "Aku di sini. Nggak boleh ke mana-mana juga. Tapi cepat, ya. Begitu Corvus terdesak, aku yang pertama dibawa.",
+          "text": "Aku di sini. Nggak boleh ke mana-mana juga. Tapi cepat, ya. Begitu kalian menduduki tempat yang penting, aku yang pertama mereka pindahkan.",
           "next_node": null
         }
       ]
@@ -15534,7 +15760,7 @@
     "ch3_sub_kaelen_ambush": {
       "trigger_condition": {
         "required_flag": "ch3_solis_saved",
-        "blocked_by_flag": "ch3_sub_kaelen_met"
+        "blocked_by_flag": "kaelen_talked"
       },
       "nodes": [
         {
@@ -15580,15 +15806,36 @@
           "emotion": "neutral",
           "portrait_side": "right",
           "text": "Aku tidak akan menengok.",
+          "next_node": "thalion_bow"
+        },
+        {
+          "node_id": "thalion_bow",
+          "condition": { "recruited": "char_ch2_thalion" },
+          "speaker_id": "char_ch2_thalion",
+          "speaker_name": "Thalion",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Tali busurnya kendur. Orang yang mau membunuh nggak bawa busur begitu.",
           "next_node": "raiden_duel"
         },
         {
           "node_id": "raiden_duel",
+          "condition": { "blocked_by_flag": "ch3_ironhollow_saved" },
           "speaker_id": "hero_01",
           "speaker_name": "Raiden",
           "emotion": "neutral",
           "portrait_side": "left",
           "text": "Kami lagi buru-buru. Ada kota yang diserang.",
+          "next_node": "raiden_duel_late"
+        },
+        {
+          "node_id": "raiden_duel_late",
+          "condition": { "required_flag": "ch3_ironhollow_saved" },
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Kami lagi buru-buru. Masih banyak orang yang nunggu ditolong.",
           "next_node": "kaelen_draw"
         },
         {
@@ -15615,7 +15862,8 @@
           "portrait_side": "right",
           "text": "...Kalah. Bersih. Ya sudah, cepat selesaikan.",
           "actions": [
-            { "type": "set_flag", "flag_name": "ch3_sub_kaelen_met", "value": true }
+            { "type": "set_flag", "flag_name": "kaelen_talked", "value": true },
+            { "type": "set_flag", "flag_name": "ch3_sub_kaelen_active", "value": true }
           ],
           "next_node": "raiden_choice"
         },
@@ -15657,23 +15905,42 @@
         },
         {
           "node_id": "kaelen_gold",
+          "condition": { "blocked_by_flag": "ch3_furnace_boss_won" },
+          "speaker_id": "char_ch3_kaelen",
+          "speaker_name": "Kaelen",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Aku mau ke Ironhollow. Katanya koin ini dicetak pakai baja sana, dan aku mau tahu siapa yang pesan. Kalau mau cari aku, jangan telat. Begitu ada keributan, aku pergi.",
+          "next_node": "lyra_gold"
+        },
+        {
+          "node_id": "lyra_gold",
+          "condition": { "blocked_by_flag": "ch3_furnace_boss_won" },
+          "speaker_id": "char_ch2_lyra",
+          "speaker_name": "Lyra",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Ironhollow? Kita juga ke sana. Raiden, kita cari dia dulu sebelum kamu bikin ribut di tungkunya.",
+          "next_node": "kaelen_gold_late"
+        },
+        {
+          "node_id": "kaelen_gold_late",
+          "condition": { "required_flag": "ch3_furnace_boss_won" },
           "speaker_id": "char_ch3_kaelen",
           "speaker_name": "Kaelen",
           "emotion": "neutral",
           "portrait_side": "right",
           "text": "Aku mau ke Gildencross, tanya soal bayaranku. Kalau poster itu ternyata bohong, aku mau dengar dari mulut mereka sendiri. Urusanku di sana nggak lama, jadi kalau mau cari aku, jangan telat.",
-          "next_node": "lyra_gold"
+          "next_node": "lyra_gold_late"
         },
         {
-          "node_id": "lyra_gold",
+          "node_id": "lyra_gold_late",
+          "condition": { "required_flag": "ch3_furnace_boss_won" },
           "speaker_id": "char_ch2_lyra",
           "speaker_name": "Lyra",
           "emotion": "neutral",
-          "portrait_side": "left",
+          "portrait_side": "right",
           "text": "Uangnya dari Konsil... Raiden, kita harus lihat koinnya.",
-          "actions": [
-            { "type": "set_flag", "flag_name": "ch3_sub_kaelen_active", "value": true }
-          ],
           "next_node": null
         }
       ]
@@ -15699,6 +15966,15 @@
           "emotion": "neutral",
           "portrait_side": "left",
           "text": "Jadi yang bayar kamu Vane, dari awal.",
+          "next_node": "kaelen_star"
+        },
+        {
+          "node_id": "kaelen_star",
+          "speaker_id": "char_ch3_kaelen",
+          "speaker_name": "Kaelen",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Lihat bintangnya, patah satu ujung. Kata pandai besi, cetakannya baja Ironhollow. Cap yang sama ada di laras-laras hitam di halaman tungku sana.",
           "next_node": "kaelen_home"
         },
         {
@@ -15735,6 +16011,16 @@
           "emotion": "happy",
           "portrait_side": "left",
           "text": "Kami nggak bisa bayar, lho.",
+          "next_node": "thalion_archer"
+        },
+        {
+          "node_id": "thalion_archer",
+          "condition": { "recruited": "char_ch2_thalion" },
+          "speaker_id": "char_ch2_thalion",
+          "speaker_name": "Thalion",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Akhirnya ada teman jaga malam yang bawa busur. Talinya kubantu kencangkan nanti.",
           "next_node": "kaelen_last"
         },
         {
@@ -15747,7 +16033,7 @@
           "actions": [
             { "type": "recruit_character", "target_id": "char_ch3_kaelen" },
             { "type": "set_flag", "flag_name": "ch3_sub_kaelen_active", "value": false },
-            { "type": "set_flag", "flag_name": "ch3_sub_kaelen_done", "value": true }
+            { "type": "set_flag", "flag_name": "kaelen_recruited", "value": true }
           ],
           "next_node": null
         }
@@ -15783,6 +16069,16 @@
           "emotion": "neutral",
           "portrait_side": "right",
           "text": "Empat puluh satu. Yang di ujung baru lahir tadi pagi. Aku Helena.",
+          "next_node": "helena_ledger"
+        },
+        {
+          "node_id": "helena_ledger",
+          "condition": { "required_flag": "ch3_side_ledger_done" },
+          "speaker_id": "char_ch3_helena",
+          "speaker_name": "Sister Helena",
+          "emotion": "surprised",
+          "portrait_side": "right",
+          "text": "Tadi pagi penagih utangnya datang, lalu pulang lagi. Katanya tagihan kami jadi nol. Itu ulah kalian?",
           "next_node": "helena_crate"
         },
         {
@@ -15818,7 +16114,7 @@
           "speaker_name": "Sister Helena",
           "emotion": "happy",
           "portrait_side": "right",
-          "text": "Petinya warna putih, ada gambar mataharinya. Cepat, ya. Begitu kalian sibuk di tempat lain, gerobak mereka pasti balik lagi.",
+          "text": "Petinya warna putih, ada gambar mataharinya. Cepat, ya. Begitu Corvus terdesak, kapel ini yang pertama dikosongkan gerobaknya.",
           "actions": [
             { "type": "set_flag", "flag_name": "ch3_sub_helena_open", "value": false },
             { "type": "set_flag", "flag_name": "ch3_sub_helena_active", "value": true }
@@ -15831,7 +16127,7 @@
           "speaker_name": "Sister Helena",
           "emotion": "neutral",
           "portrait_side": "right",
-          "text": "Aku tetap di sini. Tapi gerobak mereka pasti balik lagi, dan aku nggak tahu sampai kapan bisa bilang nggak.",
+          "text": "Aku tetap di sini. Tapi begitu Corvus terdesak, gerobaknya pasti balik lagi, dan kali ini mereka nggak akan tanya dulu.",
           "next_node": null
         }
       ]
@@ -15881,7 +16177,7 @@
           "speaker_name": "Mira",
           "emotion": "neutral",
           "portrait_side": "right",
-          "text": "Suster, jangan sendirian lagi. Ikut kami, pasiennya juga. Kami carikan tempat yang ada dindingnya.",
+          "text": "Suster, jangan sendirian lagi. Ikut kami, pasiennya juga. Kami carikan tempat yang nggak bisa didatangi gerobak mereka.",
           "next_node": "helena_condition"
         },
         {
@@ -15913,6 +16209,1557 @@
             { "type": "recruit_character", "target_id": "char_ch3_helena" },
             { "type": "set_flag", "flag_name": "ch3_sub_helena_active", "value": false },
             { "type": "set_flag", "flag_name": "ch3_sub_helena_done", "value": true }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "ch3_side_courier_request": {
+      "trigger_condition": {
+        "required_flag": "ch3_valenport_escaped",
+        "blocked_by_flag": "ch3_side_courier_started"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_ch3_valenport_lodger",
+          "speaker_name": "Bu Nira",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "Kalian yang sering keluar kota, ya? Aku mau tanya sesuatu. Kalau kedengarannya bodoh, bilang saja.",
+          "next_node": "nira_harlan"
+        },
+        {
+          "node_id": "nira_harlan",
+          "speaker_id": "npc_ch3_valenport_lodger",
+          "speaker_name": "Bu Nira",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "Suamiku kurir, namanya Harlan. Dia ikut gerobak ke Timur buat membawa surat tetangga-tetangga kami. Janjinya tiga hari sekali kirim kabar. Ini sudah minggu ketiga.",
+          "next_node": "mira_letters"
+        },
+        {
+          "node_id": "mira_letters",
+          "speaker_id": "char_05",
+          "speaker_name": "Mira",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "Satu pun nggak ada yang sampai?",
+          "next_node": "tomi_string"
+        },
+        {
+          "node_id": "tomi_string",
+          "speaker_id": "npc_ch3_valenport_lodger_child",
+          "speaker_name": "Tomi",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Surat Ayah talinya biru. Yang merah buat orang penting. Kata Ayah aku lebih penting, jadi harus beda.",
+          "next_node": "raiden_choice"
+        },
+        {
+          "node_id": "raiden_choice",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "(Semua surat ke kota ini lewat tangan Konsil dulu. Kalau ada yang menahannya, pasti di gudang arsip.)",
+          "choices": [
+            {
+              "label": "Kami cari di gudang arsip.",
+              "next_node": "accept"
+            },
+            {
+              "label": "Nanti, ya. Kami masih ada urusan.",
+              "next_node": "later"
+            }
+          ]
+        },
+        {
+          "node_id": "accept",
+          "speaker_id": "npc_ch3_valenport_lodger",
+          "speaker_name": "Bu Nira",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Raknya di dinding belakang. Harlan sering mengeluh rak itu selalu penuh.",
+          "actions": [
+            { "type": "set_flag", "flag_name": "ch3_side_courier_started", "value": true }
+          ],
+          "next_node": null
+        },
+        {
+          "node_id": "later",
+          "speaker_id": "npc_ch3_valenport_lodger",
+          "speaker_name": "Bu Nira",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Iya. Aku juga nggak ke mana-mana, kok.",
+          "next_node": null
+        }
+      ]
+    },
+    "ch3_side_courier_shelf": {
+      "trigger_condition": {
+        "required_flag": "ch3_side_courier_started",
+        "blocked_by_flag": "ch3_side_courier_found"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Rak kurir. Ratusan surat ditumpuk sampai ke atas, dan semuanya dicap satu kata: \"DITAHAN\".",
+          "next_node": "cassian_shelf"
+        },
+        {
+          "node_id": "cassian_shelf",
+          "speaker_id": "char_ch3_cassian",
+          "speaker_name": "Cassian",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "Aku kerja di ruangan ini dua puluh tahun. Kukira rak ini cuma lambat.",
+          "next_node": "raiden_choice"
+        },
+        {
+          "node_id": "raiden_choice",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "(Ikatannya banyak sekali. Punya Harlan yang mana?)",
+          "choices": [
+            {
+              "label": "Yang talinya merah",
+              "next_node": "red"
+            },
+            {
+              "label": "Yang talinya biru",
+              "next_node": "blue"
+            },
+            {
+              "label": "Yang nggak ada talinya",
+              "next_node": "loose"
+            }
+          ]
+        },
+        {
+          "node_id": "red",
+          "speaker_id": "char_02",
+          "speaker_name": "Yumi",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Isinya undangan makan malam bangsawan. Dua belas surat, dan semuanya mengeluh soal supnya.",
+          "next_node": "raiden_choice"
+        },
+        {
+          "node_id": "loose",
+          "speaker_id": "char_05",
+          "speaker_name": "Mira",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Ini tagihan semua. Bukan yang ini.",
+          "next_node": "raiden_choice"
+        },
+        {
+          "node_id": "blue",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Tujuh surat terikat tali biru. Di tiap amplopnya ada gambar kecil: seorang anak naik kuda.",
+          "next_node": "thugs"
+        },
+        {
+          "node_id": "thugs",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Pintu arsip terbuka. Beberapa orang bayaran masuk membawa minyak dan obor. Mereka disuruh membakar rak itu.",
+          "next_node": "raiden_fight"
+        },
+        {
+          "node_id": "raiden_fight",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "angry",
+          "portrait_side": "left",
+          "text": "Jangan coba-coba! Surat-surat ini masih ada yang nunggu!",
+          "actions": [
+            { "type": "start_battle", "encounter_id": "battle_ch3_courier_thugs", "on_win_dialogue": "ch3_side_courier_saved" }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "ch3_side_courier_saved": {
+      "trigger_condition": {
+        "blocked_by_flag": "ch3_side_courier_found"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Obornya padam di ember pel. Raknya selamat. Lantainya saja yang basah.",
+          "actions": [
+            { "type": "give_item", "item_id": "courier_bundle", "amount": 1 },
+            { "type": "set_flag", "flag_name": "ch3_side_courier_found", "value": true }
+          ],
+          "next_node": "cassian_rest"
+        },
+        {
+          "node_id": "cassian_rest",
+          "speaker_id": "char_ch3_cassian",
+          "speaker_name": "Cassian",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Sisanya aku yang urus. Semuanya akan sampai, biarpun telat.",
+          "next_node": "raiden_bundle"
+        },
+        {
+          "node_id": "raiden_bundle",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Yang tali biru kita antar sendiri.",
+          "next_node": null
+        }
+      ]
+    },
+    "ch3_side_courier_done": {
+      "trigger_condition": {
+        "required_item": "courier_bundle",
+        "blocked_by_flag": "ch3_side_courier_done"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_ch3_valenport_lodger",
+          "speaker_name": "Bu Nira",
+          "emotion": "surprised",
+          "portrait_side": "right",
+          "text": "Tali biru... Itu ikatannya Harlan!",
+          "actions": [
+            { "type": "consume_item", "item_id": "courier_bundle", "amount": 1 }
+          ],
+          "next_node": "tomi_drawing"
+        },
+        {
+          "node_id": "tomi_drawing",
+          "speaker_id": "npc_ch3_valenport_lodger_child",
+          "speaker_name": "Tomi",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Ada gambarku! Naik kuda! Padahal aku belum pernah naik kuda!",
+          "next_node": "nira_read"
+        },
+        {
+          "node_id": "nira_read",
+          "speaker_id": "npc_ch3_valenport_lodger",
+          "speaker_name": "Bu Nira",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "\"Di Solis-Acre kudaku diambil buat jadi kuda perang. Dokter hewannya baik. Waktu melepasnya, dia yang lebih banyak nangis.\"",
+          "next_node": "nira_last"
+        },
+        {
+          "node_id": "nira_last",
+          "speaker_id": "npc_ch3_valenport_lodger",
+          "speaker_name": "Bu Nira",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "Yang ketujuh cuma satu baris. \"Kalau nggak ada surat kedelapan, jangan ikut mendaftar.\" Tanggalnya dua minggu lalu.",
+          "next_node": "raiden_vow"
+        },
+        {
+          "node_id": "raiden_vow",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Kami tanya ke dokter hewan di Solis-Acre. Kalau ada yang tahu jejaknya, pasti dia.",
+          "next_node": "nira_gift"
+        },
+        {
+          "node_id": "nira_gift",
+          "speaker_id": "npc_ch3_valenport_lodger",
+          "speaker_name": "Bu Nira",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Bawa ini. Tehnya dari Hakim Rosalind, buat orang yang jalannya masih jauh.",
+          "actions": [
+            { "type": "give_item", "item_id": "archivist_tea", "amount": 2 },
+            { "type": "set_flag", "flag_name": "ch3_side_courier_done", "value": true }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "ch3_side_horse_request": {
+      "trigger_condition": {
+        "required_flag": "ch3_side_courier_done",
+        "blocked_by_flag": "ch3_side_horse_started"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_ch3_solis_vet",
+          "speaker_name": "Pak Sava",
+          "emotion": "surprised",
+          "portrait_side": "right",
+          "text": "Harlan? Kurir yang suka mengobrol sama kudanya? Ingat, dong. Kudanya namanya Perangko.",
+          "next_node": "sava_taken"
+        },
+        {
+          "node_id": "sava_taken",
+          "speaker_id": "npc_ch3_solis_vet",
+          "speaker_name": "Pak Sava",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "Zepharion mengambil sebelas kuda buat menarik meriam. Tiga malam lalu Perangko lepas, masih pakai pelana mereka. Sekarang dia nggak mau didekati siapa pun, termasuk aku.",
+          "next_node": "yumi_horse"
+        },
+        {
+          "node_id": "yumi_horse",
+          "speaker_id": "char_02",
+          "speaker_name": "Yumi",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Kabur dari satu pasukan? Kuda ini keren.",
+          "next_node": "sava_feed"
+        },
+        {
+          "node_id": "sava_feed",
+          "speaker_id": "npc_ch3_solis_vet",
+          "speaker_name": "Pak Sava",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Yang bikin aku takut, dia nggak mau makan padahal lapar. Tolong periksa gerobak pakan di ujung kanan jalan ini. Sesudah itu cari dia di ladang barat, di bawah jalan.",
+          "actions": [
+            { "type": "set_flag", "flag_name": "ch3_side_horse_started", "value": true }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "ch3_side_horse_feed": {
+      "trigger_condition": {
+        "required_flag": "ch3_side_horse_started",
+        "blocked_by_flag": "ch3_side_horse_feed_found"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Gerobak pakan tentara. Di bawah gandumnya ada bubuk abu-abu dan sepotong label peti.",
+          "next_node": "mira_powder"
+        },
+        {
+          "node_id": "mira_powder",
+          "speaker_id": "char_05",
+          "speaker_name": "Mira",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Ini obat penenang. Kuda yang makan ini bakal nurut, tapi lama-lama jantungnya berhenti.",
+          "next_node": "lyra_label"
+        },
+        {
+          "node_id": "lyra_label",
+          "speaker_id": "char_ch2_lyra",
+          "speaker_name": "Lyra",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Labelnya bukan dari sini. \"Rune retak, Caelum-Spire. Jangan ditempelkan ke telinga.\" Kok bisa ada di gerobak pakan?",
+          "next_node": "raiden_feed"
+        },
+        {
+          "node_id": "raiden_feed",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Buang dulu pakannya. Habis itu kita cari kudanya.",
+          "actions": [
+            { "type": "set_flag", "flag_name": "ch3_side_horse_feed_found", "value": true }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "ch3_side_horse_calm": {
+      "trigger_condition": {
+        "required_flag": "ch3_side_horse_feed_found",
+        "blocked_by_flag": "ch3_side_horse_saved"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Seekor kuda berpelana berdiri di tepi ladang gandum. Telinganya rebah, dan matanya mengikuti tiap gerakan.",
+          "next_node": "raiden_choice"
+        },
+        {
+          "node_id": "raiden_choice",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "(Harlan suka mengobrol sama kudanya. Tapi mendekatnya dari mana dulu?)",
+          "choices": [
+            {
+              "label": "Dari belakang, biar dia nggak lihat.",
+              "next_node": "behind"
+            },
+            {
+              "label": "Dari depan, langsung pegang talinya.",
+              "next_node": "front"
+            },
+            {
+              "label": "Dari samping, pelan-pelan, sambil mengobrol.",
+              "next_node": "side"
+            }
+          ]
+        },
+        {
+          "node_id": "behind",
+          "speaker_id": "char_02",
+          "speaker_name": "Yumi",
+          "emotion": "surprised",
+          "portrait_side": "right",
+          "text": "Awas kakinya! ...Nyaris. Rantangku yang kena. Rantangku sampai ke atap.",
+          "next_node": "raiden_choice"
+        },
+        {
+          "node_id": "front",
+          "speaker_id": "char_05",
+          "speaker_name": "Mira",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Dia mundur. Jangan ditatap begitu, nanti dia kira kamu mau ngajak berantem.",
+          "next_node": "raiden_choice"
+        },
+        {
+          "node_id": "side",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "happy",
+          "portrait_side": "left",
+          "text": "Halo, Perangko. Harlan titip salam. Tomi juga. Katanya dia pengin naik kamu.",
+          "next_node": "horse_calm"
+        },
+        {
+          "node_id": "horse_calm",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Kuda itu mendengus, lalu menaruh kepalanya di bahu Raiden. Ternyata berat.",
+          "next_node": "officer_enter"
+        },
+        {
+          "node_id": "officer_enter",
+          "speaker_id": "npc_zepharion_officer",
+          "speaker_name": "Perwira Zepharion",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Itu milik pasukan! Kudanya, pelananya, semuanya!",
+          "next_node": "raiden_fight"
+        },
+        {
+          "node_id": "raiden_fight",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "angry",
+          "portrait_side": "left",
+          "text": "Dia kuda kurir. Dari dulu juga begitu.",
+          "actions": [
+            { "type": "start_battle", "encounter_id": "battle_ch3_horse_reclaim", "on_win_dialogue": "ch3_side_horse_found" }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "ch3_side_horse_found": {
+      "trigger_condition": {
+        "blocked_by_flag": "ch3_side_horse_saved"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Regu itu mundur lewat ladang. Di balik pelana perangnya, Perangko masih memakai tali biru.",
+          "actions": [
+            { "type": "set_flag", "flag_name": "ch3_side_horse_saved", "value": true }
+          ],
+          "next_node": "raiden_string"
+        },
+        {
+          "node_id": "raiden_string",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Tali biru. Nggak salah lagi. Ayo kita kabari Pak Sava.",
+          "next_node": null
+        }
+      ]
+    },
+    "ch3_side_horse_done": {
+      "trigger_condition": {
+        "required_flag": "ch3_side_horse_saved",
+        "blocked_by_flag": "ch3_side_horse_done"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_ch3_solis_vet",
+          "speaker_name": "Pak Sava",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Sudah kuperiksa. Kurus, tapi jantungnya bagus. Perangko boleh tinggal di ladang ini sampai yang punya datang.",
+          "next_node": "dorian_horse"
+        },
+        {
+          "node_id": "dorian_horse",
+          "condition": { "recruited": "char_ch3_dorian" },
+          "speaker_id": "char_ch3_dorian",
+          "speaker_name": "Dorian",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Aku butuh dua puluh tahun buat berani keluar dari barisan. Dia cuma tiga hari.",
+          "next_node": "sava_label"
+        },
+        {
+          "node_id": "sava_label",
+          "speaker_id": "npc_ch3_solis_vet",
+          "speaker_name": "Pak Sava",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Label itu aku tahu. Kurir suka merekam pesan ke batu Rune, lalu mengirimnya ke Caelum-Spire. Kalau batunya retak, katanya masih berbunyi tiap malam. Tanya Nenek Oriel. Dia nggak pernah tidur.",
+          "next_node": "sava_gift"
+        },
+        {
+          "node_id": "sava_gift",
+          "speaker_id": "npc_ch3_solis_vet",
+          "speaker_name": "Pak Sava",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Ini buat kalian, bukan buat kudanya. Dia sudah kuajari menolak.",
+          "actions": [
+            { "type": "give_item", "item_id": "farm_honey", "amount": 4 },
+            { "type": "give_item", "item_id": "harvest_bread", "amount": 2 },
+            { "type": "set_flag", "flag_name": "ch3_side_horse_done", "value": true }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "ch3_side_rune_request": {
+      "trigger_condition": {
+        "required_flag": "ch3_side_horse_done",
+        "blocked_by_flag": "ch3_side_rune_started"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_ch3_spire_stargazer",
+          "speaker_name": "Nenek Oriel",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Kalian dengar juga? Batu-batu di kota ini nyanyi kalau malam. Sejak menara diserang, nadanya pecah satu.",
+          "next_node": "oriel_courier"
+        },
+        {
+          "node_id": "oriel_courier",
+          "speaker_id": "npc_ch3_spire_stargazer",
+          "speaker_name": "Nenek Oriel",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Itu Rune kurir. Dulu orang merekam pesan di sana. Sekarang retak, jadi yang keluar cuma bunyi. Kecuali kalau dibangunkan berurutan.",
+          "next_node": "yumi_sleep"
+        },
+        {
+          "node_id": "yumi_sleep",
+          "speaker_id": "char_02",
+          "speaker_name": "Yumi",
+          "emotion": "surprised",
+          "portrait_side": "right",
+          "text": "Batunya tidur?",
+          "next_node": "oriel_order"
+        },
+        {
+          "node_id": "oriel_order",
+          "speaker_id": "npc_ch3_spire_stargazer",
+          "speaker_name": "Nenek Oriel",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Semuanya juga tidur, kecuali aku. Yang dekat gerbang kota bangun duluan, dia paling tua. Lalu yang di kiri menara. Yang di kanan selalu terakhir. Pemalas.",
+          "next_node": "oriel_warn"
+        },
+        {
+          "node_id": "oriel_warn",
+          "speaker_id": "npc_ch3_spire_stargazer",
+          "speaker_name": "Nenek Oriel",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Kalau urutannya salah, mereka ngambek. Kalian harus mulai dari gerbang lagi.",
+          "actions": [
+            { "type": "set_flag", "flag_name": "ch3_side_rune_started", "value": true }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "ch3_side_rune_gate": {
+      "trigger_condition": {
+        "required_flag": "ch3_side_rune_started"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Batu di dekat gerbang bergetar pelan, seperti orang menguap. Nadanya rendah.",
+          "actions": [
+            { "type": "set_flag", "flag_name": "ch3_side_rune_first", "value": true }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "ch3_side_rune_left_early": {
+      "trigger_condition": {
+        "required_flag": "ch3_side_rune_started"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Batunya diam. Kalau telinga ditempelkan, kedengarannya seperti orang mendengkur.",
+          "next_node": null
+        }
+      ]
+    },
+    "ch3_side_rune_left": {
+      "trigger_condition": {
+        "required_flag": "ch3_side_rune_first"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Batu di kiri menara menyahut. Nadanya lebih tinggi, dan di sela-selanya ada suara orang menarik napas.",
+          "actions": [
+            { "type": "set_flag", "flag_name": "ch3_side_rune_second", "value": true }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "ch3_side_rune_right_early": {
+      "trigger_condition": {
+        "required_flag": "ch3_side_rune_started"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Batu ini mendengung marah, lalu semua batu di kota ikut diam. Kayaknya harus mulai dari gerbang lagi.",
+          "actions": [
+            { "type": "set_flag", "flag_name": "ch3_side_rune_first", "value": false }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "ch3_side_rune_right": {
+      "trigger_condition": {
+        "required_flag": "ch3_side_rune_second",
+        "blocked_by_flag": "ch3_side_rune_heard"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Ketiga batu berbunyi bersamaan. Segel di tangan Raiden ikut hangat, dan dari retakan batunya keluar sesuatu yang bukan suara.",
+          "next_node": "mira_warn"
+        },
+        {
+          "node_id": "mira_warn",
+          "speaker_id": "char_05",
+          "speaker_name": "Mira",
+          "emotion": "surprised",
+          "portrait_side": "right",
+          "text": "Raiden, di belakangmu!",
+          "next_node": "raiden_fight"
+        },
+        {
+          "node_id": "raiden_fight",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "angry",
+          "portrait_side": "left",
+          "text": "Jangan sampai batunya kena! Kita belum dengar pesannya!",
+          "actions": [
+            { "type": "start_battle", "encounter_id": "battle_ch3_rune_echo", "on_win_dialogue": "ch3_side_rune_echo" }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "ch3_side_rune_echo": {
+      "trigger_condition": {
+        "blocked_by_flag": "ch3_side_rune_heard"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Nadanya akhirnya utuh. Suara laki-laki, agak serak, seperti orang yang bicara di atas gerobak.",
+          "actions": [
+            { "type": "set_flag", "flag_name": "ch3_side_rune_heard", "value": true }
+          ],
+          "next_node": "harlan_voice"
+        },
+        {
+          "node_id": "harlan_voice",
+          "speaker_id": "npc_ch3_harlan",
+          "speaker_name": "Harlan",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Ini Harlan. Aku sudah nggak boleh menulis surat. Dengar, semua yang naik gerobak dicatat sebagai utang, lalu keluarganya yang ditagih. Bukunya ada di Gildencross.",
+          "next_node": "harlan_lake"
+        },
+        {
+          "node_id": "harlan_lake",
+          "speaker_id": "npc_ch3_harlan",
+          "speaker_name": "Harlan",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "Kalau gerobaknya lewat danau Aethel-Crown, aku mau lompat. Nira, jangan mendaftar. Tomi, Ayah titip Perangko.",
+          "next_node": "raiden_jump"
+        },
+        {
+          "node_id": "raiden_jump",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "sad",
+          "portrait_side": "left",
+          "text": "...Dia jadi lompat nggak, ya?",
+          "next_node": "mira_ledger"
+        },
+        {
+          "node_id": "mira_ledger",
+          "speaker_id": "char_05",
+          "speaker_name": "Mira",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Cari bukunya dulu. Kalau namanya dicoret, berarti dia lolos. Tapi kita kabari Nenek Oriel sebelum pergi. Dia pasti dengar juga.",
+          "next_node": null
+        }
+      ]
+    },
+    "ch3_side_rune_done": {
+      "trigger_condition": {
+        "required_flag": "ch3_side_rune_heard",
+        "blocked_by_flag": "ch3_side_rune_done"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_ch3_spire_stargazer",
+          "speaker_name": "Nenek Oriel",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Nadanya utuh lagi! Aku sampai lupa melihat bintang.",
+          "next_node": "vespera_stone"
+        },
+        {
+          "node_id": "vespera_stone",
+          "condition": { "recruited": "char_ch3_vespera" },
+          "speaker_id": "char_ch3_vespera",
+          "speaker_name": "Vespera",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Empat puluh tahun aku mengira batu itu rusak. Ternyata nggak ada yang mendengarkan sampai habis.",
+          "next_node": "oriel_book"
+        },
+        {
+          "node_id": "oriel_book",
+          "speaker_id": "npc_ch3_spire_stargazer",
+          "speaker_name": "Nenek Oriel",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Utang yang ditagih ke keluarga? Cari Odette, juru hitung bank di Gildencross. Dia pernah mengirimiku surat, tanya apa bintang bisa salah hitung. Orang begitu biasanya sedang punya masalah.",
+          "next_node": "oriel_gift"
+        },
+        {
+          "node_id": "oriel_gift",
+          "speaker_id": "npc_ch3_spire_stargazer",
+          "speaker_name": "Nenek Oriel",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Ini embun dari batunya. Mereka menitipkannya buat kalian.",
+          "actions": [
+            { "type": "give_item", "item_id": "mana_dew", "amount": 3 },
+            { "type": "set_flag", "flag_name": "ch3_side_rune_done", "value": true }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "ch3_side_ledger_request": {
+      "trigger_condition": {
+        "required_flag": "ch3_side_rune_done",
+        "blocked_by_flag": "ch3_side_ledger_started"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_ch3_gildencross_accountant",
+          "speaker_name": "Bu Odette",
+          "emotion": "surprised",
+          "portrait_side": "right",
+          "text": "Harlan? Nama itu ada di catatanku. Utangnya tiga ratus Potch, padahal dia nggak pernah pinjam.",
+          "next_node": "odette_shadow"
+        },
+        {
+          "node_id": "odette_shadow",
+          "speaker_id": "npc_ch3_gildencross_accountant",
+          "speaker_name": "Bu Odette",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "Ada buku kedua di kota ini, buku utang bayangan. Yang naik gerobak dicatat berutang ongkos jalan, lalu keluarganya yang ditagih. Aku yang disuruh menjumlah.",
+          "next_node": "lyra_where"
+        },
+        {
+          "node_id": "lyra_where",
+          "speaker_id": "char_ch2_lyra",
+          "speaker_name": "Lyra",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Bukunya di mana sekarang?",
+          "next_node": "odette_torn"
+        },
+        {
+          "node_id": "odette_torn",
+          "speaker_id": "npc_ch3_gildencross_accountant",
+          "speaker_name": "Bu Odette",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Kusobek dua. Separuhnya kutitipkan ke Lise, pelayan hotel. Yang separuh lagi ada di Tuan Varro, kalah di meja dadu. Jangan tanya. Waktu itu aku panik.",
+          "actions": [
+            { "type": "set_flag", "flag_name": "ch3_side_ledger_started", "value": true }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "ch3_side_ledger_varro": {
+      "trigger_condition": {
+        "required_flag": "ch3_side_ledger_started",
+        "blocked_by_flag": "ch3_side_ledger_half"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_ch3_gildencross_gambler",
+          "speaker_name": "Tuan Varro",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Kertas itu? Boleh. Aku kan sudah berhenti judi, jadi ini bukan judi. Ini tebak-tebakan. Dua dadu kulempar. Jumlahnya berapa?",
+          "next_node": "raiden_choice"
+        },
+        {
+          "node_id": "raiden_choice",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "(Dadunya ada di atas meja itu. Bisa diperiksa dulu sebelum menjawab.)",
+          "choices": [
+            {
+              "label": "Tujuh.",
+              "next_node": "seven"
+            },
+            {
+              "label": "Dua belas.",
+              "next_node": "twelve"
+            },
+            {
+              "label": "Dua.",
+              "next_node": "two"
+            },
+            {
+              "label": "Nanti saja.",
+              "next_node": "later"
+            }
+          ]
+        },
+        {
+          "node_id": "seven",
+          "speaker_id": "npc_ch3_gildencross_gambler",
+          "speaker_name": "Tuan Varro",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Salah! Semua orang bilang tujuh. Semua orang juga pulang jalan kaki. Coba lagi?",
+          "next_node": "raiden_choice"
+        },
+        {
+          "node_id": "two",
+          "speaker_id": "npc_ch3_gildencross_gambler",
+          "speaker_name": "Tuan Varro",
+          "emotion": "surprised",
+          "portrait_side": "right",
+          "text": "Dua itu dadu yang satunya... maksudku, salah! Coba lagi?",
+          "next_node": "raiden_choice"
+        },
+        {
+          "node_id": "later",
+          "speaker_id": "npc_ch3_gildencross_gambler",
+          "speaker_name": "Tuan Varro",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Boleh. Dadunya juga nggak berubah, kok.",
+          "next_node": null
+        },
+        {
+          "node_id": "twelve",
+          "speaker_id": "npc_ch3_gildencross_gambler",
+          "speaker_name": "Tuan Varro",
+          "emotion": "surprised",
+          "portrait_side": "right",
+          "text": "...Kalian memeriksa dadunya dulu, ya? Curang. Aku suka.",
+          "actions": [
+            { "type": "give_item", "item_id": "shadow_ledger_half", "amount": 1 },
+            { "type": "set_flag", "flag_name": "ch3_side_ledger_half", "value": true }
+          ],
+          "next_node": "varro_cousin"
+        },
+        {
+          "node_id": "varro_cousin",
+          "speaker_id": "npc_ch3_gildencross_gambler",
+          "speaker_name": "Tuan Varro",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "Ada nama sepupuku di situ. Makanya nggak pernah kujual, biarpun ada yang menawar.",
+          "next_node": null
+        }
+      ]
+    },
+    "ch3_side_ledger_lise": {
+      "trigger_condition": {
+        "required_flag": "ch3_side_ledger_started",
+        "blocked_by_flag": "ch3_side_ledger_safe"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_ch3_gildencross_maid",
+          "speaker_name": "Lise",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Bu Odette yang menyuruh? Kertasnya kusimpan di bawah kasur Pim. Dia kira itu surat cinta.",
+          "next_node": "pim_numbers"
+        },
+        {
+          "node_id": "pim_numbers",
+          "speaker_id": "npc_ch3_gildencross_maid_child",
+          "speaker_name": "Pim",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Isinya cuma angka. Jelek.",
+          "next_node": "lise_name"
+        },
+        {
+          "node_id": "lise_name",
+          "speaker_id": "npc_ch3_gildencross_maid",
+          "speaker_name": "Lise",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "Ada namaku juga. Kakakku naik gerobak bulan lalu. Sekarang aku berutang ongkos jalannya, dan Pim ditulis sebagai jaminan.",
+          "next_node": "raiden_pim"
+        },
+        {
+          "node_id": "raiden_pim",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "angry",
+          "portrait_side": "left",
+          "text": "Jaminan? Dia baru tujuh tahun!",
+          "next_node": "pim_eight"
+        },
+        {
+          "node_id": "pim_eight",
+          "speaker_id": "npc_ch3_gildencross_maid_child",
+          "speaker_name": "Pim",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Delapan!",
+          "next_node": "door_knock"
+        },
+        {
+          "node_id": "door_knock",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Pintunya digedor. Penagih utang datang lebih cepat dari biasanya.",
+          "next_node": "raiden_fight"
+        },
+        {
+          "node_id": "raiden_fight",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "angry",
+          "portrait_side": "left",
+          "text": "Lise, bawa Pim ke belakang. Hari ini kami yang bukakan pintu.",
+          "actions": [
+            { "type": "start_battle", "encounter_id": "battle_ch3_debt_collectors", "on_win_dialogue": "ch3_side_ledger_lise_safe" }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "ch3_side_ledger_lise_safe": {
+      "trigger_condition": {
+        "blocked_by_flag": "ch3_side_ledger_safe"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Para penagih kabur, meninggalkan dua tongkat, satu topi, dan satu sepatu.",
+          "actions": [
+            { "type": "set_flag", "flag_name": "ch3_side_ledger_safe", "value": true }
+          ],
+          "next_node": "lise_half"
+        },
+        {
+          "node_id": "lise_half",
+          "speaker_id": "npc_ch3_gildencross_maid",
+          "speaker_name": "Lise",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Ini separuhnya. Tolong jangan dikembalikan ke bank.",
+          "next_node": "pim_shoe"
+        },
+        {
+          "node_id": "pim_shoe",
+          "speaker_id": "npc_ch3_gildencross_maid_child",
+          "speaker_name": "Pim",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Sepatunya buat aku, ya?",
+          "next_node": null
+        }
+      ]
+    },
+    "ch3_side_ledger_done": {
+      "trigger_condition": {
+        "required_flag": "ch3_side_ledger_safe",
+        "required_item": "shadow_ledger_half",
+        "blocked_by_flag": "ch3_side_ledger_done"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_ch3_gildencross_accountant",
+          "speaker_name": "Bu Odette",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Sobekannya cocok. Dua ratus enam belas keluarga, semuanya ditagih buat perjalanan yang nggak pernah mereka minta.",
+          "actions": [
+            { "type": "consume_item", "item_id": "shadow_ledger_half", "amount": 1 }
+          ],
+          "next_node": "odette_chapel"
+        },
+        {
+          "node_id": "odette_chapel",
+          "condition": { "not_recruited": "char_ch3_helena", "blocked_by_flag": "ch3_council_exposed" },
+          "speaker_id": "npc_ch3_gildencross_accountant",
+          "speaker_name": "Bu Odette",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "Kapel di ujung kota juga ada di sini. Empat puluh satu pasien, semuanya dicatat sebagai jaminan. Yang merawat namanya Suster Helena. Dia sendirian.",
+          "next_node": "odette_seventh"
+        },
+        {
+          "node_id": "odette_seventh",
+          "condition": { "not_recruited": "char_ch3_evelyn", "blocked_by_flag": "castle_hq_obtained" },
+          "speaker_id": "npc_ch3_gildencross_accountant",
+          "speaker_name": "Bu Odette",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Baris ini tulisannya lain. \"Kursi ketujuh: jangan ditagih, cukup dijaga.\" Itu Lady Evelyn, rumahnya di deretan yang sama dengan kapel.",
+          "next_node": "raiden_choice"
+        },
+        {
+          "node_id": "raiden_choice",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "(Nama Harlan dicoret. Di sebelahnya tertulis: \"hilang di danau\". Berarti dia jadi lompat.)",
+          "choices": [
+            {
+              "label": "Bakar saja bukunya.",
+              "next_node": "burn"
+            },
+            {
+              "label": "Serahkan ke Cassian.",
+              "next_node": "keep"
+            }
+          ]
+        },
+        {
+          "node_id": "burn",
+          "speaker_id": "npc_ch3_gildencross_accountant",
+          "speaker_name": "Bu Odette",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Sudah lama aku pengin melihat angka terbakar. Ternyata cantik juga.",
+          "next_node": "odette_zero"
+        },
+        {
+          "node_id": "keep",
+          "speaker_id": "char_ch3_cassian",
+          "speaker_name": "Cassian",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Kubacakan nanti di depan Hakim Rosalind, baris per baris. Dia pasti mau keluar dari pensiunnya buat ini.",
+          "next_node": "odette_zero"
+        },
+        {
+          "node_id": "odette_zero",
+          "speaker_id": "npc_ch3_gildencross_accountant",
+          "speaker_name": "Bu Odette",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Mulai hari ini utangnya nol. Ini, anggap saja kembalian dari semua yang pernah salah kuhitung.",
+          "actions": [
+            { "type": "give_item", "item_id": "unlabeled_tonic", "amount": 2 },
+            { "type": "give_item", "item_id": "mega_medicine", "amount": 2 },
+            { "type": "set_flag", "flag_name": "ch3_side_ledger_done", "value": true }
+          ],
+          "next_node": "toby_dock"
+        },
+        {
+          "node_id": "toby_dock",
+          "condition": { "recruited": "char_ch3_toby" },
+          "speaker_id": "char_ch3_toby",
+          "speaker_name": "Toby",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Hilang di danau? Di Aethel-Crown ada dermaga tua, lewat jalan kiri dari gerbang bentengnya! Kalau bentengnya sudah aman, kutunggu di sana, ya. Sama Kolonel!",
+          "actions": [
+            { "type": "set_flag", "flag_name": "ch3_side_dock_open", "value": true }
+          ],
+          "next_node": "odette_toby"
+        },
+        {
+          "node_id": "odette_toby",
+          "condition": { "not_recruited": "char_ch3_toby" },
+          "speaker_id": "npc_ch3_gildencross_accountant",
+          "speaker_name": "Bu Odette",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Kalau soal danau, tanya Toby, tukang perahu yang ribut di pegadaian. Dia hafal semua dermaga di Central.",
+          "next_node": null
+        }
+      ]
+    },
+    "ch3_side_dock_request": {
+      "trigger_condition": {
+        "required_flag": "ch3_side_dock_open",
+        "blocked_by_flag": "ch3_side_dock_started"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "char_ch3_toby",
+          "speaker_name": "Toby",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Kalian datang! Lihat, dermaganya masih berdiri! Agak miring, tapi dia berusaha.",
+          "next_node": "toby_bell"
+        },
+        {
+          "node_id": "toby_bell",
+          "speaker_id": "char_ch3_toby",
+          "speaker_name": "Toby",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Anehnya, belnya suka bunyi sendiri. Nggak ada angin, nggak ada orang. Kolonel sampai takut.",
+          "next_node": "yumi_colonel"
+        },
+        {
+          "node_id": "yumi_colonel",
+          "speaker_id": "char_02",
+          "speaker_name": "Yumi",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Kolonel kan perahu.",
+          "next_node": "toby_feelings"
+        },
+        {
+          "node_id": "toby_feelings",
+          "speaker_id": "char_ch3_toby",
+          "speaker_name": "Toby",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Perahu juga punya perasaan!",
+          "next_node": "toby_stone"
+        },
+        {
+          "node_id": "toby_stone",
+          "speaker_id": "char_ch3_toby",
+          "speaker_name": "Toby",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Itu ada batu tulisan penjaga dermaga yang dulu. Bacakan, dong. Aku nggak berani baca sendirian.",
+          "actions": [
+            { "type": "set_flag", "flag_name": "ch3_side_dock_started", "value": true }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "field_ch3_toby_dock": {
+      "trigger_condition": {
+        "required_flag": "ch3_side_dock_started",
+        "blocked_by_flag": "ch3_side_dock_done"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "char_ch3_toby",
+          "speaker_name": "Toby",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Batunya dulu, terus gubuknya, terus lentera di ujung dermaga. Aku di sini, menjaga Kolonel. Bukan karena takut, ya.",
+          "next_node": null
+        }
+      ]
+    },
+    "ch3_side_dock_stone": {
+      "trigger_condition": {
+        "required_flag": "ch3_side_dock_started",
+        "blocked_by_flag": "ch3_side_dock_stone_read"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "\"Yang menjaga dermaga ini: nyalakan lenteranya tiap malam. Jangan tanya siapa yang datang. Jangan ada yang ditinggal di seberang.\"",
+          "next_node": "toby_oath"
+        },
+        {
+          "node_id": "toby_oath",
+          "speaker_id": "char_ch3_toby",
+          "speaker_name": "Toby",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Itu sumpah penjaganya. Terus kenapa lenteranya mati?",
+          "next_node": "raiden_hut"
+        },
+        {
+          "node_id": "raiden_hut",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Mungkin jawabannya ada di gubuknya.",
+          "actions": [
+            { "type": "set_flag", "flag_name": "ch3_side_dock_stone_read", "value": true }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "ch3_side_dock_hut": {
+      "trigger_condition": {
+        "required_flag": "ch3_side_dock_stone_read",
+        "blocked_by_flag": "ch3_side_dock_oil_found"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Buku jaga yang lembap. Halaman terakhirnya: \"Minyaknya tinggal satu botol. Kusimpan buat malam yang benar-benar perlu.\" Botolnya masih ada di bawah papan lantai, dan masih penuh.",
+          "next_node": "mira_oil"
+        },
+        {
+          "node_id": "mira_oil",
+          "speaker_id": "char_05",
+          "speaker_name": "Mira",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "Malam itu nggak pernah datang, ya. Atau datangnya baru sekarang.",
+          "next_node": "raiden_oil"
+        },
+        {
+          "node_id": "raiden_oil",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Kita nyalakan. Lenteranya di ujung dermaga.",
+          "actions": [
+            { "type": "set_flag", "flag_name": "ch3_side_dock_oil_found", "value": true }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "ch3_side_dock_lantern": {
+      "trigger_condition": {
+        "required_flag": "ch3_side_dock_oil_found",
+        "blocked_by_flag": "ch3_side_dock_lit"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Lenteranya menyala. Di tengah danau kabutnya ikut bergerak, dan bel dermaga berbunyi satu kali.",
+          "next_node": "toby_mist"
+        },
+        {
+          "node_id": "toby_mist",
+          "speaker_id": "char_ch3_toby",
+          "speaker_name": "Toby",
+          "emotion": "surprised",
+          "portrait_side": "right",
+          "text": "Kabutnya punya mata! Kabut nggak boleh punya mata!",
+          "next_node": "raiden_fight"
+        },
+        {
+          "node_id": "raiden_fight",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "angry",
+          "portrait_side": "left",
+          "text": "Toby, jaga apinya! Jangan sampai padam!",
+          "actions": [
+            { "type": "start_battle", "encounter_id": "battle_ch3_dock_wraiths", "on_win_dialogue": "ch3_side_dock_oath" }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "ch3_side_dock_oath": {
+      "trigger_condition": {
+        "blocked_by_flag": "ch3_side_dock_done"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Kabutnya robek. Dari tengah danau terdengar bunyi dayung, pelan dan capek.",
+          "actions": [
+            { "type": "set_flag", "flag_name": "ch3_side_dock_lit", "value": true },
+            { "type": "play_cutscene", "cutscene_id": "dock_boat_arrives", "pause_dialogue": true }
+          ],
+          "next_node": "harlan_light"
+        },
+        {
+          "node_id": "harlan_light",
+          "speaker_id": "npc_ch3_harlan",
+          "speaker_name": "Harlan",
+          "emotion": "surprised",
+          "portrait_side": "right",
+          "text": "Lenteranya... nyala. Dua minggu aku sembunyi di alang-alang seberang sana, dan nggak pernah tahu daratannya di sebelah mana.",
+          "next_node": "mira_harlan"
+        },
+        {
+          "node_id": "mira_harlan",
+          "speaker_id": "char_05",
+          "speaker_name": "Mira",
+          "emotion": "surprised",
+          "portrait_side": "right",
+          "text": "Pak Harlan? Kurir yang suratnya bertali biru?",
+          "next_node": "harlan_six"
+        },
+        {
+          "node_id": "harlan_six",
+          "speaker_id": "npc_ch3_harlan",
+          "speaker_name": "Harlan",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Kalian kenal aku? Aku lompat dari gerobak di tikungan danau. Enam orang ikut lompat. Semuanya sudah kuantar ke kampung nelayan, satu-satu. Aku yang terakhir.",
+          "next_node": "raiden_choice"
+        },
+        {
+          "node_id": "raiden_choice",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "(Tangannya lecet semua. Dia mendayung bolak-balik sendirian.)",
+          "choices": [
+            {
+              "label": "Nira sudah membaca semua suratmu.",
+              "next_node": "letters"
+            },
+            {
+              "label": "Perangko nunggu di Solis-Acre.",
+              "next_node": "horse"
+            }
+          ]
+        },
+        {
+          "node_id": "letters",
+          "speaker_id": "npc_ch3_harlan",
+          "speaker_name": "Harlan",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "Tujuh-tujuhnya? ...Yang keempat tulisannya jelek. Gerobaknya goyang.",
+          "next_node": "toby_oath"
+        },
+        {
+          "node_id": "horse",
+          "speaker_id": "npc_ch3_harlan",
+          "speaker_name": "Harlan",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Dia lolos juga? Kuda itu memang selalu lebih pintar dariku.",
+          "next_node": "toby_oath"
+        },
+        {
+          "node_id": "toby_oath",
+          "speaker_id": "char_ch3_toby",
+          "speaker_name": "Toby",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Di batu itu katanya jangan ada yang ditinggal di seberang. Penjaganya sudah nggak ada. Jadi... aku saja. Aku yang jaga dermaganya.",
+          "next_node": "raiden_oath"
+        },
+        {
+          "node_id": "raiden_oath",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Yakin? Itu tiap malam, lho.",
+          "next_node": "toby_colonel"
+        },
+        {
+          "node_id": "toby_colonel",
+          "speaker_id": "char_ch3_toby",
+          "speaker_name": "Toby",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Yakin! Kolonel juga ikut bersumpah. Dia nggak bilang apa-apa, berarti setuju. Nih, isi gubuknya buat kalian. Penjaga dermaga harus murah hati!",
+          "actions": [
+            { "type": "give_item", "item_id": "crown_soup", "amount": 2 },
+            { "type": "give_item", "item_id": "aethelgard_elixir", "amount": 1 }
+          ],
+          "next_node": "harlan_home"
+        },
+        {
+          "node_id": "harlan_home",
+          "speaker_id": "npc_ch3_harlan",
+          "speaker_name": "Harlan",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Aku pulang dulu ke Valenport. Masih ada surat kedelapan, dan yang ini kuantar sendiri.",
+          "actions": [
+            { "type": "set_flag", "flag_name": "ch3_side_dock_done", "value": true }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "ch3_side_reunion": {
+      "trigger_condition": {
+        "required_flag": "ch3_side_dock_done",
+        "blocked_by_flag": "ch3_side_reunion_done"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_ch3_valenport_lodger",
+          "speaker_name": "Bu Nira",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Surat kedelapannya datang sendiri. Nggak pakai amplop.",
+          "next_node": "tomi_string"
+        },
+        {
+          "node_id": "tomi_string",
+          "speaker_id": "npc_ch3_valenport_lodger_child",
+          "speaker_name": "Tomi",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Tali birunya dia pakai di leher! Katanya biar nggak hilang lagi!",
+          "next_node": "harlan_horse"
+        },
+        {
+          "node_id": "harlan_horse",
+          "speaker_id": "npc_ch3_harlan",
+          "speaker_name": "Harlan",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Tomi minta dibelikan kuda. Kubilang, kita sudah punya.",
+          "next_node": "nira_gift"
+        },
+        {
+          "node_id": "nira_gift",
+          "speaker_id": "npc_ch3_valenport_lodger",
+          "speaker_name": "Bu Nira",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Ini sepatu cadangan Harlan. Dia nggak boleh ke mana-mana dulu, jadi kalian saja yang pakai.",
+          "actions": [
+            { "type": "give_item", "item_id": "field_boots", "amount": 1 },
+            { "type": "give_item", "item_id": "kindness_drop", "amount": 1 },
+            { "type": "set_flag", "flag_name": "ch3_side_reunion_done", "value": true }
           ],
           "next_node": null
         }
@@ -16086,6 +17933,19 @@
           "text": "Kalau aku boleh ikut, kukerjakan gratis! ...Bohong. Aku kerja buat makan. Sama tempat buat Kolonel.",
           "actions": [
             { "type": "recruit_character", "target_id": "char_ch3_toby" }
+          ],
+          "next_node": "toby_dock"
+        },
+        {
+          "node_id": "toby_dock",
+          "condition": { "required_flag": "ch3_side_ledger_done" },
+          "speaker_id": "char_ch3_toby",
+          "speaker_name": "Toby",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Oh iya, kalian mencari orang yang hilang di danau? Di Aethel-Crown ada dermaga tua, lewat jalan kiri dari gerbang bentengnya. Kalau bentengnya sudah aman, kutunggu di sana, ya!",
+          "actions": [
+            { "type": "set_flag", "flag_name": "ch3_side_dock_open", "value": true }
           ],
           "next_node": null
         }
@@ -16946,6 +18806,1294 @@
           "emotion": "neutral",
           "portrait_side": "right",
           "text": "Ya sudah. Pintunya nggak dikunci, kok.",
+          "next_node": null
+        }
+      ]
+    },
+    "inspect_ch3_judge_gavel": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Palu sidang dari kayu ek. Gagangnya halus di satu sisi, dan kepalanya hampir tidak pernah dipakai.",
+          "next_node": "line_2"
+        },
+        {
+          "node_id": "line_2",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Di bawahnya terselip kertas kecil: \"Dengar dulu. Baru ketuk.\"",
+          "next_node": null
+        }
+      ]
+    },
+    "inspect_ch3_scribe_posters": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Setumpuk poster buronan yang gagal. Hidungnya beda-beda di tiap lembar.",
+          "next_node": "line_2"
+        },
+        {
+          "node_id": "line_2",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Di lembar paling bawah ada catatan: \"Hidungnya jangan mirip. Nanti ketahuan aku pernah lihat orangnya.\"",
+          "next_node": null
+        }
+      ]
+    },
+    "inspect_ch3_lodger_ticket": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Dua kupon gerobak dari Petugas Konsil. Di bagian tujuan cuma tertulis \"Timur\".",
+          "next_node": "line_2"
+        },
+        {
+          "node_id": "line_2",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Kedua kuponnya sudah disobek jadi dua.",
+          "next_node": null
+        }
+      ]
+    },
+    "inspect_ch3_granary_tally": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Papan hitungan karung, satu goresan untuk satu karung. Baris paling bawah digarisi dua kali.",
+          "next_node": "line_2"
+        },
+        {
+          "node_id": "line_2",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Di sampingnya tertulis: \"Cukup sampai musim semi. Kalau dibagi rata.\"",
+          "next_node": null
+        }
+      ]
+    },
+    "inspect_ch3_farmer_harness": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Pelana dan tali kekang kuda perang, sudah dilap sampai mengilap.",
+          "next_node": "line_2"
+        },
+        {
+          "node_id": "line_2",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Ada label kecil: \"Punya Dorian. Katanya pinjam sebentar. Tahun lalu.\"",
+          "next_node": null
+        }
+      ]
+    },
+    "inspect_ch3_beekeeper_jars": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Stoples madu berjejer, masing-masing diberi nama. \"Manis.\" \"Lebih manis.\" \"Jangan dibuka, Jarek.\"",
+          "next_node": null
+        }
+      ]
+    },
+    "inspect_ch3_smelter_ingot": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Sepotong baja cetakan Konsil. Capnya \"PIPA AIR\", tapi tebalnya tiga jari.",
+          "next_node": "line_2"
+        },
+        {
+          "node_id": "line_2",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Pipa air setebal ini cuma perlu kalau airnya meledak.",
+          "next_node": null
+        }
+      ]
+    },
+    "inspect_ch3_cobbler_boots": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Enam pasang sepatu bot dengan sol gosong. Di tiap pasang ada nama dan tulisan \"gratis\".",
+          "next_node": null
+        }
+      ]
+    },
+    "inspect_ch3_draftsman_plan": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Gambar \"pipa air\" pesanan Konsil. Ada roda, dudukan, dan lubang bidik.",
+          "next_node": "line_2"
+        },
+        {
+          "node_id": "line_2",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Di pojoknya tertulis kecil-kecil: \"Aku tahu ini bukan pipa. Semoga ada yang menghentikannya.\"",
+          "next_node": null
+        }
+      ]
+    },
+    "inspect_ch3_glassblower_lens": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Lensa sebesar piring, retak tepat di tengah. Kalau diintip, menaranya kelihatan ada dua.",
+          "next_node": null
+        }
+      ]
+    },
+    "inspect_ch3_stargazer_chart": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Peta bintang buatan tangan. Seratus delapan titik dilingkari, beberapa di antaranya dengan tinta yang masih baru.",
+          "next_node": null
+        }
+      ]
+    },
+    "inspect_ch3_student_notes": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Catatan ujian, dua tulisan tangan berbeda. Separuh bawahnya main silang bulat. Skornya 41 lawan 40.",
+          "next_node": null
+        }
+      ]
+    },
+    "inspect_ch3_accountant_ledger": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Buku hitung harian. Semua angkanya cocok, kecuali satu baris yang dilingkari tiga kali.",
+          "next_node": "line_2"
+        },
+        {
+          "node_id": "line_2",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "\"Dari Timur. Untuk K. Jangan ditanya.\"",
+          "next_node": null
+        }
+      ]
+    },
+    "inspect_ch3_maid_spoon": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Satu sendok perak berlambang Hotel Kristal, di antara sendok-sendok kayu. Sepertinya bukan dibeli.",
+          "next_node": null
+        }
+      ]
+    },
+    "inspect_ch3_boatman_oar": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Dayung tua penuh goresan. Tiap goresan satu penumpang, dan yang dobel artinya dia lupa bayar.",
+          "next_node": null
+        }
+      ]
+    },
+    "field_ch3_valenport_clerk": {
+      "trigger_condition": {
+        "required_flag": "ch3_valenport_arrived",
+        "blocked_by_flag": "ch3_council_exposed"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_ch3_council_clerk",
+          "speaker_name": "Petugas Konsil",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Nama, asal, jumlah keluarga. Kalau nggak mau mendaftar, tolong jangan berdiri di antrean.",
+          "next_node": null
+        }
+      ]
+    },
+    "inspect_ch3_bellringer_log": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Buku catatan lonceng. Tiap sore satu pukulan, tiap sidang dua pukulan.",
+          "next_node": "line_2"
+        },
+        {
+          "node_id": "line_2",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Di halaman terakhir: \"Disuruh Kanselir, lebih awal satu jam. Katanya jam kota yang salah.\"",
+          "next_node": null
+        }
+      ]
+    },
+    "inspect_ch3_baker_list": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Pesanan roti untuk gerobak Konsil: dua ratus buah per minggu. Baris jumlahnya dicoret jadi dua puluh.",
+          "next_node": "line_2"
+        },
+        {
+          "node_id": "line_2",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Di pinggirnya tertulis: \"Dua ratus orang naik, rotinya cuma segini?\"",
+          "next_node": null
+        }
+      ]
+    },
+    "inspect_ch3_scarecrow_hat": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Orang-orangan sawah yang belum punya wajah. Di dadanya ada kertas: \"Yang ini jangan dipajang malam-malam.\"",
+          "next_node": null
+        }
+      ]
+    },
+    "inspect_ch3_vet_cards": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Kartu pasien. \"Sapi Bu Hanna: sehat.\" \"Kuda Dorian: sehat.\" \"Dorian: tolong berhenti ke sini, ini klinik hewan.\"",
+          "next_node": null
+        }
+      ]
+    },
+    "inspect_ch3_cook_pot": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Panci sup raksasa dengan bekas palu di sisinya. Ada tulisan: \"Dipinjam pabrik. Dikembalikan jadi topi, dipalu jadi panci lagi.\"",
+          "next_node": null
+        }
+      ]
+    },
+    "inspect_ch3_worker_notice": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Surat dari mandor: \"Tangan patah bukan alasan. Masih ada yang satu lagi.\"",
+          "next_node": "line_2"
+        },
+        {
+          "node_id": "line_2",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Di baliknya ada coretan anak-anak. Gambar orang besar mematahkan surat.",
+          "next_node": null
+        }
+      ]
+    },
+    "inspect_ch3_bookbinder_stack": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Tumpukan buku yang menunggu dijilid. Yang paling atas berjudul \"Cara Tidak Meledakkan Asrama, Edisi Sembilan\".",
+          "next_node": null
+        }
+      ]
+    },
+    "inspect_ch3_candlemaker_row": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Deretan lilin dengan garis-garis waktu. Satu garis berarti satu jam belajar.",
+          "next_node": "line_2"
+        },
+        {
+          "node_id": "line_2",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Yang paling pendek diberi nama \"Malam sebelum ujian\".",
+          "next_node": null
+        }
+      ]
+    },
+    "inspect_ch3_gambler_dice": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Dua dadu di atas meja. Dilempar berapa kali pun, keluarnya enam terus.",
+          "next_node": "line_2"
+        },
+        {
+          "node_id": "line_2",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Di bawah meja ada dadu ketiga. Yang ini semua sisinya satu.",
+          "next_node": null
+        }
+      ]
+    },
+    "inspect_ch3_gardener_pot": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Pot kecil berisi sekuntum bunga emas. Waktu disentuh, ternyata memang emas.",
+          "next_node": "line_2"
+        },
+        {
+          "node_id": "line_2",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Labelnya: \"Dari tamu kamar atas. Nggak bisa disiram.\"",
+          "next_node": null
+        }
+      ]
+    },
+    "inspect_ch3_valenport_smithy": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Baju zirah pesanan Konsil. Bagian perutnya dilonggarkan empat kali, dan tiap kali ada tagihannya.",
+          "next_node": null
+        }
+      ]
+    },
+    "field_ch3_valenport_smith_hq": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_ch3_valenport_smith",
+          "speaker_name": "Pak Harrold",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Pesanan gembok Konsil batal semua. Syukurlah, aku kangen menempa pedang. Ada yang mau dikerjakan?",
+          "choices": [
+            {
+              "label": "Tempa senjata.",
+              "next_node": "forge"
+            },
+            {
+              "label": "Kalau di bengkel markas?",
+              "next_node": "hq"
+            },
+            {
+              "label": "Nanti saja.",
+              "next_node": "later"
+            }
+          ],
+          "next_node": null
+        },
+        {
+          "node_id": "forge",
+          "speaker_id": "npc_ch3_valenport_smith",
+          "speaker_name": "Pak Harrold",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Sini. Bahan dan ongkosnya hitung dulu, biar nggak kaget.",
+          "actions": [
+            {
+              "type": "open_blacksmith"
+            }
+          ],
+          "next_node": null
+        },
+        {
+          "node_id": "hq",
+          "speaker_id": "npc_ch3_valenport_smith",
+          "speaker_name": "Pak Harrold",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Bagus, dong. Hasil tempaan itu menempel di senjatanya, jadi di sini atau di markas kalian sama saja. Lanjutkan di mana pun yang dekat.",
+          "next_node": "start"
+        },
+        {
+          "node_id": "later",
+          "speaker_id": "npc_ch3_valenport_smith",
+          "speaker_name": "Pak Harrold",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Pintunya nggak kukunci. Aku sudah muak sama gembok.",
+          "next_node": null
+        }
+      ]
+    },
+    "field_ch3_valenport_smith_after": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_ch3_valenport_smith",
+          "speaker_name": "Pak Harrold",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Pesanan gembok Konsil batal semua. Syukurlah, aku kangen menempa pedang. Ada yang mau dikerjakan?",
+          "choices": [
+            {
+              "label": "Tempa senjata.",
+              "next_node": "forge"
+            },
+            {
+              "label": "Nanti saja.",
+              "next_node": "later"
+            }
+          ],
+          "next_node": null
+        },
+        {
+          "node_id": "forge",
+          "speaker_id": "npc_ch3_valenport_smith",
+          "speaker_name": "Pak Harrold",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Sini. Bahan dan ongkosnya hitung dulu, biar nggak kaget.",
+          "actions": [
+            {
+              "type": "open_blacksmith"
+            }
+          ],
+          "next_node": null
+        },
+        {
+          "node_id": "later",
+          "speaker_id": "npc_ch3_valenport_smith",
+          "speaker_name": "Pak Harrold",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Pintunya nggak kukunci. Aku sudah muak sama gembok.",
+          "next_node": null
+        }
+      ]
+    },
+    "field_ch3_valenport_smith": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_ch3_valenport_smith",
+          "speaker_name": "Pak Harrold",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Konsil pesannya gembok melulu. Kota macam apa yang butuh gembok sebanyak itu? Kalian mau apa?",
+          "choices": [
+            {
+              "label": "Tempa senjata.",
+              "next_node": "forge"
+            },
+            {
+              "label": "Nanti saja.",
+              "next_node": "later"
+            }
+          ],
+          "next_node": null
+        },
+        {
+          "node_id": "forge",
+          "speaker_id": "npc_ch3_valenport_smith",
+          "speaker_name": "Pak Harrold",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Sini. Bahan dan ongkosnya hitung dulu, biar nggak kaget.",
+          "actions": [
+            {
+              "type": "open_blacksmith"
+            }
+          ],
+          "next_node": null
+        },
+        {
+          "node_id": "later",
+          "speaker_id": "npc_ch3_valenport_smith",
+          "speaker_name": "Pak Harrold",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Pintunya nggak kukunci. Aku sudah muak sama gembok.",
+          "next_node": null
+        }
+      ]
+    },
+    "inspect_ch3_solis_smithy": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Peti berisi sabit yang baru diasah. Di antaranya ada satu tombak dengan label: \"Bajak. Sungguh. Kalau ada yang tanya.\"",
+          "next_node": null
+        }
+      ]
+    },
+    "field_ch3_solis_smith_hq": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_ch3_solis_smith",
+          "speaker_name": "Tilda",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Sabit lima puluh, cangkul dua puluh, dan satu kapten yang minta perisainya dilas. Sekarang giliran kalian!",
+          "choices": [
+            {
+              "label": "Tempa senjata.",
+              "next_node": "forge"
+            },
+            {
+              "label": "Kalau di bengkel markas?",
+              "next_node": "hq"
+            },
+            {
+              "label": "Nanti saja.",
+              "next_node": "later"
+            }
+          ],
+          "next_node": null
+        },
+        {
+          "node_id": "forge",
+          "speaker_id": "npc_ch3_solis_smith",
+          "speaker_name": "Tilda",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Asyik! Pegang ujung yang nggak panas, ya.",
+          "actions": [
+            {
+              "type": "open_blacksmith"
+            }
+          ],
+          "next_node": null
+        },
+        {
+          "node_id": "hq",
+          "speaker_id": "npc_ch3_solis_smith",
+          "speaker_name": "Tilda",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Wah, kalian sudah punya bengkel sendiri? Sama saja, kok. Yang kutempa di sini bisa dilanjutkan di sana.",
+          "next_node": "start"
+        },
+        {
+          "node_id": "later",
+          "speaker_id": "npc_ch3_solis_smith",
+          "speaker_name": "Tilda",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Oke! Kalau berubah pikiran, ikuti saja bunyi palunya.",
+          "next_node": null
+        }
+      ]
+    },
+    "field_ch3_solis_smith_after": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_ch3_solis_smith",
+          "speaker_name": "Tilda",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Sabit lima puluh, cangkul dua puluh, dan satu kapten yang minta perisainya dilas. Sekarang giliran kalian!",
+          "choices": [
+            {
+              "label": "Tempa senjata.",
+              "next_node": "forge"
+            },
+            {
+              "label": "Nanti saja.",
+              "next_node": "later"
+            }
+          ],
+          "next_node": null
+        },
+        {
+          "node_id": "forge",
+          "speaker_id": "npc_ch3_solis_smith",
+          "speaker_name": "Tilda",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Asyik! Pegang ujung yang nggak panas, ya.",
+          "actions": [
+            {
+              "type": "open_blacksmith"
+            }
+          ],
+          "next_node": null
+        },
+        {
+          "node_id": "later",
+          "speaker_id": "npc_ch3_solis_smith",
+          "speaker_name": "Tilda",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Oke! Kalau berubah pikiran, ikuti saja bunyi palunya.",
+          "next_node": null
+        }
+      ]
+    },
+    "field_ch3_solis_smith": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_ch3_solis_smith",
+          "speaker_name": "Tilda",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Biasanya aku cuma menempa sabit. Tapi pedang kan sabit juga, cuma lebih lurus. Mau ditempa?",
+          "choices": [
+            {
+              "label": "Tempa senjata.",
+              "next_node": "forge"
+            },
+            {
+              "label": "Nanti saja.",
+              "next_node": "later"
+            }
+          ],
+          "next_node": null
+        },
+        {
+          "node_id": "forge",
+          "speaker_id": "npc_ch3_solis_smith",
+          "speaker_name": "Tilda",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Asyik! Pegang ujung yang nggak panas, ya.",
+          "actions": [
+            {
+              "type": "open_blacksmith"
+            }
+          ],
+          "next_node": null
+        },
+        {
+          "node_id": "later",
+          "speaker_id": "npc_ch3_solis_smith",
+          "speaker_name": "Tilda",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Oke! Kalau berubah pikiran, ikuti saja bunyi palunya.",
+          "next_node": null
+        }
+      ]
+    },
+    "inspect_ch3_ironhollow_smithy": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Palu besar yang digantung dengan rapi. Di gagangnya terukir \"G. Stonehand\", dan di bawahnya \"pinjaman, jangan dijual\".",
+          "next_node": null
+        }
+      ]
+    },
+    "field_ch3_ironhollow_smith_hq": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_ch3_ironhollow_smith",
+          "speaker_name": "Pak Bront",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Tungku besarnya mati, jadi tungku kecilku akhirnya kedengaran lagi. Sini senjatanya.",
+          "choices": [
+            {
+              "label": "Tempa senjata.",
+              "next_node": "forge"
+            },
+            {
+              "label": "Kalau di bengkel markas?",
+              "next_node": "hq"
+            },
+            {
+              "label": "Nanti saja.",
+              "next_node": "later"
+            }
+          ],
+          "next_node": null
+        },
+        {
+          "node_id": "forge",
+          "speaker_id": "npc_ch3_ironhollow_smith",
+          "speaker_name": "Pak Bront",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Besi itu nggak suka diburu-buru. Duduk dulu.",
+          "actions": [
+            {
+              "type": "open_blacksmith"
+            }
+          ],
+          "next_node": null
+        },
+        {
+          "node_id": "hq",
+          "speaker_id": "npc_ch3_ironhollow_smith",
+          "speaker_name": "Pak Bront",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Bengkel yang dipegang Stonehand? Dia muridku yang paling keras kepala. Tempa di sana sama bagusnya. Jangan bilang aku yang ngomong.",
+          "next_node": "start"
+        },
+        {
+          "node_id": "later",
+          "speaker_id": "npc_ch3_ironhollow_smith",
+          "speaker_name": "Pak Bront",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Ya. Besinya juga nggak ke mana-mana.",
+          "next_node": null
+        }
+      ]
+    },
+    "field_ch3_ironhollow_smith_after": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_ch3_ironhollow_smith",
+          "speaker_name": "Pak Bront",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Tungku besarnya mati, jadi tungku kecilku akhirnya kedengaran lagi. Sini senjatanya.",
+          "choices": [
+            {
+              "label": "Tempa senjata.",
+              "next_node": "forge"
+            },
+            {
+              "label": "Nanti saja.",
+              "next_node": "later"
+            }
+          ],
+          "next_node": null
+        },
+        {
+          "node_id": "forge",
+          "speaker_id": "npc_ch3_ironhollow_smith",
+          "speaker_name": "Pak Bront",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Besi itu nggak suka diburu-buru. Duduk dulu.",
+          "actions": [
+            {
+              "type": "open_blacksmith"
+            }
+          ],
+          "next_node": null
+        },
+        {
+          "node_id": "later",
+          "speaker_id": "npc_ch3_ironhollow_smith",
+          "speaker_name": "Pak Bront",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Ya. Besinya juga nggak ke mana-mana.",
+          "next_node": null
+        }
+      ]
+    },
+    "field_ch3_ironhollow_smith": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_ch3_ironhollow_smith",
+          "speaker_name": "Pak Bront",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Di luar sana mereka menempa laras. Di sini aku cuma menempa yang bisa dipegang satu orang. Mau?",
+          "choices": [
+            {
+              "label": "Tempa senjata.",
+              "next_node": "forge"
+            },
+            {
+              "label": "Nanti saja.",
+              "next_node": "later"
+            }
+          ],
+          "next_node": null
+        },
+        {
+          "node_id": "forge",
+          "speaker_id": "npc_ch3_ironhollow_smith",
+          "speaker_name": "Pak Bront",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Besi itu nggak suka diburu-buru. Duduk dulu.",
+          "actions": [
+            {
+              "type": "open_blacksmith"
+            }
+          ],
+          "next_node": null
+        },
+        {
+          "node_id": "later",
+          "speaker_id": "npc_ch3_ironhollow_smith",
+          "speaker_name": "Pak Bront",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Ya. Besinya juga nggak ke mana-mana.",
+          "next_node": null
+        }
+      ]
+    },
+    "inspect_ch3_spire_smithy": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Pedang latihan murid menara. Bilahnya utuh, gagangnya gosong. Sepertinya sihirnya keluar dari ujung yang salah.",
+          "next_node": null
+        }
+      ]
+    },
+    "field_ch3_spire_smith_hq": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_ch3_spire_smith",
+          "speaker_name": "Kestra",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Semua murid mendadak mau belajar pakai pedang. Sihir saja ternyata nggak cukup. Kalian mau ditempa?",
+          "choices": [
+            {
+              "label": "Tempa senjata.",
+              "next_node": "forge"
+            },
+            {
+              "label": "Kalau di bengkel markas?",
+              "next_node": "hq"
+            },
+            {
+              "label": "Nanti saja.",
+              "next_node": "later"
+            }
+          ],
+          "next_node": null
+        },
+        {
+          "node_id": "forge",
+          "speaker_id": "npc_ch3_spire_smith",
+          "speaker_name": "Kestra",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Taruh di landasan. Kalau bijihnya mendengung, itu normal.",
+          "actions": [
+            {
+              "type": "open_blacksmith"
+            }
+          ],
+          "next_node": null
+        },
+        {
+          "node_id": "hq",
+          "speaker_id": "npc_ch3_spire_smith",
+          "speaker_name": "Kestra",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Aku dengar soal bengkel di Aethel-Crown. Tingkat tempaannya ikut senjatanya, jadi pilih saja yang paling dekat.",
+          "next_node": "start"
+        },
+        {
+          "node_id": "later",
+          "speaker_id": "npc_ch3_spire_smith",
+          "speaker_name": "Kestra",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Santai. Antreanku cuma tongkat patah.",
+          "next_node": null
+        }
+      ]
+    },
+    "field_ch3_spire_smith_after": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_ch3_spire_smith",
+          "speaker_name": "Kestra",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Semua murid mendadak mau belajar pakai pedang. Sihir saja ternyata nggak cukup. Kalian mau ditempa?",
+          "choices": [
+            {
+              "label": "Tempa senjata.",
+              "next_node": "forge"
+            },
+            {
+              "label": "Nanti saja.",
+              "next_node": "later"
+            }
+          ],
+          "next_node": null
+        },
+        {
+          "node_id": "forge",
+          "speaker_id": "npc_ch3_spire_smith",
+          "speaker_name": "Kestra",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Taruh di landasan. Kalau bijihnya mendengung, itu normal.",
+          "actions": [
+            {
+              "type": "open_blacksmith"
+            }
+          ],
+          "next_node": null
+        },
+        {
+          "node_id": "later",
+          "speaker_id": "npc_ch3_spire_smith",
+          "speaker_name": "Kestra",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Santai. Antreanku cuma tongkat patah.",
+          "next_node": null
+        }
+      ]
+    },
+    "field_ch3_spire_smith": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_ch3_spire_smith",
+          "speaker_name": "Kestra",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Di kota ini, orang cuma ingat pandai besi kalau sihirnya gagal. Jadi lumayan sering, sih. Ada perlu apa?",
+          "choices": [
+            {
+              "label": "Tempa senjata.",
+              "next_node": "forge"
+            },
+            {
+              "label": "Nanti saja.",
+              "next_node": "later"
+            }
+          ],
+          "next_node": null
+        },
+        {
+          "node_id": "forge",
+          "speaker_id": "npc_ch3_spire_smith",
+          "speaker_name": "Kestra",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Taruh di landasan. Kalau bijihnya mendengung, itu normal.",
+          "actions": [
+            {
+              "type": "open_blacksmith"
+            }
+          ],
+          "next_node": null
+        },
+        {
+          "node_id": "later",
+          "speaker_id": "npc_ch3_spire_smith",
+          "speaker_name": "Kestra",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Santai. Antreanku cuma tongkat patah.",
+          "next_node": null
+        }
+      ]
+    },
+    "inspect_ch3_gildencross_smithy": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Zirah berlapis emas, tipis sekali. Labelnya: \"Untuk dipajang. Jangan dipakai. Jangan diketuk. Jangan ditiup.\"",
+          "next_node": null
+        }
+      ]
+    },
+    "field_ch3_gildencross_smith_hq": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_ch3_gildencross_smith",
+          "speaker_name": "Elowen",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Pelanggan kayaku kabur semua, belum ada yang bayar. Untung kalian datang. Mau ditempa?",
+          "choices": [
+            {
+              "label": "Tempa senjata.",
+              "next_node": "forge"
+            },
+            {
+              "label": "Kalau di bengkel markas?",
+              "next_node": "hq"
+            },
+            {
+              "label": "Nanti saja.",
+              "next_node": "later"
+            }
+          ],
+          "next_node": null
+        },
+        {
+          "node_id": "forge",
+          "speaker_id": "npc_ch3_gildencross_smith",
+          "speaker_name": "Elowen",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Akhirnya, senjata yang dipakai beneran.",
+          "actions": [
+            {
+              "type": "open_blacksmith"
+            }
+          ],
+          "next_node": null
+        },
+        {
+          "node_id": "hq",
+          "speaker_id": "npc_ch3_gildencross_smith",
+          "speaker_name": "Elowen",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Punya bengkel sendiri di kastil? Iri, deh. Tempa di mana saja, hasilnya sama. Yang penting jangan dilapisi emas.",
+          "next_node": "start"
+        },
+        {
+          "node_id": "later",
+          "speaker_id": "npc_ch3_gildencross_smith",
+          "speaker_name": "Elowen",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Boleh. Aku balik melapisi sendok tamu hotel dulu.",
+          "next_node": null
+        }
+      ]
+    },
+    "field_ch3_gildencross_smith_after": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_ch3_gildencross_smith",
+          "speaker_name": "Elowen",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Pelanggan kayaku kabur semua, belum ada yang bayar. Untung kalian datang. Mau ditempa?",
+          "choices": [
+            {
+              "label": "Tempa senjata.",
+              "next_node": "forge"
+            },
+            {
+              "label": "Nanti saja.",
+              "next_node": "later"
+            }
+          ],
+          "next_node": null
+        },
+        {
+          "node_id": "forge",
+          "speaker_id": "npc_ch3_gildencross_smith",
+          "speaker_name": "Elowen",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Akhirnya, senjata yang dipakai beneran.",
+          "actions": [
+            {
+              "type": "open_blacksmith"
+            }
+          ],
+          "next_node": null
+        },
+        {
+          "node_id": "later",
+          "speaker_id": "npc_ch3_gildencross_smith",
+          "speaker_name": "Elowen",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Boleh. Aku balik melapisi sendok tamu hotel dulu.",
+          "next_node": null
+        }
+      ]
+    },
+    "field_ch3_gildencross_smith": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_ch3_gildencross_smith",
+          "speaker_name": "Elowen",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Di sini pedang dibeli buat digantung di dinding. Punyamu ada goresannya. Aku suka. Mau kutempa?",
+          "choices": [
+            {
+              "label": "Tempa senjata.",
+              "next_node": "forge"
+            },
+            {
+              "label": "Nanti saja.",
+              "next_node": "later"
+            }
+          ],
+          "next_node": null
+        },
+        {
+          "node_id": "forge",
+          "speaker_id": "npc_ch3_gildencross_smith",
+          "speaker_name": "Elowen",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Akhirnya, senjata yang dipakai beneran.",
+          "actions": [
+            {
+              "type": "open_blacksmith"
+            }
+          ],
+          "next_node": null
+        },
+        {
+          "node_id": "later",
+          "speaker_id": "npc_ch3_gildencross_smith",
+          "speaker_name": "Elowen",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Boleh. Aku balik melapisi sendok tamu hotel dulu.",
           "next_node": null
         }
       ]

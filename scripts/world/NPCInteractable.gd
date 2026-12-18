@@ -54,6 +54,10 @@ func interact(player_position: Vector3) -> void:
 		EventBus.dialogue_requested.emit(dialogue_id)
 
 
+func get_sprite() -> CharacterSprite3D:
+	return _sprite
+
+
 ## Menoleh sementara, mis. selama dialog cerita.
 func look(new_facing: CharacterSprite3D.Facing) -> void:
 	_sprite.show_idle(new_facing)

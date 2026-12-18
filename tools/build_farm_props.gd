@@ -1,6 +1,7 @@
 extends "res://tools/ship_builder.gd"
 ## Membentuk mesh ikatan jerami dan orang-orangan latihan ke `assets/meshes/`, dipakai HayBale.tscn,
-## HaySheaf.tscn, dan TrainingDummy.tscn.
+## HaySheaf.tscn, dan TrainingDummy.tscn, serta perlengkapan panen Solis-Acre: HarvestBale.tscn,
+## HarvestSheaf.tscn, dan FarmCart.tscn.
 ##
 ##     godot --headless --path . -s tools/build_farm_props.gd
 ##
@@ -10,6 +11,13 @@ const BALE_HALF: Vector3 = Vector3(0.52, 0.3, 0.33)
 const BALE_TWINES: Array[float] = [-0.25, 0.25]
 const SHEAF_WAIST: float = 0.52
 const ARM_Y: float = 1.16
+const HARVEST_HALF: Vector3 = Vector3(0.6, 0.37, 0.38)
+const HARVEST_TWINES: Array[float] = [-0.27, 0.27]
+const CART_HALF_LENGTH: float = 0.8
+const CART_HALF_WIDTH: float = 0.42
+const CART_FLOOR_Y: float = 0.56
+const WHEEL_RADIUS: float = 0.44
+const WHEEL_X: float = -0.12
 
 var _random: RandomNumberGenerator = RandomNumberGenerator.new()
 
@@ -22,6 +30,12 @@ func _initialize() -> void:
 	_save_part("hay_sheaf_%s")
 	_build_dummy()
 	_save_part("training_dummy_%s")
+	_build_harvest_bale()
+	_save_part("harvest_bale_%s")
+	_build_harvest_sheaf()
+	_save_part("harvest_sheaf_%s")
+	_build_cart()
+	_save_part("farm_cart_%s")
 	quit()
 
 
@@ -234,3 +248,129 @@ func _build_dummy() -> void:
 		var front: float = 0.232 - radius * 0.16
 		_add_spar(
 			ring[0], Vector3(0.0, 1.04, front - 0.07), Vector3(0.0, 1.045, front), radius, radius, 16)
+
+
+# --- Perlengkapan panen Solis-Acre: siluetnya tegas supaya terbaca dari kamera peta ---
+
+## Kulit ikatan kotak: sudutnya tajam, dengan lekuk di bawah tali dan alur tipis antarlapis.
+func _harvest_point(x: float, angle: float, extra: float = 0.0) -> Vector3:
+	var squeeze: float = 1.0
+	for twine: float in HARVEST_TWINES:
+		squeeze -= 0.1 * exp(-pow((x - twine) / 0.05, 2.0))
+	var groove: float = 0.008 * cos(x * TAU / 0.15)
+	var edge: Vector2 = _rounded(
+		angle, Vector2(HARVEST_HALF.z, HARVEST_HALF.y) * squeeze + Vector2.ONE * (groove + extra), 6.5)
+	return Vector3(x, maxf(0.004, edge.y + HARVEST_HALF.y), edge.x)
+
+
+func _build_harvest_bale() -> void:
+	# UV satuan supaya seratnya lurus, tidak ikut bergelombang di tiap alur.
+	_add_grid(_get_tool("straw"), 40, 32, func(u: float, v: float) -> Vector3:
+		return _harvest_point(lerpf(-HARVEST_HALF.x, HARVEST_HALF.x, u), v * TAU - PI * 0.5), true, true)
+	for side: float in [-1.0, 1.0]:
+		# Ujung potongnya rata dan lebih terang, dengan pangkal batang yang pendek dan rapat.
+		_add_grid(_get_tool("straw_end"), 32, 4, func(u: float, v: float) -> Vector3:
+			var point: Vector3 = _harvest_point(side * HARVEST_HALF.x, u * TAU - PI * 0.5)
+			var middle: Vector3 = Vector3(side * (HARVEST_HALF.x + 0.015), HARVEST_HALF.y, 0.0)
+			return point.lerp(middle, v * 0.998), side > 0.0)
+		for row: int in 8:
+			for column: int in 9:
+				var start: Vector3 = Vector3(
+					side * HARVEST_HALF.x, lerpf(0.06, HARVEST_HALF.y * 2.0 - 0.06, row / 7.0),
+					lerpf(-0.31, 0.31, column / 8.0)) + _jitter(0.02)
+				_add_strand(
+					start, Vector3(side, 0.0, 0.0) + _jitter(0.12), _random.randf_range(0.04, 0.07), 0.034)
+	for twine: float in HARVEST_TWINES:
+		_add_twine(func(angle: float) -> Vector3:
+			return _harvest_point(twine, angle, 0.012), 0.026, 32)
+		var knot: Vector3 = _harvest_point(twine, PI * 0.5, 0.03)
+		_add_box("rope", knot, Vector3(0.09, 0.06, 0.08), Basis(Vector3.UP, 0.5))
+
+
+func _build_harvest_sheaf() -> void:
+	var profile: Curve = Curve.new()
+	profile.max_value = 1.2
+	for point: Vector2 in [
+			Vector2(0.0, 0.33), Vector2(0.16, 0.27), Vector2(0.38, 0.18), Vector2(SHEAF_WAIST, 0.135),
+			Vector2(0.66, 0.18), Vector2(0.84, 0.27), Vector2(0.95, 0.25), Vector2(1.0, 0.002)]:
+		profile.add_point(point, 0.0, 0.0, Curve.TANGENT_LINEAR, Curve.TANGENT_LINEAR)
+	# UV satuan menjaga batangnya tetap tegak, tidak melilit.
+	_add_grid(_get_tool("straw"), 18, 24, func(u: float, v: float) -> Vector3:
+		var radius: float = profile.sample(u) * (1.0 + 0.09 * absf(sin(v * TAU * 4.0)))
+		return Vector3(cos(v * TAU - PI) * radius, u, sin(v * TAU - PI) * radius), true, true)
+	for index: int in 44:
+		var angle: float = index * 2.399963
+		var reach: float = sqrt((index + 0.5) / 44.0)
+		var out: Vector3 = Vector3(cos(angle), 0.0, sin(angle))
+		var tip: Vector3 = out * 0.24 * reach + Vector3.UP * (1.0 - 0.1 * reach)
+		var direction: Vector3 = out * reach * 0.75 + Vector3.UP
+		# Tangkai pendek dengan bulir gandum yang gemuk di ujungnya.
+		_add_strand(tip - direction * 0.05, direction, 0.14, 0.022)
+		_add_strand(tip + direction.normalized() * 0.08, direction, 0.15, 0.05)
+	for index: int in 22:
+		var angle: float = TAU * index / 22.0
+		var out: Vector3 = Vector3(cos(angle), 0.0, sin(angle))
+		_add_strand(out * 0.24 + Vector3.UP * 0.2, out * 0.5 + Vector3.DOWN, 0.2, 0.034)
+	for y: float in [SHEAF_WAIST - 0.03, SHEAF_WAIST + 0.015, SHEAF_WAIST + 0.06]:
+		_add_twine(func(angle: float) -> Vector3:
+			return Vector3(cos(angle) * 0.155, y, sin(angle) * 0.155), 0.025, 16)
+	_add_box("rope", Vector3(0.02, SHEAF_WAIST + 0.015, 0.18), Vector3(0.1, 0.09, 0.06))
+
+
+## Gerobak tangan: gagangnya menyambung dengan rangka, dan rodanya berjeruji.
+func _build_cart() -> void:
+	# Lantai dari empat papan memanjang, di atas rangka yang diteruskan menjadi gagang.
+	for index: int in 4:
+		_add_box(
+			"planks", Vector3(0.0, CART_FLOOR_Y, (index - 1.5) * 0.205),
+			Vector3(CART_HALF_LENGTH * 2.0, 0.05, 0.19))
+	for side: float in [-1.0, 1.0]:
+		_add_box(
+			"frame", Vector3(0.42, CART_FLOOR_Y - 0.075, side * 0.33), Vector3(2.5, 0.1, 0.09))
+		_add_spar(
+			"grip", Vector3(1.5, CART_FLOOR_Y - 0.075, side * 0.33),
+			Vector3(1.76, CART_FLOOR_Y - 0.075, side * 0.33), 0.062, 0.062, 8)
+		# Kaki penyangga di bawah gagang.
+		_add_box(
+			"frame", Vector3(0.68, 0.245, side * 0.33), Vector3(0.08, 0.49, 0.08))
+		for board: int in 2:
+			_add_box(
+				"planks", Vector3(0.0, CART_FLOOR_Y + 0.13 + board * 0.185, side * CART_HALF_WIDTH),
+				Vector3(CART_HALF_LENGTH * 2.0 - 0.02, 0.165, 0.05))
+		for x: float in [-0.7, 0.0, 0.7]:
+			_add_box(
+				"frame", Vector3(x, CART_FLOOR_Y + 0.17, side * (CART_HALF_WIDTH + 0.05)),
+				Vector3(0.09, 0.46, 0.06))
+		_add_wheel(side * (CART_HALF_WIDTH + 0.17))
+	for end: float in [-1.0, 1.0]:
+		for board: int in 2 if end < 0.0 else 1:
+			_add_box(
+				"planks", Vector3(end * (CART_HALF_LENGTH - 0.04), CART_FLOOR_Y + 0.13 + board * 0.185, 0.0),
+				Vector3(0.05, 0.16, CART_HALF_WIDTH * 2.0 - 0.07))
+	_add_box(
+		"frame", Vector3(1.28, CART_FLOOR_Y - 0.075, 0.0), Vector3(0.07, 0.07, 0.62))
+	_add_box("iron", Vector3(WHEEL_X, WHEEL_RADIUS, 0.0), Vector3(0.07, 0.07, 1.26))
+
+
+func _add_wheel(z: float) -> void:
+	var center: Vector3 = Vector3(WHEEL_X, WHEEL_RADIUS, z)
+	var segments: int = 18
+	var step: float = TAU / segments
+	for index: int in segments:
+		var turn: Basis = Basis(Vector3.BACK, index * step)
+		# Sedikit tumpang tindih di sambungannya supaya lingkarannya tidak berlubang.
+		_add_box(
+			"frame", center + turn * Vector3(0.0, WHEEL_RADIUS - 0.075, 0.0),
+			Vector3(2.0 * (WHEEL_RADIUS - 0.03) * tan(step * 0.5), 0.09, 0.09), turn)
+		_add_box(
+			"iron", center + turn * Vector3(0.0, WHEEL_RADIUS - 0.0175, 0.0),
+			Vector3(2.0 * WHEEL_RADIUS * tan(step * 0.5), 0.035, 0.11), turn)
+	for index: int in 4:
+		_add_box(
+			"spoke", center, Vector3(2.0 * (WHEEL_RADIUS - 0.1), 0.055, 0.05),
+			Basis(Vector3.BACK, index * PI / 4.0 + 0.2))
+	for layer: Vector2 in [Vector2(0.09, 0.14), Vector2(0.045, 0.19)]:
+		# Sumbunya digeser sehelai rambut karena `_add_spar` tidak menerima arah Z murni.
+		_add_spar(
+			"grip" if layer.x > 0.05 else "iron", center - Vector3(0.0005, 0.0, layer.y * 0.5),
+			center + Vector3(0.0005, 0.0, layer.y * 0.5), layer.x, layer.x, 12)

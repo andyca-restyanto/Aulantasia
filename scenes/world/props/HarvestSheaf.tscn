@@ -1,0 +1,66 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/tex_straw.png" id="tex_straw"]
+[ext_resource type="Texture2D" path="res://assets/textures/tex_straw_n.png" id="tex_straw_n"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/harvest_sheaf_straw.res" id="harvest_sheaf_straw"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/harvest_sheaf_straw_loose.res" id="harvest_sheaf_straw_loose"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/harvest_sheaf_rope.res" id="harvest_sheaf_rope"]
+[ext_resource type="Texture2D" path="res://assets/textures/fx_blob_shadow.png" id="shadow"]
+
+[sub_resource type="StandardMaterial3D" id="outline"]
+cull_mode = 1
+shading_mode = 0
+albedo_color = Color(0.24, 0.13, 0.06, 1)
+grow = true
+grow_amount = 0.018
+
+[sub_resource type="StandardMaterial3D" id="straw"]
+next_pass = SubResource("outline")
+albedo_texture = ExtResource("tex_straw")
+roughness = 0.95
+normal_enabled = true
+normal_texture = ExtResource("tex_straw_n")
+uv1_scale = Vector3(0.28, 0.5, 1)
+texture_filter = 2
+
+[sub_resource type="StandardMaterial3D" id="loose"]
+albedo_color = Color(1, 0.94, 0.72, 1)
+albedo_texture = ExtResource("tex_straw")
+roughness = 0.95
+normal_enabled = true
+normal_texture = ExtResource("tex_straw_n")
+texture_filter = 2
+
+[sub_resource type="StandardMaterial3D" id="rope"]
+albedo_color = Color(0.42, 0.18, 0.1, 1)
+roughness = 0.95
+texture_filter = 2
+
+[sub_resource type="BoxShape3D" id="shape0"]
+size = Vector3(0.66, 1, 0.66)
+
+[node name="HarvestSheaf" type="StaticBody3D"]
+
+[node name="Straw" type="MeshInstance3D" parent="."]
+mesh = ExtResource("harvest_sheaf_straw")
+surface_material_override/0 = SubResource("straw")
+
+[node name="Grain" type="MeshInstance3D" parent="."]
+mesh = ExtResource("harvest_sheaf_straw_loose")
+surface_material_override/0 = SubResource("loose")
+
+[node name="Twine" type="MeshInstance3D" parent="."]
+mesh = ExtResource("harvest_sheaf_rope")
+surface_material_override/0 = SubResource("rope")
+
+[node name="ContactShadow" type="Decal" parent="."]
+size = Vector3(1.1, 0.5, 0.95)
+texture_albedo = ExtResource("shadow")
+upper_fade = 0.5
+lower_fade = 0.5
+normal_fade = 0.6
+cull_mask = 1048573
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("shape0")

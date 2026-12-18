@@ -18,13 +18,38 @@ extends Area3D
 ## Seperti `locked_notice_key`, untuk `blocked_by_flag`.
 @export var blocked_notice_key: String = ""
 
+## `false` bila pemain kembali dari pertarungan atau memuat simpanan, sampai terbukti ia tidak
+## berdiri di area ini atau sudah keluar darinya. Tanpa ini ia langsung terlempar ke map lain.
+var _is_armed: bool = true
+
 
 func _ready() -> void:
+	_is_armed = not SceneFlow.is_restoring_position
 	body_entered.connect(_on_body_entered)
+	if _is_armed:
+		return
+	body_exited.connect(_on_body_exited)
+	_arm_if_player_outside()
+
+
+func _arm_if_player_outside() -> void:
+	for frame: int in StoryTrigger.SETTLE_FRAMES:
+		await get_tree().physics_frame
+		# Map bisa ditinggalkan selagi menunggu.
+		if not is_inside_tree():
+			return
+	if not get_overlapping_bodies().any(
+			func(body: Node3D) -> bool: return body is PlayerController3D):
+		_is_armed = true
+
+
+func _on_body_exited(body: Node3D) -> void:
+	if body is PlayerController3D:
+		_is_armed = true
 
 
 func _on_body_entered(body: Node3D) -> void:
-	if not body is PlayerController3D:
+	if not _is_armed or not body is PlayerController3D:
 		return
 	if not blocked_by_flag.is_empty() and GameState.get_flag(blocked_by_flag):
 		if not blocked_notice_key.is_empty():

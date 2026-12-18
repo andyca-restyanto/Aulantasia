@@ -20,6 +20,8 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/RecruitBanner.tscn" id="16_recruitbanner"]
 [ext_resource type="PackedScene" path="res://scenes/ui/PartyRosterUI.tscn" id="19_partyrosterui"]
 
+[ext_resource type="Script" path="res://scripts/world/DialogueGestures.gd" id="20_dialoguegestures"]
+
 [sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_1"]
 dof_blur_far_enabled = true
 dof_blur_far_distance = 16.5
@@ -82,6 +84,10 @@ script = ExtResource("17_patrolspawner")
 [node name="PartyStage" type="Node3D" parent="." node_paths=PackedStringArray("player")]
 unique_name_in_owner = true
 script = ExtResource("18_partystage")
+player = NodePath("../Player")
+
+[node name="DialogueGestures" type="Node" parent="." node_paths=PackedStringArray("player")]
+script = ExtResource("20_dialoguegestures")
 player = NodePath("../Player")
 
 [node name="OcclusionFader" type="Node" parent="." node_paths=PackedStringArray("target")]

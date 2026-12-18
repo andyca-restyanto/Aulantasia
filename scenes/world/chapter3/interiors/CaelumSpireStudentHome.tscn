@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/HouseInterior.tscn" id="houseinterior"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Bed.tscn" id="bed"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/DocumentDesk.tscn" id="documentdesk"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Table.tscn" id="table"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Stool.tscn" id="stool"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Crate.tscn" id="crate"]
+[ext_resource type="PackedScene" path="res://scenes/world/Inspectable.tscn" id="inspectable"]
+
+[node name="CaelumSpireStudentHome" instance=ExtResource("houseinterior")]
+map_id = "caelum_spire_student_home"
+
+[node name="Bed" parent="Props" instance=ExtResource("bed")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8, 0, -1.8)
+
+[node name="Bed2" parent="Props" instance=ExtResource("bed")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 0, 0.8)
+
+[node name="DocumentDesk" parent="Props" instance=ExtResource("documentdesk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1, 0, -2.4)
+
+[node name="DocumentDesk2" parent="Props" instance=ExtResource("documentdesk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 0, -2.4)
+
+[node name="Table" parent="Props" instance=ExtResource("table")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8, 0, 1.2)
+
+[node name="Stool" parent="Props" instance=ExtResource("stool")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0, 1.2)
+
+[node name="Crate" parent="Props" instance=ExtResource("crate")]
+transform = Transform3D(0.9659, 0, 0.2588, 0, 1, 0, -0.2588, 0, 0.9659, -4, 0, 2.3)
+
+[node name="Inspect" parent="." instance=ExtResource("inspectable")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8, 0, 2)
+dialogue_id = "inspect_ch3_student_notes"
+prompt_key = "inspect"
+
+[node name="ResidentSpawn" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0, -1)
+
+[node name="LootChest" parent="."]
+chest_id = "caelum_spire_student_home"
+
+[node name="ExitDoor" parent="."]
+target_scene_path = "res://scenes/world/chapter3/CaelumSpire.tscn"
+spawn_id = "from_student_home"

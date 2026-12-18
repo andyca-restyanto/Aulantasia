@@ -22,7 +22,7 @@ const LOCKED_COLOR: Color = Color(0.55, 0.55, 0.62)
 @export var preview_town_id: String = ""
 @export var preview_facility_id: String = ""
 
-## Kategori inventori yang bisa dijual di tiap toko.
+## Kategori inventori yang diperjualbelikan di tiap toko. Toko Rune punya stoknya sendiri.
 var _sell_categories: Dictionary[String, String] = {
 	"item_shop": GameState.CATEGORY_CONSUMABLE,
 	"armor_shop": GameState.CATEGORY_EQUIPMENT,
@@ -98,7 +98,7 @@ func open(town_id: String, facility_id: String) -> bool:
 	if shop.is_empty():
 		return false
 	_facility_id = facility_id
-	_stock.assign(DataManager.read_array(shop, "rune_ids" if _is_rune_shop() else "item_ids"))
+	_stock = _get_stock(town_id, shop)
 	_title_label.text = DataManager.read_string(shop, "name", "")
 	_sell_tab.text = _get_text("equip_rune" if _is_rune_shop() else "sell")
 	get_tree().paused = true
@@ -112,6 +112,27 @@ func close() -> void:
 		return
 	hide()
 	get_tree().paused = false
+
+
+## Dagangan toko ini. Barang yang bukan jenisnya (mis. perlengkapan di toko item) dilewati.
+func _get_stock(town_id: String, shop: Dictionary) -> Array[String]:
+	var stock: Array[String] = []
+	for goods_id: String in DataManager.read_array(
+			shop, "rune_ids" if _is_rune_shop() else "item_ids"):
+		if _is_sold_here(goods_id):
+			stock.append(goods_id)
+		else:
+			push_warning("ShopUI: '%s' bukan dagangan %s %s." % [goods_id, town_id, _facility_id])
+	return stock
+
+
+func _is_sold_here(goods_id: String) -> bool:
+	if _is_rune_shop():
+		return DataManager.has_entry("runes", goods_id)
+	return (
+		DataManager.has_entry(DataManager.ITEM_TABLE, goods_id)
+		and DataManager.read_string(DataManager.get_item(goods_id), "category", "")
+		== _sell_categories[_facility_id])
 
 
 func _is_rune_shop() -> bool:

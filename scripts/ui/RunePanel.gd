@@ -76,6 +76,10 @@ func _show_member(character_id: String) -> void:
 		_member_buttons[other].theme_type_variation = (
 			SELECTED_STYLE if other == character_id else COMPACT_STYLE)
 	_refresh_slots()
+	for slot_name: String in RuneRules.SLOTS:
+		if _slot_buttons[_slot_name].visible:
+			break
+		_slot_name = slot_name
 	_show_slot(_slot_name)
 
 
@@ -83,9 +87,9 @@ func _refresh_slots() -> void:
 	for slot_name: String in _slot_buttons:
 		var rune_id: String = _get_rune_id(slot_name)
 		var rune_text: String = RuneText.get_text("empty")
-		if not GameState.is_rune_slot_unlocked(_character_id, slot_name):
-			rune_text = RuneText.get_text("slot_locked")
-		elif not rune_id.is_empty():
+		# Slot yang belum terbuka tidak ditampilkan.
+		_slot_buttons[slot_name].visible = GameState.is_rune_slot_unlocked(_character_id, slot_name)
+		if not rune_id.is_empty():
 			rune_text = RuneText.get_rune_name(rune_id)
 		_slot_buttons[slot_name].text = RuneText.get_text("slot").format(
 			{"slot": RuneText.get_slot_name(slot_name), "rune": rune_text})
@@ -113,12 +117,8 @@ func _build_options() -> void:
 		option.queue_free()
 	var rune_id: String = _get_rune_id(_slot_name)
 	_message_label.text = ""
-	if not GameState.is_rune_slot_unlocked(_character_id, _slot_name):
-		_message_label.text = RuneText.get_text("hint_slot_locked")
-	elif RuneRules.is_rune_locked(rune_id):
-		_message_label.text = RuneText.get_text("hint_rune_locked").format(
-			{"name": RuneText.get_rune_name(rune_id)})
-	else:
+	# Rune yang menyatu dengan pemiliknya (Raiden) memang tidak punya pilihan.
+	if not RuneRules.is_rune_locked(rune_id):
 		if not rune_id.is_empty():
 			_add_option("", RuneText.get_text("remove"))
 		for stashed_id: String in GameState.get_stashed_rune_ids():

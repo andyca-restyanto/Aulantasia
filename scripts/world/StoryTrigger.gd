@@ -13,6 +13,8 @@ const SETTLE_FRAMES: int = 10
 ## Penghalang tambahan di luar `trigger_condition`, mis. untuk adegan opsional yang sudah lewat.
 @export var blocked_by_flag: String = ""
 @export var triggers_on_map_entered: bool = false
+## Menulis hasil pemeriksaan pemicu ini ke konsol, hanya di build debug.
+@export var logs_evaluation: bool = false
 
 ## `false` bila pemain kembali dari pertarungan atau memuat simpanan di dalam area ini,
 ## agar pemain yang kalah tidak langsung bertarung lagi sebelum keluar dan masuk kembali.
@@ -42,9 +44,7 @@ func _arm_if_player_outside() -> void:
 
 
 func _trigger() -> void:
-	if not blocked_by_flag.is_empty() and GameState.get_flag(blocked_by_flag):
-		return
-	if not GameState.can_trigger_dialogue(dialogue_id):
+	if not _can_trigger():
 		return
 	if encounter_id.is_empty():
 		EventBus.dialogue_requested.emit(dialogue_id)
@@ -55,8 +55,39 @@ func _trigger() -> void:
 	EventBus.battle_requested.emit(request)
 
 
+## Memeriksa `blocked_by_flag` dan `trigger_condition`, lalu mencatat hasilnya bila diminta.
+func _can_trigger() -> bool:
+	var obstacle: String = ""
+	if not blocked_by_flag.is_empty() and GameState.get_flag(blocked_by_flag):
+		obstacle = "blocked_by_flag '%s' menyala" % blocked_by_flag
+	elif not GameState.can_trigger_dialogue(dialogue_id):
+		obstacle = "trigger_condition belum terpenuhi: %s" % _describe_unmet_condition()
+	_log_evaluation("mulai" if obstacle.is_empty() else obstacle)
+	return obstacle.is_empty()
+
+
+func _describe_unmet_condition() -> String:
+	var dialogue: Dictionary = DataManager.get_dialogue(dialogue_id)
+	if not dialogue.has("trigger_condition"):
+		return "dialog tidak ada"
+	var condition: Dictionary = DataManager.read_dict(dialogue, "trigger_condition")
+	var unmet: PackedStringArray = []
+	for key: String in condition:
+		if not GameState.is_condition_met({key: condition[key]}):
+			unmet.append("%s '%s'" % [key, condition[key]])
+	return ", ".join(unmet)
+
+
+func _log_evaluation(outcome: String) -> void:
+	if logs_evaluation and OS.is_debug_build():
+		print("[%s] %s: %s" % [name, dialogue_id, outcome])
+
+
 func _on_body_entered(body: Node3D) -> void:
-	if not _is_armed or not body is PlayerController3D:
+	if not body is PlayerController3D:
+		return
+	if not _is_armed:
+		_log_evaluation("menunggu pemain keluar dari area dulu")
 		return
 	# Saat map baru dimuat, pemain sesaat tercatat di titik nol map sebelum dipindah ke pintu
 	# masuknya. Pastikan ia memang masih di sini.

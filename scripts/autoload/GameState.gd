@@ -107,19 +107,26 @@ var waiting_party: Array[String]:
 		return get_recruited_ids().filter(
 			func(id: String) -> bool: return is_awaiting_hq_bar(id) and not is_absent(id))
 
-## Spesialis markas yang sudah direkrut (`is_combatant()` = `false`), urut waktu perekrutan. Mereka
-## dihitung sebagai Gema dan tetap berbicara di cerita, tetapi tidak pernah bertarung.
+## Spesialis markas yang sudah direkrut (`is_combatant()` = `false`) dan tidak sedang ikut sebagai
+## tokoh kunci (`is_story_guest()`), urut waktu perekrutan. Mereka dihitung sebagai Gema dan tetap
+## berbicara di cerita, tetapi tidak pernah bertarung.
 var hq_specialists: Array[String]:
 	get:
 		return get_recruited_ids().filter(
 			func(id: String) -> bool:
-				return not is_combatant(id) and not is_guest(id) and not is_absent(id))
+				return (
+					not is_combatant(id) and not is_guest(id) and not is_story_guest(id)
+					and not is_absent(id)))
 
-## Guest yang sedang ikut (maksimal `GUEST_SIZE`), urut waktu bergabung. Terpisah dari party aktif
-## dan cadangan. Hanya untuk dibaca; ubah lewat `recruit_character()` dan `remove_guest()`.
+## Isi slot Guest (maksimal `GUEST_SIZE`), terpisah dari party aktif dan cadangan: tokoh kunci fase
+## cerita ini yang bukan petarung (`get_story_guests()`), lalu Guest urut waktu bergabung. Hanya
+## untuk dibaca; Guest diubah lewat `recruit_character()` dan `remove_guest()`.
 var guest_party: Array[String]:
 	get:
-		return _guest_ids.filter(func(id: String) -> bool: return not is_absent(id))
+		var guests: Array[String] = get_story_guests()
+		guests.append_array(
+			_guest_ids.filter(func(id: String) -> bool: return not is_absent(id)))
+		return guests.slice(0, GUEST_SIZE)
 
 ## Gema Cakrawala yang sudah terkumpul: `echo_number` -> ID karakter, urut nomor.
 ## Hanya untuk dibaca; Guest dan karakter tanpa nomor Gema tidak dihitung.
@@ -161,6 +168,8 @@ var _roster: Dictionary[String, CharacterState] = {}
 var _party_slots: Array[String] = []
 ## Anggota roster yang hanya bergabung sementara (lihat `RECRUIT_GUEST`), termasuk yang sedang dipinjam cerita.
 var _guest_ids: Array[String] = []
+## Isi `get_story_guests()` terakhir yang sudah diumumkan.
+var _last_story_guests: Array[String] = []
 ## Anggota yang sedang dipinjam cerita (lihat `remove_temporarily()`): ID -> slot asalnya.
 var _absent_members: Dictionary[String, int] = {}
 ## Anggota baru yang datang saat party penuh dan belum diputuskan pemain (lihat PartyRosterUI).
@@ -319,6 +328,7 @@ func load_game(slot_id: int) -> bool:
 	var saved_flags: Dictionary = data["flags"]
 	for flag_name: String in saved_flags:
 		_flags[flag_name] = DataManager.read_bool(saved_flags, flag_name, false)
+	_reopen_missables()
 
 	var saved_items: Dictionary = data["items"]
 	_item_counts.clear()
@@ -444,11 +454,12 @@ func _read_save(slot_id: int) -> Dictionary:
 	return data
 
 
-## Menerjemahkan ID item dan rune yang sudah berganti nama (`renamed_ids.json`) di simpanan lama.
+## Menerjemahkan ID item, rune, dan flag yang sudah berganti nama (`renamed_ids.json`) di simpanan lama.
 func _apply_renamed_ids(data: Dictionary) -> void:
 	var items: Dictionary = DataManager.get_entry("renamed_ids", "items")
 	var runes: Dictionary = DataManager.get_entry("renamed_ids", "runes")
 	_rename_keys(data["items"], items)
+	_rename_keys(data["flags"], DataManager.get_entry("renamed_ids", "flags"))
 	if data.get("rune_stash") is Dictionary:
 		_rename_keys(data["rune_stash"], runes)
 	for saved: Variant in (data["roster"] as Dictionary).values():
@@ -564,6 +575,20 @@ func _lock_missables(flag_name: String) -> void:
 		for open_flag: String in DataManager.read_array(missable, "close_flags"):
 			set_flag(open_flag, false)
 		set_flag(DataManager.read_string(missable, "locked_flag", ""))
+		if OS.is_debug_build():
+			print("[Missable] '%s' terkunci oleh '%s'" % [done_flag, flag_name])
+
+
+## Simpanan dari sebelum sebuah batas waktu dimundurkan bisa terkunci padahal batas barunya belum
+## lewat. Yang punya `reopen_flag` dibuka lagi dari awal permintaannya; barang yang sudah didapat tetap ada.
+func _reopen_missables() -> void:
+	for done_flag: String in DataManager.get_ids(MISSABLE_TABLE):
+		var missable: Dictionary = DataManager.get_entry(MISSABLE_TABLE, done_flag)
+		if (
+				missable.has("reopen_flag") and is_missable_locked(done_flag)
+				and not get_flag(DataManager.read_string(missable, "locked_by_flag", ""))):
+			_flags[DataManager.read_string(missable, "locked_flag", "")] = false
+			_flags[DataManager.read_string(missable, "reopen_flag", "")] = true
 
 
 # --- Roster ---
@@ -619,7 +644,7 @@ func recruit_character(character_id: String, recruit_type: String = RECRUIT_ALLI
 	if not DataManager.read_bool(data, "recruitable", false):
 		push_warning("GameState: karakter '%s' tidak bisa direkrut." % character_id)
 		return false
-	if recruit_type == RECRUIT_GUEST and _guest_ids.size() >= GUEST_SIZE:
+	if recruit_type == RECRUIT_GUEST and guest_party.size() >= GUEST_SIZE:
 		push_warning("GameState: tempat Guest penuh, '%s' tidak bisa bergabung." % character_id)
 		return false
 
@@ -799,12 +824,6 @@ func _clamp_spell_charges(state: CharacterState) -> void:
 ## (spell dengan level di luar 1-4 diabaikan).
 func get_equipped_spells(state: CharacterState) -> Array[Dictionary]:
 	return _get_rune_spells(state).filter(is_spell_unlocked)
-
-
-## Entri spell dari rune yang terpasang yang `unlock_condition`-nya belum terpenuhi.
-func get_locked_spells(state: CharacterState) -> Array[Dictionary]:
-	return _get_rune_spells(state).filter(
-		func(spell: Dictionary) -> bool: return not is_spell_unlocked(spell))
 
 
 func _get_rune_spells(state: CharacterState) -> Array[Dictionary]:
@@ -1185,29 +1204,51 @@ func can_leave_party(character_id: String) -> bool:
 ## `story_party.json` yang `condition`-nya terpenuhi. Yang belum direkrut, sedang dipinjam cerita,
 ## atau bukan anggota tempur dilewati.
 func get_story_members() -> Array[String]:
-	var members: Array[String] = []
-	for phase_id: String in DataManager.get_ids(STORY_PARTY_TABLE):
-		var phase: Dictionary = DataManager.get_entry(STORY_PARTY_TABLE, phase_id)
-		if not is_condition_met(DataManager.read_dict(phase, "condition")):
-			continue
-		for member: Variant in DataManager.read_array(phase, "members"):
-			var character_id: String = str(member)
-			if (
-					is_recruited(character_id) and is_combatant(character_id)
-					and not is_guest(character_id) and not is_absent(character_id)):
-				members.append(character_id)
-		break
-	return members
+	return _read_story_phase("members").filter(is_combatant)
 
 
 func is_story_member(character_id: String) -> bool:
 	return character_id != EMPTY_SLOT and get_story_members().has(character_id)
 
 
+## Tokoh kunci bukan petarung yang ikut selama fase cerita sekarang: `guests` fase itu di
+## `story_party.json`. Mereka mengisi slot Guest dan terkunci di sana, tetapi tetap anggota tetap
+## yang dihitung sebagai Gema. Di luar fasenya mereka kembali bertugas di markas.
+func get_story_guests() -> Array[String]:
+	return _read_story_phase("guests").filter(
+		func(id: String) -> bool: return not is_combatant(id)).slice(0, GUEST_SIZE)
+
+
+func is_story_guest(character_id: String) -> bool:
+	return get_story_guests().has(character_id)
+
+
+## Isi daftar `key` pada fase pertama yang `condition`-nya terpenuhi. Yang belum direkrut, sedang
+## dipinjam cerita, atau ikut sebagai Guest biasa dilewati.
+func _read_story_phase(key: String) -> Array[String]:
+	var found: Array[String] = []
+	for phase_id: String in DataManager.get_ids(STORY_PARTY_TABLE):
+		var phase: Dictionary = DataManager.get_entry(STORY_PARTY_TABLE, phase_id)
+		if not is_condition_met(DataManager.read_dict(phase, "condition")):
+			continue
+		if phase.has(key):
+			for entry: Variant in DataManager.read_array(phase, key):
+				var character_id: String = str(entry)
+				if (
+						is_recruited(character_id) and not is_guest(character_id)
+						and not is_absent(character_id)):
+					found.append(character_id)
+		break
+	return found
+
+
 ## Memasukkan tokoh kunci yang belum ada di party aktif, dari cadangan maupun bar markas. Bila party
-## penuh, satu anggota yang bukan tokoh kunci pindah ke cadangan.
+## penuh, satu anggota yang bukan tokoh kunci pindah ke cadangan. Pergantian tokoh kunci di slot
+## Guest ikut diumumkan.
 func _seat_story_members() -> void:
-	var has_changed: bool = false
+	var story_guests: Array[String] = get_story_guests()
+	var has_changed: bool = story_guests != _last_story_guests
+	_last_story_guests = story_guests
 	for character_id: String in get_story_members():
 		if _party_slots.has(character_id):
 			continue
@@ -1347,6 +1388,9 @@ func is_condition_met(condition: Dictionary) -> bool:
 			# Mencegah adegan sekali jalan terulang.
 			"blocked_by_flag":
 				if get_flag(target):
+					return false
+			"recruited":
+				if not is_recruited(target):
 					return false
 			"not_recruited":
 				if is_recruited(target):

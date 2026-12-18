@@ -188,6 +188,12 @@ func _remember_return_scene() -> void:
 	_return_scene_path = "" if current_scene == null else current_scene.scene_file_path
 	if _return_scene_path.is_empty():
 		_return_scene_path = ProjectSettings.get_setting("application/run/main_scene", "")
+	# `player_moved` hanya dipancarkan saat pemain berjalan sendiri, jadi setelah digerakkan adegan
+	# (mis. RallyTrigger) posisi yang tercatat masih yang lama.
+	var map: WorldMap = current_scene as WorldMap
+	if map != null:
+		_field_position = map.get_player_position()
+		_has_field_position = true
 
 
 ## `win_dialogue` diputar setelah field dimuat; kosong = tidak ada.
@@ -196,6 +202,9 @@ func _return_to_field(win_dialogue: String) -> void:
 	get_tree().change_scene_to_file(_return_scene_path)
 	await get_tree().scene_changed
 	is_restoring_position = false
+	var map: WorldMap = get_tree().current_scene as WorldMap
+	if map != null:
+		await map.leave_exit_area()
 	if win_dialogue.is_empty():
 		return
 	if not EventBus.dialogue_requested.has_connections():
@@ -296,6 +305,9 @@ func _on_event_bus_war_battle_finished(is_victory: bool) -> void:
 	var finished_battle: WarBattleRequest = _war_battle
 	_war_battle = null
 	if is_victory:
+		if not finished_battle.return_spawn_id.is_empty():
+			_spawn_id = finished_battle.return_spawn_id
+			_has_field_position = false
 		_return_to_field(finished_battle.on_win_dialogue)
 		return
 	_change_scene(ProjectSettings.get_setting("application/run/main_scene", ""), "")

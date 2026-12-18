@@ -158,6 +158,14 @@ func _go_to_node(next_node_id: String) -> void:
 		_finish_dialogue()
 		return
 	var next_node: Dictionary = DataManager.get_dialogue_node(_dialogue_id, next_node_id)
+	# Baris ber-`condition` yang belum terpenuhi dilewati, beserta aksinya.
+	while next_node.has("condition") and not GameState.is_condition_met(
+			DataManager.read_dict(next_node, "condition")):
+		next_node_id = DataManager.read_optional_string(next_node, "next_node")
+		if next_node_id.is_empty():
+			next_node = {}
+		else:
+			next_node = DataManager.get_dialogue_node(_dialogue_id, next_node_id)
 	if next_node.is_empty():
 		_finish_dialogue()
 	else:

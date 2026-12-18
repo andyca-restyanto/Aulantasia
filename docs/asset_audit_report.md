@@ -87,10 +87,10 @@ Semua NPC ini terdaftar di `npcs.json`.
 
 | ID | Battle sheet | Yang tampil sekarang |
 |---|---|---|
-| `boss_ch3_furnace_overseer` (Mandor Tungku Zepharion) | **Belum ada** | `enemy_zepharion_heavy_guard_sheet.png` |
+| `boss_ch3_furnace_overseer` (Mandor Tungku Zepharion) | Ada | `boss_ch3_furnace_overseer_battle_sheet.png` |
 | `boss_ch3_malakor` (Inkuisitor Malakor) | Tidak didaftarkan | `enemy_inquisitor_malakor_sheet.png` |
-| `boss_ch3_crown_sentinel` (Penjaga Mahkota) | **Belum ada** | `boss_aethelgard_construct_sheet.png` |
-| `boss_ch3_northwatch_warden` (Panglima Gerbang Northwatch) | **Belum ada** | `enemy_zepharion_captain_sheet.png` |
+| `boss_ch3_crown_sentinel` (Penjaga Mahkota) | Ada | `boss_ch3_crown_sentinel_battle_sheet.png` |
+| `boss_ch3_northwatch_warden` (Panglima Gerbang Northwatch) | Ada | `boss_ch3_northwatch_warden_battle_sheet.png` |
 | `enemy_ch3_kaelen_duel` (Kaelen) | Ada | `char_ch3_kaelen_battle_sheet.png` |
 
 ## Kuda dan acuan

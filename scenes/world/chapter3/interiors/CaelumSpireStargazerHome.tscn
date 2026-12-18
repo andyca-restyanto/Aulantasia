@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/HouseInterior.tscn" id="houseinterior"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/RuneStand.tscn" id="runestand"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Shelf.tscn" id="shelf"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/DocumentDesk.tscn" id="documentdesk"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Chair.tscn" id="chair"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Bed.tscn" id="bed"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Crystal.tscn" id="crystal"]
+[ext_resource type="PackedScene" path="res://scenes/world/Inspectable.tscn" id="inspectable"]
+
+[node name="CaelumSpireStargazerHome" instance=ExtResource("houseinterior")]
+map_id = "caelum_spire_stargazer_home"
+
+[node name="RuneStand" parent="Props" instance=ExtResource("runestand")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 0, -2.1)
+
+[node name="Shelf" parent="Props" instance=ExtResource("shelf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 0, -2.7)
+
+[node name="Shelf2" parent="Props" instance=ExtResource("shelf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 0, -2.7)
+
+[node name="DocumentDesk" parent="Props" instance=ExtResource("documentdesk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 1)
+
+[node name="Chair" parent="Props" instance=ExtResource("chair")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 0.1)
+
+[node name="Bed" parent="Props" instance=ExtResource("bed")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 0, 1)
+
+[node name="Crystal" parent="Props" instance=ExtResource("crystal")]
+transform = Transform3D(0.433, 0, 0.25, 0, 0.5, 0, -0.25, 0, 0.433, 0.8, 0, -2.5)
+
+[node name="Inspect" parent="." instance=ExtResource("inspectable")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 1.8)
+dialogue_id = "inspect_ch3_stargazer_chart"
+prompt_key = "inspect"
+
+[node name="ResidentSpawn" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.2)
+
+[node name="LootChest" parent="."]
+chest_id = "caelum_spire_stargazer_home"
+
+[node name="ExitDoor" parent="."]
+target_scene_path = "res://scenes/world/chapter3/CaelumSpire.tscn"
+spawn_id = "from_stargazer_home"

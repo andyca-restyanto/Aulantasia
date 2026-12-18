@@ -43,6 +43,7 @@ var _run_multiplier: float = 1.0
 var _heading: float = 0.0
 var _target_heading: float = 0.0
 var _is_in_dialogue: bool = false
+var _is_running_to_point: bool = false
 ## Objek yang dipakai bila pemain menekan `interact`; `null` jika tidak ada.
 var _interaction_target: Interactable
 var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity", 9.8)
@@ -105,6 +106,7 @@ func _physics_process(delta: float) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if _interaction_target != null and event.is_action_pressed(&"interact"):
 		get_viewport().set_input_as_handled()
+		_face_target()
 		_interaction_target.interact(global_position)
 
 
@@ -120,6 +122,15 @@ func setup(new_character_id: String) -> void:
 	_run_dust.scale = Vector3.ONE * miniature_scale
 	_stop_animation()
 	_refresh_control()
+
+
+func get_sprite() -> CharacterSprite3D:
+	return _sprite
+
+
+## `true` selama `run_to()` menggerakkannya.
+func is_running_to_point() -> bool:
+	return _is_running_to_point
 
 
 ## Langsung menghadap ke satu arah tanpa berputar.
@@ -149,8 +160,19 @@ func run_to(destination: Vector3, speed: float) -> void:
 		global_position = start.lerp(goal, elapsed / seconds)
 		_turn(delta)
 		_animate_stride(speed, delta), 0.0, seconds, seconds)
+	_is_running_to_point = true
 	await tween.finished
+	_is_running_to_point = false
 	_stop_animation()
+
+
+## Menoleh ke orang yang diajak bicara. Benda (peti, papan) tidak membuatnya berbalik.
+func _face_target() -> void:
+	var npc: NPCInteractable = _interaction_target as NPCInteractable
+	if npc == null or npc.npc_id.is_empty():
+		return
+	var direction: Vector3 = npc.global_position - global_position
+	look(CharacterSprite3D.get_facing(Vector2(direction.x, direction.z)))
 
 
 ## Berhenti di tempat dan melepas objek yang sedang disorot.

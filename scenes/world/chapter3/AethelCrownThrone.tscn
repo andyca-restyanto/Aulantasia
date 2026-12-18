@@ -16,6 +16,7 @@
 [ext_resource type="PackedScene" path="res://scenes/world/DialogueActor.tscn" id="dialogueactor"]
 [ext_resource type="Script" path="res://scripts/world/MapExit.gd" id="mapexit"]
 [ext_resource type="Script" path="res://scripts/world/DialogueFacing.gd" id="dialoguefacing"]
+[ext_resource type="PackedScene" path="res://scenes/world/NPC.tscn" id="npc"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_1"]
 material = ExtResource("mat_cobble")
@@ -483,18 +484,6 @@ dialogue_id = "ch3_ev13_crown_sentinel"
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1, 0)
 shape = SubResource("BoxShape3D_50")
 
-[node name="CrownSentinel" parent="Actors" instance=ExtResource("dialogueactor")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, -2.4)
-npc_id = "boss_ch3_crown_sentinel"
-dialogue_id = "ch3_ev13_crown_sentinel"
-enter_node_id = "start"
-
-[node name="CrownSentinel2" parent="Actors" instance=ExtResource("dialogueactor")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, -2.6)
-npc_id = "boss_ch3_crown_sentinel"
-dialogue_id = "ch3_ev13b_castle_claimed"
-enter_node_id = "start"
-
 [node name="ExitDoor" type="Area3D" parent="Story"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 6.7)
 collision_layer = 0
@@ -510,3 +499,9 @@ shape = SubResource("BoxShape3D_51")
 [node name="DialogueFacing" type="Node" parent="Story" node_paths=PackedStringArray("player")]
 script = ExtResource("dialoguefacing")
 player = NodePath("../../Player")
+
+[node name="CrownSentinel" parent="Actors" instance=ExtResource("npc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.4)
+npc_id = "boss_ch3_crown_sentinel"
+facing = 0
+blocked_by_flag = "castle_hq_obtained"

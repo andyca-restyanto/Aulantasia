@@ -30,6 +30,34 @@ static func is_rune_locked(rune_id: String) -> bool:
 	return rune.has("is_locked") and DataManager.read_bool(rune, "is_locked", false)
 
 
+## Jumlah `amount` semua `passive_effect` bertipe `type` dari Rune yang terpasang.
+static func get_passive_total(rune_ids: Array[String], type: String) -> float:
+	var total: float = 0.0
+	for amount: float in _get_passive_amounts(rune_ids, type):
+		total += amount
+	return total
+
+
+## `amount` terbesar dari `passive_effect` bertipe `type`, atau `fallback` bila tidak ada.
+static func get_passive_maximum(rune_ids: Array[String], type: String, fallback: float) -> float:
+	var highest: float = fallback
+	for amount: float in _get_passive_amounts(rune_ids, type):
+		highest = maxf(highest, amount)
+	return highest
+
+
+static func _get_passive_amounts(rune_ids: Array[String], type: String) -> Array[float]:
+	var amounts: Array[float] = []
+	for rune_id: String in rune_ids:
+		var rune: Dictionary = DataManager.get_rune(rune_id)
+		if not rune.has("passive_effect"):
+			continue
+		var effect: Dictionary = DataManager.read_dict(rune, "passive_effect")
+		if DataManager.read_string(effect, "type", "") == type:
+			amounts.append(DataManager.read_float(effect, "amount", 0.0))
+	return amounts
+
+
 ## Batas charge per level spell menurut level karakter; indeks 0 = spell level 1.
 ##
 ## `gained_at_levels` berisi satu daftar per spell level: tiap angkanya adalah level karakter saat

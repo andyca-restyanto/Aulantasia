@@ -2,20 +2,24 @@ class_name InnUI
 extends CanvasLayer
 ## Layar penginapan: konfirmasi menginap, transisi tidur, dan memilih slot simpan (SaveLoadMenu).
 ##
-## Simpan diminta lewat `EventBus.save_requested`, baik dari GuestLedger, setelah menginap,
-## dari titik simpan di dungeon, maupun dari PartyMenu. Map yang memuat layar ini = titik simpan.
+## Simpan diminta lewat `EventBus.save_requested`, baik dari penjaga penginapan, setelah menginap,
+## maupun dari titik simpan di dungeon. Tombol Save Game di menu jeda hanya ada bila
+## `allows_menu_save` menyala; di penginapan menyimpan selalu lewat penjaganya.
 ## Permainan dijeda selama layar ini terbuka.
 ## Teks dari `inn` di `menu_text.json`.
 
 signal _answered(is_confirmed: bool)
 
-## Dipakai PartyMenu untuk mengetahui apakah pemain sedang berada di titik simpan.
+## Dipakai `can_save_from_menu()`.
 const GROUP: StringName = &"save_points"
 
 @export var fade_seconds: float = 0.8
 @export var sleep_seconds: float = 1.6
 ## Kunci judul daftar slot simpan di `inn` pada `menu_text.json`.
 @export var save_title_key: String = "ledger"
+
+## Nyalakan hanya di titik simpan luar penginapan (mata air), yang tidak punya penjaga.
+@export var allows_menu_save: bool = false
 
 @onready var _panel: Control = %Panel
 @onready var _title_label: Label = %TitleLabel
@@ -36,6 +40,12 @@ func _ready() -> void:
 	_confirm_button.pressed.connect(_answered.emit.bind(true))
 	_cancel_button.pressed.connect(_answered.emit.bind(false))
 	EventBus.save_requested.connect(_on_event_bus_save_requested)
+
+
+## `true` bila peta sekarang boleh menyimpan lewat tombol di menu jeda.
+static func can_save_from_menu(tree: SceneTree) -> bool:
+	return tree.get_nodes_in_group(GROUP).any(
+		func(inn: InnUI) -> bool: return inn.allows_menu_save)
 
 
 func _exit_tree() -> void:

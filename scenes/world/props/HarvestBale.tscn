@@ -1,0 +1,80 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/tex_straw.png" id="tex_straw"]
+[ext_resource type="Texture2D" path="res://assets/textures/tex_straw_n.png" id="tex_straw_n"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/harvest_bale_straw.res" id="harvest_bale_straw"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/harvest_bale_straw_end.res" id="harvest_bale_straw_end"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/harvest_bale_straw_loose.res" id="harvest_bale_straw_loose"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/harvest_bale_rope.res" id="harvest_bale_rope"]
+[ext_resource type="Texture2D" path="res://assets/textures/fx_blob_shadow.png" id="shadow"]
+
+[sub_resource type="StandardMaterial3D" id="outline"]
+cull_mode = 1
+shading_mode = 0
+albedo_color = Color(0.24, 0.13, 0.06, 1)
+grow = true
+grow_amount = 0.018
+
+[sub_resource type="StandardMaterial3D" id="straw"]
+next_pass = SubResource("outline")
+albedo_texture = ExtResource("tex_straw")
+roughness = 0.95
+normal_enabled = true
+normal_texture = ExtResource("tex_straw_n")
+uv1_scale = Vector3(0.36, 0.9, 1)
+texture_filter = 2
+
+[sub_resource type="StandardMaterial3D" id="end"]
+next_pass = SubResource("outline")
+albedo_color = Color(0.86, 0.76, 0.58, 1)
+albedo_texture = ExtResource("tex_straw")
+roughness = 0.95
+normal_enabled = true
+normal_texture = ExtResource("tex_straw_n")
+texture_filter = 2
+
+[sub_resource type="StandardMaterial3D" id="loose"]
+albedo_color = Color(1, 0.95, 0.76, 1)
+albedo_texture = ExtResource("tex_straw")
+roughness = 0.95
+normal_enabled = true
+normal_texture = ExtResource("tex_straw_n")
+texture_filter = 2
+
+[sub_resource type="StandardMaterial3D" id="rope"]
+albedo_color = Color(0.34, 0.17, 0.09, 1)
+roughness = 0.95
+texture_filter = 2
+
+[sub_resource type="BoxShape3D" id="shape0"]
+size = Vector3(1.32, 0.8, 0.84)
+
+[node name="HarvestBale" type="StaticBody3D"]
+
+[node name="Straw" type="MeshInstance3D" parent="."]
+mesh = ExtResource("harvest_bale_straw")
+surface_material_override/0 = SubResource("straw")
+
+[node name="Ends" type="MeshInstance3D" parent="."]
+mesh = ExtResource("harvest_bale_straw_end")
+surface_material_override/0 = SubResource("end")
+
+[node name="CutStems" type="MeshInstance3D" parent="."]
+mesh = ExtResource("harvest_bale_straw_loose")
+surface_material_override/0 = SubResource("loose")
+
+[node name="Twine" type="MeshInstance3D" parent="."]
+mesh = ExtResource("harvest_bale_rope")
+surface_material_override/0 = SubResource("rope")
+
+[node name="ContactShadow" type="Decal" parent="."]
+size = Vector3(1.75, 0.5, 1.25)
+texture_albedo = ExtResource("shadow")
+upper_fade = 0.5
+lower_fade = 0.5
+normal_fade = 0.6
+cull_mask = 1048573
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = SubResource("shape0")

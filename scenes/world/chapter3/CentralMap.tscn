@@ -119,8 +119,17 @@ size = Vector3(0.3, 1, 0.3)
 [sub_resource type="BoxShape3D" id="BoxShape3D_19"]
 size = Vector3(1, 2, 5)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_20"]
-size = Vector3(3, 2, 1.2)
+[sub_resource type="BoxShape3D" id="BoxShape3D_smoke0"]
+size = Vector3(1.2, 2, 9)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_smoke1"]
+size = Vector3(1.2, 2, 9)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_smoke2"]
+size = Vector3(11, 2, 1.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_smoke3"]
+size = Vector3(11, 2, 1.2)
 
 [node name="CentralMap" instance=ExtResource("fieldbase")]
 map_id = "central_map"
@@ -608,17 +617,31 @@ npc_id = "npc_zepharion_officer"
 dialogue_id = "ch3_ev02b_frostgate_pursuit"
 enter_node_id = "start"
 miniature_scale = 0.7
+enter_offset = Vector3(-1.2, 0, -4)
+move_speed = 5.0
 
 [node name="SmokeTrigger" type="Area3D" parent="Story"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 33, 0, 3.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 33, 0, 4.2)
 collision_layer = 0
 monitorable = false
 script = ExtResource("storytrigger")
 dialogue_id = "ch3_ev06_smoke_over_central"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Story/SmokeTrigger"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1, 0)
-shape = SubResource("BoxShape3D_20")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 1, 1.4)
+shape = SubResource("BoxShape3D_smoke0")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Story/SmokeTrigger"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 1, 1.4)
+shape = SubResource("BoxShape3D_smoke1")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Story/SmokeTrigger"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1, 5.4)
+shape = SubResource("BoxShape3D_smoke2")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="Story/SmokeTrigger"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1, -8)
+shape = SubResource("BoxShape3D_smoke3")
 
 [node name="EncounterManager" type="Node" parent="."]
 script = ExtResource("encountermanager")

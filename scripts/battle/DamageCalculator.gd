@@ -29,7 +29,7 @@ static func is_in_range(
 
 
 ## Serangan senjata: (PWR + serangan senjata) x `attack_factor` melawan DEF. Bisa meleset (SKL vs SPD),
-## ditangkis (peluang Block target), dan kritis (LCK). `power_multiplier` untuk skill musuh.
+## ditangkis (peluang Block target), dan kritis (LCK + pasif Rune). `power_multiplier` untuk skill musuh.
 static func calculate_attack(
 		attacker: BattleUnit, target: BattleUnit, rng: RandomNumberGenerator,
 		power_multiplier: float = 1.0) -> HitResult:
@@ -51,7 +51,8 @@ static func calculate_attack(
 		return blocked
 
 	var critical_chance: float = (
-		attacker.get_stat("lck") * DataManager.read_float(rules, "critical_per_luck", 0.0))
+		attacker.get_stat("lck") * DataManager.read_float(rules, "critical_per_luck", 0.0)
+		+ attacker.get_critical_bonus())
 	var is_critical: bool = rng.randf() < critical_chance
 	var power: float = get_attack_power(attacker) * power_multiplier * DataManager.read_float(
 		DataManager.get_entry("battle_rules", "damage"), "attack_factor", 1.0)

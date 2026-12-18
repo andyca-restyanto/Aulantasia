@@ -1,0 +1,51 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/HouseInterior.tscn" id="houseinterior"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Bed.tscn" id="bed"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Table.tscn" id="table"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Stool.tscn" id="stool"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Sack.tscn" id="sack"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Barrel.tscn" id="barrel"]
+[ext_resource type="PackedScene" path="res://scenes/world/Inspectable.tscn" id="inspectable"]
+
+[node name="ValenportLodgerHome" instance=ExtResource("houseinterior")]
+map_id = "valenport_lodger_home"
+
+[node name="Bed" parent="Props" instance=ExtResource("bed")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8, 0, -1.9)
+
+[node name="Bed2" parent="Props" instance=ExtResource("bed")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 0, -1.9)
+
+[node name="Bed3" parent="Props" instance=ExtResource("bed")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 0, 1)
+
+[node name="Table" parent="Props" instance=ExtResource("table")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9, 0, 1.2)
+
+[node name="Stool" parent="Props" instance=ExtResource("stool")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7, 0, 1.2)
+
+[node name="Sack" parent="Props" instance=ExtResource("sack")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0, -2.4)
+
+[node name="Sack2" parent="Props" instance=ExtResource("sack")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3, 0, -2.5)
+
+[node name="Barrel" parent="Props" instance=ExtResource("barrel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0, -2.5)
+
+[node name="Inspect" parent="." instance=ExtResource("inspectable")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9, 0, 2)
+dialogue_id = "inspect_ch3_lodger_ticket"
+prompt_key = "inspect"
+
+[node name="ResidentSpawn" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.2)
+
+[node name="LootChest" parent="."]
+chest_id = "valenport_lodger_home"
+
+[node name="ExitDoor" parent="."]
+target_scene_path = "res://scenes/world/chapter3/Valenport.tscn"
+spawn_id = "from_lodger_home"

@@ -10,6 +10,9 @@ extends Sprite3D
 ##
 ## Bila di samping sheet ada normal map-nya (`{nama_sheet}_n.png`, susunan frame yang sama), badannya
 ## ikut berlekuk terkena cahaya. Tanpa file itu tampilannya seperti biasa.
+##
+## Selama dialog (`begin_conversation()` sampai `end_conversation()`) yang sedang diam bernapas,
+## berkedip, dan bisa diberi gestur lewat `play_gesture()`; diatur DialogueGestures.
 
 ## Urutan nilai = urutan baris di spritesheet.
 enum Facing { DOWN, DOWN_LEFT, LEFT, UP_LEFT, UP, UP_RIGHT, RIGHT, DOWN_RIGHT }
@@ -55,6 +58,9 @@ const RENDER_LAYER: int = 2
 const STEPS_PER_CYCLE: float = 2.0
 const LIT_SHADER: Shader = preload("res://assets/textures/character_sprite.gdshader")
 
+## Letak mata dan dagu tiap sheet, hasil `tools/build_sprite_faces.py`.
+const FACE_TABLE: String = "sprite_faces"
+
 ## Ukuran sprite dibanding standar; di bawah 1 untuk World Map. Atur sebelum `setup()`.
 var display_scale: float = 1.0
 ## Atur sebelum `setup()`.
@@ -84,6 +90,20 @@ var _stand_height: float = 0.0
 var _proportion: Vector2 = Vector2.ONE
 ## `null` selama memakai material bawaan (lihat `use_plain_material()`).
 var _lit_material: ShaderMaterial
+## Entri sheet ini di `sprite_faces.json`; kosong = tidak berkedip, dan mengangguk dengan badannya.
+var _face_data: Dictionary = {}
+
+var _is_conversing: bool = false
+## Isi `gestures` di `field_text.json`.
+var _talk_settings: Dictionary = {}
+var _breath_time: float = 0.0
+var _blink_left: float = 0.0
+var _next_blink: float = 0.0
+var _gesture_tween: Tween
+## Kaki terangkat (unit), badan memendek (0-1), dan kepala turun (piksel sprite).
+var _gesture_pose: Vector3 = Vector3.ZERO
+## Tinggi sprite yang terakhir diatur di sini; bila berubah, adegan lain sedang menggerakkannya.
+var _talk_height: float = 0.0
 
 
 ## Oktan terdekat (0-7) dari arah di layar.
@@ -102,6 +122,8 @@ func _process(delta: float) -> void:
 	elif _is_sheet_idle and _sheet_idle_fps > 0.0:
 		_anim_time += delta * _sheet_idle_fps
 		frame = int(_facing) * _walk_frames + int(_anim_time) % _walk_frames
+	if _is_conversing:
+		_animate_conversation(delta)
 
 
 ## Memuat sheet dan parameter animasi dari entri karakter atau musuh.
@@ -123,6 +145,7 @@ func setup(data: Dictionary) -> void:
 	_is_sheet_idle = false
 	_anim_time = 0.0
 	_proportion = Vector2.ONE
+	_face_data = {}
 
 	frame = 0
 	_set_mirrored(false)
@@ -157,6 +180,7 @@ static func create_lit_material(albedo: Texture2D, normal_map: Texture2D = null)
 ## Kembali ke material bawaan Sprite3D. Panggil sebelum memudarkan sprite (alpha cut dimatikan) atau
 ## memutarnya, karena material cahaya selalu memotong alpha dan menghadap kamera.
 func use_plain_material() -> void:
+	end_conversation()
 	_lit_material = null
 	material_override = null
 
@@ -201,11 +225,12 @@ func show_seated(facing: Facing) -> void:
 	_has_overworld_sheet = false
 	_is_sheet_idle = false
 	_set_mirrored(false)
-	# Normal map-nya mengikuti susunan sheet, jadi tidak berlaku untuk pose yang baru disusun ini.
-	_apply_lit_material()
 	frame = 0
 	hframes = 1
 	vframes = 1
+	# Letak wajah dan normal map mengikuti susunan sheet, jadi tidak berlaku untuk pose baru ini.
+	_face_data = {}
+	_apply_lit_material()
 	var seat_row: int = (SEATED_HIP_ROW + SEATED_THIGH_HEIGHT) * frame_size.y / 128
 	offset.y = seat_row - texture.get_height() * 0.5 - position.y / pixel_size
 
@@ -274,6 +299,117 @@ func reset_stride() -> void:
 	apply_weight(0.0, 0.0)
 
 
+## Mulai bernapas dan berkedip. `settings` = isi `gestures` di `field_text.json`.
+func begin_conversation(settings: Dictionary) -> void:
+	if _is_conversing or _lit_material == null:
+		return
+	_is_conversing = true
+	_talk_settings = settings
+	# Mulai dari titik berbeda, supaya semua orang tidak bernapas dan berkedip serempak.
+	_breath_time = randf() * TAU
+	_blink_left = 0.0
+	_next_blink = randf() * _pick_blink_pause()
+	_talk_height = position.y
+
+
+## Kembali ke sikap diam biasa. Sprite yang sedang digerakkan adegan lain tidak diubah tingginya.
+func end_conversation() -> void:
+	if not _is_conversing:
+		return
+	_is_conversing = false
+	_stop_gesture()
+	_set_eyes_closed(false)
+	if is_equal_approx(position.y, _talk_height):
+		reset_stride()
+
+
+## Gestur singkat, mis. mengangguk. `move` = satu entri `moves` di `gestures`: `nod` (kepala turun,
+## piksel), `lift` (unit), `squash` (0-1), `seconds`, dan `repeats`.
+func play_gesture(move: Dictionary) -> void:
+	if not _is_conversing or not _is_resting():
+		return
+	_stop_gesture()
+	var half: float = DataManager.read_float(move, "seconds", 0.3) * 0.5
+	var nod: float = DataManager.read_float(move, "nod", 0.0)
+	var squash: float = DataManager.read_float(move, "squash", 0.0)
+	if not _face_data.has("chins"):
+		# Tanpa letak dagu kepalanya tidak bisa digerakkan sendiri, jadi badannya yang menunduk.
+		squash += nod * WORLD_PIXEL_SIZE
+		nod = 0.0
+	var target: Vector3 = Vector3(DataManager.read_float(move, "lift", 0.0), squash, nod)
+	_gesture_tween = create_tween().set_trans(Tween.TRANS_SINE)
+	_gesture_tween.set_loops(maxi(1, DataManager.read_int(move, "repeats", 1)))
+	_gesture_tween.tween_property(self, "_gesture_pose", target, half)
+	_gesture_tween.tween_property(self, "_gesture_pose", Vector3.ZERO, half)
+
+
+func _stop_gesture() -> void:
+	if _gesture_tween != null:
+		_gesture_tween.kill()
+	_gesture_pose = Vector3.ZERO
+	if _lit_material != null:
+		_lit_material.set_shader_parameter("head_drop", 0.0)
+
+
+## `true` bila sprite berdiri diam dan tidak sedang digerakkan langkah atau adegan lain.
+func _is_resting() -> bool:
+	var is_idle: bool = _state == State.IDLE if _has_overworld_sheet else _is_sheet_idle
+	return is_idle and (
+		is_equal_approx(position.y, _talk_height)
+		or is_equal_approx(position.y, _stand_height * _proportion.y))
+
+
+func _animate_conversation(delta: float) -> void:
+	if not _is_resting():
+		_stop_gesture()
+		_set_eyes_closed(false)
+		# Mulai melangkah di tengah gestur: kakinya kembali menapak.
+		if is_equal_approx(position.y, _talk_height):
+			reset_stride()
+			_talk_height = position.y
+		return
+	_breath_time += delta * TAU / DataManager.read_float(_talk_settings, "breath_seconds", 3.0)
+	var breath: float = sin(_breath_time) * DataManager.read_float(
+		_talk_settings, "breath_depth", 0.0)
+	apply_weight(_gesture_pose.x * display_scale, _gesture_pose.y + breath)
+	_talk_height = position.y
+	if _face_data.has("chins"):
+		var direction: int = DIRECTION_ROWS - int(_facing) if flip_h else int(_facing)
+		var chins: Array = DataManager.read_array(_face_data, "chins")
+		_lit_material.set_shader_parameter("chin_row", float(chins[direction]))
+		# Piksel utuh, supaya gambarnya tetap tajam.
+		_lit_material.set_shader_parameter("head_drop", roundf(_gesture_pose.z))
+	_next_blink -= delta
+	_blink_left -= delta
+	if _next_blink <= 0.0:
+		_blink_left = DataManager.read_float(_talk_settings, "blink_seconds", 0.12)
+		_next_blink = _pick_blink_pause()
+	_set_eyes_closed(_blink_left > 0.0)
+
+
+func _pick_blink_pause() -> float:
+	var limits: Array = DataManager.read_array(_talk_settings, "blink_pause")
+	return randf_range(float(limits[0]), float(limits[1])) if limits.size() == 2 else 4.0
+
+
+func _set_eyes_closed(is_closed: bool) -> void:
+	if _lit_material == null:
+		return
+	var boxes: Array = []
+	if is_closed and _face_data.has("eyes"):
+		boxes = DataManager.read_dict(_face_data, "eyes").get(str(frame), [])
+	# Kotaknya dihitung dari sudut frame, sedangkan shader menghitung dari sudut sheet.
+	var corner: Vector2 = Vector2(frame_coords) * texture.get_size() / Vector2(hframes, vframes)
+	for index: int in 2:
+		var box: Vector4 = Vector4.ZERO
+		if index < boxes.size():
+			var values: Array = boxes[index]
+			box = Vector4(corner.x + float(values[0]), corner.y + float(values[1]),
+				float(values[2]), float(values[3]))
+		_lit_material.set_shader_parameter(
+			"closed_eye_a" if index == 0 else "closed_eye_b", box)
+
+
 static func _read_proportion(sprite_data: Dictionary) -> Vector2:
 	if not sprite_data.has("proportion"):
 		return Vector2.ONE
@@ -299,6 +435,9 @@ func _load_overworld_sheet(
 	hframes = grid.x
 	vframes = grid.y
 	_frames_per_direction = maxi(1, grid.x * grid.y / OVERWORLD_DIRECTIONS)
+	var sheet_name: String = path.get_file().get_basename()
+	if DataManager.has_entry(FACE_TABLE, sheet_name):
+		_face_data = DataManager.get_entry(FACE_TABLE, sheet_name)
 	_read_state_frames(sprite_data)
 	_walk_frames = _state_frames[State.WALK].size()
 	_apply_lit_material(path)
@@ -375,6 +514,10 @@ func _apply_lit_material(sheet_path: String = "") -> void:
 		return
 	_lit_material = create_lit_material(texture, TextureFallback.load_normal_map(sheet_path))
 	_lit_material.set_shader_parameter("is_mirrored", flip_h)
+	_lit_material.set_shader_parameter("sheet_grid", Vector2(hframes, vframes))
+	if _face_data.has("skin"):
+		_lit_material.set_shader_parameter(
+			"eyelid_color", DataManager.read_color(_face_data, "skin", Color.WHITE))
 	material_override = _lit_material
 
 

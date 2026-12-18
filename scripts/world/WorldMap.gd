@@ -28,6 +28,25 @@ static func find_map_id(node: Node) -> String:
 	return "world_map"
 
 
+func get_player_position() -> Vector3:
+	return _player.global_position
+
+
+## Dipanggil sekembali dari pertarungan: menggeser pemain bila ia berdiri terlalu dekat dengan pintu
+## keluar (lihat SafeReturn). Langsung selesai bila posisinya sudah aman.
+func leave_exit_area() -> void:
+	if not SafeReturn.is_near_exit(_player):
+		return
+	# Tabrakan peta yang baru dimuat belum terdaftar sebelum langkah fisika pertama.
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	if not is_inside_tree():
+		return
+	_player.global_position = SafeReturn.find_position(_player)
+	_camera_rig.snap_to_target()
+	EventBus.player_moved.emit(_player.global_position)
+
+
 ## Bisa diganti kelas turunan (lihat WorldMapController).
 func _get_start_position(map_data: Dictionary) -> Vector3:
 	return SceneFlow.get_field_position(map_data, _player.global_position)

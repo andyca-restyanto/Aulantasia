@@ -151,7 +151,8 @@ func _show_spells() -> void:
 	_open_options(_show_commands)
 	for rune_id: String in _actor.get_rune_ids():
 		var rune: Dictionary = DataManager.get_rune(rune_id)
-		var spells: Array = DataManager.read_array(rune, "spells")
+		# Sihir yang belum bisa dipakai tidak ditampilkan sama sekali.
+		var spells: Array = DataManager.read_array(rune, "spells").filter(_is_spell_open)
 		if spells.is_empty():
 			continue
 		_add_header(DataManager.read_string(rune, "name", rune_id))
@@ -160,25 +161,17 @@ func _show_spells() -> void:
 	_focus_first_option()
 
 
+## Segelnya sudah terbuka, dan level karakternya sudah punya charge di spell level itu.
+func _is_spell_open(spell: Dictionary) -> bool:
+	var level: int = DataManager.read_int(spell, "spell_level", 1)
+	return _actor.get_spells().has(spell) and _actor.max_spell_charges[level - 1] > 0
+
+
 func _add_spell_option(spell: Dictionary) -> void:
 	var level: int = DataManager.read_int(spell, "spell_level", 1)
-	var spell_name: String = DataManager.read_string(spell, "name", "")
-	if _actor.get_locked_spells().has(spell):
-		_add_option(_get_text("labels", "locked_spell_option").format({
-			"level": level,
-			"name": spell_name,
-			"requirement": _describe_unlock_condition(
-				DataManager.read_dict(spell, "unlock_condition")),
-		}), false)
-		return
-	# Level karakter belum cukup untuk punya charge di spell level ini.
-	if _actor.max_spell_charges[level - 1] <= 0:
-		_add_option(_get_text("labels", "unopened_spell_option").format(
-			{"level": level, "name": spell_name}), false)
-		return
 	_add_data_option(_get_text("labels", "spell_option").format({
 		"level": level,
-		"name": spell_name,
+		"name": DataManager.read_string(spell, "name", ""),
 		"charges": _actor.spell_charges[level - 1],
 		"max_charges": _actor.max_spell_charges[level - 1],
 	}), BattleAction.Type.RUNE, spell, _show_spells, _actor.can_cast(spell))
@@ -316,13 +309,6 @@ func _place_cursor(cursor: Control, unit: BattleUnit) -> void:
 
 func _get_text(section: String, key: String) -> String:
 	return DataManager.read_string(DataManager.get_entry("battle_text", section), key, key)
-
-
-func _describe_unlock_condition(condition: Dictionary) -> String:
-	var text: String = _get_text("unlock_conditions", DataManager.read_string(condition, "type", ""))
-	if condition.has("required_count"):
-		text = text.format({"count": DataManager.read_int(condition, "required_count", 0)})
-	return text
 
 
 func _describe_action(

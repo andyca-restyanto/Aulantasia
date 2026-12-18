@@ -11,6 +11,9 @@ extends Node
 const MIN_DISTANCE: float = 0.3
 
 @export var player: PlayerController3D
+## `false` = pemeran yang ditata di scene tetap menghadap arah aslinya; hanya pemain, NPC, dan anggota
+## party yang dimunculkan PartyStage yang menoleh.
+@export var turns_stage_actors: bool = true
 
 ## Selama diisi, semua pemeran melihat ke sini, mis. hewan yang tidak berbicara. Kosong lagi di baris
 ## berikutnya.
@@ -53,9 +56,11 @@ func _process(_delta: float) -> void:
 
 func _turn(member: Node3D, facing: CharacterSprite3D.Facing) -> void:
 	if member == player:
-		if player.facing != facing:
+		if player.facing != facing and not player.is_running_to_point():
 			player.look(facing)
 	elif member is DialogueActor:
+		if not turns_stage_actors and not member.get_parent() is PartyStage:
+			return
 		(member as DialogueActor).look(facing)
 	elif member is NPCInteractable:
 		(member as NPCInteractable).look(facing)

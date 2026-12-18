@@ -39,6 +39,11 @@ SQUARE_TOLERANCE = 0.02
 CHROMA_GREEN = (0, 255, 0)
 # Serpihan yang lebih kecil dari ini (piksel frame) dibuang.
 SPECK_PIXELS = 16
+# Sheet yang bagian tembus pandangnya (sayap) digambar AI di atas latar hijau. Warnanya tidak punya
+# hijau sendiri, jadi rona hijaunya dihilangkan di seluruh badan, bukan hanya di tepi.
+TRANSLUCENT_STEMS = {"mon_ch3_gilded_locust_battle_sheet"}
+# Batas hijau terhadap merah di sheet itu: emas paling kuning masih di bawahnya.
+GOLD_GREEN_RATIO = 0.9
 
 
 def key_out_green(rgb: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
@@ -133,6 +138,14 @@ def square_cells(source: Image.Image) -> Image.Image:
     return result
 
 
+def remove_green_tint(frame: Image.Image) -> Image.Image:
+    """Mengembalikan warna sayap yang tercampur hijau latar; warna lain tidak berubah."""
+    pixels = np.asarray(frame).copy()
+    red, green, blue = (pixels[..., index].astype(float) for index in range(3))
+    pixels[..., 1] = np.minimum(green, np.maximum(red * GOLD_GREEN_RATIO, blue))
+    return Image.fromarray(pixels)
+
+
 def build_sheet(path: Path) -> Image.Image:
     source = Image.open(path).convert("RGB")
     if abs(source.width / COLUMNS / (source.height / ROWS) - 1) > SQUARE_TOLERANCE:
@@ -145,6 +158,8 @@ def build_sheet(path: Path) -> Image.Image:
                 (column + CELL_INSET) * width, (row + CELL_INSET) * height,
                 (column + 1 - CELL_INSET) * width, (row + 1 - CELL_INSET) * height]
             frame = build_frame(source.crop([round(value) for value in box]))
+            if path.stem in TRANSLUCENT_STEMS:
+                frame = remove_green_tint(frame)
             sheet.paste(frame, (column * FRAME, row * FRAME))
     return sheet
 

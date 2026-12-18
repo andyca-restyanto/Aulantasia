@@ -6,7 +6,7 @@ Prompt battle sheet untuk sembilan monster baru wilayah Central. Tiap blok sudah
 - [2. Prompt monster](#2-prompt-monster)
 - [3. Daftar file](#3-daftar-file)
 
-Sekarang kesembilannya memakai gambar sementara dari `tools/build_ch3_monster_sprites.py`. Potret dialog tidak diperlukan.
+Kesembilannya sudah memakai gambar asli dari `assets/sprites/ch3/`. Prompt ini dipakai bila gambarnya ingin dibuat ulang. Potret dialog tidak diperlukan.
 
 ## 1. Cara pakai
 

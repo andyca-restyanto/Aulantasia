@@ -7,6 +7,8 @@ extends NPCInteractable
 ## tokonya setelah ucapan itu selesai.
 
 var _facility_id: String = ""
+## Syarat dari `away` fasilitasnya: selama terpenuhi ia berada di peta lain, jadi posnya kosong.
+var _away_condition: Dictionary = {}
 ## Sedang berdiri di dekat pemain sebagai pemeran dialog (PartyStage).
 var _is_staged: bool = false
 
@@ -26,6 +28,10 @@ func setup_resident(character_id: String, facility_id: String) -> void:
 		DataManager.read_dict(facility, "dialogues") if facility.has("dialogues") else {})
 	_npc_dialogues = (
 		DataManager.read_array(dialogues, character_id) if dialogues.has(character_id) else [])
+	var away: Dictionary = (
+		DataManager.read_dict(facility, "away") if facility.has("away") else {})
+	_away_condition = (
+		DataManager.read_dict(away, character_id) if away.has(character_id) else {})
 	facing = _read_facing(facility)
 
 
@@ -45,7 +51,8 @@ func _is_present() -> bool:
 	return (
 		super() and not _is_staged and GameState.is_recruited(npc_id)
 		and not GameState.is_absent(npc_id) and not GameState.active_party.has(npc_id)
-		and CastleRules.is_facility_open(_facility_id))
+		and CastleRules.is_facility_open(_facility_id)
+		and (_away_condition.is_empty() or not GameState.is_condition_met(_away_condition)))
 
 
 func _open_shop(_dialogue_id: String) -> void:

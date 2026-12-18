@@ -46,9 +46,9 @@
           "scene_path": "res://scenes/castle/CastleFloor1.tscn",
           "area": "interior",
           "position": [
-            -3.4,
+            -1.4,
             0,
-            -1.9
+            -0.6
           ],
           "facing": "down",
           "condition": {
@@ -3744,6 +3744,50 @@
       }
     },
     {
+      "id": "npc_ch3_evelyn_guard",
+      "name": "Penjaga Rumah",
+      "role": "Penjaga suruhan Corvus",
+      "town": "Gildencross",
+      "sprite_id": "npc_dock_guard",
+      "placements": [
+        {
+          "scene_path": "res://scenes/world/chapter3/Gildencross.tscn",
+          "area": "exterior",
+          "position": [
+            28.5,
+            0,
+            -5.9
+          ],
+          "facing": "down",
+          "condition": {
+            "blocked_by_flag": "ch3_council_exposed"
+          }
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {
+            "required_flag": "ch3_sub_evelyn_done"
+          },
+          "text": "Nyonya sudah pindah? Kapan? Lewat mana?! ...Jangan bilang siapa-siapa, ya."
+        },
+        {
+          "condition": {},
+          "text": "Nyonya Evelyn dijaga demi keselamatannya. Keluarga boleh masuk lima menit. Kalian keluarga, kan? Bilang saja iya."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#5c6c84"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_dock_guard_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_dock_guard_sheet.png"
+      }
+    },
+    {
       "id": "npc_frostgate_woodcutter",
       "name": "Pak Eskil",
       "role": "Penebang kayu",
@@ -4564,8 +4608,31 @@
       "role": "Penjaga lemari besi",
       "town": "Gildencross",
       "sprite_id": "npc_ch3_banker",
-      "placements": [],
-      "dialogues": [],
+      "placements": [
+        {
+          "scene_path": "res://scenes/world/chapter3/interiors/GildencrossVault.tscn",
+          "area": "interior",
+          "position": [
+            1.8,
+            0,
+            -0.7
+          ],
+          "facing": "down",
+          "condition": {}
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {
+            "required_flag": "ch3_vault_opened"
+          },
+          "text": "Lemari empat belas? Kosong. Dari dulu juga kosong. Aku nggak lihat siapa-siapa."
+        },
+        {
+          "condition": {},
+          "text": "Ruang ini tertutup untuk umum. Jangan menyentuh apa pun."
+        }
+      ],
       "field_sprite": {
         "frame_size": 128,
         "walk_frames": 4,
@@ -4641,13 +4708,92 @@
       }
     },
     {
+      "id": "npc_ch3_harlan",
+      "name": "Harlan",
+      "role": "Kurir Valenport",
+      "town": "Valenport",
+      "sprite_id": "npc_misstown_ferryman",
+      "placements": [
+        {
+          "scene_path": "res://scenes/world/chapter3/interiors/ValenportLodgerHome.tscn",
+          "area": "interior",
+          "position": [
+            -1.7,
+            0,
+            -0.5
+          ],
+          "facing": "right",
+          "condition": {
+            "required_flag": "ch3_side_dock_done"
+          }
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {},
+          "text": "Aku cuti dulu. Kata Nira sampai tahun depan. Kata Tomi selamanya."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "hframes": 4,
+        "vframes": 15,
+        "animations": {
+          "idle": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "walk": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "run": [
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "placeholder_color": "#8c8466"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_misstown_ferryman_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_misstown_ferryman_sheet.png"
+      }
+    },
+    {
       "id": "npc_ch3_ren",
       "name": "Ren",
       "role": "Pelari dari Timur",
       "town": "Wilayah Timur",
       "sprite_id": "npc_ch3_ren",
-      "placements": [],
-      "dialogues": [],
+      "placements": [
+        {
+          "scene_path": "res://scenes/castle/CastleFloor1.tscn",
+          "area": "interior",
+          "position": [
+            1.3,
+            0,
+            3.4
+          ],
+          "facing": "down",
+          "condition": {
+            "required_flag": "ch3_eastern_call_heard"
+          }
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {},
+          "text": "Kakiku masih gemetar. Tapi kalau kalian mau jalan sekarang, aku ikut sekarang."
+        }
+      ],
       "field_sprite": {
         "frame_size": 128,
         "walk_frames": 4,
@@ -4921,7 +5067,7 @@
       "dialogues": [
         {
           "condition": {},
-          "text": "Semua obat di sini bercap resmi. Capnya lebih mahal dari obatnya."
+          "text": "Semua obat di sini bercap resmi. Capnya lebih mahal dari obatnya. Kalau cari jubah, ke bengkel tempa, ya."
         }
       ],
       "field_sprite": {
@@ -4967,7 +5113,7 @@
       "dialogues": [
         {
           "condition": {},
-          "text": "Gandum nggak kujual dulu, itu buat semua orang. Obat boleh."
+          "text": "Gandum nggak kujual dulu, itu buat semua orang. Obat boleh. Topi sama sepatu ada di bengkel tempa."
         }
       ],
       "field_sprite": {
@@ -5096,6 +5242,122 @@
       }
     },
     {
+      "id": "npc_ch3_valenport_armorer",
+      "name": "Bu Ottilie",
+      "role": "Penjual seragam",
+      "town": "Valenport",
+      "sprite_id": "npc_ch3_ironhollow_innkeeper",
+      "placements": [],
+      "dialogues": [
+        {
+          "condition": {},
+          "text": "Jubah panitera kebesaran semua ukurannya. Kata Konsil, biar kelihatan berwibawa."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "hframes": 4,
+        "vframes": 15,
+        "animations": {
+          "idle": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "walk": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "run": [
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "placeholder_color": "#748686"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_ch3_ironhollow_innkeeper_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_brindle_innkeeper_sheet.png"
+      }
+    },
+    {
+      "id": "npc_ch3_solis_armorer",
+      "name": "Jory",
+      "role": "Penjual perlengkapan ladang",
+      "town": "Solis-Acre",
+      "sprite_id": "npc_forge_assistant",
+      "placements": [],
+      "dialogues": [
+        {
+          "condition": {},
+          "text": "Topinya sudah lulus uji: tiga musim di kepala orang-orangan sawah."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#c76b35"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_forge_assistant_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_forge_assistant_sheet.png"
+      }
+    },
+    {
+      "id": "npc_ch3_gildencross_armorer",
+      "name": "Tuan Perrin",
+      "role": "Penjual barang lelang",
+      "town": "Gildencross",
+      "sprite_id": "npc_ch3_council_clerk",
+      "placements": [],
+      "dialogues": [
+        {
+          "condition": {},
+          "text": "Semuanya bekas bangsawan, dan semuanya dilelang karena utang. Yang ini malah belum sempat dipakai."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "hframes": 4,
+        "vframes": 15,
+        "animations": {
+          "idle": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "walk": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "run": [
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "placeholder_color": "#6c8cac"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_ch3_council_clerk_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_ishwara_tailor_sheet.png"
+      }
+    },
+    {
       "id": "npc_ch3_gildencross_dealer",
       "name": "Si Tanpa Nama",
       "role": "Pedagang pasar gelap",
@@ -5105,7 +5367,7 @@
       "dialogues": [
         {
           "condition": {},
-          "text": "Barang bagus, harga wajar. Asalnya? Kamu nggak nanya, aku nggak bohong."
+          "text": "Barang bagus, harga wajar. Asalnya? Kamu nggak nanya, aku nggak bohong. Yang bisa dipakai di badan dijual di bengkel tempa."
         }
       ],
       "field_sprite": {
@@ -5139,6 +5401,1625 @@
       "assets": {
         "overworld_sprite": "res://assets/sprites/npc_ch3_gildencross_dealer_overworld_sheet.png",
         "sprite_sheet": "res://assets/sprites/npc_misstown_rune_seller_sheet.png"
+      }
+    },
+    {
+      "id": "npc_ch3_valenport_judge",
+      "name": "Hakim Rosalind",
+      "role": "Hakim yang sudah pensiun",
+      "town": "Valenport",
+      "sprite_id": "npc_ishwara_innkeeper",
+      "placements": [
+        {
+          "scene_path": "res://scenes/world/chapter3/interiors/ValenportJudgeHome.tscn",
+          "area": "interior",
+          "spawn_point": "ResidentSpawn",
+          "facing": "down",
+          "condition": {}
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {
+            "required_flag": "ch3_council_exposed"
+          },
+          "text": "Dua belas kursi itu akhirnya kosong. Semoga yang duduk berikutnya mau mendengar dulu."
+        },
+        {
+          "condition": {
+            "required_flag": "ch3_valenport_escaped"
+          },
+          "text": "Lewat saluran air, ya? Dulu aku juga pulang lewat sana kalau sidangnya kelewat malam."
+        },
+        {
+          "condition": {
+            "required_flag": "ch3_valenport_rejected"
+          },
+          "text": "Sebelas lawan satu? Zamanku dulu, hasil serapi itu malah bikin curiga."
+        },
+        {
+          "condition": {},
+          "text": "Kalau mau ke balai sidang, bicara yang pendek saja. Mereka cuma ingat kalimat terakhir."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#8c8494"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_ishwara_innkeeper_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_ishwara_innkeeper_sheet.png"
+      }
+    },
+    {
+      "id": "npc_ch3_valenport_scribe",
+      "name": "Pak Edric",
+      "role": "Juru salin poster Konsil",
+      "town": "Valenport",
+      "sprite_id": "npc_aethelgard_rune_seller",
+      "placements": [
+        {
+          "scene_path": "res://scenes/world/chapter3/interiors/ValenportScribeHome.tscn",
+          "area": "interior",
+          "spawn_point": "ResidentSpawn",
+          "facing": "down",
+          "condition": {}
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {
+            "required_flag": "ch3_council_exposed"
+          },
+          "text": "Sekarang aku menyalin surat permintaan maaf. Tiga ratus lembar. Pegal, tapi senang."
+        },
+        {
+          "condition": {
+            "required_flag": "ch3_valenport_escaped"
+          },
+          "text": "Poster barunya belum kukerjakan. Tintaku \"habis\". Kira-kira habis sampai minggu depan."
+        },
+        {
+          "condition": {},
+          "text": "Hidungnya jelek, ya? Sengaja. Upahnya kan per lembar, bukan per kemiripan."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#6f6a8c"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_aethelgard_rune_seller_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_aethelgard_rune_seller_sheet.png"
+      }
+    },
+    {
+      "id": "npc_ch3_valenport_lodger",
+      "name": "Bu Nira",
+      "role": "Pengungsi dari Vaelen",
+      "town": "Valenport",
+      "sprite_id": "npc_refugee",
+      "placements": [
+        {
+          "scene_path": "res://scenes/world/chapter3/interiors/ValenportLodgerHome.tscn",
+          "area": "interior",
+          "spawn_point": "ResidentSpawn",
+          "facing": "down",
+          "condition": {}
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {
+            "required_flag": "ch3_side_reunion_done"
+          },
+          "text": "Harlan mendengkur. Tiga minggu aku kangen suara itu, dan sekarang aku nggak bisa tidur."
+        },
+        {
+          "condition": {},
+          "dialogue_id": "ch3_side_reunion"
+        },
+        {
+          "condition": {},
+          "dialogue_id": "ch3_side_courier_done"
+        },
+        {
+          "condition": {
+            "required_flag": "ch3_side_courier_done"
+          },
+          "text": "Tujuh suratnya kutempel di dinding. Satu tempat kukosongkan."
+        },
+        {
+          "condition": {},
+          "dialogue_id": "ch3_side_courier_request"
+        },
+        {
+          "condition": {
+            "required_flag": "ch3_side_courier_started"
+          },
+          "text": "Rak kurirnya di dinding belakang gudang arsip. Harlan selalu pakai tali biru."
+        },
+        {
+          "condition": {
+            "required_flag": "ch3_council_exposed"
+          },
+          "text": "Daftarnya dicabut pagi ini. Aku sampai baca dua kali, takut salah."
+        },
+        {
+          "condition": {
+            "required_flag": "ch3_valenport_arrived"
+          },
+          "text": "Tetangga kami naik gerobak itu minggu lalu. Janjinya kirim surat. Sampai sekarang nggak ada."
+        },
+        {
+          "condition": {},
+          "text": "Tolong jangan bilang-bilang kami di sini. Kami belum mendaftar, dan nggak mau."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#8a6f5c"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_refugee_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_refugee_sheet.png"
+      }
+    },
+    {
+      "id": "npc_ch3_valenport_lodger_child",
+      "name": "Tomi",
+      "role": "Anak Bu Nira",
+      "town": "Valenport",
+      "sprite_id": "npc_refugee_child",
+      "placements": [
+        {
+          "scene_path": "res://scenes/world/chapter3/interiors/ValenportLodgerHome.tscn",
+          "area": "interior",
+          "position": [
+            1.8,
+            0,
+            -0.6
+          ],
+          "facing": "left",
+          "condition": {}
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {
+            "required_flag": "ch3_side_reunion_done"
+          },
+          "text": "Ayah janji, musim semi nanti aku boleh naik Perangko. Aku sudah latihan di punggung Ayah!"
+        },
+        {
+          "condition": {
+            "required_flag": "ch3_council_exposed"
+          },
+          "text": "Aku boleh main di luar lagi! Sampai lonceng sore!"
+        },
+        {
+          "condition": {},
+          "text": "Kata Ibu aku harus pelan-pelan. Ini sudah paling pelan!"
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#a98c62"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_refugee_child_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_refugee_child_sheet.png"
+      }
+    },
+    {
+      "id": "npc_ch3_solis_granary",
+      "name": "Kakek Alder",
+      "role": "Penjaga lumbung",
+      "town": "Solis-Acre",
+      "sprite_id": "npc_oakhaven_armorer",
+      "placements": [
+        {
+          "scene_path": "res://scenes/world/chapter3/interiors/SolisAcreGranaryHome.tscn",
+          "area": "interior",
+          "spawn_point": "ResidentSpawn",
+          "facing": "down",
+          "condition": {}
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {
+            "required_flag": "ch3_solis_saved"
+          },
+          "text": "Dua hangus, satu selamat. Yang satu itu kujaga sambil tidur di depannya."
+        },
+        {
+          "condition": {
+            "required_flag": "ch3_central_attacked"
+          },
+          "text": "Lumbungnya terbakar! Aku ke sini cuma ambil ember. Ayo, ayo!"
+        },
+        {
+          "condition": {},
+          "text": "Tiga lumbung penuh, dan tiap malam masih kuhitung lagi. Kebiasaan."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#8c7a5c"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_oakhaven_armorer_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_oakhaven_armorer_sheet.png"
+      }
+    },
+    {
+      "id": "npc_ch3_solis_granary_child",
+      "name": "Nilo",
+      "role": "Cucu Kakek Alder",
+      "town": "Solis-Acre",
+      "sprite_id": "npc_village_child",
+      "placements": [
+        {
+          "scene_path": "res://scenes/world/chapter3/interiors/SolisAcreGranaryHome.tscn",
+          "area": "interior",
+          "position": [
+            2.6,
+            0,
+            -0.4
+          ],
+          "facing": "left",
+          "condition": {}
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {
+            "required_flag": "ch3_solis_saved"
+          },
+          "text": "Kakek bilang aku pahlawan ember. Ada dua pahlawan ember. Yang satunya temanku."
+        },
+        {
+          "condition": {
+            "required_flag": "ch3_central_attacked"
+          },
+          "text": "Aku disuruh sembunyi di sini. Tapi dari jendela kelihatan semua!"
+        },
+        {
+          "condition": {},
+          "text": "Kakek menghitung sampai seribu. Aku baru bisa sampai empat puluh."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#c09a5a"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_village_child_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_village_child_sheet.png"
+      }
+    },
+    {
+      "id": "npc_ch3_solis_farmer",
+      "name": "Pak Gorren",
+      "role": "Petani gandum",
+      "town": "Solis-Acre",
+      "sprite_id": "npc_mine_foreman",
+      "placements": [
+        {
+          "scene_path": "res://scenes/world/chapter3/interiors/SolisAcreFarmerHome.tscn",
+          "area": "interior",
+          "spawn_point": "ResidentSpawn",
+          "facing": "down",
+          "condition": {}
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {
+            "required_flag": "ch3_solis_saved"
+          },
+          "text": "Ladang selatan nggak kena api. Roti musim ini utang ke kalian."
+        },
+        {
+          "condition": {
+            "required_flag": "ch3_central_attacked"
+          },
+          "text": "Kalau apinya sampai ke ladang, habis semua! Lumbungnya di jalan utama, cepat!"
+        },
+        {
+          "condition": {},
+          "text": "Konsil minta separuh panen buat \"penampungan\". Penampungannya di mana, nggak ada yang tahu."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#7a6a4c"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_mine_foreman_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_mine_foreman_sheet.png"
+      }
+    },
+    {
+      "id": "npc_ch3_solis_beekeeper",
+      "name": "Bu Hanna",
+      "role": "Peternak lebah",
+      "town": "Solis-Acre",
+      "sprite_id": "npc_vaelen_innkeeper",
+      "placements": [
+        {
+          "scene_path": "res://scenes/world/chapter3/interiors/SolisAcreBeekeeperHome.tscn",
+          "area": "interior",
+          "spawn_point": "ResidentSpawn",
+          "facing": "down",
+          "condition": {}
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {
+            "required_flag": "ch3_solis_saved"
+          },
+          "text": "Asapnya bikin lebahku ngantuk tiga hari. Sekarang sudah galak lagi. Syukurlah."
+        },
+        {
+          "condition": {
+            "required_flag": "ch3_central_attacked"
+          },
+          "text": "Asap sebanyak itu bukan dariku! Lumbungnya yang kena! Cepat ke sana!"
+        },
+        {
+          "condition": {},
+          "text": "Kalau disengat, jangan lari. Minta maaf. Kadang berhasil."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#b08c4a"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_vaelen_innkeeper_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_vaelen_innkeeper_sheet.png"
+      }
+    },
+    {
+      "id": "npc_ch3_ironhollow_smelter",
+      "name": "Pak Dorrin",
+      "role": "Pelebur baja",
+      "town": "Ironhollow",
+      "sprite_id": "npc_farmer",
+      "placements": [
+        {
+          "scene_path": "res://scenes/world/chapter3/interiors/IronhollowSmelterHome.tscn",
+          "area": "interior",
+          "spawn_point": "ResidentSpawn",
+          "facing": "down",
+          "condition": {}
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {
+            "required_flag": "ch3_ironhollow_saved"
+          },
+          "text": "Dua puluh tahun telingaku berdengung. Sekarang tungkunya mati, dan aku malah susah tidur."
+        },
+        {
+          "condition": {},
+          "text": "Mandornya minta tungku nyala siang malam. Kalau tanya buat apa, gajimu yang dipadamkan."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#7c6252"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_farmer_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_farmer_sheet.png"
+      }
+    },
+    {
+      "id": "npc_ch3_ironhollow_cobbler",
+      "name": "Bu Pella",
+      "role": "Tukang sepatu",
+      "town": "Ironhollow",
+      "sprite_id": "npc_oakhaven_grocer",
+      "placements": [
+        {
+          "scene_path": "res://scenes/world/chapter3/interiors/IronhollowCobblerHome.tscn",
+          "area": "interior",
+          "spawn_point": "ResidentSpawn",
+          "facing": "down",
+          "condition": {}
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {
+            "required_flag": "ch3_ironhollow_saved"
+          },
+          "text": "Sepi pelanggan sejak tungkunya mati. Ini pertama kalinya aku senang kerjaanku sepi."
+        },
+        {
+          "condition": {},
+          "text": "Lantai dekat tungku panasnya begitu, sol sepatu cuma tahan seminggu. Jangan berdiri lama-lama di sana."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#9a7a64"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_oakhaven_grocer_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_oakhaven_grocer_sheet.png"
+      }
+    },
+    {
+      "id": "npc_ch3_ironhollow_draftsman",
+      "name": "Pak Corben",
+      "role": "Juru gambar mesin",
+      "town": "Ironhollow",
+      "sprite_id": "npc_ishwara_tailor",
+      "placements": [
+        {
+          "scene_path": "res://scenes/world/chapter3/interiors/IronhollowDraftsmanHome.tscn",
+          "area": "interior",
+          "spawn_point": "ResidentSpawn",
+          "facing": "down",
+          "condition": {}
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {
+            "required_flag": "ch3_ironhollow_saved"
+          },
+          "text": "Semua gambarnya sudah kubakar. Sekarang aku menggambar pipa air. Pipa air sungguhan."
+        },
+        {
+          "condition": {},
+          "text": "Aku cuma disuruh menggambar. Itu yang kubilang ke diri sendiri tiap malam."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#6c6f7c"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_ishwara_tailor_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_ishwara_tailor_sheet.png"
+      }
+    },
+    {
+      "id": "npc_ch3_spire_glassblower",
+      "name": "Pak Renz",
+      "role": "Peniup kaca menara",
+      "town": "Caelum-Spire",
+      "sprite_id": "npc_misstown_armorer",
+      "placements": [
+        {
+          "scene_path": "res://scenes/world/chapter3/interiors/CaelumSpireGlassblowerHome.tscn",
+          "area": "interior",
+          "spawn_point": "ResidentSpawn",
+          "facing": "down",
+          "condition": {}
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {
+            "required_flag": "ch3_spire_saved"
+          },
+          "text": "Empat ratus kaca jendela pecah. Aku punya kerjaan sampai tua. Eh, sudah tua, ya."
+        },
+        {
+          "condition": {
+            "required_flag": "ch3_central_attacked"
+          },
+          "text": "Kabut itu bikin kacaku retak sendiri. Menaranya dikepung, aku nggak berani keluar."
+        },
+        {
+          "condition": {},
+          "text": "Menara kaca itu bagus, asal bukan kamu yang membersihkannya."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#7090a0"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_misstown_armorer_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_misstown_armorer_sheet.png"
+      }
+    },
+    {
+      "id": "npc_ch3_spire_stargazer",
+      "name": "Nenek Oriel",
+      "role": "Pengamat bintang",
+      "town": "Caelum-Spire",
+      "sprite_id": "npc_central_villager",
+      "placements": [
+        {
+          "scene_path": "res://scenes/world/chapter3/interiors/CaelumSpireStargazerHome.tscn",
+          "area": "interior",
+          "spawn_point": "ResidentSpawn",
+          "facing": "down",
+          "condition": {}
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {
+            "required_flag": "ch3_side_rune_done",
+            "blocked_by_flag": "castle_hq_obtained"
+          },
+          "text": "Batu yang di kanan tadi malam bangun duluan. Aku hampir jatuh dari kursi."
+        },
+        {
+          "condition": {},
+          "dialogue_id": "ch3_side_rune_done"
+        },
+        {
+          "condition": {
+            "required_flag": "ch3_side_rune_started",
+            "blocked_by_flag": "ch3_side_rune_heard"
+          },
+          "text": "Gerbang dulu, lalu kiri menara, baru kanan. Jangan dibalik, mereka pendendam."
+        },
+        {
+          "condition": {
+            "required_flag": "ch3_spire_saved"
+          },
+          "dialogue_id": "ch3_side_rune_request"
+        },
+        {
+          "condition": {
+            "required_flag": "castle_hq_obtained"
+          },
+          "text": "Tadi malam ada yang menyala tepat di atas Aethel-Crown. Itu kalian, ya?"
+        },
+        {
+          "condition": {
+            "required_flag": "ch3_spire_saved"
+          },
+          "text": "Kabutnya hilang, langitnya balik lagi. Aku sampai lupa makan malam."
+        },
+        {
+          "condition": {
+            "required_flag": "ch3_central_attacked"
+          },
+          "text": "Tiga malam langitnya ketutup kabut. Itu bukan cuaca, Nak."
+        },
+        {
+          "condition": {},
+          "text": "Bintang itu nggak meramal apa-apa. Mereka cuma senang dilihat."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#7c7496"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_central_villager_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_central_villager_sheet.png"
+      }
+    },
+    {
+      "id": "npc_ch3_spire_student",
+      "name": "Ivo",
+      "role": "Murid tahun ketiga",
+      "town": "Caelum-Spire",
+      "sprite_id": "npc_vaelen_rune_seller",
+      "placements": [
+        {
+          "scene_path": "res://scenes/world/chapter3/interiors/CaelumSpireStudentHome.tscn",
+          "area": "interior",
+          "spawn_point": "ResidentSpawn",
+          "facing": "down",
+          "condition": {}
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {
+            "required_flag": "ch3_spire_saved"
+          },
+          "text": "Ujiannya diundur gara-gara pengepungan. Jangan bilang Archmage aku senyum."
+        },
+        {
+          "condition": {
+            "required_flag": "ch3_central_attacked"
+          },
+          "text": "Semua murid disuruh tetap di kamar. Masalahnya, makanannya ada di menara."
+        },
+        {
+          "condition": {},
+          "text": "Aku hafal semua sihir Level 1. Teorinya. Praktiknya bikin alisku hilang."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#8a6ca0"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_vaelen_rune_seller_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_vaelen_rune_seller_sheet.png"
+      }
+    },
+    {
+      "id": "npc_ch3_spire_student_friend",
+      "name": "Petra",
+      "role": "Teman sekamar Ivo",
+      "town": "Caelum-Spire",
+      "sprite_id": "npc_brindle_rune_seller",
+      "placements": [
+        {
+          "scene_path": "res://scenes/world/chapter3/interiors/CaelumSpireStudentHome.tscn",
+          "area": "interior",
+          "position": [
+            2,
+            0,
+            -0.8
+          ],
+          "facing": "left",
+          "condition": {}
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {
+            "required_flag": "ch3_spire_saved"
+          },
+          "text": "Alis Ivo tumbuh lagi. Sayang, padahal lucu."
+        },
+        {
+          "condition": {},
+          "text": "Kalau dia ngajak lihat sihir barunya, berdiri di belakang pintu."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#6c7cb0"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_brindle_rune_seller_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_brindle_rune_seller_sheet.png"
+      }
+    },
+    {
+      "id": "npc_ch3_gildencross_accountant",
+      "name": "Bu Odette",
+      "role": "Juru hitung bank",
+      "town": "Gildencross",
+      "sprite_id": "npc_misstown_grocer",
+      "placements": [
+        {
+          "scene_path": "res://scenes/world/chapter3/interiors/GildencrossAccountantHome.tscn",
+          "area": "interior",
+          "spawn_point": "ResidentSpawn",
+          "facing": "down",
+          "condition": {}
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {
+            "required_flag": "ch3_side_ledger_done",
+            "blocked_by_flag": "ch3_council_exposed"
+          },
+          "text": "Kolom utangnya kosong semua. Baru kali ini aku tidur tanpa menghitung."
+        },
+        {
+          "condition": {},
+          "dialogue_id": "ch3_side_ledger_done"
+        },
+        {
+          "condition": {},
+          "dialogue_id": "ch3_side_ledger_request"
+        },
+        {
+          "condition": {
+            "required_flag": "ch3_side_ledger_started",
+            "blocked_by_flag": "ch3_side_ledger_done"
+          },
+          "text": "Separuhnya di Lise, separuhnya di Tuan Varro. Aku di sini saja, pura-pura menghitung."
+        },
+        {
+          "condition": {
+            "required_flag": "ch3_council_exposed"
+          },
+          "text": "Jadi \"K\" itu Kanselir. Sudah kuduga. Aku cuma takut menulisnya."
+        },
+        {
+          "condition": {
+            "required_flag": "ch3_spire_saved"
+          },
+          "text": "Lemari besi di sebelah itu catatannya bolong satu halaman. Bukan aku yang menyobek."
+        },
+        {
+          "condition": {},
+          "text": "Uang itu nggak bohong. Yang bohong biasanya yang menulis jumlahnya."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#8c6478"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_misstown_grocer_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_misstown_grocer_sheet.png"
+      }
+    },
+    {
+      "id": "npc_ch3_gildencross_maid",
+      "name": "Lise",
+      "role": "Pelayan Hotel Kristal",
+      "town": "Gildencross",
+      "sprite_id": "npc_frostgate_refugee",
+      "placements": [
+        {
+          "scene_path": "res://scenes/world/chapter3/interiors/GildencrossMaidHome.tscn",
+          "area": "interior",
+          "spawn_point": "ResidentSpawn",
+          "facing": "down",
+          "condition": {}
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {},
+          "dialogue_id": "ch3_side_ledger_lise"
+        },
+        {
+          "condition": {
+            "required_flag": "ch3_side_ledger_safe",
+            "blocked_by_flag": "ch3_side_ledger_done"
+          },
+          "text": "Kertasnya sudah kalian bawa, kan? Cepat kasih ke Bu Odette, sebelum penagihnya balik mengambil sepatunya."
+        },
+        {
+          "condition": {
+            "required_flag": "ch3_council_exposed"
+          },
+          "text": "Tamu kamar atas kabur tanpa bayar. Katanya kenal Kanselir. Sekarang semua ngaku nggak kenal."
+        },
+        {
+          "condition": {},
+          "text": "Satu malam di hotel itu sama dengan sebulan gajiku. Kasurnya memang empuk, sih."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#b0708c"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_frostgate_refugee_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_frostgate_refugee_sheet.png"
+      }
+    },
+    {
+      "id": "npc_ch3_gildencross_maid_child",
+      "name": "Pim",
+      "role": "Adik Lise",
+      "town": "Gildencross",
+      "sprite_id": "npc_refugee_child",
+      "placements": [
+        {
+          "scene_path": "res://scenes/world/chapter3/interiors/GildencrossMaidHome.tscn",
+          "area": "interior",
+          "position": [
+            1.9,
+            0,
+            -0.7
+          ],
+          "facing": "left",
+          "condition": {}
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {},
+          "text": "Di seberang kanal ada pintu kecil. Kata Kakak aku nggak pernah lihat. Jadi aku nggak pernah lihat."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#a08c5c"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_refugee_child_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_refugee_child_sheet.png"
+      }
+    },
+    {
+      "id": "npc_ch3_gildencross_boatman",
+      "name": "Pak Sorin",
+      "role": "Tukang perahu kanal",
+      "town": "Gildencross",
+      "sprite_id": "npc_misstown_ferryman",
+      "placements": [
+        {
+          "scene_path": "res://scenes/world/chapter3/interiors/GildencrossBoatmanHome.tscn",
+          "area": "interior",
+          "spawn_point": "ResidentSpawn",
+          "facing": "down",
+          "condition": {}
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {
+            "required_flag": "ch3_council_exposed"
+          },
+          "text": "Kanalnya sepi. Yang biasa mengirim peti malam-malam sudah pada pindah kota."
+        },
+        {
+          "condition": {
+            "required_flag": "ch3_spire_saved"
+          },
+          "text": "Kalau malam, ada perahu tanpa lampu lewat di bawah. Aku pura-pura tidur saja."
+        },
+        {
+          "condition": {},
+          "text": "Air kanal ini jernih di atas. Bawahnya jangan ditanya. Sama kayak kotanya."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#5c7484"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_misstown_ferryman_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_misstown_ferryman_sheet.png"
+      }
+    },
+    {
+      "id": "npc_ch3_valenport_bellringer",
+      "name": "Pak Osric",
+      "role": "Penabuh lonceng balai kota",
+      "town": "Valenport",
+      "sprite_id": "npc_aethelgard_grocer",
+      "placements": [
+        {
+          "scene_path": "res://scenes/world/chapter3/interiors/ValenportBellringerHome.tscn",
+          "area": "interior",
+          "spawn_point": "ResidentSpawn",
+          "facing": "down",
+          "condition": {}
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {
+            "required_flag": "ch3_council_exposed"
+          },
+          "text": "Sekarang loncengnya kupukul tepat waktu lagi. Orang-orang malah mengira aku kecepatan."
+        },
+        {
+          "condition": {
+            "required_flag": "ch3_valenport_escaped"
+          },
+          "text": "Waktu kalian kabur, loncengnya kupukul pelan-pelan. Talinya \"macet\". Lumayan, kan?"
+        },
+        {
+          "condition": {},
+          "text": "Ngomongnya yang keras, ya. Telingaku yang kiri sudah pensiun duluan."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#5c6c84"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_aethelgard_grocer_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_aethelgard_grocer_sheet.png"
+      }
+    },
+    {
+      "id": "npc_ch3_valenport_baker",
+      "name": "Bu Marlen",
+      "role": "Tukang roti gang selatan",
+      "town": "Valenport",
+      "sprite_id": "npc_sari",
+      "placements": [
+        {
+          "scene_path": "res://scenes/world/chapter3/interiors/ValenportBakerHome.tscn",
+          "area": "interior",
+          "spawn_point": "ResidentSpawn",
+          "facing": "down",
+          "condition": {}
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {
+            "required_flag": "ch3_council_exposed"
+          },
+          "text": "Rotinya sekarang kuantar sendiri ke pengungsi. Dua ratus, dan kuhitung dua kali."
+        },
+        {
+          "condition": {
+            "required_flag": "ch3_valenport_arrived"
+          },
+          "text": "Pesanan roti buat gerobak itu dikurangi terus. Orang yang naik malah tambah banyak. Aneh, kan?"
+        },
+        {
+          "condition": {},
+          "text": "Ambil yang gosong, gratis. Rasanya sama, cuma bunyinya beda."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#b0704a"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_sari_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_sari_sheet.png"
+      }
+    },
+    {
+      "id": "npc_ch3_solis_scarecrow",
+      "name": "Pak Wendel",
+      "role": "Pembuat orang-orangan sawah",
+      "town": "Solis-Acre",
+      "sprite_id": "npc_brindle_grocer",
+      "placements": [
+        {
+          "scene_path": "res://scenes/world/chapter3/interiors/SolisAcreScarecrowHome.tscn",
+          "area": "interior",
+          "spawn_point": "ResidentSpawn",
+          "facing": "down",
+          "condition": {}
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {
+            "required_flag": "ch3_solis_saved"
+          },
+          "text": "Tentaranya sempat menusuk orang-orangan buatanku. Tiga kali. Itu pujian paling besar buatku."
+        },
+        {
+          "condition": {
+            "required_flag": "ch3_central_attacked"
+          },
+          "text": "Kukira yang lari-lari itu orang-orangan buatanku. Ternyata tentara! Cepat ke lumbung!"
+        },
+        {
+          "condition": {},
+          "text": "Ada satu yang hilang dari ladang barat. Semoga dicuri. Kalau jalan sendiri, aku berhenti kerja."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#8a6a44"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_brindle_grocer_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_brindle_grocer_sheet.png"
+      }
+    },
+    {
+      "id": "npc_ch3_solis_vet",
+      "name": "Pak Sava",
+      "role": "Dokter hewan",
+      "town": "Solis-Acre",
+      "sprite_id": "npc_aethelgard_innkeeper",
+      "placements": [
+        {
+          "scene_path": "res://scenes/world/chapter3/interiors/SolisAcreVetHome.tscn",
+          "area": "interior",
+          "spawn_point": "ResidentSpawn",
+          "facing": "down",
+          "condition": {}
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {
+            "required_flag": "ch3_side_horse_done"
+          },
+          "text": "Perangko makan dua kali sehari sekarang. Kalau dihitung sama yang dia curi, empat."
+        },
+        {
+          "condition": {},
+          "dialogue_id": "ch3_side_horse_done"
+        },
+        {
+          "condition": {
+            "required_flag": "ch3_side_horse_feed_found"
+          },
+          "text": "Dia ada di ladang barat, di bawah jalan ini. Dekati dari samping, ya. Dan ajak mengobrol."
+        },
+        {
+          "condition": {
+            "required_flag": "ch3_side_horse_started"
+          },
+          "text": "Gerobak pakannya di ujung kanan jalan ini."
+        },
+        {
+          "condition": {
+            "required_flag": "ch3_solis_saved"
+          },
+          "dialogue_id": "ch3_side_horse_request"
+        },
+        {
+          "condition": {
+            "required_flag": "ch3_solis_saved"
+          },
+          "text": "Kuda-kudanya sudah tenang. Yang punya kuda masih gemetar, tapi itu bukan bidangku."
+        },
+        {
+          "condition": {
+            "required_flag": "ch3_central_attacked"
+          },
+          "text": "Ternaknya sudah kulepas ke ladang barat. Lumbungnya yang butuh orang, lari ke sana!"
+        },
+        {
+          "condition": {},
+          "text": "Hewan itu jujur. Kalau sakit, bilang sakit. Pemiliknya yang suka bilang \"nggak apa-apa\"."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#6c7c64"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_aethelgard_innkeeper_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_aethelgard_innkeeper_sheet.png"
+      }
+    },
+    {
+      "id": "npc_ch3_ironhollow_cook",
+      "name": "Pak Humbert",
+      "role": "Juru masak asrama",
+      "town": "Ironhollow",
+      "sprite_id": "npc_tavern_keeper",
+      "placements": [
+        {
+          "scene_path": "res://scenes/world/chapter3/interiors/IronhollowCookHome.tscn",
+          "area": "interior",
+          "spawn_point": "ResidentSpawn",
+          "facing": "down",
+          "condition": {}
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {
+            "required_flag": "ch3_ironhollow_saved"
+          },
+          "text": "Pertama kali semua orang makan malam di jam makan malam. Supnya sampai kurang!"
+        },
+        {
+          "condition": {},
+          "text": "Pekerjanya makan bergantian, lima menit seorang. Sup panas mana bisa dihabiskan lima menit."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#9a5c4a"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_tavern_keeper_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_tavern_keeper_sheet.png"
+      }
+    },
+    {
+      "id": "npc_ch3_ironhollow_worker",
+      "name": "Rook",
+      "role": "Pekerja tungku yang cedera",
+      "town": "Ironhollow",
+      "sprite_id": "npc_wounded_villager",
+      "placements": [
+        {
+          "scene_path": "res://scenes/world/chapter3/interiors/IronhollowWorkerHome.tscn",
+          "area": "interior",
+          "spawn_point": "ResidentSpawn",
+          "facing": "down",
+          "condition": {}
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {
+            "required_flag": "ch3_ironhollow_saved"
+          },
+          "text": "Mandornya kabur, tanganku sembuh pelan-pelan. Urutannya sudah pas."
+        },
+        {
+          "condition": {},
+          "text": "Larasnya jatuh menimpa tanganku. Yang ditanya mandor cuma, \"Larasnya lecet, nggak?\""
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#7c7468"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_wounded_villager_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_wounded_villager_sheet.png"
+      }
+    },
+    {
+      "id": "npc_ch3_ironhollow_worker_wife",
+      "name": "Adela",
+      "role": "Istri Rook",
+      "town": "Ironhollow",
+      "sprite_id": "npc_frostgate_innkeeper",
+      "placements": [
+        {
+          "scene_path": "res://scenes/world/chapter3/interiors/IronhollowWorkerHome.tscn",
+          "area": "interior",
+          "position": [
+            2,
+            0,
+            -0.6
+          ],
+          "facing": "left",
+          "condition": {}
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {
+            "required_flag": "ch3_ironhollow_saved"
+          },
+          "text": "Kalau dia bilang mau balik kerja minggu ini, tolong ikat di kursi."
+        },
+        {
+          "condition": {},
+          "text": "Sssst. Dia baru bisa tidur. Suara palu di luar itu nggak pernah berhenti."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#8c5468"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_frostgate_innkeeper_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_frostgate_innkeeper_sheet.png"
+      }
+    },
+    {
+      "id": "npc_ch3_spire_bookbinder",
+      "name": "Pak Lucan",
+      "role": "Penjilid buku menara",
+      "town": "Caelum-Spire",
+      "sprite_id": "npc_ishwara_tailor",
+      "placements": [
+        {
+          "scene_path": "res://scenes/world/chapter3/interiors/CaelumSpireBookbinderHome.tscn",
+          "area": "interior",
+          "spawn_point": "ResidentSpawn",
+          "facing": "down",
+          "condition": {}
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {
+            "required_flag": "ch3_spire_saved"
+          },
+          "text": "Waktu dikepung, buku-bukunya kupakai mengganjal pintu. Baru kali itu semuanya berguna sekaligus."
+        },
+        {
+          "condition": {
+            "required_flag": "ch3_central_attacked"
+          },
+          "text": "Pintunya kuganjal pakai ensiklopedia. Dua belas jilid. Belum ada yang bisa masuk."
+        },
+        {
+          "condition": {},
+          "text": "Buku sihir itu suka menggigit benang jilidnya. Jangan ditaruh dekat bantal."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#8a7c4c"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_ishwara_tailor_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_ishwara_tailor_sheet.png"
+      }
+    },
+    {
+      "id": "npc_ch3_spire_candlemaker",
+      "name": "Nero",
+      "role": "Pembuat lilin",
+      "town": "Caelum-Spire",
+      "sprite_id": "npc_oakhaven_rune_seller",
+      "placements": [
+        {
+          "scene_path": "res://scenes/world/chapter3/interiors/CaelumSpireCandlemakerHome.tscn",
+          "area": "interior",
+          "spawn_point": "ResidentSpawn",
+          "facing": "down",
+          "condition": {}
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {
+            "required_flag": "ch3_spire_saved"
+          },
+          "text": "Tiga malam menaranya gelap, dan semua lilinku habis. Aku jadi kaya. Rasanya nggak enak."
+        },
+        {
+          "condition": {
+            "required_flag": "ch3_central_attacked"
+          },
+          "text": "Sihir lampunya mati semua. Lilinku kubagikan gratis. Jangan bilang siapa-siapa, nanti ditagih lagi."
+        },
+        {
+          "condition": {},
+          "text": "Di kota penuh penyihir, jualanku lilin. Iya, aku tahu. Semua orang juga bilang begitu."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#6c5484"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_oakhaven_rune_seller_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_oakhaven_rune_seller_sheet.png"
+      }
+    },
+    {
+      "id": "npc_ch3_gildencross_gambler",
+      "name": "Tuan Varro",
+      "role": "Penjudi yang katanya pensiun",
+      "town": "Gildencross",
+      "sprite_id": "npc_misstown_moneylender",
+      "placements": [
+        {
+          "scene_path": "res://scenes/world/chapter3/interiors/GildencrossGamblerHome.tscn",
+          "area": "interior",
+          "spawn_point": "ResidentSpawn",
+          "facing": "down",
+          "condition": {}
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {},
+          "dialogue_id": "ch3_side_ledger_varro"
+        },
+        {
+          "condition": {
+            "required_flag": "ch3_council_exposed"
+          },
+          "text": "Aku bertaruh Corvus jatuh sebelum musim dingin. Baru kali ini aku menang tanpa curang."
+        },
+        {
+          "condition": {},
+          "text": "Aku sudah berhenti judi. Mau taruhan?"
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#8c4454"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_misstown_moneylender_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_misstown_moneylender_sheet.png"
+      }
+    },
+    {
+      "id": "npc_ch3_gildencross_gardener",
+      "name": "Kakek Fulke",
+      "role": "Tukang kebun Hotel Kristal",
+      "town": "Gildencross",
+      "sprite_id": "npc_vaelen_grocer",
+      "placements": [
+        {
+          "scene_path": "res://scenes/world/chapter3/interiors/GildencrossGardenerHome.tscn",
+          "area": "interior",
+          "spawn_point": "ResidentSpawn",
+          "facing": "down",
+          "condition": {}
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {
+            "required_flag": "ch3_council_exposed"
+          },
+          "text": "Kebun hotelnya jadi milik umum. Sekarang anak-anak boleh menginjak rumputku. Aduh."
+        },
+        {
+          "condition": {},
+          "text": "Tamunya minta semak berbentuk uang. Kubuatkan bentuk kambing. Mereka nggak ada yang sadar."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#8a7a4a"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_vaelen_grocer_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_vaelen_grocer_sheet.png"
+      }
+    },
+    {
+      "id": "npc_ch3_valenport_smith",
+      "name": "Pak Harrold",
+      "role": "Pandai besi gerbang kota",
+      "town": "Valenport",
+      "sprite_id": "npc_misstown_armorer",
+      "placements": [
+        {
+          "scene_path": "res://scenes/world/chapter3/interiors/ValenportSmithy.tscn",
+          "area": "interior",
+          "spawn_point": "ResidentSpawn",
+          "facing": "down",
+          "condition": {}
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {
+            "required_flag": "castle_level_2"
+          },
+          "dialogue_id": "field_ch3_valenport_smith_hq"
+        },
+        {
+          "condition": {
+            "required_flag": "ch3_council_exposed"
+          },
+          "dialogue_id": "field_ch3_valenport_smith_after"
+        },
+        {
+          "condition": {},
+          "dialogue_id": "field_ch3_valenport_smith"
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#8a5c3c"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_misstown_armorer_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_misstown_armorer_sheet.png"
+      }
+    },
+    {
+      "id": "npc_ch3_solis_smith",
+      "name": "Tilda",
+      "role": "Pandai besi ladang",
+      "town": "Solis-Acre",
+      "sprite_id": "npc_aethelgard_armorer",
+      "placements": [
+        {
+          "scene_path": "res://scenes/world/chapter3/interiors/SolisAcreSmithy.tscn",
+          "area": "interior",
+          "spawn_point": "ResidentSpawn",
+          "facing": "down",
+          "condition": {}
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {
+            "required_flag": "castle_level_2"
+          },
+          "dialogue_id": "field_ch3_solis_smith_hq"
+        },
+        {
+          "condition": {
+            "required_flag": "ch3_solis_saved"
+          },
+          "dialogue_id": "field_ch3_solis_smith_after"
+        },
+        {
+          "condition": {},
+          "dialogue_id": "field_ch3_solis_smith"
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#b08a4c"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_aethelgard_armorer_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_aethelgard_armorer_sheet.png"
+      }
+    },
+    {
+      "id": "npc_ch3_ironhollow_smith",
+      "name": "Pak Bront",
+      "role": "Pandai besi tua",
+      "town": "Ironhollow",
+      "sprite_id": "npc_oakhaven_armorer",
+      "placements": [
+        {
+          "scene_path": "res://scenes/world/chapter3/interiors/IronhollowSmithy.tscn",
+          "area": "interior",
+          "spawn_point": "ResidentSpawn",
+          "facing": "down",
+          "condition": {}
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {
+            "required_flag": "castle_level_2"
+          },
+          "dialogue_id": "field_ch3_ironhollow_smith_hq"
+        },
+        {
+          "condition": {
+            "required_flag": "ch3_ironhollow_saved"
+          },
+          "dialogue_id": "field_ch3_ironhollow_smith_after"
+        },
+        {
+          "condition": {},
+          "dialogue_id": "field_ch3_ironhollow_smith"
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#6c5c54"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_oakhaven_armorer_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_oakhaven_armorer_sheet.png"
+      }
+    },
+    {
+      "id": "npc_ch3_spire_smith",
+      "name": "Kestra",
+      "role": "Pandai besi menara",
+      "town": "Caelum-Spire",
+      "sprite_id": "npc_vaelen_armorer",
+      "placements": [
+        {
+          "scene_path": "res://scenes/world/chapter3/interiors/CaelumSpireSmithy.tscn",
+          "area": "interior",
+          "spawn_point": "ResidentSpawn",
+          "facing": "down",
+          "condition": {}
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {
+            "required_flag": "castle_level_2"
+          },
+          "dialogue_id": "field_ch3_spire_smith_hq"
+        },
+        {
+          "condition": {
+            "required_flag": "ch3_spire_saved"
+          },
+          "dialogue_id": "field_ch3_spire_smith_after"
+        },
+        {
+          "condition": {},
+          "dialogue_id": "field_ch3_spire_smith"
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#6c6c9c"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_vaelen_armorer_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_vaelen_armorer_sheet.png"
+      }
+    },
+    {
+      "id": "npc_ch3_gildencross_smith",
+      "name": "Elowen",
+      "role": "Pandai besi kanal",
+      "town": "Gildencross",
+      "sprite_id": "npc_sylvanveil_armorer",
+      "placements": [
+        {
+          "scene_path": "res://scenes/world/chapter3/interiors/GildencrossSmithy.tscn",
+          "area": "interior",
+          "spawn_point": "ResidentSpawn",
+          "facing": "down",
+          "condition": {}
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {
+            "required_flag": "castle_level_2"
+          },
+          "dialogue_id": "field_ch3_gildencross_smith_hq"
+        },
+        {
+          "condition": {
+            "required_flag": "ch3_council_exposed"
+          },
+          "dialogue_id": "field_ch3_gildencross_smith_after"
+        },
+        {
+          "condition": {},
+          "dialogue_id": "field_ch3_gildencross_smith"
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#5c7c5c"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_sylvanveil_armorer_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_sylvanveil_armorer_sheet.png"
       }
     }
   ]

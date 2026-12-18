@@ -9,7 +9,7 @@
 [ext_resource type="PackedScene" path="res://scenes/world/props/DocumentDesk.tscn" id="documentdesk"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Crate.tscn" id="crate"]
 [ext_resource type="Script" path="res://scripts/world/StoryTrigger.gd" id="storytrigger"]
-[ext_resource type="PackedScene" path="res://scenes/world/DialogueActor.tscn" id="dialogueactor"]
+[ext_resource type="PackedScene" path="res://scenes/world/NPC.tscn" id="npc"]
 [ext_resource type="PackedScene" path="res://scenes/world/Inspectable.tscn" id="inspectable"]
 [ext_resource type="Script" path="res://scripts/world/MapExit.gd" id="mapexit"]
 [ext_resource type="Script" path="res://scripts/world/DialogueFacing.gd" id="dialoguefacing"]
@@ -301,7 +301,7 @@ transform = Transform3D(0.9903, 0, 0.1392, 0, 1, 0, -0.1392, 0, 0.9903, 4.6, 0, 
 transform = Transform3D(0.9848, 0, -0.1736, 0, 1, 0, 0.1736, 0, 0.9848, 5.3, 0, -2.2)
 
 [node name="ArchiveTrigger" type="Area3D" parent="Story"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 1.7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 0.9)
 collision_layer = 0
 monitorable = false
 script = ExtResource("storytrigger")
@@ -311,11 +311,11 @@ dialogue_id = "ch3_ev05_cassian_archive"
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1, 0)
 shape = SubResource("BoxShape3D_25")
 
-[node name="Cassian" parent="Actors" instance=ExtResource("dialogueactor")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0.2, 0, -0.2)
+[node name="Cassian" parent="Actors" instance=ExtResource("npc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0, -0.2)
 npc_id = "char_ch3_cassian"
-dialogue_id = "ch3_ev05_cassian_archive"
-enter_node_id = "start"
+facing = 0
+blocked_by_flag = "ch3_cassian_joined"
 
 [node name="Signet" parent="Story" instance=ExtResource("inspectable")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 4.4, 0, -2.4)
@@ -394,3 +394,10 @@ cutscene_id = "archive_shelf_slide"
 [node name="DialogueFacing" type="Node" parent="Story" node_paths=PackedStringArray("player")]
 script = ExtResource("dialoguefacing")
 player = NodePath("../../Player")
+
+[node name="CourierShelf" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0, -3)
+dialogue_id = "ch3_side_courier_shelf"
+prompt_key = "inspect"
+required_flag = "ch3_side_courier_started"
+blocked_by_flag = "ch3_side_courier_found"

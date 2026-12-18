@@ -6,6 +6,31 @@
 [ext_resource type="Material" path="res://assets/textures/mat_planks.tres" id="4_mat_planks"]
 [ext_resource type="Material" path="res://assets/textures/mat_wood.tres" id="5_mat_wood"]
 [ext_resource type="Material" path="res://assets/textures/mat_cloth_cream.tres" id="6_mat_cloth_cream"]
+[ext_resource type="Script" path="res://scripts/world/WindmillRotor.gd" id="rotor"]
+[ext_resource type="Texture2D" path="res://assets/textures/tex_wood.png" id="tex_wood"]
+[ext_resource type="Texture2D" path="res://assets/textures/tex_wood_n.png" id="tex_wood_n"]
+[ext_resource type="Texture2D" path="res://assets/textures/tex_cloth_cream.png" id="tex_cloth_cream"]
+[ext_resource type="Texture2D" path="res://assets/textures/tex_cloth_cream_n.png" id="tex_cloth_cream_n"]
+
+[sub_resource type="StandardMaterial3D" id="rotor_wood"]
+albedo_texture = ExtResource("tex_wood")
+roughness = 0.95
+normal_enabled = true
+normal_texture = ExtResource("tex_wood_n")
+uv1_scale = Vector3(0.25, 0.25, 0.25)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 8.0
+texture_filter = 2
+
+[sub_resource type="StandardMaterial3D" id="rotor_cloth_cream"]
+albedo_texture = ExtResource("tex_cloth_cream")
+roughness = 0.95
+normal_enabled = true
+normal_texture = ExtResource("tex_cloth_cream_n")
+uv1_scale = Vector3(0.25, 0.25, 0.25)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 8.0
+texture_filter = 2
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_1"]
 material = ExtResource("1_mat_plaster")
@@ -44,16 +69,23 @@ height = 0.9
 radial_segments = 8
 
 [sub_resource type="BoxMesh" id="BoxMesh_7"]
-material = ExtResource("6_mat_cloth_cream")
+material = SubResource("rotor_cloth_cream")
 size = Vector3(0.62, 2.1, 0.05)
 
 [sub_resource type="BoxMesh" id="BoxMesh_8"]
-material = ExtResource("5_mat_wood")
+material = SubResource("rotor_wood")
 size = Vector3(0.09, 2.5, 0.09)
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_9"]
 height = 3
 radius = 1.9
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_hub"]
+material = SubResource("rotor_wood")
+top_radius = 0.2
+bottom_radius = 0.22
+height = 0.26
+radial_segments = 10
 
 [node name="Windmill" type="StaticBody3D"]
 
@@ -81,36 +113,44 @@ mesh = SubResource("BoxMesh_5")
 transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 3.7, 1.5)
 mesh = SubResource("CylinderMesh_6")
 
-[node name="Blade0" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.9135, -0.4067, 0, 0.4067, 0.9135, 0, 0, 0, 1, -0.5491, 4.9333, 1.9)
+[node name="Rotor" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.7, 1.82)
+script = ExtResource("rotor")
+
+[node name="Hub" type="MeshInstance3D" parent="Rotor"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0.06)
+mesh = SubResource("CylinderMesh_hub")
+
+[node name="Blade0" type="MeshInstance3D" parent="Rotor"]
+transform = Transform3D(0.9135, -0.4067, 0, 0.4067, 0.9135, 0, 0, 0, 1, -0.5491, 1.2333, 0.080)
 mesh = SubResource("BoxMesh_7")
 
-[node name="Spar0" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.9135, -0.4067, 0, 0.4067, 0.9135, 0, 0, 0, 1, -0.5084, 4.8419, 1.82)
+[node name="Spar0" type="MeshInstance3D" parent="Rotor"]
+transform = Transform3D(0.9135, -0.4067, 0, 0.4067, 0.9135, 0, 0, 0, 1, -0.5084, 1.1419, 0)
 mesh = SubResource("BoxMesh_8")
 
-[node name="Blade1" type="MeshInstance3D" parent="."]
-transform = Transform3D(-0.4067, -0.9135, 0, 0.9135, -0.4067, 0, 0, 0, 1, -1.2333, 3.1509, 1.902)
+[node name="Blade1" type="MeshInstance3D" parent="Rotor"]
+transform = Transform3D(-0.4067, -0.9135, 0, 0.9135, -0.4067, 0, 0, 0, 1, -1.2333, -0.5491, 0.082)
 mesh = SubResource("BoxMesh_7")
 
-[node name="Spar1" type="MeshInstance3D" parent="."]
-transform = Transform3D(-0.4067, -0.9135, 0, 0.9135, -0.4067, 0, 0, 0, 1, -1.1419, 3.1916, 1.82)
+[node name="Spar1" type="MeshInstance3D" parent="Rotor"]
+transform = Transform3D(-0.4067, -0.9135, 0, 0.9135, -0.4067, 0, 0, 0, 1, -1.1419, -0.5084, 0)
 mesh = SubResource("BoxMesh_8")
 
-[node name="Blade2" type="MeshInstance3D" parent="."]
-transform = Transform3D(-0.9135, 0.4067, 0, -0.4067, -0.9135, 0, 0, 0, 1, 0.5491, 2.4667, 1.904)
+[node name="Blade2" type="MeshInstance3D" parent="Rotor"]
+transform = Transform3D(-0.9135, 0.4067, 0, -0.4067, -0.9135, 0, 0, 0, 1, 0.5491, -1.2333, 0.084)
 mesh = SubResource("BoxMesh_7")
 
-[node name="Spar2" type="MeshInstance3D" parent="."]
-transform = Transform3D(-0.9135, 0.4067, 0, -0.4067, -0.9135, 0, 0, 0, 1, 0.5084, 2.5581, 1.82)
+[node name="Spar2" type="MeshInstance3D" parent="Rotor"]
+transform = Transform3D(-0.9135, 0.4067, 0, -0.4067, -0.9135, 0, 0, 0, 1, 0.5084, -1.1419, 0)
 mesh = SubResource("BoxMesh_8")
 
-[node name="Blade3" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.4067, 0.9135, 0, -0.9135, 0.4067, 0, 0, 0, 1, 1.2333, 4.2491, 1.906)
+[node name="Blade3" type="MeshInstance3D" parent="Rotor"]
+transform = Transform3D(0.4067, 0.9135, 0, -0.9135, 0.4067, 0, 0, 0, 1, 1.2333, 0.5491, 0.086)
 mesh = SubResource("BoxMesh_7")
 
-[node name="Spar3" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.4067, 0.9135, 0, -0.9135, 0.4067, 0, 0, 0, 1, 1.1419, 4.2084, 1.82)
+[node name="Spar3" type="MeshInstance3D" parent="Rotor"]
+transform = Transform3D(0.4067, 0.9135, 0, -0.9135, 0.4067, 0, 0, 0, 1, 1.1419, 0.5084, 0)
 mesh = SubResource("BoxMesh_8")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]

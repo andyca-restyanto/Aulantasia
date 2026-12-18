@@ -106,7 +106,6 @@ var _stats: Dictionary[String, int] = {}
 var _rune_ids: Array[String] = []
 var _weapon_style: WeaponStyle
 var _spells: Array[Dictionary] = []
-var _locked_spells: Array[Dictionary] = []
 ## Arah menghadap formasi lawan.
 var _idle_facing: CharacterSprite3D.Facing = CharacterSprite3D.Facing.DOWN
 ## Warna sprite di luar kedipan.
@@ -138,7 +137,6 @@ func setup_party_member(character_id: String, formation_slot: int) -> void:
 			if not rune_id.is_empty() and not _rune_ids.has(rune_id):
 				_rune_ids.append(rune_id)
 		_spells = GameState.get_equipped_spells(state)
-		_locked_spells = GameState.get_locked_spells(state)
 		spell_charges = state.spell_charges.duplicate()
 		max_spell_charges = GameState.get_max_spell_charges(state)
 
@@ -186,13 +184,18 @@ func get_rune_ids() -> Array[String]:
 	return _rune_ids
 
 
+## Tambahan peluang kritikal serangan senjata dari efek pasif Rune.
+func get_critical_bonus() -> float:
+	return RuneRules.get_passive_total(_rune_ids, "critical_chance_bonus")
+
+
+## Berapa kali satu perintah Serang memukul, menurut efek pasif Rune.
+func get_attack_count() -> int:
+	return int(RuneRules.get_passive_maximum(_rune_ids, "attack_count", 1.0))
+
+
 func get_spells() -> Array[Dictionary]:
 	return _spells
-
-
-## Spell dari rune yang segelnya belum terbuka; hanya untuk ditampilkan di menu.
-func get_locked_spells() -> Array[Dictionary]:
-	return _locked_spells
 
 
 func can_cast(spell: Dictionary) -> bool:

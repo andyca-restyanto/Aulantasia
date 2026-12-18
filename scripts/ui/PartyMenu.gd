@@ -6,7 +6,7 @@ extends CanvasLayer
 ## Dibuka dengan aksi input `open_menu` di field; permainan dijeda selama menu terbuka.
 ## Guest punya bagian sendiri: tidak bisa dipindahkan dan perlengkapannya hanya bisa dilihat.
 ## Cara pakai: pilih satu anggota, lalu pilih tujuannya. Formasi disimpan di GameState.
-## Tombol Save Game hanya tampil di titik simpan (map yang memuat InnUI) dan membuka daftar slot.
+## Tombol Save Game hanya tampil di titik simpan luar penginapan; di penginapan lewat penjaganya.
 ## Memuat tidak bisa di sini, hanya di TitleScreen lewat tombol Return to Title.
 ## Semua teks berasal dari `data/json/menu_text.json`.
 
@@ -125,7 +125,8 @@ func open() -> bool:
 	get_tree().paused = true
 	_select(null)
 	_refresh()
-	_save_button.visible = get_tree().get_first_node_in_group(InnUI.GROUP) != null
+	_save_button.visible = InnUI.can_save_from_menu(get_tree())
+	_save_button.disabled = not _save_button.visible
 	_potch_label.text = _get_text("potch").format({"amount": GameState.potch})
 	show()
 	_slot_cards[0].grab_focus()
@@ -281,7 +282,7 @@ func _show_detail(card: PartyMemberCard) -> void:
 		DataManager.read_string(DataManager.read_dict(data, "weapon"), "range", ""), "")
 
 
-## Spell charge dan isi ketiga slot Rune, termasuk slot yang belum terbuka.
+## Spell charge dan isi slot Rune. Slot yang belum terbuka tidak disebut.
 func _describe_runes(character_id: String) -> String:
 	var texts: Dictionary = DataManager.get_entry("menu_text", "runes")
 	var slot_names: Dictionary = DataManager.read_dict(texts, "slots")
@@ -289,15 +290,12 @@ func _describe_runes(character_id: String) -> String:
 	var parts: PackedStringArray = [DataManager.read_string(texts, "charges", "").format({
 		"charges": "/".join(PackedStringArray(state.spell_charges.map(str)))})]
 	for slot_name: String in RuneRules.SLOTS:
-		var rune_id: String = state.equipped_runes[slot_name]
-		var rune_text: String = DataManager.read_string(texts, "empty", "")
 		if not GameState.is_rune_slot_unlocked(character_id, slot_name):
-			rune_text = DataManager.read_string(texts, "slot_locked", "")
-		elif not rune_id.is_empty():
-			rune_text = DataManager.read_string(DataManager.get_rune(rune_id), "name", rune_id)
-			if RuneRules.is_rune_locked(rune_id):
-				rune_text = DataManager.read_string(texts, "rune_locked", "").format(
-					{"name": rune_text})
+			continue
+		var rune_id: String = state.equipped_runes[slot_name]
+		var rune_text: String = (
+			DataManager.read_string(texts, "empty", "") if rune_id.is_empty()
+			else RuneText.get_rune_name(rune_id))
 		parts.append(DataManager.read_string(texts, "slot", "").format({
 			"slot": DataManager.read_string(slot_names, slot_name, slot_name), "rune": rune_text}))
 	return "     ".join(parts)
@@ -348,6 +346,8 @@ func _on_gear_panel_closed() -> void:
 
 ## InnUI menolak selama permainan dijeda, jadi menu ini ditutup dulu.
 func _on_save_button_pressed() -> void:
+	if not InnUI.can_save_from_menu(get_tree()):
+		return
 	close()
 	EventBus.save_requested.emit()
 

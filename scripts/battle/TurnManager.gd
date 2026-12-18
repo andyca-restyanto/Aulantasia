@@ -338,10 +338,33 @@ func _perform_action(action: BattleAction) -> void:
 			_apply_on_hit(
 				action.actor, result, DataManager.read_dict(action.data, "on_hit"))
 
+	if action.type == BattleAction.Type.ATTACK:
+		results = await _perform_extra_attacks(action, results)
 	await action.actor.play_recovery()
 	if action.type == BattleAction.Type.ATTACK:
 		for result: DamageCalculator.HitResult in results:
 			await _perform_counter(action.actor, result)
+
+
+## Pukulan tambahan dari Rune ber-`attack_count`, ke sasaran yang sama selama ia masih berdiri.
+## Mengembalikan hasil yang menentukan balasan: pukulan terakhir yang kena, supaya satu perintah
+## Serang dibalas paling banyak sekali.
+func _perform_extra_attacks(
+		action: BattleAction, first_results: Array[DamageCalculator.HitResult]
+		) -> Array[DamageCalculator.HitResult]:
+	var answered: Array[DamageCalculator.HitResult] = first_results
+	for index: int in range(1, action.actor.get_attack_count()):
+		if action.target == null or not action.target.is_alive():
+			break
+		await action.actor.play_windup(action, [action.target])
+		var result: DamageCalculator.HitResult = _calculate_result(action, action.target)
+		action.target.apply_result(result)
+		var results: Array[DamageCalculator.HitResult] = [result]
+		EventBus.battle_action_resolved.emit(action, results)
+		EventBus.battle_effect_triggered.emit("attack_again", {"count": index + 1})
+		if not result.is_miss:
+			answered = results
+	return answered
 
 
 ## Akibat tambahan skill yang kena, menurut `on_hit`-nya di `monsters.json`.

@@ -1,0 +1,102 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/tex_planks.png" id="tex_planks"]
+[ext_resource type="Texture2D" path="res://assets/textures/tex_planks_n.png" id="tex_planks_n"]
+[ext_resource type="Texture2D" path="res://assets/textures/tex_wood.png" id="tex_wood"]
+[ext_resource type="Texture2D" path="res://assets/textures/tex_wood_n.png" id="tex_wood_n"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/farm_cart_planks.res" id="farm_cart_planks"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/farm_cart_frame.res" id="farm_cart_frame"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/farm_cart_spoke.res" id="farm_cart_spoke"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/farm_cart_grip.res" id="farm_cart_grip"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/farm_cart_iron.res" id="farm_cart_iron"]
+[ext_resource type="Texture2D" path="res://assets/textures/fx_blob_shadow.png" id="shadow"]
+
+[sub_resource type="StandardMaterial3D" id="outline"]
+cull_mode = 1
+shading_mode = 0
+albedo_color = Color(0.15, 0.08, 0.05, 1)
+grow = true
+grow_amount = 0.012
+
+[sub_resource type="StandardMaterial3D" id="planks"]
+next_pass = SubResource("outline")
+albedo_color = Color(1, 0.9, 0.74, 1)
+albedo_texture = ExtResource("tex_planks")
+roughness = 0.95
+normal_enabled = true
+normal_texture = ExtResource("tex_planks_n")
+texture_filter = 2
+
+[sub_resource type="StandardMaterial3D" id="frame"]
+next_pass = SubResource("outline")
+albedo_color = Color(0.84, 0.72, 0.58, 1)
+albedo_texture = ExtResource("tex_wood")
+roughness = 0.95
+normal_enabled = true
+normal_texture = ExtResource("tex_wood_n")
+texture_filter = 2
+
+[sub_resource type="StandardMaterial3D" id="spoke"]
+albedo_color = Color(1, 0.86, 0.66, 1)
+albedo_texture = ExtResource("tex_wood")
+roughness = 0.95
+normal_enabled = true
+normal_texture = ExtResource("tex_wood_n")
+texture_filter = 2
+
+[sub_resource type="StandardMaterial3D" id="grip"]
+albedo_color = Color(0.5, 0.36, 0.26, 1)
+albedo_texture = ExtResource("tex_wood")
+roughness = 0.95
+normal_enabled = true
+normal_texture = ExtResource("tex_wood_n")
+texture_filter = 2
+
+[sub_resource type="StandardMaterial3D" id="iron"]
+albedo_color = Color(0.36, 0.37, 0.42, 1)
+roughness = 0.55
+texture_filter = 2
+
+[sub_resource type="BoxShape3D" id="shape0"]
+size = Vector3(1.76, 1, 1.32)
+
+[sub_resource type="BoxShape3D" id="shape1"]
+size = Vector3(1, 1, 0.8)
+
+[node name="FarmCart" type="StaticBody3D"]
+
+[node name="Planks" type="MeshInstance3D" parent="."]
+mesh = ExtResource("farm_cart_planks")
+surface_material_override/0 = SubResource("planks")
+
+[node name="Frame" type="MeshInstance3D" parent="."]
+mesh = ExtResource("farm_cart_frame")
+surface_material_override/0 = SubResource("frame")
+
+[node name="Spokes" type="MeshInstance3D" parent="."]
+mesh = ExtResource("farm_cart_spoke")
+surface_material_override/0 = SubResource("spoke")
+
+[node name="Grips" type="MeshInstance3D" parent="."]
+mesh = ExtResource("farm_cart_grip")
+surface_material_override/0 = SubResource("grip")
+
+[node name="Iron" type="MeshInstance3D" parent="."]
+mesh = ExtResource("farm_cart_iron")
+surface_material_override/0 = SubResource("iron")
+
+[node name="ContactShadow" type="Decal" parent="."]
+size = Vector3(2.5, 0.5, 1.9)
+texture_albedo = ExtResource("shadow")
+upper_fade = 0.5
+lower_fade = 0.5
+normal_fade = 0.6
+cull_mask = 1048573
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("shape0")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.28, 0.5, 0)
+shape = SubResource("shape1")

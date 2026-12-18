@@ -28,6 +28,7 @@
 [ext_resource type="Script" path="res://scripts/world/StoryTrigger.gd" id="storytrigger"]
 [ext_resource type="PackedScene" path="res://scenes/world/DialogueActor.tscn" id="dialogueactor"]
 [ext_resource type="Script" path="res://scripts/world/DialogueFacing.gd" id="dialoguefacing"]
+[ext_resource type="PackedScene" path="res://scenes/world/NPC.tscn" id="npc"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1"]
 size = Vector3(140, 1, 110)
@@ -353,30 +354,6 @@ enter_offset = Vector3(-1, 0, 5)
 move_speed = 4.6
 brake_distance = 0.8
 
-[node name="Corvus" parent="Actors" instance=ExtResource("dialogueactor")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.4, 0, -5.4)
-npc_id = "npc_ch3_corvus"
-dialogue_id = "ch3_ev16_northwatch_assault"
-enter_node_id = "corvus_wall"
-
-[node name="NorthwatchWarden" parent="Actors" instance=ExtResource("dialogueactor")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, -7.6)
-npc_id = "boss_ch3_northwatch_warden"
-dialogue_id = "ch3_ev16b_gate_warden"
-enter_node_id = "start"
-
-[node name="Corvus2" parent="Actors" instance=ExtResource("dialogueactor")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 2.2, 0, -8.8)
-npc_id = "npc_ch3_corvus"
-dialogue_id = "ch3_ev16b_gate_warden"
-enter_node_id = "start"
-
-[node name="Corvus3" parent="Actors" instance=ExtResource("dialogueactor")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 2.4, 0, -6.6)
-npc_id = "npc_ch3_corvus"
-dialogue_id = "ch3_ev17_gate_opens"
-enter_node_id = "corvus_end"
-
 [node name="Sari" parent="Actors" instance=ExtResource("dialogueactor")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, -7.4)
 npc_id = "npc_sari"
@@ -389,3 +366,24 @@ brake_distance = 0.8
 [node name="DialogueFacing" type="Node" parent="Story" node_paths=PackedStringArray("player")]
 script = ExtResource("dialoguefacing")
 player = NodePath("../../Player")
+
+[node name="Corvus" parent="Actors" instance=ExtResource("npc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 0, -5.4)
+npc_id = "npc_ch3_corvus"
+facing = 0
+required_flag = "ch3_northwatch_march"
+blocked_by_flag = "ch3_northwatch_war_won"
+
+[node name="CorvusYard" parent="Actors" instance=ExtResource("npc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0, -8.8)
+npc_id = "npc_ch3_corvus"
+facing = 0
+required_flag = "ch3_northwatch_war_won"
+blocked_by_flag = "ch3_northwatch_opened"
+
+[node name="NorthwatchWarden" parent="Actors" instance=ExtResource("npc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -7.6)
+npc_id = "boss_ch3_northwatch_warden"
+facing = 0
+required_flag = "ch3_northwatch_war_won"
+blocked_by_flag = "ch3_northwatch_boss_won"
