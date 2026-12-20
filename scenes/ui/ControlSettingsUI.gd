@@ -1,6 +1,6 @@
 class_name ControlSettingsUI
 extends CanvasLayer
-## Menu Settings: volume suara dan pengaturan tombol, dibuka dari TitleScreen dan PartyMenu.
+## Menu Settings: volume suara, kualitas gambar, dan pengaturan tombol, dibuka dari TitleScreen dan PartyMenu.
 ##
 ## Pilih satu slot lalu tekan tombol barunya; perubahan langsung berlaku dan disimpan oleh
 ## ControlSettings. Slot keyboard hanya merekam keyboard, slot gamepad hanya merekam gamepad.
@@ -21,6 +21,9 @@ const VOLUME_VALUE_WIDTH: float = 100.0
 var _slots: Array[ControlSlotButton] = []
 ## Nama bus -> penggeser volumenya.
 var _volume_sliders: Dictionary[String, HSlider] = {}
+var _quality_button: Button
+## `null` bila renderernya tidak punya Depth of Field.
+var _blur_button: Button
 ## Slot yang sedang menunggu tombol baru; `null` bila tidak ada.
 var _listening_slot: ControlSlotButton
 var _seconds_left: float = 0.0
@@ -52,6 +55,7 @@ func _ready() -> void:
 	_hint_label.text = _get_text("hint")
 	for bus_name: String in AudioManager.get_volume_ids():
 		_add_volume_row(bus_name)
+	_add_graphics_rows()
 	for action_id: String in ControlSettings.get_action_ids():
 		_add_row(action_id)
 	_refresh()
@@ -148,6 +152,40 @@ func _add_volume_row(bus_name: String) -> void:
 	slider.focus_exited.connect(func() -> void: row.modulate = Color.WHITE)
 	slider.value_changed.connect(
 		func(volume: float) -> void: AudioManager.set_volume(bus_name, volume))
+
+
+func _add_graphics_rows() -> void:
+	_quality_button = _add_choice_row(GraphicsSettings.get_text("quality"))
+	_quality_button.pressed.connect(_on_quality_button_pressed)
+	if GraphicsSettings.supports_depth_of_field():
+		_blur_button = _add_choice_row(GraphicsSettings.get_text("depth_of_field"))
+		_blur_button.pressed.connect(_on_blur_button_pressed)
+	EventBus.graphics_changed.connect(_refresh_graphics)
+	_refresh_graphics()
+
+
+## Baris dengan satu tombol; tiap ditekan berganti ke pilihan berikutnya.
+func _add_choice_row(text: String) -> Button:
+	var row: HBoxContainer = HBoxContainer.new()
+	row.add_theme_constant_override("separation", COLUMN_SEPARATION)
+	var label: Label = Label.new()
+	label.text = text
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	label.add_theme_font_size_override("font_size", LABEL_FONT_SIZE)
+	row.add_child(label)
+	var button: Button = Button.new()
+	button.theme_type_variation = &"CompactButton"
+	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(button)
+	_volume_list.add_child(row)
+	return button
+
+
+func _refresh_graphics() -> void:
+	_quality_button.text = GraphicsSettings.get_quality_label(GraphicsSettings.quality)
+	if _blur_button != null:
+		_blur_button.text = GraphicsSettings.get_text(
+			"on" if GraphicsSettings.has_depth_of_field else "off")
 
 
 func _show_volume(volume: float, value_label: Label) -> void:
@@ -255,6 +293,16 @@ func _get_text(key: String) -> String:
 func _on_reset_button_pressed() -> void:
 	ControlSettings.reset_to_default()
 	AudioManager.reset_volumes()
+	GraphicsSettings.reset_to_default()
 	for bus_name: String in _volume_sliders:
 		_volume_sliders[bus_name].value = AudioManager.get_volume(bus_name)
 	_status_label.text = _get_text("reset_done")
+
+
+func _on_quality_button_pressed() -> void:
+	var ids: Array[String] = GraphicsSettings.get_quality_ids()
+	GraphicsSettings.set_quality(ids[(ids.find(GraphicsSettings.quality) + 1) % ids.size()])
+
+
+func _on_blur_button_pressed() -> void:
+	GraphicsSettings.set_depth_of_field(not GraphicsSettings.has_depth_of_field)

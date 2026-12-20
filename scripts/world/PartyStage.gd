@@ -13,6 +13,9 @@ const CAST_GROUP: StringName = &"cast"
 ## Lapisan fisika dinding dan benda padat.
 const SOLID_MASK: int = 1
 const BODY_RADIUS: float = 0.28
+## Untuk memeriksa jalannya. Harus lebih kecil dari badan pemain (0.25): benda yang sudah tersentuh di
+## titik awal diabaikan fisika, jadi rekan pemain yang menempel ke meja bisa melangkah menembusnya.
+const PATH_RADIUS: float = 0.2
 const BODY_HEIGHT: float = 0.5
 ## Penghuni kastil yang lebih jauh dari ini dipanggil mendekat bila ikut berbicara.
 const TALKING_DISTANCE: float = 6.0
@@ -91,7 +94,7 @@ func _is_free(origin: Vector3, place: Vector3, taken: Array[Vector3]) -> bool:
 	var space: PhysicsDirectSpaceState3D = get_world_3d().direct_space_state
 	var lift: Vector3 = Vector3.UP * BODY_HEIGHT * scale_factor
 	var body: SphereShape3D = SphereShape3D.new()
-	body.radius = BODY_RADIUS * scale_factor
+	body.radius = PATH_RADIUS * scale_factor
 	var query: PhysicsShapeQueryParameters3D = PhysicsShapeQueryParameters3D.new()
 	query.shape = body
 	query.transform.origin = origin + lift
@@ -99,7 +102,12 @@ func _is_free(origin: Vector3, place: Vector3, taken: Array[Vector3]) -> bool:
 	query.motion = place - origin
 	query.collision_mask = SOLID_MASK
 	query.exclude = [player.get_rid()]
-	return is_equal_approx(space.cast_motion(query)[1], 1.0)
+	if not is_equal_approx(space.cast_motion(query)[1], 1.0):
+		return false
+	body.radius = BODY_RADIUS * scale_factor
+	query.transform.origin = place + lift
+	query.motion = Vector3.ZERO
+	return space.intersect_shape(query, 1).is_empty()
 
 
 func _add_actor(

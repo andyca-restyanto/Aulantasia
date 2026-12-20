@@ -1,0 +1,120 @@
+{
+  "map": {
+    "texture": "res://assets/textures/world_view.png",
+    "icons": "res://assets/textures/world_view_icons.png",
+    "icon_order": ["town", "fort", "castle", "dock", "forest", "pass", "player"],
+    "origin": [-304, -134],
+    "size": [296, 190],
+    "extra_roads": [
+      [[-184, 0], [-172, 3], [-160, 1], [-147, 0]],
+      [[-242, -50], [-242, -58], [-237, -66], [-228, -71], [-221, -78], [-212, -82], [-203, -87]],
+      [[-203, -87], [-191, -82], [-181, -75], [-176, -73]],
+      [[-203, -87], [-208, -98], [-203, -109]]
+    ]
+  },
+  "view": {
+    "maximum_zoom": 4.0,
+    "start_zoom": 1.9,
+    "zoom_step": 1.25,
+    "pan_speed": 900,
+    "icon_scale": 3,
+    "detail_zoom": 1.8,
+    "river_reveal_radius": 7,
+    "trail_reveal_radius": 8
+  },
+  "regions": {
+    "world_map": { "offset": [0, 0] },
+    "central_map": { "offset": [-240, -6] }
+  },
+  "locations": {
+    "ishwara": { "region": "world_map", "icon": "town", "radius": 15, "detail": false },
+    "north_forest": { "region": "world_map", "icon": "forest", "radius": 13, "detail": true, "condition": { "required_flag": "soren_joined" } },
+    "oakhaven": { "region": "world_map", "icon": "town", "radius": 15, "detail": false, "condition": { "required_flag": "oakhaven_first_visit_done" } },
+    "brindle": { "region": "world_map", "icon": "town", "radius": 14, "detail": false, "condition": { "required_flag": "brindle_hostages_freed" } },
+    "river_dock_brindle": { "region": "world_map", "icon": "dock", "radius": 8, "detail": true, "condition": { "required_flag": "ch01_completed" } },
+    "misstown": { "region": "world_map", "icon": "town", "radius": 16, "detail": false, "condition": { "required_flag": "ch2_misstown_arrived" } },
+    "river_dock_misstown": { "region": "world_map", "icon": "dock", "radius": 9, "detail": true, "condition": { "required_flag": "ch2_misstown_arrived" } },
+    "vaelen": { "region": "world_map", "icon": "town", "radius": 18, "detail": false, "condition": { "required_flag": "ch2_garrick_joined" } },
+    "aethelgard": { "region": "world_map", "icon": "fort", "radius": 18, "detail": false, "condition": { "required_flag": "ch2_aethelgard_pledged" } },
+    "sylvanveil": { "region": "world_map", "icon": "forest", "radius": 16, "detail": false, "condition": { "required_flag": "ch2_sylvanveil_rejected" } },
+    "hearthwell": { "region": "world_map", "icon": "town", "radius": 11, "detail": false, "condition": { "required_flag": "ch2_village_rested" } },
+    "frostgate": { "region": "world_map", "icon": "fort", "radius": 13, "detail": false, "condition": { "required_flag": "ch3_frostgate_arrived" } },
+    "valenport": { "region": "central_map", "icon": "town", "radius": 18, "detail": false, "condition": { "required_flag": "ch3_valenport_arrived" } },
+    "river_dock_valenport": { "region": "central_map", "icon": "dock", "radius": 8, "detail": true, "condition": { "required_flag": "hq_river_open" } },
+    "solis_acre": { "region": "central_map", "icon": "town", "radius": 17, "detail": false, "condition": { "required_flag": "ch3_solis_saved" } },
+    "ironhollow": { "region": "central_map", "icon": "town", "radius": 17, "detail": false, "condition": { "required_flag": "ch3_ironhollow_saved" } },
+    "caelum_spire": { "region": "central_map", "icon": "town", "radius": 17, "detail": false, "condition": { "required_flag": "ch3_spire_saved" } },
+    "gildencross": { "region": "central_map", "icon": "town", "radius": 17, "detail": false, "condition": { "required_flag": "ch3_vault_opened" } },
+    "aethel_crown": { "region": "central_map", "icon": "castle", "radius": 18, "detail": false, "condition": { "required_flag": "castle_hq_obtained" } },
+    "northwatch": { "region": "central_map", "icon": "fort", "radius": 13, "detail": false, "condition": { "required_flag": "ch3_northwatch_war_won" } },
+    "northwatch_fork": { "map": "northwatch_pass_6", "position": [-203, -87], "icon": "pass", "radius": 9, "detail": true, "condition": { "required_flag": "callout_pass_fork" } },
+    "north_post": { "map": "northwatch_pass_8", "position": [-181, -75], "icon": "fort", "radius": 9, "detail": true, "condition": { "required_flag": "callout_pass_post" } },
+    "north_snow_gate": { "map": "northwatch_pass_10", "position": [-203, -109], "icon": "fort", "radius": 11, "detail": false, "closed_until": "ch6_north_border_open", "condition": { "required_flag": "callout_snow_gate" } }
+  },
+  "trails": {
+    "list": [
+      { "points": [[-94, -70], [-72, -78], [-60, -95]], "condition": { "required_flag": "oakhaven_first_visit_done" } },
+      { "points": [[-72, -78], [-44, -76]], "condition": { "required_flag": "brindle_hostages_freed" } },
+      { "points": [[-57, -64], [-52, -40], [-60, -18], [-50, 0], [-58, 14], [-62, 30]], "condition": { "required_flag": "ch01_completed" } },
+      { "points": [[-74, 24], [-97, 20], [-117, 15]], "condition": { "required_flag": "ch2_garrick_joined" } },
+      { "points": [[-117, 15], [-125, 8], [-118, -7], [-101, -33]], "condition": { "required_flag": "ch2_aethelgard_pledged" } },
+      { "points": [[-101, -31], [-133, -21]], "condition": { "required_flag": "ch2_sylvanveil_rejected" } },
+      { "points": [[-133, -20], [-140, -9], [-157, -18]], "condition": { "required_flag": "ch2_village_rested" } },
+      { "points": [[-140, -6], [-147, 0], [-172, 3], [-190, 0], [-207, -2]], "condition": { "required_flag": "ch3_valenport_arrived" } },
+      { "points": [[-242, -50], [-242, -58], [-237, -66], [-228, -71]], "condition": { "required_flag": "ch3_northwatch_opened" } },
+      { "points": [[-228, -71], [-221, -78], [-212, -82], [-203, -87]], "condition": { "required_flag": "callout_pass_fork" } },
+      { "points": [[-203, -87], [-191, -82], [-181, -75], [-176, -73], [-94, -71]], "condition": { "required_flag": "callout_pass_post" } },
+      { "points": [[-203, -87], [-208, -98], [-203, -109]], "condition": { "required_flag": "callout_snow_gate" } }
+    ]
+  },
+  "rivers": {
+    "region": "central_map",
+    "reveal": { "required_flag": "castle_hq_obtained" },
+    "list": [
+      { "river": "west", "label": "Sungai Barat", "detail": "ke Valenport dan Misstown", "label_position": [53, 21], "open": { "required_flag": "hq_river_open" } },
+      { "river": "east", "label": "Sungai Timur", "detail": "ke wilayah Timur", "label_position": [-50, 5], "open": { "required_flag": "ch4_river_east_open" } },
+      { "river": "south", "label": "Sungai Selatan", "detail": "ke wilayah Selatan", "label_position": [-5, 45], "open": { "required_flag": "ch5_river_south_open" } }
+    ]
+  },
+  "places": {
+    "list": [
+      { "location": "misstown", "maps": ["misstown_*", "bosko_warehouse"] },
+      { "location": "vaelen", "maps": ["vaelen_*"] },
+      { "location": "aethelgard", "maps": ["aethelgard_*"] },
+      { "location": "sylvanveil", "maps": ["sylvanveil_*", "eastward_trail"] },
+      { "location": "hearthwell", "maps": ["central_village", "hearthwell_*"] },
+      { "location": "frostgate", "maps": ["frostgate_*"] },
+      { "location": "valenport", "maps": ["valenport", "valenport_*"] },
+      { "location": "solis_acre", "maps": ["solis_acre", "solis_acre_*"] },
+      { "location": "ironhollow", "maps": ["ironhollow", "ironhollow_*"] },
+      { "location": "caelum_spire", "maps": ["caelum_spire", "caelum_spire_*", "spire_basement"] },
+      { "location": "gildencross", "maps": ["gildencross", "gildencross_*"] },
+      { "location": "aethel_crown", "maps": ["aethel_crown_*", "castle_*"] },
+      { "location": "northwatch", "maps": ["northwatch_gate"] },
+      { "location": "northwatch_fork", "maps": ["northwatch_pass_6"] },
+      { "location": "north_post", "maps": ["northwatch_pass_8"] },
+      { "location": "north_snow_gate", "maps": ["northwatch_pass_10"] },
+      { "location": "", "maps": ["northwatch_pass_1"], "position": [-242, -58] },
+      { "location": "", "maps": ["northwatch_pass_2"], "position": [-237, -66] },
+      { "location": "", "maps": ["northwatch_pass_3"], "position": [-228, -71] },
+      { "location": "", "maps": ["northwatch_pass_4"], "position": [-221, -78] },
+      { "location": "", "maps": ["northwatch_pass_5"], "position": [-212, -82] },
+      { "location": "", "maps": ["northwatch_pass_7"], "position": [-191, -82] },
+      { "location": "", "maps": ["northwatch_pass_9"], "position": [-208, -98] },
+      { "location": "ishwara", "maps": ["ishwara_*", "house_interior"] },
+      { "location": "north_forest", "maps": ["north_forest_*"] },
+      { "location": "oakhaven", "maps": ["oakhaven_*", "sea_cavern_path"] },
+      { "location": "brindle", "maps": ["brindle_*", "sea_cavern_*"] }
+    ]
+  },
+  "texts": {
+    "title": "World Map",
+    "close": "Kembali",
+    "zoom_in": "+",
+    "zoom_out": "-",
+    "center": "Posisi Saya",
+    "here": "Kamu di sini",
+    "hint": "[{up}/{left}/{down}/{right}] Geser    [{zoom_out}/{zoom_in}] atau roda mouse: Zoom    [{center}] Posisi saya    [{close}] Kembali",
+    "river_closed": "belum bisa dilewati"
+  }
+}

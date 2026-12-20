@@ -1,0 +1,170 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/FieldBase.tscn" id="base"]
+[ext_resource type="Script" path="res://scripts/world/HD2DWorldEnvironment.gd" id="env"]
+[ext_resource type="Script" path="res://scripts/world/MapExit.gd" id="mapexit"]
+[ext_resource type="PackedScene" path="res://assets/meshes/northwatch_pass_10.scn" id="terrain"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/FortTower.tscn" id="FortTower"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/FortWall.tscn" id="FortWall"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Rock.tscn" id="Rock"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Crystal.tscn" id="Crystal"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Lamp.tscn" id="Lamp"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Barricade.tscn" id="Barricade"]
+[ext_resource type="Script" path="res://scripts/world/EncounterManager.gd" id="encounter"]
+[ext_resource type="Script" path="res://scripts/world/FlagBarrier.gd" id="flagbarrier"]
+[ext_resource type="PackedScene" path="res://scenes/world/Inspectable.tscn" id="inspectable"]
+[ext_resource type="Material" path="res://assets/textures/mat_wood.tres" id="mwood"]
+[ext_resource type="Material" path="res://assets/textures/mat_iron.tres" id="miron"]
+[ext_resource type="Material" path="res://assets/textures/mat_rock.tres" id="mrock"]
+
+[sub_resource type="BoxShape3D" id="ground"]
+size = Vector3(110, 1, 110)
+
+[sub_resource type="BoxShape3D" id="exit_z"]
+size = Vector3(6, 2, 2)
+
+[sub_resource type="BoxMesh" id="leaf"]
+material = ExtResource("mwood")
+size = Vector3(3.9, 3.2, 0.3)
+
+[sub_resource type="BoxMesh" id="band"]
+material = ExtResource("miron")
+size = Vector3(3.9, 0.2, 0.08)
+
+[sub_resource type="BoxMesh" id="beam"]
+material = ExtResource("mrock")
+size = Vector3(4.6, 0.5, 0.7)
+
+[sub_resource type="BoxShape3D" id="leaf_body"]
+size = Vector3(4.4, 4, 0.9)
+
+[sub_resource type="BoxShape3D" id="gate_spot"]
+size = Vector3(3.4, 1, 1.4)
+
+[node name="NorthwatchPass10" instance=ExtResource("base")]
+map_id = "northwatch_pass_10"
+
+[node name="Player" parent="."]
+facing = 4
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+script = ExtResource("env")
+background_color = Color(0.7, 0.78, 0.87, 1)
+ambient_color = Color(0.72, 0.79, 0.92, 1)
+ambient_energy = 0.46
+fog_color = Color(0.8, 0.86, 0.94, 1)
+fog_density = 0.022
+glow_intensity = 0.6
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.6428, 0.5693, -0.5126, 0, 0.6691, 0.7431, 0.766, -0.4777, 0.4301, 0, 12, 0)
+light_color = Color(0.98, 0.95, 0.96, 1)
+light_energy = 1.15
+shadow_enabled = true
+shadow_blur = 1.5
+directional_shadow_mode = 2
+directional_shadow_max_distance = 60.0
+
+[node name="Ground" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("ground")
+
+[node name="Mountain" parent="." instance=ExtResource("terrain")]
+
+[node name="Props" type="Node3D" parent="."]
+
+[node name="Actors" type="Node3D" parent="."]
+
+[node name="Story" type="Node3D" parent="."]
+
+[node name="FortTower1" parent="Props" instance=ExtResource("FortTower")]
+transform = Transform3D(0.72, 0, 0, 0, 0.72, 0, -0, 0, 0.72, -2.9, 0, -8.4)
+
+[node name="FortTower2" parent="Props" instance=ExtResource("FortTower")]
+transform = Transform3D(0.72, 0, 0, 0, 0.72, 0, -0, 0, 0.72, 2.9, 0, -8.4)
+
+[node name="FortWall1" parent="Props" instance=ExtResource("FortWall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6, 0, -8.4)
+
+[node name="FortWall2" parent="Props" instance=ExtResource("FortWall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 6, 0, -8.4)
+
+[node name="Rock1" parent="Props" instance=ExtResource("Rock")]
+transform = Transform3D(0.7648, 0, 0.6442, 0, 1, 0, -0.6442, 0, 0.7648, -5.2, 0, -2.6)
+
+[node name="Rock2" parent="Props" instance=ExtResource("Rock")]
+transform = Transform3D(-0.4578, 0, 1.0002, 0, 1.1, 0, -1.0002, 0, -0.4578, 5.4, 0, -1.8)
+
+[node name="Crystal1" parent="Props" instance=ExtResource("Crystal")]
+transform = Transform3D(0.6967, 0, 0.7174, 0, 1, 0, -0.7174, 0, 0.6967, -5.8, 0, 1.4)
+
+[node name="Crystal2" parent="Props" instance=ExtResource("Crystal")]
+transform = Transform3D(-0.5048, 0, 0.8632, 0, 1, 0, -0.8632, 0, -0.5048, 5.7, 0, 3.6)
+
+[node name="Lamp1" parent="Props" instance=ExtResource("Lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -2.5, 0, -5.2)
+
+[node name="Barricade1" parent="Props" instance=ExtResource("Barricade")]
+transform = Transform3D(0.8776, 0, -0.4794, 0, 1, 0, 0.4794, 0, 0.8776, 3.4, 0, -4.2)
+
+[node name="SouthExit" type="Area3D" parent="Story"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 20.4)
+collision_layer = 0
+monitorable = false
+script = ExtResource("mapexit")
+target_scene_path = "res://scenes/world/chapter3/NorthwatchPass9.tscn"
+spawn_id = "from_north"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/SouthExit"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("exit_z")
+
+[node name="GateBeam" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, -8.4)
+mesh = SubResource("beam")
+
+[node name="GateBarrier" type="StaticBody3D" parent="Story"]
+script = ExtResource("flagbarrier")
+blocked_by_flag = "ch6_north_border_open"
+
+[node name="GateLeaf" type="MeshInstance3D" parent="Story/GateBarrier"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, -8.4)
+mesh = SubResource("leaf")
+
+[node name="GateBand1" type="MeshInstance3D" parent="Story/GateBarrier"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, -8.22)
+mesh = SubResource("band")
+
+[node name="GateBand2" type="MeshInstance3D" parent="Story/GateBarrier"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, -8.22)
+mesh = SubResource("band")
+
+[node name="GateBand3" type="MeshInstance3D" parent="Story/GateBarrier"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8, -8.22)
+mesh = SubResource("band")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/GateBarrier"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -8.4)
+shape = SubResource("leaf_body")
+
+[node name="Ice1" parent="Story/GateBarrier" instance=ExtResource("Crystal")]
+transform = Transform3D(1.2419, 0, 0.3842, 0, 1.3, 0, -0.3842, 0, 1.2419, -1.3, 0, -7.7)
+
+[node name="Ice2" parent="Story/GateBarrier" instance=ExtResource("Crystal")]
+transform = Transform3D(-0.8828, 0, 1.2127, 0, 1.5, 0, -1.2127, 0, -0.8828, 1.2, 0, -7.8)
+
+[node name="Ice3" parent="Story/GateBarrier" instance=ExtResource("Crystal")]
+transform = Transform3D(0.3261, 0, 0.8388, 0, 0.9, 0, -0.8388, 0, 0.3261, 0.1, 0, -7.95)
+
+[node name="GateSpot" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6.9)
+dialogue_id = "field_ch3_snow_gate"
+blocked_by_flag = "ch6_north_border_open"
+
+[node name="CollisionShape3D" parent="Story/GateSpot" index="0"]
+shape = SubResource("gate_spot")
+
+[node name="EncounterManager" type="Node" parent="."]
+script = ExtResource("encounter")

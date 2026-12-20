@@ -8,6 +8,14 @@ extends Node
 @warning_ignore("unused_signal")
 signal map_entered(map_id: String, display_name: String)
 
+## Nama area di dalam peta yang baru dimasuki pemain (lihat ExplorationDirector).
+@warning_ignore("unused_signal")
+signal area_banner_requested(title: String, subtitle: String)
+
+## Kualitas gambar atau Depth of Field berubah (lihat GraphicsSettings).
+@warning_ignore("unused_signal")
+signal graphics_changed
+
 ## Dipancarkan setiap physics frame saat pemain berpindah tempat di field.
 @warning_ignore("unused_signal")
 signal player_moved(world_position: Vector3)

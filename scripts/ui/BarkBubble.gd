@@ -7,15 +7,22 @@ extends CanvasLayer
 const HEAD_HEIGHT: float = 1.15
 const MAX_TEXT_WIDTH: float = 520.0
 const SCREEN_MARGIN: float = 16.0
+const TAIL_HEIGHT: float = 14.0
+const TAIL_MARGIN: float = 20.0
 
 var _speaker: Node3D
 var _seconds_left: float = 0.0
 
+## Ekor balon hanya dipakai di peta ber-preset sinematik (lihat ExplorationRules).
+var _has_tail: bool = false
+
+@onready var _tail: Polygon2D = %Tail
 @onready var _panel: PanelContainer = %Panel
 @onready var _label: Label = %TextLabel
 
 
 func _ready() -> void:
+	_has_tail = not ExplorationRules.get_preset_id(WorldMap.find_map_id(self)).is_empty()
 	_close()
 	EventBus.bark_requested.connect(_on_event_bus_bark_requested)
 	EventBus.dialogue_started.connect(_on_event_bus_dialogue_started)
@@ -37,8 +44,17 @@ func _follow_speaker() -> void:
 		_speaker.global_position + Vector3.UP * HEAD_HEIGHT)
 	var limit: Vector2 = get_viewport().get_visible_rect().size - _panel.size
 	var margin: Vector2 = Vector2(SCREEN_MARGIN, SCREEN_MARGIN)
-	_panel.position = (head - Vector2(_panel.size.x * 0.5, _panel.size.y)).clamp(
-		margin, (limit - margin).max(margin))
+	var tail_height: float = TAIL_HEIGHT if _has_tail else 0.0
+	_panel.position = (
+		head - Vector2(_panel.size.x * 0.5, _panel.size.y + tail_height)).clamp(
+			margin, (limit - margin).max(margin))
+	var bottom: float = _panel.position.y + _panel.size.y
+	_tail.position = Vector2(head.x, bottom)
+	# Disembunyikan bila balonnya tertahan tepi layar, karena ekornya tidak lagi menunjuk pembicara.
+	_tail.visible = (
+		_has_tail and absf(head.y - bottom - tail_height) < 1.0
+		and head.x > _panel.position.x + TAIL_MARGIN
+		and head.x < _panel.position.x + _panel.size.x - TAIL_MARGIN)
 
 
 ## Memenggal baris sendiri: ukuran Label dengan autowrap baru benar beberapa frame kemudian.

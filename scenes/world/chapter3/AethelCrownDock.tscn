@@ -34,6 +34,8 @@
 [ext_resource type="PackedScene" path="res://scenes/world/props/LogPile.tscn" id="logpile"]
 [ext_resource type="Script" path="res://scripts/world/CastleRoomSign.gd" id="castleroomsign"]
 [ext_resource type="Script" path="res://scripts/world/CastleResidentSpawner.gd" id="castleresidentspawner"]
+[ext_resource type="Script" path="res://scripts/world/RiverBoarding.gd" id="riverboarding"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Ship.tscn" id="ship"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1"]
 size = Vector3(140, 1, 110)
@@ -525,6 +527,20 @@ dialogue_id = "ch3_side_dock_lantern"
 prompt_key = "inspect"
 required_flag = "ch3_side_dock_oil_found"
 blocked_by_flag = "ch3_side_dock_lit"
+
+[node name="RiverBoarding" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 0, -4.4)
+script = ExtResource("riverboarding")
+dialogue_ids = Array[String](["hq_river_misty", "hq_river_first", "hq_river_ferry", "hq_river_empty"])
+prompt_key = "board_boat"
+required_flag = "castle_hq_obtained"
+
+[node name="Mistral" type="Node3D" parent="Props"]
+script = ExtResource("flagvisibility")
+required_flag = "hq_river_open"
+
+[node name="Ship" parent="Props/Mistral" instance=ExtResource("ship")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.6, -0.35, -10)
 
 [node name="Harlan" parent="Actors" instance=ExtResource("dialogueactor")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9, 0, -8.4)

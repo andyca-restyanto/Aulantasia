@@ -1,0 +1,123 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/FieldBase.tscn" id="base"]
+[ext_resource type="Script" path="res://scripts/world/HD2DWorldEnvironment.gd" id="env"]
+[ext_resource type="Script" path="res://scripts/world/MapExit.gd" id="mapexit"]
+[ext_resource type="PackedScene" path="res://assets/meshes/northwatch_pass_8.scn" id="terrain"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/WoodcutterHut.tscn" id="WoodcutterHut"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/WatchTower.tscn" id="WatchTower"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Tent.tscn" id="Tent"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Campfire.tscn" id="Campfire"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Crate.tscn" id="Crate"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Barrel.tscn" id="Barrel"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Barricade.tscn" id="Barricade"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Lamp.tscn" id="Lamp"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Rock.tscn" id="Rock"]
+[ext_resource type="PackedScene" path="res://scenes/world/WorldSignpost.tscn" id="signpost"]
+
+[sub_resource type="BoxShape3D" id="ground"]
+size = Vector3(110, 1, 110)
+
+[sub_resource type="BoxShape3D" id="exit_x"]
+size = Vector3(2, 2, 6)
+
+[node name="NorthwatchPass8" instance=ExtResource("base")]
+map_id = "northwatch_pass_8"
+
+[node name="Player" parent="."]
+facing = 4
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+script = ExtResource("env")
+background_color = Color(0.7, 0.78, 0.87, 1)
+ambient_color = Color(0.72, 0.79, 0.92, 1)
+ambient_energy = 0.46
+fog_color = Color(0.8, 0.86, 0.94, 1)
+fog_density = 0.015
+glow_intensity = 0.6
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.6428, 0.5693, -0.5126, 0, 0.6691, 0.7431, 0.766, -0.4777, 0.4301, 0, 12, 0)
+light_color = Color(0.98, 0.95, 0.96, 1)
+light_energy = 1.15
+shadow_enabled = true
+shadow_blur = 1.5
+directional_shadow_mode = 2
+directional_shadow_max_distance = 60.0
+
+[node name="Ground" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("ground")
+
+[node name="Mountain" parent="." instance=ExtResource("terrain")]
+
+[node name="Props" type="Node3D" parent="."]
+
+[node name="Actors" type="Node3D" parent="."]
+
+[node name="Story" type="Node3D" parent="."]
+
+[node name="WoodcutterHut1" parent="Props" instance=ExtResource("WoodcutterHut")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0.4, 0, -4.2)
+
+[node name="WatchTower1" parent="Props" instance=ExtResource("WatchTower")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 6, 0, -4.4)
+
+[node name="Tent1" parent="Props" instance=ExtResource("Tent")]
+transform = Transform3D(0.7648, 0, 0.6442, 0, 1, 0, -0.6442, 0, 0.7648, -2.6, 0, 4)
+
+[node name="Campfire1" parent="Props" instance=ExtResource("Campfire")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0.6, 0, 3.6)
+
+[node name="Crate1" parent="Props" instance=ExtResource("Crate")]
+transform = Transform3D(0.9211, 0, 0.3894, 0, 1, 0, -0.3894, 0, 0.9211, 3.8, 0, 4.2)
+
+[node name="Barrel1" parent="Props" instance=ExtResource("Barrel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 4.8, 0, 3.6)
+
+[node name="Barricade1" parent="Props" instance=ExtResource("Barricade")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, -0, 0, 0.8, 8.8, 0, -3.2)
+
+[node name="Barricade2" parent="Props" instance=ExtResource("Barricade")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, -0, 0, 0.8, 8.8, 0, 1.5)
+
+[node name="Lamp1" parent="Props" instance=ExtResource("Lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 7.4, 0, 1.7)
+
+[node name="Rock1" parent="Props" instance=ExtResource("Rock")]
+transform = Transform3D(0.6603, 0, 0.4517, 0, 0.8, 0, -0.4517, 0, 0.6603, 13.6, 0, -2.9)
+
+[node name="Rock2" parent="Props" instance=ExtResource("Rock")]
+transform = Transform3D(-0.3329, 0, 0.7274, 0, 0.8, 0, -0.7274, 0, -0.3329, 15.8, 0, 0.9)
+
+[node name="WestExit" type="Area3D" parent="Story"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -20.4, 0, 2)
+collision_layer = 0
+monitorable = false
+script = ExtResource("mapexit")
+target_scene_path = "res://scenes/world/chapter3/NorthwatchPass7.tscn"
+spawn_id = "from_east"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/WestExit"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("exit_x")
+
+[node name="EastExit" type="Area3D" parent="Story"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 20.4, 0, -1)
+collision_layer = 0
+monitorable = false
+script = ExtResource("mapexit")
+target_scene_path = "res://scenes/world/WorldMap.tscn"
+spawn_id = "north_border"
+required_flag = "ch3_northwatch_opened"
+locked_notice_key = "northwatch_gate_locked"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/EastExit"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("exit_x")
+
+[node name="Signpost" parent="Props" instance=ExtResource("signpost")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 10.6, 0, -2.5)
+signpost_id = "border"

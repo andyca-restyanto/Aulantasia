@@ -21,6 +21,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/PartyRosterUI.tscn" id="19_partyrosterui"]
 
 [ext_resource type="Script" path="res://scripts/world/DialogueGestures.gd" id="20_dialoguegestures"]
+[ext_resource type="Script" path="res://scripts/world/ExplorationDirector.gd" id="21_explorationdirector"]
 
 [sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_1"]
 dof_blur_far_enabled = true
@@ -49,6 +50,11 @@ attributes = SubResource("CameraAttributesPractical_1")
 current = true
 fov = 35.0
 near = 0.25
+
+[node name="ExplorationDirector" type="Node" parent="." node_paths=PackedStringArray("player", "camera_rig")]
+script = ExtResource("21_explorationdirector")
+player = NodePath("../Player")
+camera_rig = NodePath("../CameraRig")
 
 [node name="FieldHUD" parent="." instance=ExtResource("4_fieldhud")]
 

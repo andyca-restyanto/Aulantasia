@@ -22255,6 +22255,250 @@
           "next_node": null
         }
       ]
+    },
+    "hq_river_empty": {
+      "trigger_condition": {
+        "not_recruited": "char_ch3_toby"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "portrait_side": "left",
+          "emotion": "neutral",
+          "text": "Danau ini punya tiga sungai yang mengalir keluar. Sayangnya belum ada yang bisa mengemudikan perahu di sini.",
+          "next_node": null
+        }
+      ]
+    },
+    "hq_river_misty": {
+      "trigger_condition": {
+        "required_flag": "ch3_side_dock_open",
+        "blocked_by_flag": "ch3_side_dock_done"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "portrait_side": "left",
+          "emotion": "neutral",
+          "text": "Kabutnya terlalu tebal. Perahu belum bisa keluar sebelum urusan dermaga ini selesai.",
+          "next_node": null
+        }
+      ]
+    },
+    "hq_river_first": {
+      "trigger_condition": {
+        "recruited": "char_ch3_toby",
+        "required_flag": "castle_hq_obtained",
+        "blocked_by_flag": "hq_river_open"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "char_ch3_toby",
+          "speaker_name": "Toby",
+          "portrait_side": "right",
+          "emotion": "happy",
+          "text": "Kalian mau naik perahu? Akhirnya! Dari danau ini ada tiga sungai. Ke Barat, ke Timur, sama ke Selatan.",
+          "next_node": "vesper_mistral"
+        },
+        {
+          "node_id": "vesper_mistral",
+          "speaker_id": "char_06",
+          "speaker_name": "Vesper",
+          "portrait_side": "left",
+          "emotion": "neutral",
+          "text": "Mistral sudah kubawa masuk lewat muara. Kamu boleh pegang kemudinya, Toby. Tiangnya dilipat tiap ketemu jembatan.",
+          "condition": {
+            "recruited": "char_06"
+          },
+          "next_node": "toby_west"
+        },
+        {
+          "node_id": "toby_west",
+          "speaker_id": "char_ch3_toby",
+          "speaker_name": "Toby",
+          "portrait_side": "right",
+          "emotion": "happy",
+          "text": "Sungai Barat aman. Bisa turun di Valenport, atau terus ke laut sampai dermaga sungai Misstown.",
+          "next_node": "toby_closed"
+        },
+        {
+          "node_id": "toby_closed",
+          "speaker_id": "char_ch3_toby",
+          "speaker_name": "Toby",
+          "portrait_side": "right",
+          "emotion": "neutral",
+          "text": "Yang Timur dirantai Zepharion. Yang Selatan mampet kayu hanyut. Dua-duanya belum bisa lewat. Tapi Kolonel optimis!",
+          "next_node": "raiden_go"
+        },
+        {
+          "node_id": "raiden_go",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "portrait_side": "left",
+          "emotion": "happy",
+          "text": "Yang Barat saja sudah banyak membantu. Makasih, Toby.",
+          "actions": [
+            {
+              "type": "set_flag",
+              "flag_name": "hq_river_open",
+              "value": true
+            }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "hq_river_ferry": {
+      "trigger_condition": {
+        "required_flag": "hq_river_open"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "char_ch3_toby",
+          "speaker_name": "Toby",
+          "portrait_side": "right",
+          "emotion": "happy",
+          "text": "Mau ke mana? Perahunya siap, aku juga siap!",
+          "choices": [
+            {
+              "label": "Valenport, lewat Sungai Barat.",
+              "next_node": null,
+              "actions": [
+                {
+                  "type": "change_scene",
+                  "scene_path": "res://scenes/world/chapter3/HqRiverCrossing.tscn",
+                  "spawn_id": "river_dock_valenport",
+                  "fade_seconds": 0.6
+                }
+              ]
+            },
+            {
+              "label": "Dermaga Misstown, lewat Sungai Barat.",
+              "next_node": null,
+              "actions": [
+                {
+                  "type": "change_scene",
+                  "scene_path": "res://scenes/world/chapter3/HqRiverCrossing.tscn",
+                  "spawn_id": "river_dock_misstown",
+                  "fade_seconds": 0.6
+                }
+              ]
+            },
+            {
+              "label": "Sungai Timur.",
+              "next_node": "east_closed"
+            },
+            {
+              "label": "Sungai Selatan.",
+              "next_node": "south_closed"
+            },
+            {
+              "label": "Nanti saja.",
+              "next_node": null
+            }
+          ]
+        },
+        {
+          "node_id": "east_closed",
+          "speaker_id": "char_ch3_toby",
+          "speaker_name": "Toby",
+          "portrait_side": "right",
+          "emotion": "sad",
+          "text": "Rantainya setebal lenganku, dan menaranya dijaga Zepharion. Kalau dipaksa, lambung kita duluan yang putus.",
+          "condition": {
+            "blocked_by_flag": "ch4_river_east_open"
+          },
+          "next_node": null
+        },
+        {
+          "node_id": "south_closed",
+          "speaker_id": "char_ch3_toby",
+          "speaker_name": "Toby",
+          "portrait_side": "right",
+          "emotion": "sad",
+          "text": "Batu sama kayu hanyut semua di sana. Aku perlu waktu buat membersihkannya. Waktu yang lama.",
+          "condition": {
+            "blocked_by_flag": "ch5_river_south_open"
+          },
+          "next_node": null
+        }
+      ]
+    },
+    "field_ch3_pass_campfire": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Api unggun penjaga, terlindung tebing. Istirahat sebentar?",
+          "choices": [
+            {
+              "label": "Istirahat.",
+              "next_node": "rested"
+            },
+            {
+              "label": "Nanti saja.",
+              "next_node": null
+            }
+          ]
+        },
+        {
+          "node_id": "rested",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Tangan hangat lagi, kaki juga. HP dan MP semua anggota pulih.",
+          "actions": [
+            {
+              "type": "heal_all_party"
+            }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "field_ch3_snow_gate": {
+      "trigger_condition": {
+        "blocked_by_flag": "ch6_north_border_open"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Gerbang setinggi tiga orang, membeku dari atas sampai bawah. Palangnya dipasang dari sisi seberang.",
+          "next_node": "writing"
+        },
+        {
+          "node_id": "writing",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Di esnya ada ukiran: \"Jalan ke Utara Jauh ditutup. Dibuka lagi kalau badainya sudah selesai.\"",
+          "next_node": "raiden"
+        },
+        {
+          "node_id": "raiden",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Belum bisa lewat sini. Beresin Timur dan Selatan dulu, baru kita balik lagi.",
+          "next_node": null
+        }
+      ]
     }
   }
 }

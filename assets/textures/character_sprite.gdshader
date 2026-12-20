@@ -17,6 +17,8 @@ uniform float edge_roundness = 0.85;
 uniform float edge_width = 3.0;
 /// Terangnya garis cahaya di tepi yang menghadap lampu.
 uniform float rim_strength = 1.2;
+/// Pengali per peta, diatur ExplorationDirector; 1 = biasa.
+global uniform float character_rim_scale;
 /// Permukaan sedikit menengadah, supaya matahari dari samping tidak membuat badannya gelap.
 uniform float upward_tilt = 0.12;
 /// `flip_h` hanya membalik UV, jadi arah mendatar normalnya ikut dibalik di sini.
@@ -177,5 +179,5 @@ void light() {
 	DIFFUSE_LIGHT += incoming * diffuse;
 	// Cahaya tepi tidak dikalikan warna sprite, supaya garis luarnya yang gelap ikut menyala.
 	float rim = clamp(dot(rim_direction, LIGHT), 0.0, 1.0);
-	SPECULAR_LIGHT += incoming * rim * rim_strength * mix(vec3(0.25), ALBEDO, 0.5);
+	SPECULAR_LIGHT += incoming * rim * rim_strength * character_rim_scale * mix(vec3(0.25), ALBEDO, 0.5);
 }

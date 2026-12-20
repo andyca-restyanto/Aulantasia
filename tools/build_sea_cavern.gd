@@ -31,6 +31,13 @@ const SLEEPER_SPACING: float = 0.75
 ## Tempat pintu keluar utara (ujung jalur terakhir) dihitung dari titik ujungnya.
 const MOUTH_OFFSET: float = -2.05
 
+## Bisa diganti skrip turunan (lihat build_northwatch_pass.gd).
+var _output: String = OUTPUT
+var _root_name: String = "SeaCavern%s"
+var _from: Vector2 = FROM
+var _to: Vector2 = TO
+var _rock_reach: float = ROCK_REACH
+
 var _area: Dictionary = {}
 var _noise: FastNoiseLite = FastNoiseLite.new()
 ## Segmen jalan di tanah: `[dari, ke, jari-jari]`; titik tunggal untuk ruang terbuka.
@@ -181,19 +188,19 @@ func _get_rock_color(point: Vector3) -> Color:
 
 
 func _build_rock() -> void:
-	var columns: int = int((TO.x - FROM.x) / CELL)
-	var rows: int = int((TO.y - FROM.y) / CELL)
+	var columns: int = int((_to.x - _from.x) / CELL)
+	var rows: int = int((_to.y - _from.y) / CELL)
 	var points: Array[PackedVector3Array] = []
 	for column: int in columns + 1:
 		var line: PackedVector3Array = []
 		for row: int in rows + 1:
-			var ground: Vector2 = _snap_to_edge(FROM + Vector2(column, row) * CELL)
+			var ground: Vector2 = _snap_to_edge(_from + Vector2(column, row) * CELL)
 			line.append(Vector3(ground.x, _get_height(ground), ground.y))
 		points.append(line)
 	for column: int in columns:
 		for row: int in rows:
-			var center: Vector2 = FROM + Vector2(column + 0.5, row + 0.5) * CELL
-			if _get_walk_distance(center) > ROCK_REACH and not _is_in_chasm(center):
+			var center: Vector2 = _from + Vector2(column + 0.5, row + 0.5) * CELL
+			if _get_walk_distance(center) > _rock_reach and not _is_in_chasm(center):
 				continue
 			var a: Vector3 = points[column][row]
 			var b: Vector3 = points[column + 1][row]
@@ -213,11 +220,15 @@ func _add_rock_triangle(a: Vector3, b: Vector3, c: Vector3) -> void:
 	if normal.length_squared() < 0.000001:
 		return
 	normal = normal.normalized()
-	var surface: SurfaceTool = _get_surface("cave_rock", (a + b + c) / 3.0)
+	var surface: SurfaceTool = _get_surface(_get_rock_material((a + b + c) / 3.0), (a + b + c) / 3.0)
 	for point: Vector3 in [a, b, c]:
 		surface.set_color(_get_rock_color(point))
 		surface.set_normal(normal)
 		surface.add_vertex(point)
+
+
+func _get_rock_material(_center: Vector3) -> String:
+	return "cave_rock"
 
 
 # --- Kayu dan besi ---
@@ -336,9 +347,9 @@ func _build_mouths() -> void:
 ## Pagar tak terlihat tepat di tepi jalur.
 func _create_wall_shape() -> ConcavePolygonShape3D:
 	var faces: PackedVector3Array = []
-	for column: int in int((TO.x - FROM.x) / CELL):
-		for row: int in int((TO.y - FROM.y) / CELL):
-			var corner: Vector2 = FROM + Vector2(column, row) * CELL
+	for column: int in int((_to.x - _from.x) / CELL):
+		for row: int in int((_to.y - _from.y) / CELL):
+			var corner: Vector2 = _from + Vector2(column, row) * CELL
 			var corners: PackedVector2Array = [
 				corner, corner + Vector2(CELL, 0.0), corner + Vector2(CELL, CELL),
 				corner + Vector2(0.0, CELL)]
@@ -367,7 +378,7 @@ func _create_wall_shape() -> ConcavePolygonShape3D:
 
 func _save(area_id: String) -> void:
 	var root: StaticBody3D = StaticBody3D.new()
-	root.name = "SeaCavern%s" % area_id
+	root.name = _root_name % area_id
 	var walls: CollisionShape3D = CollisionShape3D.new()
 	walls.name = "Walls"
 	walls.shape = _create_wall_shape()
@@ -383,7 +394,7 @@ func _save(area_id: String) -> void:
 		part.owner = root
 	var scene: PackedScene = PackedScene.new()
 	scene.pack(root)
-	var path: String = OUTPUT % area_id
+	var path: String = _output % area_id
 	var error: Error = ResourceSaver.save(scene, path, ResourceSaver.FLAG_COMPRESS)
 	print("%s: %s, %d mesh, %d segitiga" % [path, error_string(error), _surfaces.size(), triangles])
 	root.free()

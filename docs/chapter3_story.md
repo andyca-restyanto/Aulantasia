@@ -41,7 +41,7 @@ Nama yang mirip sengaja disinggung di dialog supaya pemain tidak bingung: Vance 
 
 ## 2. Peta Central
 
-Central punya petanya sendiri. Frostgate ada di ujung kanannya dan menjadi satu-satunya pintu masuk dari Barat. Gerbang Northwatch ada di ujung atas, dan di baliknya lokasi `north_border` di World Map lama.
+Central punya petanya sendiri. Frostgate ada di ujung kanannya dan menjadi satu-satunya pintu masuk dari Barat. Gerbang Northwatch ada di ujung atas, dan di baliknya sepuluh layar Pegunungan Northwatch (`NorthwatchPass1` sampai `10`). Jalannya bercabang di Area 6: ke timur menuju Pos Perbatasan Utara lalu lokasi `north_border` di World Map lama, ke utara menuju Gerbang Salju Utara yang tertutup sampai Chapter 6 (`ch6_north_border_open`).
 
 | Tempat | Letak | Kekhasan | Suasana |
 |---|---|---|---|
@@ -221,6 +221,7 @@ Lima cerita berantai tentang Harlan, kurir yang ikut gerobak pengungsi lalu meng
 - Buku utang di cerita 4 memperkenalkan Helena dan Evelyn kalau mereka belum direkrut dan belum terkunci, tetapi permintaan keduanya tetap bisa dimulai tanpa cerita ini, supaya pemain tidak kehilangan mereka.
 - `dock_open` dinyalakan akhir cerita 4 bila Toby sudah direkrut, atau akhir `ch3_sub_toby_done` bila belum. Jalan ke dermaga di sisi kiri `AethelCrownGate.tscn` tertutup kayu sampai `castle_hq_obtained`.
 - Selama cerita 5 Toby tidak berdiri di kastil (`away` pada fasilitasnya di `castle.json`).
+- Setelah Toby direkrut dan kastil direbut, dermaga ini juga tempat naik perahu ke Valenport dan Misstown (dialog `hq_river_*`, flag `hq_river_open`). Selama cerita 5 berjalan perahunya belum bisa dipakai.
 - Harlan sengaja tidak tahu nasib pengungsi di Timur; itu baru dibuka Ren di `ch3_ev18`.
 - Auto Battle dengan lima anggota Lv 14-17 menang 8 dari 8 di kelima pertarungannya.
 
@@ -367,6 +368,8 @@ Pertarungan cerita tanpa bos tidak berubah: `battle_ch3_frostgate_pursuers` (Lv 
 
 Lima pertarungan cerita sampingan (`battle_ch3_courier_thugs` Lv 15, `_horse_reclaim` 15, `_rune_echo` 16, `_debt_collectors` 16, `_dock_wraiths` 18) diuji dengan Auto Battle, lima anggota Lv 14-17 dan senjata Lv 3: 8/8 di semuanya, 7-12 ronde.
 
+Pertarungan acak Pegunungan Northwatch diuji dengan Auto Battle, lima anggota, senjata Lv 5, perlengkapan toko Chapter 1: `random_ch3_northwatch_pass` (Lv 18) dan `random_ch3_northwatch_summit` (Lv 19) menang 6/6. Tiga Crownless Armor sekaligus yang paling berat.
+
 **Monster liar** (`mon_ch3_*`, hanya di Central). Pertarungan acak Chapter 3 tidak lagi memakai monster Chapter 1 dan 2.
 
 | Monster | Lv | Tempat | Kekhasan |
@@ -471,7 +474,8 @@ Rak Perlengkapan Dorian dan toko Talia tutup selama pemiliknya ikut party aktif,
 2. Gambar khusus para bangsawan sidang, yang sekarang meminjam sheet NPC lain.
 3. Fungsi ruangan kastil selain toko, pandai besi, tempat istirahat, bar, dan meja peta. Penghuni lainnya baru bisa diajak bicara.
 4. Rekrutan untuk Level 3 ke atas. Chapter 3 berakhir dengan paling banyak 22 Gema, jadi lantai tiga, lantai empat, ruang bawah tanah, dan sayap kanan baru dipakai mulai chapter berikutnya.
-5. Desa Perbatasan Utara yang sebenarnya. Di World Map lama, `north_border` langsung masuk ke Gerbang Northwatch.
-6. Chapter 4, beserta `continue` milik Chapter 3 di `chapters.json`.
-7. Gambar khusus ketiga petugas toko markas, yang sekarang meminjam sheet penjual kota lain.
-8. Gambar khusus cerita tambahan. Pak Linus, Severin, Induk Lamprey, dan Zirah Juru Kunci sekarang meminjam sheet yang sudah ada, dan Pak Linus serta Severin belum punya potret.
+5. Desa Perbatasan Utara yang sebenarnya. Di World Map lama, `north_border` masuk ke Pos Perbatasan Utara (`NorthwatchPass8`).
+6. Wilayah di balik Gerbang Salju Utara (`NorthwatchPass10`), untuk Chapter 6.
+7. Chapter 4, beserta `continue` milik Chapter 3 di `chapters.json`.
+8. Gambar khusus ketiga petugas toko markas, yang sekarang meminjam sheet penjual kota lain.
+9. Gambar khusus cerita tambahan. Pak Linus, Severin, Induk Lamprey, dan Zirah Juru Kunci sekarang meminjam sheet yang sudah ada, dan Pak Linus serta Severin belum punya potret.
