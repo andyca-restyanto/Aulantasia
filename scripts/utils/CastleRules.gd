@@ -9,6 +9,8 @@ extends RefCounted
 const TABLE: String = "castle"
 ## Menyala setelah pemain bermalam sejak kastil dimiliki; dimatikan CastleProgress.
 const NIGHT_FLAG: String = "castle_night_passed"
+## Kunci markas di `shops.json`.
+const TOWN_ID: String = "aethel_crown"
 
 
 static func is_owned() -> bool:
@@ -83,16 +85,108 @@ static func get_facility(facility_id: String) -> Dictionary:
 	return DataManager.read_dict(DataManager.get_entry(TABLE, "facilities"), facility_id)
 
 
-## Fasilitas di sebuah lantai; -1 = ruang bawah tanah.
-static func get_facilities_on_floor(floor_number: int) -> Array[String]:
-	var areas: Dictionary = DataManager.get_entry(TABLE, "areas")
+## Fasilitas di sebuah lantai; -1 = ruang bawah tanah, 0 = halaman dan dermaga. `area_id` membatasinya
+## ke satu area, untuk lantai yang terbagi ke beberapa scene.
+static func get_facilities_on_floor(floor_number: int, area_id: String = "") -> Array[String]:
 	var ids: Array[String] = []
 	for facility_id: String in DataManager.get_entry(TABLE, "facilities"):
-		var area: Dictionary = DataManager.read_dict(
-			areas, DataManager.read_string(get_facility(facility_id), "area", ""))
-		if DataManager.read_int(area, "floor", 0) == floor_number:
+		if is_area_in(
+				DataManager.read_string(get_facility(facility_id), "area", ""),
+				floor_number, area_id):
 			ids.append(facility_id)
 	return ids
+
+
+## `true` bila `candidate_id` adalah `area_id`, atau ada di lantai itu bila `area_id` kosong.
+static func is_area_in(candidate_id: String, floor_number: int, area_id: String = "") -> bool:
+	if not area_id.is_empty():
+		return candidate_id == area_id
+	return get_floor(candidate_id) == floor_number
+
+
+static func get_area_name(area_id: String) -> String:
+	return DataManager.read_string(DataManager.read_dict(
+		DataManager.get_entry(TABLE, "areas"), area_id), "name", area_id)
+
+
+## Fasilitas yang melayani pemain sebagai toko (`shop`) atau bengkel tempa (`service`).
+static func is_service(facility_id: String) -> bool:
+	var facility: Dictionary = get_facility(facility_id)
+	return facility.has("shop") or facility.has("service")
+
+
+## Petarung bisa ikut party kapan saja, jadi ia tidak boleh menjadi penjual, penjaga penginapan,
+## atau pandai besi di markas. Posisi itu untuk spesialis markas atau petugas dari `npcs.json`.
+static func can_run_service(npc_id: String) -> bool:
+	return not DataManager.has_entry("characters", npc_id) or not GameState.is_combatant(npc_id)
+
+
+## Fasilitas tempat seorang rekrutan bertugas; kosong bila ia tidak punya ruangan.
+static func get_post(character_id: String) -> String:
+	var facility_id: String = DataManager.read_optional_string(
+		DataManager.get_character(character_id), "castle_facility")
+	if not DataManager.get_entry(TABLE, "facilities").has(facility_id):
+		return ""
+	if is_service(facility_id) and not can_run_service(character_id):
+		push_warning("CastleRules: petarung '%s' tidak boleh bertugas di '%s'." % [
+			character_id, facility_id])
+		return ""
+	return facility_id
+
+
+static func is_post_open(character_id: String) -> bool:
+	var facility_id: String = get_post(character_id)
+	return not facility_id.is_empty() and is_facility_open(facility_id)
+
+
+## Party aktif, cadangan, dan Guest ikut rombongan, jadi mereka tidak terlihat di kastil. Yang
+## terlihat adalah yang menunggu di bar dan spesialis markas.
+static func is_resident(character_id: String) -> bool:
+	return (
+		character_id != GameState.get_protagonist_id()
+		and GameState.is_recruited(character_id) and not GameState.is_absent(character_id)
+		and not GameState.active_party.has(character_id)
+		and not GameState.reserve_party.has(character_id)
+		and not GameState.guest_party.has(character_id))
+
+
+static func get_spot(spot_id: String) -> Dictionary:
+	return DataManager.read_dict(DataManager.read_dict(
+		DataManager.get_entry(TABLE, "roaming"), "spots"), spot_id)
+
+
+## Mengundi tempat berdiri bagi penghuni yang tidak punya ruangan atau ruangannya belum terbuka.
+## Yang sudah punya tempat tidak dipindahkan, dan satu tempat hanya untuk satu orang. Bila
+## tempatnya habis, sisanya tidak ditampilkan.
+static func assign_spots() -> void:
+	var spots: Dictionary = DataManager.read_dict(
+		DataManager.get_entry(TABLE, "roaming"), "spots")
+	var taken: Dictionary[String, String] = GameState.castle_spots
+	for character_id: String in taken.keys():
+		if not spots.has(taken[character_id]) or is_post_open(character_id):
+			taken.erase(character_id)
+	var free_spots: Array = spots.keys().filter(
+		func(spot_id: String) -> bool:
+			return not taken.values().has(spot_id) and is_area_open(
+				DataManager.read_string(get_spot(spot_id), "area", "")))
+	free_spots.shuffle()
+	# Spesialis markas didahulukan: petarung yang tidak kebagian tempat masih bisa ditemui di bar.
+	var recruits: Array[String] = GameState.get_recruited_ids()
+	var waiting: Array[String] = recruits.filter(
+		func(id: String) -> bool: return not GameState.is_combatant(id))
+	waiting.append_array(recruits.filter(GameState.is_combatant))
+	for character_id: String in waiting:
+		if free_spots.is_empty():
+			return
+		if (
+				is_resident(character_id) and not taken.has(character_id)
+				and not is_post_open(character_id)):
+			taken[character_id] = free_spots.pop_back()
+
+
+static func get_floor(area_id: String) -> int:
+	return DataManager.read_int(DataManager.read_dict(
+		DataManager.get_entry(TABLE, "areas"), area_id), "floor", 0)
 
 
 ## Nilai untuk teks keterangan kastil (`castle_status` di `field_text.json`).

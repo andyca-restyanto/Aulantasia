@@ -1,16 +1,14 @@
 class_name BlacksmithUI
 extends CanvasLayer
-## Menu tempa senjata di bengkel Darian, dibuka lewat `EventBus.blacksmith_requested`.
+## Menu tempa senjata di semua bengkel, dibuka lewat `EventBus.blacksmith_requested`.
 ##
 ## Memilih anggota (party aktif dan cadangan) menampilkan pratinjau, lalu tombol Tempa
-## mengonfirmasi. Aturan dan biayanya dari WeaponForge; semua teks dari `menu_text.json`.
+## mengonfirmasi. Biayanya hanya Potch, dari WeaponForge; semua teks dari `menu_text.json`.
 
 const NORMAL_STYLE: StringName = &"CompactButton"
 const SELECTED_STYLE: StringName = &"SelectedCardButton"
 const MEMBER_FONT_SIZE: int = 24
-const COST_FONT_SIZE: int = 26
 const MEMBER_PORTRAIT_WIDTH: int = 88
-const GAIN_COLOR: Color = Color(0.6, 0.95, 0.65)
 const MISSING_COLOR: Color = Color(1.0, 0.55, 0.45)
 
 ## ID karakter -> tombolnya di daftar.
@@ -24,10 +22,12 @@ var _selected_id: String = ""
 @onready var _portrait: TextureRect = %Portrait
 @onready var _name_label: Label = %NameLabel
 @onready var _weapon_label: Label = %WeaponLabel
+@onready var _level_title_label: Label = %LevelTitleLabel
 @onready var _level_label: Label = %LevelLabel
-@onready var _attack_label: Label = %AttackLabel
+@onready var _target_title_label: Label = %TargetTitleLabel
+@onready var _target_label: Label = %TargetLabel
 @onready var _cost_title_label: Label = %CostTitleLabel
-@onready var _cost_list: VBoxContainer = %CostList
+@onready var _cost_label: Label = %CostLabel
 @onready var _hint_label: Label = %HintLabel
 @onready var _forge_button: Button = %ForgeButton
 
@@ -36,8 +36,9 @@ func _ready() -> void:
 	hide()
 	_title_label.text = _get_text("title")
 	_close_button.text = _get_text("close")
-	_cost_title_label.text = _get_text("cost_title")
-	_attack_label.add_theme_color_override("font_color", GAIN_COLOR)
+	_level_title_label.text = _get_text("current_level")
+	_target_title_label.text = _get_text("target_level")
+	_cost_title_label.text = _get_text("cost")
 	_close_button.pressed.connect(close)
 	_forge_button.pressed.connect(_on_forge_button_pressed)
 	EventBus.blacksmith_requested.connect(_on_event_bus_blacksmith_requested)
@@ -135,74 +136,39 @@ func _show_member(character_id: String) -> void:
 	var data: Dictionary = DataManager.get_character(character_id)
 	var level: int = GameState.get_character_state(character_id).weapon_level
 	var status: WeaponForge.Status = WeaponForge.get_status(level)
-	var weapon_name: String = WeaponForge.get_weapon_name(data, level)
-	var attack: int = WeaponForge.get_attack(data, level)
 	_potch_label.text = _get_text("potch").format({"amount": GameState.potch})
 	_portrait.texture = TextureFallback.load_portrait(data)
 	_name_label.text = DataManager.read_string(data, "name", character_id)
+	_weapon_label.text = WeaponForge.get_weapon_name(data, level)
+	_level_label.text = _get_text("level").format({"level": level})
 	_forge_button.disabled = status != WeaponForge.Status.READY
-	_clear_costs()
 
-	if status == WeaponForge.Status.MAX_LEVEL:
-		_weapon_label.text = weapon_name
-		_level_label.text = _get_text("level_max").format({"from": level})
-		_attack_label.text = _get_text("attack_max").format({"from": attack})
-		_cost_title_label.hide()
+	var is_maxed: bool = status == WeaponForge.Status.MAX_LEVEL
+	_cost_title_label.visible = not is_maxed
+	_cost_label.visible = not is_maxed
+	if is_maxed:
+		_target_label.text = _get_text("level_max")
 		_forge_button.text = _get_text("forge_max")
 	else:
 		var next_level: int = level + 1
-		var next_name: String = WeaponForge.get_weapon_name(data, next_level)
-		var next_attack: int = WeaponForge.get_attack(data, next_level)
-		_weapon_label.text = weapon_name if next_name == weapon_name else (
-			_get_text("evolution").format({"from": weapon_name, "to": next_name}))
-		_level_label.text = _get_text("level").format({"from": level, "to": next_level})
-		_attack_label.text = _get_text("attack").format({
-			"from": attack, "to": next_attack, "gain": next_attack - attack})
-		_cost_title_label.show()
+		_target_label.text = _get_text("level").format({"level": next_level})
+		_cost_label.text = _get_text("cost_potch").format(
+			{"amount": WeaponForge.get_potch_cost(next_level)})
 		_forge_button.text = _get_text("forge").format({"level": next_level})
-		_show_costs(next_level)
+	if status == WeaponForge.Status.NEEDS_POTCH:
+		_cost_label.add_theme_color_override("font_color", MISSING_COLOR)
+	else:
+		_cost_label.remove_theme_color_override("font_color")
 	_hint_label.text = _get_status_hint(status, level)
-
-
-func _show_costs(target_level: int) -> void:
-	_add_cost(
-		_get_text("cost_potch"), WeaponForge.get_potch_cost(target_level), GameState.potch)
-	var materials: Dictionary[String, int] = WeaponForge.get_material_costs(target_level)
-	for item_id: String in materials:
-		_add_cost(_get_item_name(item_id), materials[item_id], GameState.get_item_count(item_id))
-
-
-func _add_cost(cost_name: String, required: int, owned: int) -> void:
-	var label: Label = Label.new()
-	label.text = _get_text("cost").format(
-		{"name": cost_name, "required": required, "owned": owned})
-	label.add_theme_font_size_override("font_size", COST_FONT_SIZE)
-	if owned < required:
-		label.add_theme_color_override("font_color", MISSING_COLOR)
-	_cost_list.add_child(label)
-
-
-func _clear_costs() -> void:
-	for label: Node in _cost_list.get_children():
-		_cost_list.remove_child(label)
-		label.queue_free()
 
 
 func _get_status_hint(status: WeaponForge.Status, level: int) -> String:
 	match status:
 		WeaponForge.Status.MAX_LEVEL:
-			return _get_text("hint_max").format(
-				{"level": level, "chapter": WeaponForge.get_current_chapter()})
-		WeaponForge.Status.NEEDS_MATERIAL:
-			return _get_text("hint_material").format(
-				{"name": _get_item_name(WeaponForge.get_missing_material(level + 1))})
+			return _get_text("hint_max").format({"level": level})
 		WeaponForge.Status.NEEDS_POTCH:
 			return _get_text("hint_potch")
 	return _get_text("hint_ready")
-
-
-func _get_item_name(item_id: String) -> String:
-	return DataManager.read_string(DataManager.get_item(item_id), "name", item_id)
 
 
 func _get_text(key: String) -> String:

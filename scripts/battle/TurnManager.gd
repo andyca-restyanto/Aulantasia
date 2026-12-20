@@ -88,14 +88,6 @@ func get_total_reward(reward: String) -> int:
 	return roundi(total * (1.0 + MonsterRules.get_group_bonus(defeated.size())))
 
 
-## Unit yang sedang giliran, diikuti yang masih menunggu di ronde ini.
-func get_turn_order() -> Array[BattleUnit]:
-	var order: Array[BattleUnit] = _waiting_units.duplicate()
-	if _current_unit != null:
-		order.push_front(_current_unit)
-	return order
-
-
 func has_fled() -> bool:
 	return _has_fled
 

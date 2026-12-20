@@ -19,4 +19,13 @@ func _ready() -> void:
 
 
 func _is_present() -> bool:
-	return super() and not npc_id.is_empty()
+	return super() and not npc_id.is_empty() and _is_allowed()
+
+
+## Di markas, petarung tidak boleh menjaga toko atau penginapan (CastleRules).
+func _is_allowed() -> bool:
+	if town_id != CastleRules.TOWN_ID or CastleRules.can_run_service(npc_id):
+		return true
+	push_warning("FacilityNPC: petarung '%s' tidak boleh menjaga '%s' di markas." % [
+		npc_id, facility_id])
+	return false

@@ -8,8 +8,6 @@
 [ext_resource type="Material" path="res://assets/textures/mat_cave_rock.tres" id="mat_cave_rock"]
 [ext_resource type="Material" path="res://assets/textures/mat_black_hull.tres" id="mat_black_hull"]
 [ext_resource type="Material" path="res://assets/textures/mat_iron.tres" id="mat_iron"]
-[ext_resource type="Material" path="res://assets/textures/mat_window_glow.tres" id="mat_window_glow"]
-[ext_resource type="PackedScene" path="res://scenes/world/props/LightShaft.tscn" id="lightshaft"]
 [ext_resource type="Material" path="res://assets/textures/mat_wood.tres" id="mat_wood"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Torch.tscn" id="torch"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Barrel.tscn" id="barrel"]
@@ -137,10 +135,6 @@ size = Vector3(1, 4, 10)
 [sub_resource type="BoxShape3D" id="BoxShape3D_30"]
 size = Vector3(1, 4, 10)
 
-[sub_resource type="BoxMesh" id="BoxMesh_31"]
-material = ExtResource("mat_window_glow")
-size = Vector3(2.6, 1.5, 0.1)
-
 [sub_resource type="BoxMesh" id="BoxMesh_32"]
 material = ExtResource("mat_stone_brick")
 size = Vector3(2.2, 1.2, 0.6)
@@ -239,11 +233,36 @@ size = Vector3(1.7, 0.22, 0.32)
 [sub_resource type="BoxShape3D" id="BoxShape3D_50"]
 size = Vector3(1.2, 2, 3.6)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_51"]
-size = Vector3(1.5, 2, 0.6)
+[sub_resource type="BoxMesh" id="BoxMesh_x1"]
+material = ExtResource("mat_black_hull")
+size = Vector3(1.1, 2, 0.1)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_52"]
-size = Vector3(1.5, 2, 0.5)
+[sub_resource type="BoxMesh" id="BoxMesh_x2"]
+material = ExtResource("mat_wood")
+size = Vector3(0.2, 2.1, 0.26)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x3"]
+material = ExtResource("mat_wood")
+size = Vector3(0.2, 2.1, 0.26)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x4"]
+material = ExtResource("mat_wood")
+size = Vector3(1.7, 0.22, 0.32)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x5"]
+material = ExtResource("mat_black_hull")
+size = Vector3(1.9, 2.6, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x6"]
+material = ExtResource("mat_stone_brick")
+size = Vector3(0.2, 2.6, 1.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x7"]
+material = ExtResource("mat_stone_brick")
+size = Vector3(0.2, 2.6, 1.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x8"]
+size = Vector3(1.8, 2, 0.8)
 
 [node name="ValenportWaterway" instance=ExtResource("fieldbase")]
 map_id = "valenport_waterway"
@@ -397,24 +416,9 @@ shape = SubResource("BoxShape3D_29")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 2, 0)
 shape = SubResource("BoxShape3D_30")
 
-[node name="Daylight" type="MeshInstance3D" parent="Room"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.45, 0.72, -5.75)
-mesh = SubResource("BoxMesh_31")
-
 [node name="GateHouse" type="MeshInstance3D" parent="Room"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.45, 3.57, -4.02)
 mesh = SubResource("BoxMesh_32")
-
-[node name="DayShaft" parent="Room" instance=ExtResource("lightshaft")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.45, 0, -3.1)
-
-[node name="DayLight" type="OmniLight3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.45, 1.9, -3.1)
-light_color = Color(1, 0.8, 0.56, 1)
-light_energy = 2.0
-omni_range = 5.2
-light_specular = 0.1
-shadow_enabled = true
 
 [node name="Gate" type="StaticBody3D" parent="Props"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.45, 0, -4.02)
@@ -546,32 +550,8 @@ shape = SubResource("BoxShape3D_50")
 [node name="WheelSpot" parent="Story" instance=ExtResource("inspectable")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.05, 0, -3.15)
 dialogue_id = "ch3_ev05g_sluice_gate"
-required_flag = "ch3_waterway_cleared"
+required_flag = "ch3_extra_01_done"
 blocked_by_flag = "ch3_waterway_open"
-
-[node name="OutTrigger" type="Area3D" parent="Story"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.45, 0, -4.75)
-collision_layer = 0
-monitorable = false
-script = ExtResource("storytrigger")
-dialogue_id = "ch3_ev05h_out_of_valenport"
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/OutTrigger"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-shape = SubResource("BoxShape3D_51")
-
-[node name="WorldExit" type="Area3D" parent="Story"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.45, 0, -5.15)
-collision_layer = 0
-monitorable = false
-script = ExtResource("mapexit")
-target_scene_path = "res://scenes/world/chapter3/CentralMap.tscn"
-spawn_id = "from_waterway"
-required_flag = "ch3_valenport_escaped"
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/WorldExit"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-shape = SubResource("BoxShape3D_52")
 
 [node name="SluiceLift" type="Node3D" parent="Story" node_paths=PackedStringArray("prop", "camera_rig")]
 script = ExtResource("slidingpropcutscene")
@@ -611,3 +591,70 @@ omni_range = 6.5
 [node name="DialogueFacing" type="Node" parent="Story" node_paths=PackedStringArray("player")]
 script = ExtResource("dialoguefacing")
 player = NodePath("../../Player")
+
+[node name="CanalDoorDark" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.15, 1, -3.8)
+mesh = SubResource("BoxMesh_x1")
+
+[node name="CanalDoorJambL" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 1.05, -3.72)
+mesh = SubResource("BoxMesh_x2")
+
+[node name="CanalDoorJambR" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.8, 1.05, -3.72)
+mesh = SubResource("BoxMesh_x3")
+
+[node name="CanalDoorLintel" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.15, 2.2, -3.69)
+mesh = SubResource("BoxMesh_x4")
+
+[node name="CanalDoor" parent="Story" instance=ExtResource("doorportal3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.15, 0, -3.45)
+target_scene_path = "res://scenes/world/chapter3/interiors/ValenportLanternCanal.tscn"
+spawn_id = ""
+prompt_key = "tunnel_next"
+required_flag = "ch3_extra_01_started"
+
+[node name="StuckWheelSpot" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.05, 0, -3.15)
+dialogue_id = "ch3_extra_01a_wheel_stuck"
+required_flag = "ch3_waterway_cleared"
+blocked_by_flag = "ch3_extra_01_started"
+
+[node name="CanalBlink" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.15, 1.3, -3.2)
+light_color = Color(1, 0.78, 0.42, 1)
+light_energy = 0.9
+omni_range = 2.6
+light_specular = 0.1
+
+[node name="Beyond" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.45, 1.2, -5.75)
+mesh = SubResource("BoxMesh_x5")
+
+[node name="BeyondL" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 1.2, -4.94)
+mesh = SubResource("BoxMesh_x6")
+
+[node name="BeyondR" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.4, 1.2, -4.94)
+mesh = SubResource("BoxMesh_x7")
+
+[node name="BeyondLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.45, 1.9, -3.1)
+light_color = Color(0.5, 0.8, 0.9, 1)
+light_energy = 1.1
+omni_range = 4.6
+light_specular = 0.1
+
+[node name="CanalExit" type="Area3D" parent="Story"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.45, 0, -5.15)
+collision_layer = 0
+monitorable = false
+script = ExtResource("mapexit")
+target_scene_path = "res://scenes/world/chapter3/interiors/ValenportCanal1.tscn"
+spawn_id = "from_gate"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/CanalExit"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_x8")

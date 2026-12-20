@@ -21,6 +21,8 @@
 [ext_resource type="PackedScene" path="res://scenes/world/NPC.tscn" id="npc"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/RestorationSpring.tscn" id="restorationspring"]
 [ext_resource type="PackedScene" path="res://scenes/ui/InnUI.tscn" id="innui"]
+[ext_resource type="Material" path="res://assets/textures/mat_black_hull.tres" id="mat_black_hull"]
+[ext_resource type="PackedScene" path="res://scenes/world/Inspectable.tscn" id="inspectable"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_1"]
 material = ExtResource("mat_cobble")
@@ -140,6 +142,22 @@ size = Vector3(1.6, 2.2, 0.14)
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_32"]
 radius = 1.4
+
+[sub_resource type="BoxMesh" id="BoxMesh_x1"]
+material = ExtResource("mat_black_hull")
+size = Vector3(1.1, 2, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x2"]
+material = ExtResource("mat_wood")
+size = Vector3(0.2, 2.1, 0.26)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x3"]
+material = ExtResource("mat_wood")
+size = Vector3(0.2, 2.1, 0.26)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x4"]
+material = ExtResource("mat_wood")
+size = Vector3(1.7, 0.22, 0.32)
 
 [node name="AethelCrownGallery" instance=ExtResource("fieldbase")]
 map_id = "aethel_crown_gallery"
@@ -370,7 +388,9 @@ mesh = SubResource("BoxMesh_31")
 
 [node name="ThroneDoor" parent="Story" instance=ExtResource("doorportal3d")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 8, 0, -6.2)
-target_scene_path = "res://scenes/world/chapter3/AethelCrownThrone.tscn"
+target_scene_path = "res://scenes/world/chapter3/AethelCrownDungeon7.tscn"
+spawn_id = "from_gallery"
+required_flag = "ch3_crown_seal_open"
 
 [node name="Chest" parent="Actors" instance=ExtResource("randomlootchest")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 2.6, 0, -4.6)
@@ -390,3 +410,37 @@ shape = SubResource("SphereShape3D_32")
 [node name="InnUI" parent="." instance=ExtResource("innui")]
 save_title_key = "save_point"
 allows_menu_save = true
+
+[node name="TowerDoorDark" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3, 1, -6.44)
+mesh = SubResource("BoxMesh_x1")
+
+[node name="TowerDoorJambL" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.95, 1.05, -6.36)
+mesh = SubResource("BoxMesh_x2")
+
+[node name="TowerDoorJambR" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.65, 1.05, -6.36)
+mesh = SubResource("BoxMesh_x3")
+
+[node name="TowerDoorLintel" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3, 2.2, -6.33)
+mesh = SubResource("BoxMesh_x4")
+
+[node name="TowerDoor" parent="Story" instance=ExtResource("doorportal3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3, 0, -6.1)
+target_scene_path = "res://scenes/world/chapter3/AethelCrownTower.tscn"
+spawn_id = ""
+prompt_key = "enter"
+
+[node name="SealedThroneSpot" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -6)
+dialogue_id = "ch3_extra_02a_sealed_throne"
+required_flag = "ch3_stonehand_joined"
+blocked_by_flag = "ch3_extra_02_done"
+
+[node name="BoltedDoorSpot" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -6)
+dialogue_id = "inspect_ch3_crown_door_bolted"
+required_flag = "ch3_extra_02_done"
+blocked_by_flag = "ch3_crown_seal_open"

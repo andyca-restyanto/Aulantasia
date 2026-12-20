@@ -149,6 +149,10 @@ var play_seconds: float = 0.0
 ## point terakhir" bagi `retry_from_save()`, supaya simpanan perjalanan lain tidak ikut termuat.
 var active_slot: int = NO_SAVE_SLOT
 
+## Tempat berdiri rekrutan tanpa ruangan di kastil: ID karakter -> kunci `roaming.spots` di
+## `castle.json`. Diundi CastleRules dan diundi ulang tiap pemain bermalam.
+var castle_spots: Dictionary[String, String] = {}
+
 ## Penentu isi peti acak (lihat RandomLootChest): diundi sekali saat permainan baru dimulai.
 var loot_seed: int = 0
 
@@ -203,6 +207,7 @@ func reset_new_game() -> void:
 	completed_chapter = 0
 	play_seconds = 0.0
 	active_slot = NO_SAVE_SLOT
+	castle_spots.clear()
 	remember_world_position("", Vector3.ZERO)
 	for item_id: String in DataManager.get_ids(DataManager.ITEM_TABLE):
 		_item_counts[item_id] = DataManager.read_int(
@@ -286,6 +291,7 @@ func save_game(slot_id: int) -> bool:
 		"party_slots": _party_slots,
 		"guest_party": _guest_ids,
 		"absent_members": _absent_members,
+		"castle_spots": castle_spots,
 		"items": _item_counts,
 		"potch": _potch,
 		"loot_seed": loot_seed,
@@ -376,6 +382,12 @@ func load_game(slot_id: int) -> bool:
 		for absent_id: String in saved_absent:
 			if is_recruited(absent_id):
 				_absent_members[absent_id] = DataManager.read_int(saved_absent, absent_id, 0)
+	castle_spots.clear()
+	# Simpanan dari sebelum ada penempatan acak tidak punya kunci ini; undiannya dibuat lagi.
+	if data.has("castle_spots"):
+		var saved_spots: Dictionary = DataManager.read_dict(data, "castle_spots")
+		for spot_owner: String in saved_spots:
+			castle_spots[spot_owner] = DataManager.read_string(saved_spots, spot_owner, "")
 	_seat_story_members()
 	EventBus.party_changed.emit(get_party_slots())
 	SceneFlow.restore_location(data["location"])
@@ -797,6 +809,7 @@ func heal_all_party() -> void:
 ## Bermalam di penginapan atau markas: party pulih, dan kastil boleh naik level (CastleProgress).
 func pass_night() -> void:
 	heal_all_party()
+	castle_spots.clear()
 	if CastleRules.is_owned():
 		set_flag(CastleRules.NIGHT_FLAG)
 
@@ -1103,10 +1116,7 @@ func forge_weapon(character_id: String) -> bool:
 	if WeaponForge.get_status(state.weapon_level) != WeaponForge.Status.READY:
 		return false
 	var next_level: int = state.weapon_level + 1
-	var materials: Dictionary[String, int] = WeaponForge.get_material_costs(next_level)
 	spend_potch(WeaponForge.get_potch_cost(next_level))
-	for item_id: String in materials:
-		remove_item(item_id, materials[item_id])
 	state.weapon_level = next_level
 	EventBus.weapon_forged.emit(character_id, next_level)
 	return true

@@ -1940,10 +1940,10 @@
         "base_attack": 66
       },
       "base_stats": {
-        "hp": 1750,
+        "hp": 2600,
         "pwr": 38,
         "skl": 19,
-        "def": 42,
+        "def": 36,
         "spd": 14,
         "mgc": 10,
         "mdf": 30,
@@ -2046,10 +2046,10 @@
         "base_attack": 48
       },
       "base_stats": {
-        "hp": 2350,
+        "hp": 2800,
         "pwr": 32,
         "skl": 22,
-        "def": 36,
+        "def": 38,
         "spd": 21,
         "mgc": 62,
         "mdf": 40,
@@ -2132,6 +2132,334 @@
       }
     },
     {
+      "id": "boss_ch3_lantern_brood",
+      "name": "Induk Lamprey",
+      "zone": "valenport_waterway",
+      "is_boss": true,
+      "base_level": 15,
+      "level_range": {
+        "min": 15,
+        "max": 15
+      },
+      "weapon": {
+        "name": "Mulut Induk",
+        "range": "M",
+        "attack_style": "claw",
+        "base_attack": 44
+      },
+      "base_stats": {
+        "hp": 1900,
+        "pwr": 38,
+        "skl": 20,
+        "def": 28,
+        "spd": 16,
+        "mgc": 10,
+        "mdf": 26,
+        "lck": 9
+      },
+      "skills": [
+        {
+          "id": "brood_latch",
+          "name": "Isapan Induk",
+          "target": "single_enemy",
+          "effect_type": "physical_damage",
+          "power_multiplier": 1.3,
+          "on_hit": {
+            "type": "drain_hp",
+            "ratio": 0.6
+          },
+          "description": "Menempel pada satu lawan dan mengisap darahnya."
+        }
+      ],
+      "ai": {
+        "special_interval": 3,
+        "special_actions": [
+          {
+            "skill_id": "brood_latch"
+          }
+        ]
+      },
+      "scaling_per_level": {
+        "hp": 0.08,
+        "base_attack": 0.05,
+        "pwr": 0.05,
+        "skl": 0.03,
+        "def": 0.04,
+        "spd": 0.02,
+        "mgc": 0.04,
+        "mdf": 0.04,
+        "lck": 0.01,
+        "exp": 0.12,
+        "potch": 0.1
+      },
+      "exp": 420,
+      "potch": 1500,
+      "drop_table": [
+        {
+          "item_id": "mega_medicine",
+          "chance": 1.0
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#4c7f8c",
+        "proportion": [
+          1.7,
+          1.7
+        ]
+      },
+      "battle_sprite": {
+        "hframes": 4,
+        "vframes": 3,
+        "proportion": [
+          1.7,
+          1.7
+        ],
+        "stance": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "windup": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "strike": [
+          8,
+          9,
+          10
+        ],
+        "recover": 11,
+        "stance_fps": 4,
+        "drawn_direction": -1
+      },
+      "assets": {
+        "battle_sheet": "res://assets/sprites/mon_ch3_sluice_lamprey_battle_sheet.png",
+        "sprite_sheet": "res://assets/sprites/mon_ch3_sluice_lamprey_sheet.png"
+      }
+    },
+    {
+      "id": "boss_ch3_crown_locksmith",
+      "name": "Zirah Juru Kunci",
+      "zone": "crown_ruins",
+      "is_boss": true,
+      "base_level": 17,
+      "level_range": {
+        "min": 17,
+        "max": 17
+      },
+      "weapon": {
+        "name": "Kunci Besar Menara",
+        "range": "M",
+        "attack_style": "hammer",
+        "base_attack": 56
+      },
+      "base_stats": {
+        "hp": 2600,
+        "pwr": 40,
+        "skl": 21,
+        "def": 34,
+        "spd": 15,
+        "mgc": 14,
+        "mdf": 30,
+        "lck": 9
+      },
+      "scaling_per_level": {
+        "hp": 0.08,
+        "base_attack": 0.05,
+        "pwr": 0.05,
+        "skl": 0.03,
+        "def": 0.04,
+        "spd": 0.02,
+        "mgc": 0.04,
+        "mdf": 0.04,
+        "lck": 0.01,
+        "exp": 0.12,
+        "potch": 0.1
+      },
+      "exp": 600,
+      "potch": 2600,
+      "drop_table": [
+        {
+          "item_id": "mana_dew",
+          "chance": 1.0
+        },
+        {
+          "item_id": "mega_medicine",
+          "chance": 1.0
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#b5ab84",
+        "proportion": [
+          1.6,
+          1.6
+        ]
+      },
+      "battle_sprite": {
+        "hframes": 4,
+        "vframes": 3,
+        "proportion": [
+          1.6,
+          1.6
+        ],
+        "stance": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "windup": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "strike": [
+          8,
+          9,
+          10
+        ],
+        "recover": 11,
+        "stance_fps": 4,
+        "drawn_direction": -1
+      },
+      "assets": {
+        "battle_sheet": "res://assets/sprites/mon_ch3_crownless_armor_battle_sheet.png",
+        "sprite_sheet": "res://assets/sprites/mon_ch3_crownless_armor_sheet.png"
+      },
+      "skills": [
+        {
+          "id": "key_sweep",
+          "name": "Ayunan Kunci",
+          "target": "row_enemies",
+          "effect_type": "physical_damage",
+          "power_multiplier": 1.1,
+          "description": "Mengayunkan kunci raksasa ke satu baris lawan."
+        }
+      ],
+      "ai": {
+        "special_interval": 3,
+        "special_actions": [
+          {
+            "skill_id": "key_sweep"
+          }
+        ]
+      }
+    },
+    {
+      "id": "boss_ch3_silent_envoy",
+      "name": "Utusan Severin",
+      "zone": "valenport_council_chamber",
+      "is_boss": true,
+      "base_level": 18,
+      "level_range": {
+        "min": 18,
+        "max": 18
+      },
+      "weapon": {
+        "name": "Pedang Segel",
+        "range": "M",
+        "attack_style": "cleave",
+        "base_attack": 60
+      },
+      "base_stats": {
+        "hp": 2700,
+        "pwr": 38,
+        "skl": 23,
+        "def": 36,
+        "spd": 19,
+        "mgc": 10,
+        "mdf": 34,
+        "lck": 13
+      },
+      "skills": [
+        {
+          "id": "sealed_order",
+          "name": "Perintah Bersegel",
+          "target": "single_enemy",
+          "effect_type": "physical_damage",
+          "power_multiplier": 1.4,
+          "description": "Satu tebasan tanpa aba-aba ke satu lawan."
+        }
+      ],
+      "ai": {
+        "special_interval": 3,
+        "special_actions": [
+          {
+            "skill_id": "sealed_order"
+          }
+        ]
+      },
+      "scaling_per_level": {
+        "hp": 0.08,
+        "base_attack": 0.05,
+        "pwr": 0.05,
+        "skl": 0.03,
+        "def": 0.04,
+        "spd": 0.02,
+        "mgc": 0.04,
+        "mdf": 0.04,
+        "lck": 0.01,
+        "exp": 0.12,
+        "potch": 0.1
+      },
+      "exp": 700,
+      "potch": 3600,
+      "drop_table": [
+        {
+          "item_id": "mega_medicine",
+          "chance": 1.0
+        },
+        {
+          "item_id": "kindness_drop",
+          "chance": 1.0
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#7a1620"
+      },
+      "battle_sprite": {
+        "hframes": 4,
+        "vframes": 3,
+        "stance": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "windup": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "strike": [
+          8,
+          9,
+          10
+        ],
+        "recover": 11,
+        "stance_fps": 4,
+        "drawn_direction": -1
+      },
+      "assets": {
+        "battle_sheet": "res://assets/sprites/boss_ch2_misstown_commander_battle_sheet.png",
+        "sprite_sheet": "res://assets/sprites/boss_ch2_misstown_commander_sheet.png"
+      }
+    },
+    {
       "id": "boss_ch3_crown_sentinel",
       "name": "Penjaga Mahkota",
       "zone": "aethel_crown",
@@ -2148,10 +2476,10 @@
         "base_attack": 60
       },
       "base_stats": {
-        "hp": 2600,
+        "hp": 3200,
         "pwr": 40,
         "skl": 18,
-        "def": 42,
+        "def": 40,
         "spd": 16,
         "mgc": 58,
         "mdf": 32,
@@ -2268,7 +2596,7 @@
         "base_attack": 66
       },
       "base_stats": {
-        "hp": 2100,
+        "hp": 3400,
         "pwr": 41,
         "skl": 23,
         "def": 42,
@@ -2374,10 +2702,10 @@
         "base_attack": 62
       },
       "base_stats": {
-        "hp": 2100,
+        "hp": 2300,
         "pwr": 36,
         "skl": 26,
-        "def": 34,
+        "def": 32,
         "spd": 26,
         "mgc": 8,
         "mdf": 24,

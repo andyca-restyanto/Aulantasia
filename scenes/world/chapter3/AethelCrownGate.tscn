@@ -20,11 +20,27 @@
 [ext_resource type="Material" path="res://assets/textures/mat_black_hull.tres" id="mat_black_hull"]
 [ext_resource type="PackedScene" path="res://scenes/world/DoorPortal3D.tscn" id="doorportal3d"]
 [ext_resource type="Script" path="res://scripts/world/StoryTrigger.gd" id="storytrigger"]
-[ext_resource type="PackedScene" path="res://scenes/world/DialogueActor.tscn" id="dialogueactor"]
 [ext_resource type="Material" path="res://assets/textures/mat_tuft_dark.tres" id="mat_tuft_dark"]
 [ext_resource type="Script" path="res://scripts/world/DialogueFacing.gd" id="dialoguefacing"]
 [ext_resource type="PackedScene" path="res://scenes/world/NPC.tscn" id="npc"]
 [ext_resource type="Script" path="res://scripts/world/FlagBarrier.gd" id="flagbarrier"]
+[ext_resource type="Script" path="res://scripts/world/CastleArea.gd" id="castlearea"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Tavern.tscn" id="tavern"]
+[ext_resource type="Material" path="res://assets/textures/mat_stone_brick.tres" id="mat_stone_brick"]
+[ext_resource type="Material" path="res://assets/textures/mat_wood.tres" id="mat_wood"]
+[ext_resource type="Material" path="res://assets/textures/mat_planks.tres" id="mat_planks"]
+[ext_resource type="Material" path="res://assets/textures/mat_cobble.tres" id="mat_cobble"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/ShopItem.tscn" id="shopitem"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/ShopRune.tscn" id="shoprune"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/ShopArmor.tscn" id="shoparmor"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Forge.tscn" id="forge"]
+[ext_resource type="Material" path="res://assets/textures/mat_dirt.tres" id="mat_dirt"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Well.tscn" id="well"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/FeastTable.tscn" id="feasttable"]
+[ext_resource type="Script" path="res://scripts/world/CastleRoamerSpawner.gd" id="castleroamerspawner"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Warehouse.tscn" id="warehouse"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/TrainingDummy.tscn" id="trainingdummy"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/HayBale.tscn" id="haybale"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1"]
 size = Vector3(140, 1, 110)
@@ -45,7 +61,7 @@ size = Vector2(3, 18)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_6"]
 material = ExtResource("mat_patch_cobble")
-size = Vector2(12, 2.4)
+size = Vector2(45.5, 2.6)
 
 [sub_resource type="BoxMesh" id="BoxMesh_7"]
 material = ExtResource("mat_black_hull")
@@ -67,13 +83,252 @@ buffer = PackedFloat32Array(0.874, 0, -0.221, 7.109, 0, 0.902, 0, 0, 0.221, 0, 0
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_dock"]
 material = ExtResource("mat_patch_cobble")
-size = Vector2(18, 2.2)
+size = Vector2(25, 2.2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_dock_exit"]
 size = Vector3(1, 2, 4)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_dock_log"]
 size = Vector3(1.2, 2, 4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x1"]
+material = ExtResource("mat_stone_brick")
+size = Vector3(5.6, 0.18, 3.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x2"]
+material = ExtResource("mat_wood")
+size = Vector3(0.16, 1.7, 0.16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x3"]
+material = ExtResource("mat_wood")
+size = Vector3(0.16, 1.7, 0.16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x4"]
+material = ExtResource("mat_wood")
+size = Vector3(0.16, 1.7, 0.16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x5"]
+material = ExtResource("mat_wood")
+size = Vector3(0.16, 1.7, 0.16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x6"]
+material = ExtResource("mat_wood")
+size = Vector3(5.6, 0.12, 0.12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x7"]
+material = ExtResource("mat_wood")
+size = Vector3(5.6, 0.12, 0.12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x8"]
+material = ExtResource("mat_planks")
+size = Vector3(1.3, 0.3, 0.7)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x9"]
+material = ExtResource("mat_cobble")
+size = Vector3(0.7, 0.45, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x10"]
+size = Vector3(5.6, 2, 3.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x11"]
+material = ExtResource("mat_stone_brick")
+size = Vector3(3, 0.18, 2.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x12"]
+material = ExtResource("mat_wood")
+size = Vector3(0.16, 1.7, 0.16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x13"]
+material = ExtResource("mat_wood")
+size = Vector3(0.16, 1.7, 0.16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x14"]
+material = ExtResource("mat_wood")
+size = Vector3(0.16, 1.7, 0.16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x15"]
+material = ExtResource("mat_wood")
+size = Vector3(0.16, 1.7, 0.16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x16"]
+material = ExtResource("mat_wood")
+size = Vector3(3, 0.12, 0.12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x17"]
+material = ExtResource("mat_wood")
+size = Vector3(3, 0.12, 0.12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x18"]
+material = ExtResource("mat_planks")
+size = Vector3(1.3, 0.3, 0.7)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x19"]
+material = ExtResource("mat_cobble")
+size = Vector3(0.7, 0.45, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x20"]
+size = Vector3(3, 2, 2.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x21"]
+material = ExtResource("mat_stone_brick")
+size = Vector3(3, 0.18, 2.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x22"]
+material = ExtResource("mat_wood")
+size = Vector3(0.16, 1.7, 0.16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x23"]
+material = ExtResource("mat_wood")
+size = Vector3(0.16, 1.7, 0.16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x24"]
+material = ExtResource("mat_wood")
+size = Vector3(0.16, 1.7, 0.16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x25"]
+material = ExtResource("mat_wood")
+size = Vector3(0.16, 1.7, 0.16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x26"]
+material = ExtResource("mat_wood")
+size = Vector3(3, 0.12, 0.12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x27"]
+material = ExtResource("mat_wood")
+size = Vector3(3, 0.12, 0.12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x28"]
+material = ExtResource("mat_planks")
+size = Vector3(1.3, 0.3, 0.7)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x29"]
+material = ExtResource("mat_cobble")
+size = Vector3(0.7, 0.45, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x30"]
+size = Vector3(3, 2, 2.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x31"]
+material = ExtResource("mat_stone_brick")
+size = Vector3(3, 0.18, 2.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x32"]
+material = ExtResource("mat_wood")
+size = Vector3(0.16, 1.7, 0.16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x33"]
+material = ExtResource("mat_wood")
+size = Vector3(0.16, 1.7, 0.16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x34"]
+material = ExtResource("mat_wood")
+size = Vector3(0.16, 1.7, 0.16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x35"]
+material = ExtResource("mat_wood")
+size = Vector3(0.16, 1.7, 0.16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x36"]
+material = ExtResource("mat_wood")
+size = Vector3(3, 0.12, 0.12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x37"]
+material = ExtResource("mat_wood")
+size = Vector3(3, 0.12, 0.12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x38"]
+material = ExtResource("mat_planks")
+size = Vector3(1.3, 0.3, 0.7)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x39"]
+material = ExtResource("mat_cobble")
+size = Vector3(0.7, 0.45, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x40"]
+size = Vector3(3, 2, 2.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x41"]
+material = ExtResource("mat_stone_brick")
+size = Vector3(5.6, 0.18, 3.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x42"]
+material = ExtResource("mat_wood")
+size = Vector3(0.16, 1.7, 0.16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x43"]
+material = ExtResource("mat_wood")
+size = Vector3(0.16, 1.7, 0.16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x44"]
+material = ExtResource("mat_wood")
+size = Vector3(0.16, 1.7, 0.16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x45"]
+material = ExtResource("mat_wood")
+size = Vector3(0.16, 1.7, 0.16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x46"]
+material = ExtResource("mat_wood")
+size = Vector3(5.6, 0.12, 0.12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x47"]
+material = ExtResource("mat_wood")
+size = Vector3(5.6, 0.12, 0.12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x48"]
+material = ExtResource("mat_planks")
+size = Vector3(1.3, 0.3, 0.7)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x49"]
+material = ExtResource("mat_cobble")
+size = Vector3(0.7, 0.45, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x50"]
+size = Vector3(5.6, 2, 3.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x51"]
+material = ExtResource("mat_stone_brick")
+size = Vector3(2.6, 0.34, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x52"]
+material = ExtResource("mat_dirt")
+size = Vector3(2.36, 0.06, 0.76)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x53"]
+size = Vector3(2.6, 2, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x54"]
+material = ExtResource("mat_stone_brick")
+size = Vector3(2.6, 0.34, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x55"]
+material = ExtResource("mat_dirt")
+size = Vector3(2.36, 0.06, 0.76)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x56"]
+size = Vector3(2.6, 2, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x57"]
+material = ExtResource("mat_stone_brick")
+size = Vector3(2.6, 0.34, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x58"]
+material = ExtResource("mat_dirt")
+size = Vector3(2.36, 0.06, 0.76)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x59"]
+size = Vector3(2.6, 2, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x60"]
+material = ExtResource("mat_stone_brick")
+size = Vector3(2.6, 0.34, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x61"]
+material = ExtResource("mat_dirt")
+size = Vector3(2.36, 0.06, 0.76)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x62"]
+size = Vector3(2.6, 2, 1)
 
 [node name="AethelCrownGate" instance=ExtResource("fieldbase")]
 map_id = "aethel_crown_gate"
@@ -118,7 +373,7 @@ mesh = SubResource("BoxMesh_2")
 
 [node name="West" type="Node3D" parent="Boundary"]
 script = ExtResource("townboundary")
-points = PackedVector2Array(-19, -0.8, -15, -0.8, -15, -11)
+points = PackedVector2Array(-26, -0.8, -22, -0.8, -22, -11)
 piece = ExtResource("stonewall")
 piece_length = 4
 trees = Array[PackedScene]([ExtResource("pine")])
@@ -128,7 +383,7 @@ tree_spacing = 2.6
 
 [node name="West2" type="Node3D" parent="Boundary"]
 script = ExtResource("townboundary")
-points = PackedVector2Array(-15, 9, -15, 3.2, -19, 3.2)
+points = PackedVector2Array(-22, 9, -22, 3.2, -26, 3.2)
 piece = ExtResource("stonewall")
 piece_length = 4
 trees = Array[PackedScene]([ExtResource("pine")])
@@ -138,7 +393,7 @@ tree_spacing = 2.6
 
 [node name="North" type="Node3D" parent="Boundary"]
 script = ExtResource("townboundary")
-points = PackedVector2Array(-15, -11, 15, -11)
+points = PackedVector2Array(-22, -11, 27.5, -11)
 piece = ExtResource("stonewall")
 piece_length = 4
 trees = Array[PackedScene]([ExtResource("pine")])
@@ -148,7 +403,7 @@ tree_spacing = 2.6
 
 [node name="East" type="Node3D" parent="Boundary"]
 script = ExtResource("townboundary")
-points = PackedVector2Array(15, -11, 15, 9)
+points = PackedVector2Array(27.5, -11, 27.5, 9)
 piece = ExtResource("stonewall")
 piece_length = 4
 trees = Array[PackedScene]([ExtResource("pine")])
@@ -174,7 +429,7 @@ shape = SubResource("BoxShape3D_4")
 
 [node name="South" type="Node3D" parent="Boundary"]
 script = ExtResource("townboundary")
-points = PackedVector2Array(15, 9, 1.8, 9, 1.8, 13.6)
+points = PackedVector2Array(27.5, 9, 1.8, 9, 1.8, 13.6)
 piece = ExtResource("stonewall")
 piece_length = 4
 trees = Array[PackedScene]([ExtResource("pine")])
@@ -184,7 +439,7 @@ tree_spacing = 2.6
 
 [node name="South2" type="Node3D" parent="Boundary"]
 script = ExtResource("townboundary")
-points = PackedVector2Array(-1.8, 13.6, -1.8, 9, -15, 9)
+points = PackedVector2Array(-1.8, 13.6, -1.8, 9, -22, 9)
 piece = ExtResource("stonewall")
 piece_length = 4
 trees = Array[PackedScene]([ExtResource("pine")])
@@ -199,10 +454,10 @@ mesh = SubResource("PlaneMesh_5")
 instance_shader_parameters/half_size = Vector2(1.5, 9)
 
 [node name="Road2" type="MeshInstance3D" parent="Ground"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.016, -6.6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 2.25, 0.016, -3.6)
 cast_shadow = 0
 mesh = SubResource("PlaneMesh_6")
-instance_shader_parameters/half_size = Vector2(6, 1.2)
+instance_shader_parameters/half_size = Vector2(22.75, 1.3)
 
 [node name="FortKeep" parent="Props" instance=ExtResource("fortkeep")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, -10.6)
@@ -220,22 +475,22 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -10.8, 0, -10.4)
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 10.8, 0, -10.4)
 
 [node name="Rock" parent="Props" instance=ExtResource("rock")]
-transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, -8, 0, -5.4)
+transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, -20.6, 0, 6.6)
 
 [node name="Rock2" parent="Props" instance=ExtResource("rock")]
-transform = Transform3D(0.342, 0, 0.9397, 0, 1, 0, -0.9397, 0, 0.342, 8.4, 0, -5.8)
+transform = Transform3D(0.342, 0, 0.9397, 0, 1, 0, -0.9397, 0, 0.342, 16.8, 0, -8.9)
 
 [node name="FallenLog" parent="Props" instance=ExtResource("fallenlog")]
-transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, -11.6, 0, -2)
+transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, -20.4, 0, -9)
 
 [node name="Stump" parent="Props" instance=ExtResource("stump")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 10.6, 0, -0.6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 16.4, 0, 1)
 
 [node name="Bush" parent="Props" instance=ExtResource("bush")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -10.4, 0, 4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -16.6, 0, 7.4)
 
 [node name="Bush2" parent="Props" instance=ExtResource("bush")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 10.8, 0, 4.6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 16.4, 0, 7.4)
 
 [node name="Crystal" parent="Props" instance=ExtResource("crystal")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -4.4, 0, -7)
@@ -292,13 +547,13 @@ required_flag = "ch3_crown_expedition"
 blocked_by_flag = "ch3_stonehand_joined"
 
 [node name="DockRoad" type="MeshInstance3D" parent="Ground"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.014, 1.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.5, 0.014, 1.2)
 cast_shadow = 0
 mesh = SubResource("PlaneMesh_dock")
-instance_shader_parameters/half_size = Vector2(9, 1.1)
+instance_shader_parameters/half_size = Vector2(12.5, 1.1)
 
 [node name="DockExit" type="Area3D" parent="Story"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.9, 0, 1.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.9, 0, 1.2)
 collision_layer = 0
 monitorable = false
 script = ExtResource("mapexit")
@@ -309,11 +564,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("BoxShape3D_dock_exit")
 
 [node name="DockEnd" type="CollisionShape3D" parent="Walls"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.6, 1, 1.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.6, 1, 1.2)
 shape = SubResource("BoxShape3D_dock_exit")
 
 [node name="DockBlocked" type="StaticBody3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.6, 0, 1.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.6, 0, 1.2)
 script = ExtResource("flagbarrier")
 blocked_by_flag = "castle_hq_obtained"
 
@@ -326,3 +581,501 @@ transform = Transform3D(0.2079, 0, 0.9781, 0, 1, 0, -0.9781, 0, 0.2079, 0.1, 0, 
 
 [node name="FallenLog2" parent="Props/DockBlocked" instance=ExtResource("fallenlog")]
 transform = Transform3D(-0.2588, 0, 0.9659, 0, 1, 0, -0.9659, 0, -0.2588, -0.5, 0, 0.6)
+
+[node name="FortWallExtra0" parent="Props" instance=ExtResource("fortwall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.6, 0, -10.4)
+
+[node name="FortWallExtra1" parent="Props" instance=ExtResource("fortwall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.6, 0, -10.4)
+
+[node name="FortWallExtra2" parent="Props" instance=ExtResource("fortwall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.4, 0, -10.4)
+
+[node name="InnYard" type="Node3D" parent="."]
+script = ExtResource("castlearea")
+area_id = "courtyard_inn"
+
+[node name="Open" type="Node3D" parent="InnYard"]
+
+[node name="Closed" type="Node3D" parent="InnYard"]
+
+[node name="Building" parent="InnYard/Open" instance=ExtResource("tavern")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.6, 0, -6.2)
+
+[node name="Door" parent="InnYard/Open" instance=ExtResource("doorportal3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.6, 0, -4.32)
+target_scene_path = "res://scenes/castle/CastleBar.tscn"
+
+[node name="Site" type="StaticBody3D" parent="InnYard/Closed"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.6, 0, -6.2)
+
+[node name="Slab" type="MeshInstance3D" parent="InnYard/Closed/Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09, 0)
+mesh = SubResource("BoxMesh_x1")
+
+[node name="Pole0" type="MeshInstance3D" parent="InnYard/Closed/Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.65, 0.94, -1.45)
+mesh = SubResource("BoxMesh_x2")
+
+[node name="Pole1" type="MeshInstance3D" parent="InnYard/Closed/Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.65, 0.94, -1.45)
+mesh = SubResource("BoxMesh_x3")
+
+[node name="Pole2" type="MeshInstance3D" parent="InnYard/Closed/Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.65, 0.94, 1.45)
+mesh = SubResource("BoxMesh_x4")
+
+[node name="Pole3" type="MeshInstance3D" parent="InnYard/Closed/Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.65, 0.94, 1.45)
+mesh = SubResource("BoxMesh_x5")
+
+[node name="RailBack" type="MeshInstance3D" parent="InnYard/Closed/Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, -1.45)
+mesh = SubResource("BoxMesh_x6")
+
+[node name="RailFront" type="MeshInstance3D" parent="InnYard/Closed/Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1.45)
+mesh = SubResource("BoxMesh_x7")
+
+[node name="Planks" type="MeshInstance3D" parent="InnYard/Closed/Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.33, 0.2)
+mesh = SubResource("BoxMesh_x8")
+
+[node name="Bricks" type="MeshInstance3D" parent="InnYard/Closed/Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.4, -0.3)
+mesh = SubResource("BoxMesh_x9")
+
+[node name="Shape" type="CollisionShape3D" parent="InnYard/Closed/Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_x10")
+
+[node name="ItemYard" type="Node3D" parent="."]
+script = ExtResource("castlearea")
+area_id = "courtyard_item_shop"
+
+[node name="Open" type="Node3D" parent="ItemYard"]
+
+[node name="Closed" type="Node3D" parent="ItemYard"]
+
+[node name="Building" parent="ItemYard/Open" instance=ExtResource("shopitem")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, -6.2)
+
+[node name="Door" parent="ItemYard/Open" instance=ExtResource("doorportal3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.6, 0, -4.83)
+target_scene_path = "res://scenes/castle/CastleItemShop.tscn"
+
+[node name="Site" type="StaticBody3D" parent="ItemYard/Closed"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, -6.2)
+
+[node name="Slab" type="MeshInstance3D" parent="ItemYard/Closed/Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09, 0)
+mesh = SubResource("BoxMesh_x11")
+
+[node name="Pole0" type="MeshInstance3D" parent="ItemYard/Closed/Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 0.94, -1.15)
+mesh = SubResource("BoxMesh_x12")
+
+[node name="Pole1" type="MeshInstance3D" parent="ItemYard/Closed/Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0.94, -1.15)
+mesh = SubResource("BoxMesh_x13")
+
+[node name="Pole2" type="MeshInstance3D" parent="ItemYard/Closed/Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 0.94, 1.15)
+mesh = SubResource("BoxMesh_x14")
+
+[node name="Pole3" type="MeshInstance3D" parent="ItemYard/Closed/Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0.94, 1.15)
+mesh = SubResource("BoxMesh_x15")
+
+[node name="RailBack" type="MeshInstance3D" parent="ItemYard/Closed/Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, -1.15)
+mesh = SubResource("BoxMesh_x16")
+
+[node name="RailFront" type="MeshInstance3D" parent="ItemYard/Closed/Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1.15)
+mesh = SubResource("BoxMesh_x17")
+
+[node name="Planks" type="MeshInstance3D" parent="ItemYard/Closed/Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.33, 0.2)
+mesh = SubResource("BoxMesh_x18")
+
+[node name="Bricks" type="MeshInstance3D" parent="ItemYard/Closed/Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.4, -0.3)
+mesh = SubResource("BoxMesh_x19")
+
+[node name="Shape" type="CollisionShape3D" parent="ItemYard/Closed/Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_x20")
+
+[node name="RuneYard" type="Node3D" parent="."]
+script = ExtResource("castlearea")
+area_id = "courtyard_rune_shop"
+
+[node name="Open" type="Node3D" parent="RuneYard"]
+
+[node name="Closed" type="Node3D" parent="RuneYard"]
+
+[node name="Building" parent="RuneYard/Open" instance=ExtResource("shoprune")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.3, 0, -6.2)
+
+[node name="Door" parent="RuneYard/Open" instance=ExtResource("doorportal3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.9, 0, -4.83)
+target_scene_path = "res://scenes/castle/CastleRuneShop.tscn"
+
+[node name="Site" type="StaticBody3D" parent="RuneYard/Closed"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.3, 0, -6.2)
+
+[node name="Slab" type="MeshInstance3D" parent="RuneYard/Closed/Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09, 0)
+mesh = SubResource("BoxMesh_x21")
+
+[node name="Pole0" type="MeshInstance3D" parent="RuneYard/Closed/Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 0.94, -1.15)
+mesh = SubResource("BoxMesh_x22")
+
+[node name="Pole1" type="MeshInstance3D" parent="RuneYard/Closed/Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0.94, -1.15)
+mesh = SubResource("BoxMesh_x23")
+
+[node name="Pole2" type="MeshInstance3D" parent="RuneYard/Closed/Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 0.94, 1.15)
+mesh = SubResource("BoxMesh_x24")
+
+[node name="Pole3" type="MeshInstance3D" parent="RuneYard/Closed/Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0.94, 1.15)
+mesh = SubResource("BoxMesh_x25")
+
+[node name="RailBack" type="MeshInstance3D" parent="RuneYard/Closed/Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, -1.15)
+mesh = SubResource("BoxMesh_x26")
+
+[node name="RailFront" type="MeshInstance3D" parent="RuneYard/Closed/Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1.15)
+mesh = SubResource("BoxMesh_x27")
+
+[node name="Planks" type="MeshInstance3D" parent="RuneYard/Closed/Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.33, 0.2)
+mesh = SubResource("BoxMesh_x28")
+
+[node name="Bricks" type="MeshInstance3D" parent="RuneYard/Closed/Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.4, -0.3)
+mesh = SubResource("BoxMesh_x29")
+
+[node name="Shape" type="CollisionShape3D" parent="RuneYard/Closed/Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_x30")
+
+[node name="ArmorYard" type="Node3D" parent="."]
+script = ExtResource("castlearea")
+area_id = "courtyard_armor_shop"
+
+[node name="Open" type="Node3D" parent="ArmorYard"]
+
+[node name="Closed" type="Node3D" parent="ArmorYard"]
+
+[node name="Building" parent="ArmorYard/Open" instance=ExtResource("shoparmor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.6, 0, -6.2)
+
+[node name="Door" parent="ArmorYard/Open" instance=ExtResource("doorportal3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, -4.83)
+target_scene_path = "res://scenes/castle/CastleArmorShop.tscn"
+
+[node name="Site" type="StaticBody3D" parent="ArmorYard/Closed"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.6, 0, -6.2)
+
+[node name="Slab" type="MeshInstance3D" parent="ArmorYard/Closed/Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09, 0)
+mesh = SubResource("BoxMesh_x31")
+
+[node name="Pole0" type="MeshInstance3D" parent="ArmorYard/Closed/Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 0.94, -1.15)
+mesh = SubResource("BoxMesh_x32")
+
+[node name="Pole1" type="MeshInstance3D" parent="ArmorYard/Closed/Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0.94, -1.15)
+mesh = SubResource("BoxMesh_x33")
+
+[node name="Pole2" type="MeshInstance3D" parent="ArmorYard/Closed/Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 0.94, 1.15)
+mesh = SubResource("BoxMesh_x34")
+
+[node name="Pole3" type="MeshInstance3D" parent="ArmorYard/Closed/Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0.94, 1.15)
+mesh = SubResource("BoxMesh_x35")
+
+[node name="RailBack" type="MeshInstance3D" parent="ArmorYard/Closed/Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, -1.15)
+mesh = SubResource("BoxMesh_x36")
+
+[node name="RailFront" type="MeshInstance3D" parent="ArmorYard/Closed/Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1.15)
+mesh = SubResource("BoxMesh_x37")
+
+[node name="Planks" type="MeshInstance3D" parent="ArmorYard/Closed/Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.33, 0.2)
+mesh = SubResource("BoxMesh_x38")
+
+[node name="Bricks" type="MeshInstance3D" parent="ArmorYard/Closed/Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.4, -0.3)
+mesh = SubResource("BoxMesh_x39")
+
+[node name="Shape" type="CollisionShape3D" parent="ArmorYard/Closed/Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_x40")
+
+[node name="SmithYard" type="Node3D" parent="."]
+script = ExtResource("castlearea")
+area_id = "courtyard_smithy"
+
+[node name="Open" type="Node3D" parent="SmithYard"]
+
+[node name="Closed" type="Node3D" parent="SmithYard"]
+
+[node name="Building" parent="SmithYard/Open" instance=ExtResource("forge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.8, 0, -6.2)
+
+[node name="Door" parent="SmithYard/Open" instance=ExtResource("doorportal3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.8, 0, -4.28)
+target_scene_path = "res://scenes/castle/CastleSmithy.tscn"
+
+[node name="Site" type="StaticBody3D" parent="SmithYard/Closed"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.8, 0, -6.2)
+
+[node name="Slab" type="MeshInstance3D" parent="SmithYard/Closed/Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09, 0)
+mesh = SubResource("BoxMesh_x41")
+
+[node name="Pole0" type="MeshInstance3D" parent="SmithYard/Closed/Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.65, 0.94, -1.45)
+mesh = SubResource("BoxMesh_x42")
+
+[node name="Pole1" type="MeshInstance3D" parent="SmithYard/Closed/Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.65, 0.94, -1.45)
+mesh = SubResource("BoxMesh_x43")
+
+[node name="Pole2" type="MeshInstance3D" parent="SmithYard/Closed/Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.65, 0.94, 1.45)
+mesh = SubResource("BoxMesh_x44")
+
+[node name="Pole3" type="MeshInstance3D" parent="SmithYard/Closed/Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.65, 0.94, 1.45)
+mesh = SubResource("BoxMesh_x45")
+
+[node name="RailBack" type="MeshInstance3D" parent="SmithYard/Closed/Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, -1.45)
+mesh = SubResource("BoxMesh_x46")
+
+[node name="RailFront" type="MeshInstance3D" parent="SmithYard/Closed/Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1.45)
+mesh = SubResource("BoxMesh_x47")
+
+[node name="Planks" type="MeshInstance3D" parent="SmithYard/Closed/Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.33, 0.2)
+mesh = SubResource("BoxMesh_x48")
+
+[node name="Bricks" type="MeshInstance3D" parent="SmithYard/Closed/Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.4, -0.3)
+mesh = SubResource("BoxMesh_x49")
+
+[node name="Shape" type="CollisionShape3D" parent="SmithYard/Closed/Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_x50")
+
+[node name="Garden" type="Node3D" parent="."]
+script = ExtResource("castlearea")
+area_id = "courtyard_garden"
+
+[node name="Open" type="Node3D" parent="Garden"]
+
+[node name="Closed" type="Node3D" parent="Garden"]
+
+[node name="Bed0" type="StaticBody3D" parent="Garden/Open"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.8, 0, 3.5)
+
+[node name="Box" type="MeshInstance3D" parent="Garden/Open/Bed0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17, 0)
+mesh = SubResource("BoxMesh_x51")
+
+[node name="Soil" type="MeshInstance3D" parent="Garden/Open/Bed0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.34, 0)
+mesh = SubResource("BoxMesh_x52")
+
+[node name="Shape" type="CollisionShape3D" parent="Garden/Open/Bed0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_x53")
+
+[node name="Flower0" parent="Garden/Open/Bed0" instance=ExtResource("bush")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -0.8, 0.36, 0)
+
+[node name="Flower1" parent="Garden/Open/Bed0" instance=ExtResource("bush")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0.36, 0)
+
+[node name="Flower2" parent="Garden/Open/Bed0" instance=ExtResource("bush")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0.8, 0.36, 0)
+
+[node name="Bed1" type="StaticBody3D" parent="Garden/Open"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.4, 0, 5.2)
+
+[node name="Box" type="MeshInstance3D" parent="Garden/Open/Bed1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17, 0)
+mesh = SubResource("BoxMesh_x54")
+
+[node name="Soil" type="MeshInstance3D" parent="Garden/Open/Bed1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.34, 0)
+mesh = SubResource("BoxMesh_x55")
+
+[node name="Shape" type="CollisionShape3D" parent="Garden/Open/Bed1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_x56")
+
+[node name="Flower0" parent="Garden/Open/Bed1" instance=ExtResource("bush")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -0.8, 0.36, 0)
+
+[node name="Flower1" parent="Garden/Open/Bed1" instance=ExtResource("bush")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0.36, 0)
+
+[node name="Flower2" parent="Garden/Open/Bed1" instance=ExtResource("bush")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0.8, 0.36, 0)
+
+[node name="Bed2" type="StaticBody3D" parent="Garden/Open"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.6, 0, 5.2)
+
+[node name="Box" type="MeshInstance3D" parent="Garden/Open/Bed2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17, 0)
+mesh = SubResource("BoxMesh_x57")
+
+[node name="Soil" type="MeshInstance3D" parent="Garden/Open/Bed2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.34, 0)
+mesh = SubResource("BoxMesh_x58")
+
+[node name="Shape" type="CollisionShape3D" parent="Garden/Open/Bed2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_x59")
+
+[node name="Flower0" parent="Garden/Open/Bed2" instance=ExtResource("bush")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -0.8, 0.36, 0)
+
+[node name="Flower1" parent="Garden/Open/Bed2" instance=ExtResource("bush")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0.36, 0)
+
+[node name="Flower2" parent="Garden/Open/Bed2" instance=ExtResource("bush")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0.8, 0.36, 0)
+
+[node name="Bed3" type="StaticBody3D" parent="Garden/Open"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.2, 0, 3.7)
+
+[node name="Box" type="MeshInstance3D" parent="Garden/Open/Bed3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17, 0)
+mesh = SubResource("BoxMesh_x60")
+
+[node name="Soil" type="MeshInstance3D" parent="Garden/Open/Bed3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.34, 0)
+mesh = SubResource("BoxMesh_x61")
+
+[node name="Shape" type="CollisionShape3D" parent="Garden/Open/Bed3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_x62")
+
+[node name="Flower0" parent="Garden/Open/Bed3" instance=ExtResource("bush")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -0.8, 0.36, 0)
+
+[node name="Flower1" parent="Garden/Open/Bed3" instance=ExtResource("bush")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0.36, 0)
+
+[node name="Flower2" parent="Garden/Open/Bed3" instance=ExtResource("bush")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0.8, 0.36, 0)
+
+[node name="Well" parent="Garden/Open" instance=ExtResource("well")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7, 0, 5)
+
+[node name="Table" parent="Garden/Open" instance=ExtResource("feasttable")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.3, 0, 5)
+
+[node name="YardLamp0" parent="Garden/Open" instance=ExtResource("lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.9, 0, -1.9)
+
+[node name="YardLamp3" parent="Garden/Open" instance=ExtResource("lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.6, 0, -1.9)
+
+[node name="Roamers" type="Node3D" parent="."]
+script = ExtResource("castleroamerspawner")
+floor_number = 0
+
+[node name="FortWallExtra3" parent="Props" instance=ExtResource("fortwall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.4, 0, -10.4)
+
+[node name="FortWallExtra4" parent="Props" instance=ExtResource("fortwall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.2, 0, -10.4)
+
+[node name="FortWallExtra5" parent="Props" instance=ExtResource("fortwall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.6, 0, -10.4)
+
+[node name="TrainYard" type="Node3D" parent="."]
+script = ExtResource("castlearea")
+area_id = "courtyard_training"
+
+[node name="Open" type="Node3D" parent="TrainYard"]
+
+[node name="Closed" type="Node3D" parent="TrainYard"]
+
+[node name="Building" parent="TrainYard/Open" instance=ExtResource("warehouse")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.8, 0, -6.2)
+
+[node name="Door" parent="TrainYard/Open" instance=ExtResource("doorportal3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.8, 0, -4.1)
+target_scene_path = "res://scenes/castle/CastleTraining.tscn"
+
+[node name="YardDummy" parent="TrainYard/Open" instance=ExtResource("trainingdummy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.6, 0, 1.4)
+
+[node name="YardDummy2" parent="TrainYard/Open" instance=ExtResource("trainingdummy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.8, 0, 2)
+
+[node name="YardHay" parent="TrainYard/Open" instance=ExtResource("haybale")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.2, 0, 2.4)
+
+[node name="YardLamp" parent="TrainYard/Open" instance=ExtResource("lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.2, 0, -1.9)
+
+[node name="Site" type="StaticBody3D" parent="TrainYard/Closed"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.8, 0, -6.2)
+
+[node name="Slab" type="MeshInstance3D" parent="TrainYard/Closed/Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09, 0)
+mesh = SubResource("BoxMesh_x41")
+
+[node name="Pole0" type="MeshInstance3D" parent="TrainYard/Closed/Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.65, 0.94, -1.45)
+mesh = SubResource("BoxMesh_x42")
+
+[node name="Pole1" type="MeshInstance3D" parent="TrainYard/Closed/Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.65, 0.94, -1.45)
+mesh = SubResource("BoxMesh_x43")
+
+[node name="Pole2" type="MeshInstance3D" parent="TrainYard/Closed/Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.65, 0.94, 1.45)
+mesh = SubResource("BoxMesh_x44")
+
+[node name="Pole3" type="MeshInstance3D" parent="TrainYard/Closed/Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.65, 0.94, 1.45)
+mesh = SubResource("BoxMesh_x45")
+
+[node name="RailBack" type="MeshInstance3D" parent="TrainYard/Closed/Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, -1.45)
+mesh = SubResource("BoxMesh_x46")
+
+[node name="RailFront" type="MeshInstance3D" parent="TrainYard/Closed/Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1.45)
+mesh = SubResource("BoxMesh_x47")
+
+[node name="Planks" type="MeshInstance3D" parent="TrainYard/Closed/Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.33, 0.2)
+mesh = SubResource("BoxMesh_x48")
+
+[node name="Bricks" type="MeshInstance3D" parent="TrainYard/Closed/Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.4, -0.3)
+mesh = SubResource("BoxMesh_x49")
+
+[node name="Shape" type="CollisionShape3D" parent="TrainYard/Closed/Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_x50")

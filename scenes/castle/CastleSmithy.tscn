@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/HouseInterior.tscn" id="houseinterior"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Furnace.tscn" id="furnace"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Anvil.tscn" id="anvil"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/OrePile.tscn" id="orepile"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Barrel.tscn" id="barrel"]
+[ext_resource type="Script" path="res://scripts/world/CastleResidentSpawner.gd" id="castleresidentspawner"]
+
+[node name="CastleSmithy" instance=ExtResource("houseinterior")]
+map_id = "castle_smithy"
+
+[node name="Furnace" parent="Props" instance=ExtResource("furnace")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 0, -2.2)
+
+[node name="Anvil" parent="Props" instance=ExtResource("anvil")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0, -1.4)
+
+[node name="OrePile" parent="Props" instance=ExtResource("orepile")]
+transform = Transform3D(0.766, 0, 0.6428, 0, 1, 0, -0.6428, 0, 0.766, 3.6, 0, 1.9)
+
+[node name="OrePile2" parent="Props" instance=ExtResource("orepile")]
+transform = Transform3D(0.9848, 0, 0.1736, 0, 1, 0, -0.1736, 0, 0.9848, -3.7, 0, 2.1)
+
+[node name="Barrel" parent="Props" instance=ExtResource("barrel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -2.4)
+
+[node name="ResidentSpawn" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0, -2.2)
+
+[node name="LootChest" parent="."]
+chest_id = ""
+
+[node name="ExitDoor" parent="."]
+target_scene_path = "res://scenes/world/chapter3/AethelCrownGate.tscn"
+spawn_id = "from_smithy"
+
+[node name="Residents" type="Node3D" parent="."]
+script = ExtResource("castleresidentspawner")
+area_id = "courtyard_smithy"

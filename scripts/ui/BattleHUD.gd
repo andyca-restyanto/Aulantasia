@@ -1,7 +1,7 @@
 class_name BattleHUD
 extends CanvasLayer
 ## Antarmuka pertarungan: menu perintah, daftar spell/item/unite, pemilihan target,
-## status party, urutan giliran, dan pesan aksi.
+## status party, batas ronde berhadiah, dan pesan aksi.
 ##
 ## Aturan ditanyakan ke TurnManager; perintah pemain dikirim lewat
 ## `EventBus.battle_command_selected`. Semua teks berasal dari `data/json/battle_text.json`.
@@ -22,7 +22,7 @@ var _highlighted_target: BattleUnit
 var _go_back: Callable
 
 @onready var _message_label: Label = %MessageLabel
-@onready var _turn_order_label: Label = %TurnOrderLabel
+@onready var _status_label: Label = %StatusLabel
 @onready var _command_panel: Control = %CommandPanel
 @onready var _attack_button: Button = %AttackButton
 @onready var _rune_button: Button = %RuneButton
@@ -62,7 +62,7 @@ func _ready() -> void:
 	EventBus.battle_finished.connect(_on_event_bus_battle_finished)
 	EventBus.character_leveled_up.connect(_on_event_bus_character_leveled_up)
 	_message_label.text = ""
-	_turn_order_label.text = ""
+	_status_label.text = ""
 	_close_menus()
 
 
@@ -367,10 +367,6 @@ func _submit_auto_action() -> void:
 
 func _on_event_bus_battle_turn_started(unit: BattleUnit) -> void:
 	_actor = unit
-	var names: PackedStringArray = []
-	for waiting_unit: BattleUnit in _turn_manager.get_turn_order():
-		if waiting_unit.is_alive():
-			names.append(waiting_unit.display_name)
 	var parts: PackedStringArray = []
 	if _request.turn_limit > 0 and _turn_manager.has_limit_reward():
 		var limit_key: String = (
@@ -379,8 +375,8 @@ func _on_event_bus_battle_turn_started(unit: BattleUnit) -> void:
 			{"round": _turn_manager.round_number, "limit": _request.turn_limit}))
 	if _turn_manager.are_enemies_staggered():
 		parts.append(_get_text("debuffs", _request.initial_enemy_debuff))
-	parts.append(_get_text("labels", "turn_order").format({"names": " > ".join(names)}))
-	_turn_order_label.text = "   |   ".join(parts)
+	_status_label.text = "   |   ".join(parts)
+	_status_label.visible = not parts.is_empty()
 	if unit.team != BattleUnit.Team.PARTY:
 		return
 	if _auto_button.button_pressed:
@@ -414,7 +410,7 @@ func _on_event_bus_battle_finished(is_victory: bool) -> void:
 	_actor = null
 	_auto_button.set_pressed_no_signal(false)
 	_close_menus()
-	_turn_order_label.text = ""
+	_status_label.text = ""
 	if _turn_manager.has_fled():
 		return
 	_message_label.text = _get_text("messages", "victory" if is_victory else "defeat")

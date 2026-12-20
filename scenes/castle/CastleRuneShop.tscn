@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/ShopInterior.tscn" id="shopinterior"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/RuneStand.tscn" id="runestand"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Crystal.tscn" id="crystal"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Shelf.tscn" id="shelf"]
+
+[node name="CastleRuneShop" instance=ExtResource("shopinterior")]
+map_id = "castle_rune_shop"
+
+[node name="RuneStand" parent="Props" instance=ExtResource("runestand")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -3.4, 0, -2.2)
+
+[node name="RuneStand2" parent="Props" instance=ExtResource("runestand")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -2.1, 0, -2.2)
+
+[node name="Crystal" parent="Props" instance=ExtResource("crystal")]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, -0, 0, 0.6, 3.8, 0, 1.7)
+
+[node name="Shelf" parent="Props" instance=ExtResource("shelf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -0.3, 0, -2.7)
+
+[node name="RuneStand3" parent="Props" instance=ExtResource("runestand")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -3.6, 0, 1.4)
+
+[node name="ExitDoor" parent="."]
+target_scene_path = "res://scenes/world/chapter3/AethelCrownGate.tscn"
+spawn_id = "from_rune_shop"
+
+[node name="Shopkeeper" parent="."]
+town_id = "aethel_crown"
+facility_id = "rune_shop"

@@ -1,0 +1,385 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/HouseInterior.tscn" id="houseinterior"]
+[ext_resource type="Material" path="res://assets/textures/mat_planks.tres" id="planks"]
+[ext_resource type="Material" path="res://assets/textures/mat_plaster.tres" id="plaster"]
+[ext_resource type="Material" path="res://assets/textures/mat_wood.tres" id="wood"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/AlchemyStill.tscn" id="alchemystill"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Shelf.tscn" id="shelf"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/TrainingDummy.tscn" id="trainingdummy"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/ArmorStand.tscn" id="armorstand"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/HayBale.tscn" id="haybale"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Barrel.tscn" id="barrel"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Crate.tscn" id="crate"]
+[ext_resource type="Material" path="res://assets/textures/mat_hay.tres" id="mat_hay"]
+[ext_resource type="Material" path="res://assets/textures/mat_cloth_red.tres" id="mat_cloth_red"]
+[ext_resource type="Material" path="res://assets/textures/mat_gold.tres" id="mat_gold"]
+[ext_resource type="Script" path="res://scripts/world/CastleRoomSign.gd" id="castleroomsign"]
+[ext_resource type="Script" path="res://scripts/world/CastleResidentSpawner.gd" id="castleresidentspawner"]
+
+[sub_resource type="BoxMesh" id="room_Floor"]
+material = ExtResource("planks")
+size = Vector3(13.0, 0.2, 8.0)
+
+[sub_resource type="BoxMesh" id="room_WallBack"]
+material = ExtResource("plaster")
+size = Vector3(13.4, 2.8, 0.2)
+
+[sub_resource type="BoxMesh" id="room_WallLeft"]
+material = ExtResource("plaster")
+size = Vector3(0.2, 2.8, 8.0)
+
+[sub_resource type="BoxMesh" id="room_WainscotLeft"]
+material = ExtResource("wood")
+size = Vector3(0.06, 0.9, 8.0)
+
+[sub_resource type="BoxMesh" id="room_BeamLeft"]
+material = ExtResource("wood")
+size = Vector3(0.26, 0.2, 8.0)
+
+[sub_resource type="BoxMesh" id="room_SillLeft"]
+material = ExtResource("wood")
+size = Vector3(5.9, 0.22, 0.2)
+
+[sub_resource type="BoxMesh" id="room_WallRight"]
+material = ExtResource("plaster")
+size = Vector3(0.2, 2.8, 8.0)
+
+[sub_resource type="BoxMesh" id="room_WainscotRight"]
+material = ExtResource("wood")
+size = Vector3(0.06, 0.9, 8.0)
+
+[sub_resource type="BoxMesh" id="room_BeamRight"]
+material = ExtResource("wood")
+size = Vector3(0.26, 0.2, 8.0)
+
+[sub_resource type="BoxMesh" id="room_SillRight"]
+material = ExtResource("wood")
+size = Vector3(5.9, 0.22, 0.2)
+
+[sub_resource type="BoxMesh" id="room_Wainscot"]
+material = ExtResource("wood")
+size = Vector3(13.0, 0.9, 0.06)
+
+[sub_resource type="BoxMesh" id="room_Beam"]
+material = ExtResource("wood")
+size = Vector3(13.4, 0.2, 0.26)
+
+[sub_resource type="BoxShape3D" id="shape_CollisionShape3D"]
+size = Vector3(15.0, 1, 12.0)
+
+[sub_resource type="BoxShape3D" id="shape_CollisionShape3D2"]
+size = Vector3(1, 4, 10.0)
+
+[sub_resource type="BoxShape3D" id="shape_CollisionShape3D3"]
+size = Vector3(1, 4, 10.0)
+
+[sub_resource type="BoxShape3D" id="shape_CollisionShape3D4"]
+size = Vector3(13.0, 4, 1)
+
+[sub_resource type="BoxShape3D" id="shape_CollisionShape3D5"]
+size = Vector3(5.7, 4, 1)
+
+[sub_resource type="BoxShape3D" id="shape_CollisionShape3D6"]
+size = Vector3(5.7, 4, 1)
+
+[sub_resource type="BoxMesh" id="hq_TargetALeg"]
+material = ExtResource("wood")
+size = Vector3(0.14, 1.5, 0.1)
+
+[sub_resource type="BoxMesh" id="hq_TargetAFace"]
+material = ExtResource("mat_hay")
+size = Vector3(1, 1, 0.16)
+
+[sub_resource type="BoxMesh" id="hq_TargetARing"]
+material = ExtResource("mat_cloth_red")
+size = Vector3(0.6, 0.6, 0.03)
+
+[sub_resource type="BoxMesh" id="hq_TargetAEye"]
+material = ExtResource("mat_gold")
+size = Vector3(0.2, 0.2, 0.03)
+
+[sub_resource type="BoxShape3D" id="hq_TargetAShape"]
+size = Vector3(1, 2, 0.4)
+
+[sub_resource type="BoxMesh" id="hq_TargetBLeg"]
+material = ExtResource("wood")
+size = Vector3(0.14, 1.5, 0.1)
+
+[sub_resource type="BoxMesh" id="hq_TargetBFace"]
+material = ExtResource("mat_hay")
+size = Vector3(1, 1, 0.16)
+
+[sub_resource type="BoxMesh" id="hq_TargetBRing"]
+material = ExtResource("mat_cloth_red")
+size = Vector3(0.6, 0.6, 0.03)
+
+[sub_resource type="BoxMesh" id="hq_TargetBEye"]
+material = ExtResource("mat_gold")
+size = Vector3(0.2, 0.2, 0.03)
+
+[sub_resource type="BoxShape3D" id="hq_TargetBShape"]
+size = Vector3(1, 2, 0.4)
+
+[sub_resource type="BoxMesh" id="hq_SignPotionBoard"]
+material = ExtResource("wood")
+size = Vector3(2.4, 0.46, 0.08)
+
+[sub_resource type="BoxMesh" id="hq_SignSparBoard"]
+material = ExtResource("wood")
+size = Vector3(2.4, 0.46, 0.08)
+
+[sub_resource type="BoxMesh" id="hq_SignArcheryBoard"]
+material = ExtResource("wood")
+size = Vector3(2.2, 0.46, 0.08)
+
+[node name="CastleTraining" instance=ExtResource("houseinterior")]
+map_id = "castle_training"
+
+[node name="Player" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.9)
+
+[node name="Floor" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 1)
+mesh = SubResource("room_Floor")
+
+[node name="Threshold" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 5.3)
+
+[node name="WallBack" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, -3.1)
+mesh = SubResource("room_WallBack")
+
+[node name="WallLeft" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 1.4, 1)
+mesh = SubResource("room_WallLeft")
+
+[node name="WainscotLeft" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.47, 0.45, 1)
+mesh = SubResource("room_WainscotLeft")
+
+[node name="BeamLeft" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 2.8, 1)
+mesh = SubResource("room_BeamLeft")
+
+[node name="SillLeft" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.75, 0.11, 5.1)
+mesh = SubResource("room_SillLeft")
+
+[node name="WallRight" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 1.4, 1)
+mesh = SubResource("room_WallRight")
+
+[node name="WainscotRight" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.47, 0.45, 1)
+mesh = SubResource("room_WainscotRight")
+
+[node name="BeamRight" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 2.8, 1)
+mesh = SubResource("room_BeamRight")
+
+[node name="SillRight" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.75, 0.11, 5.1)
+mesh = SubResource("room_SillRight")
+
+[node name="Wainscot" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, -2.97)
+mesh = SubResource("room_Wainscot")
+
+[node name="Beam" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8, -3)
+mesh = SubResource("room_Beam")
+
+[node name="Post" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4, 1.4, -2.94)
+
+[node name="Post2" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 1.4, -2.94)
+
+[node name="Post3" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 1.4, -2.94)
+
+[node name="Post4" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.4, 1.4, -2.94)
+
+[node name="Window" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 1.75, -2.99)
+
+[node name="WindowBar" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 1.75, -2.97)
+
+[node name="WindowSill" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 1.32, -2.92)
+
+[node name="Window2" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 1.75, -2.99)
+
+[node name="WindowBar2" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 1.75, -2.97)
+
+[node name="WindowSill2" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 1.32, -2.92)
+
+[node name="RugTrim" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.008, 2.4)
+
+[node name="Rug" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 2.4)
+
+[node name="RugInner" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.011, 2.4)
+
+[node name="RugCenter" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.012, 2.4)
+
+[node name="DoorMat" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.012, 4.7)
+
+[node name="CollisionShape3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 1)
+shape = SubResource("shape_CollisionShape3D")
+
+[node name="CollisionShape3D2" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 2, 1)
+shape = SubResource("shape_CollisionShape3D2")
+
+[node name="CollisionShape3D3" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 2, 1)
+shape = SubResource("shape_CollisionShape3D3")
+
+[node name="CollisionShape3D4" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -3.5)
+shape = SubResource("shape_CollisionShape3D4")
+
+[node name="CollisionShape3D5" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.65, 2, 5.5)
+shape = SubResource("shape_CollisionShape3D5")
+
+[node name="CollisionShape3D6" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.65, 2, 5.5)
+shape = SubResource("shape_CollisionShape3D6")
+
+[node name="CollisionShape3D7" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 6.1)
+
+[node name="Still" parent="Props" instance=ExtResource("alchemystill")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, -2.4)
+
+[node name="RamuanShelf" parent="Props" instance=ExtResource("shelf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, -2.7)
+
+[node name="Dummy" parent="Props" instance=ExtResource("trainingdummy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -2.2)
+
+[node name="Dummy2" parent="Props" instance=ExtResource("trainingdummy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -2.2)
+
+[node name="Dummy3" parent="Props" instance=ExtResource("trainingdummy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 0, 2.6)
+
+[node name="ArmorStand" parent="Props" instance=ExtResource("armorstand")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -2.5)
+
+[node name="Hay" parent="Props" instance=ExtResource("haybale")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, 4.2)
+
+[node name="Barrel" parent="Props" instance=ExtResource("barrel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.05, 0, 4.5)
+
+[node name="Crate" parent="Props" instance=ExtResource("crate")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 0, 4.4)
+
+[node name="TargetALeg" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0.75, -2.5)
+mesh = SubResource("hq_TargetALeg")
+
+[node name="TargetAFace" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 1.2, -2.42)
+mesh = SubResource("hq_TargetAFace")
+
+[node name="TargetARing" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 1.2, -2.325)
+mesh = SubResource("hq_TargetARing")
+
+[node name="TargetAEye" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 1.2, -2.305)
+mesh = SubResource("hq_TargetAEye")
+
+[node name="TargetAShape" type="CollisionShape3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 1, -2.5)
+shape = SubResource("hq_TargetAShape")
+
+[node name="TargetBLeg" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 0.75, -2.5)
+mesh = SubResource("hq_TargetBLeg")
+
+[node name="TargetBFace" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 1.2, -2.42)
+mesh = SubResource("hq_TargetBFace")
+
+[node name="TargetBRing" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 1.2, -2.325)
+mesh = SubResource("hq_TargetBRing")
+
+[node name="TargetBEye" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 1.2, -2.305)
+mesh = SubResource("hq_TargetBEye")
+
+[node name="TargetBShape" type="CollisionShape3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 1, -2.5)
+shape = SubResource("hq_TargetBShape")
+
+[node name="SignPotionBoard" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 2.42, -2.8)
+mesh = SubResource("hq_SignPotionBoard")
+
+[node name="SignPotion" type="Label3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 2.42, -2.75)
+pixel_size = 0.0055
+modulate = Color(1, 0.94, 0.8, 1)
+outline_modulate = Color(0.12, 0.08, 0.06, 1)
+font_size = 48
+outline_size = 12
+script = ExtResource("castleroomsign")
+facility_id = "Alchemy Lab"
+
+[node name="SignSparBoard" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.42, -2.8)
+mesh = SubResource("hq_SignSparBoard")
+
+[node name="SignSpar" type="Label3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.42, -2.75)
+pixel_size = 0.0055
+modulate = Color(1, 0.94, 0.8, 1)
+outline_modulate = Color(0.12, 0.08, 0.06, 1)
+font_size = 48
+outline_size = 12
+script = ExtResource("castleroomsign")
+facility_id = "Training Ground"
+
+[node name="SignArcheryBoard" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4, 2.42, -2.8)
+mesh = SubResource("hq_SignArcheryBoard")
+
+[node name="SignArchery" type="Label3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4, 2.42, -2.75)
+pixel_size = 0.0055
+modulate = Color(1, 0.94, 0.8, 1)
+outline_modulate = Color(0.12, 0.08, 0.06, 1)
+font_size = 48
+outline_size = 12
+script = ExtResource("castleroomsign")
+facility_id = "Archery Field"
+
+[node name="LootChest" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 0.6)
+chest_id = ""
+
+[node name="ExitDoor" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5.2)
+target_scene_path = "res://scenes/world/chapter3/AethelCrownGate.tscn"
+spawn_id = "from_training"
+
+[node name="Residents" type="Node3D" parent="."]
+script = ExtResource("castleresidentspawner")
+area_id = "courtyard_training"

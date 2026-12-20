@@ -1,7 +1,8 @@
 class_name CastleResidentNPC
 extends NPCInteractable
 ## Rekrutan yang bertugas di fasilitas kastilnya (`castle_facility` di `characters.json`). Anggota
-## party aktif sedang ikut bepergian, jadi posnya kosong sampai ia kembali ke cadangan atau bar.
+## party aktif, cadangan, dan Guest ikut rombongan, jadi posnya kosong sampai mereka tinggal di bar
+## atau kembali bertugas.
 ##
 ## Ucapannya dari `dialogues` fasilitas itu di `castle.json`. Fasilitas yang punya `shop` membuka
 ## tokonya setelah ucapan itu selesai.
@@ -42,17 +43,19 @@ func step_aside() -> void:
 
 
 func interact(player_position: Vector3) -> void:
-	if CastleRules.get_facility(_facility_id).has("shop"):
+	if not _facility_id.is_empty() and CastleRules.get_facility(_facility_id).has("shop"):
 		EventBus.dialogue_finished.connect(_open_shop, CONNECT_ONE_SHOT)
 	super(player_position)
 
 
 func _is_present() -> bool:
 	return (
-		super() and not _is_staged and GameState.is_recruited(npc_id)
-		and not GameState.is_absent(npc_id) and not GameState.active_party.has(npc_id)
-		and CastleRules.is_facility_open(_facility_id)
+		super() and not _is_staged and CastleRules.is_resident(npc_id) and _is_post_open()
 		and (_away_condition.is_empty() or not GameState.is_condition_met(_away_condition)))
+
+
+func _is_post_open() -> bool:
+	return CastleRules.is_facility_open(_facility_id)
 
 
 func _open_shop(_dialogue_id: String) -> void:

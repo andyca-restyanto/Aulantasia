@@ -1,0 +1,582 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/FieldBase.tscn" id="fieldbase"]
+[ext_resource type="Script" path="res://scripts/world/HD2DWorldEnvironment.gd" id="hd2dworldenvironment"]
+[ext_resource type="Material" path="res://assets/textures/mat_cobble.tres" id="mat_cobble"]
+[ext_resource type="Material" path="res://assets/textures/mat_stone_brick.tres" id="mat_stone_brick"]
+[ext_resource type="Material" path="res://assets/textures/mat_wood.tres" id="mat_wood"]
+[ext_resource type="Material" path="res://assets/textures/mat_rock.tres" id="mat_rock"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Torch.tscn" id="torch"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/ArmorStand.tscn" id="armorstand"]
+[ext_resource type="Script" path="res://scripts/world/EncounterManager.gd" id="encountermanager"]
+[ext_resource type="Script" path="res://scripts/world/MapExit.gd" id="mapexit"]
+[ext_resource type="Material" path="res://assets/textures/mat_window_glow.tres" id="mat_window_glow"]
+[ext_resource type="Material" path="res://assets/textures/mat_gold.tres" id="mat_gold"]
+[ext_resource type="PackedScene" path="res://scenes/world/DoorPortal3D.tscn" id="doorportal3d"]
+[ext_resource type="Material" path="res://assets/textures/mat_black_hull.tres" id="mat_black_hull"]
+[ext_resource type="PackedScene" path="res://scenes/world/Inspectable.tscn" id="inspectable"]
+[ext_resource type="Material" path="res://assets/textures/mat_iron.tres" id="mat_iron"]
+[ext_resource type="Material" path="res://assets/textures/mat_cloth_red.tres" id="mat_cloth_red"]
+[ext_resource type="Script" path="res://scripts/world/FlagBarrier.gd" id="flagbarrier"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_x5"]
+material = ExtResource("mat_cobble")
+size = Vector3(18.2, 0.6, 9.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x6"]
+size = Vector3(20, 1, 16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x7"]
+material = ExtResource("mat_stone_brick")
+size = Vector3(18.4, 3, 0.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x8"]
+material = ExtResource("mat_stone_brick")
+size = Vector3(0.2, 2.96, 8.8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x9"]
+material = ExtResource("mat_stone_brick")
+size = Vector3(0.2, 2.96, 8.8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x10"]
+material = ExtResource("mat_stone_brick")
+size = Vector3(18.4, 0.2, 0.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x11"]
+material = ExtResource("mat_rock")
+size = Vector3(18.4, 0.36, 1.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x12"]
+size = Vector3(20, 4, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x13"]
+size = Vector3(20, 4, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x14"]
+size = Vector3(1, 4, 12)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x15"]
+size = Vector3(1, 4, 12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x16"]
+material = ExtResource("mat_wood")
+size = Vector3(0.26, 2.7, 0.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x17"]
+material = ExtResource("mat_wood")
+size = Vector3(0.26, 2.7, 0.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x18"]
+material = ExtResource("mat_wood")
+size = Vector3(0.26, 2.7, 0.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x19"]
+material = ExtResource("mat_wood")
+size = Vector3(0.26, 2.7, 0.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x20"]
+material = ExtResource("mat_wood")
+size = Vector3(0.26, 2.7, 0.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x21"]
+material = ExtResource("mat_wood")
+size = Vector3(18.3, 0.24, 0.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x22"]
+material = ExtResource("mat_black_hull")
+size = Vector3(1.1, 2, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x23"]
+material = ExtResource("mat_wood")
+size = Vector3(0.2, 2.1, 0.26)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x24"]
+material = ExtResource("mat_wood")
+size = Vector3(0.2, 2.1, 0.26)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x25"]
+material = ExtResource("mat_wood")
+size = Vector3(1.7, 0.22, 0.32)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x26"]
+material = ExtResource("mat_black_hull")
+size = Vector3(1.1, 2, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x27"]
+material = ExtResource("mat_wood")
+size = Vector3(0.2, 2.1, 0.26)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x28"]
+material = ExtResource("mat_wood")
+size = Vector3(0.2, 2.1, 0.26)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x29"]
+material = ExtResource("mat_wood")
+size = Vector3(1.7, 0.22, 0.32)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x30"]
+material = ExtResource("mat_iron")
+size = Vector3(0.06, 0.3, 0.06)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x31"]
+material = ExtResource("mat_window_glow")
+size = Vector3(0.2, 0.3, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x32"]
+material = ExtResource("mat_black_hull")
+size = Vector3(0.1, 2.1, 1.7)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x33"]
+material = ExtResource("mat_wood")
+size = Vector3(0.3, 2.2, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x34"]
+material = ExtResource("mat_wood")
+size = Vector3(0.3, 2.2, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x35"]
+material = ExtResource("mat_wood")
+size = Vector3(0.34, 0.22, 2.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x36"]
+size = Vector3(0.7, 2, 1.7)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x37"]
+material = ExtResource("mat_gold")
+size = Vector3(2.1, 0.16, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x38"]
+material = ExtResource("mat_cloth_red")
+size = Vector3(2.2, 0.016, 7.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x39"]
+material = ExtResource("mat_iron")
+size = Vector3(1.7, 0.16, 0.12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x40"]
+material = ExtResource("mat_iron")
+size = Vector3(1.7, 0.16, 0.12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x41"]
+material = ExtResource("mat_stone_brick")
+size = Vector3(0.6, 2.6, 0.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x42"]
+material = ExtResource("mat_rock")
+size = Vector3(0.84, 0.2, 0.84)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x43"]
+size = Vector3(0.84, 2.6, 0.84)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x44"]
+material = ExtResource("mat_stone_brick")
+size = Vector3(0.6, 2.6, 0.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x45"]
+material = ExtResource("mat_rock")
+size = Vector3(0.84, 0.2, 0.84)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x46"]
+size = Vector3(0.84, 2.6, 0.84)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x47"]
+material = ExtResource("mat_stone_brick")
+size = Vector3(0.6, 2.6, 0.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x48"]
+material = ExtResource("mat_rock")
+size = Vector3(0.84, 0.2, 0.84)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x49"]
+size = Vector3(0.84, 2.6, 0.84)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x50"]
+material = ExtResource("mat_stone_brick")
+size = Vector3(0.6, 2.6, 0.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x51"]
+material = ExtResource("mat_rock")
+size = Vector3(0.84, 0.2, 0.84)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x52"]
+size = Vector3(0.84, 2.6, 0.84)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x53"]
+material = ExtResource("mat_window_glow")
+size = Vector3(0.9, 1.2, 0.06)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x54"]
+material = ExtResource("mat_wood")
+size = Vector3(0.07, 1.2, 0.06)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x55"]
+material = ExtResource("mat_window_glow")
+size = Vector3(0.9, 1.2, 0.06)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x56"]
+material = ExtResource("mat_wood")
+size = Vector3(0.07, 1.2, 0.06)
+
+[node name="AethelCrownDungeon7" instance=ExtResource("fieldbase")]
+map_id = "aethel_crown_dungeon_7"
+
+[node name="Player" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.7, 0, 1.4)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+script = ExtResource("hd2dworldenvironment")
+background_color = Color(0.0392, 0.0314, 0.0275, 1)
+ambient_color = Color(0.8, 0.78, 0.78, 1)
+ambient_energy = 0.42
+fog_color = Color(0.7, 0.66, 0.62, 1)
+fog_density = 0.008
+glow_intensity = 0.6
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.9063, -0.3584, 0.224, 0, 0.5299, 0.848, -0.4226, -0.7686, 0.4803, 0, 8, 0)
+light_color = Color(1, 0.8863, 0.7216, 1)
+light_energy = 0.4
+shadow_enabled = true
+shadow_blur = 1.5
+directional_shadow_mode = 2
+directional_shadow_max_distance = 60.0
+
+[node name="Room" type="StaticBody3D" parent="."]
+
+[node name="Props" type="Node3D" parent="."]
+
+[node name="Actors" type="Node3D" parent="."]
+
+[node name="Story" type="Node3D" parent="."]
+
+[node name="EncounterManager" type="Node" parent="."]
+script = ExtResource("encountermanager")
+
+[node name="Floor0" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, -0.25)
+mesh = SubResource("BoxMesh_x5")
+
+[node name="FloorShape" type="CollisionShape3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_x6")
+
+[node name="WallBack" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -4.72)
+mesh = SubResource("BoxMesh_x7")
+
+[node name="WallL" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.1, 1.48, -0.2)
+mesh = SubResource("BoxMesh_x8")
+
+[node name="WallR" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.1, 1.48, -0.2)
+mesh = SubResource("BoxMesh_x9")
+
+[node name="Curb" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 4.32)
+mesh = SubResource("BoxMesh_x10")
+
+[node name="FrontEarth" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 5.24)
+mesh = SubResource("BoxMesh_x11")
+
+[node name="BackShape" type="CollisionShape3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -5.1)
+shape = SubResource("BoxShape3D_x12")
+
+[node name="FrontShape" type="CollisionShape3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 4.7)
+shape = SubResource("BoxShape3D_x13")
+
+[node name="LeftShape" type="CollisionShape3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, 2, 0)
+shape = SubResource("BoxShape3D_x14")
+
+[node name="RightShape" type="CollisionShape3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 2, 0)
+shape = SubResource("BoxShape3D_x15")
+
+[node name="Pier0" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.74, 1.35, -4.48)
+mesh = SubResource("BoxMesh_x16")
+
+[node name="Pier1" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 1.35, -4.48)
+mesh = SubResource("BoxMesh_x17")
+
+[node name="Pier2" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, -4.48)
+mesh = SubResource("BoxMesh_x18")
+
+[node name="Pier3" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 1.35, -4.48)
+mesh = SubResource("BoxMesh_x19")
+
+[node name="Pier4" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.74, 1.35, -4.48)
+mesh = SubResource("BoxMesh_x20")
+
+[node name="Beam" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.9, -4.5)
+mesh = SubResource("BoxMesh_x21")
+
+[node name="GalleryDoorDark" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4, 1, -4.62)
+mesh = SubResource("BoxMesh_x22")
+
+[node name="GalleryDoorJambL" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.05, 1.05, -4.54)
+mesh = SubResource("BoxMesh_x23")
+
+[node name="GalleryDoorJambR" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.75, 1.05, -4.54)
+mesh = SubResource("BoxMesh_x24")
+
+[node name="GalleryDoorLintel" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4, 2.2, -4.51)
+mesh = SubResource("BoxMesh_x25")
+
+[node name="GalleryDoor" parent="Story" instance=ExtResource("doorportal3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4, 0, -4.27)
+target_scene_path = "res://scenes/world/chapter3/AethelCrownGallery.tscn"
+spawn_id = "from_throne"
+prompt_key = "tunnel_back"
+required_flag = "ch3_crown_seal_open"
+
+[node name="ThroneDoorDark" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1, -4.62)
+mesh = SubResource("BoxMesh_x26")
+
+[node name="ThroneDoorJambL" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 1.05, -4.54)
+mesh = SubResource("BoxMesh_x27")
+
+[node name="ThroneDoorJambR" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.65, 1.05, -4.54)
+mesh = SubResource("BoxMesh_x28")
+
+[node name="ThroneDoorLintel" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2.2, -4.51)
+mesh = SubResource("BoxMesh_x29")
+
+[node name="ThroneDoor" parent="Story" instance=ExtResource("doorportal3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -4.27)
+target_scene_path = "res://scenes/world/chapter3/AethelCrownThrone.tscn"
+spawn_id = ""
+prompt_key = "enter"
+
+[node name="ThroneDoorLampHook" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1, 2.02, -4.4)
+mesh = SubResource("BoxMesh_x30")
+
+[node name="ThroneDoorLampGlow" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1, 1.75, -4.4)
+mesh = SubResource("BoxMesh_x31")
+
+[node name="ThroneDoorLampLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1, 1.75, -4)
+light_color = Color(1, 0.76, 0.42, 1)
+light_energy = 1.5
+omni_range = 4.2
+light_specular = 0.1
+
+[node name="GardenExitDark" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.02, 1.05, 1.4)
+mesh = SubResource("BoxMesh_x32")
+
+[node name="GardenExitJambA" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.96, 1.1, 0.45)
+mesh = SubResource("BoxMesh_x33")
+
+[node name="GardenExitJambB" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.96, 1.1, 2.35)
+mesh = SubResource("BoxMesh_x34")
+
+[node name="GardenExitLintel" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.95, 2.3, 1.4)
+mesh = SubResource("BoxMesh_x35")
+
+[node name="GardenExit" type="Area3D" parent="Story"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.65, 0, 1.4)
+collision_layer = 0
+monitorable = false
+script = ExtResource("mapexit")
+target_scene_path = "res://scenes/world/chapter3/AethelCrownDungeon6.tscn"
+spawn_id = "from_7"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/GardenExit"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_x36")
+
+[node name="Fill0" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 2.6, 1)
+light_color = Color(1, 0.86, 0.68, 1)
+light_energy = 0.95
+omni_range = 6.8
+light_specular = 0.1
+
+[node name="ActorFill0" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 2.6, 3.6)
+light_color = Color(1, 0.9, 0.78, 1)
+light_energy = 1
+omni_range = 6.5
+light_specular = 0.1
+light_cull_mask = 2
+
+[node name="Fill1" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 1)
+light_color = Color(1, 0.86, 0.68, 1)
+light_energy = 0.95
+omni_range = 6.8
+light_specular = 0.1
+
+[node name="ActorFill1" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 3.6)
+light_color = Color(1, 0.9, 0.78, 1)
+light_energy = 1
+omni_range = 6.5
+light_specular = 0.1
+light_cull_mask = 2
+
+[node name="Fill2" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 2.6, 1)
+light_color = Color(1, 0.86, 0.68, 1)
+light_energy = 0.95
+omni_range = 6.8
+light_specular = 0.1
+
+[node name="ActorFill2" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 2.6, 3.6)
+light_color = Color(1, 0.9, 0.78, 1)
+light_energy = 1
+omni_range = 6.5
+light_specular = 0.1
+light_cull_mask = 2
+
+[node name="GoldFrame" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2.42, -4.44)
+mesh = SubResource("BoxMesh_x37")
+
+[node name="Carpet" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.008, 0)
+mesh = SubResource("BoxMesh_x38")
+
+[node name="Bolt" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4, 0, -4.46)
+script = ExtResource("flagbarrier")
+blocked_by_flag = "ch3_crown_seal_open"
+
+[node name="Beam1" type="MeshInstance3D" parent="Props/Bolt"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+mesh = SubResource("BoxMesh_x39")
+
+[node name="Beam2" type="MeshInstance3D" parent="Props/Bolt"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+mesh = SubResource("BoxMesh_x40")
+
+[node name="BoltSpot" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4, 0, -4)
+dialogue_id = "field_ch3_crown_bolt"
+blocked_by_flag = "ch3_crown_seal_open"
+
+[node name="Pillar0" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0, -2.2)
+
+[node name="Shaft" type="MeshInstance3D" parent="Props/Pillar0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
+mesh = SubResource("BoxMesh_x41")
+
+[node name="Foot" type="MeshInstance3D" parent="Props/Pillar0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+mesh = SubResource("BoxMesh_x42")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/Pillar0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
+shape = SubResource("BoxShape3D_x43")
+
+[node name="Pillar1" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 0, -2.2)
+
+[node name="Shaft" type="MeshInstance3D" parent="Props/Pillar1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
+mesh = SubResource("BoxMesh_x44")
+
+[node name="Foot" type="MeshInstance3D" parent="Props/Pillar1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+mesh = SubResource("BoxMesh_x45")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/Pillar1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
+shape = SubResource("BoxShape3D_x46")
+
+[node name="Pillar2" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0, 1.6)
+
+[node name="Shaft" type="MeshInstance3D" parent="Props/Pillar2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
+mesh = SubResource("BoxMesh_x47")
+
+[node name="Foot" type="MeshInstance3D" parent="Props/Pillar2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+mesh = SubResource("BoxMesh_x48")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/Pillar2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
+shape = SubResource("BoxShape3D_x49")
+
+[node name="Pillar3" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 0, 1.6)
+
+[node name="Shaft" type="MeshInstance3D" parent="Props/Pillar3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
+mesh = SubResource("BoxMesh_x50")
+
+[node name="Foot" type="MeshInstance3D" parent="Props/Pillar3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+mesh = SubResource("BoxMesh_x51")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/Pillar3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
+shape = SubResource("BoxShape3D_x52")
+
+[node name="Torch" parent="Props" instance=ExtResource("torch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4)
+
+[node name="Torch2" parent="Props" instance=ExtResource("torch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4, 0, -4)
+
+[node name="ArmorStand" parent="Props" instance=ExtResource("armorstand")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 0, -3.9)
+
+[node name="ArmorStand2" parent="Props" instance=ExtResource("armorstand")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 0, -3.9)
+
+[node name="Window0" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 1.85, -4.58)
+mesh = SubResource("BoxMesh_x53")
+
+[node name="WindowBar0" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 1.85, -4.54)
+mesh = SubResource("BoxMesh_x54")
+
+[node name="WindowLight0" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 2, -3.6)
+light_color = Color(0.8, 0.86, 1, 1)
+light_energy = 0.6
+omni_range = 3.4
+light_specular = 0.1
+
+[node name="Window1" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 1.85, -4.58)
+mesh = SubResource("BoxMesh_x55")
+
+[node name="WindowBar1" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 1.85, -4.54)
+mesh = SubResource("BoxMesh_x56")
+
+[node name="WindowLight1" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 2, -3.6)
+light_color = Color(0.8, 0.86, 1, 1)
+light_energy = 0.6
+omni_range = 3.4
+light_specular = 0.1

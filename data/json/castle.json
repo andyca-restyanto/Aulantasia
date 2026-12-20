@@ -11,9 +11,13 @@
       "max_echoes": 10,
       "flag": "castle_hq_obtained",
       "dialogue_id": "ch3_ev13b_castle_claimed",
-      "summary": "Aula utama dibersihkan dari reruntuhan, dengan satu tempat istirahat sederhana dan meja peta taktis.",
+      "summary": "Aula Utama di lantai dua dibersihkan, dengan meja peta taktis. Di halaman berdiri penginapan dan toko barang. Dermaga tua bisa dipakai lagi.",
       "opens": [
-        "main_hall"
+        "main_hall",
+        "courtyard_garden",
+        "courtyard_inn",
+        "courtyard_item_shop",
+        "castle_dock"
       ],
       "expands": []
     },
@@ -22,10 +26,15 @@
       "max_echoes": 25,
       "flag": "castle_level_2",
       "dialogue_id": "hq_castle_level_2",
-      "summary": "Lantai dua terbuka. Sayap kiri selesai direnovasi.",
+      "summary": "Ruangan di lantai dua dan ruang kerja Cassian terbuka. Sayap kiri selesai direnovasi. Toko Rune, toko perlengkapan, bengkel tempa, dan gedung pelatihan berdiri di halaman.",
       "opens": [
         "second_floor",
-        "left_wing"
+        "left_wing",
+        "courtyard_rune_shop",
+        "courtyard_armor_shop",
+        "courtyard_smithy",
+        "cassian_room",
+        "courtyard_training"
       ],
       "expands": []
     },
@@ -75,7 +84,7 @@
   "areas": {
     "main_hall": {
       "name": "Aula Utama",
-      "floor": 1
+      "floor": 2
     },
     "left_wing": {
       "name": "Sayap Kiri",
@@ -90,7 +99,7 @@
       "floor": 1
     },
     "second_floor": {
-      "name": "Lantai Dua",
+      "name": "Ruangan Lantai Dua",
       "floor": 2
     },
     "third_floor": {
@@ -104,6 +113,42 @@
     "basement": {
       "name": "Ruang Bawah Tanah",
       "floor": -1
+    },
+    "courtyard_garden": {
+      "name": "Taman Halaman",
+      "floor": 0
+    },
+    "courtyard_inn": {
+      "name": "Penginapan Halaman",
+      "floor": 0
+    },
+    "courtyard_item_shop": {
+      "name": "Toko Barang Halaman",
+      "floor": 0
+    },
+    "courtyard_rune_shop": {
+      "name": "Toko Rune Halaman",
+      "floor": 0
+    },
+    "courtyard_armor_shop": {
+      "name": "Toko Perlengkapan Halaman",
+      "floor": 0
+    },
+    "courtyard_smithy": {
+      "name": "Bengkel Tempa Halaman",
+      "floor": 0
+    },
+    "cassian_room": {
+      "name": "Ruang Cassian",
+      "floor": 2
+    },
+    "courtyard_training": {
+      "name": "Gedung Pelatihan",
+      "floor": 0
+    },
+    "castle_dock": {
+      "name": "Dermaga Aethel-Crown",
+      "floor": 0
     }
   },
   "facilities": {
@@ -116,53 +161,38 @@
       }
     },
     "Strategy Room": {
-      "name": "Meja Peta Taktis",
-      "area": "main_hall",
-      "unlock_level": 1,
+      "name": "Ruang Kerja Cassian",
+      "area": "cassian_room",
+      "unlock_level": 2,
       "specialists": {
         "char_ch3_cassian": "Mengatur War Battle: susunan pasukan dan kabar kekuatan musuh sebelum bertempur."
       },
       "position": [
-        2.6,
+        0.6,
         0,
-        -1.5
+        -1.1
       ],
       "facing": "down",
       "dialogues": {
         "char_ch3_cassian": [
           {
             "condition": {},
-            "dialogue_id": "ch3_ev19_preparations"
+            "dialogue_id": "ch3_extra_03a_invitation"
           },
           {
             "condition": {},
             "dialogue_id": "ch3_ev15b_northwatch_march"
           },
           {
-            "condition": {
-              "required_flag": "ch3_northwatch_march",
-              "blocked_by_flag": "ch3_northwatch_opened"
-            },
-            "text": "Gerbang Northwatch di ujung atas peta. Pelan-pelan saja, yang penting sampai."
-          },
-          {
-            "condition": {
-              "required_flag": "ch3_northwatch_opened"
-            },
-            "text": "Utara sudah terbuka. Sekarang aku menggeser sendoknya ke Timur."
-          },
-          {
-            "condition": {
-              "required_flag": "castle_hq_obtained"
-            },
-            "text": "Rapat dulu di meja peta. Lalu tidur. Urutannya jangan dibalik."
+            "condition": {},
+            "dialogue_id": "field_ch3_cassian_office"
           }
         ]
       }
     },
     "Rest Corner": {
-      "name": "Sudut Istirahat",
-      "area": "main_hall",
+      "name": "Penginapan dan Bar",
+      "area": "courtyard_inn",
       "unlock_level": 1,
       "specialists": {
         "npc_hq_bartender": "Tempat tidur sederhana, titik simpan, dan bar untuk mengganti anggota party."
@@ -170,72 +200,38 @@
     },
     "Foundry": {
       "name": "Bengkel Tempa Utama",
-      "area": "left_wing",
+      "area": "courtyard_smithy",
       "unlock_level": 2,
       "specialists": {
-        "char_ch3_stonehand": "Kepala bengkel tempa: menaikkan batas level senjata dan memimpin perluasan kastil."
+        "char_ch3_stonehand": "Kepala bengkel tempa: menempa senjata seluruh party dan memimpin perluasan kastil."
       },
       "position": [
-        -11.6,
+        0.6,
         0,
-        -2.1
+        -2.2
       ],
       "facing": "down",
       "dialogues": {
         "char_ch3_stonehand": [
           {
-            "condition": {
-              "required_flag": "castle_level_2",
-              "blocked_by_flag": "castle_level_3"
-            },
-            "text": "Sayap kanan masih ambruk. Bawa lebih banyak orang, nanti kubuka."
-          },
-          {
             "condition": {},
-            "text": "Temboknya sehat. Tiap ada orang baru yang tinggal, aku jadi punya alasan menambah kamar."
+            "dialogue_id": "field_ch3_stonehand_forge"
           }
         ]
-      }
-    },
-    "Blacksmith": {
-      "name": "Landasan Senjata",
-      "area": "left_wing",
-      "unlock_level": 2,
-      "specialists": {
-        "char_07": "Menempa senjata seluruh party."
       },
-      "position": [
-        -16.8,
-        0,
-        -2.1
-      ],
-      "facing": "down",
-      "dialogues": {
-        "char_07": [
-          {
-            "condition": {},
-            "dialogue_id": "field_brindle_darian_forge"
-          }
-        ],
-        "char_08": [
-          {
-            "condition": {},
-            "text": "Tungkunya bagus. Aku cuma butuh waktu dan sedikit tenang."
-          }
-        ]
-      }
+      "service": "blacksmith"
     },
     "Alchemy Lab": {
-      "name": "Lab Alkimia",
-      "area": "left_wing",
+      "name": "Latihan Ramuan",
+      "area": "courtyard_training",
       "unlock_level": 2,
       "specialists": {
-        "char_ch2_bramwell": "Meracik item pertarungan dan Penjinak, cairan yang mematikan Soul Cannon."
+        "char_ch2_bramwell": "Melatih pasukan memakai ramuan di pertarungan dan meracik Penjinak, cairan yang mematikan Soul Cannon."
       },
       "position": [
-        -22,
+        -4.3,
         0,
-        -2.1
+        -0.9
       ],
       "facing": "down",
       "dialogues": {
@@ -248,61 +244,53 @@
           },
           {
             "condition": {},
-            "text": "Jangan sentuh botol yang biru. Yang hijau juga. Pokoknya jangan sentuh."
+            "text": "Latihan hari ini gampang: lempar botolnya, lalu lari. Yang kedua jangan sampai lupa."
           }
         ]
       }
     },
     "Trading Post": {
-      "name": "Gudang Dagang",
+      "name": "Kantor Dagang",
       "area": "left_wing",
       "unlock_level": 2,
       "specialists": {
-        "char_ch2_talia": "Toko barang, taksiran barang langka, dan harga jual yang lebih baik."
+        "char_ch2_talia": "Menaksir barang langka dan mengatur pasokan untuk toko di halaman."
       },
       "position": [
-        -27.2,
+        -25.9,
         0,
-        -2.1
+        -2.9
       ],
       "facing": "down",
       "dialogues": {
         "char_ch2_talia": [
           {
             "condition": {},
-            "text": "Harga teman. Bukan gratis, harga teman. Lihat-lihat dulu saja."
+            "text": "Yang jualan di halaman sekarang Pak Wessel. Aku yang menawar ke pemasoknya. Itu bagian serunya."
           }
         ]
-      },
-      "shop": {
-        "town_id": "aethel_crown",
-        "facility_id": "item_shop"
       }
     },
     "Supply Depot": {
-      "name": "Gudang Logistik dan Dapur Umum",
+      "name": "Gudang dan Dapur",
       "area": "left_wing",
       "unlock_level": 2,
       "specialists": {
         "char_ch3_dorian": "Mengatur bekal pasukan dan dapur umum: bekal yang menguatkan party untuk beberapa pertarungan."
       },
       "position": [
-        -32.4,
+        -32.6,
         0,
-        -2.1
+        -2.9
       ],
       "facing": "down",
       "dialogues": {
         "char_ch3_dorian": [
           {
             "condition": {},
-            "text": "Gandum cukup buat dua bulan, bawang cuma tiga minggu. Ambil mangkuk, antre. Iya, kamu juga. Baju besi ada di rak belakang."
+            "text": "Gandum cukup buat dua bulan, bawang cuma tiga minggu. Ambil mangkuk, antre. Iya, kamu juga."
           }
         ]
-      },
-      "shop": {
-        "town_id": "aethel_crown",
-        "facility_id": "armor_shop"
       }
     },
     "Stables": {
@@ -313,9 +301,9 @@
         "char_ch2_garrick": "Merawat kuda Vaelen dan melatih pasukan berkuda."
       },
       "position": [
-        -27.2,
+        -31.5,
         0,
-        3.1
+        3.4
       ],
       "facing": "down",
       "dialogues": {
@@ -328,16 +316,16 @@
       }
     },
     "Boatworks": {
-      "name": "Bengkel Dermaga dan Rekayasa",
-      "area": "left_wing",
-      "unlock_level": 2,
+      "name": "Bengkel Perahu",
+      "area": "castle_dock",
+      "unlock_level": 1,
       "specialists": {
         "char_ch3_toby": "Membuat perahu dan memperbaiki jembatan: membuka jalan pintas dan jalur air."
       },
       "position": [
-        -11.6,
+        2.3,
         0,
-        3.1
+        -0.5
       ],
       "facing": "down",
       "away": {
@@ -362,16 +350,16 @@
       }
     },
     "Training Ground": {
-      "name": "Lapangan Latihan",
-      "area": "left_wing",
+      "name": "Latihan Tanding",
+      "area": "courtyard_training",
       "unlock_level": 2,
       "specialists": {
         "char_04": "Latihan tanding untuk anggota yang levelnya tertinggal."
       },
       "position": [
-        -16.8,
         0,
-        3.1
+        0,
+        -0.6
       ],
       "facing": "down",
       "dialogues": {
@@ -388,12 +376,12 @@
       "area": "left_wing",
       "unlock_level": 2,
       "specialists": {
-        "char_05": "Merawat pengungsi dan menjual obat buatan sendiri."
+        "char_05": "Merawat pengungsi dan yang terluka."
       },
       "position": [
-        -22,
+        -12.4,
         0,
-        3.1
+        -2.9
       ],
       "facing": "down",
       "dialogues": {
@@ -410,25 +398,21 @@
       "area": "second_floor",
       "unlock_level": 2,
       "specialists": {
-        "char_02": "Memasang dan melepas Rune."
+        "char_02": "Memberi saran memasang Rune."
       },
       "position": [
         -10.4,
         0,
-        -2.1
+        -2.9
       ],
       "facing": "down",
       "dialogues": {
         "char_02": [
           {
             "condition": {},
-            "text": "Mau lihat Rune? Aku sudah hafal semua letaknya. Hampir semua."
+            "text": "Yang jual Rune pindah ke halaman. Di sini tempatku belajar biar nggak salah pasang. Kemarin cuma salah dua kali."
           }
         ]
-      },
-      "shop": {
-        "town_id": "aethel_crown",
-        "facility_id": "rune_shop"
       }
     },
     "Rune Sanctuary": {
@@ -441,7 +425,7 @@
       "position": [
         -5.2,
         0,
-        -2.1
+        -2.9
       ],
       "facing": "down",
       "dialogues": {
@@ -463,7 +447,7 @@
       "position": [
         0,
         0,
-        -2.1
+        -2.9
       ],
       "facing": "down",
       "dialogues": {
@@ -485,7 +469,7 @@
       "position": [
         5.2,
         0,
-        -2.1
+        -2.9
       ],
       "facing": "down",
       "dialogues": {
@@ -507,7 +491,7 @@
       "position": [
         10.4,
         0,
-        -2.1
+        -2.9
       ],
       "facing": "down",
       "dialogues": {
@@ -529,7 +513,7 @@
       "position": [
         -10.4,
         0,
-        3.1
+        3.4
       ],
       "facing": "down",
       "dialogues": {
@@ -542,16 +526,16 @@
       }
     },
     "Archery Field": {
-      "name": "Lapangan Panah",
-      "area": "second_floor",
+      "name": "Latihan Panah",
+      "area": "courtyard_training",
       "unlock_level": 2,
       "specialists": {
         "char_ch3_kaelen": "Melatih pemanah bayangan: tembakan cepat dan penyergapan."
       },
       "position": [
-        -5.2,
+        3.4,
         0,
-        3.1
+        0.6
       ],
       "facing": "down",
       "dialogues": {
@@ -573,7 +557,7 @@
       "position": [
         0,
         0,
-        3.1
+        3.4
       ],
       "facing": "down",
       "dialogues": {
@@ -586,23 +570,23 @@
       }
     },
     "Archery Range": {
-      "name": "Balkon Panahan",
-      "area": "second_floor",
+      "name": "Sasaran Jauh",
+      "area": "courtyard_training",
       "unlock_level": 2,
       "specialists": {
         "char_ch2_thalion": "Melatih pasukan pemanah."
       },
       "position": [
-        5.2,
+        5.4,
         0,
-        3.1
+        1.2
       ],
-      "facing": "down",
+      "facing": "left",
       "dialogues": {
         "char_ch2_thalion": [
           {
             "condition": {},
-            "text": "Anginnya dari danau, agak ke kiri. Muridku sudah berhenti kena ember."
+            "text": "Di dalam sini nggak ada angin, jadi muridku nggak punya alasan lagi. Embernya tetap kena."
           }
         ]
       }
@@ -617,7 +601,7 @@
       "position": [
         10.4,
         0,
-        3.1
+        3.4
       ],
       "facing": "down",
       "dialogues": {
@@ -630,26 +614,290 @@
       }
     },
     "Harbor": {
-      "name": "Dermaga Bawah Tanah",
-      "area": "basement",
-      "unlock_level": 3,
+      "name": "Dermaga Tua",
+      "area": "castle_dock",
+      "unlock_level": 1,
       "specialists": {
         "char_06": "Tempat Mistral bersandar dan jalur perjalanan lewat air."
       },
       "position": [
-        -3,
+        7.2,
         0,
-        -0.6
+        1.8
       ],
       "facing": "down",
       "dialogues": {
         "char_06": [
           {
+            "condition": {
+              "required_flag": "castle_level_3"
+            },
+            "text": "Mistral muat pas lewat gua bawah. Aku tetap jaga di sini, anginnya lebih enak."
+          },
+          {
             "condition": {},
-            "text": "Mistral muat pas lewat gua bawah. Kubilang juga apa, kapal kecil itu kapal pintar."
+            "text": "Mistral masih kutambat di hilir. Sambil nunggu, aku ngajarin Toby bikin simpul. Yang diikat malah jarinya."
           }
         ]
       }
+    },
+    "Rune Shop": {
+      "name": "Toko Rune",
+      "area": "courtyard_rune_shop",
+      "unlock_level": 2,
+      "specialists": {
+        "npc_ch3_hq_rune_seller": "Menjual Rune."
+      },
+      "shop": {
+        "town_id": "aethel_crown",
+        "facility_id": "rune_shop"
+      }
+    },
+    "Item Shop": {
+      "name": "Toko Barang",
+      "area": "courtyard_item_shop",
+      "unlock_level": 1,
+      "specialists": {
+        "npc_ch3_hq_item_seller": "Menjual obat dan bekal."
+      },
+      "shop": {
+        "town_id": "aethel_crown",
+        "facility_id": "item_shop"
+      }
+    },
+    "Equipment Shop": {
+      "name": "Toko Perlengkapan",
+      "area": "courtyard_armor_shop",
+      "unlock_level": 2,
+      "specialists": {
+        "npc_ch3_hq_gear_seller": "Menjual zirah, topi, dan sepatu."
+      },
+      "shop": {
+        "town_id": "aethel_crown",
+        "facility_id": "armor_shop"
+      }
+    }
+  },
+  "roaming": {
+    "spots": {
+      "main_hall_1": {
+        "area": "main_hall",
+        "position": [
+          -6.6,
+          0,
+          -1.6
+        ],
+        "facing": "down"
+      },
+      "main_hall_2": {
+        "area": "main_hall",
+        "position": [
+          -6.4,
+          0,
+          2.9
+        ],
+        "facing": "right"
+      },
+      "main_hall_3": {
+        "area": "main_hall",
+        "position": [
+          6.6,
+          0,
+          2.6
+        ],
+        "facing": "left"
+      },
+      "main_hall_4": {
+        "area": "main_hall",
+        "position": [
+          6.7,
+          0,
+          -2.2
+        ],
+        "facing": "down"
+      },
+      "courtyard_garden_1": {
+        "area": "courtyard_garden",
+        "position": [
+          -13.6,
+          0,
+          3.7
+        ],
+        "facing": "right"
+      },
+      "courtyard_garden_2": {
+        "area": "courtyard_garden",
+        "position": [
+          -9.9,
+          0,
+          5.4
+        ],
+        "facing": "down"
+      },
+      "courtyard_garden_3": {
+        "area": "courtyard_garden",
+        "position": [
+          -6,
+          0,
+          3.3
+        ],
+        "facing": "down"
+      },
+      "courtyard_garden_4": {
+        "area": "courtyard_garden",
+        "position": [
+          6.6,
+          0,
+          3.3
+        ],
+        "facing": "down"
+      },
+      "courtyard_garden_5": {
+        "area": "courtyard_garden",
+        "position": [
+          10.2,
+          0,
+          5.2
+        ],
+        "facing": "left"
+      },
+      "courtyard_garden_6": {
+        "area": "courtyard_garden",
+        "position": [
+          13.8,
+          0,
+          3.5
+        ],
+        "facing": "down"
+      },
+      "left_wing_1": {
+        "area": "left_wing",
+        "position": [
+          -15.8,
+          0,
+          0.2
+        ],
+        "facing": "down"
+      },
+      "left_wing_2": {
+        "area": "left_wing",
+        "position": [
+          -22.4,
+          0,
+          0.9
+        ],
+        "facing": "left"
+      },
+      "left_wing_3": {
+        "area": "left_wing",
+        "position": [
+          -29.2,
+          0,
+          0.2
+        ],
+        "facing": "right"
+      },
+      "second_floor_1": {
+        "area": "second_floor",
+        "position": [
+          -8,
+          0,
+          0.2
+        ],
+        "facing": "down"
+      },
+      "second_floor_2": {
+        "area": "second_floor",
+        "position": [
+          2.6,
+          0,
+          0.9
+        ],
+        "facing": "left"
+      },
+      "second_floor_3": {
+        "area": "second_floor",
+        "position": [
+          8.2,
+          0,
+          0.2
+        ],
+        "facing": "down"
+      },
+      "courtyard_garden_7": {
+        "area": "courtyard_garden",
+        "position": [
+          -17.6,
+          0,
+          4.6
+        ],
+        "facing": "right"
+      },
+      "courtyard_garden_8": {
+        "area": "courtyard_garden",
+        "position": [
+          14.2,
+          0,
+          -0.8
+        ],
+        "facing": "left"
+      }
+    },
+    "lines": {
+      "char_07": [
+        {
+          "condition": {
+            "required_flag": "castle_level_2"
+          },
+          "text": "Pak Stonehand bilang tangan petarung jangan dipakai memukul besi terus. Ya sudah, aku jalan-jalan. Baru lima menit, sudah kangen palu."
+        },
+        {
+          "condition": {},
+          "text": "Danau ini dingin banget, pas buat mendinginkan baja. Aku cuma bilang, kok."
+        }
+      ],
+      "char_08": [
+        {
+          "condition": {},
+          "text": "Aku berdiri di mana saja boleh, kan? Kebiasaan jaga. Kalau duduk malah gelisah."
+        }
+      ],
+      "char_02": [
+        {
+          "condition": {},
+          "text": "Kamarku belum jadi, jadi aku tidur di dekat jendela. Bintangnya kelihatan, lho."
+        }
+      ],
+      "char_05": [
+        {
+          "condition": {},
+          "text": "Ruang obatnya masih ditimbun batu. Yang sakit kurawat di sini dulu."
+        }
+      ],
+      "char_ch3_stonehand": [
+        {
+          "condition": {},
+          "text": "Bengkelku masih tinggal pondasi. Besok berdiri. Kalau orang-orang berhenti duduk di atasnya."
+        }
+      ],
+      "char_ch3_sera": [
+        {
+          "condition": {},
+          "text": "Alamat baru, tangga baru. Aku lagi menghafal jalannya biar surat nggak nyasar."
+        }
+      ],
+      "default": [
+        {
+          "condition": {
+            "required_flag": "castle_level_2"
+          },
+          "text": "Aku lagi nggak ada tugas. Enak juga, sekali-sekali jalan-jalan di rumah sendiri."
+        },
+        {
+          "condition": {},
+          "text": "Ruanganku belum selesai. Nggak apa-apa, di sini juga ramai."
+        }
+      ]
     }
   }
 }

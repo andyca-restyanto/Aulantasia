@@ -9,7 +9,9 @@ Rancangan cerita dan data Chapter 3. Dialog, karakter, boss, War Battle, dan mar
 - [5. Sub-story](#5-sub-story)
 - [6. Kastil Aethel-Crown](#6-kastil-aethel-crown)
 - [7. Pertarungan](#7-pertarungan)
-- [8. Yang belum dibuat](#8-yang-belum-dibuat)
+- [8. Katalog toko Chapter 3](#8-katalog-toko-chapter-3)
+- [9. Pemicu dan urutan kemunculan](#9-pemicu-dan-urutan-kemunculan)
+- [10. Yang belum dibuat](#10-yang-belum-dibuat)
 
 ## 1. Inti cerita
 
@@ -83,7 +85,7 @@ Central punya petanya sendiri. Frostgate ada di ujung kanannya dan menjadi satu-
 | Gildencross | Penjudi | Tuan Varro | Taruhan soal Corvus |
 | Gildencross | Tukang kebun hotel | Kakek Fulke | Bunga emas tamu kamar atas |
 
-**Bengkel tempa.** Satu di tiap kota, dengan aturan tempa yang sama seperti bengkel markas: Pak Harrold (Valenport), Tilda (Solis-Acre), Pak Bront (Ironhollow, guru Stonehand), Kestra (Caelum-Spire), dan Elowen (Gildencross).
+**Bengkel tempa.** Satu di tiap kota, dengan aturan tempa yang sama seperti bengkel markas (hanya Potch, tanpa bahan: 150, 300, 500, lalu 800 untuk Lv 2 sampai 5): Pak Harrold (Valenport), Tilda (Solis-Acre), Pak Bront (Ironhollow, guru Stonehand), Kestra (Caelum-Spire), dan Elowen (Gildencross).
 
 **Slot Guest.** Cassian mengisi slot Guest sejak bergabung sampai kastil didapat, lalu lagi selama penyerbuan Northwatch. Stonehand ikut sebagai Guest dari gerbang Aethel-Crown sampai kastil didapat. Daftarnya `guests` di `story_party.json`.
 
@@ -102,7 +104,9 @@ Tiap dialog menyalakan flag yang menjadi syarat dialog berikutnya. Baris bertand
 | 6 | `ch3_ev05_cassian_archive` | Valenport, gudang arsip | Maklumatnya ditulis tiga hari sebelum Vaelen diserang. **Cassian bergabung** | `ch3_cassian_joined` |
 | 6b | `ch3_ev05b_secret_shelf` | Gudang arsip | Pintu keluar dijaga; mencari rak huruf W lewat goresan lantai, lalu raknya bergeser | `ch3_archive_shelf_open` |
 | 6c | `ch3_ev05c_behind_shelf`, `ch3_ev05d_under_the_hall` | `ValenportPassage.tscn` | Harus keluar sebelum lonceng kedua. Dari bawah balai terdengar Corvus mengancam kursi ketujuh dan memberangkatkan enam gerobak | `ch3_passage_entered`, `ch3_passage_overheard` |
-| 6d | `ch3_ev05e_waterway` → `ch3_ev05f_waterway_clear`, `ch3_ev05g_sluice_gate`, `ch3_ev05h_out_of_valenport` | `ValenportWaterway.tscn` | Pertarungan di saluran air, lonceng kedua berbunyi, pintu air dibuka, keluar ke luar tembok | `ch3_waterway_cleared`, `ch3_waterway_open`, `ch3_valenport_escaped` |
+| 6d | `ch3_ev05e_waterway` → `ch3_ev05f_waterway_clear`, `ch3_ev05g_sluice_gate` | `ValenportWaterway.tscn` | Pertarungan di saluran air, lonceng kedua berbunyi, pintu air dibuka | `ch3_waterway_cleared`, `ch3_waterway_open` |
+| 6e | `ch3_extra_01a`-`01d` | Saluran air, lalu `ValenportLanternCanal.tscn` | Disisipkan di antara `ch3_ev05f` dan `ch3_ev05g`; lihat **Cerita tambahan** | `ch3_extra_01_done` |
+| 6f | `ch3_ev05g2_below_the_wall`, lalu `ch3_ev05h_out_of_valenport` | `ValenportCanal1.tscn` sampai `ValenportCanal9.tscn` | Menyusuri kanal di bawah kota, mengikuti lentera yang menyala, sampai keluar di luar tembok | `ch3_canal_entered`, `ch3_valenport_escaped` |
 | 7 | `ch3_ev06_smoke_over_central` | Peta Central, luar Valenport | Tiga kota diserang bersamaan | `ch3_central_attacked` |
 | 8 | `ch3_ev07_solis_acre_raid` → `ch3_ev07b_solis_saved` | Solis-Acre, lumbung | Menyelamatkan lumbung. **Dorian bergabung** | `ch3_solis_saved` |
 | 9 | `ch3_ev08_ironhollow_furnace` → `ch3_ev08b_ironhollow_silent` | Ironhollow, halaman tungku | Satu-satunya krisis Ironhollow: laras Soul Cannon dibuat di Central, dan klem Tungku Inti disabot memakai cap baja palsu. Setelah Mandor kalah pemain memilih cara mendinginkannya, lalu cap palsu bernomor 14 (`false_steel_stamp`) mengarah ke lemari besi Gildencross. **Bramwell bergabung** | `ch3_ironhollow_saved` |
@@ -110,15 +114,52 @@ Tiap dialog menyalakan flag yang menjadi syarat dialog berikutnya. Baris bertand
 | 11 | `ch3_ev10_gildencross_vault` | Gildencross, lemari besi 14 | Buku hitam Corvus | `ch3_vault_opened` |
 | 12 | `ch3_ev10b_council_exposed` → `ch3_ev11_need_a_home` | Gildencross, balai lelang | Buku dibacakan di depan umum, Corvus kabur, lalu Cassian mengusulkan Aethel-Crown | `ch3_council_exposed`, `ch3_crown_expedition` |
 | 13 | `ch3_ev12_aethel_crown_gate` | Aethel-Crown, gerbang | Gerbang mengenali segel Raiden. **Stonehand bergabung** | `ch3_stonehand_joined` |
+| 13b | `ch3_extra_02a`-`02e` | Galeri Mahkota, lalu `AethelCrownTower.tscn` | Membuka jeruji menuju dungeon | `ch3_extra_02_done` |
+| 13c | `field_ch3_crown_bolt` | `AethelCrownDungeon1.tscn` sampai `AethelCrownDungeon7.tscn` | Tujuh layar dari menara ke singgasana; palang di layar 7 membuka jalan pintas galeri | `ch3_crown_seal_open` |
 | 14 | `ch3_ev13_crown_sentinel` → `ch3_ev13b_castle_claimed` | Aethel-Crown, aula utama (ujung dungeon) | Ujian Penjaga Mahkota; benteng menjadi markas | `castle_hq_obtained` |
-| 15 | `ch3_ev14_first_night` | Aula utama | Orang berdatangan, Tetua Desa tiba. **Sera bergabung** | `ch3_hq_first_night` |
+| 15 | `ch3_ev14_first_night` | Aula Utama, lantai dua | Orang berdatangan, Tetua Desa tiba. **Sera bergabung** | `ch3_hq_first_night` |
 | 16 | `ch3_ev15_war_council` | Meja peta | Rencana merebut Northwatch, dan peringatan untuk menyelesaikan urusan | `ch3_war_council_done` |
-| 17 | `ch3_ev15b_northwatch_march` | Berbicara dengan Cassian | Pilihan berangkat atau menunda | `ch3_northwatch_march` |
+| 16b | `ch3_extra_03a`-`03e` | Meja peta, lalu `ValenportCouncilChamber.tscn` | Syarat `ch3_ev15b_northwatch_march` | `ch3_extra_03_done` |
+| 17 | `ch3_ev15b_northwatch_march` | Ruang Cassian atau meja peta | Pilihan berangkat atau menunda | `ch3_northwatch_march` |
 | 18 | `ch3_ev16_northwatch_assault` → War Battle → `ch3_ev16b_gate_warden` → boss → `ch3_ev17_gate_opens` | Northwatch | Gerbang terbuka ke Utara, Bu Sari kembali, Corvus ditangkap | `ch3_northwatch_opened` |
-| 19 | `ch3_ev18_eastern_call` | Aula utama | Ren datang dari Timur: pengungsi masih hidup, Soul Cannon besar sudah dicoba | `ch3_eastern_call_heard` |
+| 19 | `ch3_ev18_eastern_call` | Aula Utama, lantai dua | Ren datang dari Timur: pengungsi masih hidup, Soul Cannon besar sudah dicoba | `ch3_eastern_call_heard` |
 | 20 | `ch3_ev19_preparations` | Meja peta, malam | Persiapan membantu Timur | `ch3_completed`, lalu layar akhir chapter |
 
 **Pelarian Valenport.** `ch3_valenport_lockdown` menyala saat Cassian bergabung dan mati saat rombongan keluar; selama itu pintu arsip tertutup penjaga. Simpanan lama yang Cassian-nya sudah bergabung tidak pernah mendapat flag ini, jadi tidak terjebak. Setelah lolos, lorong dan saluran airnya bisa dilewati bolak-balik. Nota dan lilin di lorong hanya memberi petunjuk; nasib pengungsinya baru dijelaskan di `ch3_ev09b`.
+
+### Cerita tambahan
+
+Ketiganya wajib dilewati dan masing-masing ditutup satu mini-boss. Semua ID-nya berawalan `ch3_extra_0{n}`. Tidak ada tokoh rekrutan baru: Pak Linus dan Utusan Severin hanya NPC.
+
+**1. Sinyal Lentera Kanal Valenport** (percabangan saluran air, selama pelarian)
+
+| Dialog | Isi | Selesai |
+|---|---|---|
+| `01a_wheel_stuck` | Roda pintu air macet karena rantainya ditahan orang dari sisi lain; pintu kecil di kanan jeruji terbuka | `_started` |
+| `01b_canal_keeper` | Pak Linus, penjaga lentera, menyembunyikan tujuh orang yang namanya sudah masuk daftar gerobak. HP dan MP dipulihkan, karena pelarian ini tidak punya titik simpan | `_lamps_open` |
+| `01c_lamp_*` | Teka-teki tiga lentera: tengah, kanan, lalu yang dekat pintu masuk. Salah urutan memadamkan semuanya | `_lamp_1` sampai `_lamp_3` |
+| `01d_chain_open` | Setelah Induk Lamprey kalah, rantainya dilepas | `_done` |
+
+**2. Pesan Terakhir Sang Arsitek** (lorong menara Aethel-Crown)
+
+| Dialog | Isi | Selesai |
+|---|---|---|
+| `02a_sealed_throne` | Pintu singgasana: "Yang belum membaca, belum boleh duduk." | `_started` (tidak wajib; pemain boleh langsung ke menara) |
+| `02b_first_stone`, `02c_second_stone` | Merrin, arsiteknya, menutup benteng sendiri karena raja minta jendelanya dijadikan tempat meriam. Stonehand mengenali rasanya | `_read_1`, `_read_2` |
+| `02d_locksmith` | Zirah Juru Kunci masih menjalankan perintah tiga ratus tahun lalu | `_locksmith_beaten` |
+| `02e_last_message` | "Kalau kalian banyak, pakailah semuanya." Pintu singgasana terbuka. Ini menyiapkan pertanyaan Penjaga Mahkota di `ch3_ev13` | `_done`, Key Item `architect_plumb` |
+
+**3. Jamuan Sunyi di Ruang Dewan** (setelah rapat perang, sebelum berangkat ke Northwatch)
+
+| Dialog | Isi | Selesai |
+|---|---|---|
+| `03a_invitation` | Undangan Konsil yang isinya cuma jam. Cassian ikut sebagai Guest (fase `ch3_silent_banquet` di `story_party.json`) | `_invited` |
+| `03b_silent_table` | Sebelas bangsawan diam; Utusan Severin dari Zepharion memegang aturan meja | `_seen` |
+| `03c_soup`, `03c_chair`, `03c_bottle` | Tiga petunjuk berurutan: arah sendok, serbet di kursi ketujuh, lalu botol racun yang sama dengan "obat" Raja Zepharion | `_clue_1` sampai `_clue_3` |
+| `03d_break_silence` | Bramwell menjatuhkan botolnya, dua penjaga masuk, lalu pertarungan | `_envoy_beaten` |
+| `03e_voices` | Para bangsawan menyebut namanya satu per satu dan mencabut maklumat buron | `_done`, Key Item `council_revocation` |
+
+Simpanan lama aman: yang sudah lolos dari Valenport, sudah merebut kastil, atau sudah berangkat ke Northwatch tidak mengulang cerita yang terlewat.
 
 ## 4. Rekrutan
 
@@ -127,7 +168,7 @@ Tiga belas rekrutan: empat dari Chapter 2 dan sembilan baru. Yang bukan petarung
 | Karakter | Gema | Jenis | Cara bergabung | Ruangan | Keahlian di markas |
 |---|---|---|---|---|---|
 | Lord Cassian Vance | Langit 8 | Spesialis | Event utama, Valenport | Strategy Room | Komandan Dewan Perang: mengatur War Battle |
-| Garrick Stonehand | Bumi 43 | Spesialis | Event utama, Aethel-Crown | Foundry (Bengkel Tempa Utama) | Empu senjata: batas level senjata, dan memimpin perluasan kastil |
+| Garrick Stonehand | Bumi 43 | Spesialis | Event utama, Aethel-Crown | Foundry (Bengkel Tempa, di halaman) | Empu senjata: menempa senjata, dan memimpin perluasan kastil |
 | Sera | Bumi 44 | Spesialis | Auto-join, malam pertama | Courier Post (Pos Kurir) | Wanita muda 23 tahun, kurir dan kurator peta: kabar sub-story, letak calon Gema |
 | Toby | Bumi 45 | Spesialis | Side-quest Gildencross | Boatworks (Bengkel Dermaga dan Rekayasa) | Pengrajin perahu dan mekanik jembatan: jalan pintas dan jalur air |
 | Lady Evelyn | Langit 10 | Spesialis, **bisa terlewat** | Side-quest Gildencross dan Valenport | Treasury (Ruang Perbendaharaan) | Bangsawan pembelot dari Gildencross: kas kastil dan jalur dagang |
@@ -185,34 +226,144 @@ Lima cerita berantai tentang Harlan, kurir yang ikut gerobak pengungsi lalu meng
 
 Benda-benda itu diletakkan sebagai `Inspectable.tscn` dengan `dialogue_id` dialog penemuannya.
 
+### Jalur kanal Valenport dan dungeon Aethel-Crown
+
+**Kanal (9 area).** Jalan utama ditandai lentera menyala; pintu buntu redup.
+
+| Area | Nama | Terhubung ke | Catatan |
+|---|---|---|---|
+| 1 | Percabangan Hulu | Saluran air, 2, 3 | `ch3_ev05g2_below_the_wall` |
+| 2 | Gudang Garam Tua | 1 | Buntu, peti |
+| 3 | Kanal Bertiang | 1, 4, 6 | - |
+| 4 | Lorong Jeruji Karat | 3, 5 | Menuju jalan buntu |
+| 5 | Kamar Penjaga Lama | 4 | Buntu, peti |
+| 6 | Ruang Roda Air | 3, 7 | Satu kali istirahat gratis (`ch3_canal_rested`) |
+| 7 | Kanal Bawah Pasar | 6, 8, 9 | - |
+| 8 | Kolam Endapan | 7 | Buntu, peti |
+| 9 | Muara Kanal | 7, Central | `ch3_ev05h_out_of_valenport` |
+
+**Dungeon (7 layar).** Menara, Tangga Merrin, Lantai Lonceng, Perpustakaan Mahkota, Jembatan Dalam, Barak Zirah, Taman Kaca, Serambi Singgasana, lalu singgasana. Peti ada di layar 2, 3, dan 5. Dungeon hanya bisa dimasuki sebelum `castle_hq_obtained`.
+
 ## 6. Kastil Aethel-Crown
 
 Datanya di `castle.json`. Yang dihitung adalah `GameState.recruited_echoes` (termasuk Raiden, tanpa Guest).
 
 | Level | Rekrutan aktif | Yang terbuka | Adegan |
 |---|---|---|---|
-| 1 | 1-10 | Aula utama, satu tempat istirahat, meja peta taktis | `ch3_ev13b_castle_claimed` |
-| 2 | 11-25 | Lantai dua, sayap kiri | `hq_castle_level_2` |
+| 1 | 1-10 | Aula Utama di lantai dua dengan meja peta taktis, penginapan dan toko barang di halaman, dermaga | `ch3_ev13b_castle_claimed` |
+| 2 | 11-25 | Ruangan lantai dua, ruang Cassian, sayap kiri, toko Rune, toko perlengkapan, bengkel, dan gedung pelatihan di halaman | `hq_castle_level_2` |
 | 3 | 26-50 | Lantai tiga, ruang bawah tanah, sayap kanan | `hq_castle_level_3` |
 | 4 | 51-80 | Lantai empat, area tambahan di lantai 1-3 | `hq_castle_level_4` |
 | 5 | 81-108 | Area tambahan di lantai 1-4 | `hq_castle_level_5` |
 
-Saat kastil direbut pemain sudah punya 14 sampai 21 Gema, jadi syarat Level 2 sudah terpenuhi. Supaya Level 1 tetap terasa, kastil **selalu mulai di Level 1** dan naik paling banyak satu level tiap pemain bermalam (`CastleProgress.gd`). Level 2 karena itu terbuka setelah malam pertama. Chapter 3 berakhir dengan 15 sampai 22 Gema, masih di Level 2, jadi semua ruangan rekrutan Chapter 3 ada di Level 1 dan 2. Karena itu bengkel Toby ada di sayap kiri; dermaga bawah tanah (`Harbor`) baru terbuka di Level 3.
+Saat kastil direbut pemain sudah punya 14 sampai 21 Gema, jadi syarat Level 2 sudah terpenuhi. Supaya Level 1 tetap terasa, kastil **selalu mulai di Level 1** dan naik paling banyak satu level tiap pemain bermalam (`CastleProgress.gd`). Level 2 karena itu terbuka setelah malam pertama. Chapter 3 berakhir dengan 15 sampai 22 Gema, masih di Level 2, jadi semua ruangan rekrutan Chapter 3 ada di Level 1 dan 2. Toby dan Vesper ada di dermaga luar sejak Level 1; dermaga bawah tanah baru terbuka di Level 3 dan tidak punya penghuni.
+
+**Aula.** Aula Utama adalah scene sendiri, `CastleGreatHall.tscn`, di ujung tangga Lantai 1. Semua adegan markas (`ch3_ev14`, `ch3_ev15`, `ch3_ev18`, `ch3_ev19`, dan kenaikan level) diputar di sana. Aula di Lantai 1 kosong dan tidak dipakai untuk apa pun.
+
+### Ruangan dan roster
+
+Aturannya di `CastleRules.gd`, datanya di `castle.json`.
+
+**Istilah.** "Petarung" adalah rekrutan yang bisa masuk party (`GameState.is_combatant()`). "Spesialis markas" adalah rekrutan dengan `"combatant": false`. "Petugas" adalah NPC biasa tanpa nomor Gema.
+
+**Aturan roster**
+
+1. Petarung tidak boleh menjadi penjual, penjaga penginapan, atau pandai besi. Posisi itu hanya untuk spesialis markas atau petugas, supaya toko tidak pernah tutup karena penjaganya sedang di party.
+2. Yang terlihat di markas hanya rekrutan yang tidak ikut rombongan. Party aktif, anggota cadangan, dan Guest tidak terlihat. Yang menunggu di bar dan spesialis markas terlihat.
+3. Tokoh kunci di slot Guest (mis. Cassian selama jamuan dan penyerangan Northwatch) juga tidak terlihat, lalu kembali ke posnya setelah fasenya selesai.
+4. Satu karakter hanya tampil di satu tempat. Bila cerita menaruhnya di peta lain (`away`) atau ia sedang menjadi pemeran dialog, posnya kosong.
+5. Petarung dengan ruang khusus berdiri di ruangannya. Yang tidak punya ruang khusus muncul acak di koridor atau taman.
+
+**Ruangan interior**
+
+| Ruangan | Letak, level | Penghuni | Kegunaan |
+|---|---|---|---|
+| Aula Utama dan meja peta | Lantai dua, 1 | Tetua Desa, Bu Sari, Ren | Rapat dan adegan cerita |
+| Ruang Kerja Cassian | Lantai dua, 2 | Cassian | Undangan Konsil, berangkat ke Northwatch, dan bertanya soal rencana |
+| Gedung pelatihan, Latihan Ramuan | Halaman, 2 | Bramwell | Latihan memakai ramuan; tidak menjual |
+| Kantor Dagang | Sayap kiri, 2 | Talia | Menaksir barang dan mengatur pasokan; tidak menjual |
+| Gudang dan Dapur | Sayap kiri, 2 | Dorian | Bekal pasukan; tidak menjual |
+| Kandang Kuda | Sayap kiri, 2 | Garrick dari Vaelen | Kuda dan pasukan berkuda |
+| Bengkel Perahu | Dermaga, 1 | Toby | Perahu dan jembatan |
+| Gedung pelatihan, Latihan Tanding | Halaman, 2 | Kael | Latihan tanding |
+| Balai Pengobatan | Sayap kiri, 2 | Mira | Merawat yang terluka; tidak menjual obat |
+| Ruang Rune | Lantai dua, 2 | Yumi | Saran memakai Rune; tidak menjual |
+| Sanctuary Rune | Lantai dua, 2 | Vespera | Penelitian Rune |
+| Kamar Peta | Lantai dua, 2 | Lyra | Peta wilayah |
+| Ruang Perbendaharaan | Lantai dua, 2 | Evelyn | Kas kastil |
+| Kapel Pemulihan | Lantai dua, 2 | Helena | Doa pemulihan |
+| Pos Kurir | Lantai dua, 2 | Sera | Kabar dan surat |
+| Gedung pelatihan, Latihan Panah | Halaman, 2 | Kaelen, Thalion | Melatih pemanah |
+| Pos Pengintai | Lantai dua, 2 | Soren | Pengintaian |
+| Balkon Kabut | Lantai dua, 2 | Elara | Kabut pelindung |
+| Dermaga Tua | Dermaga, 1 | Vesper | Perjalanan lewat air |
+
+Bramwell selalu ikut party sebagai tokoh kunci dari `castle_hq_obtained` sampai `ch3_completed` (`story_party.json`), jadi ia baru terlihat di gedung pelatihan setelah itu, bila dititipkan ke bar.
+
+**Tanpa ruang khusus:** Darian dan Garrick pengawal Brindle (`char_08`), karena bengkel tertutup untuk petarung, serta rekrutan baru yang `castle_facility`-nya kosong dan rekrutan yang ruangannya belum terbuka (mis. Kael sebelum Level 2).
+
+**Penempatan acak**
+
+| Tempat | Titik | Terbuka |
+|---|---|---|
+| Aula Utama (lantai dua) | 4 | Level 1 |
+| Taman halaman | 8 | Level 1 |
+| Koridor sayap kiri | 3 | Level 2 |
+| Koridor lantai dua | 3 | Level 2 |
+
+- Diundi sekali tiap pemain bermalam dan disimpan di save, jadi tidak berubah saat keluar masuk ruangan.
+- Satu titik untuk satu orang. Spesialis didahulukan; bila titiknya habis, petarung sisanya tidak ditampilkan tetapi tetap ada di bar.
+- Lantai tiga ke atas belum punya titik karena baru terbuka setelah Chapter 3.
+- Titik berjarak minimal 1,5 unit dari pintu, tangga, dan NPC lain, dan tidak berada di jalur adegan cerita.
+
+**Bangunan halaman**
+
+Halamannya di depan gerbang kastil (`AethelCrownGate.tscn`). Penginapan dan toko barang berdiri sejak Level 1, sisanya sejak Level 2; sebelum itu yang tampak pondasinya.
+
+| Bangunan | Penjaga | Jenis | Isi |
+|---|---|---|---|
+| Toko Rune | Ovelle (`npc_ch3_hq_rune_seller`) | Petugas baru | `rune_shop` `aethel_crown` |
+| Toko Item | Pak Wessel (`npc_ch3_hq_item_seller`) | Petugas baru | `item_shop` `aethel_crown` |
+| Toko Equipment | Marta (`npc_ch3_hq_gear_seller`) | Petugas baru | `armor_shop` `aethel_crown` |
+| Penginapan dan bar | Penjaga Bar (`npc_hq_bartender`) | Petugas lama | Tidur gratis, simpan, ganti anggota party |
+| Gedung pelatihan | - | - | Bramwell, Kael, Kaelen, Thalion |
+| Bengkel tempa | Stonehand | Spesialis markas | Tempa senjata, biaya Potch saja |
+
+Bengkel Darian di Brindle (Chapter 1) tidak berubah.
 
 ## 7. Pertarungan
 
-Diuji dengan simulasi: party enam orang setingkat boss, perlengkapan toko Chapter 1, 12 kali tiap mode.
+**HP dan DEF bos.** HP dan DEF tidak ikut naik menurut level pemain; angkanya tetap dan disusun bertingkat menurut urutan cerita. DEF naik 2 tiap tingkat, sedangkan HP memperhitungkan teman yang mendampinginya.
 
-| Encounter | Lawan | Pemain aktif | Auto Battle |
-|---|---|---|---|
-| `battle_ch3_frostgate_pursuers` | Regu pemburu, Lv 14 | 12/12 | 12/12 |
-| `battle_ch3_solis_granary` | Pembakar lumbung, Lv 15 | 12/12 | 12/12 |
-| `battle_ch3_kaelen_duel` | Kaelen (busur), Lv 16 | 12/12, 7 ronde | 12/12 |
-| `battle_ch3_ironhollow_overseer` | Mandor Tungku, Lv 16 | 12/12, 7 ronde | 5/12 |
-| `battle_ch3_spire_malakor` | Malakor, Lv 17 | 12/12, 9 ronde | 4/12 |
-| `battle_ch3_gildencross_guards` | Penjaga bayaran Corvus, Lv 17 | 12/12 | 12/12 |
-| `battle_ch3_crown_sentinel` | Penjaga Mahkota, Lv 18 | 12/12, 8 ronde | 12/12 |
-| `battle_ch3_northwatch_warden` | Panglima Gerbang, Lv 19 | 12/12, 10 ronde | 0/12 |
+| Tingkat | Bos | ID | Lv | HP | DEF | Pendamping | Senjata party yang diandaikan |
+|---|---|---|---|---|---|---|---|
+| 1 | Induk Lamprey (mini) | `boss_ch3_lantern_brood` | 15 | 1900 | 28 | Satu Sluice Lamprey | Lv 3 |
+| 2 | Kaelen (duel, mini) | `enemy_ch3_kaelen_duel` | 16 | 2300 | 32 | - | Lv 4 |
+| 3 | Zirah Juru Kunci (mini) | `boss_ch3_crown_locksmith` | 17 | 2600 | 34 | - | Lv 5 |
+| 4 | Mandor Tungku | `boss_ch3_furnace_overseer` | 16 | 2600 | 36 | Dua penjaga berat | Lv 4 |
+| 4 | Utusan Severin (mini) | `boss_ch3_silent_envoy` | 18 | 2700 | 36 | Dua prajurit garda depan | Lv 5 |
+| 5 | Malakor | `boss_ch3_malakor` | 17 | 2800 | 38 | Prajurit dan pemanah | Lv 5 |
+| 6 | Penjaga Mahkota | `boss_ch3_crown_sentinel` | 18 | 3200 | 40 | - | Lv 5 |
+| 7 | Panglima Gerbang Northwatch | `boss_ch3_northwatch_warden` | 19 | 3400 | 42 | Dua prajurit garda depan | Lv 5 |
+
+Mini-boss sengaja lebih ringan daripada bos utama di level yang sama. Tempa senjata memberi +4 ATK tiap level; DEF 2 poin hanya memotong sekitar 1,7 damage, jadi menempa selalu terasa. Menempa enam senjata sampai Lv 5 butuh 10.500 Potch.
+
+Diuji dengan simulasi: party enam orang setingkat bos, senjata menurut tabel di atas, perlengkapan toko Chapter 1, tiga Mega Medicine, delapan kali tiap mode. "Pemain aktif" memakai sihir serangan dan menyembuhkan di bawah separuh HP.
+
+| Encounter | Pemain aktif | Auto Battle |
+|---|---|---|
+| `battle_ch3_lantern_brood` | 8/8, 4-5 ronde | 8/8, 21-23 ronde |
+| `battle_ch3_kaelen_duel` | 8/8, 5-6 ronde | 8/8, 22-25 ronde |
+| `battle_ch3_ironhollow_overseer` | 8/8, 7 ronde | 1/8 |
+| `battle_ch3_spire_malakor` | 8/8, 8-9 ronde | 4/8 |
+| `battle_ch3_crown_locksmith` | 8/8, 6 ronde | 8/8, 21-22 ronde |
+| `battle_ch3_crown_sentinel` | 8/8, 8 ronde | 8/8, 32-33 ronde |
+| `battle_ch3_silent_banquet` | 8/8, 6-8 ronde | 4/8 |
+| `battle_ch3_northwatch_warden` | 8/8, 9-11 ronde | 1/8 |
+
+Dengan senjata dua level lebih rendah dari tabel, pemain aktif tetap menang 5 dari 5 di setiap bos (Induk Lamprey diuji dengan HP 1700). Setelah mengubah angka ini, ulangi simulasinya; HP dan `spell_power_factor` diubah bersama.
+
+Pertarungan cerita tanpa bos tidak berubah: `battle_ch3_frostgate_pursuers` (Lv 14), `battle_ch3_solis_granary` (15), dan `battle_ch3_gildencross_guards` (17) menang 12/12 di kedua mode pada pengujian sebelumnya.
 
 Lima pertarungan cerita sampingan (`battle_ch3_courier_thugs` Lv 15, `_horse_reclaim` 15, `_rune_echo` 16, `_debt_collectors` 16, `_dock_wraiths` 18) diuji dengan Auto Battle, lima anggota Lv 14-17 dan senjata Lv 3: 8/8 di semuanya, 7-12 ronde.
 
@@ -290,6 +441,7 @@ Rak Perlengkapan Dorian dan toko Talia tutup selama pemiliknya ikut party aktif,
 | `ch3_ev04_council_hearing` | Tengah balai | Corvus, dua belas bangsawan | Cassian (pintu kanan), lalu ia keluar lewat pintu yang sama | `ch3_valenport_rejected` |
 | `ch3_ev05_cassian_archive` | Depan meja arsip | Cassian | - | `ch3_cassian_joined` |
 | `ch3_ev05c_behind_shelf` | Beberapa langkah dari rak | - | - | `ch3_passage_entered` |
+| `ch3_extra_01b_canal_keeper` | Tengah kanal | Pak Linus, di ujung kanal | - | `ch3_extra_01_lamps_open` |
 | `ch3_ev06_smoke_over_central` | Menjauh dari Valenport ke arah mana pun | - | - | `ch3_central_attacked` |
 | `ch3_ev07_solis_acre_raid` | Masuk dari gerbang utara, Raiden berlari ke lumbung | Dorian, Sera, perwira, tentara | - | `ch3_solis_battle_won` |
 | `ch3_sub_kaelen_ambush` | Sekeliling gerbang utara Solis-Acre, dari arah mana pun | - | Kaelen (gerbang utara), sebelum dialognya mulai | `ch3_sub_kaelen_beaten` |
@@ -298,11 +450,14 @@ Rak Perlengkapan Dorian dan toko Talia tutup selama pemiliknya ikut party aktif,
 | `ch3_ev09_caelum_spire_siege` | Jalan kaki menara | Elara, di dalam kabutnya | Malakor (jalan timur) | `ch3_spire_boss_won` |
 | `ch3_ev09b_caelum_spire_saved` | Setelah menang | Elara | Vespera (pintu menara), lalu ia tinggal sebagai NPC | `ch3_spire_saved` |
 | `ch3_ev10_gildencross_vault` | Depan lemari 14 | Pegawai Bank | - | `ch3_vault_opened` |
-| `ch3_ev10b_council_exposed` | Tengah balai lelang | Enam penawar, Corvus di dekat panggung | - | `ch3_auction_won` |
+| `ch3_ev10b_council_exposed` | Tengah balai lelang; Raiden melangkah ke tengah karpet | Enam penawar, Corvus di dekat panggung | Cassian maju dari rombongan ke ujung karpet sebelum membaca, lalu enam penjaga (pintu selatan) mengepung setelah dipanggil Corvus | `ch3_auction_won` |
 | `ch3_ev12_aethel_crown_gate` | Jalan depan gerbang | Stonehand | - | `ch3_stonehand_joined` |
+| `ch3_extra_02d_locksmith` | Ujung lorong menara, setelah dua batu dibaca | Zirah Juru Kunci, terlihat sejak masuk | - | `ch3_extra_02_locksmith_beaten` |
 | `ch3_ev13_crown_sentinel`, `ch3_ev13b` | Depan singgasana | Penjaga Mahkota | - | `ch3_crown_sentinel_won`, `castle_hq_obtained` |
 | `ch3_ev14_first_night` | Langsung | Cassian | Tetua Desa, lalu Sera (pintu aula). Tetua tinggal, Sera keluar lagi | `ch3_hq_first_night` |
 | `ch3_ev15_war_council` | Depan meja peta | Cassian | - | `ch3_war_council_done` |
+| `ch3_extra_03b_silent_table` | Tengah ruang dewan | Severin, sebelas bangsawan | - | `ch3_extra_03_seen` |
+| `ch3_extra_03d_break_silence` | Berbicara dengan Severin setelah tiga petunjuk | Severin, sebelas bangsawan | Dua penjaga (pintu selatan) | `ch3_extra_03_envoy_beaten` |
 | `ch3_ev16_northwatch_assault` | Jalan masuk halaman | Corvus di ujung halaman | Halden (belakang rombongan) | `ch3_northwatch_war_won` |
 | `ch3_ev16b_gate_warden` | Setelah War Battle, di tengah halaman | Panglima Gerbang, Corvus di dekat tuas | - | `ch3_northwatch_boss_won` |
 | `ch3_ev17_gate_opens` | Setelah menang | Corvus | Bu Sari (gerbang utara) | `ch3_northwatch_opened` |
@@ -318,3 +473,5 @@ Rak Perlengkapan Dorian dan toko Talia tutup selama pemiliknya ikut party aktif,
 4. Rekrutan untuk Level 3 ke atas. Chapter 3 berakhir dengan paling banyak 22 Gema, jadi lantai tiga, lantai empat, ruang bawah tanah, dan sayap kanan baru dipakai mulai chapter berikutnya.
 5. Desa Perbatasan Utara yang sebenarnya. Di World Map lama, `north_border` langsung masuk ke Gerbang Northwatch.
 6. Chapter 4, beserta `continue` milik Chapter 3 di `chapters.json`.
+7. Gambar khusus ketiga petugas toko markas, yang sekarang meminjam sheet penjual kota lain.
+8. Gambar khusus cerita tambahan. Pak Linus, Severin, Induk Lamprey, dan Zirah Juru Kunci sekarang meminjam sheet yang sudah ada, dan Pak Linus serta Severin belum punya potret.

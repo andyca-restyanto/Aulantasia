@@ -47,7 +47,7 @@ var _is_in_dialogue: bool = false
 @onready var _reserve_label: Label = %ReserveLabel
 @onready var _reserve_list: VBoxContainer = %ReserveList
 @onready var _reserve_empty_label: Label = %ReserveEmptyLabel
-@onready var _waiting_label: Label = %WaitingLabel
+@onready var _duty_label: Label = %DutyLabel
 @onready var _send_to_reserve_button: Button = %SendToReserveButton
 @onready var _hint_label: Label = %HintLabel
 @onready var _detail_name_label: Label = %DetailNameLabel
@@ -175,15 +175,10 @@ func _refresh() -> void:
 		_reserve_cards[index].show_character(reserve[index])
 	_reserve_label.text = _get_text("reserve").format({"count": reserve.size()})
 	_reserve_empty_label.visible = reserve.is_empty()
-	var lines: PackedStringArray = []
-	var away: Dictionary[String, Array] = {
-		"waiting_at_bar": GameState.waiting_party, "on_hq_duty": GameState.hq_specialists}
-	for key: String in away:
-		if not away[key].is_empty():
-			lines.append(_get_text(key).format({"names": ", ".join(
-				PackedStringArray(away[key].map(_get_member_name)))}))
-	_waiting_label.visible = not lines.is_empty()
-	_waiting_label.text = "\n".join(lines)
+	var specialists: Array[String] = GameState.hq_specialists
+	_duty_label.visible = not specialists.is_empty()
+	_duty_label.text = _get_text("on_hq_duty").format({"names": ", ".join(
+		PackedStringArray(specialists.map(_get_member_name)))})
 
 
 func _select(card: PartyMemberCard) -> void:

@@ -17,7 +17,6 @@
 [ext_resource type="Material" path="res://assets/textures/mat_patch_dirt.tres" id="mat_patch_dirt"]
 [ext_resource type="Material" path="res://assets/textures/mat_tuft_dark.tres" id="mat_tuft_dark"]
 [ext_resource type="Material" path="res://assets/textures/mat_black_hull.tres" id="mat_black_hull"]
-[ext_resource type="Material" path="res://assets/textures/mat_window_glow.tres" id="mat_window_glow"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Pine.tscn" id="pine"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Bush.tscn" id="bush"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Rock.tscn" id="rock"]
@@ -33,6 +32,8 @@
 [ext_resource type="PackedScene" path="res://scenes/world/props/FogWall.tscn" id="fogwall"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/FortTower.tscn" id="forttower"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/LogPile.tscn" id="logpile"]
+[ext_resource type="Script" path="res://scripts/world/CastleRoomSign.gd" id="castleroomsign"]
+[ext_resource type="Script" path="res://scripts/world/CastleResidentSpawner.gd" id="castleresidentspawner"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1"]
 size = Vector3(140, 1, 110)
@@ -128,6 +129,24 @@ buffer = PackedFloat32Array(0.864, 0, 0.225, 0.714, 0, 0.893, 0, 0, -0.225, 0, 0
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_25"]
 size = Vector3(1, 2, 4)
+
+[sub_resource type="BoxMesh" id="hq_WorkPostL"]
+material = ExtResource("mat_wood")
+size = Vector3(0.12, 1.6, 0.12)
+
+[sub_resource type="BoxMesh" id="hq_WorkPostR"]
+material = ExtResource("mat_wood")
+size = Vector3(0.12, 1.6, 0.12)
+
+[sub_resource type="BoxMesh" id="hq_WorkSignBoard"]
+material = ExtResource("mat_wood")
+size = Vector3(2.5, 0.46, 0.08)
+
+[sub_resource type="BoxShape3D" id="hq_WorkSignShape"]
+size = Vector3(2.8, 2, 0.3)
+
+[sub_resource type="BoxShape3D" id="hq_WorkBoatShape"]
+size = Vector3(1.3, 1, 3.2)
 
 [node name="AethelCrownDock" instance=ExtResource("fieldbase")]
 map_id = "aethel_crown_dock"
@@ -541,3 +560,46 @@ cutscene_id = "dock_boat_arrives"
 [node name="DialogueFacing" type="Node" parent="Story" node_paths=PackedStringArray("player")]
 script = ExtResource("dialoguefacing")
 player = NodePath("../../Player")
+
+[node name="WorkBoat" parent="Props" instance=ExtResource("rowboat")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.4, 0, 6.9)
+
+[node name="WorkLogs" parent="Props" instance=ExtResource("logpile")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 0, 7.4)
+
+[node name="WorkCrate" parent="Props" instance=ExtResource("crate")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0, 6.6)
+
+[node name="WorkPostL" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9, 0.8, 5.65)
+mesh = SubResource("hq_WorkPostL")
+
+[node name="WorkPostR" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0.8, 5.65)
+mesh = SubResource("hq_WorkPostR")
+
+[node name="WorkSignBoard" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 1.35, 5.7)
+mesh = SubResource("hq_WorkSignBoard")
+
+[node name="WorkSign" type="Label3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 1.35, 5.75)
+pixel_size = 0.0055
+modulate = Color(1, 0.94, 0.8, 1)
+outline_modulate = Color(0.12, 0.08, 0.06, 1)
+font_size = 48
+outline_size = 12
+script = ExtResource("castleroomsign")
+facility_id = "Boatworks"
+
+[node name="WorkSignShape" type="CollisionShape3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 1, 5.68)
+shape = SubResource("hq_WorkSignShape")
+
+[node name="WorkBoatShape" type="CollisionShape3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0.5, 6.9)
+shape = SubResource("hq_WorkBoatShape")
+
+[node name="Residents" type="Node3D" parent="."]
+script = ExtResource("castleresidentspawner")
+area_id = "castle_dock"

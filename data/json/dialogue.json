@@ -12454,6 +12454,369 @@
         }
       ]
     },
+    "ch3_ev05g2_below_the_wall": {
+      "trigger_condition": {
+        "required_flag": "ch3_waterway_open",
+        "blocked_by_flag": "ch3_canal_entered"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Dari belakang terdengar, \"Mereka lewat sini!\" Lalu bunyi orang memutar roda. Rodanya tidak mau berputar lagi.",
+          "next_node": "yumi_ha"
+        },
+        {
+          "node_id": "yumi_ha",
+          "speaker_id": "char_02",
+          "speaker_name": "Yumi",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Cassian, rodanya patah di tanganmu, ya?",
+          "next_node": "cassian_ha"
+        },
+        {
+          "node_id": "cassian_ha",
+          "speaker_id": "char_ch3_cassian",
+          "speaker_name": "Cassian",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Barang kota. Nanti kuisi formulirnya. Tiga rangkap.",
+          "next_node": "raiden_dark"
+        },
+        {
+          "node_id": "raiden_dark",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "surprised",
+          "portrait_side": "left",
+          "text": "Tadi kukira di balik jeruji ini sudah luar. Kok masih lorong?",
+          "next_node": "cassian_dark"
+        },
+        {
+          "node_id": "cassian_dark",
+          "speaker_id": "char_ch3_cassian",
+          "speaker_name": "Cassian",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Saluran lama bercabang di bawah seluruh kota. Muaranya satu, pintunya banyak. Sebagian cuma gudang yang dilupakan orang.",
+          "next_node": "lyra_lamp"
+        },
+        {
+          "node_id": "lyra_lamp",
+          "speaker_id": "char_ch2_lyra",
+          "speaker_name": "Lyra",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Pintu yang itu lenteranya menyala, yang satunya gelap. Pak Linus pasti nyalain jalan buat kita.",
+          "next_node": "raiden_go"
+        },
+        {
+          "node_id": "raiden_go",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Ikuti yang menyala. Kalau ada yang ketinggalan di pintu gelap, kita ambil cepat-cepat.",
+          "actions": [
+            {
+              "type": "set_flag",
+              "flag_name": "ch3_canal_entered",
+              "value": true
+            }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "inspect_ch3_canal_sign": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Papan kayu dengan gambar lentera dan satu panah ke kanan. Di bawahnya coretan anak-anak: \"gelap = gudang\".",
+          "next_node": null
+        }
+      ]
+    },
+    "inspect_ch3_canal_salt": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Gundukan garam, keras seperti batu. Karungnya berlabel \"untuk musim dingin\". Tahunnya enam puluh tahun lalu.",
+          "next_node": null
+        }
+      ]
+    },
+    "inspect_ch3_canal_flow": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Arusnya pelan, ke arah kanan atas. Sehelai bulu ngengat ikut hanyut ke sana.",
+          "next_node": null
+        }
+      ]
+    },
+    "inspect_ch3_canal_scratch": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Goresan di dinding, dihitung lima-lima. Ada empat puluh. Yang terakhir dicoret, lalu ditulis: \"pulang\".",
+          "next_node": null
+        }
+      ]
+    },
+    "inspect_ch3_canal_logbook": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Buku jaga yang lembap. Halaman terakhir: \"Hari ini tujuh orang lewat. Aku tidak melihat siapa-siapa. Yang kecil minta dititipi kucing.\"",
+          "next_node": "second"
+        },
+        {
+          "node_id": "second",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Di bawahnya, tulisan lain: \"Kucingnya sehat. L.\"",
+          "next_node": null
+        }
+      ]
+    },
+    "field_ch3_canal_rest": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Bekas api unggun tukang roda air. Kayunya kering, dan suara rodanya menutupi semua suara lain.",
+          "choices": [
+            {
+              "label": "Istirahat sebentar.",
+              "next_node": "rest",
+              "actions": [
+                {
+                  "type": "heal_all_party"
+                }
+              ]
+            },
+            {
+              "label": "Nanti saja.",
+              "next_node": null
+            }
+          ]
+        },
+        {
+          "node_id": "rest",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Semua duduk, minum, dan tidak ada yang bicara selama lima menit. HP dan MP semua anggota pulih.",
+          "actions": [
+            {
+              "type": "set_flag",
+              "flag_name": "ch3_canal_rested",
+              "value": true
+            }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "inspect_ch3_canal_rested": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Apinya tinggal bara. Kalau dinyalakan lagi, asapnya kelihatan dari atas.",
+          "next_node": null
+        }
+      ]
+    },
+    "inspect_ch3_canal_market": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Cahaya dari lubang pasar. Di dasar air banyak koin. Semua orang melempar, tidak ada yang turun mengambil.",
+          "next_node": null
+        }
+      ]
+    },
+    "inspect_ch3_canal_silt": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Air kanal berhenti di sini sebelum dibuang ke laut. Di dasarnya ada cincin, sendok, dan satu sepatu bot sebelah kiri.",
+          "next_node": null
+        }
+      ]
+    },
+    "inspect_ch3_crown_stairs": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Di anak tangga pertama ada pahatan kecil: \"Empat ratus dua belas anak tangga. Maaf. M.\"",
+          "next_node": null
+        }
+      ]
+    },
+    "inspect_ch3_crown_bell": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Lonceng sebesar kereta, jatuh menembus lantai dan tersangkut. Di bibirnya tertulis jam makan siang.",
+          "next_node": null
+        }
+      ]
+    },
+    "inspect_ch3_crown_book": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Buku catatan tukang. \"Rajanya minta menara lagi. Kubilang atapnya dulu. Rajanya minta menara lagi.\"",
+          "next_node": null
+        }
+      ]
+    },
+    "inspect_ch3_crown_bridge": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Langit-langitnya runtuh tepat di jembatan ini. Harus lewat jembatan yang satunya.",
+          "next_node": null
+        }
+      ]
+    },
+    "inspect_ch3_crown_barracks": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Selimutnya masih terlipat rapi, setebal debunya. Penjaganya pergi tanpa sempat membongkar ransel.",
+          "next_node": null
+        }
+      ]
+    },
+    "inspect_ch3_crown_garden": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Tanahnya masih gembur. Tiga ratus tahun, dan semaknya tetap tumbuh ke arah jendela.",
+          "next_node": null
+        }
+      ]
+    },
+    "inspect_ch3_crown_door_bolted": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Segelnya sudah padam, tapi ada palang besi di sisi dalam. Pintu ini cuma bisa dibuka dari sana.",
+          "next_node": null
+        }
+      ]
+    },
+    "field_ch3_crown_bolt": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Palang besi menahan pintu emas. Di baliknya terdengar gemercik mata air di Galeri Mahkota.",
+          "choices": [
+            {
+              "label": "Angkat palangnya.",
+              "next_node": "open"
+            },
+            {
+              "label": "Biarkan dulu.",
+              "next_node": null
+            }
+          ]
+        },
+        {
+          "node_id": "open",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Palangnya jatuh berdentang. Sekarang galeri dan mata airnya bisa dicapai langsung dari sini.",
+          "actions": [
+            {
+              "type": "set_flag",
+              "flag_name": "ch3_crown_seal_open",
+              "value": true
+            }
+          ],
+          "next_node": null
+        }
+      ]
+    },
     "inspect_ch3_passage_candle": {
       "nodes": [
         {
@@ -12742,7 +13105,7 @@
     },
     "ch3_ev05g_sluice_gate": {
       "trigger_condition": {
-        "required_flag": "ch3_waterway_cleared",
+        "required_flag": "ch3_extra_01_done",
         "blocked_by_flag": "ch3_waterway_open"
       },
       "nodes": [
@@ -12752,7 +13115,7 @@
           "speaker_name": "",
           "emotion": "neutral",
           "portrait_side": "left",
-          "text": "Roda besi yang penuh karat. Di balik jerujinya sudah kelihatan cahaya sore.",
+          "text": "Roda besi yang penuh karat. Di balik jerujinya air mengalir ke tempat yang lebih gelap.",
           "next_node": "raiden_choice"
         },
         {
@@ -12763,8 +13126,14 @@
           "portrait_side": "left",
           "text": "(Suara sepatu bot sudah sampai di tangga.)",
           "choices": [
-            { "label": "Putar pelan-pelan, jangan berisik.", "next_node": "slow" },
-            { "label": "Sekuat tenaga, sekalian!", "next_node": "fast" }
+            {
+              "label": "Putar pelan-pelan, jangan berisik.",
+              "next_node": "slow"
+            },
+            {
+              "label": "Sekuat tenaga, sekalian!",
+              "next_node": "fast"
+            }
           ]
         },
         {
@@ -12793,7 +13162,11 @@
           "portrait_side": "left",
           "text": "Rodanya menjerit, lalu menyerah. Jerujinya naik, cukup buat orang dewasa lewat.",
           "enter_actions": [
-            { "type": "play_cutscene", "cutscene_id": "sluice_gate_lift", "pause_dialogue": true }
+            {
+              "type": "play_cutscene",
+              "cutscene_id": "sluice_gate_lift",
+              "pause_dialogue": true
+            }
           ],
           "next_node": "cassian_last"
         },
@@ -12805,7 +13178,11 @@
           "portrait_side": "right",
           "text": "Yang bawa peta duluan. Aku paling belakang. Lututku bunyinya lebih keras dari rodanya.",
           "actions": [
-            { "type": "set_flag", "flag_name": "ch3_waterway_open", "value": true }
+            {
+              "type": "set_flag",
+              "flag_name": "ch3_waterway_open",
+              "value": true
+            }
           ],
           "next_node": null
         }
@@ -12823,25 +13200,16 @@
           "speaker_name": "",
           "emotion": "neutral",
           "portrait_side": "left",
-          "text": "Dari dalam terdengar, \"Mereka lewat sini!\" Lalu bunyi orang memutar roda. Rodanya tidak mau berputar lagi.",
-          "next_node": "yumi_ha"
+          "text": "Lorongnya berakhir di muara. Angin sore masuk, dan di baliknya akhirnya benar-benar langit.",
+          "next_node": "yumi_sky"
         },
         {
-          "node_id": "yumi_ha",
+          "node_id": "yumi_sky",
           "speaker_id": "char_02",
           "speaker_name": "Yumi",
           "emotion": "happy",
           "portrait_side": "right",
-          "text": "Cassian, rodanya patah di tanganmu, ya?",
-          "next_node": "cassian_ha"
-        },
-        {
-          "node_id": "cassian_ha",
-          "speaker_id": "char_ch3_cassian",
-          "speaker_name": "Cassian",
-          "emotion": "happy",
-          "portrait_side": "right",
-          "text": "Barang kota. Nanti kuisi formulirnya. Tiga rangkap.",
+          "text": "Langit! Aku nggak bakal ngeluh soal hujan lagi. Minimal sampai besok.",
           "next_node": "lyra_tracks"
         },
         {
@@ -12861,9 +13229,22 @@
           "portrait_side": "left",
           "text": "...Kita cari tahu nanti. Sekarang menjauh dulu dari tembok ini.",
           "actions": [
-            { "type": "set_flag", "flag_name": "ch3_valenport_escaped", "value": true },
-            { "type": "set_flag", "flag_name": "ch3_valenport_lockdown", "value": false },
-            { "type": "change_scene", "scene_path": "res://scenes/world/chapter3/CentralMap.tscn", "spawn_id": "from_waterway", "fade_seconds": 0.8 }
+            {
+              "type": "set_flag",
+              "flag_name": "ch3_valenport_escaped",
+              "value": true
+            },
+            {
+              "type": "set_flag",
+              "flag_name": "ch3_valenport_lockdown",
+              "value": false
+            },
+            {
+              "type": "change_scene",
+              "scene_path": "res://scenes/world/chapter3/CentralMap.tscn",
+              "spawn_id": "from_waterway",
+              "fade_seconds": 0.8
+            }
           ],
           "next_node": null
         }
@@ -13926,7 +14307,15 @@
           "speaker_name": "",
           "emotion": "neutral",
           "portrait_side": "left",
-          "text": "Balai lelang Gildencross, jam paling ramai. Cassian naik ke atas meja. Orang-orang mengira ada barang baru.",
+          "text": "Balai lelang Gildencross, jam paling ramai. Cassian maju ke depan. Orang-orang mengira ada barang baru.",
+          "party_facing": "up",
+          "enter_actions": [
+            {
+              "type": "play_cutscene",
+              "cutscene_id": "auction_cassian_stage",
+              "pause_dialogue": true
+            }
+          ],
           "next_node": "cassian_auction"
         },
         {
@@ -14035,6 +14424,13 @@
           "emotion": "angry",
           "portrait_side": "right",
           "text": "Penjaga! Tahan mereka. Aku ke Northwatch. Jenderal Vane masih membutuhkanku!",
+          "actions": [
+            {
+              "type": "play_cutscene",
+              "cutscene_id": "auction_guards_enter",
+              "pause_dialogue": true
+            }
+          ],
           "next_node": "raiden_guard"
         },
         {
@@ -14043,7 +14439,7 @@
           "speaker_name": "Raiden",
           "emotion": "angry",
           "portrait_side": "left",
-          "text": "Penjaganya banyak juga. Cassian, turun dari meja!",
+          "text": "Penjaganya banyak juga. Cassian, mundur ke sini!",
           "actions": [
             { "type": "start_battle", "encounter_id": "battle_ch3_gildencross_guards", "on_win_dialogue": "ch3_ev11_need_a_home" }
           ],
@@ -14177,6 +14573,82 @@
           "actions": [
             { "type": "set_flag", "flag_name": "ch3_crown_expedition", "value": true }
           ],
+          "next_node": null
+        }
+      ]
+    },
+    "field_ch3_stonehand_forge": {
+      "trigger_condition": {
+        "required_flag": "castle_level_2"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "char_ch3_stonehand",
+          "speaker_name": "Stonehand",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Landasan ini kupasang sendiri. Mau menempa, atau mau tanya soal tembok?",
+          "choices": [
+            {
+              "label": "Tempa senjata.",
+              "next_node": "forge"
+            },
+            {
+              "label": "Soal kastilnya.",
+              "next_node": "wall_right"
+            },
+            {
+              "label": "Nanti saja.",
+              "next_node": "later"
+            }
+          ]
+        },
+        {
+          "node_id": "forge",
+          "speaker_id": "char_ch3_stonehand",
+          "speaker_name": "Stonehand",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Besinya dari aku. Kalian cukup bayar ongkosnya. Makin tinggi levelnya, makin lama kerjanya, makin mahal.",
+          "actions": [
+            {
+              "type": "open_blacksmith"
+            }
+          ],
+          "next_node": null
+        },
+        {
+          "node_id": "wall_right",
+          "speaker_id": "char_ch3_stonehand",
+          "speaker_name": "Stonehand",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Sayap kanan masih ambruk. Bawa lebih banyak orang, nanti kubuka.",
+          "condition": {
+            "blocked_by_flag": "castle_level_3"
+          },
+          "next_node": "wall_fine"
+        },
+        {
+          "node_id": "wall_fine",
+          "speaker_id": "char_ch3_stonehand",
+          "speaker_name": "Stonehand",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Temboknya sehat. Tiap ada orang baru yang tinggal, aku jadi punya alasan menambah kamar.",
+          "condition": {
+            "required_flag": "castle_level_3"
+          },
+          "next_node": null
+        },
+        {
+          "node_id": "later",
+          "speaker_id": "char_ch3_stonehand",
+          "speaker_name": "Stonehand",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Palunya nggak ke mana-mana.",
           "next_node": null
         }
       ]
@@ -14488,7 +14960,7 @@
           "speaker_name": "Stonehand",
           "emotion": "neutral",
           "portrait_side": "right",
-          "text": "Yang aman baru aula ini. Lantai atas, sayap kiri, sayap kanan, semuanya ketimbun. Makin banyak tangan, makin cepat kubuka.",
+          "text": "Yang aman baru aula ini sama tangganya. Ruangan lain, sayap kiri, sayap kanan, semuanya ketimbun. Makin banyak tangan, makin cepat kubuka.",
           "next_node": "cassian_table"
         },
         {
@@ -14528,7 +15000,7 @@
           "actions": [
             { "type": "set_flag", "flag_name": "castle_hq_obtained", "value": true },
             { "type": "heal_all_party" },
-            { "type": "change_scene", "scene_path": "res://scenes/castle/CastleFloor1.tscn", "spawn_id": "first_night", "fade_seconds": 1.2 }
+            { "type": "change_scene", "scene_path": "res://scenes/castle/CastleGreatHall.tscn", "spawn_id": "first_night", "fade_seconds": 1.2 }
           ],
           "next_node": null
         }
@@ -14630,6 +15102,128 @@
         }
       ]
     },
+    "field_ch3_cassian_office": {
+      "trigger_condition": {
+        "required_flag": "castle_level_2"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "char_ch3_cassian",
+          "speaker_name": "Cassian",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Masuk. Kursinya cuma satu, jadi kita sama-sama berdiri saja. Ada apa?",
+          "choices": [
+            {
+              "label": "Rencana kita sekarang apa?",
+              "next_node": "plan_north"
+            },
+            {
+              "label": "Ruanganmu rapi banget.",
+              "next_node": "tidy"
+            },
+            {
+              "label": "Nggak apa-apa, cuma mampir.",
+              "next_node": "visit"
+            }
+          ]
+        },
+        {
+          "node_id": "plan_north",
+          "speaker_id": "char_ch3_cassian",
+          "speaker_name": "Cassian",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Northwatch dulu. Rapat di aula, bereskan urusan di Central, baru berangkat. Urutannya jangan dibalik.",
+          "condition": {
+            "blocked_by_flag": "ch3_northwatch_opened"
+          },
+          "next_node": "plan_home"
+        },
+        {
+          "node_id": "plan_home",
+          "speaker_id": "char_ch3_cassian",
+          "speaker_name": "Cassian",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Utara sudah terbuka. Sendoknya kugeser ke Timur, tapi kabar dari sana belum ada.",
+          "condition": {
+            "required_flag": "ch3_northwatch_opened",
+            "blocked_by_flag": "ch3_eastern_call_heard"
+          },
+          "next_node": "plan_east"
+        },
+        {
+          "node_id": "plan_east",
+          "speaker_id": "char_ch3_cassian",
+          "speaker_name": "Cassian",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Semua sudah kupanggil ke meja peta di aula. Kalau kamu siap, mulai saja dari sana. Aku menyusul.",
+          "condition": {
+            "required_flag": "ch3_eastern_call_heard",
+            "blocked_by_flag": "ch3_completed"
+          },
+          "next_node": "plan_ready"
+        },
+        {
+          "node_id": "plan_ready",
+          "speaker_id": "char_ch3_cassian",
+          "speaker_name": "Cassian",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Timur. Jalannya sudah digambar Lyra. Tinggal kita yang harus cukup tidur.",
+          "condition": {
+            "required_flag": "ch3_completed"
+          },
+          "next_node": null
+        },
+        {
+          "node_id": "tidy",
+          "speaker_id": "char_ch3_cassian",
+          "speaker_name": "Cassian",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Di Konsil, meja berantakan artinya ada yang disembunyikan. Aku jadi kebiasaan. Kambingnya saja yang belum kebiasaan.",
+          "next_node": null
+        },
+        {
+          "node_id": "visit",
+          "speaker_id": "char_ch3_cassian",
+          "speaker_name": "Cassian",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Jarang ada yang datang tanpa masalah. Duduk saja kalau begitu. Kursinya buat kamu.",
+          "next_node": null
+        }
+      ]
+    },
+    "inspect_ch3_cassian_map": {
+      "trigger_condition": {
+        "required_flag": "castle_level_2"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Salinan peta Central, penuh catatan kecil. Di pojoknya ada daftar nama pengungsi, ditulis tangan, satu per satu.",
+          "next_node": "raiden"
+        },
+        {
+          "node_id": "raiden",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "(Semua namanya dia tulis sendiri.)",
+          "next_node": null
+        }
+      ]
+    },
     "ch3_ev15_war_council": {
       "trigger_condition": {
         "required_flag": "ch3_hq_first_night",
@@ -14724,7 +15318,7 @@
     },
     "ch3_ev15b_northwatch_march": {
       "trigger_condition": {
-        "required_flag": "ch3_war_council_done",
+        "required_flag": "ch3_extra_03_done",
         "blocked_by_flag": "ch3_northwatch_march"
       },
       "nodes": [
@@ -15321,7 +15915,7 @@
           "speaker_name": "Bramwell",
           "emotion": "neutral",
           "portrait_side": "right",
-          "text": "Penjinaknya harus cukup buat meriam yang sepuluh kali lebih besar. Pak Stonehand bikin tabungnya, aku isinya. Labnya jangan dimasuki dulu, ya. Serius.",
+          "text": "Penjinaknya harus cukup buat meriam yang sepuluh kali lebih besar. Pak Stonehand bikin tabungnya, aku isinya. Pojok ramuanku di gedung latihan jangan didekati dulu, ya. Serius.",
           "next_node": "lyra_ren"
         },
         {
@@ -18118,7 +18712,7 @@
           "speaker_name": "Stonehand",
           "emotion": "neutral",
           "portrait_side": "right",
-          "text": "Tangan yang bantu sudah cukup. Tangga ke lantai dua kubuka, sayap kiri juga. Awas, catnya belum kering.",
+          "text": "Tangan yang bantu sudah cukup. Ruangan di sekitar aula ini kubuka, sayap kiri di bawah juga. Di halaman ada gedung latihan. Awas, catnya belum kering.",
           "next_node": "raiden_two"
         },
         {
@@ -18194,7 +18788,7 @@
           "speaker_name": "Stonehand",
           "emotion": "neutral",
           "portrait_side": "right",
-          "text": "Lantai empat sudah kuat diinjak. Aula, lantai dua, sama lantai tiga juga kulebarkan. Orang kalian ini nambah terus.",
+          "text": "Lantai empat sudah kuat diinjak. Lantai satu, dua, sama tiga juga kulebarkan. Orang kalian ini nambah terus.",
           "next_node": "yumi_four"
         },
         {
@@ -19322,7 +19916,7 @@
           "speaker_name": "Pak Harrold",
           "emotion": "neutral",
           "portrait_side": "right",
-          "text": "Sini. Bahan dan ongkosnya hitung dulu, biar nggak kaget.",
+          "text": "Sini. Ongkosnya hitung dulu, biar nggak kaget.",
           "actions": [
             {
               "type": "open_blacksmith"
@@ -19377,7 +19971,7 @@
           "speaker_name": "Pak Harrold",
           "emotion": "neutral",
           "portrait_side": "right",
-          "text": "Sini. Bahan dan ongkosnya hitung dulu, biar nggak kaget.",
+          "text": "Sini. Ongkosnya hitung dulu, biar nggak kaget.",
           "actions": [
             {
               "type": "open_blacksmith"
@@ -19423,7 +20017,7 @@
           "speaker_name": "Pak Harrold",
           "emotion": "neutral",
           "portrait_side": "right",
-          "text": "Sini. Bahan dan ongkosnya hitung dulu, biar nggak kaget.",
+          "text": "Sini. Ongkosnya hitung dulu, biar nggak kaget.",
           "actions": [
             {
               "type": "open_blacksmith"
@@ -19814,7 +20408,7 @@
           "speaker_name": "Kestra",
           "emotion": "neutral",
           "portrait_side": "right",
-          "text": "Taruh di landasan. Kalau bijihnya mendengung, itu normal.",
+          "text": "Taruh di landasan. Kalau besinya mendengung, itu normal.",
           "actions": [
             {
               "type": "open_blacksmith"
@@ -19869,7 +20463,7 @@
           "speaker_name": "Kestra",
           "emotion": "neutral",
           "portrait_side": "right",
-          "text": "Taruh di landasan. Kalau bijihnya mendengung, itu normal.",
+          "text": "Taruh di landasan. Kalau besinya mendengung, itu normal.",
           "actions": [
             {
               "type": "open_blacksmith"
@@ -19915,7 +20509,7 @@
           "speaker_name": "Kestra",
           "emotion": "neutral",
           "portrait_side": "right",
-          "text": "Taruh di landasan. Kalau bijihnya mendengung, itu normal.",
+          "text": "Taruh di landasan. Kalau besinya mendengung, itu normal.",
           "actions": [
             {
               "type": "open_blacksmith"
@@ -20094,6 +20688,1570 @@
           "emotion": "neutral",
           "portrait_side": "right",
           "text": "Boleh. Aku balik melapisi sendok tamu hotel dulu.",
+          "next_node": null
+        }
+      ]
+    },
+    "ch3_extra_01a_wheel_stuck": {
+      "trigger_condition": {
+        "required_flag": "ch3_waterway_cleared",
+        "blocked_by_flag": "ch3_extra_01_started"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Rodanya berputar setengah, lalu berhenti. Jerujinya tidak naik sama sekali.",
+          "next_node": "cassian_chain"
+        },
+        {
+          "node_id": "cassian_chain",
+          "speaker_id": "char_ch3_cassian",
+          "speaker_name": "Cassian",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Bukan karat. Rantainya ditahan dari sisi lain. Ada orang yang menguncinya, dan orangnya masih di sana.",
+          "next_node": "blink"
+        },
+        {
+          "node_id": "blink",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Di celah pintu kecil di kanan jeruji, sebuah cahaya berkedip. Sekali. Lalu sekali lagi.",
+          "next_node": "mira_light"
+        },
+        {
+          "node_id": "mira_light",
+          "speaker_id": "char_05",
+          "speaker_name": "Mira",
+          "emotion": "surprised",
+          "portrait_side": "right",
+          "text": "Itu lampu, kan? Ada yang nungguin kita?",
+          "next_node": "cassian_code"
+        },
+        {
+          "node_id": "cassian_code",
+          "speaker_id": "char_ch3_cassian",
+          "speaker_name": "Cassian",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Orang kanal dulu bicara pakai lentera. Waktu aku kecil, ayahku melarangku menghafalnya. Jadi tentu saja kuhafal setengahnya.",
+          "next_node": "raiden_choice"
+        },
+        {
+          "node_id": "raiden_choice",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "(Di atas, sepatu botnya makin ramai.)",
+          "choices": [
+            {
+              "label": "Kita temui dia. Pelan-pelan.",
+              "next_node": "slow"
+            },
+            {
+              "label": "Setengah hafal itu setengahnya yang mana?",
+              "next_node": "half"
+            }
+          ]
+        },
+        {
+          "node_id": "slow",
+          "speaker_id": "char_02",
+          "speaker_name": "Yumi",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Aku paling belakang. Kalau ada yang teriak, itu aku.",
+          "next_node": "go"
+        },
+        {
+          "node_id": "half",
+          "speaker_id": "char_ch3_cassian",
+          "speaker_name": "Cassian",
+          "emotion": "surprised",
+          "portrait_side": "right",
+          "text": "Setengah yang artinya \"jangan menembak\". Semoga.",
+          "next_node": "go"
+        },
+        {
+          "node_id": "go",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Lewat pintu kecil itu. Ayo.",
+          "actions": [
+            {
+              "type": "set_flag",
+              "flag_name": "ch3_extra_01_started",
+              "value": true
+            }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "ch3_extra_01b_canal_keeper": {
+      "trigger_condition": {
+        "required_flag": "ch3_extra_01_started",
+        "blocked_by_flag": "ch3_extra_01_lamps_open"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Kanal sempit yang gelap. Seorang lelaki tua berdiri di ujungnya, memegang lentera yang sudah ditutup kain.",
+          "next_node": "linus_stop"
+        },
+        {
+          "node_id": "linus_stop",
+          "speaker_id": "npc_ch3_canal_keeper",
+          "speaker_name": "Pak Linus",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Berhenti di situ. Kalian orang Konsil?",
+          "next_node": "raiden_no"
+        },
+        {
+          "node_id": "raiden_no",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Bukan, Pak. Kami yang lagi dicari orang Konsil.",
+          "next_node": "linus_hm"
+        },
+        {
+          "node_id": "linus_hm",
+          "speaker_id": "npc_ch3_canal_keeper",
+          "speaker_name": "Pak Linus",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Hm. Orang Konsil nggak pernah bilang \"Pak\". Aku Linus. Jaga lampu kanal ini empat puluh tahun.",
+          "next_node": "cassian_lock"
+        },
+        {
+          "node_id": "cassian_lock",
+          "speaker_id": "char_ch3_cassian",
+          "speaker_name": "Cassian",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Rantai pintu airnya Anda yang kunci?",
+          "next_node": "linus_chain"
+        },
+        {
+          "node_id": "linus_chain",
+          "speaker_id": "npc_ch3_canal_keeper",
+          "speaker_name": "Pak Linus",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Iya. Gerobak mereka lewat di atas situ tiap malam. Kalau pintunya kubuka, mereka tahu ada jalan di bawah sini.",
+          "next_node": "mira_who"
+        },
+        {
+          "node_id": "mira_who",
+          "speaker_id": "char_05",
+          "speaker_name": "Mira",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Jalan buat siapa?",
+          "next_node": "linus_seven"
+        },
+        {
+          "node_id": "linus_seven",
+          "speaker_id": "npc_ch3_canal_keeper",
+          "speaker_name": "Pak Linus",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Di perahu sebelah sana ada tujuh orang. Namanya sudah ditulis di daftar gerobak. Orangnya nggak jadi naik.",
+          "next_node": "raiden_choice"
+        },
+        {
+          "node_id": "raiden_choice",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "sad",
+          "portrait_side": "left",
+          "text": "(Tujuh orang. Dari entah berapa.)",
+          "choices": [
+            {
+              "label": "Bapak menyembunyikan mereka sendirian?",
+              "next_node": "alone"
+            },
+            {
+              "label": "Mereka bisa keluar bareng kami.",
+              "next_node": "together"
+            }
+          ]
+        },
+        {
+          "node_id": "alone",
+          "speaker_id": "npc_ch3_canal_keeper",
+          "speaker_name": "Pak Linus",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Sendirian itu gampang. Nggak ada yang bisa keceplosan.",
+          "next_node": "linus_signal"
+        },
+        {
+          "node_id": "together",
+          "speaker_id": "npc_ch3_canal_keeper",
+          "speaker_name": "Pak Linus",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Jangan. Kalian dikejar. Mereka belum. Biar tetap begitu.",
+          "next_node": "linus_signal"
+        },
+        {
+          "node_id": "linus_signal",
+          "speaker_id": "npc_ch3_canal_keeper",
+          "speaker_name": "Pak Linus",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Perahunya menunggu tiga lentera. Dulu aku yang nyalakan. Sekarang lututku kalah sama tangganya.",
+          "next_node": "cassian_knee"
+        },
+        {
+          "node_id": "cassian_knee",
+          "speaker_id": "char_ch3_cassian",
+          "speaker_name": "Cassian",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Aku mengerti soal lutut, Pak.",
+          "next_node": "linus_rhyme"
+        },
+        {
+          "node_id": "linus_rhyme",
+          "speaker_id": "npc_ch3_canal_keeper",
+          "speaker_name": "Pak Linus",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Urutannya jangan salah. \"Yang tengah bangun duluan. Yang dekat pintu pulang tidur paling akhir.\" Kalau salah, mereka pikir aku tertangkap.",
+          "next_node": "linus_tea"
+        },
+        {
+          "node_id": "linus_tea",
+          "speaker_id": "npc_ch3_canal_keeper",
+          "speaker_name": "Pak Linus",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Minum dulu. Tehnya dingin, tapi masih teh.",
+          "actions": [
+            {
+              "type": "heal_all_party"
+            }
+          ],
+          "next_node": "raiden_ok"
+        },
+        {
+          "node_id": "raiden_ok",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Tengah duluan. Yang dekat pintu masuk tadi paling akhir. Oke.",
+          "actions": [
+            {
+              "type": "give_item",
+              "item_id": "mega_medicine",
+              "amount": 2
+            },
+            {
+              "type": "set_flag",
+              "flag_name": "ch3_extra_01_lamps_open",
+              "value": true
+            }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "field_ch3_linus_lamps": {
+      "trigger_condition": {
+        "required_flag": "ch3_extra_01_lamps_open",
+        "blocked_by_flag": "ch3_extra_01_lamp_3"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_ch3_canal_keeper",
+          "speaker_name": "Pak Linus",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Yang tengah bangun duluan. Yang dekat pintu pulang tidur paling akhir. Pintunya yang kalian lewati tadi, bukan yang lain.",
+          "next_node": null
+        }
+      ]
+    },
+    "ch3_extra_01c_lamp_wrong": {
+      "trigger_condition": {
+        "required_flag": "ch3_extra_01_lamps_open",
+        "blocked_by_flag": "ch3_extra_01_lamp_3"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Lenteranya menyala. Dari ujung kanal yang gelap terdengar dayung ditarik mundur, cepat-cepat.",
+          "next_node": "linus_no"
+        },
+        {
+          "node_id": "linus_no",
+          "speaker_id": "npc_ch3_canal_keeper",
+          "speaker_name": "Pak Linus",
+          "emotion": "surprised",
+          "portrait_side": "right",
+          "text": "Matikan, matikan! Bukan itu! Ulang dari yang tengah!",
+          "actions": [
+            {
+              "type": "set_flag",
+              "flag_name": "ch3_extra_01_lamp_1",
+              "value": false
+            },
+            {
+              "type": "set_flag",
+              "flag_name": "ch3_extra_01_lamp_2",
+              "value": false
+            }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "ch3_extra_01c_lamp_middle": {
+      "trigger_condition": {
+        "required_flag": "ch3_extra_01_lamps_open",
+        "blocked_by_flag": "ch3_extra_01_lamp_1"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Lentera tengah menyala. Di kegelapan, satu titik cahaya kecil menjawab.",
+          "next_node": "yumi_answer"
+        },
+        {
+          "node_id": "yumi_answer",
+          "speaker_id": "char_02",
+          "speaker_name": "Yumi",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Mereka lihat kita!",
+          "actions": [
+            {
+              "type": "set_flag",
+              "flag_name": "ch3_extra_01_lamp_1",
+              "value": true
+            }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "ch3_extra_01c_lamp_far": {
+      "trigger_condition": {
+        "required_flag": "ch3_extra_01_lamp_1",
+        "blocked_by_flag": "ch3_extra_01_lamp_2"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Lentera kanan menyala. Dayung mulai terdengar, pelan, makin dekat.",
+          "next_node": "mira_child"
+        },
+        {
+          "node_id": "mira_child",
+          "speaker_id": "char_05",
+          "speaker_name": "Mira",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "Ada suara anak kecil. Dia disuruh diam sama ibunya.",
+          "actions": [
+            {
+              "type": "set_flag",
+              "flag_name": "ch3_extra_01_lamp_2",
+              "value": true
+            }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "ch3_extra_01c_lamp_near": {
+      "trigger_condition": {
+        "required_flag": "ch3_extra_01_lamp_2",
+        "blocked_by_flag": "ch3_extra_01_lamp_3"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Lentera terakhir menyala. Tiga cahaya berjajar di atas air yang hitam.",
+          "next_node": "boat"
+        },
+        {
+          "node_id": "boat",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Sebuah perahu lewat di balik jeruji bawah. Tujuh orang menunduk di dalamnya. Yang paling kecil melambaikan tangan.",
+          "next_node": "linus_count"
+        },
+        {
+          "node_id": "linus_count",
+          "speaker_id": "npc_ch3_canal_keeper",
+          "speaker_name": "Pak Linus",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Lima, enam, tujuh. Pas. Empat puluh tahun jaga lampu, baru malam ini ada gunanya.",
+          "next_node": "water"
+        },
+        {
+          "node_id": "water",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Lalu airnya naik satu jengkal. Padahal perahunya sudah jauh.",
+          "next_node": "cassian_big"
+        },
+        {
+          "node_id": "cassian_big",
+          "speaker_id": "char_ch3_cassian",
+          "speaker_name": "Cassian",
+          "emotion": "surprised",
+          "portrait_side": "right",
+          "text": "Yang tadi di saluran sebelah itu anak-anaknya, ya?",
+          "next_node": "raiden_fight"
+        },
+        {
+          "node_id": "raiden_fight",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "angry",
+          "portrait_side": "left",
+          "text": "Dia ngejar cahayanya! Jangan sampai dia ikut perahu itu!",
+          "actions": [
+            {
+              "type": "set_flag",
+              "flag_name": "ch3_extra_01_lamp_3",
+              "value": true
+            },
+            {
+              "type": "start_battle",
+              "encounter_id": "battle_ch3_lantern_brood",
+              "on_win_dialogue": "ch3_extra_01d_chain_open"
+            }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "ch3_extra_01d_chain_open": {
+      "trigger_condition": {
+        "blocked_by_flag": "ch3_extra_01_done"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Induknya tenggelam pelan-pelan. Riaknya sampai ke kaki, lalu diam.",
+          "next_node": "linus_ok"
+        },
+        {
+          "node_id": "linus_ok",
+          "speaker_id": "npc_ch3_canal_keeper",
+          "speaker_name": "Pak Linus",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Empat puluh tahun aku kira suara itu cuma pipa.",
+          "next_node": "linus_chain"
+        },
+        {
+          "node_id": "linus_chain",
+          "speaker_id": "npc_ch3_canal_keeper",
+          "speaker_name": "Pak Linus",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Rantainya sudah kulepas. Putar rodanya, lalu pergi. Aku padamkan lampunya setelah kalian lewat.",
+          "next_node": "lyra_write"
+        },
+        {
+          "node_id": "lyra_write",
+          "condition": {
+            "recruited": "char_ch2_lyra"
+          },
+          "speaker_id": "char_ch2_lyra",
+          "speaker_name": "Lyra",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Pak, boleh kucatat nama tujuh orang itu? Biar ada yang ingat.",
+          "next_node": "raiden_choice"
+        },
+        {
+          "node_id": "raiden_choice",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "(Tujuh nama. Kalau jatuh ke tangan Corvus, mereka dicari lagi.)",
+          "choices": [
+            {
+              "label": "Jangan ditulis dulu. Nanti, kalau sudah aman.",
+              "next_node": "later"
+            },
+            {
+              "label": "Bapak saja yang ingat. Tujuh, ya.",
+              "next_node": "remember"
+            }
+          ]
+        },
+        {
+          "node_id": "later",
+          "speaker_id": "npc_ch3_canal_keeper",
+          "speaker_name": "Pak Linus",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Nah. Yang itu beda sama jangan ditulis selamanya.",
+          "next_node": "linus_bye"
+        },
+        {
+          "node_id": "remember",
+          "speaker_id": "npc_ch3_canal_keeper",
+          "speaker_name": "Pak Linus",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Tujuh. Aku hafal semuanya, sampai nama kucingnya.",
+          "next_node": "linus_bye"
+        },
+        {
+          "node_id": "linus_bye",
+          "speaker_id": "npc_ch3_canal_keeper",
+          "speaker_name": "Pak Linus",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Kalau kapan-kapan kalian punya tempat yang ada lampunya, kirim kabar. Aku bosan jaga yang gelap.",
+          "next_node": "raiden_bye"
+        },
+        {
+          "node_id": "raiden_bye",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "happy",
+          "portrait_side": "left",
+          "text": "Janji, Pak Linus. Sekarang ke rodanya!",
+          "actions": [
+            {
+              "type": "set_flag",
+              "flag_name": "ch3_extra_01_done",
+              "value": true
+            }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "field_ch3_linus_after": {
+      "trigger_condition": {
+        "required_flag": "ch3_extra_01_done"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_ch3_canal_keeper",
+          "speaker_name": "Pak Linus",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Cepat, putar rodanya. Lampunya kupadamkan begitu kalian lewat.",
+          "next_node": null
+        }
+      ]
+    },
+    "ch3_extra_02a_sealed_throne": {
+      "trigger_condition": {
+        "required_flag": "ch3_stonehand_joined",
+        "blocked_by_flag": "ch3_extra_02_done"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Pintu emas itu tidak punya gagang. Di batunya ada tulisan kecil, rapi sekali.",
+          "next_node": "carving"
+        },
+        {
+          "node_id": "carving",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "\"Yang belum membaca, belum boleh duduk.\"",
+          "next_node": "bram_push"
+        },
+        {
+          "node_id": "bram_push",
+          "speaker_id": "char_ch2_bramwell",
+          "speaker_name": "Bramwell",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Sudah kudorong. Sudah kuminta baik-baik. Aku masih punya satu botol, tapi kayaknya pintunya tahu.",
+          "next_node": "stone_hand"
+        },
+        {
+          "node_id": "stone_hand",
+          "speaker_id": "char_ch3_stonehand",
+          "speaker_name": "Stonehand",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Ini tulisan orang yang membangunnya. Garisnya sama dengan yang di pondasi. Dia ninggalin pesan di tempat lain.",
+          "next_node": "stone_tower"
+        },
+        {
+          "node_id": "stone_tower",
+          "speaker_id": "char_ch3_stonehand",
+          "speaker_name": "Stonehand",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Bangunan begini pasti punya lorong menara. Pintunya biasanya di dinding galeri ini juga.",
+          "next_node": "raiden_go"
+        },
+        {
+          "node_id": "raiden_go",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Ya sudah, kita baca dulu.",
+          "actions": [
+            {
+              "type": "set_flag",
+              "flag_name": "ch3_extra_02_started",
+              "value": true
+            }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "ch3_extra_02b_first_stone": {
+      "trigger_condition": {
+        "required_flag": "ch3_stonehand_joined",
+        "blocked_by_flag": "ch3_extra_02_read_1"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Batu pertama. Hurufnya masih tegak dan percaya diri.",
+          "next_node": "stone_1"
+        },
+        {
+          "node_id": "stone_1",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "\"Hari pertama. Raja minta menara paling tinggi di Aulantasia. Kubilang bisa. Merrin, arsitek.\"",
+          "next_node": "stone_look"
+        },
+        {
+          "node_id": "stone_look",
+          "speaker_id": "char_ch3_stonehand",
+          "speaker_name": "Stonehand",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Merrin. Jadi itu namanya. Tiga ratus tahun orang cuma bilang \"yang bangun\".",
+          "next_node": "bram_first"
+        },
+        {
+          "node_id": "bram_first",
+          "speaker_id": "char_ch2_bramwell",
+          "speaker_name": "Bramwell",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Semua orang di hari pertama bilang bisa. Aku juga.",
+          "actions": [
+            {
+              "type": "set_flag",
+              "flag_name": "ch3_extra_02_read_1",
+              "value": true
+            }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "ch3_extra_02c_second_stone": {
+      "trigger_condition": {
+        "required_flag": "ch3_extra_02_read_1",
+        "blocked_by_flag": "ch3_extra_02_read_2"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Batu kedua. Hurufnya lebih kecil, dan dipahat lebih dalam.",
+          "next_node": "stone_2"
+        },
+        {
+          "node_id": "stone_2",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "\"Hari kesembilan ratus. Raja minta tempat meriam di tiap jendela. Kubilang jendela itu buat lihat danau. Dia tidak tertawa.\"",
+          "next_node": "stone_3"
+        },
+        {
+          "node_id": "stone_3",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "\"Malam ini semua orang kusuruh pulang. Gerbangnya kututup. Kuncinya kuserahkan ke zirah, supaya tidak bisa dibujuk.\"",
+          "next_node": "raiden_closed"
+        },
+        {
+          "node_id": "raiden_closed",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "surprised",
+          "portrait_side": "left",
+          "text": "Jadi bukan karena kalah perang? Dia sendiri yang nutup?",
+          "next_node": "stone_quiet"
+        },
+        {
+          "node_id": "stone_quiet",
+          "speaker_id": "char_ch3_stonehand",
+          "speaker_name": "Stonehand",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "Dia membuat sesuatu yang bagus, lalu lihat mau dipakai buat apa. ...Aku kenal rasanya.",
+          "next_node": "raiden_choice"
+        },
+        {
+          "node_id": "raiden_choice",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "(Pak Stonehand belum melepas tangannya dari batu itu.)",
+          "choices": [
+            {
+              "label": "Bapak juga berhenti. Itu yang dihitung.",
+              "next_node": "count"
+            },
+            {
+              "label": "Masih ada satu batu lagi, Pak. Yuk.",
+              "next_node": "next_stone"
+            }
+          ]
+        },
+        {
+          "node_id": "count",
+          "speaker_id": "char_ch3_stonehand",
+          "speaker_name": "Stonehand",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Hm. Catat itu di batu kapan-kapan. Jangan di depanku.",
+          "next_node": "steps"
+        },
+        {
+          "node_id": "next_stone",
+          "speaker_id": "char_ch3_stonehand",
+          "speaker_name": "Stonehand",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Iya. Orang tua jangan dibiarkan berdiri lama di depan tulisan.",
+          "next_node": "steps"
+        },
+        {
+          "node_id": "steps",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Dari ujung lorong terdengar besi bergeser. Berat, dan pelan.",
+          "actions": [
+            {
+              "type": "set_flag",
+              "flag_name": "ch3_extra_02_read_2",
+              "value": true
+            }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "ch3_extra_02d_locksmith": {
+      "trigger_condition": {
+        "required_flag": "ch3_extra_02_read_2",
+        "blocked_by_flag": "ch3_extra_02_locksmith_beaten"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Sebuah zirah kosong berdiri di depan batu terakhir. Tangannya menggenggam kunci sebesar orang.",
+          "next_node": "bram_empty"
+        },
+        {
+          "node_id": "bram_empty",
+          "speaker_id": "char_ch2_bramwell",
+          "speaker_name": "Bramwell",
+          "emotion": "surprised",
+          "portrait_side": "right",
+          "text": "Dalamnya kosong! Aku sudah ngintip! Dia nggak suka diintip!",
+          "next_node": "cassian_order"
+        },
+        {
+          "node_id": "cassian_order",
+          "speaker_id": "char_ch3_cassian",
+          "speaker_name": "Cassian",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Perintahnya masih jalan. Tiga ratus tahun, dan tidak ada yang bilang ke dia bahwa tugasnya selesai.",
+          "next_node": "raiden_fight"
+        },
+        {
+          "node_id": "raiden_fight",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Kalau gitu kita yang bilang. Siap semuanya!",
+          "actions": [
+            {
+              "type": "start_battle",
+              "encounter_id": "battle_ch3_crown_locksmith",
+              "on_win_dialogue": "ch3_extra_02e_last_message"
+            }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "ch3_extra_02e_last_message": {
+      "trigger_condition": {
+        "blocked_by_flag": "ch3_extra_02_done"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Zirahnya berlutut, meletakkan kuncinya di lantai, lalu tidak bergerak lagi.",
+          "next_node": "stone_last"
+        },
+        {
+          "node_id": "stone_last",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Batu terakhir. Hurufnya miring, seperti dipahat sambil duduk.",
+          "next_node": "stone_4"
+        },
+        {
+          "node_id": "stone_4",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "\"Buat siapa pun yang sampai sini. Bangunannya tidak salah apa-apa. Jangan dihukum karena aku.\"",
+          "next_node": "stone_5"
+        },
+        {
+          "node_id": "stone_5",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "\"Jendelanya sudah kukembalikan jadi jendela. Atapnya belum sempat. Maaf. Kalau kalian banyak, pakailah semuanya.\"",
+          "next_node": "raiden_wait"
+        },
+        {
+          "node_id": "raiden_wait",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "sad",
+          "portrait_side": "left",
+          "text": "...Dia nungguin orang yang mau tinggal. Bukan yang mau perang.",
+          "next_node": "stone_roof"
+        },
+        {
+          "node_id": "stone_roof",
+          "speaker_id": "char_ch3_stonehand",
+          "speaker_name": "Stonehand",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Atapnya aku yang selesaikan. Bilang ke dia.",
+          "next_node": "raiden_choice"
+        },
+        {
+          "node_id": "raiden_choice",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "(Di bawah tulisan itu masih ada tempat kosong.)",
+          "choices": [
+            {
+              "label": "Tulis: \"Sudah dibaca. Kami banyak.\"",
+              "next_node": "many"
+            },
+            {
+              "label": "Tulis: \"Atapnya lagi dikerjakan.\"",
+              "next_node": "roof"
+            }
+          ]
+        },
+        {
+          "node_id": "many",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Stonehand memahatnya. Hurufnya tidak serapi Merrin, tapi sama dalamnya.",
+          "next_node": "plumb"
+        },
+        {
+          "node_id": "roof",
+          "speaker_id": "char_ch3_stonehand",
+          "speaker_name": "Stonehand",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Nah. Itu baru laporan yang benar.",
+          "next_node": "plumb"
+        },
+        {
+          "node_id": "plumb",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Di balik batu ada seutas tali dengan pemberat kuningan, masih lurus. Di ujung lorong, jeruji besinya naik sendiri.",
+          "next_node": "bram_plumb"
+        },
+        {
+          "node_id": "bram_plumb",
+          "speaker_id": "char_ch2_bramwell",
+          "speaker_name": "Bramwell",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Unting-unting tukang! Tiga ratus tahun dan masih tahu mana yang lurus. Lebih baik dari kebanyakan orang.",
+          "actions": [
+            {
+              "type": "give_item",
+              "item_id": "architect_plumb",
+              "amount": 1
+            },
+            {
+              "type": "set_flag",
+              "flag_name": "ch3_extra_02_done",
+              "value": true
+            }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "ch3_extra_03a_invitation": {
+      "trigger_condition": {
+        "required_flag": "ch3_war_council_done",
+        "blocked_by_flag": "ch3_extra_03_invited"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "char_ch3_cassian",
+          "speaker_name": "Cassian",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Sebelum berangkat, ini datang dari Valenport. Undangan makan malam dari Konsil. Isinya cuma jam.",
+          "next_node": "raiden_only"
+        },
+        {
+          "node_id": "raiden_only",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "surprised",
+          "portrait_side": "left",
+          "text": "Cuma jam? Nggak ada tulisan lain?",
+          "next_node": "cassian_list"
+        },
+        {
+          "node_id": "cassian_list",
+          "speaker_id": "char_ch3_cassian",
+          "speaker_name": "Cassian",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Sebelas bangsawan, satu undangan, dan tidak ada yang menulis \"dengan hormat\". Orang Konsil menulis \"dengan hormat\" bahkan di daftar cucian.",
+          "next_node": "linus_note"
+        },
+        {
+          "node_id": "linus_note",
+          "condition": {
+            "required_flag": "ch3_extra_01_done"
+          },
+          "speaker_id": "char_ch3_cassian",
+          "speaker_name": "Cassian",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Yang mengantarnya Pak Linus. Katanya lampu ruang dewan menyala tiga hari berturut-turut, dan tidak ada yang keluar.",
+          "next_node": "bram_dinner"
+        },
+        {
+          "node_id": "bram_dinner",
+          "speaker_id": "char_ch2_bramwell",
+          "speaker_name": "Bramwell",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Makan malam yang nggak ada suaranya? Itu bukan jamuan. Itu percobaan.",
+          "next_node": "cassian_need"
+        },
+        {
+          "node_id": "cassian_need",
+          "speaker_id": "char_ch3_cassian",
+          "speaker_name": "Cassian",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Lagi pula kita butuh mereka. Maklumat yang menyebutmu buron belum dicabut. Separuh penjaga Northwatch orang Central, dan mereka masih memegang kertas itu.",
+          "next_node": "raiden_go"
+        },
+        {
+          "node_id": "raiden_go",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Berarti kita datang. Di balai sidang, kan?",
+          "next_node": "cassian_door"
+        },
+        {
+          "node_id": "cassian_door",
+          "speaker_id": "char_ch3_cassian",
+          "speaker_name": "Cassian",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Pintu kiri, berseberangan dengan pintu arsip. Aku ikut. Jangan makan apa-apa sebelum Bramwell bilang boleh.",
+          "actions": [
+            {
+              "type": "set_flag",
+              "flag_name": "ch3_extra_03_invited",
+              "value": true
+            }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "ch3_extra_03b_silent_table": {
+      "trigger_condition": {
+        "required_flag": "ch3_extra_03_invited",
+        "blocked_by_flag": "ch3_extra_03_seen"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Meja panjang penuh makanan. Sebelas bangsawan duduk tegak. Tidak ada yang makan, tidak ada yang menoleh.",
+          "party_facing": "up",
+          "next_node": "severin_welcome"
+        },
+        {
+          "node_id": "severin_welcome",
+          "speaker_id": "npc_ch3_silent_envoy",
+          "speaker_name": "Utusan Severin",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Ah, tamu kita. Di meja ini ada satu aturan. Yang bicara duluan, cangkirnya diisi duluan.",
+          "next_node": "raiden_who"
+        },
+        {
+          "node_id": "raiden_who",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "angry",
+          "portrait_side": "left",
+          "text": "(berbisik) Seragam Zepharion. Di ruang dewan?",
+          "next_node": "cassian_chair"
+        },
+        {
+          "node_id": "cassian_chair",
+          "speaker_id": "char_ch3_cassian",
+          "speaker_name": "Cassian",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "(berbisik) Dan mereka takut. Mereka tidak bisa bilang apa-apa, jadi lihat apa yang mereka taruh di meja.",
+          "next_node": "raiden_look"
+        },
+        {
+          "node_id": "raiden_look",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "(Supnya dulu. Semuanya masih penuh.)",
+          "actions": [
+            {
+              "type": "set_flag",
+              "flag_name": "ch3_extra_03_seen",
+              "value": true
+            }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "field_ch3_silent_envoy": {
+      "trigger_condition": {
+        "required_flag": "ch3_extra_03_seen",
+        "blocked_by_flag": "ch3_extra_03_clue_3"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_ch3_silent_envoy",
+          "speaker_name": "Utusan Severin",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Duduk, makan, atau berdiri. Bebas. Asal diam. Contoh mereka, pintar sekali.",
+          "next_node": null
+        }
+      ]
+    },
+    "ch3_extra_03c_soup": {
+      "trigger_condition": {
+        "required_flag": "ch3_extra_03_seen",
+        "blocked_by_flag": "ch3_extra_03_clue_1"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Supnya dingin dan utuh. Tapi sendoknya aneh. Sebelas sendok, semuanya menunjuk ke arah yang sama.",
+          "next_node": "raiden_spoon"
+        },
+        {
+          "node_id": "raiden_spoon",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "surprised",
+          "portrait_side": "left",
+          "text": "(Ke kursi kosong di kiri. Kursi ketujuh.)",
+          "actions": [
+            {
+              "type": "set_flag",
+              "flag_name": "ch3_extra_03_clue_1",
+              "value": true
+            }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "ch3_extra_03c_chair": {
+      "trigger_condition": {
+        "required_flag": "ch3_extra_03_clue_1",
+        "blocked_by_flag": "ch3_extra_03_clue_2"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Di kursi itu ada serbet terlipat. Di dalamnya, tulisan tangan sebelas orang, masing-masing satu kata.",
+          "next_node": "napkin"
+        },
+        {
+          "node_id": "napkin",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "\"Jangan. Minum. Botolnya. Sama. Dengan. Obat. Raja. Anak. Kami. Mereka. Tahan.\"",
+          "next_node": "bram_bottle"
+        },
+        {
+          "node_id": "bram_bottle",
+          "speaker_id": "char_ch2_bramwell",
+          "speaker_name": "Bramwell",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "(berbisik) Obat raja? Raiden, botolnya ada di meja sebelah kanan. Aku cuma butuh hidungku.",
+          "actions": [
+            {
+              "type": "set_flag",
+              "flag_name": "ch3_extra_03_clue_2",
+              "value": true
+            }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "ch3_extra_03c_bottle": {
+      "trigger_condition": {
+        "required_flag": "ch3_extra_03_clue_2",
+        "blocked_by_flag": "ch3_extra_03_clue_3"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Dua belas botol berjajar rapi. Satu sudah dibuka. Bramwell mengendusnya sebentar, lalu berhenti tersenyum.",
+          "next_node": "bram_smell"
+        },
+        {
+          "node_id": "bram_smell",
+          "speaker_id": "char_ch2_bramwell",
+          "speaker_name": "Bramwell",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "(berbisik) Apel busuk sama logam. Ini racun. Dan kata serbet itu, raja mereka sendiri dikasih ini sebagai obat.",
+          "next_node": "cassian_plan"
+        },
+        {
+          "node_id": "cassian_plan",
+          "speaker_id": "char_ch3_cassian",
+          "speaker_name": "Cassian",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "(berbisik) Jadi begitu acaranya. Mereka tanda tangan, mereka bersulang, lalu Zepharion bilang kita yang meracuni Konsil.",
+          "next_node": "raiden_ready"
+        },
+        {
+          "node_id": "raiden_ready",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "angry",
+          "portrait_side": "left",
+          "text": "(Sebelas orang nggak berani buka mulut. Ya sudah. Aku yang bicara duluan.)",
+          "actions": [
+            {
+              "type": "set_flag",
+              "flag_name": "ch3_extra_03_clue_3",
+              "value": true
+            }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "ch3_extra_03d_break_silence": {
+      "trigger_condition": {
+        "required_flag": "ch3_extra_03_clue_3",
+        "blocked_by_flag": "ch3_extra_03_envoy_beaten"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_ch3_silent_envoy",
+          "speaker_name": "Utusan Severin",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Sudah selesai jalan-jalannya? Suratnya di meja. Sebelas tanda tangan, Northwatch jadi milik kami, lalu kita semua minum.",
+          "next_node": "raiden_choice"
+        },
+        {
+          "node_id": "raiden_choice",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "(Semua mata di meja itu menatapku.)",
+          "choices": [
+            {
+              "label": "\"Isi cangkirku. Aku yang bicara duluan.\"",
+              "next_node": "first"
+            },
+            {
+              "label": "\"Kau duluan yang minum.\"",
+              "next_node": "you_first"
+            }
+          ]
+        },
+        {
+          "node_id": "first",
+          "speaker_id": "npc_ch3_silent_envoy",
+          "speaker_name": "Utusan Severin",
+          "emotion": "surprised",
+          "portrait_side": "right",
+          "text": "...Kau tahu isinya, ya.",
+          "next_node": "bram_drop"
+        },
+        {
+          "node_id": "you_first",
+          "speaker_id": "npc_ch3_silent_envoy",
+          "speaker_name": "Utusan Severin",
+          "emotion": "surprised",
+          "portrait_side": "right",
+          "text": "Aku sedang bertugas. Petugas tidak minum.",
+          "next_node": "bram_drop"
+        },
+        {
+          "node_id": "bram_drop",
+          "speaker_id": "char_ch2_bramwell",
+          "speaker_name": "Bramwell",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Ups. Dua belas botol. Tanganku licin.",
+          "next_node": "glass"
+        },
+        {
+          "node_id": "glass",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Botol-botol itu pecah di lantai. Untuk pertama kalinya malam itu, seseorang di meja mengembuskan napas.",
+          "next_node": "severin_guard"
+        },
+        {
+          "node_id": "severin_guard",
+          "speaker_id": "npc_ch3_silent_envoy",
+          "speaker_name": "Utusan Severin",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Penjaga! Kalau begitu tidak perlu racun!",
+          "actions": [
+            {
+              "type": "play_cutscene",
+              "cutscene_id": "banquet_guards_enter",
+              "pause_dialogue": true
+            }
+          ],
+          "next_node": "raiden_fight"
+        },
+        {
+          "node_id": "raiden_fight",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "angry",
+          "portrait_side": "left",
+          "text": "Semuanya menunduk! Bramwell, jauhi pecahannya!",
+          "actions": [
+            {
+              "type": "start_battle",
+              "encounter_id": "battle_ch3_silent_banquet",
+              "on_win_dialogue": "ch3_extra_03e_voices"
+            }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "ch3_extra_03e_voices": {
+      "trigger_condition": {
+        "blocked_by_flag": "ch3_extra_03_done"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Sunyi lagi. Tapi sunyi yang ini lain.",
+          "next_node": "elder_first"
+        },
+        {
+          "node_id": "elder_first",
+          "speaker_id": "narrator",
+          "speaker_name": "Bangsawan Tertua",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "...Anakku. Di mana mereka menahan anakku?",
+          "next_node": "cassian_kids"
+        },
+        {
+          "node_id": "cassian_kids",
+          "condition": {
+            "required_flag": "ch3_side_dock_done"
+          },
+          "speaker_id": "char_ch3_cassian",
+          "speaker_name": "Cassian",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Di penginapan dekat gerbang, dijaga dua orang. Pak Harlan yang tahu tempatnya. Orangku sudah di sana. Semuanya selamat.",
+          "next_node": "cassian_kids_b"
+        },
+        {
+          "node_id": "cassian_kids_b",
+          "condition": {
+            "blocked_by_flag": "ch3_side_dock_done"
+          },
+          "speaker_id": "char_ch3_cassian",
+          "speaker_name": "Cassian",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Di penginapan dekat gerbang, dijaga dua orang. Orangku sudah di sana sejak kita masuk. Semuanya selamat.",
+          "next_node": "young_noble"
+        },
+        {
+          "node_id": "young_noble",
+          "speaker_id": "narrator",
+          "speaker_name": "Bangsawan Muda",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "Waktu kau minta tolong di balai itu, aku angkat tangan paling cepat. Menolak. Aku bahkan nggak dengar kalian bicara apa.",
+          "next_node": "elder_sorry"
+        },
+        {
+          "node_id": "elder_sorry",
+          "speaker_id": "narrator",
+          "speaker_name": "Bangsawan Tertua",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "Kami semua begitu. Dan waktu giliran kami yang takut, yang datang malah kalian.",
+          "next_node": "raiden_choice"
+        },
+        {
+          "node_id": "raiden_choice",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "(Mereka menunggu. Kali ini mereka benar-benar mendengarkan.)",
+          "choices": [
+            {
+              "label": "Aku belum memaafkan. Tapi kalian bisa mulai dari Northwatch.",
+              "next_node": "northwatch"
+            },
+            {
+              "label": "Mulai sekarang, bicara. Jangan tunggu orang lain.",
+              "next_node": "speak"
+            }
+          ]
+        },
+        {
+          "node_id": "northwatch",
+          "speaker_id": "narrator",
+          "speaker_name": "Bangsawan Tertua",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Itu adil. Lebih adil dari kami.",
+          "next_node": "decree"
+        },
+        {
+          "node_id": "speak",
+          "speaker_id": "narrator",
+          "speaker_name": "Bangsawan Muda",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Aku mulai, ya. Namaku Aldric. Aku menolak surat itu.",
+          "next_node": "decree"
+        },
+        {
+          "node_id": "decree",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Satu per satu mereka menyebut namanya, lalu menandatangani surat yang lain. Maklumat buron atas nama Raiden dicabut.",
+          "next_node": "evelyn_chair"
+        },
+        {
+          "node_id": "evelyn_chair",
+          "condition": {
+            "recruited": "char_ch3_evelyn"
+          },
+          "speaker_id": "char_ch3_cassian",
+          "speaker_name": "Cassian",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Kursi ketujuh masih milik Lady Evelyn. Dia titip pesan: boleh dipakai siapa saja yang berani berdiri.",
+          "next_node": "cassian_letter"
+        },
+        {
+          "node_id": "cassian_letter",
+          "speaker_id": "char_ch3_cassian",
+          "speaker_name": "Cassian",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Dengan surat ini, penjaga Northwatch yang orang Central boleh pulang tanpa dicap pengkhianat. Yang tersisa cuma orang Zepharion.",
+          "next_node": "bram_hungry"
+        },
+        {
+          "node_id": "bram_hungry",
+          "speaker_id": "char_ch2_bramwell",
+          "speaker_name": "Bramwell",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Jadi... supnya aman, kan? Yang diracun cuma botolnya?",
+          "next_node": "raiden_home"
+        },
+        {
+          "node_id": "raiden_home",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "happy",
+          "portrait_side": "left",
+          "text": "Pulang dulu, Bram. Di rumah juga ada sup.",
+          "actions": [
+            {
+              "type": "give_item",
+              "item_id": "council_revocation",
+              "amount": 1
+            },
+            {
+              "type": "set_flag",
+              "flag_name": "ch3_extra_03_done",
+              "value": true
+            }
+          ],
           "next_node": null
         }
       ]
