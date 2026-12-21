@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/ShopInterior.tscn" id="shopinterior"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/RuneStand.tscn" id="runestand"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Shelf.tscn" id="shelf"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Crystal.tscn" id="crystal"]
+
+[node name="OakhavenHollowRuneShop" instance=ExtResource("shopinterior")]
+map_id = "eastern_hollow_rune_shop"
+
+[node name="Furniture1" parent="Props" instance=ExtResource("runestand")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -3.000, 0.000, -2.300)
+
+[node name="Furniture2" parent="Props" instance=ExtResource("runestand")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 2.800, 0.000, -2.300)
+
+[node name="Furniture3" parent="Props" instance=ExtResource("shelf")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -1.300, 0.000, -2.700)
+
+[node name="Furniture4" parent="Props" instance=ExtResource("crystal")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -4.000, 0.000, 1.600)
+
+[node name="Shopkeeper" parent="."]
+town_id = "eastern_hollow"
+facility_id = "rune_shop"
+
+[node name="ResidentSpawn" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.000, -1.100)
+
+[node name="ExitDoor" parent="."]
+target_scene_path = "res://scenes/world/chapter4/OakhavenHollow.tscn"
+spawn_id = "from_rune_shop"

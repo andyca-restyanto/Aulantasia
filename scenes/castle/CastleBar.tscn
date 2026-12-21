@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" path="res://scenes/world/props/TavernTable.tscn" id="taverntable"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Chair.tscn" id="chair"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Bed.tscn" id="bed"]
+[ext_resource type="Script" path="res://scripts/world/CastleResidentSpawner.gd" id="castleresidentspawner"]
 
 [node name="CastleBar" instance=ExtResource("1_houseinterior")]
 map_id = "castle_bar"
@@ -63,3 +64,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 2.2, 0, 0.6)
 [node name="ExitDoor" parent="."]
 target_scene_path = "res://scenes/world/chapter3/AethelCrownGate.tscn"
 spawn_id = "from_inn"
+
+[node name="Residents" type="Node3D" parent="."]
+script = ExtResource("castleresidentspawner")
+area_id = "courtyard_inn"

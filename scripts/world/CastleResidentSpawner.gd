@@ -19,13 +19,26 @@ const SPACING: Vector3 = Vector3(1.1, 0.0, 0.0)
 func _ready() -> void:
 	for facility_id: String in CastleRules.get_facilities_on_floor(floor_number, area_id):
 		var facility: Dictionary = CastleRules.get_facility(facility_id)
-		if not facility.has("position"):
+		# `positions` (per karakter) menempatkan penghuni tambahan di titik yang sudah diuji bebas
+		# tabrakan; yang tidak tercantum dijajarkan dari `position` dengan jarak SPACING.
+		var positions: Dictionary = (
+			DataManager.read_dict(facility, "positions") if facility.has("positions") else {})
+		var has_position: bool = facility.has("position")
+		if not has_position and positions.is_empty():
 			continue
-		var place: Vector3 = DataManager.read_vector3(facility, "position", Vector3.ZERO)
+		var place: Vector3 = (
+			DataManager.read_vector3(facility, "position", Vector3.ZERO) if has_position
+			else Vector3.ZERO)
 		for character_id: String in DataManager.get_ids("characters"):
 			if (
 					character_id == GameState.get_protagonist_id()
 					or CastleRules.get_post(character_id) != facility_id):
+				continue
+			if positions.has(character_id):
+				_spawn(character_id, facility_id,
+					DataManager.read_vector3(positions, character_id, place))
+				continue
+			if not has_position:
 				continue
 			_spawn(character_id, facility_id, place)
 			place += SPACING

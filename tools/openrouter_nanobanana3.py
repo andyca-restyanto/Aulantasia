@@ -7,6 +7,7 @@ OpenRouter pemilik kunci itu.
     python tools/openrouter_nanobanana3.py --check
     python tools/openrouter_nanobanana3.py --prompt "a wooden crate" --output assets/crate.png
     python tools/openrouter_nanobanana3.py --batch --dry-run
+    python tools/openrouter_nanobanana3.py --batch --config tools/openrouter_ch4.json --dry-run
 
 Aturan batch (nama berkas, tahap, gambar yang dilewati) dan penyimpanannya dipakai bersama
 `nano_banana.py`, yang menghubungi Google langsung.
@@ -33,7 +34,9 @@ BASE_URL = os.environ.get("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1")
 APP_TITLE = "Chronicles of Aulantasia"
 # Hanya penanda aplikasi di OpenRouter, jadi alamatnya tidak harus bisa dibuka.
 APP_URL = os.environ.get("OPENROUTER_APP_URL", "https://chronicles-of-aulantasia.local")
-GROUPS = ["character", "npc", "horse"]
+# `horse`, `boss`, dan `race` adalah gambar lepas di `images` (kunci `group`, bawaan `horse`);
+# `portrait` disusun dari `portraits` di konfigurasi.
+GROUPS = ["character", "npc", "horse", "boss", "race", "portrait"]
 # Permintaan yang ditolak sebelum dikerjakan, jadi aman diulang tanpa ditagih dua kali.
 RETRY_STATUSES = {429, 503, 529}
 # Kesalahan yang pasti terulang di gambar berikutnya; batch langsung berhenti.
@@ -79,15 +82,34 @@ def check_env_ignored() -> None:
         raise FatalError("Berkas .env belum diabaikan git. Tambahkan baris .env di .gitignore dulu.")
 
 
-def get_api_key() -> str:
+def find_api_key() -> str:
+    """Kunci dari environment variable atau .env; kosong bila belum diisi."""
     check_env_ignored()
     key = os.environ.get(API_KEY_VARIABLE, "").strip()
-    key = key or read_env_file(ENV_FILE).get(API_KEY_VARIABLE, "")
-    if not key:
-        raise FatalError(
-            f"{API_KEY_VARIABLE} belum diisi. Set environment variable itu, atau tulis "
+    return key or read_env_file(ENV_FILE).get(API_KEY_VARIABLE, "")
+
+
+def missing_key_message() -> str:
+    return (f"{API_KEY_VARIABLE} belum diisi. Set environment variable itu, atau tulis "
             f"{API_KEY_VARIABLE}=sk-or-... di {show_path(ENV_FILE)}. Lihat docs/openrouter.md.")
+
+
+def get_api_key() -> str:
+    key = find_api_key()
+    if not key:
+        raise FatalError(missing_key_message())
     return key
+
+
+def print_prompts_instead(tasks: list[ImageTask]) -> int:
+    """Tanpa kunci: hentikan, tetapi cetak promptnya supaya bisa dipakai di alat lain."""
+    print(f"GAGAL  {missing_key_message()}", file=sys.stderr)
+    print("Prompt dicetak di bawah supaya bisa dijalankan manual.\n", file=sys.stderr)
+    for task in tasks:
+        names = ", ".join(show_path(path) for path in task.references) or "-"
+        print(f"=== {show_path(task.output)} ({task.aspect_ratio or 'bebas'})\n"
+              f"REFERENSI: {names}\n{task.prompt}\n")
+    return 1
 
 
 def import_requests():
@@ -295,14 +317,25 @@ def run_single(options: argparse.Namespace) -> int:
     if options.dry_run:
         print(f"AKAN   {show_path(task.output)} ({task.model})\n{task.prompt}")
         return 0
-    run_task(Client(get_api_key()), task)
+    key = find_api_key()
+    if not key:
+        return print_prompts_instead([task])
+    run_task(Client(key), task)
     return 0
 
 
-def plan_images(config: dict, defaults: dict, options: argparse.Namespace) -> list[ImageTask]:
-    """Gambar lepas di luar susunan karakter x sheet, sekarang aset kuda."""
+def fill(lines: list[str] | str, values: dict) -> str:
+    text = "\n".join(lines) if isinstance(lines, list) else lines
+    return text.format_map(values) if values else text
+
+
+def plan_images(images: list[dict], defaults: dict, options: argparse.Namespace,
+                texts: dict | None = None) -> list[ImageTask]:
+    """Gambar lepas di luar susunan karakter x sheet: kuda, bos, dan acuan ras."""
+    values = {key: "\n".join(value) if isinstance(value, list) else value
+              for key, value in (texts or {}).items()}
     tasks = []
-    for image in config["images"]:
+    for image in images:
         if options.only and image["id"] not in options.only:
             continue
         output = core.ROOT / image["output"]
@@ -310,11 +343,44 @@ def plan_images(config: dict, defaults: dict, options: argparse.Namespace) -> li
             print(f"LEWATI {show_path(output)} sudah ada")
             continue
         tasks.append(ImageTask(
-            prompt="\n".join(image["prompt"]), output=output,
+            prompt=fill(image["prompt"], {**values, **image.get("values", {})}), output=output,
             references=[core.ROOT / path for path in image["references"]],
             model=options.model, aspect_ratio=image["aspect_ratio"],
             image_size=defaults["image_size"], background=defaults["background"]))
     return tasks
+
+
+def plan_portraits(portraits: dict, defaults: dict, options: argparse.Namespace) -> list[ImageTask]:
+    """Potret dialog: semua `neutral` dulu (meniru sheet arah depan), lalu emosi lain yang
+    meniru `neutral`-nya. Latarnya abu-abu terang karena potret ditampilkan apa adanya."""
+    folder = core.ROOT / portraits["output_dir"]
+    texts = {key: "\n".join(value) if isinstance(value, list) else value
+             for key, value in portraits["texts"].items()}
+    first, rest = [], []
+    for person in portraits["characters"]:
+        if options.only and person["id"] not in options.only:
+            continue
+        neutral = folder / f"{person['id']}_neutral.{portraits['extension']}"
+        for emotion in portraits["emotions"]:
+            output = folder / f"{person['id']}_{emotion}.{portraits['extension']}"
+            if output.exists() and not options.force:
+                print(f"LEWATI {show_path(output)} sudah ada")
+                continue
+            values = {**texts, **person, "emotion": emotion,
+                      "expression": person.get("expressions", {}).get(
+                          emotion, portraits["emotions"][emotion])}
+            if emotion == "neutral":
+                source = portraits["neutral"]
+                references = [core.ROOT / path.format_map(person) for path in source["references"]]
+            else:
+                source = portraits["variant"]
+                references = [neutral]
+            task = ImageTask(
+                prompt=fill(source["prompt"], values), output=output, references=references,
+                model=options.model, aspect_ratio="1:1", image_size=defaults["image_size"],
+                background=defaults["background"])
+            (first if emotion == "neutral" else rest).append(task)
+    return first + rest
 
 
 def run_batch(options: argparse.Namespace) -> int:
@@ -324,9 +390,13 @@ def run_batch(options: argparse.Namespace) -> int:
     base = core.load_config(options.config.parent / config["base"])
     groups = options.group or GROUPS
     people = (base["characters"] if "character" in groups else []) + (
-        config["npcs"] if "npc" in groups else [])
-    images = config["images"] if "horse" in groups else []
-    known = [entry["id"] for entry in people + images]
+        config.get("npcs", []) if "npc" in groups else [])
+    images = [image for image in config.get("images", [])
+              if image.get("group", "horse") in groups]
+    portraits = config.get("portraits") if "portrait" in groups else None
+    portrait_ids = [person["id"] for person in portraits["characters"]] if portraits else []
+    known = list(dict.fromkeys(
+        [entry["id"] for entry in people + images] + portrait_ids))
     core.pick(known, options.only, "ID")
 
     batch = core.Batch({**base, "characters": people}, options.size, None)
@@ -338,24 +408,51 @@ def run_batch(options: argparse.Namespace) -> int:
             only=[entry["id"] for entry in people if entry["id"] in options.only],
             sheet=options.sheet, force=options.force)
         stages = core.plan_batch(batch, wanted)
-    extra = [] if options.sheet else plan_images(
-        {"images": images}, batch.defaults, options)
-    if not stages and not extra:
+    # Acuan `before` yang dipakai tokoh terpilih ikut dibuat bila belum ada.
+    wanted_refs = {path for entry in people if entry["id"] in options.only
+                   for path in entry.get("references", [])}
+    options.only = options.only + [
+        image["id"] for image in images
+        if image.get("before") and image["output"] in wanted_refs and image["id"] not in options.only]
+    texts = config.get("texts", base.get("texts"))
+    # `before`: acuan yang dipakai sheet tokoh (mis. bentuk ras), jadi dibuat paling awal.
+    before = [] if options.sheet else plan_images(
+        [image for image in images if image.get("before")], batch.defaults, options, texts)
+    later = [image for image in images if not image.get("before")]
+    after = [] if options.sheet else plan_images(
+        [image for image in later if image.get("group", "horse") != "horse"],
+        batch.defaults, options, texts)
+    if portraits and not options.sheet:
+        after += plan_portraits(portraits, batch.defaults, options)
+    # Kuda hanya acuan bentuk, jadi paling akhir bila saldo tidak cukup untuk semuanya.
+    if not options.sheet:
+        after += plan_images(
+            [image for image in later if image.get("group", "horse") == "horse"],
+            batch.defaults, options, texts)
+    if not stages and not before and not after:
         print("Tidak ada gambar yang perlu dibuat.")
         return 0
 
-    core.check_plan(batch, stages, options.show_prompts)
-    for task in extra:
+    for task in before:
         print(f"AKAN   {show_path(task.output)}")
         if options.show_prompts:
             print(f"{task.prompt}\n")
-    count = sum(map(len, stages)) + len(extra)
+    core.check_plan(batch, stages, options.show_prompts, {task.output for task in before})
+    for task in after:
+        print(f"AKAN   {show_path(task.output)}")
+        if options.show_prompts:
+            print(f"{task.prompt}\n")
+    count = sum(map(len, stages)) + len(before) + len(after)
     price = base.get("price_per_image_usd", {}).get(batch.defaults["image_size"])
     cost = f", perkiraan ${price * count:.2f}" if price and options.model == DEFAULT_MODEL else ""
     print(f"{count} gambar {batch.defaults['image_size']}{cost} ({options.model})")
     if options.dry_run:
         return 0
-    client = Client(get_api_key())
+    key = find_api_key()
+    if not key:
+        planned = before + [batch.create_task(*item) for items in stages for item in items] + after
+        return print_prompts_instead(planned)
+    client = Client(key)
     if not options.yes and not confirm():
         print("Dibatalkan.")
         return 0
@@ -363,8 +460,9 @@ def run_batch(options: argparse.Namespace) -> int:
     failed: list[str] = []
     made: list[str] = []
     # Baru disusun saat gilirannya: arah lain memakai gambar arah depan yang baru jadi.
-    makers = [lambda item=item: batch.create_task(*item) for items in stages for item in items]
-    makers += [lambda task=task: task for task in extra]
+    makers = [lambda task=task: task for task in before]
+    makers += [lambda item=item: batch.create_task(*item) for items in stages for item in items]
+    makers += [lambda task=task: task for task in after]
     for index, make in enumerate(makers):
         if index:
             time.sleep(options.delay)
@@ -434,7 +532,7 @@ def parse_arguments() -> argparse.Namespace:
     single.add_argument("--aspect-ratio", choices=core.ASPECT_RATIOS)
     single.add_argument("--background", choices=core.BACKGROUNDS, default="auto")
 
-    batch = parser.add_argument_group("batch Chapter 3")
+    batch = parser.add_argument_group("batch (Chapter 3 bawaan; Chapter 4: --config tools/openrouter_ch4.json)")
     batch.add_argument("--batch", action="store_true", help="semua gambar yang belum ada")
     batch.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
     batch.add_argument("--group", nargs="+", choices=GROUPS, help="hanya kelompok ini")

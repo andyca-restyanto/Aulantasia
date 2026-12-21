@@ -4,8 +4,8 @@ Jalankan dari folder proyek (butuh Python dengan Pillow dan NumPy):
 
     python tools/build_sprite_sheets.py
 
-Masukan di assets/sprites/ atau assets/sprites/ch3/ (hasil tools/nano_banana.py); hasilnya selalu
-ditulis ke assets/sprites/:
+Masukan di assets/sprites/, assets/sprites/ch3/, atau assets/sprites/ch4/ (hasil tools/nano_banana.py
+dan tools/openrouter_nanobanana3.py); hasilnya selalu ditulis ke assets/sprites/:
     {id}_battle_sheet.jpeg, {id}_battle_enemy_sheet.jpeg
         -> {id}_battle_sheet.png (512x384)
     {id}_overworld_sheet.jpeg (arah depan) dan {id}_overworld_{arah}.jpeg
@@ -14,10 +14,15 @@ ditulis ke assets/sprites/:
 Gambar yang selnya tidak persegi (misalnya rasio 3:2) dipotong persegi mengikuti letak tokohnya,
 jadi badannya tidak menjadi gepeng.
 
+Awalan ID boleh dibatasi supaya sheet lama tidak ditulis ulang:
+
+    python tools/build_sprite_sheets.py --only char_ch4_ boss_ch4_ mon_ch4_ npc_ch4_
+
 Arah: frontleft, left, backleft, back (front_left dan back_left juga dikenali). Arah kanan tidak
 perlu digambar: CharacterSprite3D mencerminkan arah kiri dengan flip_h.
 """
 
+import argparse
 import sys
 from pathlib import Path
 
@@ -26,7 +31,7 @@ from PIL import Image, ImageFilter
 
 SPRITES = Path("assets/sprites")
 # Folder gambar mentah; yang lebih awal didahulukan bila nama berkasnya sama.
-SOURCES = [SPRITES / "ch3", SPRITES]
+SOURCES = [SPRITES / "ch4", SPRITES / "ch3", SPRITES]
 FRAME = 128
 COLUMNS, ROWS = 4, 3
 # Urutan baris = CharacterSprite3D.Facing dari DOWN sampai UP.
@@ -196,14 +201,21 @@ def find_stems(pattern: str) -> list[str]:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Mengolah sprite sheet mentah dari AI.")
+    parser.add_argument("--only", nargs="+", metavar="AWALAN", default=[""],
+                        help="hanya ID berawalan ini, misalnya char_ch4_")
+    prefixes = tuple(parser.parse_args().only)
     if not SPRITES.is_dir():
         sys.exit("Jalankan dari folder proyek (assets/sprites tidak ditemukan).")
     for stem in find_stems("*_battle*_sheet.jp*g"):
+        if not stem.startswith(prefixes):
+            continue
         output = SPRITES / f"{stem}.png"
         build_sheet(find_source(stem)).save(output)
         print(f"BUAT   {output}")
     for stem in find_stems("*_overworld_sheet.jp*g"):
-        build_overworld(stem.removesuffix("_overworld_sheet"))
+        if stem.startswith(prefixes):
+            build_overworld(stem.removesuffix("_overworld_sheet"))
 
 
 if __name__ == "__main__":

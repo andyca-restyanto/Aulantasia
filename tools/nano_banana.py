@@ -225,7 +225,9 @@ class Batch:
             for key, value in
             {**self.config["texts"], **sheet.get("values", {}), **character}.items()}
         references = []
-        for reference in source["references"]:
+        # Acuan tambahan milik tokoh itu sendiri (mis. bentuk ras Kobold), hanya di sheet pertama.
+        extra = character.get("references", []) if sheet.get("character_references") and not redraw else []
+        for reference in [*source["references"], *extra]:
             if reference.startswith("@"):
                 name = reference[1:]
                 references.append(
@@ -267,8 +269,11 @@ def plan_batch(batch: Batch, options: argparse.Namespace) -> list[list[tuple[dic
     return [stages[stage] for stage in sorted(stages)]
 
 
-def check_plan(batch: Batch, stages: list[list[tuple[dict, str]]], show_prompts: bool) -> None:
-    planned = {batch.get_output(*item) for items in stages for item in items}
+def check_plan(
+        batch: Batch, stages: list[list[tuple[dict, str]]], show_prompts: bool,
+        pending: set[Path] | None = None) -> None:
+    """`pending`: gambar lain yang dibuat lebih dulu di batch yang sama (mis. acuan ras)."""
+    planned = {batch.get_output(*item) for items in stages for item in items} | (pending or set())
     for items in stages:
         for item in items:
             task = batch.create_task(*item)

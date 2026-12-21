@@ -1438,9 +1438,19 @@ func can_trigger_dialogue(dialogue_id: String) -> bool:
 	return is_condition_met(DataManager.read_dict(dialogue, "trigger_condition"))
 
 
+## Chapter yang sedang dimainkan (1 sejak New Game; `set_chapter` 4 berarti Chapter 3 selesai).
+func get_current_chapter() -> int:
+	return completed_chapter + 1
+
+
 ## Memeriksa object kondisi dari JSON; semua kuncinya harus terpenuhi. Object kosong selalu terpenuhi.
 func is_condition_met(condition: Dictionary) -> bool:
 	for key: String in condition:
+		# Chapter yang sedang dimainkan paling tidak sekian (`set_chapter`), mis. pembuka Chapter 4.
+		if key == "min_chapter":
+			if get_current_chapter() < DataManager.read_int(condition, key, 1):
+				return false
+			continue
 		var target: String = DataManager.read_string(condition, key, "")
 		match key:
 			"required_flag":

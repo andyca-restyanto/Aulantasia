@@ -1,0 +1,386 @@
+{
+  "description": "Batch Chapter 4 untuk tools/openrouter_nanobanana3.py: 12 karakter dari `base`, warga ras baru, acuan ras, musuh ras, lima bos, dua kuda, dan potret dialog. Panduan: docs/openrouter.md dan docs/ch4_asset_manifest.md",
+  "base": "nano_banana_ch4.json",
+  "npcs": [
+    {
+      "id": "npc_ch4_kobold_citizen",
+      "name": "Warga Kobold",
+      "race_note": "The SECOND attached image (if present) is the race model sheet: copy the KOBOLD body plan exactly (short reptilian humanoid about 0.7 times human height, scaled snout, short tail, three-fingered clawed hands plus thumb). Use it only for anatomy, not for clothes, colors, layout or viewing angles: IGNORE its turnaround layout; in THIS sheet every one of the 12 cells is the front view.",
+      "references": [
+        "assets/references/ch4/race_kobold.jpeg"
+      ],
+      "look": "an ordinary adult Kobold townsperson of Burrowdeep, small reptilian humanoid with plain brown scales and a sand belly, short snout, round yellow eyes, small horns, short tail. Wearing a simple undyed grey-beige work tunic with a hood down, a brown belt with one pouch, dark glass goggles hanging at the neck, bare clawed feet.",
+      "hands": "both clawed hands empty, arms relaxed.",
+      "palette": "#8A6A4A brown scale, #D9C08A sand belly, #A89A86 grey-beige cloth, #5A3A26 belt, #F2C94C yellow eyes"
+    },
+    {
+      "id": "npc_ch4_lycan_citizen",
+      "name": "Warga Lycanthrope",
+      "race_note": "The SECOND attached image (if present) is the race model sheet: copy the LYCANTHROPE half-wolf body plan exactly (human face and build, upright wolf ears on top of the head, fur ruff on neck and forearms, clawed fingers, a bushy wolf tail). Use it only for anatomy, not for clothes or colors.",
+      "references": [
+        "assets/references/ch4/race_lycanthrope.jpeg"
+      ],
+      "look": "an ordinary adult Lycanthrope villager of Howlfen in calm half-wolf form, human face and build, upright brown-grey wolf ears, short dark brown hair, a modest fur ruff, a bushy brown-grey tail. Wearing a plain undyed beige tunic with a wrap belt, a short brown vest, wrapped dark trousers, leg wraps, barefoot with clawed toes. No bright or saturated green anywhere on the figure.",
+      "hands": "both hands empty, arms relaxed.",
+      "palette": "#7A6A5A brown-grey fur, #C9B89A beige cloth, #5A4030 brown vest, #3E3028 dark trousers, #D9A441 amber eyes"
+    }
+  ],
+  "images": [
+    {
+      "id": "race_kobold",
+      "group": "race",
+      "before": true,
+      "output": "assets/references/ch4/race_kobold.jpeg",
+      "aspect_ratio": "4:3",
+      "references": [
+        "assets/sprites/char_ch2_bramwell_overworld_sheet.jpeg"
+      ],
+      "prompt": [
+        "STYLE: 16-bit and 32-bit HD-2D JRPG pixel art style like Suikoden II Remaster, clean hand-placed pixels, crisp pixel edges, dark outline, rich cel-shaded ramps, soft top-left key light, top-down 35-degree isometric camera.",
+        "Use the attached sheet ONLY for pixel size, outline, lighting and figure height; nothing of the person in it remains.",
+        "RACE MODEL SHEET for a new fantasy race, used later as an anatomy reference.",
+        "SUBJECT: a KOBOLD, a short reptilian humanoid about 0.7 times the height of a human, upright on two digitigrade clawed feet, a scaled body, a short blunt snout with small nostrils, big round yellow eyes with dark pupils, small back-swept horns, a short thick tail, hands with three clawed fingers and a thumb. Friendly, curious, clever, NOT a monster or a dog.",
+        "PALETTE: #9A5E34 copper scale, #D9C08A sand belly, #C9783A tan scale, #F2C94C yellow eyes, #8A7A66 plain cloth.",
+        "LAYOUT: one image, 4:3 landscape, 4 columns x 3 rows = 12 equal square cells, the same plainly dressed figure in every cell at identical scale, feet on one baseline. Row 1: front view, three-quarter front-left, left profile, back view. Row 2: the same four views of an older member of the race. Row 3: the same four views of a child of the race.",
+        "Simple plain undyed tunic and trousers only, so the body shape is easy to read. No weapon.",
+        "ANATOMY: natural proportions, natural clearly drawn eyes of equal size, correctly jointed limbs.",
+        "BACKGROUND: perfectly flat solid chroma green #00FF00 everywhere. No text, no numbers, no grid lines, no borders, no shadow, no ground, no scenery, no glow. No bright or saturated green on the subject."
+      ]
+    },
+    {
+      "id": "race_lycanthrope",
+      "group": "race",
+      "before": true,
+      "output": "assets/references/ch4/race_lycanthrope.jpeg",
+      "aspect_ratio": "4:3",
+      "references": [
+        "assets/sprites/char_ch2_bramwell_overworld_sheet.jpeg"
+      ],
+      "prompt": [
+        "STYLE: 16-bit and 32-bit HD-2D JRPG pixel art style like Suikoden II Remaster, clean hand-placed pixels, crisp pixel edges, dark outline, rich cel-shaded ramps, soft top-left key light, top-down 35-degree isometric camera.",
+        "Use the attached sheet ONLY for pixel size, outline, lighting and figure height; nothing of the person in it remains.",
+        "RACE MODEL SHEET for a new fantasy race, used later as an anatomy reference.",
+        "SUBJECT: a LYCANTHROPE in the calm half-wolf form: a fully HUMAN FACE in every cell (human nose, human lips, human skin on the face, NO muzzle, NO snout, NO wolf head), human body proportions with a slightly wider jaw and short fangs, upright pointed wolf ears on top of the head instead of human ears, a thick fur ruff around the neck, fur on the forearms and shins, clawed fingers, a bushy wolf tail, amber eyes. Proud and calm, NOT a snarling beast.",
+        "PALETTE: #2E2E34 charcoal fur, #8A8C94 grey fur, #C9CCD4 silver fur, #D9A441 amber eyes, #8A7A66 plain cloth.",
+        "LAYOUT: one image, 4:3 landscape, 4 columns x 3 rows = 12 equal square cells, the same plainly dressed figure in every cell at identical scale, feet on one baseline. Row 1: front view, three-quarter front-left, left profile, back view. Row 2: the same four views of an older member of the race. Row 3: the same four views of a child of the race.",
+        "Simple plain undyed tunic and trousers only, so the body shape is easy to read. No weapon.",
+        "ANATOMY: natural proportions, natural clearly drawn eyes of equal size, correctly jointed limbs.",
+        "BACKGROUND: perfectly flat solid chroma green #00FF00 everywhere. No text, no numbers, no grid lines, no borders, no shadow, no ground, no scenery, no glow. No bright or saturated green on the subject."
+      ]
+    },
+    {
+      "id": "mon_ch4_moonmad_wolf",
+      "group": "race",
+      "output": "assets/sprites/ch4/mon_ch4_moonmad_wolf_battle_sheet.jpeg",
+      "aspect_ratio": "4:3",
+      "references": [
+        "assets/sprites/boss_ch2_misstown_commander_battle_sheet.jpeg",
+        "assets/references/ch4/race_lycanthrope.jpeg"
+      ],
+      "prompt": [
+        "STYLE: battle sprite sheet, 16-bit and 32-bit HD-2D JRPG pixel art style like Suikoden II Remaster, clean hand-placed pixels, crisp pixel edges, dark outline, rich cel-shaded ramps, soft top-left key light, top-down 35-degree isometric camera.",
+        "The FIRST attached sheet shows ONLY the battle layout, camera angle and figure height. The SECOND attached image shows the Lycanthrope race anatomy; this one is its full-wolf form.",
+        "SUBJECT: a Lycanthrope of the Moon-Marsh clan in full uncontrolled wolf form under the Blood Moon potion: a hulking hunched wolf-man, dark grey-black fur bristling, long muzzle with bared fangs, glowing dull red eyes, torn remains of a brown tunic and a broken bead necklace, long claws. Feral but clearly the same people as the calm clan members.",
+        "WEAPON: its own long black claws. Same design and same size in every cell; it stays fully inside its own cell and never goes lower than the feet.",
+        "PALETTE: #2A2A30 black fur, #6E7078 grey fur, #8E2A2A dull red eyes, #5A4030 torn leather, #E8E2D6 fangs.",
+        "DIRECTION: every one of the 12 cells is a three-quarter side view facing LEFT, toward unseen opponents beyond the left edge. Never flip, never turn toward the right or toward the viewer.",
+        "Row 1 (cells 1-4) is the idle battle-stance breathing loop. Row 2 (cells 5-8) is the wind-up. Row 3 (cells 9-12) is the attack: 9 swing, 10 hit, 11 follow-through, 12 back to stance.",
+        "LAYOUT: one image, 4:3 landscape, exactly 4 columns x 3 rows = 12 equal square cells. One full-body figure per cell, centered horizontally, feet on the same baseline near the bottom of every cell, identical scale in all 12 cells, figure height about 74% of the cell, empty margin on every side. Nothing may touch or cross a cell border.",
+        "ANATOMY: natural proportions, natural clearly drawn eyes of equal size, correctly jointed limbs.",
+        "BACKGROUND: perfectly flat solid chroma green #00FF00 everywhere. No text, no numbers, no grid lines, no borders, no shadow, no ground, no scenery, no glow. No bright or saturated green on the subject."
+      ]
+    },
+    {
+      "id": "mon_ch4_kobold_tunneler",
+      "group": "race",
+      "output": "assets/sprites/ch4/mon_ch4_kobold_tunneler_battle_sheet.jpeg",
+      "aspect_ratio": "4:3",
+      "references": [
+        "assets/sprites/boss_ch2_misstown_commander_battle_sheet.jpeg",
+        "assets/references/ch4/race_kobold.jpeg"
+      ],
+      "prompt": [
+        "STYLE: battle sprite sheet, 16-bit and 32-bit HD-2D JRPG pixel art style like Suikoden II Remaster, clean hand-placed pixels, crisp pixel edges, dark outline, rich cel-shaded ramps, soft top-left key light, top-down 35-degree isometric camera.",
+        "The FIRST attached sheet shows ONLY the battle layout, camera angle and figure height. The SECOND attached image shows the Kobold race anatomy; keep the short Kobold height.",
+        "SUBJECT: a Kobold forced into the Regent's mine crew: small reptilian humanoid with dull grey-brown scales, a scuffed iron mining helmet with an unlit lamp, dark glass goggles, a filthy canvas work smock with a stamped plain iron tag, leather knee pads, short tail, frightened but fighting.",
+        "WEAPON: a short iron pickaxe held in both clawed hands. Same design and same size in every cell; it stays fully inside its own cell and never goes lower than the feet.",
+        "PALETTE: #7A6A5A grey-brown scale, #5A5048 iron, #A08A6A canvas, #2A2A2E goggles, #C9A65A lamp brass.",
+        "DIRECTION: every one of the 12 cells is a three-quarter side view facing LEFT, toward unseen opponents beyond the left edge. Never flip, never turn toward the right or toward the viewer.",
+        "Row 1 (cells 1-4) is the idle battle-stance breathing loop. Row 2 (cells 5-8) is the wind-up. Row 3 (cells 9-12) is the attack: 9 swing, 10 hit, 11 follow-through, 12 back to stance.",
+        "LAYOUT: one image, 4:3 landscape, exactly 4 columns x 3 rows = 12 equal square cells. One full-body figure per cell, centered horizontally, feet on the same baseline near the bottom of every cell, identical scale in all 12 cells, figure height about 62% of the cell, empty margin on every side. Nothing may touch or cross a cell border.",
+        "ANATOMY: natural proportions, natural clearly drawn eyes of equal size, correctly jointed limbs.",
+        "BACKGROUND: perfectly flat solid chroma green #00FF00 everywhere. No text, no numbers, no grid lines, no borders, no shadow, no ground, no scenery, no glow. No bright or saturated green on the subject."
+      ]
+    },
+    {
+      "id": "boss_ch4_plague_inspector",
+      "group": "boss",
+      "output": "assets/sprites/ch4/boss_ch4_plague_inspector_battle_sheet.jpeg",
+      "aspect_ratio": "4:3",
+      "references": [
+        "assets/sprites/boss_ch2_misstown_commander_battle_sheet.jpeg"
+      ],
+      "prompt": [
+        "STYLE: battle sprite sheet, 16-bit and 32-bit HD-2D JRPG pixel art style like Suikoden II Remaster, clean hand-placed pixels, crisp pixel edges, dark outline, rich cel-shaded ramps, soft top-left key light, top-down 35-degree isometric camera.",
+        "The attached sheet shows ONLY the battle layout, camera angle and figure height; nothing of the person in it remains.",
+        "SUBJECT: the Chief Plague Inspector of the Council, a tall gaunt man in a long white surgeon's coat with a pale-gold Council sash, a smooth white porcelain half-mask over the upper face, thin grey hair combed flat, black rubber gloves, a belt of glass vials of murky violet liquid, black boots.",
+        "WEAPON: a long brass censer on a chain swinging from the right hand, puffing thin violet smoke that stays inside the cell. Same design and same size in every cell; it stays fully inside its own cell and never goes lower than the feet.",
+        "PALETTE: #EDEBE4 coat white, #E6C77A pale gold, #6A4A8A murky violet, #2A2A2E black, #B08A45 brass.",
+        "DIRECTION: every one of the 12 cells is a three-quarter side view facing LEFT, toward unseen opponents beyond the left edge. Never flip, never turn toward the right or toward the viewer.",
+        "Row 1 (cells 1-4) is the idle battle-stance breathing loop. Row 2 (cells 5-8) is the wind-up. Row 3 (cells 9-12) is the attack: 9 swing, 10 hit, 11 follow-through, 12 back to stance.",
+        "LAYOUT: one image, 4:3 landscape, exactly 4 columns x 3 rows = 12 equal square cells. One full-body figure per cell, centered horizontally, feet on the same baseline near the bottom of every cell, identical scale in all 12 cells, figure height about 78% of the cell, empty margin on every side. Nothing may touch or cross a cell border.",
+        "ANATOMY: natural proportions, natural clearly drawn eyes of equal size, correctly jointed limbs.",
+        "BACKGROUND: perfectly flat solid chroma green #00FF00 everywhere. No text, no numbers, no grid lines, no borders, no shadow, no ground, no scenery, no glow. No bright or saturated green on the subject."
+      ]
+    },
+    {
+      "id": "boss_ch4_ondine_vass",
+      "group": "boss",
+      "output": "assets/sprites/ch4/boss_ch4_ondine_vass_battle_sheet.jpeg",
+      "aspect_ratio": "4:3",
+      "references": [
+        "assets/sprites/boss_ch2_misstown_commander_battle_sheet.jpeg"
+      ],
+      "prompt": [
+        "STYLE: battle sprite sheet, 16-bit and 32-bit HD-2D JRPG pixel art style like Suikoden II Remaster, clean hand-placed pixels, crisp pixel edges, dark outline, rich cel-shaded ramps, soft top-left key light, top-down 35-degree isometric camera.",
+        "The attached sheet shows ONLY the battle layout, camera angle and figure height; nothing of the person in it remains.",
+        "SUBJECT: Ondine Vass, master of the Brineport Salt Guild, a tall imperious woman in her fifties, silver hair in a high coiled bun pinned with white salt-crystal spikes, cold pale-blue eyes, a long deep-sea-blue greatcoat with white salt-crust embroidery and a high collar, a heavy pearl-and-crystal necklace, black gloves, black boots.",
+        "WEAPON: a tall cane-harpoon of black wood with a silver barbed tip, used like a duelling spear. Same design and same size in every cell; it stays fully inside its own cell and never goes lower than the feet.",
+        "PALETTE: #1E3A5A deep sea blue, #F2F2F0 salt white, #A9C4D9 pale blue, #C9CCD4 silver, #1B1B20 black.",
+        "DIRECTION: every one of the 12 cells is a three-quarter side view facing LEFT, toward unseen opponents beyond the left edge. Never flip, never turn toward the right or toward the viewer.",
+        "Row 1 (cells 1-4) is the idle battle-stance breathing loop. Row 2 (cells 5-8) is the wind-up. Row 3 (cells 9-12) is the attack: 9 swing, 10 hit, 11 follow-through, 12 back to stance.",
+        "LAYOUT: one image, 4:3 landscape, exactly 4 columns x 3 rows = 12 equal square cells. One full-body figure per cell, centered horizontally, feet on the same baseline near the bottom of every cell, identical scale in all 12 cells, figure height about 78% of the cell, empty margin on every side. Nothing may touch or cross a cell border.",
+        "ANATOMY: natural proportions, natural clearly drawn eyes of equal size, correctly jointed limbs.",
+        "BACKGROUND: perfectly flat solid chroma green #00FF00 everywhere. No text, no numbers, no grid lines, no borders, no shadow, no ground, no scenery, no glow. No bright or saturated green on the subject."
+      ]
+    },
+    {
+      "id": "boss_ch4_moonmad_alpha",
+      "group": "boss",
+      "output": "assets/sprites/ch4/boss_ch4_moonmad_alpha_battle_sheet.jpeg",
+      "aspect_ratio": "4:3",
+      "references": [
+        "assets/sprites/boss_ch2_misstown_commander_battle_sheet.jpeg"
+      ],
+      "prompt": [
+        "STYLE: battle sprite sheet, 16-bit and 32-bit HD-2D JRPG pixel art style like Suikoden II Remaster, clean hand-placed pixels, crisp pixel edges, dark outline, rich cel-shaded ramps, soft top-left key light, top-down 35-degree isometric camera.",
+        "The attached sheet shows ONLY the battle layout, camera angle and figure height; nothing of the person in it remains.",
+        "SUBJECT: the Moon-Mad Alpha, Fenrik's father driven berserk by a huge dose of Blood Moon potion: a giant hulking werewolf twice the bulk of a man, silver-grey fur matted with marsh mud, a scarred long muzzle, glowing dull red eyes, broken iron shackles with chain stubs on both wrists, a torn clan sash of dark violet around the waist.",
+        "WEAPON: its own huge claws, and the broken chain stubs swinging from the shackles. Same design and same size in every cell; it stays fully inside its own cell and never goes lower than the feet.",
+        "PALETTE: #8A8C94 silver-grey fur, #4A4038 marsh mud, #8E2A2A dull red, #5A5A60 iron, #4E2A4A dark violet.",
+        "DIRECTION: every one of the 12 cells is a three-quarter side view facing LEFT, toward unseen opponents beyond the left edge. Never flip, never turn toward the right or toward the viewer.",
+        "Row 1 (cells 1-4) is the idle battle-stance breathing loop. Row 2 (cells 5-8) is the wind-up. Row 3 (cells 9-12) is the attack: 9 swing, 10 hit, 11 follow-through, 12 back to stance.",
+        "LAYOUT: one image, 4:3 landscape, exactly 4 columns x 3 rows = 12 equal square cells. One full-body figure per cell, centered horizontally, feet on the same baseline near the bottom of every cell, identical scale in all 12 cells, figure height about 88% of the cell, empty margin on every side. Nothing may touch or cross a cell border.",
+        "ANATOMY: natural proportions, natural clearly drawn eyes of equal size, correctly jointed limbs.",
+        "BACKGROUND: perfectly flat solid chroma green #00FF00 everywhere. No text, no numbers, no grid lines, no borders, no shadow, no ground, no scenery, no glow. No bright or saturated green on the subject."
+      ]
+    },
+    {
+      "id": "boss_ch4_soul_excavator",
+      "group": "boss",
+      "output": "assets/sprites/ch4/boss_ch4_soul_excavator_battle_sheet.jpeg",
+      "aspect_ratio": "4:3",
+      "references": [
+        "assets/sprites/boss_ch2_misstown_commander_battle_sheet.jpeg"
+      ],
+      "prompt": [
+        "STYLE: battle sprite sheet, 16-bit and 32-bit HD-2D JRPG pixel art style like Suikoden II Remaster, clean hand-placed pixels, crisp pixel edges, dark outline, rich cel-shaded ramps, soft top-left key light, top-down 35-degree isometric camera.",
+        "The attached sheet shows ONLY the battle layout, camera angle and figure height; nothing of the person in it remains.",
+        "SUBJECT: the Soul Excavator, a huge iron mining construct built by Zepharion: a squat riveted iron body on two thick legs, a round glass furnace core in the chest glowing pale violet with drifting soul-light, two heavy arms ending in a spiral drill (right) and a three-claw grabber (left), steam vents on the shoulders, a small dark visor slit for a head. Soot and rock dust on the plates.",
+        "WEAPON: the spiral drill arm on the right and the claw grabber on the left are part of its body. Same design and same size in every cell; it stays fully inside its own cell and never goes lower than the feet.",
+        "PALETTE: #4A4A52 iron, #2A2A30 soot, #B9A6E6 pale violet soul-light, #8C3A1C Zepharion rust red, #C9B08A rock dust.",
+        "DIRECTION: every one of the 12 cells is a three-quarter side view facing LEFT, toward unseen opponents beyond the left edge. Never flip, never turn toward the right or toward the viewer.",
+        "Row 1 (cells 1-4) is the idle battle-stance breathing loop. Row 2 (cells 5-8) is the wind-up. Row 3 (cells 9-12) is the attack: 9 swing, 10 hit, 11 follow-through, 12 back to stance.",
+        "LAYOUT: one image, 4:3 landscape, exactly 4 columns x 3 rows = 12 equal square cells. One full-body figure per cell, centered horizontally, feet on the same baseline near the bottom of every cell, identical scale in all 12 cells, figure height about 90% of the cell, empty margin on every side. Nothing may touch or cross a cell border.",
+        "ANATOMY: natural proportions, natural clearly drawn eyes of equal size, correctly jointed limbs.",
+        "BACKGROUND: perfectly flat solid chroma green #00FF00 everywhere. No text, no numbers, no grid lines, no borders, no shadow, no ground, no scenery, no glow. No bright or saturated green on the subject."
+      ]
+    },
+    {
+      "id": "boss_ch4_regent_thorne",
+      "group": "boss",
+      "output": "assets/sprites/ch4/boss_ch4_regent_thorne_battle_sheet.jpeg",
+      "aspect_ratio": "4:3",
+      "references": [
+        "assets/sprites/boss_ch2_misstown_commander_battle_sheet.jpeg"
+      ],
+      "prompt": [
+        "STYLE: battle sprite sheet, 16-bit and 32-bit HD-2D JRPG pixel art style like Suikoden II Remaster, clean hand-placed pixels, crisp pixel edges, dark outline, rich cel-shaded ramps, soft top-left key light, top-down 35-degree isometric camera.",
+        "The attached sheet shows ONLY the battle layout, camera angle and figure height; nothing of the person in it remains.",
+        "SUBJECT: Regent Malvern Thorne of Dawnspire, a lean upright man in his sixties, slicked-back white hair, a sharp hawk nose and thin smile, cold hazel eyes. Wearing ornate long robes of dawn-orange and deep crimson with pale-gold sunrise embroidery, a high stiff collar, a heavy gold chain of office with a forged copy of the Margravine's seal, rings on every finger.",
+        "WEAPON: a tall gold scepter topped with a sunburst, and a false-dawn rune glowing sickly pale orange on the back of his left hand. Same design and same size in every cell; it stays fully inside its own cell and never goes lower than the feet.",
+        "PALETTE: #D9772E dawn orange, #7A1E2A deep crimson, #E6C77A pale gold, #F2EEE6 white hair, #F0B060 false-dawn glow.",
+        "DIRECTION: every one of the 12 cells is a three-quarter side view facing LEFT, toward unseen opponents beyond the left edge. Never flip, never turn toward the right or toward the viewer.",
+        "Row 1 (cells 1-4) is the idle battle-stance breathing loop. Row 2 (cells 5-8) is the wind-up. Row 3 (cells 9-12) is the attack: 9 swing, 10 hit, 11 follow-through, 12 back to stance.",
+        "LAYOUT: one image, 4:3 landscape, exactly 4 columns x 3 rows = 12 equal square cells. One full-body figure per cell, centered horizontally, feet on the same baseline near the bottom of every cell, identical scale in all 12 cells, figure height about 78% of the cell, empty margin on every side. Nothing may touch or cross a cell border.",
+        "ANATOMY: natural proportions, natural clearly drawn eyes of equal size, correctly jointed limbs.",
+        "BACKGROUND: perfectly flat solid chroma green #00FF00 everywhere. No text, no numbers, no grid lines, no borders, no shadow, no ground, no scenery, no glow. No bright or saturated green on the subject."
+      ]
+    },
+    {
+      "id": "horse_ch4_dawnspire_destrier",
+      "group": "horse",
+      "output": "assets/references/ch4/horse_ch4_dawnspire_destrier.jpeg",
+      "aspect_ratio": "4:3",
+      "references": [
+        "assets/references/horse_reference.jpeg"
+      ],
+      "prompt": [
+        "STYLE: 16-bit and 32-bit HD-2D JRPG pixel art style like Suikoden II Remaster, clean hand-placed pixels, crisp pixel edges, dark outline, rich cel-shaded ramps, soft top-left key light, top-down 35-degree isometric camera.",
+        "Use the attached image as the exact reference for the horse: same build, head shape, mane, shading, outline and pixel size.",
+        "SUBJECT: a dappled grey war horse of the Dawnspire gate guard, tall and muscular, pale grey coat with darker dapples, white mane and tail, steel chanfron on the face, a dawn-orange caparison with a plain pale-gold sunrise band, brown leather saddle and bridle. No rider.",
+        "LAYOUT: 2 columns x 2 rows, one full horse per cell, identical scale, hooves on the same baseline, all facing LEFT: 1 standing calmly, 2 head lowered and grazing, 3 walking, 4 galloping with all legs gathered.",
+        "ANATOMY: realistic horse proportions exactly like the attached reference: deep chest, long neck, four correctly jointed legs, natural clearly drawn dark eyes, dark hooves.",
+        "BACKGROUND: perfectly flat solid chroma green #00FF00 everywhere. No text, no numbers, no grid lines, no borders, no shadow, no ground, no scenery, no glow. No bright or saturated green on the subject."
+      ]
+    },
+    {
+      "id": "horse_ch4_brineport_cob",
+      "group": "horse",
+      "output": "assets/references/ch4/horse_ch4_brineport_cob.jpeg",
+      "aspect_ratio": "4:3",
+      "references": [
+        "assets/references/horse_reference.jpeg"
+      ],
+      "prompt": [
+        "STYLE: 16-bit and 32-bit HD-2D JRPG pixel art style like Suikoden II Remaster, clean hand-placed pixels, crisp pixel edges, dark outline, rich cel-shaded ramps, soft top-left key light, top-down 35-degree isometric camera.",
+        "Use the attached image as the exact reference for the horse: head shape, shading, outline and pixel size; the build is stockier.",
+        "SUBJECT: a stocky dun cart horse of the Brineport salt docks, sandy-brown coat with a dark dorsal stripe, black mane, feathered lower legs, a heavy brown leather collar harness with brass fittings and a salt-stained blue blanket. No rider, no cart.",
+        "LAYOUT: 2 columns x 2 rows, one full horse per cell, identical scale, hooves on the same baseline, all facing LEFT: 1 standing calmly, 2 head lowered and grazing, 3 walking, 4 trotting.",
+        "ANATOMY: realistic horse proportions, four correctly jointed legs, natural clearly drawn dark eyes, dark hooves.",
+        "BACKGROUND: perfectly flat solid chroma green #00FF00 everywhere. No text, no numbers, no grid lines, no borders, no shadow, no ground, no scenery, no glow. No bright or saturated green on the subject."
+      ]
+    }
+  ],
+  "portraits": {
+    "output_dir": "assets/portraits/ch4",
+    "extension": "jpg",
+    "emotions": {
+      "neutral": "calm, natural resting expression",
+      "angry": "angry: brows lowered, eyes narrowed to a hard stare, jaw set",
+      "sad": "sad: gaze lowered to the side, inner brows slightly raised, mouth closed and heavy",
+      "surprised": "surprised: brows raised, eyes a little wider, lips just parted",
+      "happy": "happy: a warm genuine smile, eyes slightly narrowed"
+    },
+    "texts": {
+      "style": "STYLE: dialogue portrait for a game in 16-bit and 32-bit HD-2D JRPG pixel art style like Suikoden II Remaster; the portrait itself is a hand-painted 1990s JRPG bust illustration with crisp cel-shaded lineart, painterly watercolor shading, natural proportions and natural clearly drawn eyes of equal size.",
+      "composition": "COMPOSITION: square 1:1, head and upper chest, head centered with a small margin above the hair (and ears or horns), three-quarter view turned slightly to the left of the image, soft key light from the upper left.",
+      "background": "BACKGROUND: clean flat solid light gray #DFE1E5. No text, no frame, no weapon, no scenery."
+    },
+    "neutral": {
+      "references": [
+        "assets/sprites/ch4/{id}_overworld_sheet.jpeg",
+        "assets/portraits/hero_01_neutral.jpg"
+      ],
+      "prompt": [
+        "{style}",
+        "The FIRST attached image shows the character: keep the same face, age, hair, species features, outfit and colors. The SECOND attached image shows ONLY the painting style, framing and background; nothing of the young man in it remains.",
+        "CHARACTER: {look} Show only the head and upper chest; ignore clothing details below the chest.",
+        "PALETTE: {palette}.",
+        "EXPRESSION: {expression}.",
+        "{composition}",
+        "{background}"
+      ]
+    },
+    "variant": {
+      "prompt": [
+        "{style}",
+        "Use the attached portrait as the exact reference. Redraw the SAME person with the same face, age, hair, species features, outfit, colors, brush style, framing, size and light gray background.",
+        "ONLY CHANGE the facial expression to {expression}.",
+        "Keep the eyes natural and equal in size, looking like the same person. No streaming tears, no comic symbols, no hands in the picture.",
+        "{composition}",
+        "{background}"
+      ]
+    },
+    "characters": [
+      {
+        "id": "char_ch4_fenrik",
+        "look": "a 24-year-old Lycanthrope warrior of the Moon-Marsh clan in half-wolf form, tall, lean and muscular, shaggy charcoal-black hair, upright grey wolf ears, sharp amber eyes, a human face with a short fang showing, a thick grey fur ruff on the neck and grey fur on the forearms, a bushy grey wolf tail. Wearing a sleeveless dark brown leather jerkin laced with cord, a moon-shaped bone charm on a thong, dark grey wrapped trousers, leg wraps, barefoot with clawed toes. No bright or saturated green anywhere on the figure.",
+        "palette": "#2E2E34 charcoal, #8A8C94 wolf grey, #5A4030 dark leather, #D9A441 amber, #E8E2D6 bone",
+        "expressions": {
+          "neutral": "proud and guarded, steady amber stare, mouth closed, ears upright",
+          "happy": "a rare wolfish grin showing one fang, eyes softening",
+          "angry": "snarling, fangs bared, ears pinned back, brows low",
+          "sad": "ears drooping, gaze lowered, jaw tight",
+          "surprised": "ears shot up, eyes wide, mouth slightly open"
+        }
+      },
+      {
+        "id": "char_ch4_amara",
+        "look": "a 26-year-old human sun priestess of Sunscar Terrace, slender and calm, warm bronze skin, very long black hair in one thick braid with small gold sun pins, gentle dark brown eyes, a thin gold circlet. Wearing a white linen priestess robe with a saffron-orange sash and saffron hem, short white shoulder cape, strings of tiny pale salt-crystal beads at the wrists, brown sandals.",
+        "palette": "#F3EEE2 linen white, #E38A2C saffron, #C79A3A gold, #8A5A3A bronze skin, #1E1A1A black hair"
+      },
+      {
+        "id": "char_ch4_aldric",
+        "look": "a 38-year-old human knight-captain of the Dawnspire gate guard, broad and steady, short dark-blond hair greying at the temples, short beard, a small scar on the chin, steady grey-blue eyes. Wearing polished steel plate armour with rounded pauldrons, a long dawn-orange tabard with a plain pale-gold sunrise band across the chest, brown leather belt, steel greaves.",
+        "palette": "#B9C0C9 steel, #D9772E dawn orange, #E6C77A pale gold, #6A4A30 leather, #BFA07A dark blond"
+      },
+      {
+        "id": "char_ch4_wren",
+        "look": "a 19-year-old human forest ranger girl from Oakhaven Hollow, wiry and quick, short messy auburn hair, freckles, bright hazel eyes. Wearing an oak-brown hooded short cloak, an ochre-yellow tunic with leather bracers, a quiver strap across the chest, brown leggings, soft knee-high moccasin boots. No bright or saturated green anywhere on the figure.",
+        "palette": "#6B4A2E oak brown, #C79A3A ochre, #A3532E auburn, #3E2E22 dark leather, #E7C9A8 skin"
+      },
+      {
+        "id": "char_ch4_nerys",
+        "look": "a 29-year-old human harpoon fisherwoman of Brineport, athletic, sun-tanned skin, thick black hair tied back with a faded sea-blue bandana, sharp dark eyes, a confident grin. Wearing a sleeveless salt-stained oilskin vest in dark teal over a cream shirt with rolled sleeves, a coil of rope at the hip, knee-length navy fisher trousers, tall brown rubber-like boots.",
+        "palette": "#2C5A66 dark teal, #3A6E9E sea blue, #F0E6D0 cream, #23314A navy, #B07A52 tan skin"
+      },
+      {
+        "id": "char_ch4_skrit",
+        "look": "a 17-year-old young Kobold sapper from Burrowdeep, small and wiry, copper-brown scales with a paler sand-coloured belly and throat, a short blunt snout, big round yellow eyes, small back-swept horns, a short thick tail. Dark round glass goggles pushed up on the forehead. Wearing patched rust-brown leather overalls with many small pouches, a red scarf, fingerless gloves, bare clawed feet.",
+        "palette": "#9A5E34 copper scale, #D9C08A sand belly, #6E3A22 rust leather, #B33A2E red scarf, #F2C94C yellow eyes",
+        "expressions": {
+          "neutral": "bright curious grin, big round eyes",
+          "happy": "huge open-mouthed laugh, eyes squeezed shut",
+          "angry": "snout wrinkled, little fangs bared, puffed up",
+          "sad": "eyes watery and big, snout down, horns drooping",
+          "surprised": "eyes huge and round, snout open, goggles slipping"
+        }
+      },
+      {
+        "id": "char_ch4_edda",
+        "look": "a 45-year-old human ferry master of Eastwatch Ford, broad-shouldered and strong, weathered tanned face, grey-streaked brown hair in a tight bun, crow's feet, steady brown eyes. Wearing a long mustard-brown oilskin coat over a dark blue knitted sweater, a coil of thick rope over one shoulder, dark trousers tucked into tall boots.",
+        "palette": "#A07A35 mustard oilskin, #2F3E5C dark blue, #7A5A3A brown hair, #C2A27A rope, #B98A6A skin"
+      },
+      {
+        "id": "char_ch4_marlow",
+        "look": "a 52-year-old human innkeeper of Brineport, stout and warm, balding head with thick grey mutton-chop side whiskers, rosy cheeks, kind small eyes. Wearing a rolled-sleeve cream shirt, a burgundy waistcoat, a long off-white apron, a towel over one shoulder, brown trousers, sturdy shoes.",
+        "palette": "#7A2E35 burgundy, #F0E6D2 cream, #E9E1CF apron, #B08A45 brass, #C98F72 skin"
+      },
+      {
+        "id": "char_ch4_corvina",
+        "look": "a 34-year-old Kobold gear merchant woman from Burrowdeep, small and plump, tan-orange scales with a cream belly, a short snout, sharp golden eyes behind small round dark-glass spectacles, swept-back short horns with two brass rings. Wearing a deep-plum merchant vest with brass buttons over a cream blouse, a brown leather tool apron with many pockets, a short tail with a brass band, bare clawed feet.",
+        "palette": "#C9783A tan-orange scale, #EDE0C0 cream, #4E2A4A deep plum, #B08A45 brass, #5A3A26 leather",
+        "expressions": {
+          "neutral": "shrewd merchant smile over the spectacles",
+          "happy": "delighted toothy grin, spectacles glinting",
+          "angry": "glaring sharply over the spectacles, snout scrunched",
+          "sad": "spectacles lowered, a tired sigh",
+          "surprised": "spectacles sliding down the snout, eyes wide"
+        }
+      },
+      {
+        "id": "char_ch4_ulva",
+        "look": "a 71-year-old Lycanthrope herbalist grandmother of the Moon-Marsh clan in half-wolf form, small and slightly stooped, long white hair in two braids, upright silver wolf ears, wise pale-gold eyes, a soft silver fur ruff, a bushy silver tail. Wearing a dusty violet knitted shawl over a dark brown wrap dress, many small herb pouches on a cord belt, bead necklace with a crescent moon. No bright or saturated green anywhere on the figure.",
+        "palette": "#6A5A8A dusty violet, #C9CCD4 silver fur, #4A3426 dark brown, #D8C07A pale gold, #F2EEE6 white hair",
+        "expressions": {
+          "neutral": "calm knowing half-smile, kind old eyes",
+          "happy": "warm grandmotherly laugh, eyes crinkled",
+          "angry": "stern scolding look, ears back",
+          "sad": "tired eyes looking far away, ears low",
+          "surprised": "brows up, ears forward, mouth a small o"
+        }
+      },
+      {
+        "id": "char_ch4_aurel",
+        "look": "a 31-year-old human glassblower of Sunscar Terrace, lanky, curly copper-red hair tied in a short tail, light freckles, cheerful warm brown eyes, amber-tinted protective goggles pushed up on the forehead. Wearing a scorched leather apron over a rust-orange short-sleeved shirt, thick leather gloves tucked in the belt, tan trousers, work boots.",
+        "palette": "#B5552E rust orange, #6B4A30 leather, #C27A3A copper hair, #D9A441 amber, #E3C6A8 skin"
+      },
+      {
+        "id": "char_ch4_percival",
+        "look": "a 41-year-old human herald of the Council of Six Cities, tall and thin, neatly combed dark brown hair with a side part, clean-shaven, anxious honest blue eyes. Wearing a long royal-navy herald tabard over a white high-collared shirt, a pale-gold sash with six small plain gold discs in a row, dark grey trousers, polished black shoes.",
+        "palette": "#1F2E5A royal navy, #E6C77A pale gold, #F2F0EA white, #A33A34 wax red, #4A3426 dark brown"
+      }
+    ]
+  }
+}

@@ -1,0 +1,379 @@
+{
+  "description": "Gambar mentah 12 karakter Chapter 4 untuk tools/openrouter_nanobanana3.py (lewat tools/openrouter_ch4.json). Panduan: docs/openrouter.md",
+  "output_dir": "assets/sprites/ch4",
+  "existing_dir": "assets/sprites",
+  "defaults": {
+    "model": "gemini-nano-banana-3",
+    "aspect_ratio": "4:3",
+    "image_size": "1K",
+    "background": "opaque",
+    "extension": "jpeg",
+    "thinking": "medium"
+  },
+  "price_per_image_usd": {
+    "1K": 0.042,
+    "2K": 0.063,
+    "4K": 0.13,
+    "8K": 0.36
+  },
+  "texts": {
+    "style": "STYLE: 16-bit and 32-bit HD-2D JRPG character sprite sheet in the look of a remastered 1990s classic, clean hand-placed pixels, crisp pixel edges, dark outline, rich cel-shaded ramps, soft top-left key light, full body, top-down 35-degree isometric camera, body upright, compact heroic proportions about 4 heads tall.",
+    "rows": [
+      "Row 1, IDLE (4 frames, seamless loop): standing still and breathing; the feet never move.",
+      "Row 2, WALK (4 frames, seamless loop): 1 left foot forward, 2 passing pose, 3 right foot forward, 4 passing pose. Free arms swing opposite to the legs.",
+      "Row 3, RUN (4 frames, seamless loop): 1 left foot driving forward with a long stride, 2 passing pose, 3 right foot driving forward with a long stride, 4 passing pose. The torso leans forward while the chest keeps facing the same direction."
+    ],
+    "layout": "LAYOUT: one image, 4:3 landscape, exactly 4 columns x 3 rows = 12 equal square cells. One full-body figure centred in each cell, feet on the same baseline near the bottom of every cell, identical scale in all 12 cells, figure height about 85% of the cell, empty margin on every side. Nothing may touch or cross into a neighbouring cell.",
+    "anatomy": "ANATOMY: natural body proportions, natural clearly drawn eyes of equal size, symmetrical face, two arms, two legs, five-fingered hands (a Kobold has three clawed fingers and a thumb).",
+    "background": "BACKGROUND: perfectly flat solid chroma green #00FF00 in every cell. No text, no numbers, no grid lines, no borders, no shadow, no ground, no scenery, no glow. No bright or saturated green on the character."
+  },
+  "sheets": {
+    "overworld_sheet": {
+      "stage": 1,
+      "references": [
+        "assets/sprites/char_ch2_bramwell_overworld_sheet.jpeg"
+      ],
+      "prompt": [
+        "{style}",
+        "Use the attached sheet ONLY as the reference for pixel art style, pixel size, outline, lighting, body proportions, figure height, the 4 x 3 layout and the pose of every cell. Replace the person with a completely NEW character; nothing of the hair, face, glasses or clothes in the attached sheet remains.",
+        "{race_note}",
+        "CHARACTER: {look}",
+        "HANDS: {hands}",
+        "PALETTE: {palette}.",
+        "DIRECTION: all 12 cells face straight toward the viewer (front view).",
+        "{rows}",
+        "{layout}",
+        "{anatomy}",
+        "{background}"
+      ],
+      "redraw": {
+        "references": [
+          "@overworld_sheet"
+        ],
+        "prompt": [
+          "{style}",
+          "Redraw the SAME character as in the attached sheet with the same face, hair, outfit, colors, pixel size and 4 x 3 layout, pose by pose. Only clean up the drawing: natural proportions, clear eyes, consistent lighting.",
+          "CHARACTER: {look}",
+          "HANDS: {hands}",
+          "PALETTE: {palette}.",
+          "DIRECTION: all 12 cells face straight toward the viewer (front view).",
+          "{rows}",
+          "{layout}",
+          "{anatomy}",
+          "{background}"
+        ]
+      },
+      "character_references": true
+    },
+    "overworld_frontleft": {
+      "stage": 2,
+      "references": [
+        "@overworld_sheet"
+      ],
+      "values": {
+        "direction": "three-quarter front view turned 45 degrees to the LEFT: face and chest are visible, pointing to the lower-left of the image"
+      },
+      "prompt": [
+        "Use the attached sprite sheet as the exact reference. Redraw the SAME character with the same face, hair, outfit, colors, proportions, pixel size, held items (or empty hands) and the same 4 columns x 3 rows layout, pose by pose: cell 1 stays cell 1, cell 12 stays cell 12.",
+        "ONLY CHANGE the facing direction. In all 12 cells the character now faces: {direction}.",
+        "Keep identical figure height and foot baseline in every cell. Clothing details continue naturally on the parts that were hidden before. Never turn toward the right.",
+        "{style}",
+        "{background}"
+      ]
+    },
+    "overworld_left": {
+      "stage": 2,
+      "references": [
+        "@overworld_sheet"
+      ],
+      "values": {
+        "direction": "exact side profile facing LEFT: only one side of the face is visible"
+      },
+      "prompt": [
+        "Use the attached sprite sheet as the exact reference. Redraw the SAME character with the same face, hair, outfit, colors, proportions, pixel size, held items (or empty hands) and the same 4 columns x 3 rows layout, pose by pose: cell 1 stays cell 1, cell 12 stays cell 12.",
+        "ONLY CHANGE the facing direction. In all 12 cells the character now faces: {direction}.",
+        "Keep identical figure height and foot baseline in every cell. Clothing details continue naturally on the parts that were hidden before. Never turn toward the right.",
+        "{style}",
+        "{background}"
+      ]
+    },
+    "overworld_backleft": {
+      "stage": 2,
+      "references": [
+        "@overworld_sheet"
+      ],
+      "values": {
+        "direction": "three-quarter back view turned 45 degrees to the LEFT: mostly the back, with a sliver of the cheek on the left side, pointing to the upper-left of the image"
+      },
+      "prompt": [
+        "Use the attached sprite sheet as the exact reference. Redraw the SAME character with the same face, hair, outfit, colors, proportions, pixel size, held items (or empty hands) and the same 4 columns x 3 rows layout, pose by pose: cell 1 stays cell 1, cell 12 stays cell 12.",
+        "ONLY CHANGE the facing direction. In all 12 cells the character now faces: {direction}.",
+        "Keep identical figure height and foot baseline in every cell. Clothing details continue naturally on the parts that were hidden before. Never turn toward the right.",
+        "{style}",
+        "{background}"
+      ]
+    },
+    "overworld_back": {
+      "stage": 2,
+      "references": [
+        "@overworld_sheet"
+      ],
+      "values": {
+        "direction": "straight back view: the face is not visible at all"
+      },
+      "prompt": [
+        "Use the attached sprite sheet as the exact reference. Redraw the SAME character with the same face, hair, outfit, colors, proportions, pixel size, held items (or empty hands) and the same 4 columns x 3 rows layout, pose by pose: cell 1 stays cell 1, cell 12 stays cell 12.",
+        "ONLY CHANGE the facing direction. In all 12 cells the character now faces: {direction}.",
+        "Keep identical figure height and foot baseline in every cell. Clothing details continue naturally on the parts that were hidden before. Never turn toward the right.",
+        "{style}",
+        "{background}"
+      ]
+    },
+    "battle_sheet": {
+      "stage": 2,
+      "needs_weapon": true,
+      "references": [
+        "@overworld_sheet",
+        "assets/sprites/char_ch2_bramwell_battle_sheet.jpeg"
+      ],
+      "prompt": [
+        "{style}",
+        "The FIRST attached sheet is the character: keep the same face, hair, outfit, colors, proportions and pixel size. The SECOND attached sheet shows ONLY the battle layout, camera angle and figure height; nothing of the man in it or of his flask remains.",
+        "CHARACTER: {look}",
+        "Ignore any item carried in the hands in the first sheet.",
+        "WEAPON: {weapon} Same design and same size in every cell where it is visible. It stays fully inside its own cell and never points lower than the feet.",
+        "PALETTE: {palette}.",
+        "DIRECTION: every one of the 12 cells is a three-quarter side view facing LEFT, toward an unseen enemy beyond the left edge. Never flip.",
+        "Cells 1 to 4 (row 1) are the BATTLE STANCE loop. Cells 5 to 12 (rows 2 and 3) are ONE ATTACK in 8 consecutive frames:",
+        "{attack}",
+        "{layout}",
+        "{anatomy}",
+        "{background}"
+      ],
+      "redraw": {
+        "references": [
+          "@battle_sheet"
+        ],
+        "prompt": [
+          "{style}",
+          "Redraw the SAME character as in the attached battle sheet with the same face, hair, outfit, weapon, colors, pixel size and 4 x 3 layout, pose by pose. Only clean up the drawing: natural proportions, clear eyes, consistent lighting.",
+          "CHARACTER: {look}",
+          "WEAPON: {weapon}",
+          "PALETTE: {palette}.",
+          "DIRECTION: every one of the 12 cells faces LEFT. Never flip.",
+          "{layout}",
+          "{anatomy}",
+          "{background}"
+        ]
+      }
+    }
+  },
+  "characters": [
+    {
+      "id": "char_ch4_fenrik",
+      "name": "Fenrik",
+      "race_note": "The SECOND attached image (if present) is the race model sheet: copy the LYCANTHROPE half-wolf body plan exactly (human face and build, upright wolf ears on top of the head, fur ruff on neck and forearms, clawed fingers, a bushy wolf tail). Use it only for anatomy, not for clothes or colors.",
+      "references": [
+        "assets/references/ch4/race_lycanthrope.jpeg"
+      ],
+      "look": "a 24-year-old Lycanthrope warrior of the Moon-Marsh clan in half-wolf form, tall, lean and muscular, shaggy charcoal-black hair, upright grey wolf ears, sharp amber eyes, a human face with a short fang showing, a thick grey fur ruff on the neck and grey fur on the forearms, a bushy grey wolf tail. Wearing a sleeveless dark brown leather jerkin laced with cord, a moon-shaped bone charm on a thong, dark grey wrapped trousers, leg wraps, barefoot with clawed toes. No bright or saturated green anywhere on the figure.",
+      "hands": "both clawed hands empty and loose, fingers slightly curled. No weapon.",
+      "palette": "#2E2E34 charcoal, #8A8C94 wolf grey, #5A4030 dark leather, #D9A441 amber, #E8E2D6 bone",
+      "weapon": "a pair of steel claw gauntlets, three short curved silver blades over the knuckles of each hand, bound with dark leather straps.",
+      "attack": [
+        "1. low crouching stance facing left, both claw gauntlets raised, tail low",
+        "2. same stance, shoulders rise on the inhale, ears forward",
+        "3. same stance, lowest point of the breath",
+        "4. same stance, rising back toward frame 1",
+        "5. pulls the right claw back behind the hip, weight sinks",
+        "6. springs forward low, left arm guarding",
+        "7. mid-leap, body stretched toward the left, right claw cocked",
+        "8. lands with the right foot forward, claw starting to swing",
+        "9. right claw slashes diagonally down across to the left",
+        "10. slash fully extended to the left, three bright claw trails",
+        "11. follow-through, left claw slashes after the right",
+        "12. hops back into the crouching stance"
+      ]
+    },
+    {
+      "id": "char_ch4_amara",
+      "name": "Amara",
+      "race_note": "The character is fully human: no animal ears, no tail, no scales, no fur.",
+      "look": "a 26-year-old human sun priestess of Sunscar Terrace, slender and calm, warm bronze skin, very long black hair in one thick braid with small gold sun pins, gentle dark brown eyes, a thin gold circlet. Wearing a white linen priestess robe with a saffron-orange sash and saffron hem, short white shoulder cape, strings of tiny pale salt-crystal beads at the wrists, brown sandals.",
+      "hands": "both hands folded calmly in front of the waist, empty. No weapon.",
+      "palette": "#F3EEE2 linen white, #E38A2C saffron, #C79A3A gold, #8A5A3A bronze skin, #1E1A1A black hair",
+      "weapon": "a fist-sized clear glass orb with a small orange flame burning inside, floating just above her open right palm.",
+      "attack": [
+        "1. calm stance facing left, glass orb floating above the raised right palm",
+        "2. same stance, orb bobs a little higher, robe sways",
+        "3. same stance, orb at its lowest point",
+        "4. same stance, rising back toward frame 1",
+        "5. draws the orb close to her chest with both hands, eyes closed",
+        "6. the flame inside the orb grows bright orange",
+        "7. lifts the orb high above her head, robe fluttering",
+        "8. steps forward with the left foot",
+        "9. thrusts both palms toward the left, orb pushed forward",
+        "10. orb flares at arm's length to the left with a short orange flash, no beam leaving the cell",
+        "11. follow-through, palms open, flame shrinking back inside the orb",
+        "12. brings the orb back above the right palm, returning to stance"
+      ],
+      "references": []
+    },
+    {
+      "id": "char_ch4_aldric",
+      "name": "Aldric Venn",
+      "race_note": "The character is fully human: no animal ears, no tail, no scales, no fur.",
+      "look": "a 38-year-old human knight-captain of the Dawnspire gate guard, broad and steady, short dark-blond hair greying at the temples, short beard, a small scar on the chin, steady grey-blue eyes. Wearing polished steel plate armour with rounded pauldrons, a long dawn-orange tabard with a plain pale-gold sunrise band across the chest, brown leather belt, steel greaves.",
+      "hands": "a round steel shield with an orange rim strapped to the left forearm; the right hand rests on the sword hilt at his hip.",
+      "palette": "#B9C0C9 steel, #D9772E dawn orange, #E6C77A pale gold, #6A4A30 leather, #BFA07A dark blond",
+      "weapon": "a straight steel longsword with a plain cross-guard and an orange-wrapped grip in the right hand, and the round steel shield with an orange rim on the left forearm.",
+      "attack": [
+        "1. guard stance facing left, shield forward, sword held up behind it",
+        "2. same stance, shoulders rise on the inhale",
+        "3. same stance, lowest point of the breath",
+        "4. same stance, rising back toward frame 1",
+        "5. raises the sword high over the right shoulder",
+        "6. steps in with the left foot behind the shield",
+        "7. deepest wind-up, sword cocked back",
+        "8. starts the downward cut",
+        "9. sword sweeps down and across toward the left",
+        "10. blade fully extended to the left at waist height, a short pale arc",
+        "11. follow-through, shield coming back up",
+        "12. returns to the guard stance"
+      ],
+      "references": []
+    },
+    {
+      "id": "char_ch4_wren",
+      "name": "Wren",
+      "race_note": "The character is fully human: no animal ears, no tail, no scales, no fur.",
+      "look": "a 19-year-old human forest ranger girl from Oakhaven Hollow, wiry and quick, short messy auburn hair, freckles, bright hazel eyes. Wearing an oak-brown hooded short cloak, an ochre-yellow tunic with leather bracers, a quiver strap across the chest, brown leggings, soft knee-high moccasin boots. No bright or saturated green anywhere on the figure.",
+      "hands": "both hands empty, the bow is slung across her back with only its top end showing above the shoulder.",
+      "palette": "#6B4A2E oak brown, #C79A3A ochre, #A3532E auburn, #3E2E22 dark leather, #E7C9A8 skin",
+      "weapon": "a tall plain wooden longbow of pale oak wood with a dark leather grip; one arrow nocked when drawing.",
+      "attack": [
+        "1. ready stance facing left, longbow held low in the left hand",
+        "2. same stance, breath in",
+        "3. same stance, lowest point of the breath",
+        "4. same stance, rising back toward frame 1",
+        "5. pulls an arrow from the quiver over the shoulder",
+        "6. nocks the arrow, raises the bow toward the left",
+        "7. full draw, string pulled back to the cheek",
+        "8. holds the aim, perfectly still",
+        "9. releases, bow arm steady, string snapping forward",
+        "10. bowstring empty, arrow already gone and NOT drawn anywhere",
+        "11. follow-through, drawing hand open behind the ear",
+        "12. lowers the bow back to the ready stance"
+      ],
+      "references": []
+    },
+    {
+      "id": "char_ch4_nerys",
+      "name": "Nerys",
+      "race_note": "The character is fully human: no animal ears, no tail, no scales, no fur.",
+      "look": "a 29-year-old human harpoon fisherwoman of Brineport, athletic, sun-tanned skin, thick black hair tied back with a faded sea-blue bandana, sharp dark eyes, a confident grin. Wearing a sleeveless salt-stained oilskin vest in dark teal over a cream shirt with rolled sleeves, a coil of rope at the hip, knee-length navy fisher trousers, tall brown rubber-like boots.",
+      "hands": "both hands empty, relaxed at her sides. No weapon.",
+      "palette": "#2C5A66 dark teal, #3A6E9E sea blue, #F0E6D0 cream, #23314A navy, #B07A52 tan skin",
+      "weapon": "a long iron-tipped harpoon spear with a barbed head, a dark ash-wood shaft and a coil of rope tied near the butt, held in both hands.",
+      "attack": [
+        "1. wide stance facing left, harpoon held level at the hip pointing left",
+        "2. same stance, breath in",
+        "3. same stance, lowest point of the breath",
+        "4. same stance, rising back toward frame 1",
+        "5. draws the harpoon back over the right shoulder",
+        "6. leans back, left arm pointing left to aim",
+        "7. deepest wind-up, weight on the back foot",
+        "8. steps forward, arm starts driving",
+        "9. drives the harpoon forward to the left in a long thrust",
+        "10. fully extended thrust to the left, spear still held in both hands",
+        "11. follow-through, pulling the harpoon back",
+        "12. returns to the wide stance"
+      ],
+      "references": []
+    },
+    {
+      "id": "char_ch4_skrit",
+      "name": "Skrit",
+      "race_note": "The SECOND attached image (if present) is the race model sheet: copy the KOBOLD body plan exactly (short reptilian humanoid about 0.7 times human height, scaled snout, short tail, three-fingered clawed hands plus thumb). Use it only for anatomy, not for clothes, colors, layout or viewing angles: IGNORE its turnaround layout; in THIS sheet every one of the 12 cells is the front view.",
+      "references": [
+        "assets/references/ch4/race_kobold.jpeg"
+      ],
+      "look": "a 17-year-old young Kobold sapper from Burrowdeep, small and wiry, copper-brown scales with a paler sand-coloured belly and throat, a short blunt snout, big round yellow eyes, small back-swept horns, a short thick tail. Dark round glass goggles pushed up on the forehead. Wearing patched rust-brown leather overalls with many small pouches, a red scarf, fingerless gloves, bare clawed feet.",
+      "hands": "both clawed hands empty. A slingshot is tucked in the belt.",
+      "palette": "#9A5E34 copper scale, #D9C08A sand belly, #6E3A22 rust leather, #B33A2E red scarf, #F2C94C yellow eyes",
+      "weapon": "a forked wooden slingshot with a leather pouch, loading small glowing orange ember pebbles.",
+      "attack": [
+        "1. bouncy crouch facing left, slingshot held up in the left claw",
+        "2. same crouch, hops slightly, tail flicks",
+        "3. same crouch, lowest point",
+        "4. same crouch, rising back toward frame 1",
+        "5. drops an ember pebble into the pouch",
+        "6. raises the slingshot toward the left",
+        "7. pulls the pouch all the way back, one eye squinting",
+        "8. holds the aim, tongue out",
+        "9. releases, the bands snapping forward",
+        "10. slingshot empty, pebble already gone and NOT drawn anywhere",
+        "11. follow-through, small happy hop",
+        "12. returns to the crouch"
+      ]
+    },
+    {
+      "id": "char_ch4_edda",
+      "name": "Edda",
+      "race_note": "The character is fully human: no animal ears, no tail, no scales, no fur.",
+      "look": "a 45-year-old human ferry master of Eastwatch Ford, broad-shouldered and strong, weathered tanned face, grey-streaked brown hair in a tight bun, crow's feet, steady brown eyes. Wearing a long mustard-brown oilskin coat over a dark blue knitted sweater, a coil of thick rope over one shoulder, dark trousers tucked into tall boots.",
+      "hands": "a long wooden raft pole held upright in the right hand, its bottom end on the ground beside her feet; the left hand empty.",
+      "palette": "#A07A35 mustard oilskin, #2F3E5C dark blue, #7A5A3A brown hair, #C2A27A rope, #B98A6A skin",
+      "references": []
+    },
+    {
+      "id": "char_ch4_marlow",
+      "name": "Marlow",
+      "race_note": "The character is fully human: no animal ears, no tail, no scales, no fur.",
+      "look": "a 52-year-old human innkeeper of Brineport, stout and warm, balding head with thick grey mutton-chop side whiskers, rosy cheeks, kind small eyes. Wearing a rolled-sleeve cream shirt, a burgundy waistcoat, a long off-white apron, a towel over one shoulder, brown trousers, sturdy shoes.",
+      "hands": "a small brass oil lantern held in the left hand at hip height (unlit glass, no glow); the right hand empty.",
+      "palette": "#7A2E35 burgundy, #F0E6D2 cream, #E9E1CF apron, #B08A45 brass, #C98F72 skin",
+      "references": []
+    },
+    {
+      "id": "char_ch4_corvina",
+      "name": "Corvina",
+      "race_note": "The SECOND attached image (if present) is the race model sheet: copy the KOBOLD body plan exactly (short reptilian humanoid about 0.7 times human height, scaled snout, short tail, three-fingered clawed hands plus thumb). Use it only for anatomy, not for clothes, colors, layout or viewing angles: IGNORE its turnaround layout; in THIS sheet every one of the 12 cells is the front view.",
+      "references": [
+        "assets/references/ch4/race_kobold.jpeg"
+      ],
+      "look": "a 34-year-old Kobold gear merchant woman from Burrowdeep, small and plump, tan-orange scales with a cream belly, a short snout, sharp golden eyes behind small round dark-glass spectacles, swept-back short horns with two brass rings. Wearing a deep-plum merchant vest with brass buttons over a cream blouse, a brown leather tool apron with many pockets, a short tail with a brass band, bare clawed feet.",
+      "hands": "a small brass balance scale held up in the right claw; the left claw empty.",
+      "palette": "#C9783A tan-orange scale, #EDE0C0 cream, #4E2A4A deep plum, #B08A45 brass, #5A3A26 leather"
+    },
+    {
+      "id": "char_ch4_ulva",
+      "name": "Ulva",
+      "race_note": "The SECOND attached image (if present) is the race model sheet: copy the LYCANTHROPE half-wolf body plan exactly (human face and build, upright wolf ears on top of the head, fur ruff on neck and forearms, clawed fingers, a bushy wolf tail). Use it only for anatomy, not for clothes or colors.",
+      "references": [
+        "assets/references/ch4/race_lycanthrope.jpeg"
+      ],
+      "look": "a 71-year-old Lycanthrope herbalist grandmother of the Moon-Marsh clan in half-wolf form, small and slightly stooped, long white hair in two braids, upright silver wolf ears, wise pale-gold eyes, a soft silver fur ruff, a bushy silver tail. Wearing a dusty violet knitted shawl over a dark brown wrap dress, many small herb pouches on a cord belt, bead necklace with a crescent moon. No bright or saturated green anywhere on the figure.",
+      "hands": "a gnarled dark wooden walking staff with dried herbs tied near the top in the right hand; the left hand empty.",
+      "palette": "#6A5A8A dusty violet, #C9CCD4 silver fur, #4A3426 dark brown, #D8C07A pale gold, #F2EEE6 white hair"
+    },
+    {
+      "id": "char_ch4_aurel",
+      "name": "Aurel",
+      "race_note": "The character is fully human: no animal ears, no tail, no scales, no fur.",
+      "look": "a 31-year-old human glassblower of Sunscar Terrace, lanky, curly copper-red hair tied in a short tail, light freckles, cheerful warm brown eyes, amber-tinted protective goggles pushed up on the forehead. Wearing a scorched leather apron over a rust-orange short-sleeved shirt, thick leather gloves tucked in the belt, tan trousers, work boots.",
+      "hands": "a long thin brass glassblowing pipe held diagonally in both hands, with a small round orange glass bubble at the far end.",
+      "palette": "#B5552E rust orange, #6B4A30 leather, #C27A3A copper hair, #D9A441 amber, #E3C6A8 skin",
+      "references": []
+    },
+    {
+      "id": "char_ch4_percival",
+      "name": "Percival Hale",
+      "race_note": "The character is fully human: no animal ears, no tail, no scales, no fur.",
+      "look": "a 41-year-old human herald of the Council of Six Cities, tall and thin, neatly combed dark brown hair with a side part, clean-shaven, anxious honest blue eyes. Wearing a long royal-navy herald tabard over a white high-collared shirt, a pale-gold sash with six small plain gold discs in a row, dark grey trousers, polished black shoes.",
+      "hands": "a rolled parchment scroll with a red wax seal held against his chest with the right hand; the left hand empty.",
+      "palette": "#1F2E5A royal navy, #E6C77A pale gold, #F2F0EA white, #A33A34 wax red, #4A3426 dark brown",
+      "references": []
+    }
+  ]
+}

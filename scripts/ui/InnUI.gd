@@ -127,6 +127,7 @@ func _get_text(key: String) -> String:
 
 func _on_event_bus_save_requested() -> void:
 	if get_tree().paused:
+		push_warning("InnUI: permintaan simpan diabaikan karena game sedang dijeda.")
 		return
 	_title_label.text = _get_text(save_title_key)
 	_potch_label.hide()
@@ -135,6 +136,10 @@ func _on_event_bus_save_requested() -> void:
 	_close()
 	if slot_id == GameState.NO_SAVE_SLOT:
 		return
-	_message_label.text = _get_text(
-		"saved" if GameState.save_game(slot_id) else "save_failed").format({"number": slot_id})
+	var is_saved: bool = GameState.save_game(slot_id)
+	if is_saved:
+		print_debug("InnUI: tersimpan di slot %d (%s)." % [slot_id, get_tree().current_scene.scene_file_path])
+	else:
+		push_warning("InnUI: gagal menyimpan ke slot %d." % slot_id)
+	_message_label.text = _get_text("saved" if is_saved else "save_failed").format({"number": slot_id})
 	await _ask("", "close")

@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/ShopInterior.tscn" id="shopinterior"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Shelf.tscn" id="shelf"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Sack.tscn" id="sack"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Barrel.tscn" id="barrel"]
+
+[node name="DawnspireBastionItemShop" instance=ExtResource("shopinterior")]
+map_id = "eastern_dawnspire_item_shop"
+
+[node name="Furniture1" parent="Props" instance=ExtResource("shelf")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -3.000, 0.000, -2.700)
+
+[node name="Furniture2" parent="Props" instance=ExtResource("shelf")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -1.300, 0.000, -2.700)
+
+[node name="Furniture3" parent="Props" instance=ExtResource("sack")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 1.700, 0.000, -2.500)
+
+[node name="Furniture4" parent="Props" instance=ExtResource("barrel")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -4.000, 0.000, 0.500)
+
+[node name="Shopkeeper" parent="."]
+town_id = "eastern_dawnspire"
+facility_id = "item_shop"
+
+[node name="ResidentSpawn" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.000, -1.100)
+
+[node name="ExitDoor" parent="."]
+target_scene_path = "res://scenes/world/chapter4/DawnspireBastion.tscn"
+spawn_id = "from_item_shop"

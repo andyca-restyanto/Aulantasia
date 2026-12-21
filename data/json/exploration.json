@@ -10,52 +10,242 @@
   },
   "areas": {
     "list": [
-      { "preset": "central_city", "maps": ["valenport", "solis_acre", "ironhollow", "caelum_spire", "gildencross"] },
-      { "preset": "central_region", "maps": ["central_map"] },
-      { "preset": "valenport_waterway", "maps": ["valenport_canal_*", "valenport_lantern_canal", "valenport_waterway", "valenport_passage"] },
-      { "preset": "aethel_crown_grounds", "maps": ["aethel_crown_gate", "aethel_crown_dock", "northwatch_gate", "northwatch_pass_*"] },
-      { "preset": "aethel_crown_hall", "maps": ["aethel_crown_*", "castle_floor_*", "castle_great_hall", "castle_event_hall", "castle_basement"] },
-      { "preset": "interior", "maps": ["castle_*", "valenport_*", "solis_acre_*", "ironhollow_*", "caelum_spire_*", "gildencross_*", "spire_basement", "eastern_*_home", "eastern_*_inn", "eastern_*_shop", "eastern_*_smithy"] },
-      { "preset": "eastern_city", "maps": ["eastern_*"] }
+      {
+        "preset": "central_city",
+        "maps": [
+          "valenport",
+          "solis_acre",
+          "ironhollow",
+          "caelum_spire",
+          "gildencross"
+        ]
+      },
+      {
+        "preset": "central_region",
+        "maps": [
+          "central_map",
+          "eastern_map"
+        ]
+      },
+      {
+        "preset": "valenport_waterway",
+        "maps": [
+          "valenport_canal_*",
+          "valenport_lantern_canal",
+          "valenport_waterway",
+          "valenport_passage"
+        ]
+      },
+      {
+        "preset": "aethel_crown_grounds",
+        "maps": [
+          "aethel_crown_gate",
+          "aethel_crown_dock",
+          "northwatch_gate",
+          "northwatch_pass_*"
+        ]
+      },
+      {
+        "preset": "aethel_crown_hall",
+        "maps": [
+          "aethel_crown_*",
+          "castle_floor_*",
+          "castle_great_hall",
+          "castle_event_hall",
+          "castle_basement"
+        ]
+      },
+      {
+        "preset": "interior",
+        "maps": [
+          "castle_*",
+          "valenport_*",
+          "solis_acre_*",
+          "ironhollow_*",
+          "caelum_spire_*",
+          "gildencross_*",
+          "spire_basement",
+          "eastern_*_home",
+          "eastern_*_inn",
+          "eastern_*_shop",
+          "eastern_*_smithy"
+        ]
+      },
+      {
+        "preset": "eastern_city",
+        "maps": [
+          "eastern_*"
+        ]
+      }
     ]
   },
   "shots": {
-    "panorama": { "zoom": 1.32, "tilt_offset": -4.0, "offset": [0, 0.8, -1.2], "extra_focus": 7.0, "seconds": 1.8 },
-    "alley": { "zoom": 0.86, "tilt_offset": 4.0, "offset": [0, 0, 0], "extra_focus": 0.0, "seconds": 1.4 },
-    "cutscene": { "zoom": 0.94, "tilt_offset": -1.5, "offset": [0, 0, 0], "extra_focus": 0.5, "seconds": 0.9 }
+    "panorama": {
+      "zoom": 1.32,
+      "tilt_offset": -4.0,
+      "offset": [
+        0,
+        0.8,
+        -1.2
+      ],
+      "extra_focus": 7.0,
+      "seconds": 1.8
+    },
+    "alley": {
+      "zoom": 0.86,
+      "tilt_offset": 4.0,
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "extra_focus": 0.0,
+      "seconds": 1.4
+    },
+    "cutscene": {
+      "zoom": 0.94,
+      "tilt_offset": -1.5,
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "extra_focus": 0.5,
+      "seconds": 0.9
+    }
   },
   "accent_lights": {
-    "torch": { "color": "#ff9a4c", "energy": 1.8, "range": 6.0, "fog_energy": 2.0, "flicker_amount": 0.2, "flicker_speed": 7.0 },
-    "night": { "color": "#7fa4e8", "energy": 0.9, "range": 7.0, "fog_energy": 1.2, "flicker_amount": 0.0, "flicker_speed": 1.0 },
-    "rune": { "color": "#7cc6f5", "energy": 1.5, "range": 5.0, "fog_energy": 2.5, "flicker_amount": 0.15, "flicker_speed": 1.6 }
+    "torch": {
+      "color": "#ff9a4c",
+      "energy": 1.8,
+      "range": 6.0,
+      "fog_energy": 2.0,
+      "flicker_amount": 0.2,
+      "flicker_speed": 7.0
+    },
+    "night": {
+      "color": "#7fa4e8",
+      "energy": 0.9,
+      "range": 7.0,
+      "fog_energy": 1.2,
+      "flicker_amount": 0.0,
+      "flicker_speed": 1.0
+    },
+    "rune": {
+      "color": "#7cc6f5",
+      "energy": 1.5,
+      "range": 5.0,
+      "fog_energy": 2.5,
+      "flicker_amount": 0.15,
+      "flicker_speed": 1.6
+    }
   },
   "maps": {
     "valenport": {
       "subtitle": "Kota Sidang di Wilayah Central",
       "zones": [
-        { "position": [0, 0, -1.2], "size": [11, 0, 6.4], "shot": "panorama" },
         {
-          "position": [0, 0, -1.2], "size": [11, 0, 6.4], "title": "Halaman Balai Sidang",
-          "callout": { "flag": "callout_valenport_hall", "text": "Balainya gede banget. Semoga orang di dalamnya mau dengar." },
-          "condition": { "blocked_by_flag": "ch3_cassian_joined" }
+          "position": [
+            0,
+            0,
+            -1.2
+          ],
+          "size": [
+            11,
+            0,
+            6.4
+          ],
+          "shot": "panorama"
         },
-        { "position": [-10, 0, 12], "size": [52, 0, 4.4], "shot": "alley" }
+        {
+          "position": [
+            0,
+            0,
+            -1.2
+          ],
+          "size": [
+            11,
+            0,
+            6.4
+          ],
+          "title": "Halaman Balai Sidang",
+          "callout": {
+            "flag": "callout_valenport_hall",
+            "text": "Balainya gede banget. Semoga orang di dalamnya mau dengar."
+          },
+          "condition": {
+            "blocked_by_flag": "ch3_cassian_joined"
+          }
+        },
+        {
+          "position": [
+            -10,
+            0,
+            12
+          ],
+          "size": [
+            52,
+            0,
+            4.4
+          ],
+          "shot": "alley"
+        }
       ]
     },
     "solis_acre": {
       "subtitle": "Lumbung Gandum Central",
       "zones": [
-        { "position": [4.5, 0, 2.6], "size": [8, 0, 4], "shot": "panorama", "title": "Ladang Panen" }
+        {
+          "position": [
+            4.5,
+            0,
+            2.6
+          ],
+          "size": [
+            8,
+            0,
+            4
+          ],
+          "shot": "panorama",
+          "title": "Ladang Panen"
+        }
       ]
     },
     "ironhollow": {
       "subtitle": "Kota Tungku dan Baja",
       "zones": [
-        { "position": [-14.4, 0, 1.6], "size": [9, 0, 5], "shot": "panorama", "title": "Deretan Tungku" },
         {
-          "position": [-14.4, 0, 1.6], "size": [9, 0, 5],
-          "callout": { "flag": "callout_ironhollow_furnace", "text": "Panasnya sampai sini. Kok mereka kuat kerja di sebelahnya?" },
-          "condition": { "blocked_by_flag": "ch3_furnace_boss_won" }
+          "position": [
+            -14.4,
+            0,
+            1.6
+          ],
+          "size": [
+            9,
+            0,
+            5
+          ],
+          "shot": "panorama",
+          "title": "Deretan Tungku"
+        },
+        {
+          "position": [
+            -14.4,
+            0,
+            1.6
+          ],
+          "size": [
+            9,
+            0,
+            5
+          ],
+          "callout": {
+            "flag": "callout_ironhollow_furnace",
+            "text": "Panasnya sampai sini. Kok mereka kuat kerja di sebelahnya?"
+          },
+          "condition": {
+            "blocked_by_flag": "ch3_furnace_boss_won"
+          }
         }
       ]
     },
@@ -63,8 +253,22 @@
       "subtitle": "Menara Para Peneliti Rune",
       "zones": [
         {
-          "position": [0, 0, -0.6], "size": [10, 0, 7], "shot": "panorama", "title": "Pelataran Menara",
-          "callout": { "flag": "callout_caelum_tower", "text": "Tinggi banget. Pegal leherku kalau lihat ke atas terus." }
+          "position": [
+            0,
+            0,
+            -0.6
+          ],
+          "size": [
+            10,
+            0,
+            7
+          ],
+          "shot": "panorama",
+          "title": "Pelataran Menara",
+          "callout": {
+            "flag": "callout_caelum_tower",
+            "text": "Tinggi banget. Pegal leherku kalau lihat ke atas terus."
+          }
         }
       ]
     },
@@ -72,63 +276,229 @@
       "subtitle": "Kota Dagang di Atas Kanal",
       "zones": [
         {
-          "position": [0, 0, 7.2], "size": [5, 0, 5], "shot": "panorama", "title": "Jembatan Kanal",
-          "callout": { "flag": "callout_gildencross_bridge", "text": "Airnya bening. Beda jauh sama kanal di bawah Valenport." }
+          "position": [
+            0,
+            0,
+            7.2
+          ],
+          "size": [
+            5,
+            0,
+            5
+          ],
+          "shot": "panorama",
+          "title": "Jembatan Kanal",
+          "callout": {
+            "flag": "callout_gildencross_bridge",
+            "text": "Airnya bening. Beda jauh sama kanal di bawah Valenport."
+          }
         }
       ]
     },
-    "valenport_canal_1": { "subtitle": "Saluran Bawah Tanah Valenport" },
+    "valenport_canal_1": {
+      "subtitle": "Saluran Bawah Tanah Valenport"
+    },
     "valenport_canal_6": {
       "zones": [
         {
-          "position": [0, 0, 1.4], "size": [8, 0, 4], "shot": "panorama",
-          "callout": { "flag": "callout_canal_wheel", "text": "Rodanya masih muter. Berarti airnya masih punya jalan keluar." }
+          "position": [
+            0,
+            0,
+            1.4
+          ],
+          "size": [
+            8,
+            0,
+            4
+          ],
+          "shot": "panorama",
+          "callout": {
+            "flag": "callout_canal_wheel",
+            "text": "Rodanya masih muter. Berarti airnya masih punya jalan keluar."
+          }
         }
       ]
     },
     "aethel_crown_gate": {
       "subtitle": "Kastil Tua di Jantung Central",
       "zones": [
-        { "position": [0, 0, -1.4], "size": [9, 0, 6], "shot": "panorama" },
         {
-          "position": [0, 0, -1.4], "size": [9, 0, 6], "title": "Halaman Kastil",
-          "callout": { "flag": "callout_castle_yard", "text": "Dulu di sini cuma puing. Sekarang rame juga, ya." },
-          "condition": { "required_flag": "castle_level_2" }
+          "position": [
+            0,
+            0,
+            -1.4
+          ],
+          "size": [
+            9,
+            0,
+            6
+          ],
+          "shot": "panorama"
+        },
+        {
+          "position": [
+            0,
+            0,
+            -1.4
+          ],
+          "size": [
+            9,
+            0,
+            6
+          ],
+          "title": "Halaman Kastil",
+          "callout": {
+            "flag": "callout_castle_yard",
+            "text": "Dulu di sini cuma puing. Sekarang rame juga, ya."
+          },
+          "condition": {
+            "required_flag": "castle_level_2"
+          }
         }
       ]
     },
     "castle_event_hall": {
       "lights": [
-        { "kind": "night", "position": [-6.6, 2.6, 2.8] },
-        { "kind": "night", "position": [6.6, 2.6, 2.8] }
+        {
+          "kind": "night",
+          "position": [
+            -6.6,
+            2.6,
+            2.8
+          ]
+        },
+        {
+          "kind": "night",
+          "position": [
+            6.6,
+            2.6,
+            2.8
+          ]
+        }
       ]
     },
     "castle_great_hall": {
       "lights": [
-        { "kind": "night", "position": [-6.6, 2.6, 2.8] },
-        { "kind": "night", "position": [6.6, 2.6, 2.8] }
+        {
+          "kind": "night",
+          "position": [
+            -6.6,
+            2.6,
+            2.8
+          ]
+        },
+        {
+          "kind": "night",
+          "position": [
+            6.6,
+            2.6,
+            2.8
+          ]
+        }
       ]
     },
-    "northwatch_gate": { "subtitle": "Perbatasan Utara" },
+    "northwatch_gate": {
+      "subtitle": "Perbatasan Utara"
+    },
     "northwatch_pass_3": {
       "zones": [
-        {"position": [-0.5, 0, 4], "size": [8, 0, 12], "shot": "panorama", "title": "Jembatan Jurang"}
+        {
+          "position": [
+            -0.5,
+            0,
+            4
+          ],
+          "size": [
+            8,
+            0,
+            12
+          ],
+          "shot": "panorama",
+          "title": "Jembatan Jurang"
+        }
       ]
     },
     "northwatch_pass_6": {
       "zones": [
-        {"position": [0, 0, 3], "size": [13, 0, 10], "callout": {"flag": "callout_pass_fork", "text": "Jalannya bercabang. Kanan ke Ishwara, terus ke atas ke gerbang salju."}}
+        {
+          "position": [
+            0,
+            0,
+            3
+          ],
+          "size": [
+            13,
+            0,
+            10
+          ],
+          "callout": {
+            "flag": "callout_pass_fork",
+            "text": "Jalannya bercabang. Kanan ke Ishwara, terus ke atas ke gerbang salju."
+          }
+        }
       ]
     },
     "northwatch_pass_8": {
       "zones": [
-        {"position": [0, 0, 0], "size": [30, 0, 14], "callout": {"flag": "callout_pass_post", "text": "Pos jaga. Di balik sini sudah dekat rumah."}}
+        {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            30,
+            0,
+            14
+          ],
+          "callout": {
+            "flag": "callout_pass_post",
+            "text": "Pos jaga. Di balik sini sudah dekat rumah."
+          }
+        }
       ]
     },
     "northwatch_pass_10": {
       "zones": [
-        {"position": [0, 0, -1], "size": [13, 0, 11], "shot": "panorama", "callout": {"flag": "callout_snow_gate", "text": "Gede banget gerbangnya. Beku semua."}}
+        {
+          "position": [
+            0,
+            0,
+            -1
+          ],
+          "size": [
+            13,
+            0,
+            11
+          ],
+          "shot": "panorama",
+          "callout": {
+            "flag": "callout_snow_gate",
+            "text": "Gede banget gerbangnya. Beku semua."
+          }
+        }
       ]
+    },
+    "eastern_hollow": {
+      "subtitle": "Desa di Akar Ek Raksasa"
+    },
+    "eastern_brineport": {
+      "subtitle": "Pelabuhan Garam Berkabut"
+    },
+    "eastern_howlfen": {
+      "subtitle": "Rawa Klan Purnama"
+    },
+    "eastern_burrowdeep": {
+      "subtitle": "Kota Kobold di Bawah Tanah"
+    },
+    "eastern_sunscar": {
+      "subtitle": "Teras Garam dan Kaca"
+    },
+    "eastern_dawnspire": {
+      "subtitle": "Ibu Kota Dewan Enam Kota"
+    },
+    "eastern_ford": {
+      "subtitle": "Arungan di Muara Sungai Timur"
     }
   }
 }

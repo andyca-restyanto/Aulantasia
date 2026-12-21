@@ -3729,6 +3729,915 @@
         "battle_sheet": "res://assets/sprites/mon_ch3_crownless_armor_battle_sheet.png",
         "sprite_sheet": "res://assets/sprites/mon_ch3_crownless_armor_sheet.png"
       }
+    },
+    {
+      "id": "boss_ch4_plague_inspector",
+      "name": "Kepala Pemeriksa Wabah",
+      "zone": "eastern_chain_post",
+      "is_boss": true,
+      "base_level": 20,
+      "level_range": {
+        "min": 20,
+        "max": 20
+      },
+      "weapon": {
+        "name": "Tongkat Karantina",
+        "range": "M",
+        "attack_style": "hammer",
+        "base_attack": 68
+      },
+      "base_stats": {
+        "hp": 3500,
+        "pwr": 42,
+        "skl": 24,
+        "def": 44,
+        "spd": 19,
+        "mgc": 20,
+        "mdf": 38,
+        "lck": 12
+      },
+      "skills": [
+        {
+          "id": "quarantine_fog",
+          "name": "Kabut Karantina",
+          "target": "row_enemies",
+          "effect_type": "physical_damage",
+          "power_multiplier": 1.15,
+          "on_hit": {
+            "type": "bind",
+            "chance": 0.35
+          },
+          "description": "Menyemprotkan asap \"obat\" ke satu baris; yang menghirupnya tertahan."
+        }
+      ],
+      "ai": {
+        "special_interval": 3,
+        "special_actions": [
+          {
+            "skill_id": "quarantine_fog"
+          }
+        ]
+      },
+      "scaling_per_level": {
+        "hp": 0.08,
+        "base_attack": 0.05,
+        "pwr": 0.05,
+        "skl": 0.03,
+        "def": 0.04,
+        "spd": 0.02,
+        "mgc": 0.04,
+        "mdf": 0.04,
+        "lck": 0.01,
+        "exp": 0.12,
+        "potch": 0.1
+      },
+      "exp": 1050,
+      "potch": 5600,
+      "drop_table": [
+        {
+          "item_id": "aethelgard_elixir",
+          "chance": 1.0
+        },
+        {
+          "item_id": "mega_medicine",
+          "chance": 1.0
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#d8d2c0",
+        "proportion": [
+          1.15,
+          1.15
+        ]
+      },
+      "battle_sprite": {
+        "hframes": 4,
+        "vframes": 3,
+        "proportion": [
+          1.15,
+          1.15
+        ],
+        "stance": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "windup": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "strike": [
+          8,
+          9,
+          10
+        ],
+        "recover": 11,
+        "stance_fps": 4,
+        "drawn_direction": -1
+      },
+      "assets": {
+        "battle_sheet": "res://assets/sprites/boss_ch4_plague_inspector_battle_sheet.png",
+        "sprite_sheet": "res://assets/sprites/boss_ch4_plague_inspector_sheet.png"
+      }
+    },
+    {
+      "id": "boss_ch4_ondine_vass",
+      "name": "Ondine Vass",
+      "zone": "eastern_salt_vault",
+      "is_boss": true,
+      "base_level": 21,
+      "level_range": {
+        "min": 21,
+        "max": 21
+      },
+      "weapon": {
+        "name": "Tombak Jangkar Serikat",
+        "range": "M",
+        "attack_style": "spear",
+        "base_attack": 70
+      },
+      "base_stats": {
+        "hp": 3700,
+        "pwr": 43,
+        "skl": 25,
+        "def": 46,
+        "spd": 21,
+        "mgc": 16,
+        "mdf": 38,
+        "lck": 14
+      },
+      "skills": [
+        {
+          "id": "anchor_thrust",
+          "name": "Tusukan Jangkar",
+          "target": "single_enemy",
+          "effect_type": "physical_damage",
+          "power_multiplier": 1.5,
+          "description": "Satu tusukan berat ke satu lawan."
+        },
+        {
+          "id": "salt_tide",
+          "name": "Ombak Garam",
+          "target": "all_enemies",
+          "effect_type": "physical_damage",
+          "power_multiplier": 0.85,
+          "description": "Menyapu semua lawan dengan air garam dari kanal."
+        }
+      ],
+      "ai": {
+        "special_interval": 2,
+        "special_actions": [
+          {
+            "skill_id": "anchor_thrust"
+          },
+          {
+            "skill_id": "salt_tide"
+          }
+        ]
+      },
+      "scaling_per_level": {
+        "hp": 0.08,
+        "base_attack": 0.05,
+        "pwr": 0.05,
+        "skl": 0.03,
+        "def": 0.04,
+        "spd": 0.02,
+        "mgc": 0.04,
+        "mdf": 0.04,
+        "lck": 0.01,
+        "exp": 0.12,
+        "potch": 0.1
+      },
+      "exp": 1120,
+      "potch": 6000,
+      "drop_table": [
+        {
+          "item_id": "mega_medicine",
+          "chance": 1.0
+        },
+        {
+          "item_id": "mana_dew",
+          "chance": 1.0
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#2c4a6e",
+        "proportion": [
+          1.15,
+          1.15
+        ]
+      },
+      "battle_sprite": {
+        "hframes": 4,
+        "vframes": 3,
+        "proportion": [
+          1.15,
+          1.15
+        ],
+        "stance": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "windup": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "strike": [
+          8,
+          9,
+          10
+        ],
+        "recover": 11,
+        "stance_fps": 4,
+        "drawn_direction": -1
+      },
+      "assets": {
+        "battle_sheet": "res://assets/sprites/boss_ch4_ondine_vass_battle_sheet.png",
+        "sprite_sheet": "res://assets/sprites/boss_ch4_ondine_vass_sheet.png"
+      }
+    },
+    {
+      "id": "enemy_ch4_fenrik_duel",
+      "name": "Fenrik",
+      "zone": "eastern_howlfen",
+      "is_boss": true,
+      "base_level": 21,
+      "level_range": {
+        "min": 21,
+        "max": 21
+      },
+      "weapon": {
+        "name": "Cakar Rawa",
+        "range": "S",
+        "attack_style": "claw",
+        "base_attack": 64
+      },
+      "base_stats": {
+        "hp": 3000,
+        "pwr": 42,
+        "skl": 28,
+        "def": 46,
+        "spd": 27,
+        "mgc": 8,
+        "mdf": 30,
+        "lck": 16
+      },
+      "skills": [
+        {
+          "id": "moon_claw",
+          "name": "Cakar Purnama",
+          "target": "single_enemy",
+          "effect_type": "physical_damage",
+          "power_multiplier": 1.45,
+          "description": "Tiga cakaran cepat ke satu lawan."
+        }
+      ],
+      "ai": {
+        "special_interval": 3,
+        "special_actions": [
+          {
+            "skill_id": "moon_claw"
+          }
+        ]
+      },
+      "scaling_per_level": {
+        "hp": 0.08,
+        "base_attack": 0.05,
+        "pwr": 0.05,
+        "skl": 0.03,
+        "def": 0.04,
+        "spd": 0.02,
+        "mgc": 0.04,
+        "mdf": 0.04,
+        "lck": 0.01,
+        "exp": 0.12,
+        "potch": 0.1
+      },
+      "exp": 520,
+      "potch": 0,
+      "drop_table": [
+        {
+          "item_id": "mega_medicine",
+          "chance": 1.0
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#4a4a52"
+      },
+      "battle_sprite": {
+        "hframes": 4,
+        "vframes": 3,
+        "stance": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "windup": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "strike": [
+          8,
+          9,
+          10
+        ],
+        "recover": 11,
+        "stance_fps": 4,
+        "drawn_direction": -1
+      },
+      "assets": {
+        "battle_sheet": "res://assets/sprites/char_ch4_fenrik_battle_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_ch4_lycan_citizen_sheet.png"
+      }
+    },
+    {
+      "id": "boss_ch4_moonmad_alpha",
+      "name": "Alpha yang Mengamuk",
+      "zone": "eastern_sunken_pool",
+      "is_boss": true,
+      "base_level": 22,
+      "level_range": {
+        "min": 22,
+        "max": 22
+      },
+      "weapon": {
+        "name": "Taring Bulan Darah",
+        "range": "M",
+        "attack_style": "claw",
+        "base_attack": 72
+      },
+      "base_stats": {
+        "hp": 4000,
+        "pwr": 46,
+        "skl": 22,
+        "def": 48,
+        "spd": 24,
+        "mgc": 10,
+        "mdf": 34,
+        "lck": 10
+      },
+      "skills": [
+        {
+          "id": "full_moon_howl",
+          "name": "Lolongan Purnama",
+          "target": "all_enemies",
+          "effect_type": "physical_damage",
+          "power_multiplier": 0.8,
+          "description": "Lolongan yang mengguncang semua lawan."
+        },
+        {
+          "id": "feral_pounce",
+          "name": "Terkaman Liar",
+          "target": "single_enemy",
+          "effect_type": "physical_damage",
+          "power_multiplier": 1.55,
+          "on_hit": {
+            "type": "drain_hp",
+            "ratio": 0.3
+          },
+          "description": "Menerkam satu lawan dan mengisap tenaganya."
+        }
+      ],
+      "ai": {
+        "special_interval": 2,
+        "special_actions": [
+          {
+            "skill_id": "feral_pounce"
+          },
+          {
+            "skill_id": "full_moon_howl"
+          }
+        ]
+      },
+      "scaling_per_level": {
+        "hp": 0.08,
+        "base_attack": 0.05,
+        "pwr": 0.05,
+        "skl": 0.03,
+        "def": 0.04,
+        "spd": 0.02,
+        "mgc": 0.04,
+        "mdf": 0.04,
+        "lck": 0.01,
+        "exp": 0.12,
+        "potch": 0.1
+      },
+      "exp": 1200,
+      "potch": 3000,
+      "drop_table": [
+        {
+          "item_id": "aethelgard_elixir",
+          "chance": 1.0
+        },
+        {
+          "item_id": "mega_medicine",
+          "chance": 1.0
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#6a6a72",
+        "proportion": [
+          1.5,
+          1.5
+        ]
+      },
+      "battle_sprite": {
+        "hframes": 4,
+        "vframes": 3,
+        "proportion": [
+          1.5,
+          1.5
+        ],
+        "stance": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "windup": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "strike": [
+          8,
+          9,
+          10
+        ],
+        "recover": 11,
+        "stance_fps": 4,
+        "drawn_direction": -1
+      },
+      "assets": {
+        "battle_sheet": "res://assets/sprites/boss_ch4_moonmad_alpha_battle_sheet.png",
+        "sprite_sheet": "res://assets/sprites/boss_ch4_moonmad_alpha_sheet.png"
+      }
+    },
+    {
+      "id": "boss_ch4_soul_excavator",
+      "name": "Mesin Penggali Soul",
+      "zone": "eastern_grey_mine",
+      "is_boss": true,
+      "base_level": 23,
+      "level_range": {
+        "min": 23,
+        "max": 23
+      },
+      "weapon": {
+        "name": "Bor Inti",
+        "range": "M",
+        "attack_style": "hammer",
+        "base_attack": 74
+      },
+      "base_stats": {
+        "hp": 4400,
+        "pwr": 46,
+        "skl": 18,
+        "def": 50,
+        "spd": 16,
+        "mgc": 58,
+        "mdf": 34,
+        "lck": 8
+      },
+      "rune_ids": [
+        "rune_aether_core"
+      ],
+      "spell_power_factor": 0.45,
+      "ai": {
+        "special_interval": 1,
+        "special_actions": [
+          {},
+          {
+            "rune_id": "rune_aether_core",
+            "spell_level": 1
+          },
+          {},
+          {
+            "rune_id": "rune_aether_core",
+            "spell_level": 2
+          }
+        ]
+      },
+      "scaling_per_level": {
+        "hp": 0.08,
+        "base_attack": 0.05,
+        "pwr": 0.05,
+        "skl": 0.03,
+        "def": 0.04,
+        "spd": 0.02,
+        "mgc": 0.04,
+        "mdf": 0.04,
+        "lck": 0.01,
+        "exp": 0.12,
+        "potch": 0.1
+      },
+      "exp": 1300,
+      "potch": 7000,
+      "drop_table": [
+        {
+          "item_id": "aethelgard_elixir",
+          "chance": 1.0
+        },
+        {
+          "item_id": "mana_dew",
+          "chance": 1.0
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#5a4e58",
+        "proportion": [
+          1.7,
+          1.7
+        ]
+      },
+      "battle_sprite": {
+        "hframes": 4,
+        "vframes": 3,
+        "proportion": [
+          1.7,
+          1.7
+        ],
+        "stance": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "windup": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "strike": [
+          8,
+          9,
+          10
+        ],
+        "recover": 11,
+        "stance_fps": 4,
+        "drawn_direction": -1
+      },
+      "assets": {
+        "battle_sheet": "res://assets/sprites/boss_ch4_soul_excavator_battle_sheet.png",
+        "sprite_sheet": "res://assets/sprites/boss_ch4_soul_excavator_sheet.png"
+      }
+    },
+    {
+      "id": "boss_ch4_regent_thorne",
+      "name": "Regent Malvern Thorne",
+      "zone": "eastern_seven_towers",
+      "is_boss": true,
+      "base_level": 24,
+      "level_range": {
+        "min": 24,
+        "max": 24
+      },
+      "weapon": {
+        "name": "Tongkat Fajar Palsu",
+        "range": "L",
+        "attack_style": "fire_orb",
+        "base_attack": 60
+      },
+      "base_stats": {
+        "hp": 4800,
+        "pwr": 34,
+        "skl": 24,
+        "def": 52,
+        "spd": 22,
+        "mgc": 66,
+        "mdf": 46,
+        "lck": 14
+      },
+      "rune_ids": [
+        "rune_ch4_false_dawn"
+      ],
+      "spell_power_factor": 0.3,
+      "ai": {
+        "special_interval": 1,
+        "special_actions": [
+          {},
+          {
+            "rune_id": "rune_ch4_false_dawn",
+            "spell_level": 1
+          },
+          {},
+          {
+            "rune_id": "rune_ch4_false_dawn",
+            "spell_level": 2
+          }
+        ]
+      },
+      "scaling_per_level": {
+        "hp": 0.08,
+        "base_attack": 0.05,
+        "pwr": 0.05,
+        "skl": 0.03,
+        "def": 0.04,
+        "spd": 0.02,
+        "mgc": 0.04,
+        "mdf": 0.04,
+        "lck": 0.01,
+        "exp": 0.12,
+        "potch": 0.1
+      },
+      "exp": 1400,
+      "potch": 8000,
+      "drop_table": [
+        {
+          "item_id": "aethelgard_elixir",
+          "chance": 1.0
+        },
+        {
+          "item_id": "mega_medicine",
+          "chance": 1.0
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#a8322a",
+        "proportion": [
+          1.15,
+          1.15
+        ]
+      },
+      "battle_sprite": {
+        "hframes": 4,
+        "vframes": 3,
+        "proportion": [
+          1.15,
+          1.15
+        ],
+        "stance": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "windup": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "strike": [
+          8,
+          9,
+          10
+        ],
+        "recover": 11,
+        "stance_fps": 4,
+        "drawn_direction": -1
+      },
+      "assets": {
+        "battle_sheet": "res://assets/sprites/boss_ch4_regent_thorne_battle_sheet.png",
+        "sprite_sheet": "res://assets/sprites/boss_ch4_regent_thorne_sheet.png"
+      }
+    },
+    {
+      "id": "mon_ch4_moonmad_wolf",
+      "name": "Lycanthrope Mengamuk",
+      "zone": "eastern",
+      "is_boss": false,
+      "encounter_weight": 0,
+      "base_level": 21,
+      "level_range": {
+        "min": 21,
+        "max": 22
+      },
+      "weapon": {
+        "name": "Cakar Liar",
+        "range": "S",
+        "attack_style": "claw",
+        "base_attack": 48
+      },
+      "base_stats": {
+        "hp": 700,
+        "pwr": 40,
+        "skl": 22,
+        "def": 36,
+        "spd": 24,
+        "mgc": 6,
+        "mdf": 24,
+        "lck": 10
+      },
+      "skills": [
+        {
+          "id": "wild_bite",
+          "name": "Gigitan Liar",
+          "target": "single_enemy",
+          "effect_type": "physical_damage",
+          "power_multiplier": 1.25,
+          "description": "Menggigit satu lawan tanpa sadar siapa yang digigit."
+        }
+      ],
+      "ai": {
+        "special_interval": 3,
+        "special_actions": [
+          {
+            "skill_id": "wild_bite"
+          }
+        ]
+      },
+      "scaling_per_level": {
+        "hp": 0.12,
+        "base_attack": 0.07,
+        "pwr": 0.07,
+        "skl": 0.03,
+        "def": 0.05,
+        "spd": 0.03,
+        "mgc": 0.05,
+        "mdf": 0.05,
+        "lck": 0.01,
+        "exp": 0.1,
+        "potch": 0.1
+      },
+      "exp": 260,
+      "potch": 0,
+      "drop_table": [
+        {
+          "item_id": "mega_medicine",
+          "chance": 0.2
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#3e3e48",
+        "proportion": [
+          1.15,
+          1.15
+        ]
+      },
+      "battle_sprite": {
+        "hframes": 4,
+        "vframes": 3,
+        "proportion": [
+          1.15,
+          1.15
+        ],
+        "stance": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "windup": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "strike": [
+          8,
+          9,
+          10
+        ],
+        "recover": 11,
+        "stance_fps": 4,
+        "drawn_direction": -1
+      },
+      "assets": {
+        "battle_sheet": "res://assets/sprites/mon_ch4_moonmad_wolf_battle_sheet.png",
+        "sprite_sheet": "res://assets/sprites/mon_ch4_moonmad_wolf_sheet.png"
+      }
+    },
+    {
+      "id": "mon_ch4_kobold_tunneler",
+      "name": "Mandor Lorong Bayaran",
+      "zone": "eastern",
+      "is_boss": false,
+      "encounter_weight": 0,
+      "base_level": 22,
+      "level_range": {
+        "min": 22,
+        "max": 23
+      },
+      "weapon": {
+        "name": "Beliung Lorong",
+        "range": "M",
+        "attack_style": "hammer",
+        "base_attack": 46
+      },
+      "base_stats": {
+        "hp": 520,
+        "pwr": 38,
+        "skl": 24,
+        "def": 38,
+        "spd": 20,
+        "mgc": 8,
+        "mdf": 26,
+        "lck": 14
+      },
+      "skills": [
+        {
+          "id": "burrow_guard",
+          "name": "Gali Lindung",
+          "target": "self",
+          "effect_type": "harden",
+          "physical_damage_multiplier": 0.5
+        }
+      ],
+      "ai": {
+        "special_interval": 4,
+        "special_actions": [
+          {
+            "skill_id": "burrow_guard"
+          }
+        ]
+      },
+      "scaling_per_level": {
+        "hp": 0.12,
+        "base_attack": 0.07,
+        "pwr": 0.07,
+        "skl": 0.03,
+        "def": 0.05,
+        "spd": 0.03,
+        "mgc": 0.05,
+        "mdf": 0.05,
+        "lck": 0.01,
+        "exp": 0.1,
+        "potch": 0.1
+      },
+      "exp": 220,
+      "potch": 600,
+      "drop_table": [
+        {
+          "item_id": "mega_medicine",
+          "chance": 0.15
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#8a7a5a",
+        "proportion": [
+          0.9,
+          0.9
+        ]
+      },
+      "battle_sprite": {
+        "hframes": 4,
+        "vframes": 3,
+        "proportion": [
+          0.9,
+          0.9
+        ],
+        "stance": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "windup": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "strike": [
+          8,
+          9,
+          10
+        ],
+        "recover": 11,
+        "stance_fps": 4,
+        "drawn_direction": -1
+      },
+      "assets": {
+        "battle_sheet": "res://assets/sprites/mon_ch4_kobold_tunneler_battle_sheet.png",
+        "sprite_sheet": "res://assets/sprites/mon_ch4_kobold_tunneler_sheet.png"
+      }
     }
   ]
 }

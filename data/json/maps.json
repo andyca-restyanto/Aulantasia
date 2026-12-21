@@ -256,7 +256,9 @@
           {
             "scene_path": "res://scenes/world/chapter3/HqRiverCrossing.tscn",
             "spawn_id": "from_river",
-            "condition": { "rule": "ferry_open" }
+            "condition": {
+              "rule": "ferry_open"
+            }
           }
         ]
       },
@@ -2641,6 +2643,108 @@
       1.9
     ]
   },
+  "eastern_hollow_road": {
+    "display_name": "Jalan Hutan Hollow",
+    "bgm": "bgm_sylvanveil_woods",
+    "player_spawn": [
+      13.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_world": [
+        13.0,
+        0,
+        0.5
+      ],
+      "from_hollow": [
+        -14.2,
+        0,
+        0.5
+      ]
+    },
+    "objectives": [
+      {
+        "text": "Jalan ke Hollow ditutup palang Dewan. Cari tahu soal tenda pemeriksaan wabah.",
+        "condition": {
+          "required_flag": "ch4_started",
+          "blocked_by_flag": "ch4_hollow_arrived"
+        }
+      }
+    ]
+  },
+  "eastern_ford": {
+    "display_name": "Eastwatch Ford",
+    "bgm": "bgm_eastward_trail",
+    "player_spawn": [
+      -9.8,
+      0,
+      -4.4
+    ],
+    "spawns": {
+      "river_dock_eastwatch": [
+        -9.8,
+        0,
+        -4.4
+      ],
+      "from_inn": [
+        -2.5,
+        0,
+        -2.38
+      ],
+      "from_item_shop": [
+        5.0,
+        0,
+        -3.29
+      ],
+      "from_raft": [
+        -11.6,
+        0,
+        0.9
+      ]
+    },
+    "objectives": [
+      {
+        "text": "Pos tarif menahan semua orang. Lihat apa yang terjadi di arungan.",
+        "condition": {
+          "required_flag": "ch4_started",
+          "blocked_by_flag": "ch4_stage1_intro_done"
+        }
+      },
+      {
+        "text": "Edda menolak tarif Regent. Temui dia di dermaga rakit.",
+        "condition": {
+          "required_flag": "ch4_ford_arrived",
+          "not_recruited": "char_ch4_edda"
+        }
+      },
+      {
+        "text": "Naik rakit Edda ke seberang, lalu ikuti jalan hutan ke Oakhaven Hollow.",
+        "condition": {
+          "recruited": "char_ch4_edda",
+          "blocked_by_flag": "ch4_hollow_arrived"
+        }
+      }
+    ]
+  },
+  "eastern_ford_inn": {
+    "display_name": "Penginapan Tali Basah",
+    "bgm": "bgm_eastward_trail",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "eastern_ford_item_shop": {
+    "display_name": "Perbekalan Arungan",
+    "bgm": "bgm_eastward_trail",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
   "frostgate_pass": {
     "display_name": "Kota Perbatasan Frostgate",
     "bgm": "bgm_world_map",
@@ -3495,7 +3599,11 @@
       -0.9
     ],
     "spawns": {
-      "from_dungeon": [6.7, 0, 0.3]
+      "from_dungeon": [
+        6.7,
+        0,
+        0.3
+      ]
     },
     "objectives_of": "central_map",
     "random_encounters": {
@@ -3520,7 +3628,11 @@
       3.4
     ],
     "spawns": {
-      "from_chamber": [-5.4, 0, -3],
+      "from_chamber": [
+        -5.4,
+        0,
+        -3
+      ],
       "from_archive": [
         5.4,
         0,
@@ -3572,8 +3684,16 @@
       -2.2
     ],
     "spawns": {
-      "from_outside": [7.45, 0, -2.2],
-      "from_canal": [9.15, 0, -2]
+      "from_outside": [
+        7.45,
+        0,
+        -2.2
+      ],
+      "from_canal": [
+        9.15,
+        0,
+        -2
+      ]
     },
     "objectives_of": "central_map"
   },
@@ -3989,17 +4109,33 @@
         0,
         -4.08
       ],
-      "from_event_hall": [-4.1, 0, -4.08]
+      "from_event_hall": [
+        -4.1,
+        0,
+        -4.08
+      ]
     },
     "objectives_of": "central_map"
   },
   "castle_event_hall": {
     "display_name": "Balairung Aethel-Crown",
     "bgm": "bgm_ishwara_peaceful",
-    "player_spawn": [0, 0, 4.8],
+    "player_spawn": [
+      0,
+      0,
+      4.8
+    ],
     "spawns": {
-      "entry": [0, 0, 4.8],
-      "first_night": [0, 0, 1.6]
+      "entry": [
+        0,
+        0,
+        4.8
+      ],
+      "first_night": [
+        0,
+        0,
+        1.6
+      ]
     },
     "objectives_of": "central_map"
   },
@@ -4166,7 +4302,13 @@
       0,
       3
     ],
-    "spawns": { "from_river": [0, 0, -3.4] },
+    "spawns": {
+      "from_river": [
+        0,
+        0,
+        -3.4
+      ]
+    },
     "objectives_of": "central_map"
   },
   "aethel_crown_ruins": {
@@ -4207,7 +4349,11 @@
       5
     ],
     "spawns": {
-      "from_tower": [-3.3, 0, -4.6],
+      "from_tower": [
+        -3.3,
+        0,
+        -4.6
+      ],
       "from_throne": [
         8,
         0,
@@ -4241,81 +4387,256 @@
   "northwatch_pass_1": {
     "display_name": "Pegunungan Northwatch - Area 1",
     "bgm": "bgm_dungeon_tension",
-    "player_spawn": [0, 0, 16.6],
-    "spawns": {"from_north": [0, 0, -16.6]},
-    "random_encounters": {"encounter_id": "random_ch3_northwatch_pass", "min_distance": 30, "max_distance": 48, "level_range": {"min": 18, "max": 18}},
+    "player_spawn": [
+      0,
+      0,
+      16.6
+    ],
+    "spawns": {
+      "from_north": [
+        0,
+        0,
+        -16.6
+      ]
+    },
+    "random_encounters": {
+      "encounter_id": "random_ch3_northwatch_pass",
+      "min_distance": 30,
+      "max_distance": 48,
+      "level_range": {
+        "min": 18,
+        "max": 18
+      }
+    },
     "objectives_of": "central_map"
   },
   "northwatch_pass_2": {
     "display_name": "Pegunungan Northwatch - Area 2",
     "bgm": "bgm_dungeon_tension",
-    "player_spawn": [0, 0, 16.6],
-    "spawns": {"from_north": [2, 0, -16.6]},
-    "random_encounters": {"encounter_id": "random_ch3_northwatch_pass", "min_distance": 30, "max_distance": 48, "level_range": {"min": 18, "max": 18}},
+    "player_spawn": [
+      0,
+      0,
+      16.6
+    ],
+    "spawns": {
+      "from_north": [
+        2,
+        0,
+        -16.6
+      ]
+    },
+    "random_encounters": {
+      "encounter_id": "random_ch3_northwatch_pass",
+      "min_distance": 30,
+      "max_distance": 48,
+      "level_range": {
+        "min": 18,
+        "max": 18
+      }
+    },
     "objectives_of": "central_map"
   },
   "northwatch_pass_3": {
     "display_name": "Pegunungan Northwatch - Area 3",
     "bgm": "bgm_dungeon_tension",
-    "player_spawn": [0, 0, 16.6],
-    "spawns": {"from_north": [3, 0, -16.6]},
-    "random_encounters": {"encounter_id": "random_ch3_northwatch_pass", "min_distance": 30, "max_distance": 48, "level_range": {"min": 18, "max": 19}},
+    "player_spawn": [
+      0,
+      0,
+      16.6
+    ],
+    "spawns": {
+      "from_north": [
+        3,
+        0,
+        -16.6
+      ]
+    },
+    "random_encounters": {
+      "encounter_id": "random_ch3_northwatch_pass",
+      "min_distance": 30,
+      "max_distance": 48,
+      "level_range": {
+        "min": 18,
+        "max": 19
+      }
+    },
     "objectives_of": "central_map"
   },
   "northwatch_pass_4": {
     "display_name": "Pegunungan Northwatch - Area 4",
     "bgm": "bgm_dungeon_tension",
-    "player_spawn": [3, 0, 16.6],
-    "spawns": {"from_north": [-2, 0, -16.6]},
-    "random_encounters": {"encounter_id": "random_ch3_northwatch_pass", "min_distance": 30, "max_distance": 48, "level_range": {"min": 18, "max": 19}},
+    "player_spawn": [
+      3,
+      0,
+      16.6
+    ],
+    "spawns": {
+      "from_north": [
+        -2,
+        0,
+        -16.6
+      ]
+    },
+    "random_encounters": {
+      "encounter_id": "random_ch3_northwatch_pass",
+      "min_distance": 30,
+      "max_distance": 48,
+      "level_range": {
+        "min": 18,
+        "max": 19
+      }
+    },
     "objectives_of": "central_map"
   },
   "northwatch_pass_5": {
     "display_name": "Pegunungan Northwatch - Area 5",
     "bgm": "bgm_dungeon_tension",
-    "player_spawn": [0, 0, 16.6],
-    "spawns": {"from_north": [-4, 0, -16.6]},
-    "random_encounters": {"encounter_id": "random_ch3_northwatch_pass", "min_distance": 30, "max_distance": 48, "level_range": {"min": 18, "max": 19}},
+    "player_spawn": [
+      0,
+      0,
+      16.6
+    ],
+    "spawns": {
+      "from_north": [
+        -4,
+        0,
+        -16.6
+      ]
+    },
+    "random_encounters": {
+      "encounter_id": "random_ch3_northwatch_pass",
+      "min_distance": 30,
+      "max_distance": 48,
+      "level_range": {
+        "min": 18,
+        "max": 19
+      }
+    },
     "objectives_of": "central_map"
   },
   "northwatch_pass_6": {
     "display_name": "Persimpangan Pegunungan Northwatch",
     "bgm": "bgm_dungeon_tension",
-    "player_spawn": [0, 0, 16.6],
-    "spawns": {"from_north": [-7, 0, -16.6], "from_east": [16.6, 0, -1]},
-    "random_encounters": {"encounter_id": "random_ch3_northwatch_pass", "min_distance": 30, "max_distance": 48, "level_range": {"min": 18, "max": 19}},
-    "signposts": {"fork": "▲  Gerbang Salju Utara     Pos Perbatasan, Ishwara  ▶"},
+    "player_spawn": [
+      0,
+      0,
+      16.6
+    ],
+    "spawns": {
+      "from_north": [
+        -7,
+        0,
+        -16.6
+      ],
+      "from_east": [
+        16.6,
+        0,
+        -1
+      ]
+    },
+    "random_encounters": {
+      "encounter_id": "random_ch3_northwatch_pass",
+      "min_distance": 30,
+      "max_distance": 48,
+      "level_range": {
+        "min": 18,
+        "max": 19
+      }
+    },
+    "signposts": {
+      "fork": "▲  Gerbang Salju Utara     Pos Perbatasan, Ishwara  ▶"
+    },
     "objectives_of": "central_map"
   },
   "northwatch_pass_7": {
     "display_name": "Pegunungan Northwatch - Area 7",
     "bgm": "bgm_dungeon_tension",
-    "player_spawn": [-16.6, 0, 4],
-    "spawns": {"from_east": [16.6, 0, -6]},
-    "random_encounters": {"encounter_id": "random_ch3_northwatch_pass", "min_distance": 30, "max_distance": 48, "level_range": {"min": 18, "max": 19}},
+    "player_spawn": [
+      -16.6,
+      0,
+      4
+    ],
+    "spawns": {
+      "from_east": [
+        16.6,
+        0,
+        -6
+      ]
+    },
+    "random_encounters": {
+      "encounter_id": "random_ch3_northwatch_pass",
+      "min_distance": 30,
+      "max_distance": 48,
+      "level_range": {
+        "min": 18,
+        "max": 19
+      }
+    },
     "objectives_of": "central_map"
   },
   "northwatch_pass_8": {
     "display_name": "Pos Perbatasan Utara",
     "bgm": "bgm_dungeon_tension",
-    "player_spawn": [-16.6, 0, 2],
-    "spawns": {"from_world": [16.6, 0, -1]},
-    "signposts": {"border": "◀  Northwatch, Central     Ishwara  ▶"},
+    "player_spawn": [
+      -16.6,
+      0,
+      2
+    ],
+    "spawns": {
+      "from_world": [
+        16.6,
+        0,
+        -1
+      ]
+    },
+    "signposts": {
+      "border": "◀  Northwatch, Central     Ishwara  ▶"
+    },
     "objectives_of": "central_map"
   },
   "northwatch_pass_9": {
     "display_name": "Pegunungan Northwatch - Area 9",
     "bgm": "bgm_dungeon_tension",
-    "player_spawn": [0, 0, 16.6],
-    "spawns": {"from_north": [0, 0, -16.6]},
-    "random_encounters": {"encounter_id": "random_ch3_northwatch_summit", "min_distance": 30, "max_distance": 48, "level_range": {"min": 19, "max": 20}},
+    "player_spawn": [
+      0,
+      0,
+      16.6
+    ],
+    "spawns": {
+      "from_north": [
+        0,
+        0,
+        -16.6
+      ]
+    },
+    "random_encounters": {
+      "encounter_id": "random_ch3_northwatch_summit",
+      "min_distance": 30,
+      "max_distance": 48,
+      "level_range": {
+        "min": 19,
+        "max": 20
+      }
+    },
     "objectives_of": "central_map"
   },
   "northwatch_pass_10": {
     "display_name": "Gerbang Salju Utara",
     "bgm": "bgm_dungeon_tension",
-    "player_spawn": [0, 0, 16.6],
-    "random_encounters": {"encounter_id": "random_ch3_northwatch_summit", "min_distance": 30, "max_distance": 48, "level_range": {"min": 19, "max": 20}},
+    "player_spawn": [
+      0,
+      0,
+      16.6
+    ],
+    "random_encounters": {
+      "encounter_id": "random_ch3_northwatch_summit",
+      "min_distance": 30,
+      "max_distance": 48,
+      "level_range": {
+        "min": 19,
+        "max": 20
+      }
+    },
     "objectives_of": "central_map"
   },
   "northwatch_gate": {
@@ -4354,7 +4675,11 @@
       6
     ],
     "spawns": {
-      "river_dock_valenport": [38.7, 0, 1.1],
+      "river_dock_valenport": [
+        38.7,
+        0,
+        1.1
+      ],
       "central_frostgate": [
         53.4,
         0,
@@ -4410,7 +4735,9 @@
           {
             "scene_path": "res://scenes/world/chapter3/HqRiverCrossing.tscn",
             "spawn_id": "from_river",
-            "condition": { "rule": "ferry_open" }
+            "condition": {
+              "rule": "ferry_open"
+            }
           }
         ]
       },
@@ -4530,7 +4857,23 @@
     },
     "random_encounters": {
       "safe_paths": [
-        { "width": 2.2, "points": [[33, 4.2], [37.5, 2.4], [40.3, 0.8]] },
+        {
+          "width": 2.2,
+          "points": [
+            [
+              33,
+              4.2
+            ],
+            [
+              37.5,
+              2.4
+            ],
+            [
+              40.3,
+              0.8
+            ]
+          ]
+        },
         {
           "width": 2.2,
           "points": [
@@ -4826,6 +5169,13 @@
       ]
     },
     "objectives": [
+      {
+        "text": "Ke Timur: naik perahu konvoi Odo dari dermaga markas, menyusuri Sungai Timur ke Eastwatch Ford.",
+        "condition": {
+          "required_flag": "ch4_started",
+          "blocked_by_flag": "ch4_river_east_open"
+        }
+      },
       {
         "text": "Semua berkumpul di meja peta, Aula Utama di lantai dua Aethel-Crown.",
         "condition": {
@@ -5313,6 +5663,1306 @@
   "gildencross_chapel": {
     "display_name": "Kapel Pinggiran",
     "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "eastern_map": {
+    "display_name": "Benua Timur",
+    "bgm": "bgm_world_map",
+    "player_spawn": [
+      49.7,
+      0,
+      -1.0
+    ],
+    "spawns": {
+      "eastern_ford": [
+        49.7,
+        0,
+        -1.0
+      ],
+      "eastern_hollow": [
+        30.0,
+        0,
+        -15.2
+      ],
+      "eastern_brineport": [
+        18.0,
+        0,
+        27.2
+      ],
+      "eastern_howlfen": [
+        -4.2,
+        0,
+        5.0
+      ],
+      "eastern_burrowdeep": [
+        -30.0,
+        0,
+        -11.2
+      ],
+      "eastern_sunscar": [
+        -35.0,
+        0,
+        25.2
+      ],
+      "eastern_dawnspire": [
+        -50.7,
+        0,
+        -3.0
+      ]
+    },
+    "locations": {
+      "eastern_ford": {
+        "display_name": "Rakit Eastwatch Ford",
+        "destinations": [
+          {
+            "scene_path": "res://scenes/world/chapter4/EastwatchFord.tscn",
+            "spawn_id": "from_raft"
+          }
+        ]
+      },
+      "eastern_hollow": {
+        "display_name": "Oakhaven Hollow",
+        "destinations": [
+          {
+            "scene_path": "res://scenes/world/chapter4/OakhavenHollow.tscn",
+            "spawn_id": "from_world",
+            "condition": {
+              "required_flag": "ch4_hollow_arrived"
+            }
+          },
+          {
+            "scene_path": "res://scenes/world/chapter4/HollowRoad.tscn",
+            "spawn_id": "from_world",
+            "condition": {
+              "required_flag": "ch4_edda_joined"
+            }
+          }
+        ],
+        "locked_notice": "eastern_hollow_road_locked"
+      },
+      "eastern_brineport": {
+        "display_name": "Brineport",
+        "destinations": [
+          {
+            "scene_path": "res://scenes/world/chapter4/Brineport.tscn",
+            "spawn_id": "from_world",
+            "condition": {
+              "required_flag": "ch4_hollow_cleared"
+            }
+          }
+        ],
+        "locked_notice": "eastern_brineport_locked"
+      },
+      "eastern_howlfen": {
+        "display_name": "Howlfen",
+        "destinations": [
+          {
+            "scene_path": "res://scenes/world/chapter4/Howlfen.tscn",
+            "spawn_id": "from_world",
+            "condition": {
+              "required_flag": "ch4_brineport_sealed"
+            }
+          }
+        ],
+        "locked_notice": "eastern_howlfen_locked"
+      },
+      "eastern_burrowdeep": {
+        "display_name": "Burrowdeep",
+        "destinations": [
+          {
+            "scene_path": "res://scenes/world/chapter4/Burrowdeep.tscn",
+            "spawn_id": "from_world",
+            "condition": {
+              "required_flag": "ch4_howlfen_siege_won"
+            }
+          }
+        ],
+        "locked_notice": "eastern_burrowdeep_locked"
+      },
+      "eastern_sunscar": {
+        "display_name": "Sunscar Terrace",
+        "destinations": [
+          {
+            "scene_path": "res://scenes/world/chapter4/SunscarTerrace.tscn",
+            "spawn_id": "from_world",
+            "condition": {
+              "required_flag": "ch4_mine_sealed"
+            }
+          }
+        ],
+        "locked_notice": "eastern_sunscar_locked"
+      },
+      "eastern_dawnspire": {
+        "display_name": "Dawnspire Bastion",
+        "destinations": [
+          {
+            "scene_path": "res://scenes/world/chapter4/DawnspireBastion.tscn",
+            "spawn_id": "from_world",
+            "condition": {
+              "required_flag": "ch4_sunscar_arrived"
+            }
+          }
+        ],
+        "locked_notice": "eastern_dawnspire_locked"
+      }
+    },
+    "signposts": {},
+    "random_encounters": {
+      "safe_paths": [
+        {
+          "width": 2.2,
+          "points": [
+            [
+              49.7,
+              -1.0
+            ],
+            [
+              44,
+              -4
+            ],
+            [
+              38,
+              -9
+            ],
+            [
+              31,
+              -12
+            ],
+            [
+              30,
+              -15.2
+            ]
+          ]
+        },
+        {
+          "width": 2.2,
+          "points": [
+            [
+              30,
+              -15.2
+            ],
+            [
+              24,
+              -9
+            ],
+            [
+              16,
+              -4
+            ],
+            [
+              6,
+              0
+            ],
+            [
+              -4.2,
+              5.0
+            ]
+          ]
+        },
+        {
+          "width": 2.2,
+          "points": [
+            [
+              -4.2,
+              5.0
+            ],
+            [
+              0,
+              11
+            ],
+            [
+              6,
+              18
+            ],
+            [
+              13,
+              24
+            ],
+            [
+              18,
+              27.2
+            ]
+          ]
+        },
+        {
+          "width": 2.2,
+          "points": [
+            [
+              -6,
+              5
+            ],
+            [
+              -12,
+              1
+            ],
+            [
+              -20,
+              -3
+            ],
+            [
+              -27,
+              -7
+            ],
+            [
+              -30,
+              -11.2
+            ]
+          ]
+        },
+        {
+          "width": 2.2,
+          "points": [
+            [
+              -6,
+              5
+            ],
+            [
+              -14,
+              12
+            ],
+            [
+              -22,
+              18
+            ],
+            [
+              -30,
+              22
+            ],
+            [
+              -35,
+              25.2
+            ]
+          ]
+        },
+        {
+          "width": 2.2,
+          "points": [
+            [
+              -30,
+              -11.2
+            ],
+            [
+              -38,
+              -9
+            ],
+            [
+              -45,
+              -5
+            ],
+            [
+              -50.7,
+              -3.0
+            ]
+          ]
+        },
+        {
+          "width": 2.2,
+          "points": [
+            [
+              -35,
+              25.2
+            ],
+            [
+              -42,
+              18
+            ],
+            [
+              -47,
+              9
+            ],
+            [
+              -50,
+              1
+            ],
+            [
+              -50.7,
+              -3.0
+            ]
+          ]
+        }
+      ],
+      "zones": [
+        {
+          "encounter_id": "random_ch4_east_highlands",
+          "min_distance": 16,
+          "max_distance": 28,
+          "level_range": {
+            "min": 22,
+            "max": 23
+          },
+          "area": {
+            "from": [
+              -64,
+              0,
+              -48
+            ],
+            "to": [
+              0,
+              0,
+              10
+            ]
+          }
+        },
+        {
+          "encounter_id": "random_ch4_east_marsh",
+          "min_distance": 16,
+          "max_distance": 28,
+          "level_range": {
+            "min": 21,
+            "max": 22
+          },
+          "area": {
+            "from": [
+              -20,
+              0,
+              -10
+            ],
+            "to": [
+              22,
+              0,
+              40
+            ]
+          }
+        },
+        {
+          "encounter_id": "random_ch4_east_marsh",
+          "min_distance": 16,
+          "max_distance": 28,
+          "level_range": {
+            "min": 21,
+            "max": 22
+          },
+          "area": {
+            "from": [
+              -64,
+              0,
+              10
+            ],
+            "to": [
+              -20,
+              0,
+              48
+            ]
+          }
+        },
+        {
+          "encounter_id": "random_ch4_east_forest",
+          "min_distance": 16,
+          "max_distance": 28,
+          "level_range": {
+            "min": 20,
+            "max": 21
+          },
+          "area": {
+            "from": [
+              0,
+              0,
+              -48
+            ],
+            "to": [
+              64,
+              0,
+              48
+            ]
+          }
+        }
+      ]
+    },
+    "objectives": [
+      {
+        "text": "Dawnspire Bastion menunggu. Buka gerbang Dewan Enam Kota.",
+        "condition": {
+          "required_flag": "ch4_sunscar_arrived",
+          "blocked_by_flag": "ch4_completed"
+        }
+      },
+      {
+        "text": "Ke Sunscar Terrace, lewat jalan rawa atau kapal dari Brineport.",
+        "condition": {
+          "required_flag": "ch4_mine_sealed",
+          "blocked_by_flag": "ch4_sunscar_arrived"
+        }
+      },
+      {
+        "text": "Pengungsi ditahan di bawah tanah. Cari kota Kobold, Burrowdeep.",
+        "condition": {
+          "required_flag": "ch4_howlfen_siege_won",
+          "blocked_by_flag": "ch4_mine_sealed"
+        }
+      },
+      {
+        "text": "Serikat Garam menuduh klan rawa. Datangi Howlfen.",
+        "condition": {
+          "required_flag": "ch4_brineport_sealed",
+          "blocked_by_flag": "ch4_howlfen_siege_won"
+        }
+      },
+      {
+        "text": "Arungan bebas. Ikuti jalan ke pelabuhan Brineport.",
+        "condition": {
+          "required_flag": "ch4_hollow_cleared",
+          "blocked_by_flag": "ch4_brineport_sealed"
+        }
+      },
+      {
+        "text": "Tenda wabah dibayar Dewan. Cari tahu siapa yang menyuruh, di Hollow.",
+        "condition": {
+          "required_flag": "ch4_hollow_arrived",
+          "blocked_by_flag": "ch4_hollow_cleared"
+        }
+      },
+      {
+        "text": "Ikuti jalan hutan sampai pinggir Oakhaven Hollow.",
+        "condition": {
+          "required_flag": "ch4_edda_joined",
+          "blocked_by_flag": "ch4_hollow_arrived"
+        }
+      }
+    ]
+  },
+  "eastern_hollow": {
+    "display_name": "Oakhaven Hollow",
+    "bgm": "bgm_sylvanveil_woods",
+    "player_spawn": [
+      25.4,
+      0,
+      2.6
+    ],
+    "spawns": {
+      "from_world": [
+        25.4,
+        0,
+        2.6
+      ],
+      "from_road": [
+        25.4,
+        0,
+        2.6
+      ],
+      "from_inn": [
+        -13.0,
+        0,
+        -6.12
+      ],
+      "from_item_shop": [
+        -4.6,
+        0,
+        -6.63
+      ],
+      "from_rune_shop": [
+        13.4,
+        0,
+        -6.63
+      ],
+      "from_acorn_home": [
+        -19.8,
+        0,
+        12.02
+      ],
+      "from_ropewalker_home": [
+        -11.8,
+        0,
+        12.02
+      ],
+      "from_herbalist_home": [
+        4.2,
+        0,
+        12.02
+      ],
+      "from_woodcarver_home": [
+        11.7,
+        0,
+        12.02
+      ],
+      "from_beekeeper_home": [
+        23.2,
+        0,
+        12.02
+      ]
+    },
+    "objectives_of": "eastern_map"
+  },
+  "eastern_hollow_inn": {
+    "display_name": "Penginapan Akar Ek",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "eastern_hollow_item_shop": {
+    "display_name": "Lumbung Dahan",
+    "bgm": "bgm_sylvanveil_woods",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "eastern_hollow_rune_shop": {
+    "display_name": "Rune Lumut",
+    "bgm": "bgm_sylvanveil_woods",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "eastern_hollow_acorn_home": {
+    "display_name": "Rumah Bu Acorn",
+    "bgm": "bgm_sylvanveil_woods",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "eastern_hollow_ropewalker_home": {
+    "display_name": "Rumah Pak Tamar",
+    "bgm": "bgm_sylvanveil_woods",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "eastern_hollow_herbalist_home": {
+    "display_name": "Rumah Nenek Moss",
+    "bgm": "bgm_sylvanveil_woods",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "eastern_hollow_woodcarver_home": {
+    "display_name": "Rumah Pak Birch",
+    "bgm": "bgm_sylvanveil_woods",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "eastern_hollow_beekeeper_home": {
+    "display_name": "Rumah Bu Hazel",
+    "bgm": "bgm_sylvanveil_woods",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "eastern_brineport": {
+    "display_name": "Brineport",
+    "bgm": "bgm_oakhaven_port",
+    "player_spawn": [
+      25.4,
+      0,
+      2.6
+    ],
+    "spawns": {
+      "from_world": [
+        25.4,
+        0,
+        2.6
+      ],
+      "from_harbor": [
+        -4.0,
+        0,
+        14.6
+      ],
+      "from_inn": [
+        -22.0,
+        0,
+        -6.12
+      ],
+      "from_item_shop": [
+        -13.6,
+        0,
+        -6.63
+      ],
+      "from_armor_shop": [
+        -4.6,
+        0,
+        -6.63
+      ],
+      "from_rune_shop": [
+        4.4,
+        0,
+        -6.63
+      ],
+      "from_smithy": [
+        14.0,
+        0,
+        -6.08
+      ],
+      "from_netmender_home": [
+        -19.8,
+        0,
+        12.02
+      ],
+      "from_saltclerk_home": [
+        -11.8,
+        0,
+        12.02
+      ],
+      "from_dockhand_home": [
+        4.2,
+        0,
+        12.02
+      ],
+      "from_widow_home": [
+        11.7,
+        0,
+        12.02
+      ],
+      "from_cooper_home": [
+        23.2,
+        0,
+        12.02
+      ]
+    },
+    "objectives_of": "eastern_map"
+  },
+  "eastern_brineport_inn": {
+    "display_name": "Penginapan Jangkar Asin",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "eastern_brineport_item_shop": {
+    "display_name": "Dapur Dermaga",
+    "bgm": "bgm_oakhaven_port",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "eastern_brineport_armor_shop": {
+    "display_name": "Lemari Kain Layar",
+    "bgm": "bgm_oakhaven_port",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "eastern_brineport_rune_shop": {
+    "display_name": "Rune Pasang Surut",
+    "bgm": "bgm_oakhaven_port",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "eastern_brineport_smithy": {
+    "display_name": "Bengkel Tempa Brineport",
+    "bgm": "bgm_oakhaven_port",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "eastern_brineport_netmender_home": {
+    "display_name": "Rumah Bu Marin",
+    "bgm": "bgm_oakhaven_port",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "eastern_brineport_saltclerk_home": {
+    "display_name": "Rumah Pak Ledger",
+    "bgm": "bgm_oakhaven_port",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "eastern_brineport_dockhand_home": {
+    "display_name": "Rumah Rorik",
+    "bgm": "bgm_oakhaven_port",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "eastern_brineport_widow_home": {
+    "display_name": "Rumah Bu Sabine",
+    "bgm": "bgm_oakhaven_port",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "eastern_brineport_cooper_home": {
+    "display_name": "Rumah Pak Stave",
+    "bgm": "bgm_oakhaven_port",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "eastern_howlfen": {
+    "display_name": "Howlfen",
+    "bgm": "bgm_eastward_trail",
+    "player_spawn": [
+      25.4,
+      0,
+      2.6
+    ],
+    "spawns": {
+      "from_world": [
+        25.4,
+        0,
+        2.6
+      ],
+      "from_inn": [
+        -13.0,
+        0,
+        -6.12
+      ],
+      "from_item_shop": [
+        4.4,
+        0,
+        -6.63
+      ],
+      "from_moonwatcher_home": [
+        -19.8,
+        0,
+        12.02
+      ],
+      "from_reedcutter_home": [
+        -11.8,
+        0,
+        12.02
+      ],
+      "from_packmother_home": [
+        4.2,
+        0,
+        12.02
+      ],
+      "from_drummer_home": [
+        11.7,
+        0,
+        12.02
+      ],
+      "from_frogcatcher_home": [
+        23.2,
+        0,
+        12.02
+      ]
+    },
+    "objectives_of": "eastern_map"
+  },
+  "eastern_howlfen_inn": {
+    "display_name": "Pondok Tamu Klan",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "eastern_howlfen_item_shop": {
+    "display_name": "Lapak Tepi Rawa",
+    "bgm": "bgm_eastward_trail",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "eastern_howlfen_moonwatcher_home": {
+    "display_name": "Rumah Tetua Selene",
+    "bgm": "bgm_eastward_trail",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "eastern_howlfen_reedcutter_home": {
+    "display_name": "Rumah Fen",
+    "bgm": "bgm_eastward_trail",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "eastern_howlfen_packmother_home": {
+    "display_name": "Rumah Bu Wolfra",
+    "bgm": "bgm_eastward_trail",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "eastern_howlfen_drummer_home": {
+    "display_name": "Rumah Thane",
+    "bgm": "bgm_eastward_trail",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "eastern_howlfen_frogcatcher_home": {
+    "display_name": "Rumah Pip",
+    "bgm": "bgm_eastward_trail",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "eastern_burrowdeep": {
+    "display_name": "Burrowdeep",
+    "bgm": "bgm_brindle_mine",
+    "player_spawn": [
+      25.4,
+      0,
+      2.6
+    ],
+    "spawns": {
+      "from_world": [
+        25.4,
+        0,
+        2.6
+      ],
+      "from_item_shop": [
+        -22.6,
+        0,
+        -6.63
+      ],
+      "from_armor_shop": [
+        -13.6,
+        0,
+        -6.63
+      ],
+      "from_rune_shop": [
+        -4.6,
+        0,
+        -6.63
+      ],
+      "from_smithy": [
+        14.0,
+        0,
+        -6.08
+      ],
+      "from_tallyclerk_home": [
+        -19.8,
+        0,
+        12.02
+      ],
+      "from_blaster_home": [
+        -11.8,
+        0,
+        12.02
+      ],
+      "from_goggler_home": [
+        4.2,
+        0,
+        12.02
+      ],
+      "from_lampwright_home": [
+        11.7,
+        0,
+        12.02
+      ],
+      "from_tunnelcook_home": [
+        23.2,
+        0,
+        12.02
+      ]
+    },
+    "objectives_of": "eastern_map"
+  },
+  "eastern_burrowdeep_item_shop": {
+    "display_name": "Pasar Kerikil",
+    "bgm": "bgm_brindle_mine",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "eastern_burrowdeep_armor_shop": {
+    "display_name": "Gudang Baja Lorong",
+    "bgm": "bgm_brindle_mine",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "eastern_burrowdeep_rune_shop": {
+    "display_name": "Rune Urat Tambang",
+    "bgm": "bgm_brindle_mine",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "eastern_burrowdeep_smithy": {
+    "display_name": "Bengkel Tempa Burrowdeep",
+    "bgm": "bgm_brindle_mine",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "eastern_burrowdeep_tallyclerk_home": {
+    "display_name": "Rumah Tik",
+    "bgm": "bgm_brindle_mine",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "eastern_burrowdeep_blaster_home": {
+    "display_name": "Rumah Pak Boom",
+    "bgm": "bgm_brindle_mine",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "eastern_burrowdeep_goggler_home": {
+    "display_name": "Rumah Squint",
+    "bgm": "bgm_brindle_mine",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "eastern_burrowdeep_lampwright_home": {
+    "display_name": "Rumah Bu Wick",
+    "bgm": "bgm_brindle_mine",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "eastern_burrowdeep_tunnelcook_home": {
+    "display_name": "Rumah Pak Ladle",
+    "bgm": "bgm_brindle_mine",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "eastern_sunscar": {
+    "display_name": "Sunscar Terrace",
+    "bgm": "bgm_vaelen_plains",
+    "player_spawn": [
+      25.4,
+      0,
+      2.6
+    ],
+    "spawns": {
+      "from_world": [
+        25.4,
+        0,
+        2.6
+      ],
+      "from_harbor": [
+        -4.0,
+        0,
+        14.6
+      ],
+      "from_inn": [
+        -22.0,
+        0,
+        -6.12
+      ],
+      "from_item_shop": [
+        -13.6,
+        0,
+        -6.63
+      ],
+      "from_rune_shop": [
+        4.4,
+        0,
+        -6.63
+      ],
+      "from_smithy": [
+        14.0,
+        0,
+        -6.08
+      ],
+      "from_saltraker_home": [
+        -19.8,
+        0,
+        12.02
+      ],
+      "from_glassblower_home": [
+        -11.8,
+        0,
+        12.02
+      ],
+      "from_sunpriest_home": [
+        4.2,
+        0,
+        12.02
+      ],
+      "from_potter_home": [
+        11.7,
+        0,
+        12.02
+      ],
+      "from_lensgrinder_home": [
+        23.2,
+        0,
+        12.02
+      ]
+    },
+    "objectives_of": "eastern_map"
+  },
+  "eastern_sunscar_inn": {
+    "display_name": "Penginapan Teras Matahari",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "eastern_sunscar_item_shop": {
+    "display_name": "Toko Garam dan Kaca",
+    "bgm": "bgm_vaelen_plains",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "eastern_sunscar_rune_shop": {
+    "display_name": "Rune Tungku",
+    "bgm": "bgm_vaelen_plains",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "eastern_sunscar_smithy": {
+    "display_name": "Bengkel Tempa Sunscar Terrace",
+    "bgm": "bgm_vaelen_plains",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "eastern_sunscar_saltraker_home": {
+    "display_name": "Rumah Bu Brine",
+    "bgm": "bgm_vaelen_plains",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "eastern_sunscar_glassblower_home": {
+    "display_name": "Rumah Pak Fennel",
+    "bgm": "bgm_vaelen_plains",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "eastern_sunscar_sunpriest_home": {
+    "display_name": "Rumah Ibu Lumi",
+    "bgm": "bgm_vaelen_plains",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "eastern_sunscar_potter_home": {
+    "display_name": "Rumah Pak Clay",
+    "bgm": "bgm_vaelen_plains",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "eastern_sunscar_lensgrinder_home": {
+    "display_name": "Rumah Bu Prism",
+    "bgm": "bgm_vaelen_plains",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "eastern_dawnspire": {
+    "display_name": "Dawnspire Bastion",
+    "bgm": "bgm_aethelgard_fort",
+    "player_spawn": [
+      25.4,
+      0,
+      2.6
+    ],
+    "spawns": {
+      "from_world": [
+        25.4,
+        0,
+        2.6
+      ],
+      "from_inn": [
+        -22.0,
+        0,
+        -6.12
+      ],
+      "from_item_shop": [
+        -13.6,
+        0,
+        -6.63
+      ],
+      "from_armor_shop": [
+        -4.6,
+        0,
+        -6.63
+      ],
+      "from_rune_shop": [
+        13.4,
+        0,
+        -6.63
+      ],
+      "from_clerk_home": [
+        -19.8,
+        0,
+        12.02
+      ],
+      "from_veteran_home": [
+        -11.8,
+        0,
+        12.02
+      ],
+      "from_seamstress_home": [
+        4.2,
+        0,
+        12.02
+      ],
+      "from_courier_home": [
+        11.7,
+        0,
+        12.02
+      ],
+      "from_glazier_home": [
+        23.2,
+        0,
+        12.02
+      ]
+    },
+    "objectives_of": "eastern_map"
+  },
+  "eastern_dawnspire_inn": {
+    "display_name": "Penginapan Tujuh Menara",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "eastern_dawnspire_item_shop": {
+    "display_name": "Apotek Bastion",
+    "bgm": "bgm_aethelgard_fort",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "eastern_dawnspire_armor_shop": {
+    "display_name": "Gudang Garda Fajar",
+    "bgm": "bgm_aethelgard_fort",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "eastern_dawnspire_rune_shop": {
+    "display_name": "Rune Balai Dewan",
+    "bgm": "bgm_aethelgard_fort",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "eastern_dawnspire_clerk_home": {
+    "display_name": "Rumah Pak Quill",
+    "bgm": "bgm_aethelgard_fort",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "eastern_dawnspire_veteran_home": {
+    "display_name": "Rumah Kapten Holt",
+    "bgm": "bgm_aethelgard_fort",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "eastern_dawnspire_seamstress_home": {
+    "display_name": "Rumah Bu Linnet",
+    "bgm": "bgm_aethelgard_fort",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "eastern_dawnspire_courier_home": {
+    "display_name": "Rumah Robin",
+    "bgm": "bgm_aethelgard_fort",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "eastern_dawnspire_glazier_home": {
+    "display_name": "Rumah Pak Pane",
+    "bgm": "bgm_aethelgard_fort",
     "player_spawn": [
       0,
       0,

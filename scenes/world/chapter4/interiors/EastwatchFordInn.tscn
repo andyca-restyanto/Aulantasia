@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/InnInterior.tscn" id="inninterior"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Shelf.tscn" id="shelf"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Hearth.tscn" id="hearth"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Bed.tscn" id="bed"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Table.tscn" id="table"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Stool.tscn" id="stool"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/FishingNet.tscn" id="fishingnet"]
+
+[node name="EastwatchFordInn" instance=ExtResource("inninterior")]
+map_id = "eastern_ford_inn"
+
+[node name="Innkeeper" parent="."]
+town_id = "eastern_ford"
+
+[node name="Furniture1" parent="Props" instance=ExtResource("shelf")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -2.400, 0.000, -2.700)
+
+[node name="Furniture2" parent="Props" instance=ExtResource("hearth")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.400, 0.000, -2.600)
+
+[node name="Furniture3" parent="Props" instance=ExtResource("bed")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 3.800, 0.000, 0.500)
+
+[node name="Furniture4" parent="Props" instance=ExtResource("bed")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 2.400, 0.000, 0.500)
+
+[node name="Furniture5" parent="Props" instance=ExtResource("table")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -2.600, 0.000, 1.200)
+
+[node name="Furniture6" parent="Props" instance=ExtResource("stool")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -1.500, 0.000, 1.200)
+
+[node name="Furniture7" parent="Props" instance=ExtResource("fishingnet")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -4.000, 0.000, -2.400)
+
+[node name="ResidentSpawn" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.700, 0.000, -1.100)
+
+[node name="ExitDoor" parent="."]
+target_scene_path = "res://scenes/world/chapter4/EastwatchFord.tscn"
+spawn_id = "from_inn"

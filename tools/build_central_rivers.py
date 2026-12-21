@@ -4,12 +4,15 @@ Sumbernya `data/json/rivers.json` dan peta tanpa sungai di `tools/central_base/`
 berulang kali. Jalankan dari root proyek: python tools/build_central_rivers.py
 
 Hasil: central_height.png, central_ground.png, scenes/world/chapter3/CentralRivers.tscn,
-world_view.png, dan world_view_icons.png. Pohon dan rumput yang terkena sungai dibuang dari
+world_view.png, dan world_view_icons.png. `--world-view` hanya menggambar ulang layar World Map
+(termasuk Benua Timur dari eastern_height.png bila ada) tanpa mengukir ulang peta Central. Pohon dan rumput yang terkena sungai dibuang dari
 CentralMap.tscn; yang sudah dibuang tidak kembali bila alurnya dipindah.
 """
 import json
 import math
+import os
 import re
+import sys
 
 import numpy as np
 from PIL import Image
@@ -300,13 +303,24 @@ def paint_world(central_height, central_ground):
     world_ground = np.array(Image.open(TEXTURES + "world_ground.png").convert("RGBA"))
     warp = noise(shape, 22, 1) * 9 + noise(shape, 9, 2) * 4
     seam = -176
-    in_central = (x < seam) & (z > ORIGIN[1] + cz) & (z < 52 + cz)
+    in_central = (x < seam) & (x >= ORIGIN[0] + cx) & (z > ORIGIN[1] + cz) & (z < 52 + cz)
     in_world = (x >= seam) & (z < 42)
     level = np.full(shape, 8.0)
     level = np.where(in_world, sample(world_height, x, z, (-176, -134))[..., 0] / 255 * 10.2 - 1, level)
     level = np.where(in_central, sample(central_height, x - cx, z - cz, ORIGIN)[..., 0] / 255 * 10.2 - 1, level)
     ground = np.where(in_world[..., None], sample(world_ground, x, z, (-176, -134))[..., :3], 0)
     ground = np.where(in_central[..., None], sample(central_ground, x - cx, z - cz, ORIGIN)[..., :3], ground)
+    # Benua Timur (Chapter 4), di kiri Central; petanya dari tools/build_eastern_map.py.
+    if "eastern_map" in view["regions"] and os.path.exists(TEXTURES + "eastern_height.png"):
+        layout = json.load(open("tools/eastern_map_layout.json", encoding="utf8"))
+        ex, ez = view["regions"]["eastern_map"]["offset"]
+        eo, es = layout["origin"], layout["size"]
+        in_east = ((x < ORIGIN[0] + cx) & (x >= ex + eo[0]) & (x < ex + eo[0] + es[0])
+                   & (z >= ez + eo[1]) & (z < ez + eo[1] + es[1]))
+        east_height = np.array(Image.open(TEXTURES + "eastern_height.png").convert("RGB"))
+        east_ground = np.array(Image.open(TEXTURES + "eastern_ground.png").convert("RGBA"))
+        level = np.where(in_east, sample(east_height, x - ex, z - ez, eo)[..., 0] / 255 * 10.2 - 1, level)
+        ground = np.where(in_east[..., None], sample(east_ground, x - ex, z - ez, eo)[..., :3], ground)
     # Laut selatan diteruskan sampai tepi gambar dengan garis pantai yang tidak lurus.
     level = np.where((x >= seam + warp * 0.8 - 3) & (z > 34 + warp * 0.5) & ~in_world, -1, level)
     level = np.where((x > seam - 9 + warp) & (z > 33 + warp * 0.4) & (x < seam + 14), -1, level)
@@ -389,6 +403,12 @@ def paint_icons():
 
 
 if __name__ == "__main__":
+    if "--world-view" in sys.argv:
+        # Hanya gambar layar World Map, dari peta yang sudah diukir (mis. setelah build_eastern_map.py).
+        paint_world(np.array(Image.open(TEXTURES + "central_height.png").convert("RGB")),
+                    np.array(Image.open(TEXTURES + "central_ground.png").convert("RGBA")))
+        paint_icons()
+        sys.exit(0)
     original_height = np.array(Image.open(BASE + "central_height.png").convert("RGB"))
     new_height, new_ground = carve()
     build_scene(wall_triangles(original_height))

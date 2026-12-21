@@ -53,7 +53,34 @@ python tools/openrouter_nanobanana3.py --batch                                  
 
 Setelah kelima arah seorang tokoh lengkap, jalankan `python tools/build_sprite_sheets.py`, lalu `python tools/build_placeholder_sprites.py` (arah yang belum ada dipinjam dari arah terdekat), lalu buka Godot. Pemeriksaan gambarnya ada di [ch3_manual_asset_prompts.md](ch3_manual_asset_prompts.md#11-memasang-ke-godot-4).
 
-## 4. Bila gagal
+## 4. Batch Chapter 4
+
+Konfigurasinya `tools/openrouter_ch4.json` (karakter di `tools/nano_banana_ch4.json`). Hasil mentah di `assets/sprites/ch4/`, acuan ras dan kuda di `assets/references/ch4/`, potret di `assets/portraits/ch4/`.
+
+```powershell
+python tools/openrouter_nanobanana3.py --batch --config tools/openrouter_ch4.json --dry-run
+python tools/openrouter_nanobanana3.py --batch --config tools/openrouter_ch4.json --group race --only race_kobold race_lycanthrope
+python tools/openrouter_nanobanana3.py --batch --config tools/openrouter_ch4.json --group character npc --sheet overworld_sheet
+python tools/openrouter_nanobanana3.py --batch --config tools/openrouter_ch4.json
+```
+
+| `--group` | Isi |
+|---|---|
+| `character` | 12 rekrutan `char_ch4_*`: lima arah overworld, battle sheet untuk petarung |
+| `npc` | Warga dasar Kobold dan Lycanthrope (bahan pewarnaan ulang) |
+| `race` | Acuan bentuk ras (`before`: dibuat paling awal dan dilampirkan ke sheet tokoh rasnya) dan dua musuh ras |
+| `boss` | Battle sheet lima bos |
+| `portrait` | Potret lima emosi: semua `neutral` dulu (meniru sheet arah depan), lalu emosi lain yang meniru `neutral` |
+| `horse` | Dua acuan kuda Timur (paling akhir) |
+
+- Urutannya: acuan ras, sheet arah depan, arah lain dan battle sheet, musuh ras dan bos, potret, kuda.
+- Potret berlatar abu-abu terang `#DFE1E5`, bukan hijau, karena ditampilkan apa adanya (sama seperti Chapter 3). Simpan sebagai `.jpg`.
+- Tanpa kunci, skrip berhenti dengan pesan galat lalu mencetak semua prompt beserta referensinya, supaya bisa dijalankan manual.
+- NPC general tidak dibuat dengan AI: `python tools/recolor_ch4_npcs.py` mewarnai ulang sheet NPC yang ada per kota. Daftar dan status semuanya di `docs/ch4_asset_manifest.md` (`python tools/build_ch4_asset_manifest.py`).
+
+Setelah gambar mentah lengkap: `python tools/build_sprite_sheets.py --only char_ch4_ boss_ch4_ mon_ch4_ npc_ch4_` (sheet lama tidak ditulis ulang), `python tools/recolor_ch4_npcs.py`, `python tools/build_placeholder_sprites.py`, `python tools/build_sprite_faces.py`, lalu buka Godot.
+
+## 5. Bila gagal
 
 | Pesan | Penyebab |
 |---|---|

@@ -184,7 +184,8 @@ def main() -> None:
     parser.add_argument("--only", nargs="*", help="sheet yang digambar di --preview")
     arguments = parser.parse_args()
     entries = {}
-    for path in sorted(SPRITES.glob("*" + SUFFIX)):
+    # NPC general Chapter 4 hasil recolor (tools/recolor_ch4_npcs.py) ada di subfolder sendiri.
+    for path in [*sorted(SPRITES.glob("*" + SUFFIX)), *sorted((SPRITES / "ch4" / "npc").glob("*" + SUFFIX))]:
         entry = read_sheet(path)
         entries[path.stem] = entry
         print(path.stem, entry.pop("scores", []), len(entry["eyes"]))

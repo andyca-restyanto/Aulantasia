@@ -123,7 +123,7 @@ Tiap dialog menyalakan flag yang menjadi syarat dialog berikutnya. Baris bertand
 | 17 | `ch3_ev15b_northwatch_march` | Ruang Cassian atau meja peta | Pilihan berangkat atau menunda | `ch3_northwatch_march` |
 | 18 | `ch3_ev16_northwatch_assault` → War Battle → `ch3_ev16b_gate_warden` → boss → `ch3_ev17_gate_opens` | Northwatch | Gerbang terbuka ke Utara, Bu Sari kembali, Corvus ditangkap | `ch3_northwatch_opened` |
 | 19 | `ch3_ev18_eastern_call` | Balairung, lantai dua | Ren datang dari Timur: pengungsi masih hidup, Soul Cannon besar sudah dicoba | `ch3_eastern_call_heard` |
-| 20 | `ch3_ev19_preparations` | Meja peta, malam | Persiapan membantu Timur | `ch3_completed`, lalu layar akhir chapter |
+| 20 | `ch3_ev19_preparations` | Meja peta, malam | Persiapan membantu Timur | `ch3_completed`, lalu langsung ke pelayaran konvoi Chapter 4 (tanpa layar akhir chapter) |
 
 **Pelarian Valenport.** `ch3_valenport_lockdown` menyala saat Cassian bergabung dan mati saat rombongan keluar; selama itu pintu arsip tertutup penjaga. Simpanan lama yang Cassian-nya sudah bergabung tidak pernah mendapat flag ini, jadi tidak terjebak. Setelah lolos, lorong dan saluran airnya bisa dilewati bolak-balik. Nota dan lilin di lorong hanya memberi petunjuk; nasib pengungsinya baru dijelaskan di `ch3_ev09b`.
 
@@ -477,6 +477,6 @@ Rak Perlengkapan Dorian dan toko Talia tutup selama pemiliknya ikut party aktif,
 4. Rekrutan untuk Level 3 ke atas. Chapter 3 berakhir dengan paling banyak 22 Gema, jadi lantai tiga, lantai empat, ruang bawah tanah, dan sayap kanan baru dipakai mulai chapter berikutnya.
 5. Desa Perbatasan Utara yang sebenarnya. Di World Map lama, `north_border` masuk ke Pos Perbatasan Utara (`NorthwatchPass8`).
 6. Wilayah di balik Gerbang Salju Utara (`NorthwatchPass10`), untuk Chapter 6.
-7. Chapter 4, beserta `continue` milik Chapter 3 di `chapters.json`.
+7. Chapter 4. Penghubungnya sudah ada (lihat **Awal Chapter 4** di CLAUDE.md), jadi `continue` milik Chapter 3 di `chapters.json` tidak dibutuhkan lagi.
 8. Gambar khusus ketiga petugas toko markas, yang sekarang meminjam sheet penjual kota lain.
 9. Gambar khusus cerita tambahan. Pak Linus, Severin, Induk Lamprey, dan Zirah Juru Kunci sekarang meminjam sheet yang sudah ada, dan Pak Linus serta Severin belum punya potret.

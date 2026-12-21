@@ -143,7 +143,13 @@ func _change_scene(scene_path: String, spawn_id: String) -> void:
 	_spawn_id = spawn_id
 	if _requested_fade_seconds > 0.0:
 		await _fade_out(_requested_fade_seconds)
-	get_tree().change_scene_to_file(scene_path)
+	var error: Error = get_tree().change_scene_to_file(scene_path)
+	if error != OK:
+		# `scene_changed` tidak akan datang, jadi kunci pindah map dan layar hitamnya dilepas di sini.
+		push_error("SceneFlow: gagal membuka '%s' (%s)." % [scene_path, error_string(error)])
+		_is_changing_map = false
+		_requested_fade_seconds = 0.0
+		_fade.modulate.a = 0.0
 
 
 func _start_battle(request: BattleRequest) -> void:

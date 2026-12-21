@@ -1,10 +1,10 @@
-"""Membuat sheet kuda (`assets/sprites/prop_horse_{brown,graze,white,saddled}.png`), dimainkan
+"""Membuat sheet kuda (`assets/sprites/prop_horse_{brown,graze,white,saddled,dawnspire,brineport}.png`), dimainkan
 `scripts/world/RoamingHorse.gd`.
 
 Bentuk dan warnanya mengikuti `assets/references/horse_reference.jpeg`. Semua kuda di game, termasuk
 yang ditunggangi (`build_rider_sprites.py`), memakai kelas `Horse` di sini, jadi ubah bentuknya di
 sini, bukan di PNG-nya. Cara merender dan susunan frame-nya ada di `animal_sprites.py`.
-Jalankan: `python tools/build_horse_sprites.py`
+Jalankan: `python tools/build_horse_sprites.py` (`--only dawnspire brineport` untuk sebagian)
 """
 from concurrent.futures import ProcessPoolExecutor
 
@@ -42,19 +42,35 @@ base.RAMPS.update({
     "white": {
         COAT: GRAY_COAT,
         HAIR: ["#494b50", "#62646a", "#7c7e82", "#96989a", "#afb1b0", "#c4c5c2", "#d7d8d3", "#e9e9e3"]},
+    # Chapter 4, acuannya `assets/references/ch4/horse_ch4_*.jpeg`. Kuda perang Dawnspire: abu-abu
+    # berbintik dengan kain pelana jingga yang menjuntai.
+    "dawnspire": {
+        COAT: GRAY_COAT,
+        HAIR: ["#494b50", "#62646a", "#7c7e82", "#96989a", "#afb1b0", "#c4c5c2", "#d7d8d3", "#e9e9e3"],
+        LEATHER: ["#3a1608", "#56210b", "#73300f", "#924014", "#b0521a", "#c86a26", "#d98a3c", "#e6a95a"]},
+    # Kuda beban Brineport: kuning kecokelatan, surai dan kaki hitam, alas pelana biru.
+    "brineport": {
+        COAT: ["#3d2410", "#583518", "#744820", "#8e5b2a", "#a56e36", "#b98245", "#c99758", "#d8ad70"],
+        HAIR: BAY_HAIR,
+        LEATHER: ["#141c27", "#1d2836", "#273546", "#324357", "#3e5268", "#4c6279", "#5d748b", "#71879d"]},
 })
-base.OUTLINE.update({"brown": "#1a0d08", "graze": "#130906", "white": "#33343b"})
+base.OUTLINE.update({
+    "brown": "#1a0d08", "graze": "#130906", "white": "#33343b", "dawnspire": "#2c2d33",
+    "brineport": "#1c1008"})
 # Warna kaki bawah; yang tidak ada di sini kakinya sewarna badan.
-LEGS = {"brown": BAY_LEG, "graze": BAY_LEG}
+LEGS = {"brown": BAY_LEG, "graze": BAY_LEG, "brineport": BAY_LEG}
 MUZZLE = {
     "brown": ["#1a1310", "#261d18", "#352a23", "#453830", "#56483d", "#68594c", "#7b6b5c", "#8f7f6e"],
     "white": ["#26262a", "#38383c", "#4c4c50", "#616164", "#777777", "#8d8c8a", "#a5a19d", "#bdb5ae"],
 }
 MUZZLE["graze"] = MUZZLE["brown"]
+MUZZLE["dawnspire"] = MUZZLE["white"]
 STAR = {"brown": "#d8c3ad", "graze": "#cbb49e"}
-DAPPLED = {"white"}
+DAPPLED = {"white", "dawnspire"}
+# Kain pelana yang menjuntai sampai perut.
+CAPARISON = {"dawnspire"}
 # Terang dasarnya; sengaja agak gelap karena matahari di peta mencerahkannya lagi.
-EXPOSURE = {"brown": 0.31, "graze": 0.35, "white": 0.27}
+EXPOSURE = {"brown": 0.31, "graze": 0.35, "white": 0.27, "dawnspire": 0.27, "brineport": 0.33}
 
 
 def shades(ramp, level):
@@ -245,6 +261,8 @@ class Horse(base.Animal):
             shade += self.get_dapples(x, y, z) * (is_coat & ~is_head)
         if self.has_saddle:
             blanket = is_coat & (np.abs(x) < 0.20) & (y > 0.70) & ~is_head
+            if name in CAPARISON:
+                blanket |= is_coat & (np.abs(x - 0.01) < 0.25) & (y > 0.62) & ~is_head
             girth = is_coat & (np.abs(x - 0.06) < 0.022) & (y < 0.72) & (y > 0.5)
             strap = is_head & (np.abs(along - 0.70) < 0.035)
             strap |= is_head & (np.abs(along - 0.10 - up * 1.2) < 0.030) & (up < 0.05)
@@ -350,11 +368,23 @@ class Horse(base.Animal):
         return np.where(area, result * 0.22 - 0.12, 0.0)
 
 
+# Nama sheet, warna, dan berpelana atau tidak.
+SHEETS = [
+    ("brown", "brown", False), ("graze", "graze", False), ("white", "white", True),
+    # Kuda penunggang Vaelen setelah penunggangnya turun.
+    ("saddled", "brown", True),
+    # Chapter 4.
+    ("dawnspire", "dawnspire", True), ("brineport", "brineport", True),
+]
+
 if __name__ == "__main__":
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--only", nargs="*", help="nama sheet (mis. dawnspire), supaya sheet lain tidak ditulis ulang")
+    chosen = parser.parse_args().only
     with ProcessPoolExecutor() as executor:
-        for horse_name in ("brown", "graze", "white"):
+        for sheet, horse_name, has_saddle in SHEETS:
+            if chosen and sheet not in chosen:
+                continue
             base.build_sheet(
-                executor, horse_name, base.get_poses(Horse, horse_name == "white"),
-                f"prop_horse_{horse_name}.png")
-        # Kuda penunggang Vaelen setelah penunggangnya turun.
-        base.build_sheet(executor, "brown", base.get_poses(Horse, True), "prop_horse_saddled.png")
+                executor, horse_name, base.get_poses(Horse, has_saddle), f"prop_horse_{sheet}.png")
