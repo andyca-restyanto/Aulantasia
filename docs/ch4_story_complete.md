@@ -90,6 +90,7 @@ Objektif tahap: pengungsi yang tidak bisa bayar tarif "diperiksa wabah" lalu hil
 - **Objektif:** "Ikuti jalan hutan sampai pinggir Oakhaven Hollow."
 - **Pemicu:** `TentsTrigger` di `HollowRoad.tscn` (x -10,4). `trigger_condition`: `min_chapter` 4, `required_flag` `ch4_edda_joined`, `blocked_by_flag` `ch4_hollow_arrived`.
 - **Isi:** Penjaga tenda menahan rombongan. Cassian membaca daftar nama yang dicoret "diangkut". Wren memanah tali palang dari dahan.
+- **Adegan peta:** `HiddenArcherCutscene` dalam tiga babak lewat `enter_actions`: `l06` `ch4_wren_arrow_shot` (kamera bergeser ke palang, panah memutus tali di tiang utara dan tetap tertancap sampai dialog selesai, ujung palang jatuh, kamera bergetar), `l07` `ch4_wren_reveal` (Wren tampak di dahan pinus di atas jalan), dan `l09` `ch4_wren_leap` (ia melompat turun ke jalan; namanya di baris itu "Pemanah Muda"). Setelah dialog ia berjalan ke hutan utara dan hilang; di Hollow ia menunggu sebagai `RecruitableNPC`.
 - **Flag:** `ch4_sub_wren_open`, `ch4_hollow_arrived`. Palang `Checkpoint` terbuka; sejak itu lokasi Hollow di peta langsung ke gerbang kota.
 - **Hadiah:** -
 

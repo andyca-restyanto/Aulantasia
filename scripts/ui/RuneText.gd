@@ -18,7 +18,7 @@ static func describe_element(rune: Dictionary) -> String:
 ## Satu baris per sihir; kosong untuk Rune yang hanya punya efek pasif.
 static func describe_spells(rune: Dictionary) -> PackedStringArray:
 	var lines: PackedStringArray = []
-	for spell: Variant in DataManager.read_array(rune, "spells"):
+	for spell: Variant in RuneRules.get_spells(rune):
 		var data: Dictionary = spell if spell is Dictionary else {}
 		lines.append(get_text("spell").format({
 			"level": DataManager.read_int(data, "spell_level", 1),

@@ -6,9 +6,12 @@ extends CanvasLayer
 ##   kosong. Pemain memilih satu dari anggota aktif atau anggota baru untuk pergi ke bar markas.
 ##   Layar ini tidak bisa ditutup tanpa memilih.
 ## - Bar markas: dibuka Penjaga Bar (aksi dialog `open_party_bar`). Pemain menukar anggota aktif
-##   dengan yang menunggu di bar atau cadangan.
+##   dengan yang menunggu di bar atau cadangan, menukar cadangan dengan yang menunggu di bar satu
+##   lawan satu (juga saat cadangan penuh), mengajak yang menunggu ke cadangan bila masih ada tempat,
+##   dan menitipkan anggota aktif atau cadangan di bar.
 ##
-## Datanya di GameState (`waiting_party`, `swap_into_party()`, `send_to_hq_bar()`); semua teks
+## Datanya di GameState (`waiting_party`, `swap_into_party()`, `swap_reserve_with_bar()`,
+## `call_from_hq_bar()`, `send_to_hq_bar()`, `send_reserve_to_hq_bar()`); semua teks
 ## berasal dari `party_roster` di `data/json/menu_text.json`.
 
 const CARD_SCENE: PackedScene = preload("res://scenes/ui/PartyMemberCard.tscn")
@@ -170,12 +173,22 @@ func _select(card: PartyMemberCard) -> void:
 	if _selected != null:
 		_selected.set_selected(false)
 	_selected = card
-	_send_button.disabled = (
-		card == null or card.slot == PartyMemberCard.RESERVE
-		or not GameState.can_leave_party(card.character_id))
+	var is_waiting: bool = _waiting_cards.has(card)
+	_send_button.text = _get_text("to_reserve" if is_waiting else "send_to_bar")
+	if card == null:
+		_send_button.disabled = true
+	elif is_waiting:
+		_send_button.disabled = GameState.is_reserve_full()
+	elif _reserve_cards.has(card):
+		_send_button.disabled = false
+	else:
+		_send_button.disabled = not GameState.can_leave_party(card.character_id)
 	if card != null:
 		card.set_selected(true)
 		_hint_label.text = _get_text("hint_place").format({"name": _get_name(card.character_id)})
+		if is_waiting and GameState.is_reserve_full():
+			_hint_label.text = _get_text("reserve_full_swap").format(
+				{"name": _get_name(card.character_id), "max": GameState.get_reserve_limit()})
 	elif _is_choosing():
 		_hint_label.text = _get_text("choice_hint").format({"name": _get_name(_new_member_id)})
 	else:
@@ -215,6 +228,17 @@ func _choose(card: PartyMemberCard) -> void:
 
 # --- Bar markas ---
 
+## Kartu daftar (cadangan atau bar) ke kartu di daftar yang lain: tukar satu lawan satu.
+func _swap_lists(first: PartyMemberCard, second: PartyMemberCard) -> void:
+	var reserve: PartyMemberCard = first if _reserve_cards.has(first) else second
+	var waiting: PartyMemberCard = second if reserve == first else first
+	GameState.swap_reserve_with_bar(reserve.character_id, waiting.character_id)
+
+
+func _is_list_card(card: PartyMemberCard) -> bool:
+	return card != null and card.slot == PartyMemberCard.RESERVE
+
+
 func _move(from: PartyMemberCard, to: PartyMemberCard) -> void:
 	var active: PartyMemberCard = from if from.slot != PartyMemberCard.RESERVE else to
 	var other: PartyMemberCard = to if active == from else from
@@ -246,8 +270,16 @@ func _on_card_pressed(card: PartyMemberCard) -> void:
 		_choose(card)
 	elif card == _selected:
 		_select(null)
-	elif _selected == null or (
-			_selected.slot == PartyMemberCard.RESERVE and card.slot == PartyMemberCard.RESERVE):
+	elif _is_list_card(_selected) and _is_list_card(card):
+		# Cadangan dan bar saling bertukar; sesama daftar hanya berganti pilihan.
+		if _waiting_cards.has(_selected) == _waiting_cards.has(card):
+			_select(card)
+		else:
+			var first: PartyMemberCard = _selected
+			_select(null)
+			_swap_lists(first, card)
+			_refresh()
+	elif _selected == null:
 		if card.character_id != GameState.EMPTY_SLOT:
 			_select(card)
 	else:
@@ -259,10 +291,20 @@ func _on_card_pressed(card: PartyMemberCard) -> void:
 
 func _on_send_button_pressed() -> void:
 	var card: PartyMemberCard = _selected
+	var character_id: String = card.character_id
 	_select(null)
-	GameState.send_to_hq_bar(card.slot)
+	if _waiting_cards.has(card):
+		GameState.call_from_hq_bar(character_id)
+	elif _reserve_cards.has(card):
+		GameState.send_reserve_to_hq_bar(character_id)
+	else:
+		GameState.send_to_hq_bar(card.slot)
 	_refresh()
-	card.grab_focus()
+	# Kartu daftar bisa sudah dibuang karena daftarnya memendek.
+	if is_instance_valid(card) and not card.is_queued_for_deletion():
+		card.grab_focus()
+	else:
+		_slot_cards[0].grab_focus()
 
 
 func _on_event_bus_party_bar_requested() -> void:

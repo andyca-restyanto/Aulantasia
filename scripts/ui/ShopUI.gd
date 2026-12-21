@@ -128,7 +128,7 @@ func _get_stock(town_id: String, shop: Dictionary) -> Array[String]:
 
 func _is_sold_here(goods_id: String) -> bool:
 	if _is_rune_shop():
-		return DataManager.has_entry("runes", goods_id)
+		return DataManager.has_entry("runes", goods_id) and not RuneRules.is_shop_excluded(goods_id)
 	return (
 		DataManager.has_entry(DataManager.ITEM_TABLE, goods_id)
 		and DataManager.read_string(DataManager.get_item(goods_id), "category", "")

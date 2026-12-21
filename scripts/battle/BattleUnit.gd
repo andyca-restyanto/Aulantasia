@@ -271,7 +271,7 @@ func apply_result(result: DamageCalculator.HitResult, shows_amount: bool = true)
 func get_spell_color(spell: Dictionary) -> Color:
 	for rune_id: String in _rune_ids:
 		var rune: Dictionary = DataManager.get_rune(rune_id)
-		if not DataManager.read_array(rune, "spells").has(spell):
+		if not RuneRules.get_spells(rune).has(spell):
 			continue
 		var element: String = DataManager.read_optional_string(rune, "element")
 		if not element.is_empty():

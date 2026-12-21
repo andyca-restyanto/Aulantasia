@@ -17,10 +17,13 @@
 [ext_resource type="PackedScene" path="res://scenes/world/props/Crate.tscn" id="crate"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Sack.tscn" id="sack"]
 [ext_resource type="Script" path="res://scripts/world/FlagBarrier.gd" id="flagbarrier"]
-[ext_resource type="PackedScene" path="res://scenes/world/props/Barricade.tscn" id="barricade"]
+[ext_resource type="Texture2D" path="res://assets/textures/tex_wood.png" id="tex_wood"]
 [ext_resource type="PackedScene" path="res://scenes/world/Inspectable.tscn" id="inspectable"]
 [ext_resource type="Script" path="res://scripts/world/StoryTrigger.gd" id="storytrigger"]
 [ext_resource type="Script" path="res://scripts/world/MapExit.gd" id="mapexit"]
+[ext_resource type="PackedScene" path="res://scenes/world/DialogueActor.tscn" id="dialogueactor"]
+[ext_resource type="Script" path="res://scripts/world/HiddenArcherCutscene.gd" id="hiddenarchercutscene"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/StepDust.tscn" id="stepdust"]
 [ext_resource type="Script" path="res://scripts/world/DialogueFacing.gd" id="dialoguefacing"]
 
 [sub_resource type="BoxShape3D" id="FloorShape"]
@@ -36,6 +39,37 @@ size = Vector2(35, 3.0)
 
 [sub_resource type="BoxShape3D" id="CheckpointShape"]
 size = Vector3(0.8, 3, 4.4)
+
+[sub_resource type="StandardMaterial3D" id="BoomWood"]
+albedo_texture = ExtResource("tex_wood")
+texture_filter = 0
+uv1_scale = Vector3(2, 2, 2)
+
+[sub_resource type="BoxMesh" id="PostMesh"]
+size = Vector3(0.2, 1.4, 0.2)
+material = SubResource("BoomWood")
+
+[sub_resource type="BoxMesh" id="BoomMesh"]
+size = Vector3(0.13, 0.13, 4.3)
+material = SubResource("BoomWood")
+
+[sub_resource type="StandardMaterial3D" id="ClothMaterial"]
+albedo_color = Color(0.5, 0.18, 0.55, 1)
+
+[sub_resource type="BoxMesh" id="StripeMesh"]
+size = Vector3(0.14, 0.14, 0.35)
+material = SubResource("ClothMaterial")
+
+[sub_resource type="BoxMesh" id="BannerMesh"]
+size = Vector3(0.03, 0.4, 0.45)
+material = SubResource("ClothMaterial")
+
+[sub_resource type="StandardMaterial3D" id="RopeMaterial"]
+albedo_color = Color(0.78, 0.66, 0.44, 1)
+
+[sub_resource type="BoxMesh" id="RopeMesh"]
+size = Vector3(0.26, 0.34, 0.26)
+material = SubResource("RopeMaterial")
 
 [sub_resource type="BoxShape3D" id="TentsShape"]
 size = Vector3(1.2, 2, 3.8)
@@ -207,11 +241,40 @@ blocked_by_flag = "ch4_hollow_arrived"
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.500, 0.000)
 shape = SubResource("CheckpointShape")
 
-[node name="Bar1" parent="Story/Checkpoint" instance=ExtResource("barricade")]
-transform = Transform3D(0.0000, 0, 1.0000, 0, 1.0000, 0, -1.0000, 0, 0.0000, 0.000, 0.000, -1.000)
+[node name="PostNorth" type="MeshInstance3D" parent="Story/Checkpoint"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.700, -1.900)
+mesh = SubResource("PostMesh")
 
-[node name="Bar2" parent="Story/Checkpoint" instance=ExtResource("barricade")]
-transform = Transform3D(0.0000, 0, 1.0000, 0, 1.0000, 0, -1.0000, 0, 0.0000, 0.000, 0.000, 1.600)
+[node name="PostSouth" type="MeshInstance3D" parent="Story/Checkpoint"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.700, 2.300)
+mesh = SubResource("PostMesh")
+
+[node name="Boom" type="Node3D" parent="Story/Checkpoint"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.120, 2.300)
+
+[node name="Pole" type="MeshInstance3D" parent="Story/Checkpoint/Boom"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.000, -2.150)
+mesh = SubResource("BoomMesh")
+
+[node name="Stripe1" type="MeshInstance3D" parent="Story/Checkpoint/Boom"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.000, -1.200)
+mesh = SubResource("StripeMesh")
+
+[node name="Stripe2" type="MeshInstance3D" parent="Story/Checkpoint/Boom"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.000, -2.400)
+mesh = SubResource("StripeMesh")
+
+[node name="Stripe3" type="MeshInstance3D" parent="Story/Checkpoint/Boom"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.000, -3.600)
+mesh = SubResource("StripeMesh")
+
+[node name="Banner" type="MeshInstance3D" parent="Story/Checkpoint/Boom"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.040, -0.270, -0.850)
+mesh = SubResource("BannerMesh")
+
+[node name="Rope" type="MeshInstance3D" parent="Story/Checkpoint"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.150, -1.900)
+mesh = SubResource("RopeMesh")
 
 [node name="CheckpointInspect" parent="Story" instance=ExtResource("inspectable")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -15.600, 0.000, 0.500)
@@ -253,6 +316,54 @@ required_flag = "ch4_hollow_arrived"
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Story/HollowExit"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.000, 0.000)
 shape = SubResource("ExitShape")
+
+[node name="Wren" parent="Actors" instance=ExtResource("dialogueactor")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -12.000, 0.000, -0.900)
+npc_id = "char_ch4_wren"
+dialogue_id = "ch4_s1_03_plague_tents"
+leaves_after_dialogue = true
+exit_offset = Vector3(-1.4, 0, -3.4)
+move_speed = 4.5
+facing = 6
+
+[node name="WrenPerch" type="Marker3D" parent="Story"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -10.400, 1.600, -1.500)
+
+[node name="RopeTarget" type="Marker3D" parent="Story"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -16.600, 1.150, -1.400)
+
+[node name="WrenShot" type="Node3D" parent="Story" node_paths=PackedStringArray("archer", "perch", "camera_rig", "player", "target", "struck_rope", "struck_prop")]
+script = ExtResource("hiddenarchercutscene")
+cutscene_id = "ch4_wren_arrow_shot"
+stage = 0
+archer = NodePath("../../Actors/Wren")
+perch = NodePath("../WrenPerch")
+camera_rig = NodePath("../../CameraRig")
+player = NodePath("../../Player")
+target = NodePath("../RopeTarget")
+struck_rope = NodePath("../Checkpoint/Rope")
+struck_prop = NodePath("../Checkpoint/Boom")
+prop_fall_degrees = -15.5
+camera_shift = Vector3(-2.6, 0, 0)
+
+[node name="WrenReveal" type="Node3D" parent="Story" node_paths=PackedStringArray("archer", "perch", "camera_rig", "player")]
+script = ExtResource("hiddenarchercutscene")
+cutscene_id = "ch4_wren_reveal"
+stage = 1
+archer = NodePath("../../Actors/Wren")
+perch = NodePath("../WrenPerch")
+camera_rig = NodePath("../../CameraRig")
+player = NodePath("../../Player")
+
+[node name="WrenLeap" type="Node3D" parent="Story" node_paths=PackedStringArray("archer", "perch", "camera_rig", "player")]
+script = ExtResource("hiddenarchercutscene")
+cutscene_id = "ch4_wren_leap"
+stage = 2
+archer = NodePath("../../Actors/Wren")
+perch = NodePath("../WrenPerch")
+camera_rig = NodePath("../../CameraRig")
+player = NodePath("../../Player")
+dust_scene = ExtResource("stepdust")
 
 [node name="DialogueFacing" type="Node" parent="Story" node_paths=PackedStringArray("player")]
 script = ExtResource("dialoguefacing")

@@ -313,8 +313,31 @@ def build_hollow_road():
            script=s.res("Script", "res://scripts/world/FlagBarrier.gd"), blocked_by_flag='"ch4_hollow_arrived"')
     s.node('[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/Checkpoint"]',
            transform=xf(0, 1.5, 0), shape=shape)
-    prop(s, "Bar1", P + "Barricade.tscn", 0, -1.0, 90, parent="Story/Checkpoint")
-    prop(s, "Bar2", P + "Barricade.tscn", 0, 1.6, 90, parent="Story/Checkpoint")
+    # Palang jalan berbendera Dewan: batang melintang dari tiang selatan (engsel) ke tiang utara, diikat tali
+    # di sana, di samping penjaga. Panah Wren di `ch4_s1_03` memutus talinya dan ujung utara palang jatuh ke
+    # tanah (lihat `hidden_archer()`). Batang yang berputar memakai bahan UV, bukan triplanar dunia.
+    wood = s.sub("StandardMaterial3D", "BoomWood", albedo_texture=s.res("Texture2D", "res://assets/textures/tex_wood.png"),
+                 texture_filter=0, uv1_scale="Vector3(2, 2, 2)")
+    post = s.sub("BoxMesh", "PostMesh", size="Vector3(0.2, 1.4, 0.2)", material=wood)
+    for name, z in (("PostNorth", -1.9), ("PostSouth", 2.3)):
+        s.node(f'[node name="{name}" type="MeshInstance3D" parent="Story/Checkpoint"]', transform=xf(0, 0.7, z),
+               mesh=post)
+    s.node('[node name="Boom" type="Node3D" parent="Story/Checkpoint"]', transform=xf(0, 1.12, 2.3))
+    pole = s.sub("BoxMesh", "BoomMesh", size="Vector3(0.13, 0.13, 4.3)", material=wood)
+    s.node('[node name="Pole" type="MeshInstance3D" parent="Story/Checkpoint/Boom"]', transform=xf(0, 0, -2.15),
+           mesh=pole)
+    cloth = s.sub("StandardMaterial3D", "ClothMaterial", albedo_color="Color(0.5, 0.18, 0.55, 1)")
+    stripe = s.sub("BoxMesh", "StripeMesh", size="Vector3(0.14, 0.14, 0.35)", material=cloth)
+    for i, z in enumerate((-1.2, -2.4, -3.6)):
+        s.node(f'[node name="Stripe{i + 1}" type="MeshInstance3D" parent="Story/Checkpoint/Boom"]',
+               transform=xf(0, 0, z), mesh=stripe)
+    banner = s.sub("BoxMesh", "BannerMesh", size="Vector3(0.03, 0.4, 0.45)", material=cloth)
+    s.node('[node name="Banner" type="MeshInstance3D" parent="Story/Checkpoint/Boom"]', transform=xf(0.04, -0.27, -0.85),
+           mesh=banner)
+    rope = s.sub("BoxMesh", "RopeMesh", size="Vector3(0.26, 0.34, 0.26)",
+                 material=s.sub("StandardMaterial3D", "RopeMaterial", albedo_color="Color(0.78, 0.66, 0.44, 1)"))
+    s.node('[node name="Rope" type="MeshInstance3D" parent="Story/Checkpoint"]', transform=xf(0, 1.15, -1.9),
+           mesh=rope)
     inspect = s.res("PackedScene", "res://scenes/world/Inspectable.tscn")
     s.node(f'[node name="CheckpointInspect" parent="Story" instance={inspect}]', transform=xf(-15.6, 0, 0.5),
            dialogue_id='"inspect_ch4_hollow_checkpoint"', blocked_by_flag='"ch4_hollow_arrived"')
@@ -339,9 +362,39 @@ def build_hollow_road():
         s.node(f'[node name="{name}" type="Area3D" parent="Story"]', **props)
         s.node(f'[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/{name}"]',
                transform=xf(0, 1, 0), shape=exit_shape)
+    hidden_archer(s)
     s.node('[node name="DialogueFacing" type="Node" parent="Story" node_paths=PackedStringArray("player")]',
            script=s.res("Script", "res://scripts/world/DialogueFacing.gd"), player='NodePath("../../Player")')
     return s
+
+
+# Wren di `ch4_s1_03_plague_tents`: panah dari dahan pinus di atas jalan memutus tali palang (baris `l06`),
+# Wren tampak berdiri di dahan (`l07`), lalu melompat turun ke jalan (`l09`). Setelah dialog ia pergi ke
+# hutan utara. Tempat mendaratnya (posisi `DialogueActor`) dihindari PartyStage, jadi tidak tertimpa rombongan.
+def hidden_archer(s):
+    actor = s.res("PackedScene", "res://scenes/world/DialogueActor.tscn")
+    s.node(f'[node name="Wren" parent="Actors" instance={actor}]', transform=xf(-12.0, 0, -0.9),
+           npc_id='"char_ch4_wren"', dialogue_id='"ch4_s1_03_plague_tents"', leaves_after_dialogue="true",
+           exit_offset="Vector3(-1.4, 0, -3.4)", move_speed=4.5, facing=6)
+    for name, (x, y, z) in (("WrenPerch", (-10.4, 1.6, -1.5)), ("RopeTarget", (-16.6, 1.15, -1.4))):
+        s.node(f'[node name="{name}" type="Marker3D" parent="Story"]', transform=xf(x, y, z))
+    script = s.res("Script", "res://scripts/world/HiddenArcherCutscene.gd")
+    dust = s.res("PackedScene", P + "StepDust.tscn")
+    paths = ["archer", "perch", "camera_rig", "player"]
+    common = dict(archer='NodePath("../../Actors/Wren")', perch='NodePath("../WrenPerch")',
+                  camera_rig='NodePath("../../CameraRig")', player='NodePath("../../Player")')
+    for name, stage, cutscene, extra in (
+            ("WrenShot", 0, "ch4_wren_arrow_shot", dict(
+                target='NodePath("../RopeTarget")',
+                struck_rope='NodePath("../Checkpoint/Rope")', struck_prop='NodePath("../Checkpoint/Boom")',
+                prop_fall_degrees=-15.5,
+                camera_shift="Vector3(-2.6, 0, 0)")),
+            ("WrenReveal", 1, "ch4_wren_reveal", {}),
+            ("WrenLeap", 2, "ch4_wren_leap", dict(dust_scene=dust))):
+        node_paths = paths + [k for k in extra if k not in ("camera_shift", "dust_scene", "prop_fall_degrees")]
+        listed = ", ".join(f'"{k}"' for k in node_paths)
+        s.node(f'[node name="{name}" type="Node3D" parent="Story" node_paths=PackedStringArray({listed})]',
+               script=script, cutscene_id=f'"{cutscene}"', stage=stage, **common, **extra)
 
 
 def build_interior(kind, name, town_facility):

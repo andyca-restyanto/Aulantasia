@@ -852,7 +852,7 @@ func _get_rune_spells(state: CharacterState) -> Array[Dictionary]:
 		if rune_id.is_empty() or rune_ids.has(rune_id):
 			continue
 		rune_ids.append(rune_id)
-		for spell: Variant in DataManager.read_array(DataManager.get_rune(rune_id), "spells"):
+		for spell: Variant in RuneRules.get_spells(DataManager.get_rune(rune_id)):
 			var spell_data: Dictionary = spell if spell is Dictionary else {}
 			var level: int = DataManager.read_int(spell_data, "spell_level", 0)
 			if level < 1 or level > RuneRules.SPELL_LEVEL_COUNT:
@@ -986,8 +986,8 @@ func get_field_spells(character_id: String) -> Array[Dictionary]:
 ## Rune terpasang yang memuat `spell`; `""` jika tidak ada.
 func get_spell_rune_id(character_id: String, spell: Dictionary) -> String:
 	for rune_id: String in _roster[character_id].equipped_runes.values():
-		if not rune_id.is_empty() and DataManager.read_array(
-				DataManager.get_rune(rune_id), "spells").has(spell):
+		if not rune_id.is_empty() and RuneRules.get_spells(
+				DataManager.get_rune(rune_id)).has(spell):
 			return rune_id
 	return ""
 
@@ -1343,21 +1343,64 @@ func _find_story_slot(character_id: String) -> int:
 
 
 ## Memasukkan anggota cadangan atau yang menunggu di bar ke sebuah slot. Penghuni lamanya (bila ada)
-## bertukar tempat dengannya: ke cadangan atau ke bar markas.
+## bertukar tempat dengannya: ke cadangan atau ke bar markas, jadi jumlah cadangan tidak berubah dan
+## batasnya tidak menghalangi. Semua syarat diperiksa sebelum ada yang diubah; bila penempatannya
+## tetap gagal, keadaan sebelumnya dikembalikan.
 func swap_into_party(slot: int, character_id: String) -> bool:
 	if slot < 0 or slot >= PARTY_SIZE or not is_recruited(character_id):
 		push_warning("GameState: '%s' tidak bisa masuk slot %d." % [character_id, slot])
 		return false
-	if _party_slots.has(character_id) or is_absent(character_id) or is_guest(character_id):
+	if (
+			_party_slots.has(character_id) or is_absent(character_id) or is_guest(character_id)
+			or not is_combatant(character_id)):
 		return false
 	var leaving_id: String = _party_slots[slot]
 	if leaving_id != EMPTY_SLOT and not can_leave_party(leaving_id):
 		return false
 	var was_waiting: bool = is_awaiting_hq_bar(character_id)
+	var leaving_was_waiting: bool = (
+		leaving_id != EMPTY_SLOT and _roster[leaving_id].awaiting_hq_bar)
 	_roster[character_id].awaiting_hq_bar = false
 	if leaving_id != EMPTY_SLOT:
 		_roster[leaving_id].awaiting_hq_bar = was_waiting
-	return set_party_slot(slot, character_id)
+	if set_party_slot(slot, character_id):
+		return true
+	_roster[character_id].awaiting_hq_bar = was_waiting
+	if leaving_id != EMPTY_SLOT:
+		_roster[leaving_id].awaiting_hq_bar = leaving_was_waiting
+	return false
+
+
+## Menukar anggota cadangan dengan yang menunggu di bar markas, satu lawan satu. Jumlah cadangan
+## tidak berubah, jadi cadangan yang penuh tidak menghalanginya. Keduanya diperiksa dulu sebelum
+## ada yang diubah.
+func swap_reserve_with_bar(reserve_id: String, waiting_id: String) -> bool:
+	if not reserve_party.has(reserve_id) or not waiting_party.has(waiting_id):
+		push_warning("GameState: '%s' (cadangan) dan '%s' (bar) tidak bisa ditukar." % [
+			reserve_id, waiting_id])
+		return false
+	_roster[reserve_id].awaiting_hq_bar = true
+	_roster[waiting_id].awaiting_hq_bar = false
+	EventBus.party_changed.emit(get_party_slots())
+	return true
+
+
+## Memanggil anggota yang menunggu di bar markas ke cadangan; ditolak bila cadangan sudah penuh.
+func call_from_hq_bar(waiting_id: String) -> bool:
+	if not waiting_party.has(waiting_id) or is_reserve_full():
+		return false
+	_roster[waiting_id].awaiting_hq_bar = false
+	EventBus.party_changed.emit(get_party_slots())
+	return true
+
+
+## Menitipkan anggota cadangan di bar markas.
+func send_reserve_to_hq_bar(reserve_id: String) -> bool:
+	if not reserve_party.has(reserve_id):
+		return false
+	_roster[reserve_id].awaiting_hq_bar = true
+	EventBus.party_changed.emit(get_party_slots())
+	return true
 
 
 ## Menitipkan anggota aktif di slot itu ke bar markas.

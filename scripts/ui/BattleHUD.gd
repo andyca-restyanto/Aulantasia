@@ -152,7 +152,7 @@ func _show_spells() -> void:
 	for rune_id: String in _actor.get_rune_ids():
 		var rune: Dictionary = DataManager.get_rune(rune_id)
 		# Sihir yang belum bisa dipakai tidak ditampilkan sama sekali.
-		var spells: Array = DataManager.read_array(rune, "spells").filter(_is_spell_open)
+		var spells: Array = RuneRules.get_spells(rune).filter(_is_spell_open)
 		if spells.is_empty():
 			continue
 		_add_header(DataManager.read_string(rune, "name", rune_id))

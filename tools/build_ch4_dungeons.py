@@ -21,6 +21,8 @@ OUT = ROOT / "scenes/world/chapter4"
 EAST_FORD = "res://scenes/world/chapter4/EastwatchFord.tscn"
 WEST_X, EAST_X = -20.0, 20.0
 EXIT_X = 19.4
+# Kedalaman kantong di belakang celah pintu; `MapExit` (x 18,9-19,9) tetap di dalamnya.
+CAP_DEPTH = 1.4
 ROAD_Z = 0.5
 
 
@@ -123,6 +125,18 @@ def cliff_path(n, west, east, encounters, theme="chain", name="", map_id=""):
                points=f"PackedVector2Array({points})", piece=piece, piece_length=length,
                trees=f"Array[PackedScene]([{pine}])", tree_rows=rows, tree_distance=2.2, tree_spacing=2.4)
 
+    # Celah pintu di tepi timur/barat ditutup kantong tabrakan berbentuk U di belakangnya, supaya pemain
+    # tidak berjalan keluar tembok selama `MapExit`-nya belum aktif (flag belum menyala, baru muncul di
+    # atasnya, atau sekembali dari pertarungan). Tanpa `piece`, jadi hanya tabrakan.
+    for name, sign, used in (("EastCap", 1.0, True), ("WestCap", -1.0, bool(west))):
+        if not used:
+            continue
+        edge, back = EAST_X * sign, (EAST_X + CAP_DEPTH) * sign
+        points = f"{edge}, -1.6, {back}, -1.6, {back}, 2.6, {edge}, 2.6"
+        if sign < 0:
+            points = f"{edge}, 2.6, {back}, 2.6, {back}, -1.6, {edge}, -1.6"
+        s.node(f'[node name="{name}" type="Node3D" parent="Boundary"]', script=boundary,
+               points=f"PackedVector2Array({points})")
     if west:
         map_exit(s, "WestExit", -EXIT_X, *west)
     map_exit(s, "EastExit", EXIT_X, *east)

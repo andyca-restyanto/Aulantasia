@@ -92,6 +92,10 @@ TOWNS = {
         "extra_spawns": {"from_guild_hall": [23.0, 0, -6.56], "from_salt_vault": [-8.0, 0, 14.6]},
         "story": [
             {"kind": "trigger", "name": "FogTrigger", "dialogue_id": "ch4_s2_01_brineport_fog", "position": (-27.0, -12.0)},
+            # Nerys berlari dari arah dermaga ke rombongan yang baru masuk gerbang timur (`from_world`).
+            {"kind": "actor", "name": "NerysFog", "npc_id": "char_ch4_nerys", "dialogue_id": "ch4_s2_01_brineport_fog",
+             "position": (23.2, 3.4), "enter_node_id": "l03", "enter_offset": (-4.5, 0.0, 3.0),
+             "exit_offset": (-7.0, 0.0, 4.0), "leaves": True, "facing": "right"},
             {"kind": "trigger", "name": "BlockadeTrigger", "dialogue_id": "ch4_s2_06_harbor_blockade", "position": (-27.5, -12.5)},
             {"kind": "door", "name": "DoorGuildHall", "position": (23.0, -7.56),
              "target": "res://scenes/world/chapter4/interiors/BrineportGuildHall.tscn"},
@@ -379,6 +383,18 @@ def story_nodes(s, entries, actors, story):
                    dialogue_id=f'"{entry["dialogue_id"]}"')
             s.node(f'[node name="CollisionShape3D" type="CollisionShape3D" parent="{story}/{entry["name"]}"]',
                    transform=xf(0, 1, 0), shape=shape)
+        elif kind == "actor":
+            # DialogueActor: hanya tampil selama `dialogue_id`, masuk dari `enter_offset` pada `enter_node_id`
+            # (kosong = sejak awal), lalu pergi ke `exit_offset` dan hilang. Dialognya sekali jalan, jadi tidak kembar.
+            ex, ey, ez = entry.get("enter_offset", (0.0, 0.0, 0.0))
+            gx, gy, gz = entry.get("exit_offset", (0.0, 0.0, 0.0))
+            s.node(f'[node name="{entry["name"]}" parent="{actors}" instance={s.res("PackedScene", "res://scenes/world/DialogueActor.tscn")}]',
+                   transform=xf(x, 0, z), npc_id=f'"{entry["npc_id"]}"', dialogue_id=f'"{entry["dialogue_id"]}"',
+                   enter_node_id=f'"{entry.get("enter_node_id", "")}"',
+                   enter_offset=f"Vector3({ex}, {ey}, {ez})", exit_offset=f"Vector3({gx}, {gy}, {gz})",
+                   leaves_after_dialogue="true" if entry.get("leaves") else "false",
+                   brake_distance=entry.get("brake_distance", 0.6), move_speed=entry.get("move_speed", 4.5),
+                   facing=FACING[entry.get("facing", "down")])
         elif kind == "prop":
             prop(s, entry["name"], P + entry["prop"] + ".tscn", x, z, entry.get("yaw", 0.0), entry.get("scale", 1.0),
                  parent=actors if actors != "Actors" else "Props")
@@ -666,7 +682,8 @@ def build_extra_interior(town, kind):
     else:
         prop(s, "Desk", P + "DocumentDesk.tscn", 1.6, -2.5)
         prop(s, "Archive", P + "Shelf.tscn", -0.8, -2.7)
-        prop(s, "Papers", P + "ManifestPapers.tscn", -3.8, 1.6)
+        # Kertasnya berketinggian meja (0,77), jadi selalu di atas DocumentDesk (permukaan 0,76).
+        prop(s, "Papers", P + "ManifestPapers.tscn", 1.6, -2.4)
         hatch = s.sub("BoxMesh", "HatchMesh", material=s.res("Material", "res://assets/textures/mat_wood.tres"),
                       size="Vector3(1.1, 0.04, 1.1)")
         s.node('[node name="Hatch" type="MeshInstance3D" parent="."]', transform=xf(-3.0, 0.02, -2.2), mesh=hatch)

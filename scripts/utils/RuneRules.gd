@@ -30,6 +30,28 @@ static func is_rune_locked(rune_id: String) -> bool:
 	return rune.has("is_locked") and DataManager.read_bool(rune, "is_locked", false)
 
 
+## Rune yang tidak pernah dijual: Rune Purba yang terkunci (`is_locked`) dan Rune milik satu tokoh
+## (`exclusive_to`, mis. Everdawn Vigil milik Helena).
+static func is_shop_excluded(rune_id: String) -> bool:
+	var rune: Dictionary = DataManager.get_rune(rune_id)
+	return (
+		is_rune_locked(rune_id)
+		or not DataManager.read_optional_string(rune, "exclusive_to").is_empty())
+
+
+## `true` untuk Rune yang hanya memberi efek pasif (`passive_effect`): ia tidak punya sihir.
+static func is_passive(rune: Dictionary) -> bool:
+	return rune.has("passive_effect")
+
+
+## Daftar sihir Rune; selalu kosong untuk Rune pasif, jadi efeknya saja yang berlaku walau datanya
+## masih memuat `spells`. Semua yang menampilkan atau memakai sihir Rune membaca lewat sini.
+static func get_spells(rune: Dictionary) -> Array:
+	if is_passive(rune):
+		return []
+	return DataManager.read_array(rune, "spells")
+
+
 ## Jumlah `amount` semua `passive_effect` bertipe `type` dari Rune yang terpasang.
 static func get_passive_total(rune_ids: Array[String], type: String) -> float:
 	var total: float = 0.0

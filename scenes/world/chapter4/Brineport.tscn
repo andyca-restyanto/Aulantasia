@@ -29,6 +29,7 @@
 [ext_resource type="Script" path="res://scripts/world/MapExit.gd" id="mapexit"]
 [ext_resource type="PackedScene" path="res://scenes/world/Inspectable.tscn" id="inspectable"]
 [ext_resource type="Script" path="res://scripts/world/StoryTrigger.gd" id="storytrigger"]
+[ext_resource type="PackedScene" path="res://scenes/world/DialogueActor.tscn" id="dialogueactor"]
 [ext_resource type="Script" path="res://scripts/world/RecruitableNPC.gd" id="recruitablenpc"]
 [ext_resource type="PackedScene" path="res://scenes/world/NPC.tscn" id="npc"]
 [ext_resource type="Script" path="res://scripts/world/DialogueFacing.gd" id="dialoguefacing"]
@@ -458,6 +459,18 @@ triggers_on_map_entered = true
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Story/FogTrigger"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.000, 0.000)
 shape = SubResource("FogTriggerShape")
+
+[node name="NerysFog" parent="Actors" instance=ExtResource("dialogueactor")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 23.200, 0.000, 3.400)
+npc_id = "char_ch4_nerys"
+dialogue_id = "ch4_s2_01_brineport_fog"
+enter_node_id = "l03"
+enter_offset = Vector3(-4.5, 0.0, 3.0)
+exit_offset = Vector3(-7.0, 0.0, 4.0)
+leaves_after_dialogue = true
+brake_distance = 0.6
+move_speed = 4.5
+facing = 6
 
 [node name="BlockadeTrigger" type="Area3D" parent="Story"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -27.500, 0.000, -12.500)
