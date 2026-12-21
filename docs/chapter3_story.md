@@ -117,12 +117,12 @@ Tiap dialog menyalakan flag yang menjadi syarat dialog berikutnya. Baris bertand
 | 13b | `ch3_extra_02a`-`02e` | Galeri Mahkota, lalu `AethelCrownTower.tscn` | Membuka jeruji menuju dungeon | `ch3_extra_02_done` |
 | 13c | `field_ch3_crown_bolt` | `AethelCrownDungeon1.tscn` sampai `AethelCrownDungeon7.tscn` | Tujuh layar dari menara ke singgasana; palang di layar 7 membuka jalan pintas galeri | `ch3_crown_seal_open` |
 | 14 | `ch3_ev13_crown_sentinel` → `ch3_ev13b_castle_claimed` | Aethel-Crown, aula utama (ujung dungeon) | Ujian Penjaga Mahkota; benteng menjadi markas | `castle_hq_obtained` |
-| 15 | `ch3_ev14_first_night` | Aula Utama, lantai dua | Orang berdatangan, Tetua Desa tiba. **Sera bergabung** | `ch3_hq_first_night` |
-| 16 | `ch3_ev15_war_council` | Meja peta | Rencana merebut Northwatch, dan peringatan untuk menyelesaikan urusan | `ch3_war_council_done` |
+| 15 | `ch3_ev14_first_night` | Balairung (`CastleEventHall.tscn`), lantai dua | Orang berdatangan, Tetua Desa tiba. **Sera bergabung** | `ch3_hq_first_night` |
+| 16 | `ch3_ev15_war_council` | Meja peta di Balairung | Rencana merebut Northwatch, dan peringatan untuk menyelesaikan urusan | `ch3_war_council_done` |
 | 16b | `ch3_extra_03a`-`03e` | Meja peta, lalu `ValenportCouncilChamber.tscn` | Syarat `ch3_ev15b_northwatch_march` | `ch3_extra_03_done` |
 | 17 | `ch3_ev15b_northwatch_march` | Ruang Cassian atau meja peta | Pilihan berangkat atau menunda | `ch3_northwatch_march` |
 | 18 | `ch3_ev16_northwatch_assault` → War Battle → `ch3_ev16b_gate_warden` → boss → `ch3_ev17_gate_opens` | Northwatch | Gerbang terbuka ke Utara, Bu Sari kembali, Corvus ditangkap | `ch3_northwatch_opened` |
-| 19 | `ch3_ev18_eastern_call` | Aula Utama, lantai dua | Ren datang dari Timur: pengungsi masih hidup, Soul Cannon besar sudah dicoba | `ch3_eastern_call_heard` |
+| 19 | `ch3_ev18_eastern_call` | Balairung, lantai dua | Ren datang dari Timur: pengungsi masih hidup, Soul Cannon besar sudah dicoba | `ch3_eastern_call_heard` |
 | 20 | `ch3_ev19_preparations` | Meja peta, malam | Persiapan membantu Timur | `ch3_completed`, lalu layar akhir chapter |
 
 **Pelarian Valenport.** `ch3_valenport_lockdown` menyala saat Cassian bergabung dan mati saat rombongan keluar; selama itu pintu arsip tertutup penjaga. Simpanan lama yang Cassian-nya sudah bergabung tidak pernah mendapat flag ini, jadi tidak terjebak. Setelah lolos, lorong dan saluran airnya bisa dilewati bolak-balik. Nota dan lilin di lorong hanya memberi petunjuk; nasib pengungsinya baru dijelaskan di `ch3_ev09b`.
@@ -259,7 +259,7 @@ Datanya di `castle.json`. Yang dihitung adalah `GameState.recruited_echoes` (ter
 
 Saat kastil direbut pemain sudah punya 14 sampai 21 Gema, jadi syarat Level 2 sudah terpenuhi. Supaya Level 1 tetap terasa, kastil **selalu mulai di Level 1** dan naik paling banyak satu level tiap pemain bermalam (`CastleProgress.gd`). Level 2 karena itu terbuka setelah malam pertama. Chapter 3 berakhir dengan 15 sampai 22 Gema, masih di Level 2, jadi semua ruangan rekrutan Chapter 3 ada di Level 1 dan 2. Toby dan Vesper ada di dermaga luar sejak Level 1; dermaga bawah tanah baru terbuka di Level 3 dan tidak punya penghuni.
 
-**Aula.** Aula Utama adalah scene sendiri, `CastleGreatHall.tscn`, di ujung tangga Lantai 1. Semua adegan markas (`ch3_ev14`, `ch3_ev15`, `ch3_ev18`, `ch3_ev19`, dan kenaikan level) diputar di sana. Aula di Lantai 1 kosong dan tidak dipakai untuk apa pun.
+**Aula dan Balairung.** Aula Utama (`CastleGreatHall.tscn`, di ujung tangga Lantai 1) hanya jalan lewat dan tempat warga markas berdiri; tidak ada pemicu cerita di sana. Semua adegan markas (`ch3_ev14`, `ch3_ev15`, `ch3_extra_03a`, `ch3_ev15b`, `ch3_ev18`, `ch3_ev19`, dan kenaikan level) diputar di Balairung (`CastleEventHall.tscn`), lewat pintu di dinding belakang Aula (x -4,1). Bila salah satunya menunggu, Aula memberi tahu pemain (`CastleEventHint.gd`, `event_hall` di `castle.json`). Aula di Lantai 1 kosong dan tidak dipakai untuk apa pun.
 
 ### Ruangan dan roster
 
@@ -279,7 +279,8 @@ Aturannya di `CastleRules.gd`, datanya di `castle.json`.
 
 | Ruangan | Letak, level | Penghuni | Kegunaan |
 |---|---|---|---|
-| Aula Utama dan meja peta | Lantai dua, 1 | Tetua Desa, Bu Sari, Ren | Rapat dan adegan cerita |
+| Aula Utama | Lantai dua, 1 | Tetua Desa, Bu Sari, Sersan Brann, Maren | Jalan lewat dan tempat berdiri |
+| Balairung dan meja peta | Lantai dua, 1 | Ren | Rapat dan semua adegan cerita markas |
 | Ruang Kerja Cassian | Lantai dua, 2 | Cassian | Undangan Konsil, berangkat ke Northwatch, dan bertanya soal rencana |
 | Gedung pelatihan, Latihan Ramuan | Halaman, 2 | Bramwell | Latihan memakai ramuan; tidak menjual |
 | Kantor Dagang | Sayap kiri, 2 | Talia | Menaksir barang dan mengatur pasokan; tidak menjual |
@@ -457,14 +458,14 @@ Rak Perlengkapan Dorian dan toko Talia tutup selama pemiliknya ikut party aktif,
 | `ch3_ev12_aethel_crown_gate` | Jalan depan gerbang | Stonehand | - | `ch3_stonehand_joined` |
 | `ch3_extra_02d_locksmith` | Ujung lorong menara, setelah dua batu dibaca | Zirah Juru Kunci, terlihat sejak masuk | - | `ch3_extra_02_locksmith_beaten` |
 | `ch3_ev13_crown_sentinel`, `ch3_ev13b` | Depan singgasana | Penjaga Mahkota | - | `ch3_crown_sentinel_won`, `castle_hq_obtained` |
-| `ch3_ev14_first_night` | Langsung | Cassian | Tetua Desa, lalu Sera (pintu aula). Tetua tinggal, Sera keluar lagi | `ch3_hq_first_night` |
+| `ch3_ev14_first_night` | Langsung (Balairung) | Cassian | Tetua Desa, lalu Sera (pintu Balairung). Tetua lalu berdiri di Aula Utama, Sera keluar lagi | `ch3_hq_first_night` |
 | `ch3_ev15_war_council` | Depan meja peta | Cassian | - | `ch3_war_council_done` |
 | `ch3_extra_03b_silent_table` | Tengah ruang dewan | Severin, sebelas bangsawan | - | `ch3_extra_03_seen` |
 | `ch3_extra_03d_break_silence` | Berbicara dengan Severin setelah tiga petunjuk | Severin, sebelas bangsawan | Dua penjaga (pintu selatan) | `ch3_extra_03_envoy_beaten` |
 | `ch3_ev16_northwatch_assault` | Jalan masuk halaman | Corvus di ujung halaman | Halden (belakang rombongan) | `ch3_northwatch_war_won` |
 | `ch3_ev16b_gate_warden` | Setelah War Battle, di tengah halaman | Panglima Gerbang, Corvus di dekat tuas | - | `ch3_northwatch_boss_won` |
 | `ch3_ev17_gate_opens` | Setelah menang | Corvus | Bu Sari (gerbang utara) | `ch3_northwatch_opened` |
-| `ch3_ev18_eastern_call` | Langsung saat masuk aula | Tetua Desa, Bu Sari | Ren (pintu aula), lalu ia tinggal | `ch3_eastern_call_heard` |
+| `ch3_ev18_eastern_call` | Langsung saat masuk Balairung | Tetua Desa, Bu Sari | Ren (pintu aula), lalu ia tinggal | `ch3_eastern_call_heard` |
 | `ch3_side_horse_calm` | Memeriksa kuda di tepi ladang Solis-Acre | Perangko | Perwira Zepharion (dari kanan) | `ch3_side_horse_saved` |
 | `ch3_side_dock_oath` | Setelah menang di ujung dermaga | Toby | Perahu Harlan (dari tengah danau), lalu Harlan naik ke dermaga | `ch3_side_dock_done` |
 

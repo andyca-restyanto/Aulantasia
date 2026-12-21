@@ -5000,7 +5000,7 @@
       "sprite_id": "npc_ch3_ren",
       "placements": [
         {
-          "scene_path": "res://scenes/castle/CastleGreatHall.tscn",
+          "scene_path": "res://scenes/castle/CastleEventHall.tscn",
           "area": "interior",
           "position": [
             1.3,
@@ -7323,6 +7323,318 @@
       "assets": {
         "overworld_sprite": "res://assets/sprites/npc_gate_guard_overworld_sheet.png",
         "sprite_sheet": "res://assets/sprites/npc_gate_guard_sheet.png"
+      }
+    },
+    {
+      "id": "npc_ch3_hq_sergeant",
+      "name": "Sersan Brann",
+      "role": "Prajurit aliansi, penjaga Aula Utama",
+      "town": "Kastil Aethel-Crown",
+      "sprite_id": "npc_vaelen_rider",
+      "placements": [
+        {
+          "scene_path": "res://scenes/castle/CastleGreatHall.tscn",
+          "area": "interior",
+          "position": [
+            -2.2,
+            0,
+            -2.6
+          ],
+          "facing": "down",
+          "condition": {
+            "required_flag": "castle_hq_obtained"
+          }
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {
+            "required_flag": "ch3_eastern_call_heard"
+          },
+          "text": "Anak dari Timur itu sudah cerita semuanya di Balairung. Kalau kalian berangkat, pos jaga di sini aku yang pegang."
+        },
+        {
+          "condition": {
+            "required_flag": "ch3_northwatch_opened"
+          },
+          "text": "Northwatch sudah dibuka? Anak-anak di barak sampai nggak bisa tidur dengar kabarnya."
+        },
+        {
+          "condition": {
+            "required_flag": "ch3_northwatch_march"
+          },
+          "text": "Jadi ke Northwatch? Bawa jaket tebal. Aku pernah jaga di sana, dinginnya sampai ke gigi."
+        },
+        {
+          "condition": {
+            "required_flag": "castle_level_2"
+          },
+          "text": "Sejak ruangan atas dibuka, aku nggak perlu tidur di lorong lagi. Rasanya kayak naik pangkat."
+        },
+        {
+          "condition": {
+            "required_flag": "ch3_war_council_done"
+          },
+          "text": "Rapat perangnya di Balairung, kan? Aku cuma jaga pintu, tapi suaranya kedengaran sampai sini."
+        },
+        {
+          "condition": {},
+          "text": "Sersan Brann, pasukan aliansi. Urusan penting dibahas di Balairung, pintu di belakang itu. Aula ini buat lewat sama istirahat."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "hframes": 4,
+        "vframes": 15,
+        "animations": {
+          "idle": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "walk": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "run": [
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "placeholder_color": "#7f8f5f"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_vaelen_rider_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_vaelen_rider_sheet.png"
+      }
+    },
+    {
+      "id": "npc_ch3_hq_archivist",
+      "name": "Maren",
+      "role": "Petugas arsip dan logistik markas",
+      "town": "Kastil Aethel-Crown",
+      "sprite_id": "npc_ch3_council_clerk",
+      "placements": [
+        {
+          "scene_path": "res://scenes/castle/CastleGreatHall.tscn",
+          "area": "interior",
+          "position": [
+            2.6,
+            0,
+            0.75
+          ],
+          "facing": "up",
+          "condition": {
+            "required_flag": "castle_hq_obtained"
+          }
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {
+            "required_flag": "castle_level_3"
+          },
+          "text": "Lantai tiga sudah buka. Arsipku akhirnya punya rak sendiri. Aku hampir nangis."
+        },
+        {
+          "condition": {
+            "required_flag": "castle_level_2"
+          },
+          "text": "Ruang Peta di atas sudah dipakai. Meja ini sekarang cuma buat catatan barang masuk."
+        },
+        {
+          "condition": {
+            "recruited": "char_ch3_toby"
+          },
+          "text": "Toby minta paku lagi. Tiga peti. Aku catat, tapi aku tanya dulu, pakunya buat apa saja, sih?"
+        },
+        {
+          "condition": {},
+          "text": "Aku Maren, dulu juru tulis gudang di Valenport. Sekarang aku nyatat gandum sama selimut buat markas. Jauh lebih enak."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "hframes": 4,
+        "vframes": 15,
+        "animations": {
+          "idle": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "walk": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "run": [
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "placeholder_color": "#6c8cac"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_ch3_council_clerk_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_ishwara_tailor_sheet.png"
+      }
+    },
+    {
+      "id": "npc_ch3_hq_refugee_speaker",
+      "name": "Hesna",
+      "role": "Wakil pengungsi Central di markas",
+      "town": "Kastil Aethel-Crown",
+      "sprite_id": "npc_frostgate_refugee",
+      "placements": [
+        {
+          "scene_path": "res://scenes/world/chapter3/AethelCrownGate.tscn",
+          "area": "exterior",
+          "position": [
+            -1.6,
+            0,
+            5.4
+          ],
+          "facing": "down",
+          "condition": {
+            "required_flag": "castle_hq_obtained"
+          }
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {
+            "required_flag": "ch3_council_exposed"
+          },
+          "text": "Sejak Konsil ketahuan, orang-orang berani ngomong lagi. Kemarin ada yang nyanyi di halaman. Fals, tapi berani."
+        },
+        {
+          "condition": {
+            "required_flag": "castle_level_2"
+          },
+          "text": "Toko di halaman makin banyak. Warga Solis-Acre sama Valenport mulai jualan bareng. Ramai, ya?"
+        },
+        {
+          "condition": {},
+          "text": "Aku Hesna, wakil para pengungsi Central di sini. Kalau ada yang butuh tempat tidur, bilang ke aku dulu, ya."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "hframes": 4,
+        "vframes": 15,
+        "animations": {
+          "idle": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "walk": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "run": [
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "placeholder_color": "#a8946f"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_frostgate_refugee_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_frostgate_refugee_sheet.png"
+      }
+    },
+    {
+      "id": "npc_ch3_hq_dock_clerk",
+      "name": "Odo",
+      "role": "Petugas logistik dermaga",
+      "town": "Kastil Aethel-Crown",
+      "sprite_id": "npc_misstown_customs",
+      "placements": [
+        {
+          "scene_path": "res://scenes/world/chapter3/AethelCrownDock.tscn",
+          "area": "exterior",
+          "position": [
+            10.8,
+            0,
+            5.4
+          ],
+          "facing": "left",
+          "condition": {
+            "required_flag": "castle_hq_obtained"
+          }
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {
+            "required_flag": "hq_river_open"
+          },
+          "text": "Perahu Toby jalan terus. Tiap pulang aku yang hitung isinya. Kemarin ada ikan nyasar di peti tepung."
+        },
+        {
+          "condition": {
+            "recruited": "char_ch3_toby"
+          },
+          "text": "Toby sudah mulai kerja. Tapi perahunya belum keluar sebelum dia bilang siap. Sabar, ya."
+        },
+        {
+          "condition": {},
+          "text": "Odo, petugas logistik dermaga. Belum ada perahu yang jalan. Kalau ketemu orang yang bisa bikin perahu, kirim ke sini."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "hframes": 4,
+        "vframes": 15,
+        "animations": {
+          "idle": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "walk": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "run": [
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "placeholder_color": "#7a6f9c"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_misstown_customs_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_misstown_customs_sheet.png"
       }
     }
   ]

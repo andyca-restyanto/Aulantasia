@@ -41,6 +41,11 @@ signal rune_equipped(character_id: String, slot_name: String, rune_id: String)
 @warning_ignore("unused_signal")
 signal party_changed(party_slots: Array[String])
 
+## Dipancarkan saat cadangan melebihi `GameState.get_reserve_limit()` dan kelebihannya dipindah ke
+## bar markas. Ambil daftar yang belum diberitahukan lewat `GameState.take_reserve_overflow()`.
+@warning_ignore("unused_signal")
+signal reserve_overflowed(character_ids: Array[String])
+
 ## Minta DialogueBox memulai dialog (mis. dari NPC); diabaikan jika `trigger_condition` belum terpenuhi.
 @warning_ignore("unused_signal")
 signal dialogue_requested(dialogue_id: String)

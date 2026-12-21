@@ -243,6 +243,7 @@
       "river_dock_misstown": {
         "display_name": "Dermaga Sungai Misstown",
         "locked_notice": "world_river_misstown_locked",
+        "ferry_dock": true,
         "destinations": [
           {
             "scene_path": "res://scenes/world/RiverCrossing.tscn",
@@ -255,7 +256,7 @@
           {
             "scene_path": "res://scenes/world/chapter3/HqRiverCrossing.tscn",
             "spawn_id": "from_river",
-            "condition": { "required_flag": "hq_river_open" }
+            "condition": { "rule": "ferry_open" }
           }
         ]
       },
@@ -3987,7 +3988,18 @@
         7.4,
         0,
         -4.08
-      ]
+      ],
+      "from_event_hall": [-4.1, 0, -4.08]
+    },
+    "objectives_of": "central_map"
+  },
+  "castle_event_hall": {
+    "display_name": "Balairung Aethel-Crown",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [0, 0, 4.8],
+    "spawns": {
+      "entry": [0, 0, 4.8],
+      "first_night": [0, 0, 1.6]
     },
     "objectives_of": "central_map"
   },
@@ -4393,11 +4405,12 @@
       "river_dock_valenport": {
         "display_name": "Dermaga Sungai Valenport",
         "locked_notice": "central_river_dock_locked",
+        "ferry_dock": true,
         "destinations": [
           {
             "scene_path": "res://scenes/world/chapter3/HqRiverCrossing.tscn",
             "spawn_id": "from_river",
-            "condition": { "required_flag": "hq_river_open" }
+            "condition": { "rule": "ferry_open" }
           }
         ]
       },

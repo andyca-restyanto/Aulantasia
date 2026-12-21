@@ -178,6 +178,9 @@ var _last_story_guests: Array[String] = []
 var _absent_members: Dictionary[String, int] = {}
 ## Anggota baru yang datang saat party penuh dan belum diputuskan pemain (lihat PartyRosterUI).
 var _pending_party_choices: Array[String] = []
+## Anggota yang dipindah ke bar markas karena cadangan melebihi `get_reserve_limit()` dan belum
+## diberitahukan ke pemain (lihat `take_reserve_overflow()`).
+var _reserve_overflow: Array[String] = []
 var _item_counts: Dictionary[String, int] = {}
 var _potch: int = 0
 ## Rune yang dimiliki party tetapi tidak sedang dipasang: ID rune -> jumlah.
@@ -200,6 +203,7 @@ func reset_new_game() -> void:
 	_guest_ids.clear()
 	_absent_members.clear()
 	_pending_party_choices.clear()
+	_reserve_overflow.clear()
 	_item_counts.clear()
 	_rune_stash.clear()
 	_set_potch(0)
@@ -1174,8 +1178,19 @@ func set_party_slot(slot: int, character_id: String) -> bool:
 	return true
 
 
-## Memindahkan penghuni slot ke `reserve_party`. Anggota terakhir tidak bisa dikeluarkan.
+## Memindahkan penghuni slot ke `reserve_party`. Anggota terakhir tidak bisa dikeluarkan, dan
+## cadangan yang sudah penuh (`is_reserve_full()`) menolaknya.
 func clear_party_slot(slot: int) -> bool:
+	if is_reserve_full():
+		return false
+	if not _can_clear_slot(slot):
+		return false
+	_party_slots[slot] = EMPTY_SLOT
+	EventBus.party_changed.emit(get_party_slots())
+	return true
+
+
+func _can_clear_slot(slot: int) -> bool:
 	if slot < 0 or slot >= PARTY_SIZE or _party_slots[slot] == EMPTY_SLOT:
 		return false
 	if is_story_member(_party_slots[slot]):
@@ -1183,8 +1198,6 @@ func clear_party_slot(slot: int) -> bool:
 	if active_party.size() <= 1:
 		push_warning("GameState: party tidak boleh kosong.")
 		return false
-	_party_slots[slot] = EMPTY_SLOT
-	EventBus.party_changed.emit(get_party_slots())
 	return true
 
 
@@ -1270,8 +1283,45 @@ func _seat_story_members() -> void:
 		_roster[character_id].awaiting_hq_bar = false
 		_pending_party_choices.erase(character_id)
 		has_changed = true
+	if _enforce_reserve_limit():
+		has_changed = true
 	if has_changed:
 		EventBus.party_changed.emit(get_party_slots())
+
+
+## Batas `reserve_party` dari `party.reserve_size` di `battle_rules.json`.
+func get_reserve_limit() -> int:
+	return maxi(0, DataManager.read_int(
+		DataManager.get_entry("battle_rules", "party"), "reserve_size", 0))
+
+
+func is_reserve_full() -> bool:
+	return reserve_party.size() >= get_reserve_limit()
+
+
+## Memindahkan kelebihan cadangan (yang terakhir direkrut) ke bar markas, mis. dari simpanan lama
+## atau setelah tokoh kunci menggeser anggota aktif. Spesialis markas dan tokoh kunci bukan petarung
+## tidak pernah ada di cadangan, karena mereka mengisi slot Guest atau bertugas di markas.
+## Mengembalikan `true` bila ada yang dipindah; pemain diberi tahu lewat
+## `EventBus.reserve_overflowed`.
+func _enforce_reserve_limit() -> bool:
+	var excess: Array[String] = reserve_party.slice(get_reserve_limit())
+	if excess.is_empty():
+		return false
+	for character_id: String in excess:
+		_roster[character_id].awaiting_hq_bar = true
+		if not _reserve_overflow.has(character_id):
+			_reserve_overflow.append(character_id)
+	EventBus.reserve_overflowed.emit(excess)
+	return true
+
+
+## Mengambil daftar anggota yang dipindah ke bar karena cadangan penuh dan belum diberitahukan,
+## lalu mengosongkannya. Dipakai FieldHUD, juga setelah memuat simpanan sebelum petanya tampil.
+func take_reserve_overflow() -> Array[String]:
+	var moved: Array[String] = _reserve_overflow.duplicate()
+	_reserve_overflow.clear()
+	return moved
 
 
 ## Slot untuk tokoh kunci: yang kosong dulu, lalu yang penghuninya boleh pergi. Keduanya mengutamakan
@@ -1315,8 +1365,9 @@ func send_to_hq_bar(slot: int) -> bool:
 	if slot < 0 or slot >= PARTY_SIZE or not can_leave_party(_party_slots[slot]):
 		return false
 	var character_id: String = _party_slots[slot]
-	if not clear_party_slot(slot):
+	if not _can_clear_slot(slot):
 		return false
+	_party_slots[slot] = EMPTY_SLOT
 	_roster[character_id].awaiting_hq_bar = true
 	EventBus.party_changed.emit(get_party_slots())
 	return true
@@ -1408,10 +1459,22 @@ func is_condition_met(condition: Dictionary) -> bool:
 			"required_item":
 				if get_item_count(target) <= 0:
 					return false
+			# Aturan bersama yang tidak muat dalam satu kunci, mis. perahu bebas (`FerryRules`).
+			"rule":
+				if not _is_rule_met(target):
+					return false
 			_:
 				push_warning("GameState: kondisi '%s' tidak dikenal." % key)
 				return false
 	return true
+
+
+func _is_rule_met(rule_id: String) -> bool:
+	match rule_id:
+		FerryRules.RULE_ID:
+			return FerryRules.is_open()
+	push_warning("GameState: aturan kondisi '%s' tidak dikenal." % rule_id)
+	return false
 
 
 ## Menjalankan `actions` dari sebuah node atau pilihan dialog (yang tanpa `actions` diabaikan).

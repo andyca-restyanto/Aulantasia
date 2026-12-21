@@ -1,0 +1,506 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/FieldBase.tscn" id="fieldbase"]
+[ext_resource type="Script" path="res://scripts/world/HD2DWorldEnvironment.gd" id="hd2dworldenvironment"]
+[ext_resource type="Material" path="res://assets/textures/mat_cobble.tres" id="mat_cobble"]
+[ext_resource type="Material" path="res://assets/textures/mat_stone_brick.tres" id="mat_stone_brick"]
+[ext_resource type="Material" path="res://assets/textures/mat_wood.tres" id="mat_wood"]
+[ext_resource type="Material" path="res://assets/textures/mat_rock.tres" id="mat_rock"]
+[ext_resource type="Material" path="res://assets/textures/mat_window_glow.tres" id="mat_window_glow"]
+[ext_resource type="Material" path="res://assets/textures/mat_cloth_red.tres" id="mat_cloth_red"]
+[ext_resource type="Material" path="res://assets/textures/mat_cloth_purple.tres" id="mat_cloth_purple"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Chair.tscn" id="chair"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/TavernTable.tscn" id="taverntable"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/ManifestPapers.tscn" id="manifestpapers"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Torch.tscn" id="torch"]
+[ext_resource type="Script" path="res://scripts/world/MapExit.gd" id="mapexit"]
+[ext_resource type="Script" path="res://scripts/world/StoryTrigger.gd" id="storytrigger"]
+[ext_resource type="PackedScene" path="res://scenes/world/DialogueActor.tscn" id="dialogueactor"]
+[ext_resource type="Script" path="res://scripts/world/DialogueFacing.gd" id="dialoguefacing"]
+[ext_resource type="Script" path="res://scripts/world/CastleProgress.gd" id="castleprogress"]
+[ext_resource type="PackedScene" path="res://scenes/world/NPC.tscn" id="npc"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5"]
+size = Vector3(2, 4, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6"]
+material = ExtResource("mat_cobble")
+size = Vector3(1.8, 0.2, 0.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7"]
+material = ExtResource("mat_cobble")
+size = Vector3(18, 0.2, 12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8"]
+material = ExtResource("mat_stone_brick")
+size = Vector3(18, 2.8, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_9"]
+material = ExtResource("mat_wood")
+size = Vector3(18, 0.2, 0.34)
+
+[sub_resource type="BoxMesh" id="BoxMesh_10"]
+material = ExtResource("mat_rock")
+size = Vector3(18, 0.9, 0.06)
+
+[sub_resource type="BoxMesh" id="BoxMesh_11"]
+material = ExtResource("mat_rock")
+size = Vector3(18, 0.22, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_12"]
+material = ExtResource("mat_rock")
+size = Vector3(0.22, 2.72, 0.26)
+
+[sub_resource type="BoxMesh" id="BoxMesh_13"]
+material = ExtResource("mat_rock")
+size = Vector3(0.22, 2.72, 0.26)
+
+[sub_resource type="BoxMesh" id="BoxMesh_14"]
+material = ExtResource("mat_rock")
+size = Vector3(0.22, 2.72, 0.26)
+
+[sub_resource type="BoxMesh" id="BoxMesh_15"]
+material = ExtResource("mat_rock")
+size = Vector3(0.22, 2.72, 0.26)
+
+[sub_resource type="BoxMesh" id="BoxMesh_16"]
+material = ExtResource("mat_window_glow")
+size = Vector3(0.7, 1.1, 0.08)
+
+[sub_resource type="BoxMesh" id="BoxMesh_17"]
+material = ExtResource("mat_rock")
+size = Vector3(0.07, 1.1, 0.06)
+
+[sub_resource type="BoxMesh" id="BoxMesh_18"]
+material = ExtResource("mat_window_glow")
+size = Vector3(0.7, 1.1, 0.08)
+
+[sub_resource type="BoxMesh" id="BoxMesh_19"]
+material = ExtResource("mat_rock")
+size = Vector3(0.07, 1.1, 0.06)
+
+[sub_resource type="BoxMesh" id="BoxMesh_20"]
+material = ExtResource("mat_window_glow")
+size = Vector3(0.7, 1.1, 0.08)
+
+[sub_resource type="BoxMesh" id="BoxMesh_21"]
+material = ExtResource("mat_rock")
+size = Vector3(0.07, 1.1, 0.06)
+
+[sub_resource type="BoxMesh" id="BoxMesh_22"]
+material = ExtResource("mat_cloth_red")
+size = Vector3(2.8, 0.016, 9)
+
+[sub_resource type="BoxMesh" id="BoxMesh_23"]
+material = ExtResource("mat_cloth_purple")
+size = Vector3(2.3, 0.016, 8.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_24"]
+material = ExtResource("mat_rock")
+size = Vector3(4.4, 0.2, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_25"]
+size = Vector3(4.4, 2, 1.8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_26"]
+material = ExtResource("mat_rock")
+size = Vector3(0.5, 2.8, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_27"]
+size = Vector3(0.55, 3, 0.55)
+
+[sub_resource type="BoxMesh" id="BoxMesh_28"]
+material = ExtResource("mat_rock")
+size = Vector3(0.5, 2.8, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_29"]
+size = Vector3(0.55, 3, 0.55)
+
+[sub_resource type="BoxMesh" id="BoxMesh_30"]
+material = ExtResource("mat_rock")
+size = Vector3(0.5, 2.8, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_31"]
+size = Vector3(0.55, 3, 0.55)
+
+[sub_resource type="BoxMesh" id="BoxMesh_32"]
+material = ExtResource("mat_rock")
+size = Vector3(0.5, 2.8, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_33"]
+size = Vector3(0.55, 3, 0.55)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_160"]
+size = Vector3(1.6, 2, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_161"]
+size = Vector3(0.2, 2, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_162"]
+size = Vector3(0.2, 2, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_163"]
+size = Vector3(2.8, 2, 1.6)
+
+[sub_resource type="BoxShape3D" id="hq_FloorShape"]
+size = Vector3(24, 1, 20)
+
+[sub_resource type="BoxShape3D" id="hq_BackShape"]
+size = Vector3(20, 4, 1)
+
+[sub_resource type="BoxShape3D" id="hq_LeftShape"]
+size = Vector3(1, 4, 14)
+
+[sub_resource type="BoxShape3D" id="hq_RightShape"]
+size = Vector3(1, 4, 14)
+
+[sub_resource type="BoxShape3D" id="hq_FrontLeftShape"]
+size = Vector3(9.1, 4, 1)
+
+[sub_resource type="BoxShape3D" id="hq_FrontRightShape"]
+size = Vector3(9.1, 4, 1)
+
+[sub_resource type="BoxMesh" id="hq_LeftWall"]
+material = ExtResource("mat_stone_brick")
+size = Vector3(0.2, 2.8, 12)
+
+[sub_resource type="BoxMesh" id="hq_LeftWainscot"]
+material = ExtResource("mat_rock")
+size = Vector3(0.06, 0.9, 12)
+
+[sub_resource type="BoxMesh" id="hq_LeftBeam"]
+material = ExtResource("mat_wood")
+size = Vector3(0.3, 0.2, 11.6)
+
+[sub_resource type="BoxMesh" id="hq_RightWall"]
+material = ExtResource("mat_stone_brick")
+size = Vector3(0.2, 2.8, 12)
+
+[sub_resource type="BoxMesh" id="hq_RightWainscot"]
+material = ExtResource("mat_rock")
+size = Vector3(0.06, 0.9, 12)
+
+[sub_resource type="BoxMesh" id="hq_RightBeam"]
+material = ExtResource("mat_wood")
+size = Vector3(0.3, 0.2, 11.6)
+
+[node name="CastleEventHall" instance=ExtResource("fieldbase")]
+map_id = "castle_event_hall"
+
+[node name="Player" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 4.9)
+facing = 4
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+script = ExtResource("hd2dworldenvironment")
+background_color = Color(0.0392, 0.0314, 0.0275, 1)
+ambient_color = Color(0.8, 0.79, 0.8, 1)
+ambient_energy = 0.5
+fog_color = Color(0.7, 0.67, 0.64, 1)
+fog_density = 0.008
+glow_intensity = 0.6
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.9063, -0.3584, 0.224, 0, 0.5299, 0.848, -0.4226, -0.7686, 0.4803, 0, 8, 0)
+light_color = Color(1, 0.8863, 0.7216, 1)
+light_energy = 0.4
+shadow_enabled = true
+shadow_blur = 1.5
+directional_shadow_mode = 2
+directional_shadow_max_distance = 60.0
+
+[node name="Room" type="StaticBody3D" parent="."]
+
+[node name="Props" type="Node3D" parent="."]
+
+[node name="Actors" type="Node3D" parent="."]
+
+[node name="Story" type="Node3D" parent="."]
+
+[node name="CollisionShape3D5" type="CollisionShape3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2, 7.2)
+shape = SubResource("BoxShape3D_5")
+
+[node name="Threshold" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, -0.1, 6.4)
+mesh = SubResource("BoxMesh_6")
+
+[node name="Floor" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, -0.1, 0)
+mesh = SubResource("BoxMesh_7")
+
+[node name="WallBack" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1.4, -6.1)
+mesh = SubResource("BoxMesh_8")
+
+[node name="Beam" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2.86, -6)
+mesh = SubResource("BoxMesh_9")
+
+[node name="Wainscot" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.45, -5.97)
+mesh = SubResource("BoxMesh_10")
+
+[node name="Sill" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.11, 6.1)
+mesh = SubResource("BoxMesh_11")
+
+[node name="Post" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -8.86, 1.36, -5.9)
+mesh = SubResource("BoxMesh_12")
+
+[node name="Post2" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -2.9533, 1.36, -5.9)
+mesh = SubResource("BoxMesh_13")
+
+[node name="Post3" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 2.9533, 1.36, -5.9)
+mesh = SubResource("BoxMesh_14")
+
+[node name="Post4" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 8.86, 1.36, -5.9)
+mesh = SubResource("BoxMesh_15")
+
+[node name="Window" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6, 1.85, -5.97)
+mesh = SubResource("BoxMesh_16")
+
+[node name="WindowBar" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6, 1.85, -5.93)
+mesh = SubResource("BoxMesh_17")
+
+[node name="Window2" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1.85, -5.97)
+mesh = SubResource("BoxMesh_18")
+
+[node name="WindowBar2" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1.85, -5.93)
+mesh = SubResource("BoxMesh_19")
+
+[node name="Window3" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 6, 1.85, -5.97)
+mesh = SubResource("BoxMesh_20")
+
+[node name="WindowBar3" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 6, 1.85, -5.93)
+mesh = SubResource("BoxMesh_21")
+
+[node name="RoomLight" type="OmniLight3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6, 2.5, 0.4)
+light_color = Color(1, 0.7843, 0.5412, 1)
+light_energy = 1.0
+omni_range = 7
+shadow_enabled = true
+
+[node name="RoomLight2" type="OmniLight3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2.5, 0.4)
+light_color = Color(1, 0.7843, 0.5412, 1)
+light_energy = 1.0
+omni_range = 7
+
+[node name="RoomLight3" type="OmniLight3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 6, 2.5, 0.4)
+light_color = Color(1, 0.7843, 0.5412, 1)
+light_energy = 1.0
+omni_range = 7
+shadow_enabled = true
+
+[node name="Rug" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.008, 1)
+mesh = SubResource("BoxMesh_22")
+
+[node name="RugInner" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.012, 1)
+mesh = SubResource("BoxMesh_23")
+
+[node name="Dais" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.1, -4.9)
+mesh = SubResource("BoxMesh_24")
+
+[node name="CollisionShape3D6" type="CollisionShape3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1, -4.9)
+shape = SubResource("BoxShape3D_25")
+
+[node name="Chair" parent="Props" instance=ExtResource("chair")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, -0, 0, 1.5, 0, 0.2, -5.1)
+
+[node name="Pillar" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -4.94, 1.4, -3.2)
+mesh = SubResource("BoxMesh_26")
+
+[node name="CollisionShape3D7" type="CollisionShape3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -4.94, 1.5, -3.2)
+shape = SubResource("BoxShape3D_27")
+
+[node name="Pillar2" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -4.94, 1.4, 4.4)
+mesh = SubResource("BoxMesh_28")
+
+[node name="CollisionShape3D8" type="CollisionShape3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -4.94, 1.5, 4.4)
+shape = SubResource("BoxShape3D_29")
+
+[node name="Pillar3" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 4.94, 1.4, -3.2)
+mesh = SubResource("BoxMesh_30")
+
+[node name="CollisionShape3D9" type="CollisionShape3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 4.94, 1.5, -3.2)
+shape = SubResource("BoxShape3D_31")
+
+[node name="Pillar4" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 4.94, 1.4, 4.4)
+mesh = SubResource("BoxMesh_32")
+
+[node name="CollisionShape3D10" type="CollisionShape3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 4.94, 1.5, 4.4)
+shape = SubResource("BoxShape3D_33")
+
+[node name="TavernTable" parent="Props" instance=ExtResource("taverntable")]
+transform = Transform3D(1.15, 0, 0, 0, 1.15, 0, -0, 0, 1.15, 2.6, 0, -0.5)
+
+[node name="ManifestPapers" parent="Props" instance=ExtResource("manifestpapers")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 2.6, 0.08, -0.5)
+
+[node name="Torch" parent="Props" instance=ExtResource("torch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1.9, 0, -5.3)
+
+[node name="Torch2" parent="Props" instance=ExtResource("torch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.9, 0, -5.3)
+
+[node name="ExitDoor" type="Area3D" parent="Story"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 6.25)
+collision_layer = 0
+monitorable = false
+script = ExtResource("mapexit")
+target_scene_path = "res://scenes/castle/CastleGreatHall.tscn"
+spawn_id = "from_event_hall"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/ExitDoor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_160")
+
+[node name="FirstNightTrigger" type="Area3D" parent="Story"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 9.5)
+collision_layer = 0
+monitorable = false
+script = ExtResource("storytrigger")
+dialogue_id = "ch3_ev14_first_night"
+triggers_on_map_entered = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/FirstNightTrigger"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_161")
+
+[node name="EasternCallTrigger" type="Area3D" parent="Story"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 9.5)
+collision_layer = 0
+monitorable = false
+script = ExtResource("storytrigger")
+dialogue_id = "ch3_ev18_eastern_call"
+triggers_on_map_entered = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/EasternCallTrigger"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_162")
+
+[node name="CouncilTrigger" type="Area3D" parent="Story"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3, 0, 1.1)
+collision_layer = 0
+monitorable = false
+script = ExtResource("storytrigger")
+dialogue_id = "ch3_ev15_war_council"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/CouncilTrigger"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_163")
+
+[node name="VillageElder" parent="Actors" instance=ExtResource("dialogueactor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1.4, 0, -0.6)
+npc_id = "npc_village_elder"
+dialogue_id = "ch3_ev14_first_night"
+enter_node_id = "elder_arrive"
+enter_offset = Vector3(1.4, 0, 6)
+move_speed = 4.6
+brake_distance = 0.8
+
+[node name="Sera" parent="Actors" instance=ExtResource("dialogueactor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.45, 0, 1)
+npc_id = "char_ch3_sera"
+dialogue_id = "ch3_ev14_first_night"
+enter_node_id = "sera_arrive"
+enter_offset = Vector3(-1.2, 0, 4.7)
+move_speed = 4.6
+brake_distance = 0.8
+leaves_after_dialogue = true
+exit_offset = Vector3(-1.2, 0, 5)
+
+[node name="Ren" parent="Actors" instance=ExtResource("dialogueactor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.3, 0, 3.4)
+npc_id = "npc_ch3_ren"
+dialogue_id = "ch3_ev18_eastern_call"
+enter_node_id = "ren_enter"
+enter_offset = Vector3(-0.9, 0, 2.8)
+move_speed = 4.6
+brake_distance = 0.8
+
+[node name="DialogueFacing" type="Node" parent="Story" node_paths=PackedStringArray("player")]
+script = ExtResource("dialoguefacing")
+player = NodePath("../../Player")
+
+[node name="CastleProgress" type="Node" parent="."]
+script = ExtResource("castleprogress")
+
+[node name="FloorShape" type="CollisionShape3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("hq_FloorShape")
+
+[node name="BackShape" type="CollisionShape3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -6.5)
+shape = SubResource("hq_BackShape")
+
+[node name="LeftShape" type="CollisionShape3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, 2, 0)
+shape = SubResource("hq_LeftShape")
+
+[node name="RightShape" type="CollisionShape3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 2, 0)
+shape = SubResource("hq_RightShape")
+
+[node name="FrontLeftShape" type="CollisionShape3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.45, 2, 6.5)
+shape = SubResource("hq_FrontLeftShape")
+
+[node name="FrontRightShape" type="CollisionShape3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.45, 2, 6.5)
+shape = SubResource("hq_FrontRightShape")
+
+[node name="LeftWall" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.1, 1.4, 0)
+mesh = SubResource("hq_LeftWall")
+
+[node name="LeftWainscot" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.969999999999999, 0.45, 0)
+mesh = SubResource("hq_LeftWainscot")
+
+[node name="LeftBeam" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.02, 2.87, 0.2)
+mesh = SubResource("hq_LeftBeam")
+
+[node name="RightWall" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.1, 1.4, 0)
+mesh = SubResource("hq_RightWall")
+
+[node name="RightWainscot" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.969999999999999, 0.45, 0)
+mesh = SubResource("hq_RightWainscot")
+
+[node name="RightBeam" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.02, 2.87, 0.2)
+mesh = SubResource("hq_RightBeam")
+
+[node name="MapTable" parent="Story" instance=ExtResource("npc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 0, 0.1)
+dialogue_ids = Array[String](["ch3_extra_03a_invitation", "ch3_ev15b_northwatch_march", "ch3_ev19_preparations"])
+prompt_key = "inspect"
+

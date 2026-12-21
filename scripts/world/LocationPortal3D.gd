@@ -59,6 +59,17 @@ func _get_destination() -> Dictionary:
 	return {}
 
 
+## Dermaga perahu bebas (`ferry_dock`) menyebut syarat perahu yang belum terpenuhi (lihat
+## FerryRules); lokasi lain memakai `locked_notice`.
+func _get_locked_notice() -> String:
+	var location: Dictionary = _get_location()
+	if (
+			location.has("ferry_dock") and DataManager.read_bool(location, "ferry_dock", false)
+			and FerryRules.should_explain() and not FerryRules.is_open()):
+		return FerryRules.get_blocked_notice()
+	return DataManager.read_optional_string(location, "locked_notice")
+
+
 ## Titik kembali: `return_offset`, atau di arah datangnya pemain, sedikit di luar titik masuk.
 func _get_return_position(player_position: Vector3) -> Vector3:
 	if not return_offset.is_zero_approx():
@@ -83,8 +94,7 @@ func _on_body_entered(body: Node3D) -> void:
 		return
 	var destination: Dictionary = _get_destination()
 	if destination.is_empty():
-		EventBus.field_notice_requested.emit(
-			DataManager.read_optional_string(_get_location(), "locked_notice"), {})
+		EventBus.field_notice_requested.emit(_get_locked_notice(), {})
 		return
 	GameState.remember_world_position(location_id, _get_return_position(body.global_position))
 	EventBus.scene_change_requested.emit(

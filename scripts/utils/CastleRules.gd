@@ -198,3 +198,35 @@ static func get_status_values() -> Dictionary:
 		"count": get_active_recruits(),
 		"max": DataManager.read_int(get_level_data(max_level), "max_echoes", 0),
 		"required": get_required_recruits(mini(level + 1, max_level))}
+
+
+## Adegan kenaikan level yang akan diputar CastleProgress malam ini; `""` bila belum bermalam,
+## Rekrutan Aktif belum cukup, atau semua level sudah dibuka.
+static func get_pending_level_dialogue() -> String:
+	if not GameState.get_flag(NIGHT_FLAG):
+		return ""
+	var next_level: int = get_level() + 1
+	if next_level > get_earned_level():
+		return ""
+	var dialogue_id: String = DataManager.read_string(get_level_data(next_level), "dialogue_id", "")
+	return dialogue_id if GameState.can_trigger_dialogue(dialogue_id) else ""
+
+
+## `true` bila ada adegan yang menunggu di Balairung: salah satu `event_hall.dialogues` di
+## `castle.json` sudah bisa dipicu, atau kenaikan level kastil tertunda.
+static func has_pending_hall_event() -> bool:
+	if not get_pending_level_dialogue().is_empty():
+		return true
+	for dialogue_id: Variant in DataManager.read_array(_get_event_hall(), "dialogues"):
+		if GameState.can_trigger_dialogue(str(dialogue_id)):
+			return true
+	return false
+
+
+## Kunci `notices` di `field_text.json` untuk petunjuk ke Balairung.
+static func get_event_hall_notice() -> String:
+	return DataManager.read_string(_get_event_hall(), "notice", "")
+
+
+static func _get_event_hall() -> Dictionary:
+	return DataManager.get_entry(TABLE, "event_hall")

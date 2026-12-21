@@ -1,8 +1,9 @@
 class_name CastleProgress
 extends Node
-## Menaikkan level kastil di Aula Utama: setelah pemain bermalam dan jumlah Rekrutan Aktif cukup,
-## adegan level berikutnya diputar. Adegan itu yang menyalakan flag levelnya, jadi area dan
-## fasilitasnya langsung terbuka. Paling banyak satu level tiap malam.
+## Menaikkan level kastil di Balairung (`CastleEventHall.tscn`): setelah pemain bermalam dan jumlah
+## Rekrutan Aktif cukup, adegan level berikutnya diputar. Adegan itu yang menyalakan flag levelnya,
+## jadi area dan fasilitasnya langsung terbuka. Paling banyak satu level tiap malam. Aula Utama
+## hanya memberi petunjuk lewat CastleEventHint.
 
 ## Jeda setelah dialog, menu, atau pindah map, supaya adegan cerita sempat mulai lebih dulu.
 const DELAY: float = 0.6
@@ -31,14 +32,10 @@ func _process(delta: float) -> void:
 
 
 func _use_night() -> void:
-	var next_level: int = CastleRules.get_level() + 1
+	var dialogue_id: String = CastleRules.get_pending_level_dialogue()
 	GameState.set_flag(CastleRules.NIGHT_FLAG, false)
-	if next_level > CastleRules.get_earned_level():
-		return
-	var dialogue_id: String = DataManager.read_string(
-		CastleRules.get_level_data(next_level), "dialogue_id", "")
-	if GameState.can_trigger_dialogue(dialogue_id):
-		_rising_level = next_level
+	if not dialogue_id.is_empty():
+		_rising_level = CastleRules.get_level() + 1
 		EventBus.dialogue_requested.emit(dialogue_id)
 
 

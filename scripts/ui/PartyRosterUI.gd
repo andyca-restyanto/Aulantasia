@@ -148,7 +148,8 @@ func _refresh() -> void:
 	_waiting_label.text = _get_text("new_member" if _is_choosing() else "waiting").format(
 		{"count": waiting.size()})
 	_waiting_empty_label.visible = waiting.is_empty()
-	_reserve_label.text = _get_text("reserve").format({"count": reserve.size()})
+	_reserve_label.text = _get_text("reserve").format(
+		{"count": reserve.size(), "max": GameState.get_reserve_limit()})
 	_reserve_label.visible = not reserve.is_empty()
 
 

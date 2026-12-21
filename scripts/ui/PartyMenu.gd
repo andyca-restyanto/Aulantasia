@@ -179,7 +179,8 @@ func _refresh() -> void:
 		surplus.queue_free()
 	for index: int in reserve.size():
 		_reserve_cards[index].show_character(reserve[index])
-	_reserve_label.text = _get_text("reserve").format({"count": reserve.size()})
+	_reserve_label.text = _get_text("reserve").format(
+		{"count": reserve.size(), "max": GameState.get_reserve_limit()})
 	_reserve_empty_label.visible = reserve.is_empty()
 	var specialists: Array[String] = GameState.hq_specialists
 	_duty_label.visible = not specialists.is_empty()
@@ -332,8 +333,14 @@ func _on_card_pressed(card: PartyMemberCard) -> void:
 func _on_send_to_reserve_button_pressed() -> void:
 	var card: PartyMemberCard = _selected
 	_select(null)
-	GameState.clear_party_slot(card.slot)
+	var is_full: bool = GameState.is_reserve_full()
+	if not is_full:
+		GameState.clear_party_slot(card.slot)
 	card.grab_focus()
+	# Setelah fokus, karena kartu yang menerima fokus menimpa petunjuknya.
+	if is_full:
+		_hint_label.text = _get_text("reserve_full").format({
+			"max": GameState.get_reserve_limit(), "name": _get_character_name(card)})
 
 
 func _on_gear_button_pressed() -> void:

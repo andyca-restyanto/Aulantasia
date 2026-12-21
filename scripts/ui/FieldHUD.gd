@@ -28,6 +28,9 @@ func _ready() -> void:
 	EventBus.field_notice_requested.connect(_on_event_bus_field_notice_requested)
 	EventBus.dialogue_started.connect(_on_event_bus_dialogue_started)
 	EventBus.dialogue_finished.connect(_on_event_bus_dialogue_finished)
+	EventBus.reserve_overflowed.connect(_on_event_bus_reserve_overflowed)
+	# Kelebihan cadangan dari simpanan yang baru dimuat diumumkan begitu petanya tampil.
+	_show_reserve_overflow.call_deferred()
 
 
 ## Menampilkan tujuan pertama yang kondisinya terpenuhi.
@@ -84,3 +87,23 @@ func _on_event_bus_dialogue_started(_dialogue_id: String) -> void:
 
 func _on_event_bus_dialogue_finished(_dialogue_id: String) -> void:
 	show()
+	_show_reserve_overflow()
+
+
+## Memberi tahu siapa saja yang dipindah ke bar markas karena cadangan penuh. Selama dialog HUD
+## tersembunyi, jadi pemberitahuannya menunggu sampai dialog selesai.
+func _show_reserve_overflow() -> void:
+	if not visible:
+		return
+	var moved: Array[String] = GameState.take_reserve_overflow()
+	if moved.is_empty():
+		return
+	var names: PackedStringArray = PackedStringArray(moved.map(
+		func(id: String) -> String:
+			return DataManager.read_string(DataManager.get_character(id), "name", id)))
+	_on_event_bus_field_notice_requested("reserve_overflow", {
+		"max": GameState.get_reserve_limit(), "names": ", ".join(names)})
+
+
+func _on_event_bus_reserve_overflowed(_character_ids: Array[String]) -> void:
+	_show_reserve_overflow()

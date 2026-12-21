@@ -24,16 +24,12 @@
 [ext_resource type="Script" path="res://scripts/world/CastlePlaque.gd" id="castleplaque"]
 [ext_resource type="PackedScene" path="res://scenes/world/Inspectable.tscn" id="inspectable"]
 [ext_resource type="Script" path="res://scripts/world/MapExit.gd" id="mapexit"]
-[ext_resource type="Script" path="res://scripts/world/StoryTrigger.gd" id="storytrigger"]
-[ext_resource type="PackedScene" path="res://scenes/world/DialogueActor.tscn" id="dialogueactor"]
 [ext_resource type="Script" path="res://scripts/world/CastleResidentSpawner.gd" id="castleresidentspawner"]
 [ext_resource type="Script" path="res://scripts/world/DialogueFacing.gd" id="dialoguefacing"]
-[ext_resource type="Script" path="res://scripts/world/CastleProgress.gd" id="castleprogress"]
 [ext_resource type="Material" path="res://assets/textures/mat_planks.tres" id="mat_planks"]
 [ext_resource type="Script" path="res://scripts/world/CastleRoomSign.gd" id="castleroomsign"]
 [ext_resource type="Script" path="res://scripts/world/CastleRoamerSpawner.gd" id="castleroamerspawner"]
-[ext_resource type="PackedScene" path="res://scenes/world/NPC.tscn" id="npc"]
-
+[ext_resource type="Script" path="res://scripts/world/CastleEventHint.gd" id="castleeventhint"]
 [sub_resource type="BoxShape3D" id="BoxShape3D_5"]
 size = Vector3(2, 4, 1)
 
@@ -159,15 +155,6 @@ size = Vector3(1.3, 0.9, 0.1)
 [sub_resource type="BoxShape3D" id="BoxShape3D_160"]
 size = Vector3(1.6, 2, 0.5)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_161"]
-size = Vector3(0.2, 2, 0.2)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_162"]
-size = Vector3(0.2, 2, 0.2)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_163"]
-size = Vector3(2.8, 2, 1.6)
-
 [sub_resource type="BoxShape3D" id="hq_FloorShape"]
 size = Vector3(24, 1, 20)
 
@@ -225,6 +212,18 @@ size = Vector3(2.8, 0.46, 0.08)
 [sub_resource type="BoxMesh" id="hq_CassianSignBoard"]
 material = ExtResource("mat_wood")
 size = Vector3(2.8, 0.46, 0.08)
+
+[sub_resource type="BoxMesh" id="hq_EventDoorFrame"]
+material = ExtResource("mat_black_hull")
+size = Vector3(1.4, 2.2, 0.12)
+
+[sub_resource type="BoxMesh" id="hq_EventDoorLeaf"]
+material = ExtResource("mat_planks")
+size = Vector3(1.1, 2.04, 0.08)
+
+[sub_resource type="BoxMesh" id="hq_EventSignBoard"]
+material = ExtResource("mat_wood")
+size = Vector3(2, 0.46, 0.08)
 
 [node name="CastleGreatHall" instance=ExtResource("fieldbase")]
 map_id = "castle_great_hall"
@@ -448,76 +447,9 @@ spawn_id = "from_up"
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1, 0)
 shape = SubResource("BoxShape3D_160")
 
-[node name="FirstNightTrigger" type="Area3D" parent="Story"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 9.5)
-collision_layer = 0
-monitorable = false
-script = ExtResource("storytrigger")
-dialogue_id = "ch3_ev14_first_night"
-triggers_on_map_entered = true
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/FirstNightTrigger"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1, 0)
-shape = SubResource("BoxShape3D_161")
-
-[node name="EasternCallTrigger" type="Area3D" parent="Story"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 9.5)
-collision_layer = 0
-monitorable = false
-script = ExtResource("storytrigger")
-dialogue_id = "ch3_ev18_eastern_call"
-triggers_on_map_entered = true
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/EasternCallTrigger"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1, 0)
-shape = SubResource("BoxShape3D_162")
-
-[node name="CouncilTrigger" type="Area3D" parent="Story"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3, 0, 1.1)
-collision_layer = 0
-monitorable = false
-script = ExtResource("storytrigger")
-dialogue_id = "ch3_ev15_war_council"
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/CouncilTrigger"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1, 0)
-shape = SubResource("BoxShape3D_163")
-
-[node name="VillageElder" parent="Actors" instance=ExtResource("dialogueactor")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1.4, 0, -0.6)
-npc_id = "npc_village_elder"
-dialogue_id = "ch3_ev14_first_night"
-enter_node_id = "elder_arrive"
-enter_offset = Vector3(1.4, 0, 6)
-move_speed = 4.6
-brake_distance = 0.8
-
-[node name="Sera" parent="Actors" instance=ExtResource("dialogueactor")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.45, 0, 1)
-npc_id = "char_ch3_sera"
-dialogue_id = "ch3_ev14_first_night"
-enter_node_id = "sera_arrive"
-enter_offset = Vector3(-1.2, 0, 4.7)
-move_speed = 4.6
-brake_distance = 0.8
-leaves_after_dialogue = true
-exit_offset = Vector3(-1.2, 0, 5)
-
-[node name="Ren" parent="Actors" instance=ExtResource("dialogueactor")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.3, 0, 3.4)
-npc_id = "npc_ch3_ren"
-dialogue_id = "ch3_ev18_eastern_call"
-enter_node_id = "ren_enter"
-enter_offset = Vector3(-0.9, 0, 2.8)
-move_speed = 4.6
-brake_distance = 0.8
-
 [node name="DialogueFacing" type="Node" parent="Story" node_paths=PackedStringArray("player")]
 script = ExtResource("dialoguefacing")
 player = NodePath("../../Player")
-
-[node name="CastleProgress" type="Node" parent="."]
-script = ExtResource("castleprogress")
 
 [node name="FloorShape" type="CollisionShape3D" parent="Room"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
@@ -624,11 +556,6 @@ outline_size = 12
 script = ExtResource("castleroomsign")
 facility_id = "Strategy Room"
 
-[node name="MapTable" parent="Story" instance=ExtResource("npc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 0, 0.1)
-dialogue_ids = Array[String](["ch3_extra_03a_invitation", "ch3_ev15b_northwatch_march", "ch3_ev19_preparations"])
-prompt_key = "inspect"
-
 [node name="Roamers" type="Node3D" parent="."]
 script = ExtResource("castleroamerspawner")
 area_id = "main_hall"
@@ -636,3 +563,37 @@ area_id = "main_hall"
 [node name="Residents" type="Node3D" parent="."]
 script = ExtResource("castleresidentspawner")
 area_id = "main_hall"
+
+[node name="EventDoorFrame" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 1.1, -5.94)
+mesh = SubResource("hq_EventDoorFrame")
+
+[node name="EventDoorLeaf" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 1.02, -5.85)
+mesh = SubResource("hq_EventDoorLeaf")
+
+[node name="EventDoorKnob" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.72, 1.0, -5.79)
+mesh = SubResource("hq_CassianDoorKnob")
+
+[node name="EventHallDoor" parent="Story" instance=ExtResource("doorportal3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 0, -5.5)
+target_scene_path = "res://scenes/castle/CastleEventHall.tscn"
+spawn_id = "entry"
+
+[node name="EventSignBoard" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 2.5, -5.7)
+mesh = SubResource("hq_EventSignBoard")
+
+[node name="EventSign" type="Label3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 2.5, -5.65)
+pixel_size = 0.0055
+modulate = Color(1, 0.94, 0.8, 1)
+outline_modulate = Color(0.12, 0.08, 0.06, 1)
+font_size = 48
+outline_size = 12
+script = ExtResource("castleroomsign")
+area_id = "event_hall"
+
+[node name="EventHallHint" type="Node" parent="."]
+script = ExtResource("castleeventhint")
