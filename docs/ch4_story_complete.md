@@ -129,7 +129,7 @@ Objektif tahap: pengungsi yang tidak bisa bayar tarif "diperiksa wabah" lalu hil
   > **Yumi:** Rantainya masih melintang di sungai. Kalau pasukan Dewan tahu buku ini hilang, mereka pasti turun ke arungan.
 - **Aksi:** `give_item` `inspector_ledger` *(baru, Key Item: "Buku Catatan Pemeriksa")*; `set_flag` `ch4_ledger_found` (mengunci sub-story Wren bila belum selesai, lewat `missables.json`).
 - **Objektif berikutnya:** "Pasukan Dewan menuju arungan. Kembali ke Eastwatch dan tahan mereka."
-- **Hadiah:** 1200 Potch (hadiah bos), peti layar 2-4 (bagian 7.1).
+- **Hadiah:** 5600 Potch (hadiah bos), peti layar 2-4 (bagian 7.1).
 
 ### 4.1.6 Sungai Tanpa Rantai (`ch4_s1_06_river_unchained`), sudah dibuat
 
@@ -235,7 +235,7 @@ Objektif tahap: manifest Serikat Garam dipalsukan; peti "obat demam" untuk Howlf
   > **Raiden:** Kalau ini sampai ke rawa, "serangan manusia serigala" bakal jadi beneran.
 - **Aksi:** `give_item` `blood_moon_vial` *(baru, Key Item: "Botol Bulan Darah")*; `set_flag` `ch4_blood_moon_found`.
 - **Objektif berikutnya:** "Kapal Serikat menutup pelabuhan. Tahan dermaga sampai perahu siap."
-- **Hadiah:** 1400 Potch (bos), `tidewalker_boots` (peti ruang bos).
+- **Hadiah:** 6000 Potch (bos), `tidewalker_boots` (peti ruang bos).
 
 ### 4.2.6 Blokade Pelabuhan (`ch4_s2_06_harbor_blockade`), sudah dibuat
 
@@ -337,7 +337,7 @@ Objektif tahap: serangan "manusia serigala" dibuat-buat; ramuan Bulan Darah memb
     > **Fenrik:** Dia bernapas. Itu cukup buat malam ini.
 - **Aksi:** `set_flag` `ch4_moonmad_cured`.
 - **Objektif berikutnya:** "Pasukan Brineport dan Dawnspire mendekat. Tahan tepi rawa bersama klan."
-- **Hadiah:** 1500 Potch (bos), `rune_hearth_vow`.
+- **Hadiah:** 3000 Potch (bos), `rune_hearth_vow`.
 
 ### 4.3.6 Pengepungan Howlfen (`ch4_s3_06_howlfen_siege`), sudah dibuat
 
@@ -442,7 +442,7 @@ Objektif tahap: Kobold dipaksa menggali dudukan Soul Cannon; penampungan pengung
   > **Raiden:** Biarin dia. Pengungsi dulu.
 - **Aksi:** `set_flag` `ch4_cannon_damaged`.
 - **Objektif berikutnya:** "Tambang runtuh. Kawal pengungsi keluar lewat lorong."
-- **Hadiah:** 2000 Potch (bos), `burrow_steel_plate`.
+- **Hadiah:** 7000 Potch (bos), `burrow_steel_plate`.
 
 ### 4.4.6 Lorong Keluar (`ch4_s4_06_exodus_tunnels`), sudah dibuat
 
@@ -552,7 +552,7 @@ Objektif tahap: lensa Sunscar dipakai memfokuskan Soul Cannon; Margravine diracu
   > **Amara:** Racunnya pelan, bukan mematikan. Dia butuh tiga hari dan air kuil.
 - **Aksi:** `set_flag` `ch4_regent_fallen`. Regent ditahan (hilang lewat `victory_flag`).
 - **Objektif berikutnya:** "Sisa pasukan Zepharion menyerang Bastion. Pertahankan Dawnspire sampai fajar."
-- **Hadiah:** 2400 Potch (bos), `margravine_circlet`, `dawnspire_guard_plate`.
+- **Hadiah:** 8000 Potch (bos), `margravine_circlet`, `dawnspire_guard_plate`.
 
 ### 4.5.6 Fajar di Timur (`ch4_s5_06_dawn_over_east`), sudah dibuat
 
@@ -787,13 +787,13 @@ Setiap titik tanpa jalan kembali punya **baris peringatan** dari rekan party (`c
 
 | Tahap | Potch story | Bos | Item kunci | Perlengkapan dan Rune | Markas |
 |---|---|---|---|---|---|
-| 1 | 1500 (War Battle) | 1200 | Kantong Perak Regent, Buku Catatan Pemeriksa | - | Perahu bebas ke Eastwatch (`ch4_river_east_open`) |
-| 2 | 1900 | 1400 | Manifest Ganda Serikat, Botol Bulan Darah | `tidewalker_boots`, `brineport_sailcloth_vest` | Marlow menjaga penginapan |
-| 3 | 2600 | 1500 | - | `rune_hearth_vow`, `steel_greaves` | - |
-| 4 | 2800 | 2000 | Buku Daftar Tambang | `tunnel_steel_shield`, `burrow_steel_plate`, `kobold_dark_goggles` | Corvina menjual perlengkapan; pengungsi tambang tinggal di markas |
-| 5 | 4000 | 2400 | Perjanjian Dewan Enam Kota | `margravine_circlet`, `dawnspire_guard_plate`, `bastion_tower_shield`, `dawn_silk_mantle` | Kursi Aethel-Crown di Dewan |
+| 1 | 1500 (War Battle) | 5600 | Kantong Perak Regent, Buku Catatan Pemeriksa | - | Perahu bebas ke Eastwatch (`ch4_river_east_open`) |
+| 2 | 1900 | 6000 | Manifest Ganda Serikat, Botol Bulan Darah | `tidewalker_boots`, `brineport_sailcloth_vest` | Marlow menjaga penginapan |
+| 3 | 2600 | 3000 | - | `rune_hearth_vow`, `steel_greaves` | - |
+| 4 | 2800 | 7000 | Buku Daftar Tambang | `tunnel_steel_shield`, `burrow_steel_plate`, `kobold_dark_goggles` | Corvina menjual perlengkapan; pengungsi tambang tinggal di markas |
+| 5 | 4000 | 8000 | Perjanjian Dewan Enam Kota | `margravine_circlet`, `dawnspire_guard_plate`, `bastion_tower_shield`, `dawn_silk_mantle` | Kursi Aethel-Crown di Dewan |
 
-- Total Potch story sekitar 13.200 dan bos sekitar 8.500, ditambah peti dungeon sekitar 3.900 dan hadiah pertarungan acak. Ini cukup untuk menempa beberapa senjata utama ke Lv 7 sebelum tahap 4 tanpa farming berlebihan.
+- Total Potch story sekitar 13.200 dan bos 29.600 (angka `potch` bos di `monsters.json`, belum termasuk pengiringnya dan bonus 15% tiap musuh tambahan), ditambah peti dungeon sekitar 3.900 dan hadiah pertarungan acak. Potch bos sengaja dibiarkan setinggi ini (keputusan 21 Desember 2026), jadi menempa ke Lv 7-8 tidak butuh farming.
 - Item yang belum ada di `items_equip.json` (Key Item *(baru)* di atas) wajib ditambahkan dengan `category` `key` sebelum dialognya dimasukkan; `GameState.add_item()` mengembalikan `false` bila ID-nya tidak ada.
 
 ## 10. Adegan markas Chapter 4
