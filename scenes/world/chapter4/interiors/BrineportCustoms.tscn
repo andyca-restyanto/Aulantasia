@@ -1,0 +1,56 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/HouseInterior.tscn" id="houseinterior"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/DocumentDesk.tscn" id="documentdesk"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Shelf.tscn" id="shelf"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/ManifestPapers.tscn" id="manifestpapers"]
+[ext_resource type="Material" path="res://assets/textures/mat_wood.tres" id="mat_wood"]
+[ext_resource type="PackedScene" path="res://scenes/world/Inspectable.tscn" id="inspectable"]
+
+[sub_resource type="BoxMesh" id="HatchMesh"]
+material = ExtResource("mat_wood")
+size = Vector3(1.1, 0.04, 1.1)
+
+[node name="BrineportCustoms" instance=ExtResource("houseinterior")]
+map_id = "eastern_brineport_customs"
+
+[node name="Desk" parent="Props" instance=ExtResource("documentdesk")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 1.600, 0.000, -2.500)
+
+[node name="Archive" parent="Props" instance=ExtResource("shelf")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -0.800, 0.000, -2.700)
+
+[node name="Papers" parent="Props" instance=ExtResource("manifestpapers")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -3.800, 0.000, 1.600)
+
+[node name="Hatch" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -3.000, 0.020, -2.200)
+mesh = SubResource("HatchMesh")
+
+[node name="LootChest" parent="."]
+chest_id = "eastern_brineport_customs"
+loot_table_id = "eastern_brineport_customs"
+
+[node name="ExitDoor" parent="."]
+target_scene_path = "res://scenes/world/chapter4/interiors/BrineportGuildHall.tscn"
+spawn_id = "from_customs"
+
+[node name="ArchiveCabinet" parent="." instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -0.800, 0.000, -2.000)
+dialogue_id = "ch4_s2_04_false_manifest"
+blocked_by_flag = "ch4_manifest_compared"
+
+[node name="ArchiveEmpty" parent="." instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -0.800, 0.000, -2.000)
+dialogue_id = "inspect_ch4_customs_archive"
+required_flag = "ch4_manifest_compared"
+
+[node name="HatchLocked" parent="." instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -3.000, 0.000, -2.200)
+dialogue_id = "inspect_ch4_salt_vault_hatch_locked"
+blocked_by_flag = "ch4_manifest_compared"
+
+[node name="VaultHatch" parent="." instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -3.000, 0.000, -2.200)
+dialogue_id = "field_ch4_salt_vault_hatch"
+required_flag = "ch4_manifest_compared"

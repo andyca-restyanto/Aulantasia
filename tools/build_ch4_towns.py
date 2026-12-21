@@ -59,6 +59,18 @@ TOWNS = {
         "decor": [("AncientTree", -12, 18.6, 0, 1.0), ("AncientTree", 13, 18.4, 40, 0.9), ("ElfHouse", 1.0, 19.0, 0, 0.8),
                   ("Tent", 24.0, -9.0, 0, 1.0), ("RedMarker", 21.6, -7.4, 0, 1.0), ("Stump", -27.0, 17.0, 0, 1.0),
                   ("LogPile", -28.0, -9.0, 0, 1.0), ("Well", -9.0, 5.9, 0, 0.8), ("FallenLog", 24.0, 18.0, 20, 1.0)],
+        # Sub-story Wren (missable, terkunci saat `ch4_ledger_found`): Wren menunggu di jalan utama, tali busur
+        # ayahnya di peti tenda pemeriksa dekat gerbang timur (dijaga patroli `towns.eastern_hollow`).
+        "story": [
+            {"kind": "recruit", "name": "Wren", "npc_id": "char_ch4_wren", "position": (8.6, 5.6),
+             "dialogue_ids": ["ch4_sub_wren_done", "ch4_sub_wren_01_treehouse"], "required_flag": "ch4_sub_wren_open"},
+            {"kind": "inspect", "name": "WrenTent", "dialogue_id": "ch4_sub_wren_02_tent", "position": (24.0, -6.8),
+             "required_flag": "ch4_sub_wren_open", "blocked_by_flag": "ch4_sub_wren_active"},
+            {"kind": "inspect", "name": "WrenTentEmpty", "dialogue_id": "inspect_ch4_wren_tent_done",
+             "position": (24.0, -6.8), "required_flag": "ch4_sub_wren_active"},
+            {"kind": "inspect", "name": "WrenTreeEmpty", "dialogue_id": "inspect_ch4_wren_treehouse_empty",
+             "position": (8.6, 5.6), "required_flag": "ch4_sub_wren_locked"},
+        ],
     },
     "brineport": {
         "scene": "Brineport", "map_id": "eastern_brineport", "location": "eastern_brineport",
@@ -73,7 +85,33 @@ TOWNS = {
         "harbor": True,
         "decor": [("Crate", -27.0, 16.2, 0, 1.0), ("Barrel", -26.0, 16.4, 0, 1.0), ("FishingNet", -14.0, 16.0, 0, 1.0),
                   ("Sack", 8.6, 16.2, 0, 1.0), ("Crate", 10.0, 16.0, 30, 1.0), ("Barrel", 24.0, 16.3, 0, 1.0),
-                  ("Stall", -9.0, 5.8, 0, 1.0), ("Stall", 9.0, 5.8, 0, 1.0)],
+                  ("Stall", -9.0, 5.8, 0, 1.0), ("Stall", 9.0, 5.8, 0, 1.0),
+                  ("Crate", 17.0, 16.1, 0, 1.0), ("Crate", 18.9, 16.1, 20, 1.0), ("FishingNet", 18.0, 16.4, 0, 0.8)],
+        # Tahap 2: balai Serikat di gudang landmark (pintu di depannya), kantor bea di belakang balai, dan
+        # gudang garam bawah (`SaltVault1-5.tscn`) dari kantor bea; jalan pintasnya naik ke dermaga (`from_salt_vault`).
+        "extra_spawns": {"from_guild_hall": [23.0, 0, -6.56], "from_salt_vault": [-8.0, 0, 14.6]},
+        "story": [
+            {"kind": "trigger", "name": "FogTrigger", "dialogue_id": "ch4_s2_01_brineport_fog", "position": (-27.0, -12.0)},
+            {"kind": "trigger", "name": "BlockadeTrigger", "dialogue_id": "ch4_s2_06_harbor_blockade", "position": (-27.5, -12.5)},
+            {"kind": "door", "name": "DoorGuildHall", "position": (23.0, -7.56),
+             "target": "res://scenes/world/chapter4/interiors/BrineportGuildHall.tscn"},
+            # Sub-story Nerys (missable, terkunci saat `ch4_brineport_sealed`).
+            {"kind": "recruit", "name": "Nerys", "npc_id": "char_ch4_nerys", "position": (-19.0, 15.2),
+             "dialogue_ids": ["ch4_sub_nerys_done", "ch4_sub_nerys_01_pier"], "required_flag": "ch4_sub_nerys_open"},
+            {"kind": "inspect", "name": "NerysShed", "dialogue_id": "ch4_sub_nerys_02_shed", "position": (18.0, 15.0),
+             "required_flag": "ch4_sub_nerys_open", "blocked_by_flag": "ch4_sub_nerys_dockhands_beaten"},
+            {"kind": "inspect", "name": "NerysShedOpen", "dialogue_id": "inspect_ch4_nerys_shed_open",
+             "position": (18.0, 15.0), "required_flag": "ch4_sub_nerys_dockhands_beaten"},
+            {"kind": "inspect", "name": "NerysMooringCut", "dialogue_id": "inspect_ch4_nerys_mooring_cut",
+             "position": (-19.0, 15.2), "required_flag": "ch4_sub_nerys_locked"},
+        ],
+        # Marlow muncul di penginapan setelah 4.2.2 dan hilang sendiri setelah direkrut.
+        "interior_story": {"inn": [
+            {"kind": "recruit", "name": "Marlow", "npc_id": "char_ch4_marlow", "position": (2.6, -1.5),
+             "dialogue_ids": ["ch4_join_marlow"], "required_flag": "ch4_inn_refugees_seen"},
+            {"kind": "trigger", "name": "LanternTrigger", "dialogue_id": "ch4_s2_02_rusty_lantern", "position": (0.0, -20.0)},
+        ]},
+        "extra_interiors": ["guild_hall", "customs"],
     },
     "howlfen": {
         "scene": "Howlfen", "map_id": "eastern_howlfen", "location": "eastern_howlfen",
@@ -89,7 +127,35 @@ TOWNS = {
         "decor": [("Rock", -2.0, 17.2, 0, 1.2), ("Rock", 2.0, 19.6, 60, 1.0), ("Rock", -4.4, 20.2, 120, 1.1),
                   ("Rock", 0.0, 15.6, 200, 0.9), ("Campfire", -1.0, 18.2, 0, 1.0), ("WatchTower", 23.0, -9.0, 0, 1.0),
                   ("Stump", 5.0, -9.0, 0, 1.0), ("Lamp", -9.0, 0.4, 0, 1.0), ("Lamp", 9.0, 0.4, 0, 1.0),
-                  ("Lamp", -9.0, 11.2, 0, 1.0), ("Lamp", 17.0, 11.2, 0, 1.0)],
+                  ("Lamp", -9.0, 11.2, 0, 1.0), ("Lamp", 17.0, 11.2, 0, 1.0), ("WoodcutterHut", -21.0, -9.4, 0, 1.0)],
+        # Tahap 3: lingkar batu (Fenrik) di selatan, pondok Ulva di barat laut, gerbang barat ke Kolam Bulan
+        # Tenggelam (`SunkenPool1-5.tscn`), tertutup kabut sampai `ch4_howlfen_full_moon`.
+        "west_exit": {"target": "res://scenes/world/chapter4/SunkenPool1.tscn", "spawn": "from_east",
+                      "flag": "ch4_howlfen_full_moon", "inspect": "inspect_ch4_pool_path_fog"},
+        "extra_spawns": {"from_pool": [-27.4, 0, 2.6]},
+        "story": [
+            {"kind": "trigger", "name": "SwampTrigger", "dialogue_id": "ch4_s3_01_swamp_edge", "position": (27.0, -12.0)},
+            {"kind": "trigger", "name": "SiegeTrigger", "dialogue_id": "ch4_s3_06_howlfen_siege", "position": (27.5, -12.5)},
+            {"kind": "area", "name": "RingTrigger", "dialogue_id": "ch4_s3_02_stone_ring", "position": (-0.6, 14.9),
+             "size": (6.0, 1.0)},
+            {"kind": "area", "name": "MoonTrigger", "dialogue_id": "ch4_s3_04_moonmad_night", "position": (-24.0, 2.6),
+             "size": (1.0, 3.4)},
+            {"kind": "recruit", "name": "Fenrik", "npc_id": "char_ch4_fenrik", "position": (1.2, 17.4),
+             "dialogue_ids": ["ch4_join_fenrik"], "required_flag": "ch4_howlfen_entered"},
+            # Sub-story Ulva (missable, terkunci saat `ch4_howlfen_siege_won`): tiap kolam punya daun tenggelam
+            # (benar) dan daun mengapung (salah) berdampingan.
+            {"kind": "recruit", "name": "Ulva", "npc_id": "char_ch4_ulva", "position": (-19.4, -6.2),
+             "dialogue_ids": ["ch4_sub_ulva_done", "ch4_sub_ulva_01_hut"], "required_flag": "ch4_sub_ulva_open"},
+            {"kind": "inspect", "name": "UlvaHutBarred", "dialogue_id": "inspect_ch4_ulva_hut_barred",
+             "position": (-19.4, -6.2), "required_flag": "ch4_sub_ulva_locked"},
+        ] + [entry for n, (sunk, floating) in enumerate((((-26.8, -6.9), (-25.0, -6.9)),
+                                                         ((-15.0, 16.3), (-13.0, 16.3)),
+                                                         ((12.8, 16.4), (11.0, 16.4))), start=1)
+             for entry in (
+                 {"kind": "inspect", "name": f"UlvaLeaf{n}", "dialogue_id": f"ch4_sub_ulva_leaf_{n}", "position": sunk,
+                  "required_flag": "ch4_sub_ulva_open", "blocked_by_flag": f"ch4_sub_ulva_leaf_{n}"},
+                 {"kind": "inspect", "name": f"UlvaLeafFloating{n}", "dialogue_id": "inspect_ch4_ulva_leaf_floating",
+                  "position": floating, "required_flag": "ch4_sub_ulva_open", "blocked_by_flag": f"ch4_sub_ulva_leaf_{n}"})],
     },
     "burrowdeep": {
         "scene": "Burrowdeep", "map_id": "eastern_burrowdeep", "location": "eastern_burrowdeep",
@@ -105,7 +171,31 @@ TOWNS = {
                   ("OrePile", -27.0, 17.0, 0, 1.0), ("Minecart", -20.0, 18.0, 90, 1.0), ("Furnace", 8.0, 18.5, 0, 1.0),
                   ("Crystal", 14.0, 19.0, 0, 1.0), ("Crystal", -6.0, 19.5, 40, 0.8), ("Torch", -9.0, 5.6, 0, 1.0),
                   ("Torch", 9.0, 5.6, 0, 1.0), ("Torch", -9.0, -0.4, 0, 1.0), ("Torch", 9.0, -0.4, 0, 1.0),
-                  ("Stall", -9.0, 18.6, 0, 1.0), ("Stall", 24.0, 18.0, 0, 1.0)],
+                  ("Stall", -9.0, 18.6, 0, 1.0), ("Stall", 24.0, 18.0, 0, 1.0), ("VillageHall", 5.0, -9.0, 0, 1.0)],
+        # Tahap 4: balai musyawarah (`BurrowdeepMoot.tscn`) di slot kosong deret utara, gerbang lorong empat
+        # puluh di barat ke Tambang Kelabu (`GreyMine1-7.tscn`), runtuh sejak `ch4_cannon_damaged`, dan lorong
+        # sembilan (sub-story Skrit) di mulut tambang tua sampai `ch4_mine_sealed`.
+        "west_exit": {"target": "res://scenes/world/chapter4/GreyMine1.tscn", "spawn": "from_east",
+                      "flag": "ch4_burrow_moot_done", "inspect": "inspect_ch4_mine_gate_closed", "barricade": True,
+                      "closed_by": "ch4_cannon_damaged", "closed_inspect": "inspect_ch4_mine_collapsed"},
+        "extra_spawns": {"from_mine": [-27.4, 0, 2.6], "from_moot": [5.0, 0, -5.9], "from_tunnel_nine": [23.0, 0, -6.4]},
+        "extra_interiors": ["moot"],
+        "story": [
+            {"kind": "trigger", "name": "GateTrigger", "dialogue_id": "ch4_s4_01_burrowdeep_gate", "position": (0.0, -20.0)},
+            {"kind": "trigger", "name": "ExodusTrigger", "dialogue_id": "ch4_s4_06_exodus_tunnels", "position": (3.0, -20.0)},
+            {"kind": "door", "name": "DoorMoot", "target": "res://scenes/world/chapter4/interiors/BurrowdeepMoot.tscn",
+             "position": (5.0, -6.9)},
+            {"kind": "recruit", "name": "Corvina", "npc_id": "char_ch4_corvina", "position": (-9.0, 16.9),
+             "dialogue_ids": ["ch4_s4_02_gravel_market"], "required_flag": "ch4_burrowdeep_arrived"},
+            # Sub-story Skrit (missable, terkunci saat `ch4_mine_sealed`).
+            {"kind": "recruit", "name": "Skrit", "npc_id": "char_ch4_skrit", "position": (20.6, 16.6),
+             "dialogue_ids": ["ch4_sub_skrit_done", "ch4_sub_skrit_01_market"], "required_flag": "ch4_sub_skrit_open"},
+            {"kind": "door", "name": "DoorTunnelNine", "target": "res://scenes/world/chapter4/BurrowdeepTunnelNine.tscn",
+             "spawn": "from_east", "position": (23.0, -7.4), "required_flag": "ch4_sub_skrit_open",
+             "blocked_by_flag": "ch4_mine_sealed"},
+            {"kind": "inspect", "name": "TunnelNineSealed", "dialogue_id": "inspect_ch4_tunnel_nine_sealed",
+             "position": (23.0, -7.4), "required_flag": "ch4_mine_sealed"},
+        ],
     },
     "sunscar": {
         "scene": "SunscarTerrace", "map_id": "eastern_sunscar", "location": "eastern_sunscar",
@@ -120,7 +210,26 @@ TOWNS = {
         "harbor": True,
         "ponds": [(-16.0, 18.6, 9.0, 2.6), (3.0, 18.6, 9.0, 2.6)],
         "decor": [("Windmill", 24.0, -9.0, 0, 0.8), ("Furnace", -27.5, 16.5, 0, 1.0), ("Crystal", -9.0, 5.8, 0, 0.8),
-                  ("Crystal", 9.0, 5.8, 30, 0.8), ("Sack", 16.0, 16.2, 0, 1.0), ("Sack", 16.8, 16.4, 30, 1.0)],
+                  ("Crystal", 9.0, 5.8, 30, 0.8), ("Sack", 16.0, 16.2, 0, 1.0), ("Sack", 16.8, 16.4, 30, 1.0),
+                  ("Crate", 19.5, 16.3, 0, 1.0), ("Crate", 21.0, 16.3, 15, 1.0), ("Crate", 22.5, 16.3, 0, 1.0)],
+        # Tahap 5: Amara direkrut di adegan kedatangan (cadangannya di depan kuil, `VillageHall`); sub-story Aurel
+        # (missable, terkunci saat `ch4_dawnspire_march`): Aurel di tungku kaca barat, tiga peti matahari di
+        # gudang garam timur, yang asli di tengah.
+        "story": [
+            {"kind": "trigger", "name": "SunTrigger", "dialogue_id": "ch4_s5_01_salt_terraces", "position": (0.0, -20.0)},
+            {"kind": "recruit", "name": "Amara", "npc_id": "char_ch4_amara", "position": (-4.0, -5.6),
+             "dialogue_ids": ["ch4_join_amara"], "required_flag": "ch4_sunscar_arrived"},
+            {"kind": "recruit", "name": "Aurel", "npc_id": "char_ch4_aurel", "position": (-25.4, 15.0),
+             "dialogue_ids": ["ch4_sub_aurel_done", "ch4_sub_aurel_01_furnace"], "required_flag": "ch4_sub_aurel_open"},
+            {"kind": "inspect", "name": "FurnaceCold", "dialogue_id": "inspect_ch4_aurel_furnace_cold",
+             "position": (-25.4, 15.0), "required_flag": "ch4_sub_aurel_locked"},
+            {"kind": "inspect", "name": "SunCrate1", "dialogue_id": "inspect_ch4_aurel_crate_warm", "position": (19.5, 15.1),
+             "required_flag": "ch4_sub_aurel_open", "blocked_by_flag": "ch4_sub_aurel_active"},
+            {"kind": "inspect", "name": "SunCrate2", "dialogue_id": "ch4_sub_aurel_02_crate", "position": (21.0, 15.1),
+             "required_flag": "ch4_sub_aurel_open", "blocked_by_flag": "ch4_sub_aurel_active"},
+            {"kind": "inspect", "name": "SunCrate3", "dialogue_id": "inspect_ch4_aurel_crate_warm", "position": (22.5, 15.1),
+             "required_flag": "ch4_sub_aurel_open", "blocked_by_flag": "ch4_sub_aurel_active"},
+        ],
     },
     "dawnspire": {
         "scene": "DawnspireBastion", "map_id": "eastern_dawnspire", "location": "eastern_dawnspire",
@@ -135,6 +244,22 @@ TOWNS = {
         "decor": [("FortKeep", -6.0, 18.8, 0, 1.0), ("FortTower", -24.0, 18.6, 0, 1.0), ("FortTower", 15.0, 18.6, 0, 1.0),
                   ("FortTower", 24.0, -9.0, 0, 0.9), ("Lamp", -9.0, 0.4, 0, 1.0), ("Lamp", 9.0, 0.4, 0, 1.0),
                   ("Lamp", -9.0, 5.0, 0, 1.0), ("Lamp", 9.0, 5.0, 0, 1.0), ("Well", 6.0, 16.4, 0, 1.0)],
+        # Tahap 5: Aldric di pos gerbang dalam (depan benteng selatan), balai Dewan (`DawnspireBastionCouncil.tscn`) di
+        # balai kota landmark, dan gerbang barat ke Tujuh Menara (`SevenTowers1-6.tscn`) sejak `ch4_dawnspire_march`.
+        "west_exit": {"target": "res://scenes/world/chapter4/SevenTowers1.tscn", "spawn": "from_east",
+                      "flag": "ch4_dawnspire_march", "inspect": "inspect_ch4_tower_gate_closed", "barricade": True},
+        "extra_spawns": {"from_council": [5.0, 0, -5.9], "from_towers": [-27.4, 0, 2.6]},
+        "extra_interiors": ["council"],
+        "story": [
+            {"kind": "trigger", "name": "GateTrigger", "dialogue_id": "ch4_s5_02_bastion_gate", "position": (0.0, -20.0)},
+            {"kind": "trigger", "name": "DawnTrigger", "dialogue_id": "ch4_s5_06_dawn_over_east", "position": (3.0, -20.0)},
+            {"kind": "npc", "name": "AldricGuard", "npc_id": "char_ch4_aldric", "position": (-6.0, 15.4),
+             "dialogue_ids": ["field_ch4_aldric_gate"], "blocked_by_flag": "ch4_regent_order_seen"},
+            {"kind": "recruit", "name": "Aldric", "npc_id": "char_ch4_aldric", "position": (-6.0, 15.4),
+             "dialogue_ids": ["ch4_s5_03_aldric_choice"], "required_flag": "ch4_regent_order_seen"},
+            {"kind": "door", "name": "DoorCouncil", "target": "res://scenes/world/chapter4/interiors/DawnspireBastionCouncil.tscn",
+             "position": (5.0, -6.9)},
+        ],
     },
 }
 
@@ -190,6 +315,7 @@ def spawns_for(town):
     for index, home in enumerate(data["homes"]):
         x, z = home_door(index)
         spawns[f"from_{home}_home"] = [round(x, 2), 0, round(z + 1.0, 2)]
+    spawns.update(data.get("extra_spawns", {}))
     return spawns
 
 
@@ -201,6 +327,63 @@ def interior_path(town, kind, home=""):
 def interior_map_id(town, kind, home=""):
     base = TOWNS[town]["map_id"]
     return f"{base}_{home}_home" if kind == "home" else f"{base}_{kind}"
+
+
+FACING = {"down": 0, "left": 2, "up": 4, "right": 6}
+
+
+def story_nodes(s, entries, actors, story):
+    """Node cerita (rekrutan, tokoh, benda yang diperiksa, pemicu, pintu), syaratnya lewat flag.
+
+    `kind`: `recruit` (RecruitableNPC), `npc` (NPC.tscn, `npc_id` boleh ID monster atau karakter),
+    `inspect` (Inspectable), `trigger` (StoryTrigger yang berjalan saat peta dimuat), `door` (DoorPortal3D).
+    """
+    for entry in entries:
+        x, z = entry.get("position", (0.0, -40.0))
+        flags = {key: f'"{entry[key]}"' for key in ("required_flag", "blocked_by_flag") if entry.get(key)}
+        kind = entry["kind"]
+        if kind in ("recruit", "npc"):
+            extra = dict(flags)
+            if kind == "recruit":
+                extra["script"] = s.res("Script", "res://scripts/world/RecruitableNPC.gd")
+            if entry.get("dialogue_ids"):
+                ids = ", ".join(f'"{d}"' for d in entry["dialogue_ids"])
+                extra["dialogue_ids"] = f"Array[String]([{ids}])"
+            if entry.get("facing"):
+                extra["facing"] = FACING[entry["facing"]]
+            s.node(f'[node name="{entry["name"]}" parent="{actors}" instance={s.res("PackedScene", "res://scenes/world/NPC.tscn")}]',
+                   transform=xf(x, 0, z), npc_id=f'"{entry["npc_id"]}"', **extra)
+        elif kind == "inspect":
+            s.node(f'[node name="{entry["name"]}" parent="{story}" instance={s.res("PackedScene", "res://scenes/world/Inspectable.tscn")}]',
+                   transform=xf(x, 0, z), dialogue_id=f'"{entry["dialogue_id"]}"', **flags)
+        elif kind == "door":
+            s.node(f'[node name="{entry["name"]}" parent="{story}" instance={s.res("PackedScene", "res://scenes/world/DoorPortal3D.tscn")}]',
+                   transform=xf(x, 0, z), target_scene_path=f'"{entry["target"]}"', spawn_id=f'"{entry.get("spawn", "")}"',
+                   **flags)
+        elif kind == "trigger":
+            # Area kecil jauh dari jalan: hanya `triggers_on_map_entered`; syarat dan penjaga di `trigger_condition`.
+            shape = s.sub("BoxShape3D", f"{entry['name']}Shape", size="Vector3(0.2, 2, 0.2)")
+            s.node(f'[node name="{entry["name"]}" type="Area3D" parent="{story}"]', transform=xf(x, 0, z),
+                   collision_layer=0, monitorable="false",
+                   script=s.res("Script", "res://scripts/world/StoryTrigger.gd"),
+                   dialogue_id=f'"{entry["dialogue_id"]}"', triggers_on_map_entered="true")
+            s.node(f'[node name="CollisionShape3D" type="CollisionShape3D" parent="{story}/{entry["name"]}"]',
+                   transform=xf(0, 1, 0), shape=shape)
+        elif kind == "area":
+            # Pemicu yang dilewati pemain; `size` = (lebar x, dalam z).
+            w, d = entry["size"]
+            shape = s.sub("BoxShape3D", f"{entry['name']}Shape", size=f"Vector3({w}, 2, {d})")
+            s.node(f'[node name="{entry["name"]}" type="Area3D" parent="{story}"]', transform=xf(x, 0, z),
+                   collision_layer=0, monitorable="false",
+                   script=s.res("Script", "res://scripts/world/StoryTrigger.gd"),
+                   dialogue_id=f'"{entry["dialogue_id"]}"')
+            s.node(f'[node name="CollisionShape3D" type="CollisionShape3D" parent="{story}/{entry["name"]}"]',
+                   transform=xf(0, 1, 0), shape=shape)
+        elif kind == "prop":
+            prop(s, entry["name"], P + entry["prop"] + ".tscn", x, z, entry.get("yaw", 0.0), entry.get("scale", 1.0),
+                 parent=actors if actors != "Actors" else "Props")
+        else:
+            raise ValueError(kind)
 
 
 def build_town(town):
@@ -265,7 +448,12 @@ def build_town(town):
     hedge = s.res("PackedScene", P + "Bush.tscn")
     gate_low, gate_high = MAIN_STREET_Z - 2.0, MAIN_STREET_Z + 2.0
     south = SOUTH if not data.get("harbor") else 17.6
-    sides = [("West", f"{WEST}, {south}, {WEST}, {NORTH}", piece, piece_length, 2.4),
+    if data.get("west_exit"):
+        west_sides = [("WestSouth", f"{WEST}, {south}, {WEST}, {gate_high}", piece, piece_length, 2.4),
+                      ("WestNorth", f"{WEST}, {gate_low}, {WEST}, {NORTH}", piece, piece_length, 2.4)]
+    else:
+        west_sides = [("West", f"{WEST}, {south}, {WEST}, {NORTH}", piece, piece_length, 2.4)]
+    sides = west_sides + [
              ("North", f"{WEST}, {NORTH}, {EAST}, {NORTH}", piece, piece_length, 2.4),
              ("EastNorth", f"{EAST}, {NORTH}, {EAST}, {gate_low}", piece, piece_length, 2.4),
              ("EastSouth", f"{EAST}, {gate_high}, {EAST}, {south}", piece, piece_length, 2.4)]
@@ -316,6 +504,41 @@ def build_town(town):
         for n, x in enumerate((-16.0, 0.6, 16.0)):
             prop(s, f"StreetLamp{n + 1}", P + "Lamp.tscn", x, MAIN_STREET_Z - 2.2)
 
+    # Gerbang barat ke dungeon (Howlfen): kabut (`FlagBarrier`) menutupnya sampai `flag` menyala.
+    west = data.get("west_exit")
+    if west:
+        fog = s.sub("BoxShape3D", "WestFogShape", size="Vector3(0.8, 3, 4)")
+        s.node('[node name="WestFog" type="StaticBody3D" parent="Story"]', transform=xf(WEST + 0.6, 0, MAIN_STREET_Z),
+               script=s.res("Script", "res://scripts/world/FlagBarrier.gd"), blocked_by_flag=f'"{west["flag"]}"')
+        s.node('[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/WestFog"]',
+               transform=xf(0, 1.5, 0), shape=fog)
+        if west.get("barricade"):
+            prop(s, "Bar1", P + "Barricade.tscn", 0, -1.0, 90, parent="Story/WestFog")
+            prop(s, "Bar2", P + "Barricade.tscn", 0, 1.0, 90, parent="Story/WestFog")
+        else:
+            prop(s, "FogVeil", P + "FogWallNight.tscn", 0, 0, 90, 0.5, parent="Story/WestFog")
+        if west.get("closed_by"):
+            # Runtuhan yang menutup gerbang lagi sejak `closed_by`.
+            rubble = s.sub("BoxShape3D", "WestRubbleShape", size="Vector3(0.8, 3, 4)")
+            s.node('[node name="WestRubble" type="StaticBody3D" parent="Story"]', transform=xf(WEST + 0.6, 0, MAIN_STREET_Z),
+                   script=s.res("Script", "res://scripts/world/FlagBarrier.gd"), required_flag=f'"{west["closed_by"]}"')
+            s.node('[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/WestRubble"]',
+                   transform=xf(0, 1.5, 0), shape=rubble)
+            for n, (z, scale) in enumerate(((-1.2, 1.3), (0.2, 1.5), (1.4, 1.2))):
+                prop(s, f"Rock{n + 1}", P + "Rock.tscn", 0, z, n * 70, scale, parent="Story/WestRubble")
+            s.node(f'[node name="WestRubbleInspect" parent="Story" instance={s.res("PackedScene", "res://scenes/world/Inspectable.tscn")}]',
+                   transform=xf(WEST + 1.6, 0, MAIN_STREET_Z), dialogue_id=f'"{west["closed_inspect"]}"',
+                   required_flag=f'"{west["closed_by"]}"')
+        s.node(f'[node name="WestFogInspect" parent="Story" instance={s.res("PackedScene", "res://scenes/world/Inspectable.tscn")}]',
+               transform=xf(WEST + 1.6, 0, MAIN_STREET_Z), dialogue_id=f'"{west["inspect"]}"',
+               blocked_by_flag=f'"{west["flag"]}"')
+        west_shape = s.sub("BoxShape3D", "WestExitShape", size="Vector3(1, 2, 4)")
+        s.node('[node name="WestExit" type="Area3D" parent="Story"]', transform=xf(WEST - 1.0, 0, MAIN_STREET_Z),
+               collision_layer=0, monitorable="false", script=s.res("Script", "res://scripts/world/MapExit.gd"),
+               target_scene_path=f'"{west["target"]}"', spawn_id=f'"{west["spawn"]}"', required_flag=f'"{west["flag"]}"',
+               **({"blocked_by_flag": f'"{west["closed_by"]}"'} if west.get("closed_by") else {}))
+        s.node('[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/WestExit"]',
+               transform=xf(0, 1, 0), shape=west_shape)
     # Gerbang timur ke Peta Benua Timur.
     exit_shape = s.sub("BoxShape3D", "ExitShape", size="Vector3(1, 2, 4)")
     s.node('[node name="WorldExit" type="Area3D" parent="Story"]', transform=xf(EAST + 1.6, 0, MAIN_STREET_Z),
@@ -328,6 +551,7 @@ def build_town(town):
         inspect = s.res("PackedScene", "res://scenes/world/Inspectable.tscn")
         s.node(f'[node name="Ferry" parent="Story" instance={inspect}]', transform=xf(-4.0, 0, 18.0),
                dialogue_id=f'"field_ch4_{town}_ferry"')
+    story_nodes(s, data.get("story", []), "Actors", "Story")
     if data.get("night"):
         light = s.res("Script", "res://scripts/world/LightTransition.gd")
         s.node('[node name="FullMoon" type="Node" parent="." node_paths=PackedStringArray("sun", "world_environment")]',
@@ -372,6 +596,94 @@ def build_interior(town, kind, home=""):
                                                                      -1.2 if kind == "home" else -1.1))
     spawn = f"from_{home}_home" if kind == "home" else f"from_{kind}"
     s.node('[node name="ExitDoor" parent="."]', target_scene_path=f'"{town_scene}"', spawn_id=f'"{spawn}"')
+    story_nodes(s, data.get("interior_story", {}).get(kind, []), ".", ".")
+    return path, s
+
+
+EXTRA_SUFFIX = {"guild_hall": "GuildHall", "customs": "Customs", "moot": "Moot", "council": "Council"}
+
+
+def build_extra_interior(town, kind):
+    """Interior cerita di luar deret baku: balai Serikat dan kantor bea (Brineport), balai musyawarah (Burrowdeep),
+    dan balai Dewan Enam Kota (Dawnspire)."""
+    data = TOWNS[town]
+    s = Scene()
+    name = data["scene"] + EXTRA_SUFFIX[kind]
+    path = f"res://scenes/world/chapter4/interiors/{name}.tscn"
+    interiors = "res://scenes/world/chapter4/interiors/"
+    s.node(f'[node name="{name}" instance={s.res("PackedScene", "res://scenes/world/HouseInterior.tscn")}]',
+           map_id=f'"{data["map_id"]}_{kind}"')
+    chest = f'"{data["map_id"]}_{kind}"'
+    if kind == "guild_hall":
+        # Kursi ketua (Ondine) dan mimbar (Percival) di depan dinding belakang; bangku pedagang di depan pintu.
+        prop(s, "Table", P + "TavernTable.tscn", 0.0, -2.3)
+        for n, x in enumerate((-3.2, -2.2, 2.2, 3.2)):
+            prop(s, f"Bench{n + 1}", P + "Chair.tscn", x, 0.8, 180)
+        s.node('[node name="LootChest" parent="."]', transform=xf(-3.8, 0, -2.4), chest_id=chest, loot_table_id=chest)
+        s.node('[node name="ExitDoor" parent="."]', target_scene_path=f'"res://scenes/world/chapter4/{data["scene"]}.tscn"',
+               spawn_id='"from_guild_hall"')
+        entries = [
+            {"kind": "npc", "name": "Ondine", "npc_id": "boss_ch4_ondine_vass", "position": (-1.4, -1.6),
+             "dialogue_ids": ["field_ch4_ondine_hall"], "blocked_by_flag": "ch4_guild_heard"},
+            {"kind": "npc", "name": "Percival", "npc_id": "char_ch4_percival", "position": (1.2, -1.6),
+             "dialogue_ids": ["field_ch4_percival_hall"], "blocked_by_flag": "ch4_guild_heard"},
+            {"kind": "trigger", "name": "HearingTrigger", "dialogue_id": "ch4_s2_03_guild_hearing", "position": (0.0, -20.0)},
+            {"kind": "inspect", "name": "CustomsDoorLocked", "dialogue_id": "inspect_ch4_customs_door_locked",
+             "position": (3.6, -2.6), "blocked_by_flag": "ch4_guild_heard"},
+            {"kind": "inspect", "name": "CustomsDoor", "dialogue_id": "field_ch4_customs_door",
+             "position": (3.6, -2.6), "required_flag": "ch4_guild_heard"},
+        ]
+    elif kind == "council":
+        # Meja Dewan: Regent di kursi ketua sampai `ch4_dawnspire_march`, enam kursi wakil, kas Dewan di pojok.
+        prop(s, "Table", P + "FeastTable.tscn", 0.0, -1.0)
+        for n, (x, z, yaw) in enumerate(((-2.4, -1.8, 90), (-2.4, -0.2, 90), (2.4, -1.8, 270), (2.4, -0.2, 270),
+                                         (-1.0, 0.6, 180), (1.0, 0.6, 180))):
+            prop(s, f"Seat{n + 1}", P + "Chair.tscn", x, z, yaw)
+        s.node('[node name="LootChest" parent="."]', transform=xf(3.8, 0, -2.4), chest_id=chest, loot_table_id=chest)
+        s.node('[node name="ExitDoor" parent="."]', target_scene_path=f'"res://scenes/world/chapter4/{data["scene"]}.tscn"',
+               spawn_id='"from_council"')
+        entries = [
+            {"kind": "npc", "name": "Regent", "npc_id": "boss_ch4_regent_thorne", "position": (0.0, -2.6),
+             "blocked_by_flag": "ch4_dawnspire_march"},
+            {"kind": "trigger", "name": "CouncilTrigger", "dialogue_id": "ch4_s5_04_six_cities", "position": (0.0, -20.0)},
+        ]
+    elif kind == "moot":
+        # Meja bundar musyawarah; Kepala Lorong dan Juru Hitung di belakangnya. Adegan 4.4.3 saat masuk.
+        prop(s, "Table", P + "TavernTable.tscn", 0.0, -1.0)
+        for n, (x, z, yaw) in enumerate(((-1.6, -1.0, 90), (1.6, -1.0, 270), (0.0, 0.4, 180))):
+            prop(s, f"Stool{n + 1}", P + "Chair.tscn", x, z, yaw)
+        prop(s, "Lantern", P + "Torch.tscn", -3.8, -2.6)
+        s.node('[node name="LootChest" parent="."]', transform=xf(3.8, 0, -2.4), chest_id=chest, loot_table_id=chest)
+        s.node('[node name="ExitDoor" parent="."]', target_scene_path=f'"res://scenes/world/chapter4/{data["scene"]}.tscn"',
+               spawn_id='"from_moot"')
+        entries = [
+            {"kind": "npc", "name": "Foreman", "npc_id": "npc_ch4_burrowdeep_foreman", "position": (-0.8, -2.4),
+             "dialogue_ids": ["field_ch4_burrow_foreman"]},
+            {"kind": "npc", "name": "TallyClerk", "npc_id": "npc_ch4_burrowdeep_tallyclerk", "position": (1.2, -2.4),
+             "dialogue_ids": ["field_ch4_burrow_tallyclerk"]},
+            {"kind": "trigger", "name": "MootTrigger", "dialogue_id": "ch4_s4_03_burrow_moot", "position": (0.0, -20.0)},
+        ]
+    else:
+        prop(s, "Desk", P + "DocumentDesk.tscn", 1.6, -2.5)
+        prop(s, "Archive", P + "Shelf.tscn", -0.8, -2.7)
+        prop(s, "Papers", P + "ManifestPapers.tscn", -3.8, 1.6)
+        hatch = s.sub("BoxMesh", "HatchMesh", material=s.res("Material", "res://assets/textures/mat_wood.tres"),
+                      size="Vector3(1.1, 0.04, 1.1)")
+        s.node('[node name="Hatch" type="MeshInstance3D" parent="."]', transform=xf(-3.0, 0.02, -2.2), mesh=hatch)
+        s.node('[node name="LootChest" parent="."]', chest_id=chest, loot_table_id=chest)
+        s.node('[node name="ExitDoor" parent="."]', target_scene_path=f'"{interiors}{data["scene"]}GuildHall.tscn"',
+               spawn_id='"from_customs"')
+        entries = [
+            {"kind": "inspect", "name": "ArchiveCabinet", "dialogue_id": "ch4_s2_04_false_manifest",
+             "position": (-0.8, -2.0), "blocked_by_flag": "ch4_manifest_compared"},
+            {"kind": "inspect", "name": "ArchiveEmpty", "dialogue_id": "inspect_ch4_customs_archive",
+             "position": (-0.8, -2.0), "required_flag": "ch4_manifest_compared"},
+            {"kind": "inspect", "name": "HatchLocked", "dialogue_id": "inspect_ch4_salt_vault_hatch_locked",
+             "position": (-3.0, -2.2), "blocked_by_flag": "ch4_manifest_compared"},
+            {"kind": "inspect", "name": "VaultHatch", "dialogue_id": "field_ch4_salt_vault_hatch",
+             "position": (-3.0, -2.2), "required_flag": "ch4_manifest_compared"},
+        ]
+    story_nodes(s, entries, ".", ".")
     return path, s
 
 
@@ -389,5 +701,8 @@ if __name__ == "__main__":
         print("TULIS", OUT / f"{data['scene']}.tscn")
         for kind, home in all_interiors(town):
             path, scene = build_interior(town, kind, home)
+            (ROOT / path.replace("res://", "")).write_text(scene.text(), encoding="utf-8", newline="\n")
+        for kind in data.get("extra_interiors", []):
+            path, scene = build_extra_interior(town, kind)
             (ROOT / path.replace("res://", "")).write_text(scene.text(), encoding="utf-8", newline="\n")
     print("OK")

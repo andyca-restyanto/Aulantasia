@@ -15,7 +15,7 @@ maps = maps_raw.get('maps', maps_raw)
 set_flags = {}      # flag -> [sumber]
 read_flags = {}     # flag -> [sumber]
 FLAG_SET_KEYS = {'victory_flag', 'defeated_flag', 'arrived_flag', 'moved_flag', 'locked_flag', 'flag'}
-FLAG_READ_KEYS = {'required_flag', 'blocked_by_flag', 'locked_by_flag', 'reopen_flag'}
+FLAG_READ_KEYS = {'required_flag', 'required_flags', 'blocked_by_flag', 'locked_by_flag', 'reopen_flag'}
 
 
 def add(d, flag, src):

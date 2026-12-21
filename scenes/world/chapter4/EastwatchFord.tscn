@@ -35,6 +35,7 @@
 [ext_resource type="Script" path="res://scripts/world/StoryTrigger.gd" id="storytrigger"]
 [ext_resource type="PackedScene" path="res://scenes/world/NPC.tscn" id="npc"]
 [ext_resource type="Script" path="res://scripts/world/RecruitableNPC.gd" id="recruitablenpc"]
+[ext_resource type="Script" path="res://scripts/world/MapExit.gd" id="mapexit"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/HorseBrineport.tscn" id="horsebrineport"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/HorseDawnspire.tscn" id="horsedawnspire"]
 [ext_resource type="Script" path="res://scripts/world/DialogueFacing.gd" id="dialoguefacing"]
@@ -60,7 +61,7 @@ size = Vector2(4, 70)
 
 [sub_resource type="PlaneMesh" id="Patch_MainRoad"]
 material = ExtResource("mat_patch_dirt")
-size = Vector2(35, 3.2)
+size = Vector2(37, 3.2)
 
 [sub_resource type="PlaneMesh" id="Patch_Square"]
 material = ExtResource("mat_patch_cobble")
@@ -81,6 +82,15 @@ size = Vector3(40, 3, 80)
 size = Vector3(0.8, 3, 4.4)
 
 [sub_resource type="BoxShape3D" id="OpeningShape"]
+size = Vector3(0.2, 2, 0.2)
+
+[sub_resource type="BoxShape3D" id="ChainGateShape"]
+size = Vector3(0.8, 3, 3.6)
+
+[sub_resource type="BoxShape3D" id="ChainExitShape"]
+size = Vector3(1, 2, 3.4)
+
+[sub_resource type="BoxShape3D" id="RiverTriggerShape"]
 size = Vector3(0.2, 2, 0.2)
 
 [node name="EastwatchFord" instance=ExtResource("fieldbase")]
@@ -140,10 +150,10 @@ instance_shader_parameters/half_size = Vector2(2.0, 35.0)
 instance_shader_parameters/shore_sides = Vector4(1, 1, 0, 0)
 
 [node name="MainRoad" type="MeshInstance3D" parent="Ground"]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 5.500, 0.010, 0.500)
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 6.500, 0.010, 0.500)
 cast_shadow = 0
 mesh = SubResource("Patch_MainRoad")
-instance_shader_parameters/half_size = Vector2(17.5, 1.6)
+instance_shader_parameters/half_size = Vector2(18.5, 1.6)
 
 [node name="Square" type="MeshInstance3D" parent="Ground"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 1.000, 0.014, -2.200)
@@ -177,9 +187,19 @@ tree_rows = 2
 tree_distance = 1.8
 tree_spacing = 2.4
 
-[node name="East" type="Node3D" parent="Boundary"]
+[node name="EastNorth" type="Node3D" parent="Boundary"]
 script = ExtResource("townboundary")
-points = PackedVector2Array(24, -7.6, 24, 6.6)
+points = PackedVector2Array(24, -7.6, 24, -1.2)
+piece = ExtResource("fence")
+piece_length = 2
+trees = Array[PackedScene]([ExtResource("tree")])
+tree_rows = 2
+tree_distance = 1.8
+tree_spacing = 2.4
+
+[node name="EastSouth" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(24, 2.2, 24, 6.6)
 piece = ExtResource("fence")
 piece_length = 2
 trees = Array[PackedScene]([ExtResource("tree")])
@@ -376,6 +396,51 @@ required_flag = "ch4_started"
 [node name="ConvoyInspect" parent="Story" instance=ExtResource("inspectable")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -11.500, 0.000, -5.000)
 dialogue_id = "field_ch4_ford_convoy"
+
+[node name="ChainGate" type="StaticBody3D" parent="Story"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 23.400, 0.000, 0.500)
+script = ExtResource("flagbarrier")
+blocked_by_flag = "ch4_hollow_council_done"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/ChainGate"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.500, 0.000)
+shape = SubResource("ChainGateShape")
+
+[node name="Bar1" parent="Story/ChainGate" instance=ExtResource("barricade")]
+transform = Transform3D(0.0000, 0, 1.0000, 0, 1.0000, 0, -1.0000, 0, 0.0000, 0.000, 0.000, -0.900)
+
+[node name="Bar2" parent="Story/ChainGate" instance=ExtResource("barricade")]
+transform = Transform3D(0.0000, 0, 1.0000, 0, 1.0000, 0, -1.0000, 0, 0.0000, 0.000, 0.000, 1.500)
+
+[node name="ChainGateInspect" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 22.400, 0.000, 0.500)
+dialogue_id = "inspect_ch4_chain_gate_locked"
+blocked_by_flag = "ch4_hollow_council_done"
+
+[node name="ChainPostExit" type="Area3D" parent="Story"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 24.800, 0.000, 0.500)
+collision_layer = 0
+monitorable = false
+script = ExtResource("mapexit")
+target_scene_path = "res://scenes/world/chapter4/ChainPost1.tscn"
+spawn_id = "from_west"
+required_flag = "ch4_hollow_council_done"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/ChainPostExit"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.000, 0.000)
+shape = SubResource("ChainExitShape")
+
+[node name="UnchainTrigger" type="Area3D" parent="Story"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -6.000, 0.000, -12.000)
+collision_layer = 0
+monitorable = false
+script = ExtResource("storytrigger")
+dialogue_id = "ch4_s1_06_river_unchained"
+triggers_on_map_entered = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/UnchainTrigger"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.000, 0.000)
+shape = SubResource("RiverTriggerShape")
 
 [node name="ConvoyHorse" parent="Actors" instance=ExtResource("horsebrineport")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 21.600, 0.000, 4.600)

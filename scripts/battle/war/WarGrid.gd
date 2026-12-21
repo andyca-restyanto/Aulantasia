@@ -42,6 +42,11 @@ func build(rows: Array) -> void:
 			var cell: Vector2i = Vector2i(x, y)
 			_cells[cell] = row[x]
 			_add_props(cell, row[x])
+			# Medan tanpa benda (air, arungan, dermaga) diberi warna lewat `tile_color` di `terrain`.
+			var terrain: Dictionary = get_terrain(cell)
+			if terrain.has("tile_color"):
+				add_child(_create_tile(
+					cell, DataManager.read_color(terrain, "tile_color", grid_color), TILE_HEIGHT * 0.4))
 			if is_walkable(cell):
 				add_child(_create_tile(cell, grid_color, TILE_HEIGHT * 0.6))
 

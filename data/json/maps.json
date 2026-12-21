@@ -2701,9 +2701,35 @@
         -11.6,
         0,
         0.9
+      ],
+      "from_chain_post": [
+        21.6,
+        0,
+        0.5
       ]
     },
     "objectives": [
+      {
+        "text": "Pasukan Dewan menuju arungan. Tahan mereka di Eastwatch Ford.",
+        "condition": {
+          "required_flag": "ch4_ledger_found",
+          "blocked_by_flag": "ch4_ford_cleared"
+        }
+      },
+      {
+        "text": "Buku pemeriksa disimpan di pos rantai. Naik lewat jalan tebing timur Eastwatch.",
+        "condition": {
+          "required_flag": "ch4_hollow_council_done",
+          "blocked_by_flag": "ch4_ledger_found"
+        }
+      },
+      {
+        "text": "Tenda wabah dibayar Dewan. Tanya Tetua Hollow di jalan utama desa.",
+        "condition": {
+          "required_flag": "ch4_hollow_arrived",
+          "blocked_by_flag": "ch4_hollow_council_done"
+        }
+      },
       {
         "text": "Pos tarif menahan semua orang. Lihat apa yang terjadi di arungan.",
         "condition": {
@@ -6074,10 +6100,44 @@
     },
     "objectives": [
       {
-        "text": "Dawnspire Bastion menunggu. Buka gerbang Dewan Enam Kota.",
+        "text": "Vane lari ke selatan. Sungai Selatan masih tertutup kayu hanyut.",
         "condition": {
-          "required_flag": "ch4_sunscar_arrived",
+          "required_flag": "ch4_completed"
+        }
+      },
+      {
+        "text": "Sisa pasukan Zepharion menyerang Bastion. Pertahankan Dawnspire sampai fajar.",
+        "condition": {
+          "required_flag": "ch4_regent_fallen",
           "blocked_by_flag": "ch4_completed"
+        }
+      },
+      {
+        "text": "Regent kabur ke Tujuh Menara. Cari Margravine di puncaknya, lewat gerbang barat.",
+        "condition": {
+          "required_flag": "ch4_dawnspire_march",
+          "blocked_by_flag": "ch4_regent_fallen"
+        }
+      },
+      {
+        "text": "Perjanjian asli ada di tangan. Bawa ke rapat Dewan di balai kota.",
+        "condition": {
+          "required_flag": "ch4_percival_joined",
+          "blocked_by_flag": "ch4_dawnspire_march"
+        }
+      },
+      {
+        "text": "Aldric meragukan cap Regent. Bicara dengannya di pos gerbang dalam.",
+        "condition": {
+          "required_flag": "ch4_regent_order_seen",
+          "blocked_by_flag": "ch4_percival_joined"
+        }
+      },
+      {
+        "text": "Lensa dan para tetua dibawa ke Dawnspire. Datangi gerbang Bastion.",
+        "condition": {
+          "required_flag": "ch4_amara_joined",
+          "blocked_by_flag": "ch4_regent_order_seen"
         }
       },
       {
@@ -6088,31 +6148,150 @@
         }
       },
       {
+        "text": "Tambang runtuh. Kawal pengungsi keluar lewat lorong empat puluh.",
+        "condition": {
+          "required_flag": "ch4_cannon_damaged",
+          "blocked_by_flag": "ch4_mine_sealed"
+        }
+      },
+      {
+        "text": "Dudukan meriam ada di dasar tambang. Rusak sebelum dinyalakan.",
+        "condition": {
+          "required_flag": "ch4_mine_entered",
+          "blocked_by_flag": "ch4_cannon_damaged"
+        }
+      },
+      {
+        "text": "Lorong empat puluh terbuka. Masuk ke Tambang Kelabu lewat gerbang barat.",
+        "condition": {
+          "required_flag": "ch4_burrow_moot_done",
+          "blocked_by_flag": "ch4_mine_entered"
+        }
+      },
+      {
+        "text": "Kobold yang menolak menggali ditahan. Datangi balai musyawarah di deret utara.",
+        "condition": {
+          "required_flag": "ch4_corvina_joined",
+          "blocked_by_flag": "ch4_burrow_moot_done"
+        }
+      },
+      {
+        "text": "Lorong ke Tambang Kelabu berlapis-lapis. Cari penunjuk jalan di pasar kerikil.",
+        "condition": {
+          "required_flag": "ch4_burrowdeep_arrived",
+          "blocked_by_flag": "ch4_corvina_joined"
+        }
+      },
+      {
         "text": "Pengungsi ditahan di bawah tanah. Cari kota Kobold, Burrowdeep.",
         "condition": {
           "required_flag": "ch4_howlfen_siege_won",
-          "blocked_by_flag": "ch4_mine_sealed"
+          "blocked_by_flag": "ch4_burrowdeep_arrived"
+        }
+      },
+      {
+        "text": "Pasukan Brineport dan Dawnspire mendekat. Tahan tepi rawa bersama klan.",
+        "condition": {
+          "required_flag": "ch4_moonmad_cured",
+          "blocked_by_flag": "ch4_howlfen_siege_won"
+        }
+      },
+      {
+        "text": "Alpha turun ke Kolam Bulan Tenggelam. Kejar dia lewat jalan papan barat.",
+        "condition": {
+          "required_flag": "ch4_howlfen_full_moon",
+          "blocked_by_flag": "ch4_moonmad_cured"
+        }
+      },
+      {
+        "text": "Purnama tinggal dua malam. Bersiap di jalan papan barat bersama Fenrik.",
+        "condition": {
+          "required_flag": "ch4_fenrik_joined",
+          "blocked_by_flag": "ch4_howlfen_full_moon"
+        }
+      },
+      {
+        "text": "Klan nggak percaya manusia. Temui Fenrik di lingkar batu selatan desa.",
+        "condition": {
+          "required_flag": "ch4_howlfen_entered",
+          "blocked_by_flag": "ch4_fenrik_joined"
         }
       },
       {
         "text": "Serikat Garam menuduh klan rawa. Datangi Howlfen.",
         "condition": {
           "required_flag": "ch4_brineport_sealed",
-          "blocked_by_flag": "ch4_howlfen_siege_won"
+          "blocked_by_flag": "ch4_howlfen_entered"
+        }
+      },
+      {
+        "text": "Serikat menutup pelabuhan. Tahan dermaga Brineport sampai perahu siap.",
+        "condition": {
+          "required_flag": "ch4_blood_moon_found",
+          "blocked_by_flag": "ch4_brineport_sealed"
+        }
+      },
+      {
+        "text": "Peti BD disimpan di gudang bawah Serikat. Turun lewat kantor bea.",
+        "condition": {
+          "required_flag": "ch4_manifest_compared",
+          "blocked_by_flag": "ch4_blood_moon_found"
+        }
+      },
+      {
+        "text": "Kapal Serikat katanya bawa obat demam. Periksa manifestnya di kantor bea.",
+        "condition": {
+          "required_flag": "ch4_guild_heard",
+          "blocked_by_flag": "ch4_manifest_compared"
+        }
+      },
+      {
+        "text": "Serikat Garam mengadakan sidang soal Howlfen. Datangi balai Serikat.",
+        "condition": {
+          "required_flag": "ch4_marlow_joined",
+          "blocked_by_flag": "ch4_guild_heard"
+        }
+      },
+      {
+        "text": "Marlow menyembunyikan pelarian tambang. Bicara dengannya.",
+        "condition": {
+          "required_flag": "ch4_inn_refugees_seen",
+          "blocked_by_flag": "ch4_marlow_joined"
+        }
+      },
+      {
+        "text": "Pengungsi tambang lewat pelabuhan ini. Cari tempat menginap yang aman.",
+        "condition": {
+          "required_flag": "ch4_brineport_arrived",
+          "blocked_by_flag": "ch4_inn_refugees_seen"
         }
       },
       {
         "text": "Arungan bebas. Ikuti jalan ke pelabuhan Brineport.",
         "condition": {
           "required_flag": "ch4_hollow_cleared",
-          "blocked_by_flag": "ch4_brineport_sealed"
+          "blocked_by_flag": "ch4_brineport_arrived"
         }
       },
       {
-        "text": "Tenda wabah dibayar Dewan. Cari tahu siapa yang menyuruh, di Hollow.",
+        "text": "Pasukan Dewan menuju arungan. Tahan mereka di Eastwatch Ford.",
+        "condition": {
+          "required_flag": "ch4_ledger_found",
+          "blocked_by_flag": "ch4_ford_cleared"
+        }
+      },
+      {
+        "text": "Buku pemeriksa disimpan di pos rantai. Naik lewat jalan tebing timur Eastwatch.",
+        "condition": {
+          "required_flag": "ch4_hollow_council_done",
+          "blocked_by_flag": "ch4_ledger_found"
+        }
+      },
+      {
+        "text": "Tenda wabah dibayar Dewan. Tanya Tetua Hollow di jalan utama desa.",
         "condition": {
           "required_flag": "ch4_hollow_arrived",
-          "blocked_by_flag": "ch4_hollow_cleared"
+          "blocked_by_flag": "ch4_hollow_council_done"
         }
       },
       {
@@ -6326,6 +6505,16 @@
         23.2,
         0,
         12.02
+      ],
+      "from_guild_hall": [
+        23.0,
+        0,
+        -6.56
+      ],
+      "from_salt_vault": [
+        -8.0,
+        0,
+        14.6
       ]
     },
     "objectives_of": "eastern_map"
@@ -6468,6 +6657,11 @@
         23.2,
         0,
         12.02
+      ],
+      "from_pool": [
+        -27.4,
+        0,
+        2.6
       ]
     },
     "objectives_of": "eastern_map"
@@ -6593,6 +6787,21 @@
         23.2,
         0,
         12.02
+      ],
+      "from_mine": [
+        -27.4,
+        0,
+        2.6
+      ],
+      "from_moot": [
+        5.0,
+        0,
+        -5.9
+      ],
+      "from_tunnel_nine": [
+        23.0,
+        0,
+        -6.4
       ]
     },
     "objectives_of": "eastern_map"
@@ -6884,6 +7093,16 @@
         23.2,
         0,
         12.02
+      ],
+      "from_council": [
+        5.0,
+        0,
+        -5.9
+      ],
+      "from_towers": [
+        -27.4,
+        0,
+        2.6
       ]
     },
     "objectives_of": "eastern_map"
@@ -6968,5 +7187,826 @@
       0,
       1.9
     ]
+  },
+  "eastern_chain_post_1": {
+    "display_name": "Jalan Tebing Rantai (1/4)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -16.0,
+        0,
+        0.5
+      ],
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "eastern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch4_chain_post",
+      "min_distance": 22,
+      "max_distance": 38,
+      "level_range": {
+        "min": 20,
+        "max": 21
+      }
+    }
+  },
+  "eastern_chain_post_2": {
+    "display_name": "Jalan Tebing Rantai (2/4)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -16.0,
+        0,
+        0.5
+      ],
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "eastern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch4_chain_post",
+      "min_distance": 22,
+      "max_distance": 38,
+      "level_range": {
+        "min": 20,
+        "max": 21
+      }
+    }
+  },
+  "eastern_chain_post_3": {
+    "display_name": "Jalan Tebing Rantai (3/4)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -16.0,
+        0,
+        0.5
+      ],
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "eastern_map"
+  },
+  "eastern_chain_post_4": {
+    "display_name": "Pos Rantai Sungai Timur",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -16.0,
+        0,
+        0.5
+      ],
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "eastern_map"
+  },
+  "eastern_salt_vault_1": {
+    "display_name": "Gudang Garam Bawah (1/5)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -16.0,
+        0,
+        0.5
+      ],
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "eastern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch4_salt_vault",
+      "min_distance": 22,
+      "max_distance": 38,
+      "level_range": {
+        "min": 21,
+        "max": 22
+      }
+    }
+  },
+  "eastern_salt_vault_2": {
+    "display_name": "Gudang Garam Bawah (2/5)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -16.0,
+        0,
+        0.5
+      ],
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "eastern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch4_salt_vault",
+      "min_distance": 22,
+      "max_distance": 38,
+      "level_range": {
+        "min": 21,
+        "max": 22
+      }
+    }
+  },
+  "eastern_salt_vault_3": {
+    "display_name": "Gudang Garam Bawah (3/5)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -16.0,
+        0,
+        0.5
+      ],
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "eastern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch4_salt_vault",
+      "min_distance": 22,
+      "max_distance": 38,
+      "level_range": {
+        "min": 21,
+        "max": 22
+      }
+    }
+  },
+  "eastern_salt_vault_4": {
+    "display_name": "Gudang Garam Bawah (4/5)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -16.0,
+        0,
+        0.5
+      ],
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "eastern_map"
+  },
+  "eastern_salt_vault_5": {
+    "display_name": "Gudang Garam Bawah (5/5)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -16.0,
+        0,
+        0.5
+      ],
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "eastern_map"
+  },
+  "eastern_brineport_guild_hall": {
+    "display_name": "Balai Serikat Garam",
+    "bgm": "bgm_oakhaven_port",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ],
+    "spawns": {
+      "from_customs": [
+        3.6,
+        0,
+        -1.4
+      ]
+    }
+  },
+  "eastern_brineport_customs": {
+    "display_name": "Kantor Bea Serikat",
+    "bgm": "bgm_oakhaven_port",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ],
+    "spawns": {
+      "from_guild_hall": [
+        0,
+        0,
+        1.9
+      ],
+      "from_salt_vault": [
+        -3.0,
+        0,
+        -1.0
+      ]
+    }
+  },
+  "eastern_sunken_pool_1": {
+    "display_name": "Kolam Bulan Tenggelam (1/5)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -16.0,
+        0,
+        0.5
+      ],
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "eastern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch4_east_marsh",
+      "min_distance": 22,
+      "max_distance": 38,
+      "level_range": {
+        "min": 22,
+        "max": 22
+      }
+    }
+  },
+  "eastern_sunken_pool_2": {
+    "display_name": "Kolam Bulan Tenggelam (2/5)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -16.0,
+        0,
+        0.5
+      ],
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "eastern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch4_east_marsh",
+      "min_distance": 22,
+      "max_distance": 38,
+      "level_range": {
+        "min": 22,
+        "max": 22
+      }
+    }
+  },
+  "eastern_sunken_pool_3": {
+    "display_name": "Kolam Bulan Tenggelam (3/5)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -16.0,
+        0,
+        0.5
+      ],
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "eastern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch4_east_marsh",
+      "min_distance": 22,
+      "max_distance": 38,
+      "level_range": {
+        "min": 22,
+        "max": 22
+      }
+    }
+  },
+  "eastern_sunken_pool_4": {
+    "display_name": "Kolam Bulan Tenggelam (4/5)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -16.0,
+        0,
+        0.5
+      ],
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "eastern_map"
+  },
+  "eastern_sunken_pool_5": {
+    "display_name": "Kolam Bulan Tenggelam (5/5)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -16.0,
+        0,
+        0.5
+      ],
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "eastern_map"
+  },
+  "eastern_grey_mine_1": {
+    "display_name": "Tambang Kelabu (1/7)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -16.0,
+        0,
+        0.5
+      ],
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "eastern_map"
+  },
+  "eastern_grey_mine_2": {
+    "display_name": "Tambang Kelabu (2/7)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -16.0,
+        0,
+        0.5
+      ],
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "eastern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch4_grey_mine",
+      "min_distance": 22,
+      "max_distance": 38,
+      "level_range": {
+        "min": 23,
+        "max": 23
+      }
+    }
+  },
+  "eastern_grey_mine_3": {
+    "display_name": "Tambang Kelabu (3/7)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -16.0,
+        0,
+        0.5
+      ],
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "eastern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch4_grey_mine",
+      "min_distance": 22,
+      "max_distance": 38,
+      "level_range": {
+        "min": 23,
+        "max": 23
+      }
+    }
+  },
+  "eastern_grey_mine_4": {
+    "display_name": "Tambang Kelabu (4/7)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -16.0,
+        0,
+        0.5
+      ],
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "eastern_map"
+  },
+  "eastern_grey_mine_5": {
+    "display_name": "Tambang Kelabu (5/7)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -16.0,
+        0,
+        0.5
+      ],
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "eastern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch4_grey_mine",
+      "min_distance": 22,
+      "max_distance": 38,
+      "level_range": {
+        "min": 23,
+        "max": 23
+      }
+    }
+  },
+  "eastern_grey_mine_6": {
+    "display_name": "Tambang Kelabu (6/7)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -16.0,
+        0,
+        0.5
+      ],
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "eastern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch4_grey_mine",
+      "min_distance": 22,
+      "max_distance": 38,
+      "level_range": {
+        "min": 23,
+        "max": 23
+      }
+    }
+  },
+  "eastern_grey_mine_7": {
+    "display_name": "Tambang Kelabu (7/7)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -16.0,
+        0,
+        0.5
+      ],
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "eastern_map"
+  },
+  "eastern_burrowdeep_tunnel_nine": {
+    "display_name": "Lorong Sembilan",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "eastern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch4_grey_mine",
+      "min_distance": 22,
+      "max_distance": 38,
+      "level_range": {
+        "min": 22,
+        "max": 22
+      }
+    }
+  },
+  "eastern_burrowdeep_moot": {
+    "display_name": "Balai Musyawarah Lorong",
+    "bgm": "bgm_brindle_mine",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ],
+    "spawns": {}
+  },
+  "eastern_seven_towers_1": {
+    "display_name": "Tujuh Menara (1/6)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -16.0,
+        0,
+        0.5
+      ],
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "eastern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch4_seven_towers",
+      "min_distance": 22,
+      "max_distance": 38,
+      "level_range": {
+        "min": 24,
+        "max": 24
+      }
+    }
+  },
+  "eastern_seven_towers_2": {
+    "display_name": "Tujuh Menara (2/6)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -16.0,
+        0,
+        0.5
+      ],
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "eastern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch4_seven_towers",
+      "min_distance": 22,
+      "max_distance": 38,
+      "level_range": {
+        "min": 24,
+        "max": 24
+      }
+    }
+  },
+  "eastern_seven_towers_3": {
+    "display_name": "Tujuh Menara (3/6)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -16.0,
+        0,
+        0.5
+      ],
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "eastern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch4_seven_towers",
+      "min_distance": 22,
+      "max_distance": 38,
+      "level_range": {
+        "min": 24,
+        "max": 24
+      }
+    }
+  },
+  "eastern_seven_towers_4": {
+    "display_name": "Tujuh Menara (4/6)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -16.0,
+        0,
+        0.5
+      ],
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "eastern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch4_seven_towers",
+      "min_distance": 22,
+      "max_distance": 38,
+      "level_range": {
+        "min": 24,
+        "max": 24
+      }
+    }
+  },
+  "eastern_seven_towers_5": {
+    "display_name": "Tujuh Menara (5/6)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -16.0,
+        0,
+        0.5
+      ],
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "eastern_map"
+  },
+  "eastern_seven_towers_6": {
+    "display_name": "Tujuh Menara (6/6)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -16.0,
+        0,
+        0.5
+      ],
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "eastern_map"
+  },
+  "eastern_dawnspire_council": {
+    "display_name": "Balai Dewan Enam Kota",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ],
+    "spawns": {}
   }
 }

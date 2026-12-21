@@ -28,6 +28,9 @@
 [ext_resource type="PackedScene" path="res://scenes/world/props/Lamp.tscn" id="lamp"]
 [ext_resource type="Script" path="res://scripts/world/MapExit.gd" id="mapexit"]
 [ext_resource type="PackedScene" path="res://scenes/world/Inspectable.tscn" id="inspectable"]
+[ext_resource type="Script" path="res://scripts/world/StoryTrigger.gd" id="storytrigger"]
+[ext_resource type="Script" path="res://scripts/world/RecruitableNPC.gd" id="recruitablenpc"]
+[ext_resource type="PackedScene" path="res://scenes/world/NPC.tscn" id="npc"]
 [ext_resource type="Script" path="res://scripts/world/DialogueFacing.gd" id="dialoguefacing"]
 
 [sub_resource type="BoxShape3D" id="FloorShape"]
@@ -108,6 +111,12 @@ size = Vector3(0.3, 3, 1.4)
 
 [sub_resource type="BoxShape3D" id="ExitShape"]
 size = Vector3(1, 2, 4)
+
+[sub_resource type="BoxShape3D" id="FogTriggerShape"]
+size = Vector3(0.2, 2, 0.2)
+
+[sub_resource type="BoxShape3D" id="BlockadeTriggerShape"]
+size = Vector3(0.2, 2, 0.2)
 
 [node name="Brineport" instance=ExtResource("fieldbase")]
 map_id = "eastern_brineport"
@@ -404,6 +413,15 @@ transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -9.
 [node name="Decor8" parent="Props" instance=ExtResource("stall")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 9.000, 0.000, 5.800)
 
+[node name="Decor9" parent="Props" instance=ExtResource("crate")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 17.000, 0.000, 16.100)
+
+[node name="Decor10" parent="Props" instance=ExtResource("crate")]
+transform = Transform3D(0.9397, 0, 0.3420, 0, 1.0000, 0, -0.3420, 0, 0.9397, 18.900, 0.000, 16.100)
+
+[node name="Decor11" parent="Props" instance=ExtResource("fishingnet")]
+transform = Transform3D(0.8000, 0, 0.0000, 0, 0.8000, 0, -0.0000, 0, 0.8000, 18.000, 0.000, 16.400)
+
 [node name="StreetLamp1" parent="Props" instance=ExtResource("lamp")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -16.000, 0.000, 0.400)
 
@@ -428,6 +446,58 @@ shape = SubResource("ExitShape")
 [node name="Ferry" parent="Story" instance=ExtResource("inspectable")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -4.000, 0.000, 18.000)
 dialogue_id = "field_ch4_brineport_ferry"
+
+[node name="FogTrigger" type="Area3D" parent="Story"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -27.000, 0.000, -12.000)
+collision_layer = 0
+monitorable = false
+script = ExtResource("storytrigger")
+dialogue_id = "ch4_s2_01_brineport_fog"
+triggers_on_map_entered = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/FogTrigger"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.000, 0.000)
+shape = SubResource("FogTriggerShape")
+
+[node name="BlockadeTrigger" type="Area3D" parent="Story"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -27.500, 0.000, -12.500)
+collision_layer = 0
+monitorable = false
+script = ExtResource("storytrigger")
+dialogue_id = "ch4_s2_06_harbor_blockade"
+triggers_on_map_entered = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/BlockadeTrigger"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.000, 0.000)
+shape = SubResource("BlockadeTriggerShape")
+
+[node name="DoorGuildHall" parent="Story" instance=ExtResource("doorportal3d")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 23.000, 0.000, -7.560)
+target_scene_path = "res://scenes/world/chapter4/interiors/BrineportGuildHall.tscn"
+spawn_id = ""
+
+[node name="Nerys" parent="Actors" instance=ExtResource("npc")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -19.000, 0.000, 15.200)
+npc_id = "char_ch4_nerys"
+required_flag = "ch4_sub_nerys_open"
+script = ExtResource("recruitablenpc")
+dialogue_ids = Array[String](["ch4_sub_nerys_done", "ch4_sub_nerys_01_pier"])
+
+[node name="NerysShed" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 18.000, 0.000, 15.000)
+dialogue_id = "ch4_sub_nerys_02_shed"
+required_flag = "ch4_sub_nerys_open"
+blocked_by_flag = "ch4_sub_nerys_dockhands_beaten"
+
+[node name="NerysShedOpen" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 18.000, 0.000, 15.000)
+dialogue_id = "inspect_ch4_nerys_shed_open"
+required_flag = "ch4_sub_nerys_dockhands_beaten"
+
+[node name="NerysMooringCut" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -19.000, 0.000, 15.200)
+dialogue_id = "inspect_ch4_nerys_mooring_cut"
+required_flag = "ch4_sub_nerys_locked"
 
 [node name="DialogueFacing" type="Node" parent="Story" node_paths=PackedStringArray("player")]
 script = ExtResource("dialoguefacing")

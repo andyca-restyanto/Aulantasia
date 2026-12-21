@@ -1,0 +1,60 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/HouseInterior.tscn" id="houseinterior"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/TavernTable.tscn" id="taverntable"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Chair.tscn" id="chair"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Torch.tscn" id="torch"]
+[ext_resource type="PackedScene" path="res://scenes/world/NPC.tscn" id="npc"]
+[ext_resource type="Script" path="res://scripts/world/StoryTrigger.gd" id="storytrigger"]
+
+[sub_resource type="BoxShape3D" id="MootTriggerShape"]
+size = Vector3(0.2, 2, 0.2)
+
+[node name="BurrowdeepMoot" instance=ExtResource("houseinterior")]
+map_id = "eastern_burrowdeep_moot"
+
+[node name="Table" parent="Props" instance=ExtResource("taverntable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.000, -1.000)
+
+[node name="Stool1" parent="Props" instance=ExtResource("chair")]
+transform = Transform3D(0.0000, 0, 1.0000, 0, 1.0000, 0, -1.0000, 0, 0.0000, -1.600, 0.000, -1.000)
+
+[node name="Stool2" parent="Props" instance=ExtResource("chair")]
+transform = Transform3D(-0.0000, 0, -1.0000, 0, 1.0000, 0, 1.0000, 0, -0.0000, 1.600, 0.000, -1.000)
+
+[node name="Stool3" parent="Props" instance=ExtResource("chair")]
+transform = Transform3D(-1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, -1.0000, 0.000, 0.000, 0.400)
+
+[node name="Lantern" parent="Props" instance=ExtResource("torch")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -3.800, 0.000, -2.600)
+
+[node name="LootChest" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 3.800, 0.000, -2.400)
+chest_id = "eastern_burrowdeep_moot"
+loot_table_id = "eastern_burrowdeep_moot"
+
+[node name="ExitDoor" parent="."]
+target_scene_path = "res://scenes/world/chapter4/Burrowdeep.tscn"
+spawn_id = "from_moot"
+
+[node name="Foreman" parent="." instance=ExtResource("npc")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -0.800, 0.000, -2.400)
+npc_id = "npc_ch4_burrowdeep_foreman"
+dialogue_ids = Array[String](["field_ch4_burrow_foreman"])
+
+[node name="TallyClerk" parent="." instance=ExtResource("npc")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 1.200, 0.000, -2.400)
+npc_id = "npc_ch4_burrowdeep_tallyclerk"
+dialogue_ids = Array[String](["field_ch4_burrow_tallyclerk"])
+
+[node name="MootTrigger" type="Area3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.000, -20.000)
+collision_layer = 0
+monitorable = false
+script = ExtResource("storytrigger")
+dialogue_id = "ch4_s4_03_burrow_moot"
+triggers_on_map_entered = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="./MootTrigger"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.000, 0.000)
+shape = SubResource("MootTriggerShape")

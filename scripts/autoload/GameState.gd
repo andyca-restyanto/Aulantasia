@@ -1451,6 +1451,12 @@ func is_condition_met(condition: Dictionary) -> bool:
 			if get_current_chapter() < DataManager.read_int(condition, key, 1):
 				return false
 			continue
+		# Semua flag di daftar ini menyala (mis. tiga daun Ulva, dikumpulkan dalam urutan bebas).
+		if key == "required_flags":
+			for entry: Variant in DataManager.read_array(condition, key):
+				if not get_flag(str(entry)):
+					return false
+			continue
 		var target: String = DataManager.read_string(condition, key, "")
 		match key:
 			"required_flag":

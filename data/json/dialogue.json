@@ -23907,7 +23907,7 @@
           "condition": {
             "blocked_by_flag": "ch4_river_east_open"
           },
-          "next_node": null
+          "next_node": "east_open"
         },
         {
           "node_id": "south_closed",
@@ -23920,6 +23920,26 @@
             "blocked_by_flag": "ch5_river_south_open"
           },
           "next_node": null
+        },
+        {
+          "node_id": "east_open",
+          "speaker_id": "char_ch3_toby",
+          "speaker_name": "Toby",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Sungai Timur, tanpa rantai! Pegangan, aku belok tajam di arungan.",
+          "next_node": null,
+          "condition": {
+            "required_flag": "ch4_river_east_open"
+          },
+          "actions": [
+            {
+              "type": "change_scene",
+              "scene_path": "res://scenes/world/chapter3/HqRiverCrossing.tscn",
+              "spawn_id": "river_dock_eastwatch",
+              "fade_seconds": 0.6
+            }
+          ]
         }
       ]
     },
@@ -24327,7 +24347,7 @@
           "speaker_name": "Yumi",
           "emotion": "neutral",
           "portrait_side": "left",
-          "text": "Kami mau masuk Tambang Kelabu. Kalau lensanya ada di sana, kamu tahu cara mematikannya?",
+          "text": "Lensa terbesar kalian dipakai buat meriam di Dawnspire. Kalau kami ke sana, kamu tahu cara mematikannya?",
           "next_node": "amara_join"
         },
         {
@@ -26140,6 +26160,5081 @@
             {
               "type": "set_flag",
               "flag_name": "ch4_hollow_arrived",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    "ch4_s1_04_hollow_council": {
+      "trigger_condition": {
+        "required_flag": "ch4_hollow_arrived",
+        "blocked_by_flag": "ch4_hollow_council_done"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_ch4_hollow_elder",
+          "speaker_name": "Tetua Hollow",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "Kalian mau tanya soal tenda itu? Aku tahu. Semua orang di sini tahu.",
+          "next_node": "l01"
+        },
+        {
+          "node_id": "l01",
+          "speaker_id": "char_02",
+          "speaker_name": "Yumi",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Terus kenapa diam aja?",
+          "next_node": "l02"
+        },
+        {
+          "node_id": "l02",
+          "speaker_id": "npc_ch4_hollow_elder",
+          "speaker_name": "Tetua Hollow",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "Tiap bulan ada kantong perak dari Dawnspire. Tulisannya \"untuk ketenangan Hollow\". Jadi kami tenang.",
+          "next_node": "l03"
+        },
+        {
+          "node_id": "l03",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Orang-orang dari tenda itu dibawa ke mana?",
+          "next_node": "l04"
+        },
+        {
+          "node_id": "l04",
+          "speaker_id": "npc_ch4_hollow_elder",
+          "speaker_name": "Tetua Hollow",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Ke hulu. Gerobaknya lewat jalan tebing dari Eastwatch, ke pos rantai di atas arungan. Pemeriksanya tidur di sana. Bukunya juga.",
+          "next_node": "l05"
+        },
+        {
+          "node_id": "l05",
+          "speaker_id": "char_ch3_cassian",
+          "speaker_name": "Cassian",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Buku catatan pemeriksa. Kalau ada nama dan tujuan di situ, itu bukti pertama yang nggak bisa disangkal Regent.",
+          "next_node": "l06"
+        },
+        {
+          "node_id": "l06",
+          "speaker_id": "npc_ch4_hollow_elder",
+          "speaker_name": "Tetua Hollow",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "Ambil kantong ini. Perak Regent. Aku nggak mau tidur di atasnya lagi. Penjaga jalan tebing di Eastwatch kenal kantong itu; tunjukkan, dan palangnya dibuka.",
+          "next_node": "l07",
+          "actions": [
+            {
+              "type": "give_item",
+              "item_id": "regent_silver_purse",
+              "amount": 1
+            },
+            {
+              "type": "give_item",
+              "item_id": "hollow_root_salve",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "node_id": "l07",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Kita balik ke Eastwatch. Jalan tebingnya di ujung timur kota.",
+          "next_node": null,
+          "actions": [
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_hollow_council_done",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    "inspect_ch4_chain_gate_locked": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Palang kayu menutup jalan tebing ke hulu. Papannya bertulisan \"Khusus Petugas Kesehatan Dewan\".",
+          "next_node": "l01"
+        },
+        {
+          "node_id": "l01",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "(Penjaganya nggak bakal buka buat orang asing. Cari tahu dulu soal tenda wabah di Hollow.)",
+          "next_node": null
+        }
+      ]
+    },
+    "ch4_s1_05_chain_post": {
+      "trigger_condition": {
+        "required_flag": "ch4_hollow_council_done",
+        "blocked_by_flag": "ch4_ledger_found"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Pos rantai menempel di tebing. Di bawahnya, rantai sebesar lengan melintang di atas arungan.",
+          "next_node": "wren_warn"
+        },
+        {
+          "node_id": "wren_warn",
+          "speaker_id": "char_02",
+          "speaker_name": "Yumi",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "Raiden, Wren masih nunggu tali busur ayahnya. Kalau buku itu kita ambil sekarang, tenda di Hollow pasti dibongkar.",
+          "next_node": "confirm",
+          "condition": {
+            "required_flag": "ch4_sub_wren_open",
+            "blocked_by_flag": "ch4_sub_wren_done"
+          }
+        },
+        {
+          "node_id": "confirm",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "(Pemeriksa itu ada di dalam. Masuk sekarang?)",
+          "next_node": null,
+          "choices": [
+            {
+              "label": "Masuk sekarang.",
+              "next_node": "boss_intro"
+            },
+            {
+              "label": "Nanti dulu.",
+              "next_node": null
+            }
+          ]
+        },
+        {
+          "node_id": "boss_intro",
+          "speaker_id": "boss_ch4_plague_inspector",
+          "speaker_name": "Kepala Pemeriksa",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Pemeriksaan sudah selesai. Kalian semua sakit. Penyakitnya bernama \"ikut campur\".",
+          "next_node": "hint"
+        },
+        {
+          "node_id": "hint",
+          "speaker_id": "char_ch3_cassian",
+          "speaker_name": "Cassian",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Hati-hati sama kabutnya. Tiap tiga kali dia mengayun, satu baris kita bisa tertahan.",
+          "next_node": "go"
+        },
+        {
+          "node_id": "go",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "angry",
+          "portrait_side": "left",
+          "text": "Bukunya. Sekarang.",
+          "next_node": null,
+          "actions": [
+            {
+              "type": "start_battle",
+              "encounter_id": "battle_ch4_chain_post",
+              "on_win_dialogue": "ch4_s1_05b_ledger"
+            }
+          ]
+        }
+      ]
+    },
+    "ch4_s1_05b_ledger": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "sad",
+          "portrait_side": "left",
+          "text": "Dua ratus delapan belas nama. Semuanya ditulis \"dikirim ke Tambang Kelabu, lewat Brineport\".",
+          "next_node": "l01",
+          "actions": [
+            {
+              "type": "give_item",
+              "item_id": "inspector_ledger",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "node_id": "l01",
+          "speaker_id": "char_ch3_cassian",
+          "speaker_name": "Cassian",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Dan tiap halaman dicap Dewan. Ini cukup buat bikin Dewan ribut. Belum cukup buat jatuhin Regent.",
+          "next_node": "l02"
+        },
+        {
+          "node_id": "l02",
+          "speaker_id": "char_02",
+          "speaker_name": "Yumi",
+          "emotion": "surprised",
+          "portrait_side": "right",
+          "text": "Rantainya masih melintang di sungai. Kalau pasukan Dewan tahu buku ini hilang, mereka pasti turun ke arungan.",
+          "next_node": "l03"
+        },
+        {
+          "node_id": "l03",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "angry",
+          "portrait_side": "left",
+          "text": "Jalan pintas di ujung pos ini turun langsung ke Eastwatch. Kita tahan mereka di sana.",
+          "next_node": null,
+          "actions": [
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_ledger_found",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    "field_ch4_chain_post_campfire": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Api unggun para penarik derek, terlindung dinding tebing. Istirahat sebentar?",
+          "next_node": null,
+          "choices": [
+            {
+              "label": "Istirahat.",
+              "next_node": "rested"
+            },
+            {
+              "label": "Nanti saja.",
+              "next_node": null
+            }
+          ]
+        },
+        {
+          "node_id": "rested",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Angin sungai berhenti menggigit. HP dan MP semua anggota pulih.",
+          "next_node": null,
+          "actions": [
+            {
+              "type": "heal_all_party"
+            }
+          ]
+        }
+      ]
+    },
+    "ch4_s1_06_river_unchained": {
+      "trigger_condition": {
+        "required_flag": "ch4_ledger_found",
+        "blocked_by_flag": "ch4_ford_cleared"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Genderang dari seberang arungan. Pasukan berbendera Dewan berbaris di tepi, ditemani pengawal rantai Zepharion.",
+          "next_node": "l01"
+        },
+        {
+          "node_id": "l01",
+          "speaker_id": "npc_ch4_eastwatch_ford_toll_guard",
+          "speaker_name": "Penjaga Pos Tarif",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Atas nama Regent, serahkan buku itu. Arungan ini tidak akan kau seberangi lagi.",
+          "next_node": "l02"
+        },
+        {
+          "node_id": "l02",
+          "speaker_id": "char_ch4_edda",
+          "speaker_name": "Edda",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Arungan ini punya yang nyeberang, bukan yang narik ongkos. Rakit-rakitku siap!",
+          "next_node": "l03"
+        },
+        {
+          "node_id": "l03",
+          "speaker_id": "char_ch3_cassian",
+          "speaker_name": "Cassian",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Mereka harus lewat air dangkal. Di sana mereka lambat. Jangan kejar ke seberang; tunggu mereka basah.",
+          "next_node": "l04"
+        },
+        {
+          "node_id": "l04",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "angry",
+          "portrait_side": "left",
+          "text": "Tahan di tepi ini. Jangan biarkan mereka sampai ke dermaga pengungsi!",
+          "next_node": null,
+          "actions": [
+            {
+              "type": "start_war_battle",
+              "war_battle_id": "war_ch4_eastwatch_ford",
+              "on_win_dialogue": "ch4_s1_06b_chain_falls",
+              "return_spawn_id": "river_dock_eastwatch"
+            }
+          ]
+        }
+      ]
+    },
+    "ch4_s1_06b_chain_falls": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "char_ch4_edda",
+          "speaker_name": "Edda",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Kuncinya karatan. Satu pukulan lagi... nah!",
+          "next_node": "l01"
+        },
+        {
+          "node_id": "l01",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Rantai Zepharion jatuh ke sungai. Arusnya langsung terasa lebih deras.",
+          "next_node": "l02",
+          "actions": [
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_river_east_open",
+              "value": true
+            }
+          ]
+        },
+        {
+          "node_id": "l02",
+          "speaker_id": "char_ch3_cassian",
+          "speaker_name": "Cassian",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Perahu dari markas sekarang bisa sampai sini tanpa bayar. Pengungsi juga bisa pulang lewat jalan yang sama.",
+          "next_node": "l03"
+        },
+        {
+          "node_id": "l03",
+          "speaker_id": "char_ch3_toby",
+          "speaker_name": "Toby",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Sungai Timur kebuka! Nanti tinggal bilang ke aku di dermaga markas, langsung berangkat!",
+          "next_node": "l04",
+          "condition": {
+            "recruited": "char_ch3_toby"
+          }
+        },
+        {
+          "node_id": "l04",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Buku itu bilang \"lewat Brineport\". Kita ke pelabuhan.",
+          "next_node": null,
+          "actions": [
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_ford_cleared",
+              "value": true
+            },
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_hollow_cleared",
+              "value": true
+            },
+            {
+              "type": "give_item",
+              "item_id": "mega_medicine",
+              "amount": 3
+            },
+            {
+              "type": "give_item",
+              "item_id": "escape_talisman",
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    },
+    "war_ch4_eastwatch_ford_start": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "char_ch4_edda",
+          "speaker_name": "Edda",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Dermaga pengungsi di belakang kalian. Enam giliran, sampai rakit terakhir nyeberang!",
+          "next_node": "l01"
+        },
+        {
+          "node_id": "l01",
+          "speaker_id": "char_ch3_cassian",
+          "speaker_name": "Cassian",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Air dangkal di tengah memperlambat mereka. Pemanah kita tembak yang lagi di air.",
+          "next_node": "l02"
+        },
+        {
+          "node_id": "l02",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "angry",
+          "portrait_side": "left",
+          "text": "Jangan ada yang naik ke dermaga. Maju!",
+          "next_node": null
+        }
+      ]
+    },
+    "war_ch4_eastwatch_ford_rafts": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "char_ch4_edda",
+          "speaker_name": "Edda",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Rakit kedua siap! Orang-orangku ikut jaga tepi kiri!",
+          "next_node": "l01"
+        },
+        {
+          "node_id": "l01",
+          "speaker_id": "char_02",
+          "speaker_name": "Yumi",
+          "emotion": "surprised",
+          "portrait_side": "right",
+          "text": "Mereka juga nyeberang dari sisi kiri. Tutup sebelum sampai ke tanah kering!",
+          "next_node": null
+        }
+      ]
+    },
+    "war_ch4_eastwatch_ford_last": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "char_ch3_cassian",
+          "speaker_name": "Cassian",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Itu barisan terakhir mereka. Pengawal rantai ikut turun.",
+          "next_node": "l01"
+        },
+        {
+          "node_id": "l01",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "angry",
+          "portrait_side": "left",
+          "text": "Satu giliran lagi. Tahan!",
+          "next_node": null
+        }
+      ]
+    },
+    "ch4_sub_wren_01_treehouse": {
+      "trigger_condition": {
+        "required_flag": "ch4_sub_wren_open",
+        "blocked_by_flag": "ch4_sub_wren_active"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "char_ch4_wren",
+          "speaker_name": "Wren",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Kalian yang dari arungan, kan? Aku Wren. Yang manah tali palang itu.",
+          "next_node": "l01"
+        },
+        {
+          "node_id": "l01",
+          "speaker_id": "char_ch4_wren",
+          "speaker_name": "Wren",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "Waktu ayahku dibawa, tali busurnya disita. Sekarang disimpan di tenda pemeriksa, yang di dekat gerbang timur desa ini.",
+          "next_node": "l02"
+        },
+        {
+          "node_id": "l02",
+          "speaker_id": "char_ch4_wren",
+          "speaker_name": "Wren",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Tendanya dijaga dua petugas yang muter terus. Kalau kalian bisa nyelinap ke peti di depan tenda, ambil talinya. Aku nggak pergi tanpa tali itu.",
+          "next_node": "l03"
+        },
+        {
+          "node_id": "l03",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Oke. Tunggu di sini.",
+          "next_node": null
+        }
+      ]
+    },
+    "ch4_sub_wren_02_tent": {
+      "trigger_condition": {
+        "required_flag": "ch4_sub_wren_open",
+        "blocked_by_flag": "ch4_sub_wren_active"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Peti sitaan di depan tenda. Di atas tumpukan pisau dan kalung, ada gulungan tali busur dari serat ek.",
+          "next_node": "l01",
+          "actions": [
+            {
+              "type": "give_item",
+              "item_id": "wren_bowstring",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "node_id": "l01",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "(Ini pasti punya ayah Wren. Balik ke dia sebelum petugasnya muter lagi.)",
+          "next_node": null,
+          "actions": [
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_sub_wren_active",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    "inspect_ch4_wren_tent_done": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Peti sitaan. Isinya pisau dan kalung yang bukan punya siapa-siapa lagi.",
+          "next_node": null
+        }
+      ]
+    },
+    "inspect_ch4_wren_treehouse_empty": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "sad",
+          "portrait_side": "left",
+          "text": "Tempat Wren biasa menunggu sudah kosong. Seutas tali busur putus tergantung di dahan.",
+          "next_node": null
+        }
+      ]
+    },
+    "ch4_s2_01_brineport_fog": {
+      "trigger_condition": {
+        "required_flag": "ch4_hollow_cleared",
+        "blocked_by_flag": "ch4_brineport_arrived"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_ch4_brineport_guild_guard",
+          "speaker_name": "Penjaga Serikat",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Senjata disegel di gerbang. Brineport kota dagang, bukan medan perang.",
+          "next_node": "l01"
+        },
+        {
+          "node_id": "l01",
+          "speaker_id": "char_ch2_lyra",
+          "speaker_name": "Lyra",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Poster di tiang itu... \"Awas manusia serigala dari rawa.\" Gambarnya kayak anjing kebanyakan makan.",
+          "next_node": "l02"
+        },
+        {
+          "node_id": "l02",
+          "speaker_id": "char_ch3_cassian",
+          "speaker_name": "Cassian",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Ketakutan itu barang dagangan juga. Yang jual poster biasanya yang jual tombak.",
+          "next_node": "l03"
+        },
+        {
+          "node_id": "l03",
+          "speaker_id": "char_ch4_nerys",
+          "speaker_name": "Nerys",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Hei, orang darat! Kalau mau tahu siapa yang bohong di kota ini, tanya ke perahu yang ditahan. Punyaku salah satunya. Aku di dermaga nelayan.",
+          "next_node": "l04"
+        },
+        {
+          "node_id": "l04",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Buku pemeriksa bilang pengungsi tambang lewat sini. Kita cari tempat menginap dulu, dengar-dengar.",
+          "next_node": null,
+          "actions": [
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_brineport_arrived",
+              "value": true
+            },
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_sub_nerys_open",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    "ch4_s2_02_rusty_lantern": {
+      "trigger_condition": {
+        "required_flag": "ch4_brineport_arrived",
+        "blocked_by_flag": "ch4_inn_refugees_seen"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "char_ch4_marlow",
+          "speaker_name": "Marlow",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Kamarnya penuh. Penuh sekali. Coba penginapan lain... oh. Kalian yang buka rantai di arungan?",
+          "next_node": "l01"
+        },
+        {
+          "node_id": "l01",
+          "speaker_id": "char_ch4_marlow",
+          "speaker_name": "Marlow",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Turun sini. Pelan. Lantai papan ketiga bunyi.",
+          "next_node": "l02"
+        },
+        {
+          "node_id": "l02",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Di bawah lantai, sembilan orang berdesakan di antara karung garam. Bajunya masih berdebu batu.",
+          "next_node": "l03"
+        },
+        {
+          "node_id": "l03",
+          "speaker_id": "npc_ch4_brineport_refugee",
+          "speaker_name": "Pelarian Tambang",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "Kami lari dari Tambang Kelabu. Di sana orang dihitung kayak karung. Yang sakit, dibawa ke \"ruang meriam\".",
+          "next_node": "l04"
+        },
+        {
+          "node_id": "l04",
+          "speaker_id": "char_ch2_lyra",
+          "speaker_name": "Lyra",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Soul Cannon. Mereka nggak cuma nahan pengungsi. Mereka bakar.",
+          "next_node": "l05"
+        },
+        {
+          "node_id": "l05",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "(Marlow masih di belakang meja. Bicara dengannya.)",
+          "next_node": null,
+          "actions": [
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_inn_refugees_seen",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    "ch4_s2_03_guild_hearing": {
+      "trigger_condition": {
+        "required_flag": "ch4_marlow_joined",
+        "blocked_by_flag": "ch4_guild_heard"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "boss_ch4_ondine_vass",
+          "speaker_name": "Ondine Vass",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Tiga kapal kami diserang di muara rawa. Bekas cakarnya sebesar telapak tangan. Howlfen harus membayar.",
+          "next_node": "l01"
+        },
+        {
+          "node_id": "l01",
+          "speaker_id": "char_ch4_percival",
+          "speaker_name": "Percival",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Atas nama Regent Malvern Thorne: Dawnspire mendukung Serikat. Garda Fajar akan dikirim ke rawa dalam tiga minggu.",
+          "next_node": "l02"
+        },
+        {
+          "node_id": "l02",
+          "speaker_id": "char_ch3_cassian",
+          "speaker_name": "Cassian",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "(pelan) Dia bacanya kayak orang yang nggak percaya sama tulisannya sendiri.",
+          "next_node": "l03"
+        },
+        {
+          "node_id": "l03",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Kapal-kapal itu bawa apa, Bu Vass?",
+          "next_node": "l04"
+        },
+        {
+          "node_id": "l04",
+          "speaker_id": "boss_ch4_ondine_vass",
+          "speaker_name": "Ondine Vass",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Obat demam. Untuk rawa, ironisnya. Kau tidak berhak menanyai Serikat.",
+          "next_node": "l05"
+        },
+        {
+          "node_id": "l05",
+          "speaker_id": "char_ch2_lyra",
+          "speaker_name": "Lyra",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Obat demam ke tempat yang mau diserang. Manifestnya pasti di kantor bea, di belakang balai ini.",
+          "next_node": null,
+          "actions": [
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_guild_heard",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    "field_ch4_ondine_hall": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "boss_ch4_ondine_vass",
+          "speaker_name": "Ondine Vass",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Sidang Serikat belum dibuka. Kau bukan anggota. Duduk di belakang.",
+          "next_node": null
+        }
+      ]
+    },
+    "field_ch4_percival_hall": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "char_ch4_percival",
+          "speaker_name": "Percival",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Aku cuma juru bicara. Pertanyaanmu tidak akan sampai ke Regent.",
+          "next_node": null
+        }
+      ]
+    },
+    "field_ch4_customs_door": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Pintu belakang balai menuju kantor bea Serikat. Masuk?",
+          "next_node": null,
+          "choices": [
+            {
+              "label": "Masuk.",
+              "next_node": "go"
+            },
+            {
+              "label": "Nanti saja.",
+              "next_node": null
+            }
+          ]
+        },
+        {
+          "node_id": "go",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Bau tinta dan garam.",
+          "next_node": null,
+          "actions": [
+            {
+              "type": "change_scene",
+              "scene_path": "res://scenes/world/chapter4/interiors/BrineportCustoms.tscn",
+              "spawn_id": "from_guild_hall",
+              "fade_seconds": 0.6
+            }
+          ]
+        }
+      ]
+    },
+    "inspect_ch4_customs_door_locked": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Pintu belakang dikunci. Papannya: \"Kantor Bea. Khusus Anggota Serikat.\"",
+          "next_node": null
+        }
+      ]
+    },
+    "ch4_s2_04_false_manifest": {
+      "trigger_condition": {
+        "required_flag": "ch4_guild_heard",
+        "blocked_by_flag": "ch4_manifest_compared"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "char_ch2_lyra",
+          "speaker_name": "Lyra",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Ada dua buku. Yang satu buat bea, yang satu disembunyiin di bawah laci. Klasik.",
+          "next_node": "l01"
+        },
+        {
+          "node_id": "l01",
+          "speaker_id": "char_ch2_lyra",
+          "speaker_name": "Lyra",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Buku bea: \"dua puluh peti obat demam, tujuan Howlfen\". Buku laci: \"dua puluh peti BD, tujuan muara rawa, bongkar malam\".",
+          "next_node": "l02"
+        },
+        {
+          "node_id": "l02",
+          "speaker_id": "npc_ch4_brineport_customs_clerk",
+          "speaker_name": "Juru Tulis Bea",
+          "emotion": "surprised",
+          "portrait_side": "right",
+          "text": "Aku cuma nyalin! Peti BD disimpan di gudang bawah. Pintu turunnya di pojok kantor ini. Kuncinya dipegang Ketua sendiri.",
+          "next_node": "l03"
+        },
+        {
+          "node_id": "l03",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Kuncinya nggak perlu. Kita turun ke gudang.",
+          "next_node": null,
+          "actions": [
+            {
+              "type": "give_item",
+              "item_id": "salt_guild_manifest",
+              "amount": 1
+            },
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_manifest_compared",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    "inspect_ch4_customs_archive": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Lemari arsip bea. Buku laci sudah kalian ambil.",
+          "next_node": null
+        }
+      ]
+    },
+    "field_ch4_customs_clerk": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_ch4_brineport_customs_clerk",
+          "speaker_name": "Juru Tulis Bea",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "Aku cuma juru tulis. Angka yang disuruh, angka yang kutulis.",
+          "next_node": null
+        }
+      ]
+    },
+    "field_ch4_salt_vault_hatch": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Pintu kayu di lantai, menuju gudang garam bawah. Turun?",
+          "next_node": null,
+          "choices": [
+            {
+              "label": "Turun.",
+              "next_node": "go"
+            },
+            {
+              "label": "Nanti saja.",
+              "next_node": null
+            }
+          ]
+        },
+        {
+          "node_id": "go",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Tangganya licin karena garam.",
+          "next_node": null,
+          "actions": [
+            {
+              "type": "change_scene",
+              "scene_path": "res://scenes/world/chapter4/SaltVault1.tscn",
+              "spawn_id": "from_west",
+              "fade_seconds": 0.6
+            }
+          ]
+        }
+      ]
+    },
+    "inspect_ch4_salt_vault_hatch_locked": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Pintu kayu di lantai, digembok. Ada bau garam dan air kanal dari celahnya.",
+          "next_node": null
+        }
+      ]
+    },
+    "field_ch4_salt_vault_sluice": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Tuas pintu air kanal. Kalau diputar, air pasang di ruang sebelah surut.",
+          "next_node": null,
+          "choices": [
+            {
+              "label": "Putar tuasnya.",
+              "next_node": "go"
+            },
+            {
+              "label": "Biarkan.",
+              "next_node": null
+            }
+          ]
+        },
+        {
+          "node_id": "go",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Rantai berderak. Dari ruang sebelah terdengar air mengalir pergi.",
+          "next_node": null,
+          "actions": [
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_vault_sluice_1",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    "inspect_ch4_salt_vault_flooded": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "char_ch2_lyra",
+          "speaker_name": "Lyra",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Airnya setinggi dada. Pasti ada pintu air di ruang sebelumnya.",
+          "next_node": null
+        }
+      ]
+    },
+    "field_ch4_salt_vault_pump": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Ruang pompa yang hangat. Ada tikar dan kendi air bersih. Istirahat sebentar? (Hanya sekali.)",
+          "next_node": null,
+          "choices": [
+            {
+              "label": "Istirahat.",
+              "next_node": "rested"
+            },
+            {
+              "label": "Nanti saja.",
+              "next_node": null
+            }
+          ]
+        },
+        {
+          "node_id": "rested",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Suara pompa yang pelan bikin ngantuk. HP dan MP semua anggota pulih.",
+          "next_node": null,
+          "actions": [
+            {
+              "type": "heal_all_party"
+            },
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_vault_rested",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    "inspect_ch4_salt_vault_pump_used": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Kendi airnya sudah kosong.",
+          "next_node": null
+        }
+      ]
+    },
+    "ch4_s2_05_salt_vault": {
+      "trigger_condition": {
+        "required_flag": "ch4_manifest_compared",
+        "blocked_by_flag": "ch4_blood_moon_found"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "boss_ch4_ondine_vass",
+          "speaker_name": "Ondine Vass",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Garam mengawetkan segalanya. Juga rahasia. Juga mayat.",
+          "next_node": "hint"
+        },
+        {
+          "node_id": "hint",
+          "speaker_id": "char_ch2_lyra",
+          "speaker_name": "Lyra",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Ombaknya kena kita semua tiap dua giliran. Jaga HP di atas separuh.",
+          "next_node": "go"
+        },
+        {
+          "node_id": "go",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "angry",
+          "portrait_side": "left",
+          "text": "Peti-peti di belakangmu. Buka.",
+          "next_node": null,
+          "actions": [
+            {
+              "type": "start_battle",
+              "encounter_id": "battle_ch4_salt_vault",
+              "on_win_dialogue": "ch4_s2_05b_blood_moon"
+            }
+          ]
+        }
+      ]
+    },
+    "ch4_s2_05b_blood_moon": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Peti-peti di belakang Ondine berisi botol merah gelap, tiap tutupnya dicap bulan.",
+          "next_node": "bram",
+          "actions": [
+            {
+              "type": "give_item",
+              "item_id": "blood_moon_vial",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "node_id": "bram",
+          "speaker_id": "char_ch2_bramwell",
+          "speaker_name": "Bramwell",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Aku kenal baunya. Ramuan begini bikin orang lupa diri.",
+          "next_node": "l01",
+          "condition": {
+            "recruited": "char_ch2_bramwell"
+          }
+        },
+        {
+          "node_id": "l01",
+          "speaker_id": "boss_ch4_ondine_vass",
+          "speaker_name": "Ondine Vass",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "Kau pikir aku yang menulis perintahnya? Kapal hitam itu datang dengan cap Regent. Serikat cuma mengangkut.",
+          "next_node": "l02"
+        },
+        {
+          "node_id": "l02",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "angry",
+          "portrait_side": "left",
+          "text": "Kalau ini sampai ke rawa, \"serangan manusia serigala\" bakal jadi beneran.",
+          "next_node": "l03"
+        },
+        {
+          "node_id": "l03",
+          "speaker_id": "char_ch2_lyra",
+          "speaker_name": "Lyra",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Tangga di ujung ruang ini naik langsung ke dermaga. Serikat pasti udah tahu kita di sini.",
+          "next_node": null,
+          "actions": [
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_blood_moon_found",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    "ch4_s2_06_harbor_blockade": {
+      "trigger_condition": {
+        "required_flag": "ch4_blood_moon_found",
+        "blocked_by_flag": "ch4_brineport_sealed"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_ch4_brineport_guild_guard",
+          "speaker_name": "Penjaga Serikat",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Pelabuhan ditutup atas perintah Ketua. Tidak ada yang berlayar ke rawa.",
+          "next_node": "nerys_warn"
+        },
+        {
+          "node_id": "nerys_warn",
+          "speaker_id": "char_ch2_lyra",
+          "speaker_name": "Lyra",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "Perahu Nerys masih ditahan di gudang Serikat. Kalau blokade ini pecah, Serikat bakar semua perahu sitaan.",
+          "next_node": "confirm",
+          "condition": {
+            "required_flag": "ch4_sub_nerys_open",
+            "blocked_by_flag": "ch4_sub_nerys_done"
+          }
+        },
+        {
+          "node_id": "confirm",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "(Kalau pertempuran pelabuhan dimulai, nggak ada jalan balik ke kota ini. Mulai sekarang?)",
+          "next_node": null,
+          "choices": [
+            {
+              "label": "Mulai sekarang.",
+              "next_node": "marlow"
+            },
+            {
+              "label": "Siapkan dulu.",
+              "next_node": null
+            }
+          ]
+        },
+        {
+          "node_id": "marlow",
+          "speaker_id": "char_ch4_marlow",
+          "speaker_name": "Marlow",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Sembilan tamuku ikut. Mereka nggak mau ditinggal di kota yang jual mereka.",
+          "next_node": "go"
+        },
+        {
+          "node_id": "go",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "angry",
+          "portrait_side": "left",
+          "text": "Tahan jalur dermaga. Begitu perahu siap, kita semua ke rawa.",
+          "next_node": null,
+          "actions": [
+            {
+              "type": "start_war_battle",
+              "war_battle_id": "war_ch4_brineport_harbor",
+              "on_win_dialogue": "ch4_s2_06b_to_the_marsh",
+              "return_spawn_id": "from_harbor"
+            }
+          ]
+        }
+      ]
+    },
+    "ch4_s2_06b_to_the_marsh": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "char_06",
+          "speaker_name": "Vesper",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Mistral nggak muat masuk rawa, tapi perahu kecilnya bisa. Naik!",
+          "next_node": "l01",
+          "condition": {
+            "recruited": "char_06"
+          }
+        },
+        {
+          "node_id": "l01",
+          "speaker_id": "char_ch3_cassian",
+          "speaker_name": "Cassian",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Manifest ganda, botol Bulan Darah, dan cap Regent. Serikat nggak bisa pura-pura cuma pedagang lagi.",
+          "next_node": "l02",
+          "actions": [
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_brineport_sealed",
+              "value": true
+            },
+            {
+              "type": "give_item",
+              "item_id": "brineport_sailcloth_vest",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "node_id": "l02",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Kalau Serikat bohong soal serangan itu, klan rawa pasti udah siap perang. Kita yang harus sampai duluan.",
+          "next_node": null,
+          "actions": [
+            {
+              "type": "change_scene",
+              "scene_path": "res://scenes/world/chapter4/EasternMap.tscn",
+              "spawn_id": "eastern_brineport",
+              "fade_seconds": 0.6
+            }
+          ]
+        }
+      ]
+    },
+    "war_ch4_brineport_harbor_start": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "char_ch4_marlow",
+          "speaker_name": "Marlow",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Perahunya di ujung dermaga utara. Sembilan tamuku naik pelan-pelan, jangan sampai Serikat nyampe duluan!",
+          "next_node": "l01"
+        },
+        {
+          "node_id": "l01",
+          "speaker_id": "char_ch2_lyra",
+          "speaker_name": "Lyra",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Tumpukan karung garam nutup jalan. Mereka cuma bisa lewat jalur tengah dan pinggir.",
+          "next_node": "l02"
+        },
+        {
+          "node_id": "l02",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "angry",
+          "portrait_side": "left",
+          "text": "Tahan tujuh giliran. Jangan ada yang naik ke perahu!",
+          "next_node": null
+        }
+      ]
+    },
+    "war_ch4_brineport_harbor_marlow": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "char_ch4_marlow",
+          "speaker_name": "Marlow",
+          "emotion": "surprised",
+          "portrait_side": "right",
+          "text": "Pengawal Serikat lewat sisi kiri-kanan dermaga!",
+          "next_node": "l01"
+        },
+        {
+          "node_id": "l01",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Tahan di depan perahu. Biar mereka yang datang.",
+          "next_node": null
+        }
+      ]
+    },
+    "war_ch4_brineport_harbor_fire": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "char_ch2_lyra",
+          "speaker_name": "Lyra",
+          "emotion": "surprised",
+          "portrait_side": "right",
+          "text": "Mereka bakar gudang! Jangan berdiri di dekat api!",
+          "next_node": null
+        }
+      ]
+    },
+    "war_ch4_brineport_harbor_last": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "char_ch3_cassian",
+          "speaker_name": "Cassian",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Barisan terakhir Serikat. Sesudah ini perahunya penuh.",
+          "next_node": "l01"
+        },
+        {
+          "node_id": "l01",
+          "speaker_id": "char_06",
+          "speaker_name": "Vesper",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Layar kecil Mistral udah kebuka. Satu giliran lagi!",
+          "next_node": null,
+          "condition": {
+            "recruited": "char_06"
+          }
+        }
+      ]
+    },
+    "ch4_sub_nerys_01_pier": {
+      "trigger_condition": {
+        "required_flag": "ch4_sub_nerys_open",
+        "blocked_by_flag": "ch4_sub_nerys_dockhands_beaten"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "char_ch4_nerys",
+          "speaker_name": "Nerys",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Si Camar ditahan di gudang Serikat, alasannya \"pajak belum lunas\". Pajaknya aku bayar dua kali.",
+          "next_node": "l01"
+        },
+        {
+          "node_id": "l01",
+          "speaker_id": "char_ch4_nerys",
+          "speaker_name": "Nerys",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Siang begini, gudang perahu di ujung timur dermaga cuma dijaga kuli. Kuli bayaran.",
+          "next_node": "l02"
+        },
+        {
+          "node_id": "l02",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Kita ambil perahumu. Tunggu di sini.",
+          "next_node": null
+        }
+      ]
+    },
+    "ch4_sub_nerys_02_shed": {
+      "trigger_condition": {
+        "required_flag": "ch4_sub_nerys_open",
+        "blocked_by_flag": "ch4_sub_nerys_dockhands_beaten"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Gudang perahu Serikat. Dua kuli berdiri di depan pintunya, tangan di gagang dayung.",
+          "next_node": null,
+          "choices": [
+            {
+              "label": "Ambil si Camar.",
+              "next_node": "fight"
+            },
+            {
+              "label": "Nanti saja.",
+              "next_node": null
+            }
+          ]
+        },
+        {
+          "node_id": "fight",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Perahu itu sudah dibayar dua kali. Minggir.",
+          "next_node": null,
+          "actions": [
+            {
+              "type": "start_battle",
+              "encounter_id": "battle_ch4_guild_dockhands",
+              "on_win_dialogue": "ch4_sub_nerys_03_gull"
+            }
+          ]
+        }
+      ]
+    },
+    "ch4_sub_nerys_03_gull": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Di dalam gudang, perahu kecil bercat putih. Di haluannya tertulis \"Camar\".",
+          "next_node": "l01"
+        },
+        {
+          "node_id": "l01",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "(Dayung ke tambatan Nerys, lalu kabari dia.)",
+          "next_node": null,
+          "actions": [
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_sub_nerys_active",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    "inspect_ch4_nerys_shed_open": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Gudang perahu kosong. Kulinya sudah kabur.",
+          "next_node": null
+        }
+      ]
+    },
+    "inspect_ch4_nerys_mooring_cut": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "sad",
+          "portrait_side": "left",
+          "text": "Tambatan Nerys kosong. Tali tambat si Camar dipotong.",
+          "next_node": null
+        }
+      ]
+    },
+    "ch4_s3_01_swamp_edge": {
+      "trigger_condition": {
+        "required_flag": "ch4_brineport_sealed",
+        "blocked_by_flag": "ch4_howlfen_entered"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_ch4_howlfen_villager",
+          "speaker_name": "Penjaga Klan",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Manusia. Bau garam. Pulang.",
+          "next_node": "l01"
+        },
+        {
+          "node_id": "l01",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Kami bawa botol yang mau dikirim ke rawa kalian. Lihat dulu, baru usir kami.",
+          "next_node": "l02"
+        },
+        {
+          "node_id": "l02",
+          "speaker_id": "npc_ch4_howlfen_packmother",
+          "speaker_name": "Induk Kawanan",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "Botol itu. Anak-anak kami minum yang seperti itu. Katanya obat demam. Tiga dari mereka sekarang tidur dirantai.",
+          "next_node": "l03"
+        },
+        {
+          "node_id": "l03",
+          "speaker_id": "char_ch2_bramwell",
+          "speaker_name": "Bramwell",
+          "emotion": "surprised",
+          "portrait_side": "right",
+          "text": "Jadi \"serangan\" ke kapal Serikat itu...",
+          "next_node": "l04"
+        },
+        {
+          "node_id": "l04",
+          "speaker_id": "npc_ch4_howlfen_packmother",
+          "speaker_name": "Induk Kawanan",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Mereka sendiri yang lepasin anak-anak kami di muara. Fenrik di lingkar batu, di selatan desa. Kalau kalian mau bicara, kalahkan dia dulu.",
+          "next_node": "l05"
+        },
+        {
+          "node_id": "l05",
+          "speaker_id": "npc_ch4_howlfen_packmother",
+          "speaker_name": "Induk Kawanan",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Ulva, peramu kami, tinggal di pondok jamu sebelah barat laut. Kalau ada yang ngerti botol itu, dia orangnya.",
+          "next_node": null,
+          "actions": [
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_howlfen_entered",
+              "value": true
+            },
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_sub_ulva_open",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    "ch4_s3_02_stone_ring": {
+      "trigger_condition": {
+        "required_flag": "ch4_howlfen_entered",
+        "blocked_by_flag": "ch4_fenrik_beaten"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "char_ch4_fenrik",
+          "speaker_name": "Fenrik",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Satu lawan satu. Kalau kau jatuh, kalian pergi. Kalau aku jatuh, aku dengar.",
+          "next_node": "hint"
+        },
+        {
+          "node_id": "hint",
+          "speaker_id": "char_ch2_bramwell",
+          "speaker_name": "Bramwell",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Cakarnya kencang tiap giliran ketiga. Tahan, jangan buru-buru.",
+          "next_node": "confirm"
+        },
+        {
+          "node_id": "confirm",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "(Lawan Fenrik sekarang?)",
+          "next_node": null,
+          "choices": [
+            {
+              "label": "Lawan sekarang.",
+              "next_node": "go"
+            },
+            {
+              "label": "Nanti dulu.",
+              "next_node": null
+            }
+          ]
+        },
+        {
+          "node_id": "go",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "angry",
+          "portrait_side": "left",
+          "text": "Ayo.",
+          "next_node": null,
+          "actions": [
+            {
+              "type": "start_battle",
+              "encounter_id": "battle_ch4_fenrik_duel",
+              "on_win_dialogue": "ch4_s3_03_fenrik_bottle"
+            }
+          ]
+        }
+      ]
+    },
+    "ch4_s3_03_fenrik_bottle": {
+      "trigger_condition": {
+        "required_flag": "ch4_fenrik_beaten",
+        "not_recruited": "char_ch4_fenrik"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "char_ch4_fenrik",
+          "speaker_name": "Fenrik",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Kau menang. Aku dengar.",
+          "next_node": "bottle_01"
+        },
+        {
+          "node_id": "bottle_01",
+          "speaker_id": "char_ch4_fenrik",
+          "speaker_name": "Fenrik",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "Ayahku minum botol ini paling banyak. Dia Alpha kami. Sekarang dia di kolam bulan, dan dia nggak kenal namaku lagi.",
+          "next_node": "bottle_02"
+        },
+        {
+          "node_id": "bottle_02",
+          "speaker_id": "char_ch2_bramwell",
+          "speaker_name": "Bramwell",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Ada penawarnya? Ramuan yang dibikin, biasanya ada lawannya.",
+          "next_node": "bottle_03"
+        },
+        {
+          "node_id": "bottle_03",
+          "speaker_id": "char_ch4_fenrik",
+          "speaker_name": "Fenrik",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Ulva tahu. Peramu di tepi rawa. Tapi purnama tinggal dua malam.",
+          "next_node": "join_fenrik_join"
+        },
+        {
+          "node_id": "join_fenrik_join",
+          "speaker_id": "char_ch4_fenrik",
+          "speaker_name": "Fenrik",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Aku Fenrik, anak kepala Klan Rawa Purnama. Kalau ada yang meracuni kami lewat obat, aku mau lihat mukanya. Aku ikut.",
+          "actions": [
+            {
+              "type": "recruit_character",
+              "target_id": "char_ch4_fenrik"
+            },
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_fenrik_joined",
+              "value": true
+            }
+          ],
+          "next_node": "join_raiden_welcome"
+        },
+        {
+          "node_id": "join_raiden_welcome",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "happy",
+          "portrait_side": "left",
+          "text": "Selamat datang, Fenrik. Kita cari mukanya bareng-bareng.",
+          "next_node": null
+        }
+      ]
+    },
+    "ch4_s3_04_moonmad_night": {
+      "trigger_condition": {
+        "required_flag": "ch4_fenrik_joined",
+        "blocked_by_flag": "ch4_howlfen_full_moon"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Bulan naik penuh. Dari balik kabut terdengar tiga lolongan, lalu rantai putus.",
+          "next_node": "l01"
+        },
+        {
+          "node_id": "l01",
+          "speaker_id": "char_ch4_fenrik",
+          "speaker_name": "Fenrik",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Itu anak-anak kawanan. Jangan bunuh mereka. Pukul sampai tenang.",
+          "next_node": null,
+          "actions": [
+            {
+              "type": "start_battle",
+              "encounter_id": "battle_ch4_moonmad_pack",
+              "on_win_dialogue": "ch4_s3_04b_pool_path"
+            }
+          ]
+        }
+      ]
+    },
+    "ch4_s3_04b_pool_path": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "char_ch4_fenrik",
+          "speaker_name": "Fenrik",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "Mereka tidur. Ayahku nggak ada di antara mereka. Dia turun ke kolam yang tenggelam, lewat jalan papan barat.",
+          "next_node": "ulva",
+          "actions": [
+            {
+              "type": "give_item",
+              "item_id": "mana_dew",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "node_id": "ulva",
+          "speaker_id": "char_ch4_ulva",
+          "speaker_name": "Ulva",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Penawarku cukup untuk satu Alpha. Siramkan waktu dia lemah.",
+          "next_node": "l01",
+          "condition": {
+            "recruited": "char_ch4_ulva"
+          }
+        },
+        {
+          "node_id": "l01",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Kita kejar sebelum bulan turun.",
+          "next_node": null,
+          "actions": [
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_howlfen_full_moon",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    "inspect_ch4_pool_path_fog": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Jalan papan ke barat hilang di kabut rawa. Tanpa orang klan, kamu bakal tersesat.",
+          "next_node": null
+        }
+      ]
+    },
+    "field_ch4_sunken_pool_lever": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Pintu air tua dari kayu bakau. Kalau dibuka, air kolam di jalan setapak ini turun.",
+          "next_node": null,
+          "choices": [
+            {
+              "label": "Buka pintu air.",
+              "next_node": "go"
+            },
+            {
+              "label": "Biarkan.",
+              "next_node": null
+            }
+          ]
+        },
+        {
+          "node_id": "go",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Air menggelegak, lalu turun pelan. Akar bakau muncul jadi pijakan.",
+          "next_node": null,
+          "actions": [
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_pool_drained",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    "inspect_ch4_sunken_pool_flooded": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "char_ch4_fenrik",
+          "speaker_name": "Fenrik",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Airnya terlalu dalam. Ada pintu air tua di sisi utara jalan ini.",
+          "next_node": null
+        }
+      ]
+    },
+    "field_ch4_sunken_pool_campfire": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Api unggun klan di lingkar batu tenggelam. Istirahat sebentar?",
+          "next_node": null,
+          "choices": [
+            {
+              "label": "Istirahat.",
+              "next_node": "rested"
+            },
+            {
+              "label": "Nanti saja.",
+              "next_node": null
+            }
+          ]
+        },
+        {
+          "node_id": "rested",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Bau asap kayu rawa. HP dan MP semua anggota pulih.",
+          "next_node": null,
+          "actions": [
+            {
+              "type": "heal_all_party"
+            }
+          ]
+        }
+      ]
+    },
+    "ch4_s3_05_sunken_pool": {
+      "trigger_condition": {
+        "required_flag": "ch4_howlfen_full_moon",
+        "blocked_by_flag": "ch4_moonmad_cured"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "char_ch4_fenrik",
+          "speaker_name": "Fenrik",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "Ayah. Ini aku.",
+          "next_node": "l01"
+        },
+        {
+          "node_id": "l01",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Alpha mengangkat kepala, lalu melolong. Tidak ada yang dikenalinya.",
+          "next_node": "hint"
+        },
+        {
+          "node_id": "hint",
+          "speaker_id": "char_ch2_bramwell",
+          "speaker_name": "Bramwell",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Terkamannya nyedot darah. Lolongannya kena semua. Gantian, jangan diborong satu orang.",
+          "next_node": "go"
+        },
+        {
+          "node_id": "go",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "angry",
+          "portrait_side": "left",
+          "text": "Tahan dia. Jangan sampai ada yang mati malam ini.",
+          "next_node": null,
+          "actions": [
+            {
+              "type": "start_battle",
+              "encounter_id": "battle_ch4_sunken_pool",
+              "on_win_dialogue": "ch4_s3_05b_cured"
+            }
+          ]
+        }
+      ]
+    },
+    "ch4_s3_05b_cured": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Alpha roboh di tepi kolam. Bulan di air mulai pecah oleh riak.",
+          "next_node": "raw"
+        },
+        {
+          "node_id": "ulva",
+          "speaker_id": "char_ch4_ulva",
+          "speaker_name": "Ulva",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Sekarang. Siram di lidahnya.",
+          "next_node": "ulva_name",
+          "condition": {
+            "recruited": "char_ch4_ulva"
+          }
+        },
+        {
+          "node_id": "ulva_name",
+          "speaker_id": "char_ch4_fenrik",
+          "speaker_name": "Fenrik",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Dia bilang namaku. Dia bilang namaku!",
+          "next_node": "end",
+          "condition": {
+            "recruited": "char_ch4_ulva"
+          }
+        },
+        {
+          "node_id": "raw",
+          "speaker_id": "char_ch4_fenrik",
+          "speaker_name": "Fenrik",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "Daun bulan mentah... semoga cukup. Dia bernapas. Itu cukup buat malam ini.",
+          "next_node": "ulva",
+          "condition": {
+            "not_recruited": "char_ch4_ulva"
+          }
+        },
+        {
+          "node_id": "end",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Jalan setapak di ujung kolam naik ke tepi barat Howlfen. Kita balik ke desa.",
+          "next_node": null,
+          "actions": [
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_moonmad_cured",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    "ch4_s3_06_howlfen_siege": {
+      "trigger_condition": {
+        "required_flag": "ch4_moonmad_cured",
+        "blocked_by_flag": "ch4_howlfen_siege_won"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_ch4_howlfen_packmother",
+          "speaker_name": "Induk Kawanan",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Kalian sudah lihat siapa yang jual botol itu. Sekarang lihat siapa yang datang bawa tombak.",
+          "next_node": "ulva_warn"
+        },
+        {
+          "node_id": "ulva_warn",
+          "speaker_id": "char_ch4_fenrik",
+          "speaker_name": "Fenrik",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "Ulva masih nyari daun di tiga kolam. Setelah perang ini, klan pindah ke utara. Pondoknya ikut tutup.",
+          "next_node": "confirm",
+          "condition": {
+            "required_flag": "ch4_sub_ulva_open",
+            "blocked_by_flag": "ch4_sub_ulva_done"
+          }
+        },
+        {
+          "node_id": "confirm",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "(Kalau pengepungan dimulai, klan pindah sesudahnya. Mulai sekarang?)",
+          "next_node": null,
+          "choices": [
+            {
+              "label": "Mulai sekarang.",
+              "next_node": "go"
+            },
+            {
+              "label": "Siapkan dulu.",
+              "next_node": null
+            }
+          ]
+        },
+        {
+          "node_id": "go",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "angry",
+          "portrait_side": "left",
+          "text": "Kami di sini. Rawa ini nggak jatuh malam ini.",
+          "next_node": null,
+          "actions": [
+            {
+              "type": "start_war_battle",
+              "war_battle_id": "war_ch4_howlfen_siege",
+              "on_win_dialogue": "ch4_s3_06b_pack_oath",
+              "return_spawn_id": "from_pool"
+            }
+          ]
+        }
+      ]
+    },
+    "ch4_s3_06b_pack_oath": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_ch4_howlfen_packmother",
+          "speaker_name": "Induk Kawanan",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Klan pindah ke utara sampai Regent jatuh. Tapi taring kami ikut kalian.",
+          "next_node": "l01",
+          "actions": [
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_howlfen_siege_won",
+              "value": true
+            },
+            {
+              "type": "give_item",
+              "item_id": "steel_greaves",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "node_id": "l01",
+          "speaker_id": "char_ch4_fenrik",
+          "speaker_name": "Fenrik",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Pengungsi yang dikirim dari Brineport nggak berhenti di rawa. Mereka turun ke bawah tanah. Ke kota Kobold.",
+          "next_node": "l02"
+        },
+        {
+          "node_id": "l02",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Burrowdeep. Kita ke sana.",
+          "next_node": null
+        }
+      ]
+    },
+    "war_ch4_howlfen_siege_start": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_ch4_howlfen_packmother",
+          "speaker_name": "Induk Kawanan",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Rumah panjang di belakang kalian. Anak-anak dan yang terluka ada di sana.",
+          "next_node": "l01"
+        },
+        {
+          "node_id": "l01",
+          "speaker_id": "char_ch2_bramwell",
+          "speaker_name": "Bramwell",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Rawa bikin semua orang lambat, termasuk mereka. Tunggu mereka basah, baru pukul.",
+          "next_node": "l02"
+        },
+        {
+          "node_id": "l02",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "angry",
+          "portrait_side": "left",
+          "text": "Tahan delapan giliran!",
+          "next_node": null
+        }
+      ]
+    },
+    "war_ch4_howlfen_siege_flank": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "char_ch4_fenrik",
+          "speaker_name": "Fenrik",
+          "emotion": "surprised",
+          "portrait_side": "right",
+          "text": "Garda Fajar dari sisi rawa! Mereka lewat lumpur!",
+          "next_node": "l01"
+        },
+        {
+          "node_id": "l01",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Tutup pinggir. Jangan biarkan mereka sampai rumah panjang.",
+          "next_node": null
+        }
+      ]
+    },
+    "war_ch4_howlfen_siege_last": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_ch4_howlfen_packmother",
+          "speaker_name": "Induk Kawanan",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Itu barisan terakhir mereka. Lolongkan, biar mereka dengar rawa ini masih hidup!",
+          "next_node": "l01"
+        },
+        {
+          "node_id": "l01",
+          "speaker_id": "char_ch4_fenrik",
+          "speaker_name": "Fenrik",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Taring klan, maju!",
+          "next_node": null
+        }
+      ]
+    },
+    "ch4_sub_ulva_01_hut": {
+      "trigger_condition": {
+        "required_flag": "ch4_sub_ulva_open",
+        "blocked_by_flag": "ch4_sub_ulva_active"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "char_ch4_ulva",
+          "speaker_name": "Ulva",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Daun bulan. Tiga kolam. Ambil yang tenggelam. Yang mengapung sudah mati.",
+          "next_node": "l01"
+        },
+        {
+          "node_id": "l01",
+          "speaker_id": "char_ch4_ulva",
+          "speaker_name": "Ulva",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Kolam di barat laut, dan dua kolam di selatan dekat lingkar batu. Tiap kolam punya dua daun. Pilih yang benar.",
+          "next_node": "l02"
+        },
+        {
+          "node_id": "l02",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Tiga daun tenggelam. Oke.",
+          "next_node": null
+        }
+      ]
+    },
+    "ch4_sub_ulva_leaf_1": {
+      "trigger_condition": {
+        "required_flag": "ch4_sub_ulva_open",
+        "blocked_by_flag": "ch4_sub_ulva_leaf_1"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Di dasar kolam barat laut, sehelai daun perak tenggelam dan masih segar. Kamu memetiknya.",
+          "next_node": "done",
+          "actions": [
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_sub_ulva_leaf_1",
+              "value": true
+            }
+          ]
+        },
+        {
+          "node_id": "done",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "(Tiga daun tenggelam sudah lengkap. Bawa ke Ulva di pondok jamu.)",
+          "next_node": "remind",
+          "condition": {
+            "required_flags": [
+              "ch4_sub_ulva_leaf_1",
+              "ch4_sub_ulva_leaf_2",
+              "ch4_sub_ulva_leaf_3"
+            ]
+          },
+          "actions": [
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_sub_ulva_active",
+              "value": true
+            }
+          ]
+        },
+        {
+          "node_id": "remind",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "(Masih ada kolam lain yang belum diperiksa.)",
+          "next_node": null,
+          "condition": {
+            "blocked_by_flag": "ch4_sub_ulva_active"
+          }
+        }
+      ]
+    },
+    "ch4_sub_ulva_leaf_2": {
+      "trigger_condition": {
+        "required_flag": "ch4_sub_ulva_open",
+        "blocked_by_flag": "ch4_sub_ulva_leaf_2"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Di dasar kolam barat lingkar batu, sehelai daun perak tenggelam dan masih segar. Kamu memetiknya.",
+          "next_node": "done",
+          "actions": [
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_sub_ulva_leaf_2",
+              "value": true
+            }
+          ]
+        },
+        {
+          "node_id": "done",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "(Tiga daun tenggelam sudah lengkap. Bawa ke Ulva di pondok jamu.)",
+          "next_node": "remind",
+          "condition": {
+            "required_flags": [
+              "ch4_sub_ulva_leaf_1",
+              "ch4_sub_ulva_leaf_2",
+              "ch4_sub_ulva_leaf_3"
+            ]
+          },
+          "actions": [
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_sub_ulva_active",
+              "value": true
+            }
+          ]
+        },
+        {
+          "node_id": "remind",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "(Masih ada kolam lain yang belum diperiksa.)",
+          "next_node": null,
+          "condition": {
+            "blocked_by_flag": "ch4_sub_ulva_active"
+          }
+        }
+      ]
+    },
+    "ch4_sub_ulva_leaf_3": {
+      "trigger_condition": {
+        "required_flag": "ch4_sub_ulva_open",
+        "blocked_by_flag": "ch4_sub_ulva_leaf_3"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Di dasar kolam timur lingkar batu, sehelai daun perak tenggelam dan masih segar. Kamu memetiknya.",
+          "next_node": "done",
+          "actions": [
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_sub_ulva_leaf_3",
+              "value": true
+            }
+          ]
+        },
+        {
+          "node_id": "done",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "(Tiga daun tenggelam sudah lengkap. Bawa ke Ulva di pondok jamu.)",
+          "next_node": "remind",
+          "condition": {
+            "required_flags": [
+              "ch4_sub_ulva_leaf_1",
+              "ch4_sub_ulva_leaf_2",
+              "ch4_sub_ulva_leaf_3"
+            ]
+          },
+          "actions": [
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_sub_ulva_active",
+              "value": true
+            }
+          ]
+        },
+        {
+          "node_id": "remind",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "(Masih ada kolam lain yang belum diperiksa.)",
+          "next_node": null,
+          "condition": {
+            "blocked_by_flag": "ch4_sub_ulva_active"
+          }
+        }
+      ]
+    },
+    "inspect_ch4_ulva_leaf_floating": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Daun perak mengapung di permukaan. Pinggirnya sudah cokelat. Ulva bilang jangan yang ini.",
+          "next_node": null
+        }
+      ]
+    },
+    "inspect_ch4_ulva_hut_barred": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "sad",
+          "portrait_side": "left",
+          "text": "Pintu pondok jamu dipalang dari luar. Klan sudah pindah.",
+          "next_node": null
+        }
+      ]
+    },
+    "ch4_s4_01_burrowdeep_gate": {
+      "trigger_condition": {
+        "required_flag": "ch4_howlfen_siege_won",
+        "blocked_by_flag": "ch4_burrowdeep_arrived"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_ch4_burrowdeep_goggler",
+          "speaker_name": "Penjaga Kacamata",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Orang tinggi. Satu, dua, tiga. Kepala kalian kena lentera. Tunduk. Bayar dua keping.",
+          "next_node": "l01"
+        },
+        {
+          "node_id": "l01",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Kami cari orang-orang dari Brineport. Katanya dibawa ke tambang.",
+          "next_node": "l02"
+        },
+        {
+          "node_id": "l02",
+          "speaker_id": "npc_ch4_burrowdeep_goggler",
+          "speaker_name": "Penjaga Kacamata",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Tambang Kelabu. Lorong empat puluh. Jangan sebut keras-keras. Mandor dengar.",
+          "next_node": "l03"
+        },
+        {
+          "node_id": "l03",
+          "speaker_id": "npc_ch4_burrowdeep_goggler",
+          "speaker_name": "Penjaga Kacamata",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Mata orang tinggi gampang silau. Pakai ini.",
+          "next_node": "l04",
+          "actions": [
+            {
+              "type": "give_item",
+              "item_id": "kobold_dark_goggles",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "node_id": "l04",
+          "speaker_id": "char_ch4_skrit",
+          "speaker_name": "Skrit",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Psst. Orang tinggi. Kalian bawa senjata? Bagus. Nanti aku perlu. Cari aku di pasar kerikil.",
+          "next_node": "l05"
+        },
+        {
+          "node_id": "l05",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Kita butuh orang yang hafal lorongnya. Cari di pasar dulu.",
+          "next_node": null,
+          "actions": [
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_burrowdeep_arrived",
+              "value": true
+            },
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_sub_skrit_open",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    "ch4_s4_02_gravel_market": {
+      "trigger_condition": {
+        "required_flag": "ch4_burrowdeep_arrived",
+        "not_recruited": "char_ch4_corvina"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "char_ch4_corvina",
+          "speaker_name": "Corvina",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Orang tinggi! Jarang ada yang turun sejauh ini tanpa nyangkut di lorong tiga. Mau beli apa?",
+          "next_node": "l01"
+        },
+        {
+          "node_id": "l01",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Kami butuh peta lorong ke Tambang Kelabu.",
+          "next_node": "l02"
+        },
+        {
+          "node_id": "l02",
+          "speaker_id": "char_ch4_corvina",
+          "speaker_name": "Corvina",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Peta lorong? Ada. Di kepala. Empat ratus dua belas belokan. Harganya mahal.",
+          "next_node": "l03"
+        },
+        {
+          "node_id": "l03",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "sad",
+          "portrait_side": "left",
+          "text": "Kami nggak punya banyak Potch.",
+          "next_node": "l04"
+        },
+        {
+          "node_id": "l04",
+          "speaker_id": "char_ch4_corvina",
+          "speaker_name": "Corvina",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Nggak minta Potch. Minta toko. Kalian punya kastil? Kastil butuh baja. Aku jual baja. Aku ikut, kalian dapat peta.",
+          "next_node": "lyra"
+        },
+        {
+          "node_id": "lyra",
+          "speaker_id": "char_ch2_lyra",
+          "speaker_name": "Lyra",
+          "emotion": "surprised",
+          "portrait_side": "right",
+          "text": "Corvina? Habis Corvin di Misstown, Corvus di Valenport, sekarang Corvina?",
+          "next_node": "lyra_02",
+          "condition": {
+            "recruited": "char_ch2_lyra"
+          }
+        },
+        {
+          "node_id": "lyra_02",
+          "speaker_id": "char_ch4_corvina",
+          "speaker_name": "Corvina",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Aku nggak kenal mereka. Namaku dari nenekku, dan nenekku lebih galak dari dua-duanya.",
+          "next_node": "cassian",
+          "condition": {
+            "recruited": "char_ch2_lyra"
+          }
+        },
+        {
+          "node_id": "cassian",
+          "speaker_id": "char_ch3_cassian",
+          "speaker_name": "Cassian",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Markas kami punya toko perlengkapan di halaman. Penjualnya pasti senang dapat teman.",
+          "next_node": "join",
+          "condition": {
+            "recruited": "char_ch3_cassian"
+          }
+        },
+        {
+          "node_id": "join",
+          "speaker_id": "char_ch4_corvina",
+          "speaker_name": "Corvina",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Sepakat! Petanya di kepalaku. Jangan jalan duluan, ya. Lorong lima suka runtuh kalau ada yang batuk.",
+          "next_node": "next",
+          "actions": [
+            {
+              "type": "recruit_character",
+              "target_id": "char_ch4_corvina"
+            },
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_corvina_joined",
+              "value": true
+            }
+          ]
+        },
+        {
+          "node_id": "next",
+          "speaker_id": "char_ch4_corvina",
+          "speaker_name": "Corvina",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "Tapi lorong empat puluh dijaga. Kepala Lorong harus setuju dulu. Dia di balai musyawarah, di deret utara.",
+          "next_node": null
+        }
+      ]
+    },
+    "ch4_s4_03_burrow_moot": {
+      "trigger_condition": {
+        "required_flag": "ch4_corvina_joined",
+        "blocked_by_flag": "ch4_burrow_moot_done"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_ch4_burrowdeep_tallyclerk",
+          "speaker_name": "Juru Hitung",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Tiga puluh Kobold menolak gali. Tiga puluh ditahan. Hitungan Regent rapi.",
+          "next_node": "l01"
+        },
+        {
+          "node_id": "l01",
+          "speaker_id": "npc_ch4_burrowdeep_foreman",
+          "speaker_name": "Kepala Lorong",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Mereka bilang yang kami gali itu \"dudukan pompa\". Pompa nggak butuh baja setebal lengan.",
+          "next_node": "l02"
+        },
+        {
+          "node_id": "l02",
+          "speaker_id": "char_ch4_corvina",
+          "speaker_name": "Corvina",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "Itu dudukan meriam. Aku yang jual bautnya. Sekarang aku menyesal.",
+          "next_node": "l03"
+        },
+        {
+          "node_id": "l03",
+          "speaker_id": "npc_ch4_burrowdeep_foreman",
+          "speaker_name": "Kepala Lorong",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Lorong empat puluh kami buka. Gerbangnya di ujung barat kota. Tapi kalau kalian masuk, kalian keluar bawa semua orang. Semua.",
+          "next_node": "l04"
+        },
+        {
+          "node_id": "l04",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Semua. Pakai nama.",
+          "next_node": "l05"
+        },
+        {
+          "node_id": "l05",
+          "speaker_id": "npc_ch4_burrowdeep_foreman",
+          "speaker_name": "Kepala Lorong",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Bawa perisai ini. Baja lorong. Batu jatuh juga mental.",
+          "next_node": null,
+          "actions": [
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_burrow_moot_done",
+              "value": true
+            },
+            {
+              "type": "give_item",
+              "item_id": "tunnel_steel_shield",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    "field_ch4_burrow_foreman": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_ch4_burrowdeep_foreman",
+          "speaker_name": "Kepala Lorong",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Orang tinggi nggak boleh ke lorong empat puluh. Kecuali ada yang menjamin kalian.",
+          "next_node": "moot",
+          "condition": {
+            "blocked_by_flag": "ch4_burrow_moot_done"
+          }
+        },
+        {
+          "node_id": "moot",
+          "speaker_id": "npc_ch4_burrowdeep_foreman",
+          "speaker_name": "Kepala Lorong",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Gerbang lorong empat puluh di ujung barat kota. Bawa mereka keluar. Semua.",
+          "next_node": "sealed",
+          "condition": {
+            "required_flag": "ch4_burrow_moot_done",
+            "blocked_by_flag": "ch4_mine_sealed"
+          }
+        },
+        {
+          "node_id": "sealed",
+          "speaker_id": "npc_ch4_burrowdeep_foreman",
+          "speaker_name": "Kepala Lorong",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Lorong empat puluh sudah tidur. Nggak ada lagi yang digali buat Regent.",
+          "next_node": null,
+          "condition": {
+            "required_flag": "ch4_mine_sealed"
+          }
+        }
+      ]
+    },
+    "field_ch4_burrow_tallyclerk": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_ch4_burrowdeep_tallyclerk",
+          "speaker_name": "Juru Hitung",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Tiap orang yang masuk ke tambang, aku hitung. Tiap yang keluar juga. Angkanya belum pernah sama.",
+          "next_node": null
+        }
+      ]
+    },
+    "inspect_ch4_mine_gate_closed": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Gerbang lorong empat puluh dipalang balok besi. Di baliknya bau oli dan batu basah.",
+          "next_node": null
+        }
+      ]
+    },
+    "inspect_ch4_mine_collapsed": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Lorong empat puluh sudah runtuh. Debunya masih turun pelan dari langit-langit.",
+          "next_node": null
+        }
+      ]
+    },
+    "ch4_s4_04_grey_mine": {
+      "trigger_condition": {
+        "required_flag": "ch4_burrow_moot_done",
+        "blocked_by_flag": "ch4_mine_entered"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Buku daftar di meja mandor setebal batu bata. Dua ribu nama, tiap baris diberi angka berat.",
+          "next_node": "l01"
+        },
+        {
+          "node_id": "l01",
+          "speaker_id": "char_ch2_bramwell",
+          "speaker_name": "Bramwell",
+          "emotion": "surprised",
+          "portrait_side": "right",
+          "text": "Ren? Kamu ngapain di sini?",
+          "next_node": "l02"
+        },
+        {
+          "node_id": "l02",
+          "speaker_id": "npc_ch3_ren",
+          "speaker_name": "Ren",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "Aku ikut perahu konvoi. Maaf. Aku harus lihat sendiri.",
+          "next_node": "l03"
+        },
+        {
+          "node_id": "l03",
+          "speaker_id": "npc_ch3_ren",
+          "speaker_name": "Ren",
+          "emotion": "surprised",
+          "portrait_side": "right",
+          "text": "(membalik halaman) Teodor. Ilse. Marga. Itu... itu ibuku. Dia di sini. Dia masih di sini!",
+          "next_node": "l04"
+        },
+        {
+          "node_id": "l04",
+          "speaker_id": "char_ch2_bramwell",
+          "speaker_name": "Bramwell",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Angka di sebelah nama itu bukan umur. Itu jatah. Buat meriam.",
+          "next_node": "l05"
+        },
+        {
+          "node_id": "l05",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "angry",
+          "portrait_side": "left",
+          "text": "Nggak ada yang jadi jatah. Kita keluarin satu-satu. Ren, tunggu di sini, bawa bukunya.",
+          "next_node": "l06"
+        },
+        {
+          "node_id": "l06",
+          "speaker_id": "char_ch4_corvina",
+          "speaker_name": "Corvina",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Dudukan meriamnya di dasar tambang, tujuh lapis ke bawah. Ikuti rel ke barat.",
+          "next_node": null,
+          "actions": [
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_mine_entered",
+              "value": true
+            },
+            {
+              "type": "give_item",
+              "item_id": "grey_mine_register",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    "field_ch4_mine_ren": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_ch3_ren",
+          "speaker_name": "Ren",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "Aku tunggu di sini. Kalau Ibu keluar, dia pasti lewat meja ini.",
+          "next_node": null
+        }
+      ]
+    },
+    "field_ch4_grey_mine_sign": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Papan lorong penuh coretan kapur. Panah ke utara ditulis \"buntu\", panah ke barat ditulis \"dudukan\".",
+          "next_node": "corvina"
+        },
+        {
+          "node_id": "corvina",
+          "speaker_id": "char_ch4_corvina",
+          "speaker_name": "Corvina",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Barat. Ikuti relnya. Yang utara itu tambang lama, langit-langitnya tinggal doa.",
+          "next_node": null,
+          "condition": {
+            "recruited": "char_ch4_corvina"
+          }
+        }
+      ]
+    },
+    "field_ch4_grey_mine_campfire": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Mata air hangat di bawah tambang, ditemani bara tungku tua. Istirahat sebentar?",
+          "next_node": null,
+          "choices": [
+            {
+              "label": "Istirahat.",
+              "next_node": "rested"
+            },
+            {
+              "label": "Nanti saja.",
+              "next_node": null
+            }
+          ]
+        },
+        {
+          "node_id": "rested",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Air hangatnya bikin pegal hilang. HP dan MP semua anggota pulih.",
+          "next_node": null,
+          "actions": [
+            {
+              "type": "heal_all_party"
+            }
+          ]
+        }
+      ]
+    },
+    "field_ch4_grey_mine_cart": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Tuas rem lori yang macet di tengah rel. Kalau dilepas, lori meluncur ke ujung jalur.",
+          "next_node": null,
+          "choices": [
+            {
+              "label": "Lepas remnya.",
+              "next_node": "go"
+            },
+            {
+              "label": "Biarkan.",
+              "next_node": null
+            }
+          ]
+        },
+        {
+          "node_id": "go",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Rem berderit, lalu lori meluncur jauh ke barat. Relnya kosong.",
+          "next_node": null,
+          "actions": [
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_mine_cart_moved",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    "inspect_ch4_grey_mine_cart_blocked": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "char_ch4_corvina",
+          "speaker_name": "Corvina",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Lori penuh bijih. Terlalu berat buat didorong. Remnya pasti ada di tepi rel.",
+          "next_node": null
+        }
+      ]
+    },
+    "ch4_s4_05_cannon_seat": {
+      "trigger_condition": {
+        "required_flag": "ch4_mine_entered",
+        "blocked_by_flag": "ch4_cannon_damaged"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Dudukan baja selebar lapangan. Di tengahnya laras setengah jadi, dan di depannya mesin penggali bangun dengan raungan.",
+          "next_node": "l01"
+        },
+        {
+          "node_id": "l01",
+          "speaker_id": "char_ch4_corvina",
+          "speaker_name": "Corvina",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Mesin penggali. Tabung intinya isi Rune. Pukul tabungnya, bukan kakinya.",
+          "next_node": "l02"
+        },
+        {
+          "node_id": "l02",
+          "speaker_id": "char_ch2_bramwell",
+          "speaker_name": "Bramwell",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Tiap giliran kedua dan keempat dia nyalain Rune-nya. Siapin penyembuh.",
+          "next_node": "go"
+        },
+        {
+          "node_id": "go",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "angry",
+          "portrait_side": "left",
+          "text": "Hancurkan dudukannya!",
+          "next_node": null,
+          "actions": [
+            {
+              "type": "start_battle",
+              "encounter_id": "battle_ch4_cannon_seat",
+              "on_win_dialogue": "ch4_s4_05b_vane"
+            }
+          ]
+        }
+      ]
+    },
+    "ch4_s4_05b_vane": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_general_vane",
+          "speaker_name": "Vane",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Kau datang terlambat, Raiden. Meriamnya tidak perlu sempurna. Cukup menyala sekali.",
+          "next_node": "l01",
+          "actions": [
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_cannon_damaged",
+              "value": true
+            },
+            {
+              "type": "give_item",
+              "item_id": "burrow_steel_plate",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "node_id": "l01",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Laras setengah jadi meraung. Cahayanya menembus atap tambang ke langit, lalu padam. Batu mulai runtuh.",
+          "next_node": "l02"
+        },
+        {
+          "node_id": "l02",
+          "speaker_id": "npc_general_vane",
+          "speaker_name": "Vane",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Sampaikan salamku ke Dewan Enam Kota. Mereka akan sibuk.",
+          "next_node": "l03"
+        },
+        {
+          "node_id": "l03",
+          "speaker_id": "char_ch2_bramwell",
+          "speaker_name": "Bramwell",
+          "emotion": "surprised",
+          "portrait_side": "right",
+          "text": "Dia kabur lewat lorong selatan! Raiden, atapnya!",
+          "next_node": "l04"
+        },
+        {
+          "node_id": "l04",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "angry",
+          "portrait_side": "left",
+          "text": "Biarin dia. Pengungsi dulu. Naik, semuanya naik!",
+          "next_node": null,
+          "actions": [
+            {
+              "type": "change_scene",
+              "scene_path": "res://scenes/world/chapter4/Burrowdeep.tscn",
+              "spawn_id": "from_mine",
+              "fade_seconds": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    "ch4_s4_06_exodus_tunnels": {
+      "trigger_condition": {
+        "required_flag": "ch4_cannon_damaged",
+        "blocked_by_flag": "ch4_mine_sealed"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_ch4_burrowdeep_foreman",
+          "speaker_name": "Kepala Lorong",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Pengungsi naik lewat lorong empat puluh, dan pasukan Regent ngejar dari bawah. Kalau mereka sampai mulut lorong, habis semua.",
+          "next_node": "skrit"
+        },
+        {
+          "node_id": "skrit",
+          "speaker_id": "char_ch4_corvina",
+          "speaker_name": "Corvina",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "Lentera ibunya Skrit masih di lorong sembilan. Habis ini Kobold nutup semua lorong ke bawah. Selamanya.",
+          "next_node": "confirm",
+          "condition": {
+            "required_flag": "ch4_sub_skrit_open",
+            "blocked_by_flag": "ch4_sub_skrit_done"
+          }
+        },
+        {
+          "node_id": "confirm",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "(Setelah pengungsi keluar, semua lorong ke bawah ditutup. Mulai sekarang?)",
+          "next_node": null,
+          "choices": [
+            {
+              "label": "Mulai sekarang.",
+              "next_node": "go"
+            },
+            {
+              "label": "Siapkan dulu.",
+              "next_node": null
+            }
+          ]
+        },
+        {
+          "node_id": "go",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "angry",
+          "portrait_side": "left",
+          "text": "Tahan lorongnya sampai orang terakhir lewat!",
+          "next_node": null,
+          "actions": [
+            {
+              "type": "start_war_battle",
+              "war_battle_id": "war_ch4_grey_mine_exodus",
+              "on_win_dialogue": "ch4_s4_06b_sealed",
+              "return_spawn_id": "from_mine"
+            }
+          ]
+        }
+      ]
+    },
+    "ch4_s4_06b_sealed": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_ch4_burrowdeep_foreman",
+          "speaker_name": "Kepala Lorong",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Semua keluar? Hitung. ...Seribu sembilan ratus delapan puluh tujuh. Sisanya sudah nggak bisa kami hitung.",
+          "next_node": "l01",
+          "actions": [
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_mine_sealed",
+              "value": true
+            },
+            {
+              "type": "give_item",
+              "item_id": "bastion_elixir",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "node_id": "l01",
+          "speaker_id": "npc_ch3_ren",
+          "speaker_name": "Ren",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Ibuku ada. Raiden, ibuku ada di barisan!",
+          "next_node": "l02"
+        },
+        {
+          "node_id": "l02",
+          "speaker_id": "npc_ch4_burrowdeep_foreman",
+          "speaker_name": "Kepala Lorong",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Tutup lorongnya!",
+          "next_node": "l03"
+        },
+        {
+          "node_id": "l03",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Kobold-kobold menarik penyangga. Lorong empat puluh runtuh ke dalam dirinya sendiri.",
+          "next_node": "l04"
+        },
+        {
+          "node_id": "l04",
+          "speaker_id": "char_ch4_corvina",
+          "speaker_name": "Corvina",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Pengungsi kita kirim ke markas lewat perahu konvoi. Meriamnya belum mati, cuma pincang.",
+          "next_node": "l05"
+        },
+        {
+          "node_id": "l05",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Cahaya tadi kelihatan dari Sunscar. Kita ke sana, lewat jalan rawa atau kapal dari Brineport.",
+          "next_node": null
+        }
+      ]
+    },
+    "war_ch4_grey_mine_exodus_start": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_ch4_burrowdeep_foreman",
+          "speaker_name": "Kepala Lorong",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Mulut lorong di belakang kalian. Pengungsi lewat satu-satu. Jangan biarkan tombak sampai sana!",
+          "next_node": "l01"
+        },
+        {
+          "node_id": "l01",
+          "speaker_id": "char_ch4_corvina",
+          "speaker_name": "Corvina",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Lorongnya sempit. Tutup tengahnya, mereka harus antre buat lewat.",
+          "next_node": "l02"
+        },
+        {
+          "node_id": "l02",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "angry",
+          "portrait_side": "left",
+          "text": "Tahan sembilan giliran!",
+          "next_node": null
+        }
+      ]
+    },
+    "war_ch4_grey_mine_exodus_collapse": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Penyangga di sisi kiri patah. Batu runtuh, dan dari celahnya pasukan Regent menyusup.",
+          "next_node": "l01"
+        },
+        {
+          "node_id": "l01",
+          "speaker_id": "char_ch2_bramwell",
+          "speaker_name": "Bramwell",
+          "emotion": "surprised",
+          "portrait_side": "right",
+          "text": "Dari samping! Tutup pinggirnya!",
+          "next_node": null
+        }
+      ]
+    },
+    "war_ch4_grey_mine_exodus_last": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_ch4_burrowdeep_foreman",
+          "speaker_name": "Kepala Lorong",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Barisan terakhir naik! Tahan sebentar lagi!",
+          "next_node": "l01"
+        },
+        {
+          "node_id": "l01",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "angry",
+          "portrait_side": "left",
+          "text": "Satu orang pun nggak boleh ketinggalan!",
+          "next_node": null
+        }
+      ]
+    },
+    "ch4_sub_skrit_01_market": {
+      "trigger_condition": {
+        "required_flag": "ch4_sub_skrit_open",
+        "blocked_by_flag": "ch4_sub_skrit_tunnel_cleared"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "char_ch4_skrit",
+          "speaker_name": "Skrit",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "Lorong sembilan. Lentera Ibu jatuh di sana. Tiga belas belokan. Ada yang gigit di belokan sebelas.",
+          "next_node": "l01"
+        },
+        {
+          "node_id": "l01",
+          "speaker_id": "char_ch4_skrit",
+          "speaker_name": "Skrit",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Pintunya di mulut tambang tua, deret utara paling timur. Kalian yang gigit balik, ya?",
+          "next_node": "l02"
+        },
+        {
+          "node_id": "l02",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Lorong sembilan. Oke.",
+          "next_node": null
+        }
+      ]
+    },
+    "ch4_sub_skrit_tunnel_end": {
+      "trigger_condition": {
+        "required_flag": "ch4_sub_skrit_open",
+        "blocked_by_flag": "ch4_sub_skrit_tunnel_cleared"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Belokan sebelas. Cahaya lentera kuning berkedip di dasar lorong. Di sekitarnya, sesuatu bergerak di dinding.",
+          "next_node": "go"
+        },
+        {
+          "node_id": "go",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "angry",
+          "portrait_side": "left",
+          "text": "Itu yang gigit. Siap!",
+          "next_node": null,
+          "actions": [
+            {
+              "type": "start_battle",
+              "encounter_id": "battle_ch4_tunnel_crawlers",
+              "on_win_dialogue": "ch4_sub_skrit_02_lantern"
+            }
+          ]
+        }
+      ]
+    },
+    "ch4_sub_skrit_02_lantern": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Lentera tembaga kecil, kacanya retak tapi apinya masih hidup. Di gagangnya terukir nama: Skrit.",
+          "next_node": "l01",
+          "actions": [
+            {
+              "type": "give_item",
+              "item_id": "skrit_mother_lantern",
+              "amount": 1
+            },
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_sub_skrit_active",
+              "value": true
+            }
+          ]
+        },
+        {
+          "node_id": "l01",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Bawa ke Skrit di pasar kerikil.",
+          "next_node": null
+        }
+      ]
+    },
+    "inspect_ch4_tunnel_nine_sealed": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Mulut lorong sembilan sudah ditimbun batu.",
+          "next_node": "locked"
+        },
+        {
+          "node_id": "locked",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "sad",
+          "portrait_side": "left",
+          "text": "Di balik reruntuhan, lentera itu pasti sudah padam.",
+          "next_node": null,
+          "condition": {
+            "required_flag": "ch4_sub_skrit_locked"
+          }
+        }
+      ]
+    },
+    "ch4_s5_01_salt_terraces": {
+      "trigger_condition": {
+        "required_flag": "ch4_mine_sealed",
+        "blocked_by_flag": "ch4_sunscar_arrived"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_ch4_sunscar_lensgrinder",
+          "speaker_name": "Pengasah Lensa",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Lensa paling besar dikirim ke Dawnspire bulan lalu. \"Buat menara pengawas,\" katanya. Lensa segede pintu buat ngawasin apa?",
+          "next_node": "l01"
+        },
+        {
+          "node_id": "l01",
+          "speaker_id": "char_02",
+          "speaker_name": "Yumi",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Buat nyalain meriam. Vane nembak ke langit di tambang. Dia lagi ngetes fokusnya.",
+          "next_node": "l02"
+        },
+        {
+          "node_id": "l02",
+          "speaker_id": "char_ch4_amara",
+          "speaker_name": "Amara",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "Para tetua kuil ditahan di Dawnspire sejak lensa itu dikirim. Aku disuruh diam supaya mereka selamat. Aku capek diam.",
+          "next_node": "l03"
+        },
+        {
+          "node_id": "l03",
+          "speaker_id": "char_ch4_amara",
+          "speaker_name": "Amara",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Lensa-lensa itu kami buat buat memanaskan kolam garam. Kalau satu retak, semuanya ikut padam. Aku tahu caranya.",
+          "next_node": "l04"
+        },
+        {
+          "node_id": "l04",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Ikut kami ke Dawnspire. Kita jemput tetuamu.",
+          "next_node": "l05"
+        },
+        {
+          "node_id": "l05",
+          "speaker_id": "char_ch4_amara",
+          "speaker_name": "Amara",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Aku Amara, penjaga kuil kolam garam. Bawa botol kaca ini. Air kuil, buat luka bakar.",
+          "next_node": "aurel",
+          "actions": [
+            {
+              "type": "recruit_character",
+              "target_id": "char_ch4_amara"
+            },
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_amara_joined",
+              "value": true
+            },
+            {
+              "type": "give_item",
+              "item_id": "sunscar_glass_vial",
+              "amount": 3
+            },
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_sunscar_arrived",
+              "value": true
+            },
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_sub_aurel_open",
+              "value": true
+            }
+          ]
+        },
+        {
+          "node_id": "aurel",
+          "speaker_id": "char_ch4_amara",
+          "speaker_name": "Amara",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Oh, satu lagi. Kak Aurel di tungku kaca, ujung barat teras. Dia lagi panik soal cetakan lensanya.",
+          "next_node": null
+        }
+      ]
+    },
+    "ch4_s5_02_bastion_gate": {
+      "trigger_condition": {
+        "required_flag": "ch4_amara_joined",
+        "blocked_by_flag": "ch4_regent_order_seen"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_ch4_dawnspire_bastion_guard",
+          "speaker_name": "Penjaga Bastion",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Berhenti. Orang asing tunggu di sini. Kapten Aldric sedang turun.",
+          "next_node": "l01"
+        },
+        {
+          "node_id": "l01",
+          "speaker_id": "char_ch4_aldric",
+          "speaker_name": "Aldric",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Atas perintah Margravine, orang asing tidak masuk ke gerbang dalam. Ini capnya.",
+          "next_node": "l02"
+        },
+        {
+          "node_id": "l02",
+          "speaker_id": "char_ch4_amara",
+          "speaker_name": "Amara",
+          "emotion": "surprised",
+          "portrait_side": "right",
+          "text": "Cap Margravine? Margravine nggak pernah pakai tinta merah. Tinta kuil itu emas.",
+          "next_node": "l03"
+        },
+        {
+          "node_id": "l03",
+          "speaker_id": "char_ch4_aldric",
+          "speaker_name": "Aldric",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "...Cap ini datang dari kamar Regent. Aku tidak pernah melihat Margravine sendiri sejak musim hujan.",
+          "next_node": "l04"
+        },
+        {
+          "node_id": "l04",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Terus siapa yang kamu jaga?",
+          "next_node": "l05"
+        },
+        {
+          "node_id": "l05",
+          "speaker_id": "char_ch4_aldric",
+          "speaker_name": "Aldric",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Temui aku di pos gerbang dalam, di depan benteng selatan. Jangan di sini.",
+          "next_node": null,
+          "actions": [
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_regent_order_seen",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    "field_ch4_aldric_gate": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "char_ch4_aldric",
+          "speaker_name": "Aldric",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Gerbang dalam ditutup atas perintah Margravine. Orang asing tidak boleh lewat.",
+          "next_node": null
+        }
+      ]
+    },
+    "ch4_s5_03_aldric_choice": {
+      "trigger_condition": {
+        "required_flag": "ch4_regent_order_seen",
+        "not_recruited": "char_ch4_aldric"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "char_ch4_aldric",
+          "speaker_name": "Aldric",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Cap Regent. Margravine sakit, jangan ada yang menjenguk. Aku sendiri yang menjaga pintunya.",
+          "next_node": "l01"
+        },
+        {
+          "node_id": "l01",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Kamu pernah lihat dia sakit?",
+          "next_node": "l02"
+        },
+        {
+          "node_id": "l02",
+          "speaker_id": "char_ch4_aldric",
+          "speaker_name": "Aldric",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "Tidak pernah. Aku cuma lihat nampan makanan yang masuk, dan surat yang keluar tanpa tinta emas.",
+          "next_node": "cassian"
+        },
+        {
+          "node_id": "cassian",
+          "speaker_id": "char_ch3_cassian",
+          "speaker_name": "Cassian",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Kapten, kami tidak minta kamu mengkhianati Dawnspire. Kami minta kamu menjaga orang yang kamu sumpahi.",
+          "next_node": "l03",
+          "condition": {
+            "recruited": "char_ch3_cassian"
+          }
+        },
+        {
+          "node_id": "l03",
+          "speaker_id": "char_ch4_aldric",
+          "speaker_name": "Aldric",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Sumpahku pada Margravine, bukan pada cap. Kalau capnya palsu, sumpahku belum dilanggar. Aku ikut.",
+          "next_node": "garrick",
+          "actions": [
+            {
+              "type": "recruit_character",
+              "target_id": "char_ch4_aldric"
+            },
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_aldric_joined",
+              "value": true
+            }
+          ]
+        },
+        {
+          "node_id": "garrick",
+          "speaker_id": "char_ch2_garrick",
+          "speaker_name": "Garrick",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Kapten penjaga gerbang, ya. Aku dulu juga. Nanti kita tukar cerita soal pintu yang nggak mau dibuka.",
+          "next_node": "p01",
+          "condition": {
+            "recruited": "char_ch2_garrick"
+          }
+        },
+        {
+          "node_id": "p01",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Seorang pria berjubah juru bicara menyelinap dari pintu samping benteng.",
+          "next_node": "p02"
+        },
+        {
+          "node_id": "p02",
+          "speaker_id": "char_ch4_percival",
+          "speaker_name": "Percival",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "Aku yang membacakan maklumat Regent di Brineport. Aku tahu suaraku dipakai untuk bohong.",
+          "next_node": "p03"
+        },
+        {
+          "node_id": "p03",
+          "speaker_id": "char_ch4_percival",
+          "speaker_name": "Percival",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Ini perjanjian asli Dewan Enam Kota. Regent menyimpannya di kamarku karena mengira aku penakut.",
+          "next_node": "lyra"
+        },
+        {
+          "node_id": "lyra",
+          "speaker_id": "char_ch2_lyra",
+          "speaker_name": "Lyra",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Tinta, tanggal, cap. Ini cukup buat membuka sidang.",
+          "next_node": "p04",
+          "condition": {
+            "recruited": "char_ch2_lyra"
+          }
+        },
+        {
+          "node_id": "p04",
+          "speaker_id": "char_ch4_percival",
+          "speaker_name": "Percival",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Aku memang penakut. Tapi aku nggak mau jadi penakut yang ikut bohong lagi. Aku Percival Hale. Bacakan ini bareng aku di depan Dewan.",
+          "next_node": "p05",
+          "actions": [
+            {
+              "type": "recruit_character",
+              "target_id": "char_ch4_percival"
+            },
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_percival_joined",
+              "value": true
+            },
+            {
+              "type": "give_item",
+              "item_id": "six_cities_charter",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "node_id": "p05",
+          "speaker_id": "char_ch4_percival",
+          "speaker_name": "Percival",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Dewan rapat di balai kota, deret utara. Regent pasti di sana.",
+          "next_node": null
+        }
+      ]
+    },
+    "ch4_s5_04_six_cities": {
+      "trigger_condition": {
+        "required_flag": "ch4_percival_joined",
+        "blocked_by_flag": "ch4_dawnspire_march"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "boss_ch4_regent_thorne",
+          "speaker_name": "Regent Thorne",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Dewan tidak menerima orang asing dari Utara. Keluar.",
+          "next_node": "aurel"
+        },
+        {
+          "node_id": "aurel",
+          "speaker_id": "char_ch4_amara",
+          "speaker_name": "Amara",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "Raiden, tunggu. Kak Aurel masih nyari cetakan lensanya. Begitu rapat ini mulai, Regent pasti nutup semua jalan ke Sunscar.",
+          "next_node": "confirm",
+          "condition": {
+            "required_flag": "ch4_sub_aurel_open",
+            "blocked_by_flag": "ch4_sub_aurel_done"
+          }
+        },
+        {
+          "node_id": "confirm",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "(Begitu rapat dimulai, jalan ke Sunscar ditutup. Masuk ke rapat?)",
+          "next_node": null,
+          "choices": [
+            {
+              "label": "Masuk ke rapat.",
+              "next_node": "l01"
+            },
+            {
+              "label": "Nanti dulu.",
+              "next_node": "later"
+            }
+          ]
+        },
+        {
+          "node_id": "later",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "(Kita keluar dulu. Rapatnya masih jalan sampai kita kembali.)",
+          "next_node": null
+        },
+        {
+          "node_id": "l01",
+          "speaker_id": "char_ch4_percival",
+          "speaker_name": "Percival",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Pasal satu perjanjian: setiap kota boleh membawa saksi. Ini saksi-saksinya.",
+          "next_node": "edda"
+        },
+        {
+          "node_id": "edda",
+          "speaker_id": "char_ch4_edda",
+          "speaker_name": "Edda",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Eastwatch. Tarifmu narik ibu-ibu ke tenda wabah.",
+          "next_node": "marlow",
+          "condition": {
+            "recruited": "char_ch4_edda"
+          }
+        },
+        {
+          "node_id": "marlow",
+          "speaker_id": "char_ch4_marlow",
+          "speaker_name": "Marlow",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Brineport. Sembilan orang di bawah lantaiku bisa cerita soal tambangmu.",
+          "next_node": "fenrik",
+          "condition": {
+            "recruited": "char_ch4_marlow"
+          }
+        },
+        {
+          "node_id": "fenrik",
+          "speaker_id": "char_ch4_fenrik",
+          "speaker_name": "Fenrik",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Howlfen. Botolmu bikin ayahku lupa namaku.",
+          "next_node": "corvina",
+          "condition": {
+            "recruited": "char_ch4_fenrik"
+          }
+        },
+        {
+          "node_id": "corvina",
+          "speaker_id": "char_ch4_corvina",
+          "speaker_name": "Corvina",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Burrowdeep. Bautku buat meriammu. Kuitansinya kusimpan.",
+          "next_node": "amara",
+          "condition": {
+            "recruited": "char_ch4_corvina"
+          }
+        },
+        {
+          "node_id": "amara",
+          "speaker_id": "char_ch4_amara",
+          "speaker_name": "Amara",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Sunscar. Lensa kami, tetua kami.",
+          "next_node": "l02",
+          "condition": {
+            "recruited": "char_ch4_amara"
+          }
+        },
+        {
+          "node_id": "l02",
+          "speaker_id": "boss_ch4_regent_thorne",
+          "speaker_name": "Regent Thorne",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Cukup. Dawnspire dalam keadaan darurat. Dewan dibubarkan atas nama Margravine.",
+          "next_node": "l03"
+        },
+        {
+          "node_id": "l03",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "angry",
+          "portrait_side": "left",
+          "text": "Margravine yang mana? Yang kamu kunci di menara?",
+          "next_node": "l04"
+        },
+        {
+          "node_id": "l04",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Regent lari lewat pintu belakang ke Tujuh Menara. Penjaga Bastion sendiri yang membuka palang gerbang menara di ujung barat kota.",
+          "next_node": "l05"
+        },
+        {
+          "node_id": "l05",
+          "speaker_id": "char_ch4_percival",
+          "speaker_name": "Percival",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Kas Dewan ada di peti pojok itu. Pakai buat yang perlu. Margravine pasti setuju.",
+          "next_node": null,
+          "actions": [
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_dawnspire_march",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    "inspect_ch4_tower_gate_closed": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Gerbang Tujuh Menara dipalang. Penjaga Bastion menggeleng: \"Cuma dengan izin Dewan.\"",
+          "next_node": null
+        }
+      ]
+    },
+    "field_ch4_tower_chapel": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Kapel kecil di menara kelima. Cahaya pagi jatuh di bangku kayu. Istirahat sebentar?",
+          "next_node": null,
+          "choices": [
+            {
+              "label": "Istirahat.",
+              "next_node": "rested"
+            },
+            {
+              "label": "Nanti saja.",
+              "next_node": null
+            }
+          ]
+        },
+        {
+          "node_id": "rested",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Hangatnya cahaya bikin napas jadi pelan. HP dan MP semua anggota pulih.",
+          "next_node": null,
+          "actions": [
+            {
+              "type": "heal_all_party"
+            }
+          ]
+        }
+      ]
+    },
+    "inspect_ch4_tower_light_gate": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "char_ch4_aldric",
+          "speaker_name": "Aldric",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Pintu cahaya. Cuma terbuka kalau cermin di ruangan ini diputar sesuai prasasti.",
+          "next_node": null
+        }
+      ]
+    },
+    "ch4_s5_05_seven_towers": {
+      "trigger_condition": {
+        "required_flag": "ch4_dawnspire_march",
+        "blocked_by_flag": "ch4_regent_fallen"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "boss_ch4_regent_thorne",
+          "speaker_name": "Regent Thorne",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Lensa ini menangkap fajar dan memusatkannya. Vane hanya butuh satu. Aku menjual lima.",
+          "next_node": "l01"
+        },
+        {
+          "node_id": "l01",
+          "speaker_id": "char_ch4_aldric",
+          "speaker_name": "Aldric",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Sihirnya pakai Rune palsu. Bertahan di baris belakang, serang dari jauh.",
+          "next_node": "go"
+        },
+        {
+          "node_id": "go",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "angry",
+          "portrait_side": "left",
+          "text": "Lima lensa, lima kota. Cukup!",
+          "next_node": null,
+          "actions": [
+            {
+              "type": "start_battle",
+              "encounter_id": "battle_ch4_seven_towers",
+              "on_win_dialogue": "ch4_s5_05b_margravine"
+            }
+          ]
+        }
+      ]
+    },
+    "ch4_s5_05b_margravine": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Di balik tirai, seorang perempuan tua duduk di kursi roda, pucat tapi bernapas.",
+          "next_node": "l01",
+          "actions": [
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_regent_fallen",
+              "value": true
+            },
+            {
+              "type": "give_item",
+              "item_id": "margravine_circlet",
+              "amount": 1
+            },
+            {
+              "type": "give_item",
+              "item_id": "dawnspire_guard_plate",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "node_id": "l01",
+          "speaker_id": "npc_ch4_margravine_isadora",
+          "speaker_name": "Margravine Isadora",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Aldric. Kau masih memakai jubah yang kuberikan.",
+          "next_node": "l02"
+        },
+        {
+          "node_id": "l02",
+          "speaker_id": "char_ch4_aldric",
+          "speaker_name": "Aldric",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "Saya tidak pernah melepasnya, Margravine.",
+          "next_node": "l03"
+        },
+        {
+          "node_id": "l03",
+          "speaker_id": "char_ch4_amara",
+          "speaker_name": "Amara",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Racunnya pelan, bukan mematikan. Dia butuh tiga hari dan air kuil.",
+          "next_node": "l04"
+        },
+        {
+          "node_id": "l04",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Terompet dari halaman. Sisa pasukan Zepharion menyerbu Bastion.",
+          "next_node": "l05"
+        },
+        {
+          "node_id": "l05",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "angry",
+          "portrait_side": "left",
+          "text": "Turun! Kita tahan halaman sampai fajar!",
+          "next_node": null,
+          "actions": [
+            {
+              "type": "change_scene",
+              "scene_path": "res://scenes/world/chapter4/DawnspireBastion.tscn",
+              "spawn_id": "from_towers",
+              "fade_seconds": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    "field_ch4_margravine": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_ch4_margravine_isadora",
+          "speaker_name": "Margravine Isadora",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Sudah lama aku tidak melihat orang Dawnspire berdiri untuk dirinya sendiri. Terima kasih.",
+          "next_node": null
+        }
+      ]
+    },
+    "ch4_s5_06_dawn_over_east": {
+      "trigger_condition": {
+        "required_flag": "ch4_regent_fallen",
+        "blocked_by_flag": "ch4_completed"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "char_ch4_aldric",
+          "speaker_name": "Aldric",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Tiga gerbang, satu halaman. Kalau mereka sampai gerbang dalam, Margravine jatuh lagi.",
+          "next_node": "confirm"
+        },
+        {
+          "node_id": "confirm",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "(Pertahankan Dawnspire sekarang?)",
+          "next_node": null,
+          "choices": [
+            {
+              "label": "Mulai sekarang.",
+              "next_node": "go"
+            },
+            {
+              "label": "Siapkan dulu.",
+              "next_node": null
+            }
+          ]
+        },
+        {
+          "node_id": "go",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "angry",
+          "portrait_side": "left",
+          "text": "Enam kota, satu barisan. Tahan sampai fajar!",
+          "next_node": null,
+          "actions": [
+            {
+              "type": "start_war_battle",
+              "war_battle_id": "war_ch4_dawnspire_dawn",
+              "on_win_dialogue": "ch4_s5_06b_epilogue",
+              "return_spawn_id": "from_towers"
+            }
+          ]
+        }
+      ]
+    },
+    "ch4_s5_06b_epilogue": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Matahari naik di atas Tujuh Menara. Lensa di puncaknya menangkap cahaya pertama, kali ini buat menghangatkan, bukan membakar.",
+          "next_node": "l01",
+          "actions": [
+            {
+              "type": "give_item",
+              "item_id": "bastion_tower_shield",
+              "amount": 1
+            },
+            {
+              "type": "give_item",
+              "item_id": "dawn_silk_mantle",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "node_id": "l01",
+          "speaker_id": "npc_ch4_margravine_isadora",
+          "speaker_name": "Margravine Isadora",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Dewan Enam Kota berkumpul lagi hari ini. Kursi ketujuh kami buka untuk Aethel-Crown.",
+          "next_node": "cassian"
+        },
+        {
+          "node_id": "cassian",
+          "speaker_id": "char_ch3_cassian",
+          "speaker_name": "Cassian",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Perjanjian Timur dan markas. Sungai Timur sekarang jalan dagang, bukan jalan rantai.",
+          "next_node": "ren",
+          "condition": {
+            "recruited": "char_ch3_cassian"
+          }
+        },
+        {
+          "node_id": "ren",
+          "speaker_id": "npc_ch3_ren",
+          "speaker_name": "Ren",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Seribu sembilan ratus delapan puluh tujuh. Tiap nama dapat tempat tidur di markas.",
+          "next_node": "yumi"
+        },
+        {
+          "node_id": "yumi",
+          "speaker_id": "char_02",
+          "speaker_name": "Yumi",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Vane lari ke selatan. Sungai Selatan masih mampet kayu hanyut.",
+          "next_node": "l02"
+        },
+        {
+          "node_id": "l02",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Kita bersihin satu-satu. Pakai nama.",
+          "next_node": null,
+          "actions": [
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_completed",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    "war_ch4_dawnspire_dawn_start": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "char_ch4_aldric",
+          "speaker_name": "Aldric",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Gerbang dalam di belakang kita. Jangan biarkan satu tombak pun lewat.",
+          "next_node": "l01"
+        },
+        {
+          "node_id": "l01",
+          "speaker_id": "char_ch4_percival",
+          "speaker_name": "Percival",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Enam kota mengirim orangnya. Untuk pertama kalinya sejak Regent naik.",
+          "next_node": "l02"
+        },
+        {
+          "node_id": "l02",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "angry",
+          "portrait_side": "left",
+          "text": "Tahan sembilan giliran sampai fajar!",
+          "next_node": null
+        }
+      ]
+    },
+    "war_ch4_dawnspire_dawn_balcony": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_ch4_margravine_isadora",
+          "speaker_name": "Margravine Isadora",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "(dari balkon) Penjaga Dawnspire! Yang kalian lawan bukan Dewan. Itu tamu yang lupa pulang!",
+          "next_node": "l01"
+        },
+        {
+          "node_id": "l01",
+          "speaker_id": "char_ch4_aldric",
+          "speaker_name": "Aldric",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Itu suara Margravine. Garda, maju!",
+          "next_node": null
+        }
+      ]
+    },
+    "war_ch4_dawnspire_dawn_sunrise": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Langit di timur memerah. Cahaya pertama jatuh di halaman Bastion.",
+          "next_node": "l01"
+        },
+        {
+          "node_id": "l01",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "angry",
+          "portrait_side": "left",
+          "text": "Fajar! Sedikit lagi!",
+          "next_node": null
+        }
+      ]
+    },
+    "ch4_sub_aurel_01_furnace": {
+      "trigger_condition": {
+        "required_flag": "ch4_sub_aurel_open",
+        "blocked_by_flag": "ch4_sub_aurel_active"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "char_ch4_aurel",
+          "speaker_name": "Aurel",
+          "emotion": "sad",
+          "portrait_side": "right",
+          "text": "Cetakan lensa induk dibawa ke gudang garam di teras bawah. Dekat karung garam, ujung timur.",
+          "next_node": "l01"
+        },
+        {
+          "node_id": "l01",
+          "speaker_id": "char_ch4_aurel",
+          "speaker_name": "Aurel",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Petinya bertanda matahari, tapi ada tiga peti bertanda matahari. Yang asli dingin di tangan, karena kacanya tebal.",
+          "next_node": "l02"
+        },
+        {
+          "node_id": "l02",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Peti yang dingin. Oke.",
+          "next_node": null
+        }
+      ]
+    },
+    "ch4_sub_aurel_02_crate": {
+      "trigger_condition": {
+        "required_flag": "ch4_sub_aurel_open",
+        "blocked_by_flag": "ch4_sub_aurel_active"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Peti bertanda matahari. Kayunya dingin di telapak tangan. Di dalamnya, cetakan kaca tebal dibungkus jerami.",
+          "next_node": "l01",
+          "actions": [
+            {
+              "type": "give_item",
+              "item_id": "aurel_lens_mold",
+              "amount": 1
+            },
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_sub_aurel_active",
+              "value": true
+            }
+          ]
+        },
+        {
+          "node_id": "l01",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Bawa ke Aurel di tungku kaca.",
+          "next_node": null
+        }
+      ]
+    },
+    "inspect_ch4_aurel_crate_warm": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Peti bertanda matahari. Petinya hangat. Isinya cuma garam.",
+          "next_node": null
+        }
+      ]
+    },
+    "inspect_ch4_aurel_furnace_cold": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "sad",
+          "portrait_side": "left",
+          "text": "Abu di tungku kaca sudah dingin. Aurel pergi.",
+          "next_node": null
+        }
+      ]
+    },
+    "field_ch4_tower_plaque_2": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Prasasti di lantai: \"Fajar, lalu siang, lalu senja. Begitu cahaya berjalan di Dawnspire.\"",
+          "next_node": null
+        }
+      ]
+    },
+    "field_ch4_tower_mirror_2_1": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Cermin perunggu berukir fajar.",
+          "next_node": "already"
+        },
+        {
+          "node_id": "already",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Cermin ini sudah menghadap cahaya.",
+          "next_node": "turn",
+          "condition": {
+            "required_flag": "ch4_tower_2_m1"
+          }
+        },
+        {
+          "node_id": "turn",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Cermin berputar dan menangkap cahaya.",
+          "next_node": null,
+          "condition": {
+            "blocked_by_flag": "ch4_tower_2_m1"
+          },
+          "actions": [
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_tower_2_m1",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    "field_ch4_tower_mirror_2_2": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Cermin perunggu berukir siang.",
+          "next_node": "already"
+        },
+        {
+          "node_id": "already",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Cermin ini sudah menghadap cahaya.",
+          "next_node": "wrong",
+          "condition": {
+            "required_flag": "ch4_tower_2_m2"
+          }
+        },
+        {
+          "node_id": "wrong",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "surprised",
+          "portrait_side": "left",
+          "text": "Cermin berputar, tapi cahayanya pecah ke dinding. Semua cermin berderit kembali ke tempatnya.",
+          "next_node": "turn",
+          "condition": {
+            "blocked_by_flag": "ch4_tower_2_m1"
+          },
+          "actions": [
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_tower_2_m1",
+              "value": false
+            },
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_tower_2_m2",
+              "value": false
+            },
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_tower_2_m3",
+              "value": false
+            }
+          ]
+        },
+        {
+          "node_id": "turn",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Cermin berputar dan menangkap cahaya.",
+          "next_node": null,
+          "condition": {
+            "blocked_by_flag": "ch4_tower_2_m2",
+            "required_flag": "ch4_tower_2_m1"
+          },
+          "actions": [
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_tower_2_m2",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    "field_ch4_tower_mirror_2_3": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Cermin perunggu berukir senja.",
+          "next_node": "already"
+        },
+        {
+          "node_id": "already",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Cermin ini sudah menghadap cahaya.",
+          "next_node": "wrong",
+          "condition": {
+            "required_flag": "ch4_tower_2_m3"
+          }
+        },
+        {
+          "node_id": "wrong",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "surprised",
+          "portrait_side": "left",
+          "text": "Cermin berputar, tapi cahayanya pecah ke dinding. Semua cermin berderit kembali ke tempatnya.",
+          "next_node": "turn",
+          "condition": {
+            "blocked_by_flag": "ch4_tower_2_m2"
+          },
+          "actions": [
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_tower_2_m1",
+              "value": false
+            },
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_tower_2_m2",
+              "value": false
+            },
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_tower_2_m3",
+              "value": false
+            }
+          ]
+        },
+        {
+          "node_id": "turn",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Cermin berputar. Cahaya merambat ke pintu, dan pintunya terbuka.",
+          "next_node": null,
+          "condition": {
+            "blocked_by_flag": "ch4_tower_2_m3",
+            "required_flag": "ch4_tower_2_m2"
+          },
+          "actions": [
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_tower_2_m3",
+              "value": true
+            },
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_tower_2_lit",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    "field_ch4_tower_plaque_4": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Prasasti di lantai: \"Fajar, lalu siang, lalu senja, lalu malam. Begitu cahaya berjalan di Dawnspire.\"",
+          "next_node": null
+        }
+      ]
+    },
+    "field_ch4_tower_mirror_4_1": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Cermin perunggu berukir fajar.",
+          "next_node": "already"
+        },
+        {
+          "node_id": "already",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Cermin ini sudah menghadap cahaya.",
+          "next_node": "turn",
+          "condition": {
+            "required_flag": "ch4_tower_4_m1"
+          }
+        },
+        {
+          "node_id": "turn",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Cermin berputar dan menangkap cahaya.",
+          "next_node": null,
+          "condition": {
+            "blocked_by_flag": "ch4_tower_4_m1"
+          },
+          "actions": [
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_tower_4_m1",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    "field_ch4_tower_mirror_4_2": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Cermin perunggu berukir siang.",
+          "next_node": "already"
+        },
+        {
+          "node_id": "already",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Cermin ini sudah menghadap cahaya.",
+          "next_node": "wrong",
+          "condition": {
+            "required_flag": "ch4_tower_4_m2"
+          }
+        },
+        {
+          "node_id": "wrong",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "surprised",
+          "portrait_side": "left",
+          "text": "Cermin berputar, tapi cahayanya pecah ke dinding. Semua cermin berderit kembali ke tempatnya.",
+          "next_node": "turn",
+          "condition": {
+            "blocked_by_flag": "ch4_tower_4_m1"
+          },
+          "actions": [
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_tower_4_m1",
+              "value": false
+            },
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_tower_4_m2",
+              "value": false
+            },
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_tower_4_m3",
+              "value": false
+            },
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_tower_4_m4",
+              "value": false
+            }
+          ]
+        },
+        {
+          "node_id": "turn",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Cermin berputar dan menangkap cahaya.",
+          "next_node": null,
+          "condition": {
+            "blocked_by_flag": "ch4_tower_4_m2",
+            "required_flag": "ch4_tower_4_m1"
+          },
+          "actions": [
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_tower_4_m2",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    "field_ch4_tower_mirror_4_3": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Cermin perunggu berukir senja.",
+          "next_node": "already"
+        },
+        {
+          "node_id": "already",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Cermin ini sudah menghadap cahaya.",
+          "next_node": "wrong",
+          "condition": {
+            "required_flag": "ch4_tower_4_m3"
+          }
+        },
+        {
+          "node_id": "wrong",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "surprised",
+          "portrait_side": "left",
+          "text": "Cermin berputar, tapi cahayanya pecah ke dinding. Semua cermin berderit kembali ke tempatnya.",
+          "next_node": "turn",
+          "condition": {
+            "blocked_by_flag": "ch4_tower_4_m2"
+          },
+          "actions": [
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_tower_4_m1",
+              "value": false
+            },
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_tower_4_m2",
+              "value": false
+            },
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_tower_4_m3",
+              "value": false
+            },
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_tower_4_m4",
+              "value": false
+            }
+          ]
+        },
+        {
+          "node_id": "turn",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Cermin berputar dan menangkap cahaya.",
+          "next_node": null,
+          "condition": {
+            "blocked_by_flag": "ch4_tower_4_m3",
+            "required_flag": "ch4_tower_4_m2"
+          },
+          "actions": [
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_tower_4_m3",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    "field_ch4_tower_mirror_4_4": {
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Cermin perunggu berukir malam.",
+          "next_node": "already"
+        },
+        {
+          "node_id": "already",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Cermin ini sudah menghadap cahaya.",
+          "next_node": "wrong",
+          "condition": {
+            "required_flag": "ch4_tower_4_m4"
+          }
+        },
+        {
+          "node_id": "wrong",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "surprised",
+          "portrait_side": "left",
+          "text": "Cermin berputar, tapi cahayanya pecah ke dinding. Semua cermin berderit kembali ke tempatnya.",
+          "next_node": "turn",
+          "condition": {
+            "blocked_by_flag": "ch4_tower_4_m3"
+          },
+          "actions": [
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_tower_4_m1",
+              "value": false
+            },
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_tower_4_m2",
+              "value": false
+            },
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_tower_4_m3",
+              "value": false
+            },
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_tower_4_m4",
+              "value": false
+            }
+          ]
+        },
+        {
+          "node_id": "turn",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Cermin berputar. Cahaya merambat ke pintu, dan pintunya terbuka.",
+          "next_node": null,
+          "condition": {
+            "blocked_by_flag": "ch4_tower_4_m4",
+            "required_flag": "ch4_tower_4_m3"
+          },
+          "actions": [
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_tower_4_m4",
+              "value": true
+            },
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_tower_4_lit",
               "value": true
             }
           ]

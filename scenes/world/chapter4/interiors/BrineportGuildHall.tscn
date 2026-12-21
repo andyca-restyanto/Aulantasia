@@ -1,0 +1,72 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/HouseInterior.tscn" id="houseinterior"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/TavernTable.tscn" id="taverntable"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Chair.tscn" id="chair"]
+[ext_resource type="PackedScene" path="res://scenes/world/NPC.tscn" id="npc"]
+[ext_resource type="Script" path="res://scripts/world/StoryTrigger.gd" id="storytrigger"]
+[ext_resource type="PackedScene" path="res://scenes/world/Inspectable.tscn" id="inspectable"]
+
+[sub_resource type="BoxShape3D" id="HearingTriggerShape"]
+size = Vector3(0.2, 2, 0.2)
+
+[node name="BrineportGuildHall" instance=ExtResource("houseinterior")]
+map_id = "eastern_brineport_guild_hall"
+
+[node name="Table" parent="Props" instance=ExtResource("taverntable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.000, -2.300)
+
+[node name="Bench1" parent="Props" instance=ExtResource("chair")]
+transform = Transform3D(-1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, -1.0000, -3.200, 0.000, 0.800)
+
+[node name="Bench2" parent="Props" instance=ExtResource("chair")]
+transform = Transform3D(-1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, -1.0000, -2.200, 0.000, 0.800)
+
+[node name="Bench3" parent="Props" instance=ExtResource("chair")]
+transform = Transform3D(-1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, -1.0000, 2.200, 0.000, 0.800)
+
+[node name="Bench4" parent="Props" instance=ExtResource("chair")]
+transform = Transform3D(-1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, -1.0000, 3.200, 0.000, 0.800)
+
+[node name="LootChest" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -3.800, 0.000, -2.400)
+chest_id = "eastern_brineport_guild_hall"
+loot_table_id = "eastern_brineport_guild_hall"
+
+[node name="ExitDoor" parent="."]
+target_scene_path = "res://scenes/world/chapter4/Brineport.tscn"
+spawn_id = "from_guild_hall"
+
+[node name="Ondine" parent="." instance=ExtResource("npc")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -1.400, 0.000, -1.600)
+npc_id = "boss_ch4_ondine_vass"
+blocked_by_flag = "ch4_guild_heard"
+dialogue_ids = Array[String](["field_ch4_ondine_hall"])
+
+[node name="Percival" parent="." instance=ExtResource("npc")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 1.200, 0.000, -1.600)
+npc_id = "char_ch4_percival"
+blocked_by_flag = "ch4_guild_heard"
+dialogue_ids = Array[String](["field_ch4_percival_hall"])
+
+[node name="HearingTrigger" type="Area3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.000, -20.000)
+collision_layer = 0
+monitorable = false
+script = ExtResource("storytrigger")
+dialogue_id = "ch4_s2_03_guild_hearing"
+triggers_on_map_entered = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="./HearingTrigger"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.000, 0.000)
+shape = SubResource("HearingTriggerShape")
+
+[node name="CustomsDoorLocked" parent="." instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 3.600, 0.000, -2.600)
+dialogue_id = "inspect_ch4_customs_door_locked"
+blocked_by_flag = "ch4_guild_heard"
+
+[node name="CustomsDoor" parent="." instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 3.600, 0.000, -2.600)
+dialogue_id = "field_ch4_customs_door"
+required_flag = "ch4_guild_heard"

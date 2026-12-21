@@ -144,7 +144,7 @@ def build_ford():
     land(s, "LandWest", -38, -10, 44, 60)
     land(s, "LandNorth", 10, -30, 44, 20)
     water(s, "River", RIVER_X, 0, 4, 70)
-    patch(s, "MainRoad", "res://assets/textures/mat_patch_dirt.tres", 5.5, 0.5, 35, 3.2)
+    patch(s, "MainRoad", "res://assets/textures/mat_patch_dirt.tres", 6.5, 0.5, 37, 3.2)
     patch(s, "Square", "res://assets/textures/mat_patch_cobble.tres", 1, -2.2, 12, 2.4, 0.014)
     # Dermaga rakit (di balik pos tarif) dan dermaga perahu konvoi di utaranya.
     patch(s, "Landing", "res://assets/textures/mat_planks.tres", -12.2, 0.5, 2.6, 3.6, 0.016)
@@ -162,9 +162,11 @@ def build_ford():
            points="PackedVector2Array(-12, -7.6, 24, -7.6)", piece=fence, piece_length=2,
            trees=f"Array[PackedScene]([{tree}, {pine}])", tree_rows=2, tree_distance=1.8,
            tree_spacing=2.4)
-    s.node('[node name="East" type="Node3D" parent="Boundary"]', script=boundary,
-           points="PackedVector2Array(24, -7.6, 24, 6.6)", piece=fence, piece_length=2,
-           trees=f"Array[PackedScene]([{tree}])", tree_rows=2, tree_distance=1.8, tree_spacing=2.4)
+    # Pagar timur bercelah di jalan utama: jalan tebing ke pos rantai (dungeon tahap 1).
+    for name, points in (("EastNorth", "24, -7.6, 24, -1.2"), ("EastSouth", "24, 2.2, 24, 6.6")):
+        s.node(f'[node name="{name}" type="Node3D" parent="Boundary"]', script=boundary,
+               points=f"PackedVector2Array({points})", piece=fence, piece_length=2,
+               trees=f"Array[PackedScene]([{tree}])", tree_rows=2, tree_distance=1.8, tree_spacing=2.4)
     s.node('[node name="South" type="Node3D" parent="Boundary"]', script=boundary,
            points="PackedVector2Array(24, 6.6, -12, 6.6)", piece=bush, piece_length=1.3,
            trees=f"Array[PackedScene]([{tree}])", tree_rows=2, tree_distance=6.2, tree_spacing=2.5)
@@ -228,6 +230,32 @@ def build_ford():
            required_flag='"ch4_started"')
     s.node(f'[node name="ConvoyInspect" parent="Story" instance={inspect}]', transform=xf(-11.5, 0, -5.0),
            dialogue_id='"field_ch4_ford_convoy"')
+
+    # Jalan tebing ke pos rantai: palang sampai Tetua Hollow memberi kantong perak (4.1.4).
+    gate = s.sub("BoxShape3D", "ChainGateShape", size="Vector3(0.8, 3, 3.6)")
+    s.node('[node name="ChainGate" type="StaticBody3D" parent="Story"]', transform=xf(23.4, 0, 0.5),
+           script=s.res("Script", "res://scripts/world/FlagBarrier.gd"), blocked_by_flag='"ch4_hollow_council_done"')
+    s.node('[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/ChainGate"]',
+           transform=xf(0, 1.5, 0), shape=gate)
+    prop(s, "Bar1", P + "Barricade.tscn", 0, -0.9, 90, parent="Story/ChainGate")
+    prop(s, "Bar2", P + "Barricade.tscn", 0, 1.5, 90, parent="Story/ChainGate")
+    s.node(f'[node name="ChainGateInspect" parent="Story" instance={inspect}]', transform=xf(22.4, 0, 0.5),
+           dialogue_id='"inspect_ch4_chain_gate_locked"', blocked_by_flag='"ch4_hollow_council_done"')
+    exit_shape = s.sub("BoxShape3D", "ChainExitShape", size="Vector3(1, 2, 3.4)")
+    s.node('[node name="ChainPostExit" type="Area3D" parent="Story"]', transform=xf(24.8, 0, 0.5),
+           collision_layer=0, monitorable="false", script=s.res("Script", "res://scripts/world/MapExit.gd"),
+           target_scene_path='"res://scenes/world/chapter4/ChainPost1.tscn"', spawn_id='"from_west"',
+           required_flag='"ch4_hollow_council_done"')
+    s.node('[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/ChainPostExit"]',
+           transform=xf(0, 1, 0), shape=exit_shape)
+    # Story 4.1.6: begitu pemain kembali dengan buku pemeriksa; syaratnya di `trigger_condition`.
+    river_trigger = s.sub("BoxShape3D", "RiverTriggerShape", size="Vector3(0.2, 2, 0.2)")
+    s.node('[node name="UnchainTrigger" type="Area3D" parent="Story"]', transform=xf(-6, 0, -12),
+           collision_layer=0, monitorable="false",
+           script=s.res("Script", "res://scripts/world/StoryTrigger.gd"),
+           dialogue_id='"ch4_s1_06_river_unchained"', triggers_on_map_entered="true")
+    s.node('[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/UnchainTrigger"]',
+           transform=xf(0, 1, 0), shape=river_trigger)
 
     # Kuda beban Brineport milik konvoi, dan kuda perang Dawnspire di pos tarif.
     s.node(f'[node name="ConvoyHorse" parent="Actors" instance={s.res("PackedScene", P + "HorseBrineport.tscn")}]',

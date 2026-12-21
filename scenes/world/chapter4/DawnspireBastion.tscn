@@ -20,7 +20,13 @@
 [ext_resource type="PackedScene" path="res://scenes/world/props/FortTower.tscn" id="forttower"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Lamp.tscn" id="lamp"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Well.tscn" id="well"]
+[ext_resource type="Script" path="res://scripts/world/FlagBarrier.gd" id="flagbarrier"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Barricade.tscn" id="barricade"]
+[ext_resource type="PackedScene" path="res://scenes/world/Inspectable.tscn" id="inspectable"]
 [ext_resource type="Script" path="res://scripts/world/MapExit.gd" id="mapexit"]
+[ext_resource type="Script" path="res://scripts/world/StoryTrigger.gd" id="storytrigger"]
+[ext_resource type="PackedScene" path="res://scenes/world/NPC.tscn" id="npc"]
+[ext_resource type="Script" path="res://scripts/world/RecruitableNPC.gd" id="recruitablenpc"]
 [ext_resource type="Script" path="res://scripts/world/DialogueFacing.gd" id="dialoguefacing"]
 
 [sub_resource type="BoxShape3D" id="FloorShape"]
@@ -54,8 +60,20 @@ size = Vector2(2.0, 18.200000000000003)
 material = ExtResource("mat_patch_cobble")
 size = Vector2(2.0, 18.200000000000003)
 
+[sub_resource type="BoxShape3D" id="WestFogShape"]
+size = Vector3(0.8, 3, 4)
+
+[sub_resource type="BoxShape3D" id="WestExitShape"]
+size = Vector3(1, 2, 4)
+
 [sub_resource type="BoxShape3D" id="ExitShape"]
 size = Vector3(1, 2, 4)
+
+[sub_resource type="BoxShape3D" id="GateTriggerShape"]
+size = Vector3(0.2, 2, 0.2)
+
+[sub_resource type="BoxShape3D" id="DawnTriggerShape"]
+size = Vector3(0.2, 2, 0.2)
 
 [node name="DawnspireBastion" instance=ExtResource("fieldbase")]
 map_id = "eastern_dawnspire"
@@ -137,9 +155,19 @@ cast_shadow = 0
 mesh = SubResource("Patch_Connector3")
 instance_shader_parameters/half_size = Vector2(1.0, 9.100000000000001)
 
-[node name="West" type="Node3D" parent="Boundary"]
+[node name="WestSouth" type="Node3D" parent="Boundary"]
 script = ExtResource("townboundary")
-points = PackedVector2Array(-30.0, 23.0, -30.0, -13.5)
+points = PackedVector2Array(-30.0, 23.0, -30.0, 4.6)
+piece = ExtResource("stonewall")
+piece_length = 4.0
+trees = Array[PackedScene]([ExtResource("pine")])
+tree_rows = 2
+tree_distance = 2.4
+tree_spacing = 2.6
+
+[node name="WestNorth" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(-30.0, 0.6000000000000001, -30.0, -13.5)
 piece = ExtResource("stonewall")
 piece_length = 4.0
 trees = Array[PackedScene]([ExtResource("pine")])
@@ -280,6 +308,39 @@ transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 9.0
 [node name="Decor9" parent="Props" instance=ExtResource("well")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 6.000, 0.000, 16.400)
 
+[node name="WestFog" type="StaticBody3D" parent="Story"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -29.400, 0.000, 2.600)
+script = ExtResource("flagbarrier")
+blocked_by_flag = "ch4_dawnspire_march"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/WestFog"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.500, 0.000)
+shape = SubResource("WestFogShape")
+
+[node name="Bar1" parent="Story/WestFog" instance=ExtResource("barricade")]
+transform = Transform3D(0.0000, 0, 1.0000, 0, 1.0000, 0, -1.0000, 0, 0.0000, 0.000, 0.000, -1.000)
+
+[node name="Bar2" parent="Story/WestFog" instance=ExtResource("barricade")]
+transform = Transform3D(0.0000, 0, 1.0000, 0, 1.0000, 0, -1.0000, 0, 0.0000, 0.000, 0.000, 1.000)
+
+[node name="WestFogInspect" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -28.400, 0.000, 2.600)
+dialogue_id = "inspect_ch4_tower_gate_closed"
+blocked_by_flag = "ch4_dawnspire_march"
+
+[node name="WestExit" type="Area3D" parent="Story"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -31.000, 0.000, 2.600)
+collision_layer = 0
+monitorable = false
+script = ExtResource("mapexit")
+target_scene_path = "res://scenes/world/chapter4/SevenTowers1.tscn"
+spawn_id = "from_east"
+required_flag = "ch4_dawnspire_march"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/WestExit"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.000, 0.000)
+shape = SubResource("WestExitShape")
+
 [node name="WorldExit" type="Area3D" parent="Story"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 29.600, 0.000, 2.600)
 collision_layer = 0
@@ -291,6 +352,48 @@ spawn_id = "eastern_dawnspire"
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Story/WorldExit"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.000, 0.000)
 shape = SubResource("ExitShape")
+
+[node name="GateTrigger" type="Area3D" parent="Story"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.000, -20.000)
+collision_layer = 0
+monitorable = false
+script = ExtResource("storytrigger")
+dialogue_id = "ch4_s5_02_bastion_gate"
+triggers_on_map_entered = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/GateTrigger"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.000, 0.000)
+shape = SubResource("GateTriggerShape")
+
+[node name="DawnTrigger" type="Area3D" parent="Story"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 3.000, 0.000, -20.000)
+collision_layer = 0
+monitorable = false
+script = ExtResource("storytrigger")
+dialogue_id = "ch4_s5_06_dawn_over_east"
+triggers_on_map_entered = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/DawnTrigger"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.000, 0.000)
+shape = SubResource("DawnTriggerShape")
+
+[node name="AldricGuard" parent="Actors" instance=ExtResource("npc")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -6.000, 0.000, 15.400)
+npc_id = "char_ch4_aldric"
+blocked_by_flag = "ch4_regent_order_seen"
+dialogue_ids = Array[String](["field_ch4_aldric_gate"])
+
+[node name="Aldric" parent="Actors" instance=ExtResource("npc")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -6.000, 0.000, 15.400)
+npc_id = "char_ch4_aldric"
+required_flag = "ch4_regent_order_seen"
+script = ExtResource("recruitablenpc")
+dialogue_ids = Array[String](["ch4_s5_03_aldric_choice"])
+
+[node name="DoorCouncil" parent="Story" instance=ExtResource("doorportal3d")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 5.000, 0.000, -6.900)
+target_scene_path = "res://scenes/world/chapter4/interiors/DawnspireBastionCouncil.tscn"
+spawn_id = ""
 
 [node name="DialogueFacing" type="Node" parent="Story" node_paths=PackedStringArray("player")]
 script = ExtResource("dialoguefacing")

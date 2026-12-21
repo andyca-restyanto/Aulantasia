@@ -24,6 +24,9 @@
 [ext_resource type="PackedScene" path="res://scenes/world/props/FallenLog.tscn" id="fallenlog"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Lamp.tscn" id="lamp"]
 [ext_resource type="Script" path="res://scripts/world/MapExit.gd" id="mapexit"]
+[ext_resource type="Script" path="res://scripts/world/RecruitableNPC.gd" id="recruitablenpc"]
+[ext_resource type="PackedScene" path="res://scenes/world/NPC.tscn" id="npc"]
+[ext_resource type="PackedScene" path="res://scenes/world/Inspectable.tscn" id="inspectable"]
 [ext_resource type="Script" path="res://scripts/world/DialogueFacing.gd" id="dialoguefacing"]
 
 [sub_resource type="BoxShape3D" id="FloorShape"]
@@ -293,6 +296,29 @@ spawn_id = "eastern_hollow"
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Story/WorldExit"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.000, 0.000)
 shape = SubResource("ExitShape")
+
+[node name="Wren" parent="Actors" instance=ExtResource("npc")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 8.600, 0.000, 5.600)
+npc_id = "char_ch4_wren"
+required_flag = "ch4_sub_wren_open"
+script = ExtResource("recruitablenpc")
+dialogue_ids = Array[String](["ch4_sub_wren_done", "ch4_sub_wren_01_treehouse"])
+
+[node name="WrenTent" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 24.000, 0.000, -6.800)
+dialogue_id = "ch4_sub_wren_02_tent"
+required_flag = "ch4_sub_wren_open"
+blocked_by_flag = "ch4_sub_wren_active"
+
+[node name="WrenTentEmpty" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 24.000, 0.000, -6.800)
+dialogue_id = "inspect_ch4_wren_tent_done"
+required_flag = "ch4_sub_wren_active"
+
+[node name="WrenTreeEmpty" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 8.600, 0.000, 5.600)
+dialogue_id = "inspect_ch4_wren_treehouse_empty"
+required_flag = "ch4_sub_wren_locked"
 
 [node name="DialogueFacing" type="Node" parent="Story" node_paths=PackedStringArray("player")]
 script = ExtResource("dialoguefacing")

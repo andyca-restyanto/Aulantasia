@@ -24,9 +24,13 @@
 [ext_resource type="PackedScene" path="res://scenes/world/props/Furnace.tscn" id="furnace"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Crystal.tscn" id="crystal"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Sack.tscn" id="sack"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Crate.tscn" id="crate"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Lamp.tscn" id="lamp"]
 [ext_resource type="Script" path="res://scripts/world/MapExit.gd" id="mapexit"]
 [ext_resource type="PackedScene" path="res://scenes/world/Inspectable.tscn" id="inspectable"]
+[ext_resource type="Script" path="res://scripts/world/StoryTrigger.gd" id="storytrigger"]
+[ext_resource type="Script" path="res://scripts/world/RecruitableNPC.gd" id="recruitablenpc"]
+[ext_resource type="PackedScene" path="res://scenes/world/NPC.tscn" id="npc"]
 [ext_resource type="Script" path="res://scripts/world/DialogueFacing.gd" id="dialoguefacing"]
 
 [sub_resource type="BoxShape3D" id="FloorShape"]
@@ -165,6 +169,9 @@ size = Vector3(0.3, 3, 1.4)
 
 [sub_resource type="BoxShape3D" id="ExitShape"]
 size = Vector3(1, 2, 4)
+
+[sub_resource type="BoxShape3D" id="SunTriggerShape"]
+size = Vector3(0.2, 2, 0.2)
 
 [node name="SunscarTerrace" instance=ExtResource("fieldbase")]
 map_id = "eastern_sunscar"
@@ -514,6 +521,15 @@ transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 16.
 [node name="Decor6" parent="Props" instance=ExtResource("sack")]
 transform = Transform3D(0.8660, 0, 0.5000, 0, 1.0000, 0, -0.5000, 0, 0.8660, 16.800, 0.000, 16.400)
 
+[node name="Decor7" parent="Props" instance=ExtResource("crate")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 19.500, 0.000, 16.300)
+
+[node name="Decor8" parent="Props" instance=ExtResource("crate")]
+transform = Transform3D(0.9659, 0, 0.2588, 0, 1.0000, 0, -0.2588, 0, 0.9659, 21.000, 0.000, 16.300)
+
+[node name="Decor9" parent="Props" instance=ExtResource("crate")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 22.500, 0.000, 16.300)
+
 [node name="StreetLamp1" parent="Props" instance=ExtResource("lamp")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -16.000, 0.000, 0.400)
 
@@ -538,6 +554,55 @@ shape = SubResource("ExitShape")
 [node name="Ferry" parent="Story" instance=ExtResource("inspectable")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -4.000, 0.000, 18.000)
 dialogue_id = "field_ch4_sunscar_ferry"
+
+[node name="SunTrigger" type="Area3D" parent="Story"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.000, -20.000)
+collision_layer = 0
+monitorable = false
+script = ExtResource("storytrigger")
+dialogue_id = "ch4_s5_01_salt_terraces"
+triggers_on_map_entered = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/SunTrigger"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.000, 0.000)
+shape = SubResource("SunTriggerShape")
+
+[node name="Amara" parent="Actors" instance=ExtResource("npc")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -4.000, 0.000, -5.600)
+npc_id = "char_ch4_amara"
+required_flag = "ch4_sunscar_arrived"
+script = ExtResource("recruitablenpc")
+dialogue_ids = Array[String](["ch4_join_amara"])
+
+[node name="Aurel" parent="Actors" instance=ExtResource("npc")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -25.400, 0.000, 15.000)
+npc_id = "char_ch4_aurel"
+required_flag = "ch4_sub_aurel_open"
+script = ExtResource("recruitablenpc")
+dialogue_ids = Array[String](["ch4_sub_aurel_done", "ch4_sub_aurel_01_furnace"])
+
+[node name="FurnaceCold" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -25.400, 0.000, 15.000)
+dialogue_id = "inspect_ch4_aurel_furnace_cold"
+required_flag = "ch4_sub_aurel_locked"
+
+[node name="SunCrate1" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 19.500, 0.000, 15.100)
+dialogue_id = "inspect_ch4_aurel_crate_warm"
+required_flag = "ch4_sub_aurel_open"
+blocked_by_flag = "ch4_sub_aurel_active"
+
+[node name="SunCrate2" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 21.000, 0.000, 15.100)
+dialogue_id = "ch4_sub_aurel_02_crate"
+required_flag = "ch4_sub_aurel_open"
+blocked_by_flag = "ch4_sub_aurel_active"
+
+[node name="SunCrate3" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 22.500, 0.000, 15.100)
+dialogue_id = "inspect_ch4_aurel_crate_warm"
+required_flag = "ch4_sub_aurel_open"
+blocked_by_flag = "ch4_sub_aurel_active"
 
 [node name="DialogueFacing" type="Node" parent="Story" node_paths=PackedStringArray("player")]
 script = ExtResource("dialoguefacing")
