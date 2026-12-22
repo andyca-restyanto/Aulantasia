@@ -114,9 +114,12 @@ func _describe(unit: WarUnit) -> String:
 		lines.append(get_text("unit_skill").format({
 			"name": DataManager.read_string(skill, "name", ""),
 			"description": DataManager.read_string(skill, "description", "")}))
-	if unit.setup_key != WarSetupPanel.NONE:
-		lines.append(get_text("unit_setup").format({"name": DataManager.read_string(
-			WarRules.get_setup_option(unit.setup_key), "name", "")}))
+	if not unit.supports.is_empty():
+		var names: PackedStringArray = []
+		for character_id: String in unit.supports:
+			names.append(DataManager.read_string(
+				DataManager.get_character(character_id), "name", character_id))
+		lines.append(get_text("unit_supports").format({"names": ", ".join(names)}))
 	if unit.has_acted:
 		lines.append(get_text("unit_done"))
 	return "\n".join(lines)
@@ -159,11 +162,13 @@ func play_banner(
 	await tween.finished
 
 
-## Menu Atur Unit; mengembalikan unit -> pilihan (tanpa `none`) setelah pemain selesai.
+## Menu Atur Unit: pasukan yang bisa diatur diberi pendukung dari `candidates`. Mengembalikan
+## kunci pasukan -> isi slot (`""` = kosong) setelah pemain selesai.
 func ask_unit_setup(
-		units: Array[WarUnit], saved: Dictionary[String, String]) -> Dictionary[String, String]:
-	_setup_panel.open(units, saved, get_text)
-	var chosen: Dictionary[String, String] = await _setup_panel.finished
+		units: Array[WarUnit], candidates: Array[String],
+		saved: Dictionary[String, Array]) -> Dictionary[String, Array]:
+	_setup_panel.open(units, candidates, saved, get_text)
+	var chosen: Dictionary[String, Array] = await _setup_panel.finished
 	return chosen
 
 

@@ -211,7 +211,7 @@ func _get_character_name(card: PartyMemberCard) -> String:
 
 
 func _get_member_name(character_id: String) -> String:
-	return DataManager.read_string(DataManager.get_character(character_id), "name", character_id)
+	return CharacterNames.get_display_name(character_id)
 
 
 ## Menampilkan perlengkapan sebuah kartu; fokus kembali kepadanya setelah GearPanel ditutup.

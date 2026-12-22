@@ -688,20 +688,42 @@ func _spawn_unit(unit_key: String, side: WarUnit.Team, wanted: Vector2i) -> void
 		return
 
 
-## Menu Atur Unit, terbuka sendiri tepat sebelum giliran pertama. Pilihan sebelumnya untuk
-## pertempuran ini (`GameState.get_war_setup()`) dipakai lagi, juga saat mengulang.
+## Menu Atur Unit, terbuka sendiri tepat sebelum giliran pertama. Pasukan yang dipimpin karakter
+## rekrutan bisa diberi pendukung (`WarRules.is_setup_editable()`); pasukan sekutu lain hanya tampil.
+## Pilihan sebelumnya untuk pertempuran ini (`GameState.get_war_supports()`) dipakai lagi, juga saat
+## mengulang.
 func _ask_unit_setup() -> void:
 	var units: Array[WarUnit] = []
+	var has_editable: bool = false
 	for unit: WarUnit in _allies:
 		if WarRules.has_unit(unit.unit_key):
 			units.append(unit)
-	if units.is_empty() or WarRules.get_setup_keys().size() <= 1:
+			has_editable = has_editable or WarRules.is_setup_editable(unit)
+	if not has_editable or WarRules.get_support_slots() == 0:
 		return
-	var saved: Dictionary[String, String] = GameState.get_war_setup(war_battle_id)
-	var chosen: Dictionary[String, String] = await _hud.ask_unit_setup(units, saved)
-	GameState.set_war_setup(war_battle_id, chosen)
+	var chosen: Dictionary[String, Array] = await _hud.ask_unit_setup(
+		units, _get_support_candidates(), GameState.get_war_supports(war_battle_id))
+	GameState.set_war_supports(war_battle_id, chosen)
 	for unit: WarUnit in units:
-		unit.apply_setup(chosen.get(unit.unit_key, "none"))
+		if chosen.has(unit.unit_key) and WarRules.is_setup_editable(unit):
+			var supports: Array[String] = []
+			supports.assign(chosen[unit.unit_key])
+			unit.apply_supports(supports)
+
+
+## Karakter yang bisa jadi pendukung: sudah direkrut (bukan Guest, tidak sedang dipinjam cerita),
+## punya efek di `setup.supports`, dan tidak sedang memimpin pasukan sendiri di pertempuran ini.
+func _get_support_candidates() -> Array[String]:
+	var leaders: Array[String] = []
+	for unit: WarUnit in _allies:
+		leaders.append(unit.unit_key)
+	var candidates: Array[String] = []
+	for character_id: String in GameState.get_recruited_ids():
+		if (
+				WarRules.has_support(character_id) and not leaders.has(character_id)
+				and not GameState.is_guest(character_id) and not GameState.is_absent(character_id)):
+			candidates.append(character_id)
+	return candidates
 
 
 func _read_cell(value: Variant) -> Vector2i:

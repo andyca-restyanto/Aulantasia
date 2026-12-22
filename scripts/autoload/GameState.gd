@@ -186,9 +186,9 @@ var _story_swaps: Array[Dictionary] = []
 ## Anggota yang dipindah ke bar markas karena cadangan melebihi `get_reserve_limit()` dan belum
 ## diberitahukan ke pemain (lihat `take_reserve_overflow()`).
 var _reserve_overflow: Array[String] = []
-## Pilihan menu Atur Unit tiap War Battle: ID pertempuran -> (unit -> pilihan). Hanya selama
-## permainan berjalan, supaya pertempuran yang diulang memakai susunan yang sama.
-var _war_setups: Dictionary[String, Dictionary] = {}
+## Pendukung tiap War Battle (menu Atur Unit): ID pertempuran -> (kunci pasukan -> isi slot, `""` =
+## kosong). Hanya selama permainan berjalan, supaya pertempuran yang diulang memakai susunan yang sama.
+var _war_supports: Dictionary[String, Dictionary] = {}
 var _item_counts: Dictionary[String, int] = {}
 var _potch: int = 0
 ## Rune yang dimiliki party tetapi tidak sedang dipasang: ID rune -> jumlah.
@@ -213,7 +213,7 @@ func reset_new_game() -> void:
 	_pending_party_choices.clear()
 	_story_swaps.clear()
 	_reserve_overflow.clear()
-	_war_setups.clear()
+	_war_supports.clear()
 	_item_counts.clear()
 	_rune_stash.clear()
 	_set_potch(0)
@@ -1239,16 +1239,17 @@ func finish_party_choice() -> void:
 	_pending_party_choices.pop_front()
 
 
-## Pilihan Atur Unit terakhir untuk War Battle `war_battle_id`: unit -> kunci pilihan.
-func get_war_setup(war_battle_id: String) -> Dictionary[String, String]:
-	var saved: Dictionary[String, String] = {}
-	for unit_key: Variant in _war_setups.get(war_battle_id, {}):
-		saved[str(unit_key)] = str(_war_setups[war_battle_id][unit_key])
+## Isi slot pendukung terakhir untuk War Battle `war_battle_id`: kunci pasukan -> isi slot.
+func get_war_supports(war_battle_id: String) -> Dictionary[String, Array]:
+	var saved: Dictionary[String, Array] = {}
+	var stored: Dictionary = _war_supports.get(war_battle_id, {})
+	for unit_key: Variant in stored:
+		saved[str(unit_key)] = (stored[unit_key] as Array).duplicate()
 	return saved
 
 
-func set_war_setup(war_battle_id: String, setup: Dictionary[String, String]) -> void:
-	_war_setups[war_battle_id] = setup.duplicate()
+func set_war_supports(war_battle_id: String, supports: Dictionary[String, Array]) -> void:
+	_war_supports[war_battle_id] = supports.duplicate(true)
 
 
 ## Pergantian tokoh kunci berikutnya yang menunggu pemain (`{"member", "displaced"}`), atau `{}`.

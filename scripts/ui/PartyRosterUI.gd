@@ -302,7 +302,7 @@ func _move(from: PartyMemberCard, to: PartyMemberCard) -> void:
 func _get_name(character_id: String) -> String:
 	if character_id == GameState.EMPTY_SLOT:
 		return ""
-	return DataManager.read_string(DataManager.get_character(character_id), "name", character_id)
+	return CharacterNames.get_display_name(character_id)
 
 
 func _get_text(key: String) -> String:

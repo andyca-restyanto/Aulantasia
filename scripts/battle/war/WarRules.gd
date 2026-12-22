@@ -35,33 +35,89 @@ static func get_skill(skill_key: String) -> Dictionary:
 	return DataManager.read_dict(DataManager.get_entry(TABLE, "skills"), skill_key)
 
 
-## Pilihan menu Atur Unit (`setup.options`), urut seperti di file. `none` selalu yang pertama.
-static func get_setup_keys() -> Array[String]:
+## Banyaknya slot pendukung tiap pasukan yang bisa diatur (`setup.support_slots`).
+static func get_support_slots() -> int:
+	return maxi(0, DataManager.read_int(_get_setup(), "support_slots", 0))
+
+
+## Pasukan yang bisa diatur menurut `setup.editable`: `party` = pasukan pihak pemain yang dipimpin
+## karakter yang sudah direkrut (Pasukan Raiden, Yumi, Mira, Vesper, Bramwell, Peneliti Menara
+## Vespera, dan seterusnya); `commander` = hanya pasukan ber-`is_commander`. Pasukan sekutu, ras, dan
+## pendukung lain (mis. Pemanah Elf, Klan Rawa Purnama) selalu terkunci.
+static func is_setup_editable(unit: WarUnit) -> bool:
+	if unit.side != WarUnit.Team.ALLY or not has_unit(unit.unit_key):
+		return false
+	match DataManager.read_string(_get_setup(), "editable", ""):
+		"party":
+			return (
+				DataManager.has_entry("characters", unit.unit_key)
+				and GameState.is_recruited(unit.unit_key) and not GameState.is_guest(unit.unit_key))
+		"commander":
+			return unit.is_commander
+	return false
+
+
+## Peran pendukung (`setup.roles`): `archer`, `melee`, `mage`, atau `support`.
+static func get_support_role(character_id: String) -> String:
+	return DataManager.read_string(get_support(character_id), "role", "support")
+
+
+static func get_role_name(role_key: String) -> String:
+	return DataManager.read_string(
+		DataManager.read_dict(DataManager.read_dict(_get_setup(), "roles"), role_key), "name", "")
+
+
+## `true` bila peran `character_id` boleh mendukung pasukan berkelas `class_key`: pemanah hanya ke
+## pasukan pemanah, penyihir hanya ke pasukan penyihir, petarung tidak ke pemanah dan penyihir, dan
+## pendukung ke mana saja (`allowed_classes` / `blocked_classes` di `setup.roles`).
+static func can_support_class(character_id: String, class_key: String) -> bool:
+	return role_allows_class(get_support_role(character_id), class_key)
+
+
+## Aturan satu peran: `allowed_classes` (hanya kelas ini) lalu `blocked_classes` (bukan kelas ini).
+static func role_allows_class(role_key: String, class_key: String) -> bool:
+	var role: Dictionary = DataManager.read_dict(DataManager.read_dict(_get_setup(), "roles"), role_key)
+	if role.has("allowed_classes") and not DataManager.read_array(role, "allowed_classes").has(class_key):
+		return false
+	return not (role.has("blocked_classes") and DataManager.read_array(role, "blocked_classes").has(class_key))
+
+
+## Kunci peran di `setup.roles`, urut seperti di file.
+static func get_role_keys() -> Array[String]:
 	var keys: Array[String] = []
-	for key: Variant in DataManager.read_dict(DataManager.get_entry(TABLE, "setup"), "options"):
+	for key: Variant in DataManager.read_dict(_get_setup(), "roles"):
 		keys.append(str(key))
 	return keys
 
 
-static func get_setup_option(option_key: String) -> Dictionary:
-	return DataManager.read_dict(
-		DataManager.read_dict(DataManager.get_entry(TABLE, "setup"), "options"), option_key)
+static func has_support(character_id: String) -> bool:
+	return DataManager.read_dict(_get_setup(), "supports").has(character_id)
 
 
-## Berapa pasukan paling banyak memakai `option_key` di satu pertempuran; -1 = tanpa batas.
-static func get_setup_limit(option_key: String) -> int:
-	var limits: Dictionary = DataManager.read_dict(DataManager.get_entry(TABLE, "setup"), "limits")
-	return DataManager.read_int(limits, option_key, -1) if limits.has(option_key) else -1
+## Efek pendukung seorang karakter: `name`, `effect` (kunci `setup.effects`), `amount`.
+static func get_support(character_id: String) -> Dictionary:
+	return DataManager.read_dict(DataManager.read_dict(_get_setup(), "supports"), character_id)
 
 
-## `true` bila pasukan dengan `skill_key` boleh memakai pilihan ini (Rune Khusus butuh skill).
-static func can_use_setup(option_key: String, skill_key: String) -> bool:
-	var option: Dictionary = get_setup_option(option_key)
-	if option.is_empty():
-		return false
-	var needs_skill: bool = (
-		option.has("requires_skill") and DataManager.read_bool(option, "requires_skill", false))
-	return not needs_skill or not skill_key.is_empty()
+static func get_support_amount(character_id: String) -> float:
+	return DataManager.read_float(get_support(character_id), "amount", 0.0)
+
+
+static func get_support_effect(character_id: String) -> String:
+	return DataManager.read_string(get_support(character_id), "effect", "")
+
+
+## Teks efeknya, mis. "Serang +2", dari `setup.effects`.
+static func describe_support(character_id: String) -> String:
+	var amount: float = get_support_amount(character_id)
+	var effect: Dictionary = DataManager.read_dict(
+		DataManager.read_dict(_get_setup(), "effects"), get_support_effect(character_id))
+	return DataManager.read_string(effect, "text", "").format({
+		"amount": roundi(amount), "percent": roundi(amount * 100.0)})
+
+
+static func _get_setup() -> Dictionary:
+	return DataManager.get_entry(TABLE, "setup")
 
 
 ## Rentang `[min, max]` jarak petak.

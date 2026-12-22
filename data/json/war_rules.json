@@ -365,33 +365,265 @@
     }
   },
   "setup": {
-    "options": {
-      "none": {
-        "name": "Tanpa Tambahan",
-        "description": "Pasukan bertempur seperti biasa."
+    "support_slots": 2,
+    "editable": "party",
+    "roles": {
+      "archer": {
+        "name": "Pemanah",
+        "allowed_classes": [
+          "archers"
+        ]
       },
-      "attack": {
-        "name": "+Serang",
-        "description": "Serangan pasukan +2.",
-        "attack_bonus": 2
+      "melee": {
+        "name": "Petarung",
+        "blocked_classes": [
+          "archers",
+          "mages"
+        ]
       },
-      "defend": {
-        "name": "+Bertahan",
-        "description": "Pertahanan pasukan +2.",
-        "defense_bonus": 2
+      "mage": {
+        "name": "Penyihir",
+        "allowed_classes": [
+          "mages"
+        ]
       },
-      "rune": {
-        "name": "Rune Khusus",
-        "description": "Skill pasukan bisa dipakai 1 kali lagi dan 20% lebih kuat.",
-        "extra_skill_uses": 1,
-        "skill_power_bonus": 0.2,
-        "requires_skill": true
+      "support": {
+        "name": "Pendukung"
       }
     },
-    "limits": {
-      "attack": 2,
-      "defend": 2,
-      "rune": 1
+    "effects": {
+      "troops": {
+        "name": "Pasukan",
+        "text": "Pasukan +{amount}"
+      },
+      "attack": {
+        "name": "Serang",
+        "text": "Serang +{amount}"
+      },
+      "defense": {
+        "name": "Tahan",
+        "text": "Tahan +{amount}"
+      },
+      "skill_uses": {
+        "name": "Rune Khusus",
+        "text": "Rune Khusus: skill +{amount} kali"
+      },
+      "skill_power": {
+        "name": "Rune Khusus",
+        "text": "Rune Khusus: skill +{percent}%"
+      }
+    },
+    "supports": {
+      "hero_01": {
+        "name": "Sumpah Cakrawala",
+        "effect": "attack",
+        "amount": 2,
+        "role": "melee"
+      },
+      "char_02": {
+        "name": "Angin Utara",
+        "effect": "skill_power",
+        "amount": 0.2,
+        "role": "mage"
+      },
+      "char_03": {
+        "name": "Mata Perbatasan",
+        "effect": "attack",
+        "amount": 1,
+        "role": "archer"
+      },
+      "char_04": {
+        "name": "Barisan Tombak",
+        "effect": "defense",
+        "amount": 2,
+        "role": "melee"
+      },
+      "char_05": {
+        "name": "Embun Penyembuh",
+        "effect": "troops",
+        "amount": 15,
+        "role": "support"
+      },
+      "char_06": {
+        "name": "Layar Kabut",
+        "effect": "defense",
+        "amount": 1,
+        "role": "melee"
+      },
+      "char_07": {
+        "name": "Palu Bara",
+        "effect": "attack",
+        "amount": 3,
+        "role": "melee"
+      },
+      "char_08": {
+        "name": "Bahu Besi",
+        "effect": "troops",
+        "amount": 20,
+        "role": "melee"
+      },
+      "char_ch2_lyra": {
+        "name": "Jalan Pintas",
+        "effect": "attack",
+        "amount": 1,
+        "role": "melee"
+      },
+      "char_ch2_garrick": {
+        "name": "Penunggang Padang",
+        "effect": "troops",
+        "amount": 18,
+        "role": "melee"
+      },
+      "char_ch2_elara": {
+        "name": "Tabir Kabut",
+        "effect": "defense",
+        "amount": 2,
+        "role": "mage"
+      },
+      "char_ch2_bramwell": {
+        "name": "Seribu Ramuan",
+        "effect": "troops",
+        "amount": 25,
+        "role": "support"
+      },
+      "char_ch2_talia": {
+        "name": "Ransum Jujur",
+        "effect": "troops",
+        "amount": 12,
+        "role": "archer"
+      },
+      "char_ch2_thalion": {
+        "name": "Panah Perak",
+        "effect": "skill_uses",
+        "amount": 1,
+        "role": "archer"
+      },
+      "char_ch3_cassian": {
+        "name": "Seribu Langkah",
+        "effect": "skill_uses",
+        "amount": 1,
+        "role": "support"
+      },
+      "char_ch3_vespera": {
+        "name": "Lensa Langit",
+        "effect": "skill_power",
+        "amount": 0.25,
+        "role": "mage"
+      },
+      "char_ch3_evelyn": {
+        "name": "Suara Dewan",
+        "effect": "defense",
+        "amount": 1,
+        "role": "support"
+      },
+      "char_ch3_dorian": {
+        "name": "Perisai Lumbung",
+        "effect": "defense",
+        "amount": 3,
+        "role": "melee"
+      },
+      "char_ch3_stonehand": {
+        "name": "Baja Tempaan",
+        "effect": "attack",
+        "amount": 2,
+        "role": "support"
+      },
+      "char_ch3_sera": {
+        "name": "Kurir Dua Belas Desa",
+        "effect": "troops",
+        "amount": 10,
+        "role": "support"
+      },
+      "char_ch3_toby": {
+        "name": "Jembatan Darurat",
+        "effect": "troops",
+        "amount": 8,
+        "role": "support"
+      },
+      "char_ch3_kaelen": {
+        "name": "Panah Bebas",
+        "effect": "attack",
+        "amount": 2,
+        "role": "archer"
+      },
+      "char_ch3_helena": {
+        "name": "Fajar Para Terluka",
+        "effect": "troops",
+        "amount": 22,
+        "role": "support"
+      },
+      "char_ch4_fenrik": {
+        "name": "Taring Purnama",
+        "effect": "attack",
+        "amount": 3,
+        "role": "melee"
+      },
+      "char_ch4_amara": {
+        "name": "Matahari Garam",
+        "effect": "skill_power",
+        "amount": 0.15,
+        "role": "mage"
+      },
+      "char_ch4_aldric": {
+        "name": "Gerbang Fajar",
+        "effect": "defense",
+        "amount": 3,
+        "role": "melee"
+      },
+      "char_ch4_wren": {
+        "name": "Busur Ek",
+        "effect": "attack",
+        "amount": 1,
+        "role": "archer"
+      },
+      "char_ch4_nerys": {
+        "name": "Tombak Pasang",
+        "effect": "defense",
+        "amount": 2,
+        "role": "melee"
+      },
+      "char_ch4_skrit": {
+        "name": "Lorong Gelap",
+        "effect": "skill_uses",
+        "amount": 1,
+        "role": "archer"
+      },
+      "char_ch4_edda": {
+        "name": "Penjaga Arungan",
+        "effect": "defense",
+        "amount": 1,
+        "role": "support"
+      },
+      "char_ch4_marlow": {
+        "name": "Lentera Penginapan",
+        "effect": "troops",
+        "amount": 12,
+        "role": "support"
+      },
+      "char_ch4_corvina": {
+        "name": "Timbangan Dalam",
+        "effect": "attack",
+        "amount": 1,
+        "role": "support"
+      },
+      "char_ch4_ulva": {
+        "name": "Hitungan Bulan",
+        "effect": "skill_power",
+        "amount": 0.1,
+        "role": "support"
+      },
+      "char_ch4_aurel": {
+        "name": "Kaca Matahari",
+        "effect": "skill_power",
+        "amount": 0.15,
+        "role": "support"
+      },
+      "char_ch4_percival": {
+        "name": "Suara Dewan Enam",
+        "effect": "troops",
+        "amount": 14,
+        "role": "support"
+      }
     }
   },
   "units": {

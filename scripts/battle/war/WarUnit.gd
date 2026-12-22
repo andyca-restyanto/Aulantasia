@@ -36,9 +36,9 @@ var is_commander: bool = false
 ## Mengincar mulut lorong lebih dulu daripada bertarung.
 var is_rushing: bool = false
 var is_guarding: bool = false
-## Pilihan menu Atur Unit yang dipasang (`setup.options` di `war_rules.json`); `none` = tanpa tambahan.
-var setup_key: String = "none"
-## Tambahan kekuatan skill dari Rune Khusus (0,2 = 20% lebih kuat).
+## Karakter yang ditugaskan sebagai pendukung lewat menu Atur Unit (`setup.supports`).
+var supports: Array[String] = []
+## Tambahan kekuatan skill dari pendukung Rune Khusus (0,2 = 20% lebih kuat).
 var skill_power_bonus: float = 0.0
 var has_acted: bool = false:
 	set(value):
@@ -56,32 +56,32 @@ var _tint_tween: Tween
 @onready var _ring: MeshInstance3D = %Ring
 
 
-## Memasang pilihan Atur Unit sebelum pertempuran. Pilihan yang tidak dikenal atau tidak cocok
-## (Rune Khusus tanpa skill) diabaikan.
-func apply_setup(option_key: String) -> void:
-	if option_key == setup_key or not WarRules.can_use_setup(option_key, skill_key):
+## Memasang pendukung dari menu Atur Unit, sekali sebelum giliran pertama. Efeknya dijumlahkan:
+## `troops` menambah pasukan dan batasnya, `attack`/`defense` menambah serang dan tahan,
+## `skill_uses`/`skill_power` (Rune Khusus) hanya berlaku bila pasukannya punya skill.
+func apply_supports(character_ids: Array[String]) -> void:
+	if not supports.is_empty():
 		return
-	_remove_setup()
-	var option: Dictionary = WarRules.get_setup_option(option_key)
-	setup_key = option_key
-	attack += DataManager.read_float(option, "attack_bonus", 0.0) if option.has("attack_bonus") else 0.0
-	defense += DataManager.read_float(option, "defense_bonus", 0.0) if option.has("defense_bonus") else 0.0
-	if option.has("extra_skill_uses"):
-		skill_uses += DataManager.read_int(option, "extra_skill_uses", 0)
-	if option.has("skill_power_bonus"):
-		skill_power_bonus = DataManager.read_float(option, "skill_power_bonus", 0.0)
-
-
-func _remove_setup() -> void:
-	var option: Dictionary = WarRules.get_setup_option(setup_key)
-	if option.has("attack_bonus"):
-		attack -= DataManager.read_float(option, "attack_bonus", 0.0)
-	if option.has("defense_bonus"):
-		defense -= DataManager.read_float(option, "defense_bonus", 0.0)
-	if option.has("extra_skill_uses"):
-		skill_uses = maxi(0, skill_uses - DataManager.read_int(option, "extra_skill_uses", 0))
-	skill_power_bonus = 0.0
-	setup_key = "none"
+	for character_id: String in character_ids:
+		if character_id.is_empty() or supports.has(character_id) or not WarRules.has_support(character_id):
+			continue
+		supports.append(character_id)
+		var amount: float = WarRules.get_support_amount(character_id)
+		match WarRules.get_support_effect(character_id):
+			"troops":
+				max_troops += roundi(amount)
+				troops += roundi(amount)
+			"attack":
+				attack += amount
+			"defense":
+				defense += amount
+			"skill_uses":
+				if not skill_key.is_empty():
+					skill_uses += roundi(amount)
+			"skill_power":
+				if not skill_key.is_empty():
+					skill_power_bonus += amount
+	_refresh_troops()
 
 
 ## Panggil setelah node masuk scene tree.

@@ -56,6 +56,7 @@ var _item_buttons: Dictionary[String, Button] = {}
 @onready var _member_list: VBoxContainer = %MemberList
 @onready var _hint_label: Label = %HintLabel
 @onready var _quantity_row: HBoxContainer = %QuantityRow
+@onready var _quantity_title: Label = %QuantityTitle
 @onready var _minus_button: Button = %MinusButton
 @onready var _quantity_label: Label = %QuantityLabel
 @onready var _plus_button: Button = %PlusButton
@@ -260,22 +261,19 @@ func _refresh_confirm() -> void:
 	var owned: int = _get_owned_count(_selected_id)
 	var limit: int = ShopRules.get_buy_limit(price, owned, GameState.potch)
 	_quantity = clampi(_quantity, 1, maxi(limit, 1))
-	_quantity_label.text = _get_text("quantity").format({
-		"amount": _quantity, "limit": maxi(limit, 1), "total": price * _quantity})
+	# Hanya angkanya; total harganya ada di tombol Beli.
+	_quantity_title.text = _get_text("quantity")
+	_quantity_label.text = str(_quantity)
 	_minus_button.disabled = _quantity <= 1
 	_plus_button.disabled = _quantity >= limit
 	var reason: String = ShopRules.get_block_reason(price, owned, GameState.potch, _quantity)
 	_confirm_button.disabled = not reason.is_empty()
 	_confirm_button.text = _get_text("confirm_buy").format(
 		{"amount": _quantity, "price": price * _quantity})
-	if not reason.is_empty():
-		_hint_label.text = _get_text(reason).format({"max": ShopRules.get_max_owned()})
-	elif limit > 1:
-		_hint_label.text = _get_text("hint_quantity").format({
-			"left": ControlSettings.get_key_name("move_left"),
-			"right": ControlSettings.get_key_name("move_right")})
-	else:
-		_hint_label.text = _get_text("hint_buy")
+	# Tanpa petunjuk tombol saat membeli; hanya peringatan (Potch kurang, tas penuh) yang tampil.
+	_hint_label.text = (
+		"" if reason.is_empty()
+		else _get_text(reason).format({"max": ShopRules.get_max_owned()}))
 
 
 ## Mengubah jumlah beli sebanyak `step`, tetap di antara 1 dan batas `ShopRules`.
