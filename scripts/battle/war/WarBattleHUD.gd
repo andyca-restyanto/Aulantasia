@@ -25,6 +25,7 @@ var _battle_texts: Dictionary = {}
 @onready var _banner: Control = %Banner
 @onready var _banner_label: Label = %BannerLabel
 @onready var _confirm_panel: ConfirmPanel = %ConfirmPanel
+@onready var _setup_panel: WarSetupPanel = %WarSetupPanel
 
 
 func _ready() -> void:
@@ -113,6 +114,9 @@ func _describe(unit: WarUnit) -> String:
 		lines.append(get_text("unit_skill").format({
 			"name": DataManager.read_string(skill, "name", ""),
 			"description": DataManager.read_string(skill, "description", "")}))
+	if unit.setup_key != WarSetupPanel.NONE:
+		lines.append(get_text("unit_setup").format({"name": DataManager.read_string(
+			WarRules.get_setup_option(unit.setup_key), "name", "")}))
 	if unit.has_acted:
 		lines.append(get_text("unit_done"))
 	return "\n".join(lines)
@@ -153,6 +157,14 @@ func play_banner(
 	tween.tween_interval(hold_seconds)
 	tween.tween_property(_banner, "modulate:a", 0.0, 0.25)
 	await tween.finished
+
+
+## Menu Atur Unit; mengembalikan unit -> pilihan (tanpa `none`) setelah pemain selesai.
+func ask_unit_setup(
+		units: Array[WarUnit], saved: Dictionary[String, String]) -> Dictionary[String, String]:
+	_setup_panel.open(units, saved, get_text)
+	var chosen: Dictionary[String, String] = await _setup_panel.finished
+	return chosen
 
 
 func ask(message: String, confirm_key: String, cancel_key: String) -> bool:

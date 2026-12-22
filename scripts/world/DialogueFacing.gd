@@ -14,6 +14,10 @@ const MIN_DISTANCE: float = 0.3
 ## `false` = pemeran yang ditata di scene tetap menghadap arah aslinya; hanya pemain, NPC, dan anggota
 ## party yang dimunculkan PartyStage yang menoleh.
 @export var turns_stage_actors: bool = true
+## `true` = NPC dan pemeran yang bukan anggota party selalu menghadap titik tengah rombongan pemain
+## (pemain, party, dan Guest yang tampil), juga saat sesama NPC berbicara, supaya tidak memunggungi
+## rombongan. Arahnya dikunci sampai dialog selesai. Anggota party tetap menoleh ke pembicara.
+@export var npcs_face_party: bool = false
 
 ## Selama diisi, semua pemeran melihat ke sini, mis. hewan yang tidak berbicara. Kosong lagi di baris
 ## berikutnya.
@@ -36,6 +40,7 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	var party: Array[String] = GameState.active_party + GameState.guest_party
+	var party_center: Vector3 = _get_party_center(party)
 	for id: String in _cast:
 		var member: Node3D = _cast[id]
 		if not is_instance_valid(member) or not member.visible:
@@ -44,14 +49,38 @@ func _process(_delta: float) -> void:
 			if party.has(id):
 				_turn(member, CharacterSprite3D.Facing[_party_facing])
 			continue
-		var target: Node3D = focus
-		if target == null:
-			target = _cast.get(_listener_id if id == _speaker_id else _speaker_id)
-		if target == null or not target.visible:
-			continue
-		var direction: Vector3 = target.global_position - member.global_position
+		var target_position: Vector3
+		if focus != null:
+			target_position = focus.global_position
+		elif npcs_face_party and not _is_party_member(id, party):
+			target_position = party_center
+		else:
+			var target: Node3D = _cast.get(_listener_id if id == _speaker_id else _speaker_id)
+			if target == null or not target.visible:
+				continue
+			target_position = target.global_position
+		var direction: Vector3 = target_position - member.global_position
 		if direction.length() > MIN_DISTANCE * player.miniature_scale:
 			_turn(member, CharacterSprite3D.get_facing(Vector2(direction.x, direction.z)))
+
+
+func _is_party_member(id: String, party: Array[String]) -> bool:
+	return id == player.character_id or party.has(id)
+
+
+## Rata-rata posisi pemain dan anggota party yang tampil di dialog ini (termasuk yang dimunculkan
+## PartyStage), bukan hanya pemain, supaya NPC menghadap rombongan, bukan satu orang di ujungnya.
+func _get_party_center(party: Array[String]) -> Vector3:
+	var total: Vector3 = player.global_position
+	var count: int = 1
+	for id: String in _cast:
+		var member: Node3D = _cast[id]
+		if member == player or not party.has(id):
+			continue
+		if is_instance_valid(member) and member.visible:
+			total += member.global_position
+			count += 1
+	return total / count
 
 
 func _turn(member: Node3D, facing: CharacterSprite3D.Facing) -> void:

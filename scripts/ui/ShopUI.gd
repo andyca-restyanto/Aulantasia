@@ -5,6 +5,9 @@ extends CanvasLayer
 ## - `armor_shop`: beli dan jual perlengkapan, dengan perbandingan statistik tiap anggota
 ## - `rune_shop`: beli Rune, serta memasang dan melepasnya lewat RunePanel
 ##
+## Saat membeli, jumlahnya dipilih di baris jumlah (tombol -/+, atau kiri/kanan selagi tombol Beli
+## terpilih). Batasnya dari `ShopRules` (Potch, batas sekali beli, batas simpan).
+##
 ## Nama dan isi toko dari `shops.json`, harga dari `items_equip.json` dan `runes.json`, dan
 ## semua teks dari `menu_text.json`.
 
@@ -31,6 +34,8 @@ var _facility_id: String = ""
 var _stock: Array[String] = []
 var _mode: Mode = Mode.BUY
 var _selected_id: String = ""
+## Jumlah yang akan dibeli untuk `_selected_id`; kembali ke 1 tiap ganti barang.
+var _quantity: int = 1
 ## ID item -> tombolnya di daftar.
 var _item_buttons: Dictionary[String, Button] = {}
 
@@ -50,6 +55,10 @@ var _item_buttons: Dictionary[String, Button] = {}
 @onready var _members_title_label: Label = %MembersTitleLabel
 @onready var _member_list: VBoxContainer = %MemberList
 @onready var _hint_label: Label = %HintLabel
+@onready var _quantity_row: HBoxContainer = %QuantityRow
+@onready var _minus_button: Button = %MinusButton
+@onready var _quantity_label: Label = %QuantityLabel
+@onready var _plus_button: Button = %PlusButton
 @onready var _confirm_button: Button = %ConfirmButton
 
 
@@ -62,6 +71,9 @@ func _ready() -> void:
 	_sell_tab.pressed.connect(_on_sell_tab_pressed)
 	_close_button.pressed.connect(close)
 	_confirm_button.pressed.connect(_on_confirm_button_pressed)
+	_confirm_button.gui_input.connect(_on_confirm_button_gui_input)
+	_minus_button.pressed.connect(_change_quantity.bind(-1))
+	_plus_button.pressed.connect(_change_quantity.bind(1))
 	EventBus.shop_requested.connect(_on_event_bus_shop_requested)
 	if get_tree().current_scene == self:
 		open(preview_town_id, preview_facility_id)
@@ -216,6 +228,8 @@ func _get_owned_count(item_id: String) -> int:
 # --- Rincian ---
 
 func _show_item(item_id: String) -> void:
+	if item_id != _selected_id:
+		_quantity = 1
 	_selected_id = item_id
 	for other: String in _item_buttons:
 		_item_buttons[other].theme_type_variation = (
@@ -237,13 +251,44 @@ func _show_item(item_id: String) -> void:
 func _refresh_confirm() -> void:
 	var is_buying: bool = _mode == Mode.BUY
 	var price: int = _get_price(_selected_id)
-	_confirm_button.disabled = is_buying and GameState.potch < price
-	_confirm_button.text = _get_text("confirm_buy" if is_buying else "confirm_sell").format(
-		{"price": price})
-	if _confirm_button.disabled:
-		_hint_label.text = _get_text("hint_potch")
+	_quantity_row.visible = is_buying
+	if not is_buying:
+		_confirm_button.disabled = false
+		_confirm_button.text = _get_text("confirm_sell").format({"price": price})
+		_hint_label.text = _get_text("hint_sell")
+		return
+	var owned: int = _get_owned_count(_selected_id)
+	var limit: int = ShopRules.get_buy_limit(price, owned, GameState.potch)
+	_quantity = clampi(_quantity, 1, maxi(limit, 1))
+	_quantity_label.text = _get_text("quantity").format({
+		"amount": _quantity, "limit": maxi(limit, 1), "total": price * _quantity})
+	_minus_button.disabled = _quantity <= 1
+	_plus_button.disabled = _quantity >= limit
+	var reason: String = ShopRules.get_block_reason(price, owned, GameState.potch, _quantity)
+	_confirm_button.disabled = not reason.is_empty()
+	_confirm_button.text = _get_text("confirm_buy").format(
+		{"amount": _quantity, "price": price * _quantity})
+	if not reason.is_empty():
+		_hint_label.text = _get_text(reason).format({"max": ShopRules.get_max_owned()})
+	elif limit > 1:
+		_hint_label.text = _get_text("hint_quantity").format({
+			"left": ControlSettings.get_key_name("move_left"),
+			"right": ControlSettings.get_key_name("move_right")})
 	else:
-		_hint_label.text = _get_text("hint_buy" if is_buying else "hint_sell")
+		_hint_label.text = _get_text("hint_buy")
+
+
+## Mengubah jumlah beli sebanyak `step`, tetap di antara 1 dan batas `ShopRules`.
+func _change_quantity(step: int) -> void:
+	if _mode != Mode.BUY or _selected_id.is_empty():
+		return
+	var limit: int = ShopRules.get_buy_limit(
+		_get_price(_selected_id), _get_owned_count(_selected_id), GameState.potch)
+	var new_quantity: int = clampi(_quantity + step, 1, maxi(limit, 1))
+	if new_quantity == _quantity:
+		return
+	_quantity = new_quantity
+	_refresh_confirm()
 
 
 func _clear_details() -> void:
@@ -329,6 +374,19 @@ func _on_item_button_pressed() -> void:
 		_confirm_button.grab_focus()
 
 
+## Kiri/kanan selagi tombol Beli terpilih mengubah jumlah, bukan memindah fokus.
+func _on_confirm_button_gui_input(event: InputEvent) -> void:
+	if _mode != Mode.BUY:
+		return
+	if event.is_action_pressed(&"ui_left", true):
+		_change_quantity(-1)
+	elif event.is_action_pressed(&"ui_right", true):
+		_change_quantity(1)
+	else:
+		return
+	_confirm_button.accept_event()
+
+
 func _on_confirm_button_pressed() -> void:
 	if _mode == Mode.BUY:
 		_buy(_selected_id)
@@ -337,10 +395,14 @@ func _on_confirm_button_pressed() -> void:
 
 
 func _buy(item_id: String) -> void:
+	var amount: int = _quantity
 	var is_bought: bool = (
-		GameState.buy_rune(item_id) if _is_rune_shop() else GameState.buy_item(item_id))
+		GameState.buy_rune(item_id, amount) if _is_rune_shop()
+		else GameState.buy_item(item_id, amount))
 	if not is_bought:
+		_refresh_confirm()
 		return
+	_quantity = 1
 	_refresh_labels()
 	_refresh_confirm()
 	# Tombol yang mati tidak bisa memegang fokus.
@@ -351,7 +413,8 @@ func _buy(item_id: String) -> void:
 		hint_key = "hint_bought_rune"
 	elif _get_goods(item_id).has("slot"):
 		hint_key = "hint_bought_gear"
-	_hint_label.text = _get_text(hint_key).format({"name": _get_item_name(item_id)})
+	_hint_label.text = _get_text(hint_key).format(
+		{"name": _get_item_name(item_id), "amount": amount})
 
 
 func _sell(item_id: String) -> void:

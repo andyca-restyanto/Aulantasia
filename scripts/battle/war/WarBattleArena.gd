@@ -89,6 +89,7 @@ func _ready() -> void:
 	EventBus.war_battle_started.emit(war_battle_id)
 	if not _is_retry:
 		await _play_dialogue(DataManager.read_optional_string(_data, "intro_dialogue"))
+	await _ask_unit_setup()
 	_begin_ally_phase()
 
 
@@ -486,7 +487,8 @@ func _use_skill(unit: WarUnit, cell: Vector2i) -> void:
 
 
 func _apply_skill(unit: WarUnit, target: WarUnit, skill: Dictionary, color: Color) -> void:
-	var power: float = DataManager.read_float(skill, "power", 0.0)
+	# Rune Khusus (menu Atur Unit) memperkuat damage dan pemulihan skill.
+	var power: float = DataManager.read_float(skill, "power", 0.0) * (1.0 + unit.skill_power_bonus)
 	match DataManager.read_string(skill, "effect", ""):
 		"damage":
 			BattleEffect.spawn(BURST_SCENE, self, target.position + HIT_LIFT, color)
@@ -684,6 +686,22 @@ func _spawn_unit(unit_key: String, side: WarUnit.Team, wanted: Vector2i) -> void
 		unit.position = _grid.get_world(cell)
 		(_allies if side == WarUnit.Team.ALLY else _enemies).append(unit)
 		return
+
+
+## Menu Atur Unit, terbuka sendiri tepat sebelum giliran pertama. Pilihan sebelumnya untuk
+## pertempuran ini (`GameState.get_war_setup()`) dipakai lagi, juga saat mengulang.
+func _ask_unit_setup() -> void:
+	var units: Array[WarUnit] = []
+	for unit: WarUnit in _allies:
+		if WarRules.has_unit(unit.unit_key):
+			units.append(unit)
+	if units.is_empty() or WarRules.get_setup_keys().size() <= 1:
+		return
+	var saved: Dictionary[String, String] = GameState.get_war_setup(war_battle_id)
+	var chosen: Dictionary[String, String] = await _hud.ask_unit_setup(units, saved)
+	GameState.set_war_setup(war_battle_id, chosen)
+	for unit: WarUnit in units:
+		unit.apply_setup(chosen.get(unit.unit_key, "none"))
 
 
 func _read_cell(value: Variant) -> Vector2i:

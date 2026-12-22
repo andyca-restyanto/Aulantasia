@@ -27,7 +27,7 @@ size = Vector3(110, 1, 110)
 
 [sub_resource type="BoxMesh" id="Land_LandMain"]
 material = ExtResource("mat_cave")
-size = Vector3(52, 1.2, 19)
+size = Vector3(52, 1.2, 13)
 
 [sub_resource type="BoxMesh" id="Land_CliffBase"]
 material = ExtResource("mat_cave_rock")
@@ -88,7 +88,7 @@ transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.0
 shape = SubResource("FloorShape")
 
 [node name="LandMain" type="MeshInstance3D" parent="Ground"]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, -0.600, -4.500)
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, -0.600, -1.500)
 mesh = SubResource("Land_LandMain")
 
 [node name="CliffBase" type="MeshInstance3D" parent="Ground"]
@@ -119,27 +119,29 @@ piece = ExtResource("caverock")
 piece_length = 1.6
 trees = Array[PackedScene]([ExtResource("cavecliff")])
 tree_rows = 2
-tree_distance = 2.2
+tree_distance = 5.8
 tree_spacing = 2.4
+piece_offset = 2.0
 
 [node name="EastNorth" type="Node3D" parent="Boundary"]
 script = ExtResource("townboundary")
 points = PackedVector2Array(20.0, -4.6, 20.0, -1.6)
+
+[node name="EastNorthRocks" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(20.0, -5.24, 20.0, -3.64)
 piece = ExtResource("caverock")
 piece_length = 1.6
-trees = Array[PackedScene]([ExtResource("cavecliff")])
-tree_rows = 1
-tree_distance = 2.2
-tree_spacing = 2.4
+piece_offset = 2.0
 
 [node name="EastSouth" type="Node3D" parent="Boundary"]
 script = ExtResource("townboundary")
 points = PackedVector2Array(20.0, 2.6, 20.0, 4.6)
-piece = ExtResource("caverock")
-piece_length = 1.6
+piece = ExtResource("fence")
+piece_length = 2.0
 trees = Array[PackedScene]([ExtResource("cavecliff")])
 tree_rows = 0
-tree_distance = 2.2
+tree_distance = 5.8
 tree_spacing = 2.4
 
 [node name="South" type="Node3D" parent="Boundary"]
@@ -149,28 +151,29 @@ piece = ExtResource("fence")
 piece_length = 2.0
 trees = Array[PackedScene]([ExtResource("cavecliff")])
 tree_rows = 0
-tree_distance = 2.2
+tree_distance = 5.8
 tree_spacing = 2.4
 
 [node name="WestSouth" type="Node3D" parent="Boundary"]
 script = ExtResource("townboundary")
 points = PackedVector2Array(-20.0, 4.6, -20.0, 2.6)
-piece = ExtResource("caverock")
-piece_length = 1.6
+piece = ExtResource("fence")
+piece_length = 2.0
 trees = Array[PackedScene]([ExtResource("cavecliff")])
 tree_rows = 0
-tree_distance = 2.2
+tree_distance = 5.8
 tree_spacing = 2.4
 
 [node name="WestNorth" type="Node3D" parent="Boundary"]
 script = ExtResource("townboundary")
 points = PackedVector2Array(-20.0, -1.6, -20.0, -4.6)
+
+[node name="WestNorthRocks" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(-20.0, -3.16, -20.0, -4.76)
 piece = ExtResource("caverock")
 piece_length = 1.6
-trees = Array[PackedScene]([ExtResource("cavecliff")])
-tree_rows = 1
-tree_distance = 2.2
-tree_spacing = 2.4
+piece_offset = 2.0
 
 [node name="EastCap" type="Node3D" parent="Boundary"]
 script = ExtResource("townboundary")

@@ -25,6 +25,12 @@ const WALL_HEIGHT: float = 3.0
 	set(value):
 		piece_length = value
 		_request_rebuild()
+## Geser potongan ke luar garis (tabrakan tetap di garis). Untuk potongan tebal yang menjorok ke
+## dalam, mis. `CaveRock.tscn` (sekitar 2 unit), supaya pemain tidak tampak masuk ke dalamnya.
+@export_range(0.0, 5.0, 0.1) var piece_offset: float = 0.0:
+	set(value):
+		piece_offset = value
+		_request_rebuild()
 @export_group("Pohon di Luar")
 @export var trees: Array[PackedScene] = []:
 	set(value):
@@ -109,8 +115,9 @@ func _place_pieces(places: Array[Transform3D], from: Vector2, to: Vector2) -> vo
 	var count: int = maxi(1, roundi(from.distance_to(to) / piece_length))
 	var stretch: float = from.distance_to(to) / (count * piece_length)
 	var turn: Basis = _get_basis(from, to) * Basis.from_scale(Vector3(stretch, 1.0, 1.0))
+	var outward: Vector2 = (to - from).normalized().orthogonal() * piece_offset
 	for index: int in count:
-		var place: Vector2 = from.lerp(to, (index + 0.5) / count)
+		var place: Vector2 = from.lerp(to, (index + 0.5) / count) + outward
 		places.append(Transform3D(turn, Vector3(place.x, 0.0, place.y)))
 
 

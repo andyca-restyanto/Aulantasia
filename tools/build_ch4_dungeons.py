@@ -41,16 +41,17 @@ THEMES = {
               "north": "Cliff.tscn", "south": "Fence.tscn", "trees": "Pine.tscn",
               "env": ("Color(1, 0.88, 0.74, 1)", 1.4, "Color(0.7, 0.74, 0.82, 1)", "Color(0.72, 0.78, 0.86, 1)",
                       "Color(0.82, 0.86, 0.9, 1)")},
+    # `rock_offset`: batu gua digeser ke luar garis tabrakannya; lihat `CAVE_*` di atas `cliff_path()`.
     # Gudang di bawah tanah: lantai papan, dinding batu, kanal garam di selatan, cahaya obor redup.
     "vault": {"scene": "SaltVault", "map": "eastern_salt_vault", "land": "res://assets/textures/mat_stone_brick.tres",
               "base": "res://assets/textures/mat_cave_rock.tres", "road": "res://assets/textures/mat_planks.tres",
-              "north": "CaveRock.tscn", "south": "Fence.tscn", "trees": "CaveCliff.tscn",
+              "north": "CaveRock.tscn", "south": "Fence.tscn", "trees": "CaveCliff.tscn", "rock_offset": 2.0,
               "env": ("Color(1, 0.8, 0.6, 1)", 0.7, "Color(0.5, 0.52, 0.6, 1)", "Color(0.06, 0.07, 0.09, 1)",
                       "Color(0.18, 0.2, 0.24, 1)")},
     # Tambang Kobold: lantai gua, rel tanah, dinding batu, sungai bawah tanah di selatan, cahaya tungku jingga.
     "mine": {"scene": "GreyMine", "map": "eastern_grey_mine", "land": "res://assets/textures/mat_cave.tres",
              "base": "res://assets/textures/mat_cave_rock.tres", "road": "res://assets/textures/mat_patch_dirt.tres",
-             "north": "CaveRock.tscn", "south": "Fence.tscn", "trees": "CaveCliff.tscn",
+             "north": "CaveRock.tscn", "south": "Fence.tscn", "trees": "CaveCliff.tscn", "rock_offset": 2.0,
              "env": ("Color(1, 0.76, 0.5, 1)", 0.75, "Color(0.56, 0.5, 0.46, 1)", "Color(0.05, 0.04, 0.04, 1)",
                      "Color(0.2, 0.15, 0.12, 1)")},
     # Menara Dawnspire: lantai bata, tembok batu di utara, parit di selatan, cahaya pagi.
@@ -85,6 +86,21 @@ def chest(s, n, x, z, table="ch4_chain_post"):
            transform=xf(x, 0, z), chest_id=f'"{table}_{n}"', loot_table_id=f'"{table}_{n}"')
 
 
+# Ukuran `CaveRock.tscn` (diukur dari mesh-nya): menjorok 2,1 ke dalam garis, dan sepanjang garis dari -2,36
+# sampai +2,84 dari pusatnya. `CaveCliff.tscn` sebagai "pohon" berputar acak, skala sampai 1,2, dan bergeser
+# 0,3, jadi jangkauannya sampai sekitar 5,7 ke segala arah; barisnya harus lebih jauh dari itu supaya tidak
+# melewati tembok. Di sisi pintu, batunya dipasang sebagai node tampilan terpisah (tabrakannya tetap di garis
+# asli) yang pusatnya diatur supaya ujungnya berhenti tepat di tepi utara celah pintu (z -1,6). Sisi
+# selatan pintu memakai pagar seperti tepi selatan: batu setinggi 4 unit di sana berdiri di antara kamera
+# dan pemain, sehingga menutupinya di ambang pintu.
+CAVE_TREE_DISTANCE = 5.8
+CAVE_DOOR_ROCKS = {
+    "EastNorth": "20.0, -5.24, 20.0, -3.64",   # arah +z: ujung +2,84 di z -1,6
+    "WestNorth": "-20.0, -3.16, -20.0, -4.76",  # arah -z: ujung -2,36 di z -1,6
+}
+CAVE_DOOR_FENCES = ("EastSouth", "WestSouth")
+
+
 def cliff_path(n, west, east, encounters, theme="chain", name="", map_id=""):
     """Kerangka satu layar lorong barat-timur; `west`/`east` = (scene, spawn[, required_flag]).
 
@@ -102,8 +118,10 @@ def cliff_path(n, west, east, encounters, theme="chain", name="", map_id=""):
     floor = s.sub("BoxShape3D", "FloorShape", size="Vector3(110, 1, 110)")
     s.node('[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]',
            transform=xf(0, -0.5, 0), shape=floor)
-    # Daratan berhenti di z 5; di selatannya sungai yang tidak bisa diinjak.
-    land(s, "LandMain", 0, -4.5, 52, 19, t["land"])
+    # Daratan dari kaki tebing (z -8) sampai z 5; di selatannya sungai yang tidak bisa diinjak. Kedua kotak
+    # bersambung tanpa tumpang tindih: permukaan atasnya sama tinggi (y 0), jadi bagian yang menumpuk
+    # berkedip (z-fighting), paling jelas di Kolam Bulan Tenggelam.
+    land(s, "LandMain", 0, -1.5, 52, 13, t["land"])
     land(s, "CliffBase", 0, -11, 52, 6, t["base"])
     patch(s, "Road", t["road"], 0, ROAD_Z, 42, 3.0)
     water(s, "River", 0, 9, 52, 8)
@@ -113,6 +131,7 @@ def cliff_path(n, west, east, encounters, theme="chain", name="", map_id=""):
     boundary = s.res("Script", "res://scripts/world/TownBoundary.gd")
     cliff, fence = s.res("PackedScene", P + t["north"]), s.res("PackedScene", P + t["south"])
     pine = s.res("PackedScene", P + t["trees"])
+    offset = t.get("rock_offset", 0.0)
     for name, points, piece, length, rows in (
             ("North", f"{WEST_X}, -4.6, {EAST_X}, -4.6", cliff, 1.6, 2),
             ("EastNorth", f"{EAST_X}, -4.6, {EAST_X}, -1.6", cliff, 1.6, 1),
@@ -121,9 +140,22 @@ def cliff_path(n, west, east, encounters, theme="chain", name="", map_id=""):
             *((("WestSouth", f"{WEST_X}, 4.6, {WEST_X}, 2.6", cliff, 1.6, 0),
                ("WestNorth", f"{WEST_X}, -1.6, {WEST_X}, -4.6", cliff, 1.6, 1)) if west else
               (("West", f"{WEST_X}, 4.6, {WEST_X}, -4.6", cliff, 1.6, 1),))):
+        if offset and name in CAVE_DOOR_ROCKS:
+            # Tabrakan saja di garis asli, lalu batunya sendiri tanpa tebing di belakang.
+            s.node(f'[node name="{name}" type="Node3D" parent="Boundary"]', script=boundary,
+                   points=f"PackedVector2Array({points})")
+            s.node(f'[node name="{name}Rocks" type="Node3D" parent="Boundary"]', script=boundary,
+                   points=f"PackedVector2Array({CAVE_DOOR_ROCKS[name]})", piece=piece, piece_length=length,
+                   piece_offset=offset)
+            continue
+        if offset and name in CAVE_DOOR_FENCES:
+            piece, length, rows = fence, 2.0, 0
+        extra = {"piece_offset": offset} if offset and piece == cliff else {}
+        distance = CAVE_TREE_DISTANCE if offset else 2.2
         s.node(f'[node name="{name}" type="Node3D" parent="Boundary"]', script=boundary,
                points=f"PackedVector2Array({points})", piece=piece, piece_length=length,
-               trees=f"Array[PackedScene]([{pine}])", tree_rows=rows, tree_distance=2.2, tree_spacing=2.4)
+               trees=f"Array[PackedScene]([{pine}])", tree_rows=rows, tree_distance=distance, tree_spacing=2.4,
+               **extra)
 
     # Celah pintu di tepi timur/barat ditutup kantong tabrakan berbentuk U di belakangnya, supaya pemain
     # tidak berjalan keluar tembok selama `MapExit`-nya belum aktif (flag belum menyala, baru muncul di

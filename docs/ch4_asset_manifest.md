@@ -63,6 +63,12 @@ Palet per kota ada di `TOWNS` pada `tools/recolor_ch4_npcs.py`. Kepala (40% atas
 | Howlfen | `npc_ch4_howlfen_villager` | `npc_ch4_lycan_citizen` | ada | ada |
 | Howlfen | `npc_ch4_howlfen_elder` | `npc_ch4_lycan_citizen` | ada | ada |
 | Howlfen | `npc_ch4_howlfen_siege_soldier` | `npc_gate_guard` | ada | - |
+| Howlfen | `npc_ch4_howlfen_innkeeper` | `npc_ch4_howlfen_packmother` | ada | ada |
+| Howlfen | `npc_ch4_howlfen_item_seller` | `npc_ch4_lycan_citizen` | ada | ada |
+| Howlfen | `npc_ch4_howlfen_moonwatcher` | `npc_ch4_howlfen_packmother` | ada | ada |
+| Howlfen | `npc_ch4_howlfen_reedcutter` | `npc_ch4_lycan_citizen` | ada | ada |
+| Howlfen | `npc_ch4_howlfen_drummer` | `npc_ch4_lycan_citizen` | ada | ada |
+| Howlfen | `npc_ch4_howlfen_frogcatcher` | `npc_ch4_lycan_citizen` | ada | ada |
 | Burrowdeep | `npc_ch4_burrowdeep_villager` | `npc_ch4_kobold_citizen` | ada | ada |
 | Burrowdeep | `npc_ch4_burrowdeep_merchant` | `npc_ch4_kobold_citizen` | ada | ada |
 | Burrowdeep | `npc_ch4_burrowdeep_miner` | `npc_miner` | ada | - |
@@ -79,13 +85,13 @@ Palet per kota ada di `TOWNS` pada `tools/recolor_ch4_npcs.py`. Kepala (40% atas
 
 Sheet dan potret yang dirujuk `data/json/` (path langsung, atau `portrait_prefix` untuk potret). Gambar mentah dan acuan tidak dimuat game, jadi tidak dihitung.
 
-- Dirujuk data: 142 berkas.
+- Dirujuk data: 156 berkas.
 - Belum dirujuk: 0 berkas.
 
 ## 5. Ringkasan
 
 - Generated: 147/147 gambar mentah ada.
-- Recolor: 24/24 NPC general ada.
+- Recolor: 30/30 NPC general ada.
 
 ## 6. Melanjutkan
 

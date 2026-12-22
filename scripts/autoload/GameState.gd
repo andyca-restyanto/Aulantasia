@@ -178,9 +178,17 @@ var _last_story_guests: Array[String] = []
 var _absent_members: Dictionary[String, int] = {}
 ## Anggota baru yang datang saat party penuh dan belum diputuskan pemain (lihat PartyRosterUI).
 var _pending_party_choices: Array[String] = []
+## Tokoh kunci yang dimasukkan ke party penuh dan menggeser seseorang, belum dikonfirmasi pemain:
+## tiap entri `{"member": tokoh kunci, "displaced": yang tergeser}`. PartyRosterUI membukanya
+## setelah dialog supaya pemain memilih sendiri siapa yang keluar. Tidak disimpan: bila permainan
+## dimuat ulang sebelum itu, susunan otomatisnya yang berlaku.
+var _story_swaps: Array[Dictionary] = []
 ## Anggota yang dipindah ke bar markas karena cadangan melebihi `get_reserve_limit()` dan belum
 ## diberitahukan ke pemain (lihat `take_reserve_overflow()`).
 var _reserve_overflow: Array[String] = []
+## Pilihan menu Atur Unit tiap War Battle: ID pertempuran -> (unit -> pilihan). Hanya selama
+## permainan berjalan, supaya pertempuran yang diulang memakai susunan yang sama.
+var _war_setups: Dictionary[String, Dictionary] = {}
 var _item_counts: Dictionary[String, int] = {}
 var _potch: int = 0
 ## Rune yang dimiliki party tetapi tidak sedang dipasang: ID rune -> jumlah.
@@ -203,7 +211,9 @@ func reset_new_game() -> void:
 	_guest_ids.clear()
 	_absent_members.clear()
 	_pending_party_choices.clear()
+	_story_swaps.clear()
 	_reserve_overflow.clear()
+	_war_setups.clear()
 	_item_counts.clear()
 	_rune_stash.clear()
 	_set_potch(0)
@@ -379,6 +389,7 @@ func load_game(slot_id: int) -> bool:
 			and is_combatant(str(character_id))
 			else EMPTY_SLOT)
 	_pending_party_choices.clear()
+	_story_swaps.clear()
 	_absent_members.clear()
 	# Simpanan dari sebelum ada anggota yang dipinjam cerita tidak punya kunci ini.
 	if data.has("absent_members"):
@@ -1057,19 +1068,31 @@ func spend_potch(amount: int) -> bool:
 	return true
 
 
-## Membeli satu item seharga `buy_price`. Mengembalikan `false` jika uangnya kurang.
-func buy_item(item_id: String) -> bool:
-	if not spend_potch(DataManager.read_int(DataManager.get_item(item_id), "buy_price", 0)):
+## Membeli `amount` item seharga `buy_price` masing-masing. Semua diperiksa dulu (Potch dan batas
+## `ShopRules`); bila satu syarat gagal, tidak ada yang berubah dan hasilnya `false`.
+func buy_item(item_id: String, amount: int = 1) -> bool:
+	if amount < 1 or not DataManager.has_entry(DataManager.ITEM_TABLE, item_id):
 		return false
-	add_item(item_id)
+	var price: int = DataManager.read_int(DataManager.get_item(item_id), "buy_price", 0)
+	if not ShopRules.get_block_reason(price, get_item_count(item_id), _potch, amount).is_empty():
+		return false
+	if amount > ShopRules.get_max_per_purchase() or not spend_potch(price * amount):
+		return false
+	add_item(item_id, amount)
 	return true
 
 
-## Membeli satu Rune seharga `buy_price` ke simpanan party. `false` jika uangnya kurang.
-func buy_rune(rune_id: String) -> bool:
-	if not spend_potch(DataManager.read_int(DataManager.get_rune(rune_id), "buy_price", 0)):
+## Membeli `amount` Rune ke simpanan party, dengan pemeriksaan yang sama seperti `buy_item()`.
+func buy_rune(rune_id: String, amount: int = 1) -> bool:
+	if amount < 1 or not DataManager.has_entry("runes", rune_id):
 		return false
-	add_rune(rune_id)
+	var price: int = DataManager.read_int(DataManager.get_rune(rune_id), "buy_price", 0)
+	if not ShopRules.get_block_reason(price, get_stashed_rune_count(rune_id), _potch, amount).is_empty():
+		return false
+	if amount > ShopRules.get_max_per_purchase() or not spend_potch(price * amount):
+		return false
+	for _index: int in amount:
+		add_rune(rune_id)
 	return true
 
 
@@ -1216,6 +1239,40 @@ func finish_party_choice() -> void:
 	_pending_party_choices.pop_front()
 
 
+## Pilihan Atur Unit terakhir untuk War Battle `war_battle_id`: unit -> kunci pilihan.
+func get_war_setup(war_battle_id: String) -> Dictionary[String, String]:
+	var saved: Dictionary[String, String] = {}
+	for unit_key: Variant in _war_setups.get(war_battle_id, {}):
+		saved[str(unit_key)] = str(_war_setups[war_battle_id][unit_key])
+	return saved
+
+
+func set_war_setup(war_battle_id: String, setup: Dictionary[String, String]) -> void:
+	_war_setups[war_battle_id] = setup.duplicate()
+
+
+## Pergantian tokoh kunci berikutnya yang menunggu pemain (`{"member", "displaced"}`), atau `{}`.
+## Entri yang sudah tidak berlaku (tokohnya tidak lagi di party, atau yang tergeser sudah kembali)
+## dibuang lebih dulu.
+func get_pending_story_swap() -> Dictionary:
+	while not _story_swaps.is_empty():
+		var swap: Dictionary = _story_swaps[0]
+		var displaced: String = DataManager.read_string(swap, "displaced", EMPTY_SLOT)
+		if (
+				_party_slots.has(DataManager.read_string(swap, "member", EMPTY_SLOT))
+				and is_recruited(displaced) and not _party_slots.has(displaced)
+				and not is_absent(displaced)):
+			return swap
+		_story_swaps.pop_front()
+	return {}
+
+
+## Panggil setelah pemain memutuskan pergantian `get_pending_story_swap()`.
+func finish_story_swap() -> void:
+	if not _story_swaps.is_empty():
+		_story_swaps.pop_front()
+
+
 ## Tokoh utama selalu ikut karena ia yang tampil di peta, begitu juga tokoh kunci fase cerita ini.
 func can_leave_party(character_id: String) -> bool:
 	return (
@@ -1279,6 +1336,13 @@ func _seat_story_members() -> void:
 		if slot == -1:
 			push_warning("GameState: tidak ada tempat untuk tokoh kunci '%s'." % character_id)
 			continue
+		var displaced: String = _party_slots[slot]
+		if displaced != EMPTY_SLOT:
+			# Yang tergeser ke cadangan, atau ke bar bila cadangan sudah penuh, supaya batasnya
+			# tetap terjaga. Pemain lalu memilih sendiri siapa yang keluar (PartyRosterUI).
+			_roster[displaced].awaiting_hq_bar = is_reserve_full()
+			_story_swaps.append({"member": character_id, "displaced": displaced})
+			EventBus.story_member_required.emit(character_id, displaced)
 		_party_slots[slot] = character_id
 		_roster[character_id].awaiting_hq_bar = false
 		_pending_party_choices.erase(character_id)

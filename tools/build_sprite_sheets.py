@@ -4,7 +4,7 @@ Jalankan dari folder proyek (butuh Python dengan Pillow dan NumPy):
 
     python tools/build_sprite_sheets.py
 
-Masukan di assets/sprites/, assets/sprites/ch3/, atau assets/sprites/ch4/ (hasil tools/nano_banana.py
+Masukan di assets/sprites/, assets/sprites/ch3/, assets/sprites/ch4/, atau assets/sprites/ch4/npc/ (hasil tools/nano_banana.py
 dan tools/openrouter_nanobanana3.py); hasilnya selalu ditulis ke assets/sprites/:
     {id}_battle_sheet.jpeg, {id}_battle_enemy_sheet.jpeg
         -> {id}_battle_sheet.png (512x384)
@@ -31,7 +31,7 @@ from PIL import Image, ImageFilter
 
 SPRITES = Path("assets/sprites")
 # Folder gambar mentah; yang lebih awal didahulukan bila nama berkasnya sama.
-SOURCES = [SPRITES / "ch4", SPRITES / "ch3", SPRITES]
+SOURCES = [SPRITES / "ch4", SPRITES / "ch4" / "npc", SPRITES / "ch3", SPRITES]
 FRAME = 128
 COLUMNS, ROWS = 4, 3
 # Urutan baris = CharacterSprite3D.Facing dari DOWN sampai UP.

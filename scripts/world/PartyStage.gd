@@ -19,6 +19,8 @@ const PATH_RADIUS: float = 0.2
 const BODY_HEIGHT: float = 0.5
 ## Penghuni kastil yang lebih jauh dari ini dipanggil mendekat bila ikut berbicara.
 const TALKING_DISTANCE: float = 6.0
+## Pembicara yang lebih jauh dari ini dari pemain kemungkinan di luar layar (hanya untuk log debug).
+const MISSING_CAST_DISTANCE: float = 9.0
 
 @export var player: PlayerController3D
 ## Tempat berdiri di sekitar pemain, dari yang diutamakan. Dikalikan `miniature_scale` pemain.
@@ -124,11 +126,50 @@ func _add_actor(
 	actor.enter()
 
 
+## Build debug: menulis pembicara dialog yang tidak tampil di peta, atau berdiri terlalu jauh dari pemain
+## sehingga di luar layar. Baris ber-`condition` dilewati karena belum tentu tampil.
+func _report_missing_cast(dialogue_id: String) -> void:
+	var present: Dictionary[String, float] = {}
+	for member: Node in get_tree().get_nodes_in_group(CAST_GROUP):
+		var actor: DialogueActor = member as DialogueActor
+		var npc: NPCInteractable = member as NPCInteractable
+		var cast_id: String = ""
+		if actor != null and actor.dialogue_id == dialogue_id:
+			# Yang masuk belakangan dihitung di tempat berdirinya.
+			cast_id = actor.npc_id
+			present[cast_id] = actor.get_stage_position().distance_to(player.global_position)
+		elif npc != null and npc.visible and npc.is_inside_tree():
+			cast_id = npc.npc_id
+			var distance: float = npc.global_position.distance_to(player.global_position)
+			present[cast_id] = minf(present.get(cast_id, INF), distance)
+	for node: Variant in DataManager.read_array(DataManager.get_dialogue(dialogue_id), "nodes"):
+		if not node is Dictionary or (node as Dictionary).has("condition"):
+			continue
+		var speaker_id: String = DataManager.read_optional_string(node, "speaker_id")
+		if speaker_id.is_empty() or speaker_id == player.character_id or not _is_known_actor(speaker_id):
+			continue
+		if not present.has(speaker_id):
+			push_warning("[DialogueCast] %s: pembicara '%s' tidak tampil di peta." % [dialogue_id, speaker_id])
+		elif present[speaker_id] > MISSING_CAST_DISTANCE:
+			push_warning("[DialogueCast] %s: pembicara '%s' berdiri %.1f unit dari pemain (di luar layar)." % [
+				dialogue_id, speaker_id, present[speaker_id]])
+		present[speaker_id] = 0.0
+
+
+func _is_known_actor(actor_id: String) -> bool:
+	for table_name: String in ["characters", "monsters", "npcs"]:
+		if DataManager.has_entry(table_name, actor_id):
+			return true
+	return false
+
+
 func _on_event_bus_dialogue_started(dialogue_id: String) -> void:
 	# Ucapan satu baris warga tidak ada di `dialogue.json`. Pemain yang tersembunyi sedang dipakai
 	# adegan lain, misalnya masih tidur.
 	if DataManager.has_entry("dialogue", dialogue_id) and player.visible:
 		_stage_party(dialogue_id)
+		if OS.is_debug_build():
+			_report_missing_cast(dialogue_id)
 
 
 func _on_event_bus_dialogue_finished(_dialogue_id: String) -> void:

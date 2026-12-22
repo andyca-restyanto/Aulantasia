@@ -271,6 +271,11 @@ func _show_detail(card: PartyMemberCard) -> void:
 			"next": LevelRules.get_experience_to_next(state.level)}))
 	for stat: String in stats:
 		parts.append("%s %d" % [GearText.get_stat_name(stat), stats[stat]])
+	# Serangan senjata yang dipakai pertarungan, termasuk hasil tempa (`WeaponForge`).
+	parts.append(_get_text("weapon_attack").format({
+		"name": WeaponForge.get_weapon_name(data, state.weapon_level),
+		"level": state.weapon_level,
+		"attack": WeaponForge.get_attack(data, state.weapon_level)}))
 	var block_chance: float = GearRules.get_block_chance(gear)
 	if block_chance > 0.0:
 		parts.append("%s %s" % [

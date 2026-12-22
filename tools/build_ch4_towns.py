@@ -127,6 +127,8 @@ TOWNS = {
         "sun": ("Color(0.62, 0.7, 0.96, 1)", 0.8), "ambient": "Color(0.52, 0.58, 0.82, 1)",
         "background": "Color(0.08, 0.1, 0.2, 1)", "fog": "Color(0.26, 0.32, 0.46, 1)", "fog_density": 0.016,
         "night": True,
+        # Penjaga Klan dan Induk Kawanan menatap rombongan Raiden selama 4.3.1, bukan saling menoleh.
+        "npcs_face_party": True,
         "ponds": [(-14.0, 18.5, 7.0, 3.2), (12.0, 18.5, 8.0, 3.0), (-26.0, -9.0, 4.0, 3.0)],
         "decor": [("Rock", -2.0, 17.2, 0, 1.2), ("Rock", 2.0, 19.6, 60, 1.0), ("Rock", -4.4, 20.2, 120, 1.1),
                   ("Rock", 0.0, 15.6, 200, 0.9), ("Campfire", -1.0, 18.2, 0, 1.0), ("WatchTower", 23.0, -9.0, 0, 1.0),
@@ -139,6 +141,16 @@ TOWNS = {
         "extra_spawns": {"from_pool": [-27.4, 0, 2.6]},
         "story": [
             {"kind": "trigger", "name": "SwampTrigger", "dialogue_id": "ch4_s3_01_swamp_edge", "position": (27.0, -12.0)},
+            # Pemeran 4.3.1 di depan gerbang timur (`from_world` 25,4, 2,6), di dalam layar dan cahaya `GateFill`, sebaris
+            # dengan rombongan supaya arah ke titik tengahnya `right` (menyamping), bukan `down_right` (tampak menatap kamera).
+            # Penjaga Klan sudah berjaga di sana (NPC) sampai dialognya selesai; Induk Kawanan datang dari dalam
+            # desa pada `l02` (tepat di luar tepi kiri layar) lalu pulang lagi (rumahnya punya penghuni sendiri, jadi tidak kembar).
+            {"kind": "npc", "name": "SwampGuard", "npc_id": "npc_ch4_howlfen_villager", "position": (22.8, 2.4),
+             "facing": "right", "required_flag": "ch4_brineport_sealed", "blocked_by_flag": "ch4_howlfen_entered"},
+            {"kind": "actor", "name": "PackmotherGate", "npc_id": "npc_ch4_howlfen_packmother",
+             "dialogue_id": "ch4_s3_01_swamp_edge", "position": (22.6, 3.6), "enter_node_id": "l02",
+             "enter_offset": (-6.0, 0.0, 0.0), "exit_offset": (-9.0, 0.0, 0.0), "leaves": True, "facing": "right",
+             "move_speed": 4.5},
             {"kind": "trigger", "name": "SiegeTrigger", "dialogue_id": "ch4_s3_06_howlfen_siege", "position": (27.5, -12.5)},
             {"kind": "area", "name": "RingTrigger", "dialogue_id": "ch4_s3_02_stone_ring", "position": (-0.6, 14.9),
              "size": (6.0, 1.0)},
@@ -578,8 +590,13 @@ def build_town(town):
                fog_density=0.012)
         s.node('[node name="ActorFill" type="OmniLight3D" parent="."]', transform=xf(0, 4, 6),
                light_color="Color(0.75, 0.8, 1, 1)", light_energy=0.8, omni_range=30.0, light_cull_mask=2)
+        # `ActorFill` di tengah hampir habis di gerbang timur, tempat rombongan datang dan adegan 4.3.1.
+        s.node('[node name="GateFill" type="OmniLight3D" parent="."]', transform=xf(EAST - 5.0, 3.5, MAIN_STREET_Z + 3.0),
+               light_color="Color(0.75, 0.8, 1, 1)", light_energy=0.9, omni_range=10.0, light_cull_mask=2)
+    facing_extra = {"npcs_face_party": "true"} if data.get("npcs_face_party") else {}
     s.node('[node name="DialogueFacing" type="Node" parent="Story" node_paths=PackedStringArray("player")]',
-           script=s.res("Script", "res://scripts/world/DialogueFacing.gd"), player='NodePath("../../Player")')
+           script=s.res("Script", "res://scripts/world/DialogueFacing.gd"), player='NodePath("../../Player")',
+           **facing_extra)
     del rng
     return s
 

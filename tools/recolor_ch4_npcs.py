@@ -67,6 +67,15 @@ VARIANTS: list[tuple[str, str, str]] = [
     ("howlfen", "villager", "npc_ch4_lycan_citizen"),
     ("howlfen", "elder", "npc_ch4_lycan_citizen"),
     ("howlfen", "siege_soldier", "npc_gate_guard"),
+    # Howlfen hanya dihuni Lycanthrope: penjaga fasilitas dan penghuni rumah memakai tubuh warga
+    # Lycanthrope (laki-laki) atau Induk Kawanan (perempuan), masing-masing dengan palet sendiri di
+    # VARIANT_PALETTES supaya tidak kembar dengan warga lain sekotanya.
+    ("howlfen", "innkeeper", "npc_ch4_howlfen_packmother"),
+    ("howlfen", "item_seller", "npc_ch4_lycan_citizen"),
+    ("howlfen", "moonwatcher", "npc_ch4_howlfen_packmother"),
+    ("howlfen", "reedcutter", "npc_ch4_lycan_citizen"),
+    ("howlfen", "drummer", "npc_ch4_lycan_citizen"),
+    ("howlfen", "frogcatcher", "npc_ch4_lycan_citizen"),
     ("burrowdeep", "villager", "npc_ch4_kobold_citizen"),
     ("burrowdeep", "merchant", "npc_ch4_kobold_citizen"),
     ("burrowdeep", "miner", "npc_miner"),
@@ -79,6 +88,16 @@ VARIANTS: list[tuple[str, str, str]] = [
     ("dawnspire_bastion", "guard", "npc_aethelgard_commander"),
     ("dawnspire_bastion", "servant", "npc_aethelgard_grocer"),
 ]
+# Palet sendiri untuk satu varian (mengganti sebagian palet kotanya); varian tanpa entri di sini
+# memakai palet kota ditambah geser rona SECOND_VARIANT_HUE.
+VARIANT_PALETTES: dict[str, dict] = {
+    "npc_ch4_howlfen_innkeeper": {"hue": 330, "sat": 0.75, "val": 1.0, "tint": "#6A3A56", "tint_strength": 0.25},
+    "npc_ch4_howlfen_item_seller": {"hue": 40, "sat": 0.8, "val": 0.95, "tint": "#6E5A30", "tint_strength": 0.2},
+    "npc_ch4_howlfen_moonwatcher": {"hue": 225, "sat": 0.45, "val": 1.1, "tint": "#8A94B8", "tint_strength": 0.3},
+    "npc_ch4_howlfen_reedcutter": {"hue": 185, "sat": 0.7, "val": 0.9, "tint": "#2E5A5E", "tint_strength": 0.25},
+    "npc_ch4_howlfen_drummer": {"hue": 355, "sat": 0.9, "val": 0.85, "tint": "#7A2A2A", "tint_strength": 0.25},
+    "npc_ch4_howlfen_frogcatcher": {"hue": 60, "sat": 0.6, "val": 1.0, "tint": "#6A6A3A", "tint_strength": 0.2},
+}
 # Varian kedua dari sumber yang sama di satu kota dibedakan dengan geser rona tambahan.
 SECOND_VARIANT_HUE = 25
 SECOND_VARIANT_VAL = 0.88
@@ -195,10 +214,13 @@ def build_variants(only: list[str] | None) -> int:
         seen[key] = order + 1
         if only and town not in only:
             continue
+        target = f"npc_ch4_{town}_{role}"
         palette = TOWNS[town]
         extra_hue = SECOND_VARIANT_HUE * order
         extra_val = SECOND_VARIANT_VAL ** order
-        target = f"npc_ch4_{town}_{role}"
+        if target in VARIANT_PALETTES:
+            palette = {**palette, **VARIANT_PALETTES[target]}
+            extra_hue, extra_val = 0.0, 1.0
         made = 0
         for suffix in ("sheet", "overworld_sheet"):
             source_path = SPRITES / f"{source_id}_{suffix}.png"

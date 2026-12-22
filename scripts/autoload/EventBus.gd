@@ -46,6 +46,11 @@ signal party_changed(party_slots: Array[String])
 @warning_ignore("unused_signal")
 signal reserve_overflowed(character_ids: Array[String])
 
+## Tokoh kunci fase cerita masuk party yang penuh dan menggeser `displaced_id` (ke cadangan, atau ke
+## bar bila cadangan penuh). PartyRosterUI meminta pemain memilih siapa yang keluar setelah dialog.
+@warning_ignore("unused_signal")
+signal story_member_required(member_id: String, displaced_id: String)
+
 ## Minta DialogueBox memulai dialog (mis. dari NPC); diabaikan jika `trigger_condition` belum terpenuhi.
 @warning_ignore("unused_signal")
 signal dialogue_requested(dialogue_id: String)

@@ -5,6 +5,10 @@ extends CanvasLayer
 ## - Pilihan party penuh: terbuka sendiri setelah dialog perekrutan selesai bila tidak ada slot
 ##   kosong. Pemain memilih satu dari anggota aktif atau anggota baru untuk pergi ke bar markas.
 ##   Layar ini tidak bisa ditutup tanpa memilih.
+## - Tokoh kunci wajib: terbuka sendiri setelah dialog bila tokoh kunci fase cerita masuk party
+##   yang penuh dan menggeser seseorang (`GameState.get_pending_story_swap()`). Pemain memilih anggota
+##   lain yang keluar, atau membiarkan yang tergeser tetap di luar. Yang keluar pindah ke cadangan, atau
+##   ke bar markas bila cadangan sudah penuh. Juga tidak bisa ditutup tanpa memilih.
 ## - Bar markas: dibuka Penjaga Bar (aksi dialog `open_party_bar`). Pemain menukar anggota aktif
 ##   dengan yang menunggu di bar atau cadangan, menukar cadangan dengan yang menunggu di bar satu
 ##   lawan satu (juga saat cadangan penuh), mengajak yang menunggu ke cadangan bila masih ada tempat,
@@ -23,6 +27,9 @@ var _waiting_cards: Array[PartyMemberCard] = []
 var _reserve_cards: Array[PartyMemberCard] = []
 ## Anggota baru yang sedang diputuskan; kosong saat dibuka dari Penjaga Bar.
 var _new_member_id: String = GameState.EMPTY_SLOT
+## Tokoh kunci yang baru masuk; tidak kosong selama mode tokoh kunci wajib (`_new_member_id` lalu
+## berisi anggota yang tergeser olehnya).
+var _story_member_id: String = GameState.EMPTY_SLOT
 ## Kartu yang menunggu tujuan di bar; `null` jika belum ada yang dipilih.
 var _selected: PartyMemberCard
 var _is_in_dialogue: bool = false
@@ -69,7 +76,9 @@ func _exit_tree() -> void:
 
 ## Pilihan party penuh baru ditawarkan saat tidak ada dialog, menu, atau perpindahan scene.
 func _process(delta: float) -> void:
-	if visible or GameState.get_pending_party_choice() == GameState.EMPTY_SLOT:
+	if visible or (
+			GameState.get_pending_party_choice() == GameState.EMPTY_SLOT
+			and GameState.get_pending_story_swap().is_empty()):
 		return
 	if _is_in_dialogue or get_tree().paused or SceneFlow.is_changing_scene():
 		_idle_seconds = 0.0
@@ -77,7 +86,10 @@ func _process(delta: float) -> void:
 	_idle_seconds += delta
 	if _idle_seconds >= CHOICE_DELAY:
 		_idle_seconds = 0.0
-		_open(GameState.get_pending_party_choice())
+		if GameState.get_pending_party_choice() != GameState.EMPTY_SLOT:
+			_open(GameState.get_pending_party_choice())
+		else:
+			_open_story_swap(GameState.get_pending_story_swap())
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -102,13 +114,28 @@ func _is_choosing() -> bool:
 	return _new_member_id != GameState.EMPTY_SLOT
 
 
+func _is_story_swap() -> bool:
+	return _story_member_id != GameState.EMPTY_SLOT
+
+
+## Mode tokoh kunci wajib: `swap` dari `GameState.get_pending_story_swap()`.
+func _open_story_swap(swap: Dictionary) -> void:
+	if swap.is_empty() or visible or get_tree().paused:
+		return
+	_story_member_id = DataManager.read_string(swap, "member", GameState.EMPTY_SLOT)
+	_open(DataManager.read_string(swap, "displaced", GameState.EMPTY_SLOT))
+	if not visible:
+		_story_member_id = GameState.EMPTY_SLOT
+
+
 ## `new_member_id` kosong = mode bar.
 func _open(new_member_id: String) -> void:
 	if visible or get_tree().paused:
 		return
 	_new_member_id = new_member_id
 	get_tree().paused = true
-	_title_label.text = _get_text("choice_title" if _is_choosing() else "bar_title")
+	_title_label.text = _get_text(
+		"story_title" if _is_story_swap() else "choice_title" if _is_choosing() else "bar_title")
 	_close_button.visible = not _is_choosing()
 	_send_button.visible = not _is_choosing()
 	_select(null)
@@ -123,6 +150,7 @@ func _open(new_member_id: String) -> void:
 func _hide() -> void:
 	_select(null)
 	_new_member_id = GameState.EMPTY_SLOT
+	_story_member_id = GameState.EMPTY_SLOT
 	hide()
 	get_tree().paused = false
 
@@ -148,7 +176,12 @@ func _refresh() -> void:
 		reserve = []
 	_fill_list(_waiting_list, _waiting_cards, waiting)
 	_fill_list(_reserve_list, _reserve_cards, reserve)
-	_waiting_label.text = _get_text("new_member" if _is_choosing() else "waiting").format(
+	var list_key: String = "waiting"
+	if _is_story_swap():
+		list_key = "story_leaving"
+	elif _is_choosing():
+		list_key = "new_member"
+	_waiting_label.text = _get_text(list_key).format(
 		{"count": waiting.size()})
 	_waiting_empty_label.visible = waiting.is_empty()
 	_reserve_label.text = _get_text("reserve").format(
@@ -189,6 +222,11 @@ func _select(card: PartyMemberCard) -> void:
 		if is_waiting and GameState.is_reserve_full():
 			_hint_label.text = _get_text("reserve_full_swap").format(
 				{"name": _get_name(card.character_id), "max": GameState.get_reserve_limit()})
+	elif _is_story_swap():
+		_hint_label.text = _get_text(
+			"story_hint_bar" if GameState.is_awaiting_hq_bar(_new_member_id) else "story_hint").format({
+				"member": _get_name(_story_member_id), "name": _get_name(_new_member_id),
+				"max": GameState.get_reserve_limit()})
 	elif _is_choosing():
 		_hint_label.text = _get_text("choice_hint").format({"name": _get_name(_new_member_id)})
 	else:
@@ -211,6 +249,10 @@ func _choose(card: PartyMemberCard) -> void:
 	# Slotnya bisa kosong bila anggotanya dipinjam cerita setelah perekrutan.
 	if card.character_id == GameState.EMPTY_SLOT:
 		question = "choice_join"
+	if _is_story_swap():
+		question = "story_keep_out" if is_new_member else "story_swap"
+		if card.character_id == GameState.EMPTY_SLOT:
+			question = "choice_join"
 	_page.focus_behavior_recursive = Control.FOCUS_BEHAVIOR_DISABLED
 	var is_confirmed: bool = await _confirm_panel.ask(
 		_get_text(question).format({
@@ -220,9 +262,13 @@ func _choose(card: PartyMemberCard) -> void:
 	if not is_confirmed:
 		card.grab_focus()
 		return
-	if not is_new_member:
-		GameState.swap_into_party(card.slot, _new_member_id)
-	GameState.finish_party_choice()
+	if not is_new_member and not GameState.swap_into_party(card.slot, _new_member_id):
+		card.grab_focus()
+		return
+	if _is_story_swap():
+		GameState.finish_story_swap()
+	else:
+		GameState.finish_party_choice()
 	_hide()
 
 

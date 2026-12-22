@@ -35,6 +35,35 @@ static func get_skill(skill_key: String) -> Dictionary:
 	return DataManager.read_dict(DataManager.get_entry(TABLE, "skills"), skill_key)
 
 
+## Pilihan menu Atur Unit (`setup.options`), urut seperti di file. `none` selalu yang pertama.
+static func get_setup_keys() -> Array[String]:
+	var keys: Array[String] = []
+	for key: Variant in DataManager.read_dict(DataManager.get_entry(TABLE, "setup"), "options"):
+		keys.append(str(key))
+	return keys
+
+
+static func get_setup_option(option_key: String) -> Dictionary:
+	return DataManager.read_dict(
+		DataManager.read_dict(DataManager.get_entry(TABLE, "setup"), "options"), option_key)
+
+
+## Berapa pasukan paling banyak memakai `option_key` di satu pertempuran; -1 = tanpa batas.
+static func get_setup_limit(option_key: String) -> int:
+	var limits: Dictionary = DataManager.read_dict(DataManager.get_entry(TABLE, "setup"), "limits")
+	return DataManager.read_int(limits, option_key, -1) if limits.has(option_key) else -1
+
+
+## `true` bila pasukan dengan `skill_key` boleh memakai pilihan ini (Rune Khusus butuh skill).
+static func can_use_setup(option_key: String, skill_key: String) -> bool:
+	var option: Dictionary = get_setup_option(option_key)
+	if option.is_empty():
+		return false
+	var needs_skill: bool = (
+		option.has("requires_skill") and DataManager.read_bool(option, "requires_skill", false))
+	return not needs_skill or not skill_key.is_empty()
+
+
 ## Rentang `[min, max]` jarak petak.
 static func read_range(data: Dictionary) -> Vector2i:
 	var values: Array = DataManager.read_array(data, "range")

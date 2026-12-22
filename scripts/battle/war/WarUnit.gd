@@ -36,6 +36,10 @@ var is_commander: bool = false
 ## Mengincar mulut lorong lebih dulu daripada bertarung.
 var is_rushing: bool = false
 var is_guarding: bool = false
+## Pilihan menu Atur Unit yang dipasang (`setup.options` di `war_rules.json`); `none` = tanpa tambahan.
+var setup_key: String = "none"
+## Tambahan kekuatan skill dari Rune Khusus (0,2 = 20% lebih kuat).
+var skill_power_bonus: float = 0.0
 var has_acted: bool = false:
 	set(value):
 		has_acted = value
@@ -50,6 +54,34 @@ var _tint_tween: Tween
 @onready var _bar_fill: MeshInstance3D = %BarFill
 @onready var _troops_label: Label3D = %TroopsLabel
 @onready var _ring: MeshInstance3D = %Ring
+
+
+## Memasang pilihan Atur Unit sebelum pertempuran. Pilihan yang tidak dikenal atau tidak cocok
+## (Rune Khusus tanpa skill) diabaikan.
+func apply_setup(option_key: String) -> void:
+	if option_key == setup_key or not WarRules.can_use_setup(option_key, skill_key):
+		return
+	_remove_setup()
+	var option: Dictionary = WarRules.get_setup_option(option_key)
+	setup_key = option_key
+	attack += DataManager.read_float(option, "attack_bonus", 0.0) if option.has("attack_bonus") else 0.0
+	defense += DataManager.read_float(option, "defense_bonus", 0.0) if option.has("defense_bonus") else 0.0
+	if option.has("extra_skill_uses"):
+		skill_uses += DataManager.read_int(option, "extra_skill_uses", 0)
+	if option.has("skill_power_bonus"):
+		skill_power_bonus = DataManager.read_float(option, "skill_power_bonus", 0.0)
+
+
+func _remove_setup() -> void:
+	var option: Dictionary = WarRules.get_setup_option(setup_key)
+	if option.has("attack_bonus"):
+		attack -= DataManager.read_float(option, "attack_bonus", 0.0)
+	if option.has("defense_bonus"):
+		defense -= DataManager.read_float(option, "defense_bonus", 0.0)
+	if option.has("extra_skill_uses"):
+		skill_uses = maxi(0, skill_uses - DataManager.read_int(option, "extra_skill_uses", 0))
+	skill_power_bonus = 0.0
+	setup_key = "none"
 
 
 ## Panggil setelah node masuk scene tree.
