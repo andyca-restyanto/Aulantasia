@@ -5494,6 +5494,488 @@
           "def_loss": 16
         }
       }
+    },
+    {
+      "id": "boss_ch5_drusk",
+      "name": "Laksamana Drusk",
+      "zone": "southern_coral_shipyard",
+      "is_boss": true,
+      "base_level": 32,
+      "level_range": {
+        "min": 32,
+        "max": 32
+      },
+      "weapon": {
+        "name": "Tombak Jangkar",
+        "range": "M",
+        "attack_style": "spear",
+        "base_attack": 94
+      },
+      "base_stats": {
+        "hp": 6500,
+        "pwr": 58,
+        "skl": 27,
+        "def": 66,
+        "spd": 17,
+        "mgc": 42,
+        "mdf": 36,
+        "lck": 12
+      },
+      "skills": [
+        {
+          "id": "anchor_snare",
+          "name": "Jerat Jangkar",
+          "target": "single_enemy",
+          "effect_type": "physical_damage",
+          "power_multiplier": 1.25,
+          "on_hit": {
+            "type": "bind",
+            "chance": 0.75
+          },
+          "description": "Jangkarnya melilit satu lawan. Yang terjerat tidak bisa bergerak di giliran berikutnya."
+        },
+        {
+          "id": "broadside_order",
+          "name": "Perintah Salvo",
+          "target": "all_enemies",
+          "effect_type": "physical_damage",
+          "power_multiplier": 0.75,
+          "description": "Tombaknya menunjuk, dan meriam kapal di dok menembak ke semua orang."
+        }
+      ],
+      "ai": {
+        "special_interval": 2,
+        "special_actions": [
+          {
+            "skill_id": "anchor_snare"
+          },
+          {
+            "skill_id": "broadside_order"
+          }
+        ]
+      },
+      "scaling_per_level": {
+        "hp": 0.08,
+        "base_attack": 0.05,
+        "pwr": 0.05,
+        "skl": 0.03,
+        "def": 0.04,
+        "spd": 0.02,
+        "mgc": 0.04,
+        "mdf": 0.04,
+        "lck": 0.01,
+        "exp": 0.12,
+        "potch": 0.1
+      },
+      "exp": 2850,
+      "potch": 15200,
+      "drop_table": [
+        {
+          "item_id": "bay_feast_pot",
+          "chance": 1.0
+        },
+        {
+          "item_id": "clearwater_draught",
+          "chance": 1.0
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#6e1e30",
+        "proportion": [
+          1.15,
+          1.15
+        ]
+      },
+      "battle_sprite": {
+        "hframes": 4,
+        "vframes": 3,
+        "proportion": [
+          1.15,
+          1.15
+        ],
+        "stance": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "windup": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "strike": [
+          8,
+          9,
+          10
+        ],
+        "recover": 11,
+        "stance_fps": 4,
+        "drawn_direction": -1
+      },
+      "assets": {
+        "battle_sheet": "res://assets/sprites/boss_ch5_drusk_battle_sheet.png",
+        "sprite_sheet": "res://assets/sprites/boss_ch5_drusk_sheet.png"
+      }
+    },
+    {
+      "id": "boss_ch5_drace",
+      "name": "Marsekal Oriane Drace",
+      "zone": "southern_raven_fortress",
+      "is_boss": true,
+      "base_level": 34,
+      "level_range": {
+        "min": 34,
+        "max": 34
+      },
+      "weapon": {
+        "name": "Tombak Marsekal",
+        "range": "M",
+        "attack_style": "spear",
+        "base_attack": 98
+      },
+      "base_stats": {
+        "hp": 6600,
+        "pwr": 61,
+        "skl": 30,
+        "def": 68,
+        "spd": 19,
+        "mgc": 44,
+        "mdf": 40,
+        "lck": 14
+      },
+      "skills": [
+        {
+          "id": "hold_formation",
+          "name": "Rapatkan Barisan",
+          "target": "self",
+          "effect_type": "harden",
+          "physical_damage_multiplier": 0.6,
+          "description": "Drace menutup tubuhnya dengan perisai prajuritnya."
+        },
+        {
+          "id": "counted_thrust",
+          "name": "Tusukan Terhitung",
+          "target": "row_enemies",
+          "effect_type": "physical_damage",
+          "power_multiplier": 0.95,
+          "description": "Satu langkah, satu tusukan, satu baris."
+        },
+        {
+          "id": "last_order_charge",
+          "name": "Perintah Terakhir",
+          "target": "single_enemy",
+          "effect_type": "physical_damage",
+          "power_multiplier": 1.45,
+          "description": "Ia maju sendiri. Tidak ada lagi yang ditahan."
+        },
+        {
+          "id": "field_burning",
+          "name": "Bakar Ladang",
+          "target": "all_enemies",
+          "effect_type": "physical_damage",
+          "power_multiplier": 0.75,
+          "description": "Perintah yang tidak ingin ia ucapkan, mengenai semua orang."
+        }
+      ],
+      "ai": {
+        "special_interval": 2,
+        "special_actions": [
+          {
+            "skill_id": "counted_thrust"
+          },
+          {
+            "skill_id": "hold_formation"
+          }
+        ]
+      },
+      "scaling_per_level": {
+        "hp": 0.08,
+        "base_attack": 0.05,
+        "pwr": 0.05,
+        "skl": 0.03,
+        "def": 0.04,
+        "spd": 0.02,
+        "mgc": 0.04,
+        "mdf": 0.04,
+        "lck": 0.01,
+        "exp": 0.12,
+        "potch": 0.1
+      },
+      "exp": 3300,
+      "potch": 18000,
+      "drop_table": [
+        {
+          "item_id": "market_day_stew",
+          "chance": 1.0
+        },
+        {
+          "item_id": "bastion_elixir",
+          "chance": 1.0
+        }
+      ],
+      "field_sprite": {
+        "proportion": [
+          1.15,
+          1.15
+        ],
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#8e2438"
+      },
+      "battle_sprite": {
+        "proportion": [
+          1.15,
+          1.15
+        ],
+        "hframes": 4,
+        "vframes": 3,
+        "stance": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "windup": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "strike": [
+          8,
+          9,
+          10
+        ],
+        "recover": 11,
+        "stance_fps": 4,
+        "drawn_direction": -1
+      },
+      "assets": {
+        "battle_sheet": "res://assets/sprites/boss_ch5_drace_battle_sheet.png",
+        "sprite_sheet": "res://assets/sprites/boss_ch5_drace_sheet.png"
+      },
+      "traits": {
+        "last_order": {
+          "hp_ratio": 0.5,
+          "stat_bonus": {
+            "pwr": 4,
+            "def": -10,
+            "spd": 5
+          },
+          "special_interval": 2,
+          "special_actions": [
+            {
+              "skill_id": "last_order_charge"
+            },
+            {
+              "skill_id": "field_burning"
+            },
+            {}
+          ]
+        }
+      }
+    },
+    {
+      "id": "mon_ch5_war_raven",
+      "name": "Gagak Perang",
+      "zone": "southern_raven_fortress",
+      "is_boss": false,
+      "encounter_weight": 2,
+      "base_level": 30,
+      "level_range": {
+        "min": 30,
+        "max": 32
+      },
+      "weapon": {
+        "name": "Paruh Besi",
+        "range": "L",
+        "attack_style": "claw",
+        "base_attack": 64
+      },
+      "base_stats": {
+        "hp": 560,
+        "pwr": 50,
+        "skl": 32,
+        "def": 38,
+        "spd": 36,
+        "mgc": 26,
+        "mdf": 40,
+        "lck": 16
+      },
+      "scaling_per_level": {
+        "hp": 0.05,
+        "base_attack": 0.03,
+        "pwr": 0.03,
+        "skl": 0.02,
+        "def": 0.02,
+        "spd": 0.02,
+        "mgc": 0.03,
+        "mdf": 0.03,
+        "lck": 0.01,
+        "exp": 0.05,
+        "potch": 0.05
+      },
+      "exp": 620,
+      "potch": 900,
+      "drop_table": [
+        {
+          "item_id": "coconut_rice_bundle",
+          "chance": 0.12
+        },
+        {
+          "item_id": "mana_dew",
+          "chance": 0.12
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#23263a",
+        "proportion": [
+          1.2,
+          1.2
+        ]
+      },
+      "battle_sprite": {
+        "hframes": 4,
+        "vframes": 3,
+        "proportion": [
+          1.1,
+          1.1
+        ],
+        "stance": [
+          0,
+          1,
+          2,
+          1
+        ],
+        "windup": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "strike": [
+          8,
+          9,
+          10
+        ],
+        "cast": [
+          4,
+          5,
+          6,
+          7,
+          9
+        ],
+        "recover": 0,
+        "stance_fps": 5,
+        "drawn_direction": -1
+      },
+      "assets": {
+        "battle_sheet": "res://assets/sprites/mon_ch5_war_raven_battle_sheet.png",
+        "sprite_sheet": "res://assets/sprites/mon_ch5_war_raven_sheet.png"
+      }
+    },
+    {
+      "id": "mon_ch5_keep_guard",
+      "name": "Penjaga Benteng",
+      "zone": "southern_raven_fortress",
+      "is_boss": false,
+      "encounter_weight": 2,
+      "base_level": 30,
+      "level_range": {
+        "min": 30,
+        "max": 32
+      },
+      "weapon": {
+        "name": "Tombak Benteng",
+        "range": "M",
+        "attack_style": "spear",
+        "base_attack": 66
+      },
+      "base_stats": {
+        "hp": 700,
+        "pwr": 52,
+        "skl": 27,
+        "def": 50,
+        "spd": 22,
+        "mgc": 16,
+        "mdf": 32,
+        "lck": 12
+      },
+      "scaling_per_level": {
+        "hp": 0.05,
+        "base_attack": 0.03,
+        "pwr": 0.03,
+        "skl": 0.02,
+        "def": 0.02,
+        "spd": 0.02,
+        "mgc": 0.03,
+        "mdf": 0.03,
+        "lck": 0.01,
+        "exp": 0.05,
+        "potch": 0.05
+      },
+      "exp": 700,
+      "potch": 1050,
+      "drop_table": [
+        {
+          "item_id": "curfew_dumplings",
+          "chance": 0.12
+        },
+        {
+          "item_id": "antidote_leaf",
+          "chance": 0.2
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#3e3356"
+      },
+      "battle_sprite": {
+        "hframes": 4,
+        "vframes": 3,
+        "stance": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "windup": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "strike": [
+          8,
+          9,
+          10
+        ],
+        "cast": [
+          4,
+          5,
+          6,
+          7,
+          9
+        ],
+        "recover": 11,
+        "stance_fps": 4,
+        "drawn_direction": -1
+      },
+      "assets": {
+        "battle_sheet": "res://assets/sprites/mon_ch5_keep_guard_battle_sheet.png",
+        "sprite_sheet": "res://assets/sprites/mon_ch5_keep_guard_sheet.png"
+      }
     }
   ]
 }

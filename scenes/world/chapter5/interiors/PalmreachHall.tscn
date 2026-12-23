@@ -1,0 +1,203 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/HouseInterior.tscn" id="houseinterior"]
+[ext_resource type="PackedScene" path="res://scenes/world/NPC.tscn" id="npc"]
+[ext_resource type="PackedScene" path="res://scenes/world/DialogueActor.tscn" id="dialogueactor"]
+[ext_resource type="Script" path="res://scripts/world/StoryTrigger.gd" id="storytrigger"]
+[ext_resource type="PackedScene" path="res://scenes/world/Inspectable.tscn" id="inspectable"]
+
+[sub_resource type="StandardMaterial3D" id="TableWood"]
+albedo_color = Color(0.44, 0.3, 0.2, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="TableSea"]
+albedo_color = Color(0.34, 0.56, 0.68, 1)
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="TableTopMesh"]
+material = SubResource("TableWood")
+size = Vector3(2.6, 0.12, 1.3)
+
+[sub_resource type="BoxMesh" id="TableMapMesh"]
+material = SubResource("TableSea")
+size = Vector3(2.2, 0.03, 1.0)
+
+[sub_resource type="BoxMesh" id="TableBaseMesh"]
+material = SubResource("TableWood")
+size = Vector3(1.9, 0.54, 0.8)
+
+[sub_resource type="StandardMaterial3D" id="MapShip"]
+albedo_color = Color(0.12, 0.12, 0.15, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="MapShip1Mesh"]
+material = SubResource("MapShip")
+size = Vector3(0.16, 0.08, 0.08)
+
+[sub_resource type="BoxMesh" id="MapShip2Mesh"]
+material = SubResource("MapShip")
+size = Vector3(0.16, 0.08, 0.08)
+
+[sub_resource type="BoxMesh" id="MapShip3Mesh"]
+material = SubResource("MapShip")
+size = Vector3(0.16, 0.08, 0.08)
+
+[sub_resource type="BoxMesh" id="MapShip4Mesh"]
+material = SubResource("MapShip")
+size = Vector3(0.16, 0.08, 0.08)
+
+[sub_resource type="BoxMesh" id="MapShip5Mesh"]
+material = SubResource("MapShip")
+size = Vector3(0.16, 0.08, 0.08)
+
+[sub_resource type="BoxMesh" id="MapShip6Mesh"]
+material = SubResource("MapShip")
+size = Vector3(0.16, 0.08, 0.08)
+
+[sub_resource type="BoxShape3D" id="TableShape"]
+size = Vector3(2.6, 2, 1.3)
+
+[sub_resource type="BoxShape3D" id="FlagsTriggerShape"]
+size = Vector3(0.2, 2, 0.2)
+
+[sub_resource type="BoxShape3D" id="CharterTriggerShape"]
+size = Vector3(0.2, 2, 0.2)
+
+[node name="PalmreachHall" instance=ExtResource("houseinterior")]
+map_id = "southern_palmreach_hall"
+
+[node name="LootChest" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -3.900, 0.000, 1.700)
+chest_id = "southern_palmreach_hall"
+loot_table_id = "southern_palmreach_hall"
+
+[node name="ExitDoor" parent="."]
+target_scene_path = "res://scenes/world/chapter5/Palmreach.tscn"
+spawn_id = "from_hall"
+
+[node name="TableTop" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.600, -0.800)
+mesh = SubResource("TableTopMesh")
+
+[node name="TableMap" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.670, -0.800)
+mesh = SubResource("TableMapMesh")
+
+[node name="TableBase" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.270, -0.800)
+mesh = SubResource("TableBaseMesh")
+
+[node name="MapShip1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -0.800, 0.720, -1.050)
+mesh = SubResource("MapShip1Mesh")
+
+[node name="MapShip2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -0.450, 0.720, -0.950)
+mesh = SubResource("MapShip2Mesh")
+
+[node name="MapShip3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -0.100, 0.720, -1.050)
+mesh = SubResource("MapShip3Mesh")
+
+[node name="MapShip4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.250, 0.720, -0.950)
+mesh = SubResource("MapShip4Mesh")
+
+[node name="MapShip5" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.600, 0.720, -1.050)
+mesh = SubResource("MapShip5Mesh")
+
+[node name="MapShip6" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.900, 0.720, -0.950)
+mesh = SubResource("MapShip6Mesh")
+
+[node name="TableWall" type="StaticBody3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.000, -0.800)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TableWall"]
+shape = SubResource("TableShape")
+
+[node name="Halden" parent="." instance=ExtResource("npc")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -1.900, 0.000, -1.500)
+npc_id = "npc_frostgate_captain"
+dialogue_ids = Array[String](["field_ch5_palm_halden"])
+facing = 6
+
+[node name="Isadora" parent="." instance=ExtResource("npc")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -2.000, 0.000, -0.200)
+npc_id = "npc_ch4_margravine_isadora"
+dialogue_ids = Array[String](["field_ch5_palm_isadora"])
+facing = 6
+
+[node name="Faelar" parent="." instance=ExtResource("npc")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 1.900, 0.000, -1.500)
+npc_id = "npc_sylvanveil_elder"
+dialogue_ids = Array[String](["field_ch5_palm_faelar"])
+facing = 2
+
+[node name="Ulfa" parent="." instance=ExtResource("npc")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 2.000, 0.000, -0.200)
+npc_id = "npc_ch5_deep_ulfa"
+dialogue_ids = Array[String](["field_ch5_palm_ulfa"])
+facing = 2
+
+[node name="Maelis" parent="." instance=ExtResource("npc")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.900, 0.000, -2.000)
+npc_id = "npc_ch5_willow_maelis"
+blocked_by_flag = "ch5_s7_04_done"
+dialogue_ids = Array[String](["ch5_s7_04_four_flags"])
+facing = 0
+
+[node name="Lucan" parent="." instance=ExtResource("npc")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.900, 0.000, -2.000)
+npc_id = "npc_ch5_palm_lucan"
+required_flag = "ch5_s7_07_done"
+blocked_by_flag = "ch5_palmreach_cleared"
+dialogue_ids = Array[String](["ch5_s7_09_liberation_charter"])
+facing = 0
+
+[node name="RafeHall" parent="." instance=ExtResource("dialogueactor")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 1.500, 0.000, 1.500)
+npc_id = "char_ch5_rafe"
+dialogue_id = "ch5_s7_09b_one_line"
+enter_node_id = "rafe"
+enter_offset = Vector3(-1.4, 0.0, 2.0)
+exit_offset = Vector3(-1.4, 0.0, 2.0)
+leaves_after_dialogue = true
+brake_distance = 0.6
+move_speed = 4.5
+facing = 2
+
+[node name="FlagsTrigger" type="Area3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.000, -20.000)
+collision_layer = 0
+monitorable = false
+script = ExtResource("storytrigger")
+dialogue_id = "ch5_s7_04_four_flags"
+triggers_on_map_entered = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="./FlagsTrigger"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.000, 0.000)
+shape = SubResource("FlagsTriggerShape")
+
+[node name="CharterTrigger" type="Area3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 1.000, 0.000, -20.000)
+collision_layer = 0
+monitorable = false
+script = ExtResource("storytrigger")
+dialogue_id = "ch5_s7_09_liberation_charter"
+triggers_on_map_entered = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="./CharterTrigger"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.000, 0.000)
+shape = SubResource("CharterTriggerShape")
+
+[node name="TableInspect" parent="." instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.000, 0.700)
+dialogue_id = "inspect_ch5_palm_table"
+blocked_by_flag = "ch5_s7_09_done"
+
+[node name="Charter" parent="." instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.000, 0.700)
+dialogue_id = "inspect_ch5_palm_charter"
+required_flag = "ch5_s7_09_done"

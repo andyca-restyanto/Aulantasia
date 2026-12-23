@@ -1,6 +1,6 @@
 # Chapter 5: Palu dan Panen di Selatan Aulantasia
 
-Dokumen desain. Status: **tahap 0 sampai 6 (sambungan, Peta Benua Selatan, Meridian Gate, Amberfield, Willowmere, Dustmarch, Cinderhold, Deepanvil) sudah dibuat; Palmreach dan seterusnya masih rancangan**. Di akhir chapter pemain memilih satu dari dua jalur cerita, dan salah satunya berujung sad ending (`docs/ch5_ch6_branches.md`).
+Dokumen desain. Status: **semua tahap (0 sampai 8, dari sambungan Chapter 4 sampai Ravenholt) sudah dibuat**. Di akhir chapter pemain memilih satu dari dua jalur cerita, dan salah satunya berujung sad ending (`docs/ch5_ch6_branches.md`).
 
 Chapter 1-4 tidak diubah, kecuali tiga sambungan yang memang sudah disiapkan: layar akhir Chapter 4 diganti perjalanan langsung, `ch5_river_south_open` akhirnya dinyalakan, dan penjaga toko di markas mendapat penerus.
 
@@ -304,8 +304,8 @@ Melanjutkan tabel Chapter 4 (tingkat 12, DEF 52). **Selain Brusk, Penuai Besi, I
 | 16 | Inkuisitor Malakor | 28 | 5800 | 56 | Menyedot charge Rune satu baris tiap giliran keenam, diselingi Voltaic Spire | 10 |
 | 17 | Penjaga Bara | 30 | 6600 | 60 | Mengeras (damage senjata x0,35), membalas senjata `S`, sapuan satu baris, dan sihir Magma Heart | 10 |
 | 18 | Thane Morgrund | 31 | 6200 | 64 | Baju uap (`steam_armor`): damage fisik x0,6 sampai HP di bawah 50% atau tiga kali terkena sihir air, lalu DEF turun 16 | 11 |
-| 19 | Laksamana Drusk | 32 | 7300 | 66 | Jangkar menahan satu anggota | 11 |
-| 20 | Marsekal Oriane Drace | 34 | 8000 | 68 | Dua fase, didampingi dua pengawal | 12 |
+| 19 | Laksamana Drusk | 32 | 6500 | 66 | Jangkar menahan satu anggota | 11 |
+| 20 | Marsekal Oriane Drace | 34 | 6600 | 68 | Dua fase, didampingi dua pengawal | 12 |
 
 ### War Battle
 
@@ -335,8 +335,8 @@ Satu tahap = satu kota lengkap (peta, 9 story, dungeon, bos, rekrutan), diuji du
 | 4 | Dustmarch | Sudah dibuat beserta Batu Pulang dan perjalanan lewat Nahla, hasil ujinya di bawah tabel ini |
 | 5 | Cinderhold | Sudah dibuat, hasil ujinya di bawah tabel ini |
 | 6 | Deepanvil | Sudah dibuat beserta lift markas Gimble, hasil ujinya di bawah tabel ini |
-| 7 | Palmreach | Piagam dan pengakuan Maelis |
-| 8 | Ravenholt | Penutup 5.8.9 berisi pilihan jalur pemain |
+| 7 | Palmreach | Sudah dibuat beserta hidangan Jossa dan Maelis sebagai Guest, hasil ujinya di bawah tabel ini |
+| 8 | Ravenholt | Sudah dibuat beserta pilihan jalur 5.8.9 dan layar akhir chapter, hasil ujinya di bawah tabel ini |
 
 ### Hasil uji tahap 1
 
@@ -378,6 +378,14 @@ Satu tahap = satu kota lengkap (peta, 9 story, dungeon, bos, rekrutan), diuji du
 - Teka-teki beban dimainkan dengan berjalan sungguhan: tanpa besi dan dengan sembilan besi terhalang, dengan delapan sampai ke ujung, dan setelah dikunci bisa kembali tanpa besi.
 - Semua layar, titik masuk, dan pintunya terjangkau. Kesembilan story dan lift markas sudah dijalankan lewat skrip; pertarungan bosnya diuji terpisah dari adegannya.
 
+### Hasil uji tahap 7
+
+- Laksamana Drusk (`battle_ch5_coral_shipyard`, HP 6500): pemain aktif 11/11 di Lv 31 dengan senjata Lv 11 (12-30 ronde). Sebelum serangannya diturunkan (`base_attack` 98 ke 94, salvo 0,8 ke 0,75) hasilnya 7/8, dan 3/4 di Lv 30 dengan senjata Lv 10. HP awal 7300 diturunkan karena laganya sampai 30 ronde. Auto Battle belum selesai dalam batas simulasi (sekitar 40 ronde), jadi hasil akhirnya belum diketahui.
+- Pertarungan acak (Lv 29-30, party Lv 30): Auto Battle 13/13. Dengan dua `mon_ch3_sluice_lamprey` atau tiga `mon_ch3_prism_jelly` sekaligus Auto Battle kalah, jadi bobot keduanya sengaja kecil. Penjaga dermaga: pemain aktif 5/5 dalam 2-4 ronde.
+- War Battle `war_ch5_palmreach_bay`: menjaga dermaga menang 5/5 (3 di antaranya dengan rekrutan sedikit), menyerang 3/3, dan tanpa bergerak kalah 3/3.
+- Teka-teki pasang surut dimainkan dengan berjalan sungguhan: 24 detik sampai ke tuas. Pemain yang terjebak air terdorong ke tepi asalnya.
+- Semua layar, titik masuk, dan pintunya terjangkau. Kesembilan story sudah dijalankan lewat skrip; pertarungan bos dan War Battle-nya diuji terpisah dari adegannya.
+
 ### Aset yang perlu dibuat
 
 - 15 karakter: sheet overworld dan potret lima emosi; 7 di antaranya juga battle sheet.
@@ -385,6 +393,14 @@ Satu tahap = satu kota lengkap (peta, 9 story, dungeon, bos, rekrutan), diuji du
 - 2 warga dasar Dwarf untuk diwarnai ulang, dan warga umum tiap kota lewat pewarnaan ulang seperti Chapter 4.
 - Monster liar Selatan: 6-8 jenis.
 - Musik: kota Selatan, kota Dwarf, dan peta Selatan.
+
+### Hasil uji tahap 8
+
+- Marsekal Oriane Drace (`battle_ch5_raven_fortress`, HP 6600, didampingi dua Penjaga Benteng): pemain aktif 6/6 di Lv 33 dengan senjata Lv 12 (10-23 ronde). HP rancangan 8000 diturunkan karena dua pengawalnya ikut memperpanjang laga. Auto Battle kalah sekali dan belum selesai dalam batas simulasi pada laga lainnya. Fase kedua (`last_order`) menyala saat HP-nya di bawah setengah.
+- Penjaga penjara dan patroli: Auto Battle masing-masing 3/3 di Lv 32 (patroli memakan 16-17 ronde). Pertarungan acak (Lv 31-32): Auto Battle 4/4.
+- War Battle `war_ch5_ravenholt`: menutup tiga celah tembok menang 14/15 (5 di antaranya dengan rekrutan sedikit), menyerbu keluar kalah 5/5, dan tanpa bergerak menang 1/3. Versi pertamanya (10 giliran, dengan kavaleri) hampir selalu kalah.
+- Teka-teki lonceng dimainkan dengan berjalan sungguhan: lonceng kecil dan sedang membuat pemain tertangkap dan kembali ke pintu barat, lonceng besar meloloskannya dalam 5 detik.
+- Kedua jalur, menunda jawaban, dan mengubahnya sebelum yakin sudah dimainkan sampai layar akhir chapter dan kembali ke Ravenholt. Semua layar terjangkau kecuali yang memang ditahan pos jaga dan bos. Pertarungan bos dan War Battle diuji terpisah dari adegannya.
 
 ## 10. Keputusan (23 Desember 2026)
 

@@ -233,6 +233,26 @@ static func get_garden() -> Dictionary:
 	return DataManager.get_entry(TABLE, "garden")
 
 
+## Tambahan statistik dari hidangan Jossa yang sedang berlaku (`meals.dishes` di `castle.json`).
+static func get_meal_bonus() -> Dictionary[String, int]:
+	var bonus: Dictionary[String, int] = {}
+	var dishes: Dictionary = DataManager.read_dict(DataManager.get_entry(TABLE, "meals"), "dishes")
+	for flag: String in dishes:
+		if not GameState.get_flag(flag):
+			continue
+		var stats: Dictionary = DataManager.read_dict(dishes, flag)
+		for stat: String in stats:
+			bonus[stat] = bonus.get(stat, 0) + DataManager.read_int(stats, stat, 0)
+	return bonus
+
+
+## Semua flag hidangan, dimatikan lagi setelah bermalam.
+static func get_meal_flags() -> Array[String]:
+	var flags: Array[String] = []
+	flags.assign(DataManager.read_dict(DataManager.get_entry(TABLE, "meals"), "dishes").keys())
+	return flags
+
+
 static func _get_event_hall() -> Dictionary:
 	return DataManager.get_entry(TABLE, "event_hall")
 

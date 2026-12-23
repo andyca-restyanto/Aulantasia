@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+
+
+[sub_resource type="StandardMaterial3D" id="BlackCloth"]
+albedo_color = Color(0.09, 0.09, 0.12, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="ClothMesh"]
+material = SubResource("BlackCloth")
+size = Vector3(2.0, 1.3, 0.05)
+
+[sub_resource type="StandardMaterial3D" id="RedMark"]
+albedo_color = Color(0.66, 0.12, 0.14, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="MarkMesh1"]
+material = SubResource("RedMark")
+size = Vector3(0.9, 0.14, 0.11)
+
+[sub_resource type="BoxMesh" id="MarkMesh2"]
+material = SubResource("RedMark")
+size = Vector3(0.9, 0.14, 0.13)
+
+[node name="FlagBlack" type="Node3D"]
+
+[node name="Cloth" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 1.120, 3.100, 0.000)
+mesh = SubResource("ClothMesh")
+
+[node name="Mark1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.7071, -0.7071, 0, 0.7071, 0.7071, 0, 0, 0, 1, 1.12, 3.1, 0)
+mesh = SubResource("MarkMesh1")
+
+[node name="Mark2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.7071, 0.7071, 0, -0.7071, 0.7071, 0, 0, 0, 1, 1.12, 3.1, 0)
+mesh = SubResource("MarkMesh2")

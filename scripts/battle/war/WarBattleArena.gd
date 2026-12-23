@@ -370,8 +370,14 @@ func _run_step(step: Dictionary) -> void:
 		"dialogue":
 			await _play_dialogue(DataManager.read_string(step, "dialogue_id", ""))
 		"spawn":
-			_spawn_units(DataManager.read_array(step, "units"), WarUnit.Team.ENEMY)
+			# `"side": "ally"` mendatangkan bala bantuan untuk pemain.
+			var is_ally: bool = step.get("side") == "ally"
+			_spawn_units(
+				DataManager.read_array(step, "units"),
+				WarUnit.Team.ALLY if is_ally else WarUnit.Team.ENEMY)
 			await _pause(ACTION_PAUSE)
+		"surrender":
+			await _surrender(DataManager.read_float(step, "ratio", 0.5))
 		"ignite":
 			for value: Variant in DataManager.read_array(step, "cells"):
 				_grid.ignite(_read_cell(value))
@@ -382,6 +388,19 @@ func _run_step(step: Dictionary) -> void:
 			var tween: Tween = create_tween()
 			tween.tween_property(_sun, "light_color", BURNING_SUN_COLOR, 1.0)
 			await tween.finished
+
+
+## Sebagian musuh (`ratio`, yang paling belakang dulu) meletakkan senjata dan meninggalkan petak.
+func _surrender(ratio: float) -> void:
+	var leaving: Array[WarUnit] = _enemies.duplicate()
+	leaving.sort_custom(func(a: WarUnit, b: WarUnit) -> bool: return a.cell.y > b.cell.y)
+	leaving.resize(ceili(leaving.size() * ratio))
+	for unit: WarUnit in leaving:
+		_enemies.erase(unit)
+		_show_text(unit, _hud.get_text("surrendered"), WarUnit.TEAM_COLORS[WarUnit.Team.ALLY])
+		unit.play_surrender()
+		await _pause(0.18)
+	await _pause(ACTION_PAUSE)
 
 
 func _has_later_events() -> bool:

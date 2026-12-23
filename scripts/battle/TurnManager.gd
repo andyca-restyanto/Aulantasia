@@ -194,6 +194,7 @@ func _run_battle() -> void:
 		await _perform_action(action)
 		_return_stolen_potch()
 		await _burst_steam_armor()
+		await _give_last_orders()
 		await _revive_fallen()
 		await get_tree().create_timer(action_delay_seconds).timeout
 	_finish_battle()
@@ -260,7 +261,7 @@ func _choose_enemy_action(enemy: BattleUnit) -> BattleAction:
 ## skill hanya yang terjangkau senjatanya.
 func _create_special_action(enemy: BattleUnit) -> BattleAction:
 	var monster: Dictionary = DataManager.get_enemy(enemy.unit_id)
-	var entry: Dictionary = MonsterRules.get_special_action(monster, enemy.turns_taken)
+	var entry: Dictionary = MonsterRules.get_special_action(monster, enemy.turns_taken, enemy.is_enraged)
 	if entry.is_empty():
 		return null
 	var type: BattleAction.Type = BattleAction.Type.SKILL
@@ -505,6 +506,16 @@ func _burst_steam_armor() -> void:
 			continue
 		enemy.burst_steam()
 		EventBus.battle_effect_triggered.emit("steam_burst", {"target": enemy.display_name})
+		await get_tree().create_timer(action_delay_seconds).timeout
+
+
+## Bos bersifat `last_order` memulai fase keduanya begitu HP-nya cukup rendah.
+func _give_last_orders() -> void:
+	for enemy: BattleUnit in _enemies:
+		if not enemy.should_enrage():
+			continue
+		enemy.enrage()
+		EventBus.battle_effect_triggered.emit("last_order", {"target": enemy.display_name})
 		await get_tree().create_timer(action_delay_seconds).timeout
 
 

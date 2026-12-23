@@ -83,6 +83,8 @@ var shell_multiplier: float = 1.0
 var steam_multiplier: float = 1.0
 ## Berapa kali tabung uapnya sudah retak karena elemen `cracked_by`.
 var steam_cracks: int = 0
+## Fase kedua (sifat `last_order`) sudah dimulai: jadwal aksinya berganti.
+var is_enraged: bool = false
 ## Sihir yang mengenainya menjadi HP sebesar rasio ini; 0 = sihir melukainya seperti biasa.
 var magic_absorb_ratio: float = 0.0
 ## Terkena elemen penghenti sifat `regrow` sejak giliran terakhirnya, jadi giliran ini ia tidak pulih.
@@ -263,6 +265,27 @@ func burst_steam() -> void:
 	steam_multiplier = 1.0
 	_stats["def"] = maxi(0, get_stat("def") - DataManager.read_int(
 		MonsterRules.get_trait(DataManager.get_enemy(unit_id), "steam_armor"), "def_loss", 0))
+	BattleEffect.spawn(
+		AURA_SCENE, get_parent(), global_position, BattleEffect.get_color("action_colors", "skill"))
+
+
+## Benar bila HP-nya baru turun sampai `hp_ratio` pada sifat `last_order` dan fase keduanya belum dimulai.
+func should_enrage() -> bool:
+	if is_enraged or not is_alive() or team == Team.PARTY:
+		return false
+	var order: Dictionary = MonsterRules.get_trait(DataManager.get_enemy(unit_id), "last_order")
+	return not order.is_empty() and (
+		current_hp <= get_max_hp() * DataManager.read_float(order, "hp_ratio", 0.0))
+
+
+## Memulai fase kedua: statistiknya berubah menurut `stat_bonus` (boleh negatif) dan giliran dihitung dari awal.
+func enrage() -> void:
+	is_enraged = true
+	turns_taken = 0
+	var order: Dictionary = MonsterRules.get_trait(DataManager.get_enemy(unit_id), "last_order")
+	var bonus: Dictionary = DataManager.read_dict(order, "stat_bonus")
+	for stat_key: String in bonus:
+		_stats[stat_key] = maxi(0, get_stat(stat_key) + DataManager.read_int(bonus, stat_key, 0))
 	BattleEffect.spawn(
 		AURA_SCENE, get_parent(), global_position, BattleEffect.get_color("action_colors", "skill"))
 

@@ -6,9 +6,12 @@
 - Reruntuhan Batu Jalan (`WaystoneRuins1-6.tscn`): `A1`-`A3` Ruang Para Penjaga, `B1`-`B3` Lorong Angin.
 - Tungku Purba (`FirstFurnace1-6.tscn`): `A1`-`A3` Gudang Cetakan, `B1`-`B3` Lorong Pendingin.
 - Lorong Seribu Palu (`ThousandHammers1-6.tscn`): `A1`-`A3` Makam Para Penepat, `B1`-`B3` Sumur Rantai.
+- Galangan Karang (`CoralShipyard1-6.tscn`): `A1`-`A3` Gudang Layar, `B1`-`B3` Kanal Penyelundup.
+- Benteng Gagak (`RavenFortress1-6.tscn`): `A1`-`A3` Kandang Gagak, `B1`-`B3` Lumbung Rampasan.
 Ditambah layar tanpa pertarungan: hulu Willowmere (`WillowmereUpstream.tscn`), bukit pasir Dustmarch
-(`DustmarchDunes.tscn`), jembatan lava Cinderhold (`CinderholdBridge.tscn`), serta mulut gunung (`DeepanvilLift.tscn`)
-dan Lorong Kosong (`DeepanvilTunnel.tscn`) Deepanvil.
+(`DustmarchDunes.tscn`), jembatan lava Cinderhold (`CinderholdBridge.tscn`), mulut gunung (`DeepanvilLift.tscn`)
+dan Lorong Kosong (`DeepanvilTunnel.tscn`) Deepanvil, pantai Palmreach (`PalmreachCoast.tscn`, `PalmreachReef.tscn`), serta
+jalan gandum dan bukit Ravenholt (`RavenholtRoad.tscn`, `RavenholtHill.tscn`).
 
 Jalankan dari root proyek, sesudah data petanya ada: python tools/build_ch5_dungeons.py
 `spawns` pintu cabang dan data peta cabangnya ikut ditulis ke maps.json.
@@ -289,6 +292,118 @@ dungeon.THEMES["halls"] = {
 dungeon.PARTITIONS["halls"] = ("StoneWall", 4.0)
 dungeon.LAMPS["halls"] = "Lamp.tscn"
 branch.BRANCHES["halls"] = HALLS
+SHIPYARD_TABLE = "ch5_coral_shipyard"
+PALM_REEF = "res://scenes/world/chapter4/PalmreachReef.tscn"
+PALMREACH = "res://scenes/world/chapter4/Palmreach.tscn"
+SHIPYARD = {
+    "level": (30, 31), "encounter": "random_ch5_coral_shipyard", "table": SHIPYARD_TABLE,
+    "titles": {"a": "Gudang Layar", "b": "Kanal Penyelundup"},
+    "links": [
+        ((2, -5.0), ("a1", "W"), {}),
+        (("a1", "E"), ("a2", "W"), {}),
+        (("a2", "E"), ("a3", "W"), {}),
+        ((3, 5.0), ("b1", "W"), {}),
+        (("b1", "E"), ("b2", "W"), {}),
+        (("b2", "E"), ("b3", "W"), {}),
+        (("a3", 4.0), ("b1", 2.0), {"lock": "ch5_shipyard_winch", "inspect": "inspect_ch5_shipyard_shortcut_locked"}),
+    ],
+    "town": {"room": "b3", "x": 2.4, "flag": "ch5_shipyard_exit_open", "bar": "field_ch5_shipyard_exit_bar",
+             "scene": "Palmreach", "map": "southern_palmreach", "spawn": "from_shipyard_hatch", "position": (0.3, 12.2)},
+    "rooms": {
+        "a1": {"half": 16, "north": 6.0, "partitions": [(-4.0, -6.0, 0.2)],
+               "props": [("Crate", -9.6, -4.6, 0), ("Sack", 5.0, -4.6, 0), ("Barrel", 11.0, 3.0, 0)]},
+        "a2": {"half": 17, "north": 6.4, "partitions": [(-7.0, -1.4, 4.6), (4.0, -6.4, 0.2)], "chest": (12.4, -4.8),
+               "note": (-1.0, -4.8, "inspect_ch5_shipyard_sails", "Crate"),
+               "props": [("Sack", -11.0, -4.8, 0), ("Crate", 8.6, -4.8, 20), ("Barrel", 11.4, 3.2, 0)]},
+        "a3": {"half": 13, "north": 6.0, "east": None, "encounter": False, "chest": (9.0, 2.4),
+               "lever": (-3.0, -4.2, "field_ch5_shipyard_winch", "ChainLift"),
+               "props": [("Crate", -8.4, -4.6, 0), ("Sack", 9.0, -4.4, 0)]},
+        "b1": {"half": 17, "north": 5.6, "channels": [(-6.0, 2.4), (9.0, -1.8)],
+               "props": [("Coral", -11.4, 3.0, 40), ("Barrel", 0.0, 3.2, 0)]},
+        "b2": {"half": 16, "north": 6.4, "channels": [(3.0, -2.0)], "partitions": [(-6.0, -6.4, -0.2)], "chest": (11.6, 2.6),
+               "note": (-1.6, -4.8, "inspect_ch5_shipyard_manifest", "DocumentDesk"),
+               "props": [("Crate", 8.0, -4.8, 0), ("Coral", -11.0, 3.2, 80)]},
+        "b3": {"half": 11, "north": 5.4, "east": None, "encounter": False, "chest": (7.4, 2.4),
+               "props": [("Barrel", -4.6, -3.8, 0), ("Crate", 7.6, -3.8, 0)]},
+    },
+}
+# Gua laut di balik tebing barat Palmreach: pasir basah, papan dok, dan cahaya hijau toska.
+dungeon.THEMES["shipyard"] = {
+    "scene": "CoralShipyard", "map": "southern_coral_shipyard", "land": "res://assets/textures/mat_sand.tres",
+    "base": "res://assets/textures/mat_cave_rock.tres", "road": "res://assets/textures/mat_planks.tres",
+    "north": "CaveRock.tscn", "south": "Fence.tscn", "trees": "CaveCliff.tscn", "rock_offset": 2.0,
+    "env": ("Color(0.72, 0.96, 0.98, 1)", 0.7, "Color(0.42, 0.62, 0.66, 1)", "Color(0.03, 0.08, 0.1, 1)",
+            "Color(0.12, 0.3, 0.34, 1)")}
+dungeon.PARTITIONS["shipyard"] = ("Crate", 1.4)
+dungeon.LAMPS["shipyard"] = "Lamp.tscn"
+branch.BRANCHES["shipyard"] = SHIPYARD
+FORT_TABLE = "ch5_raven_fortress"
+RAVEN_HILL = "res://scenes/world/chapter4/RavenholtHill.tscn"
+RAVENHOLT = "res://scenes/world/chapter4/Ravenholt.tscn"
+FORTRESS = {
+    "level": (31, 32), "encounter": "random_ch5_raven_fortress", "table": FORT_TABLE,
+    "titles": {"a": "Kandang Gagak", "b": "Lumbung Rampasan"},
+    "links": [
+        ((2, -5.0), ("a1", "W"), {}),
+        (("a1", "E"), ("a2", "W"), {}),
+        (("a2", "E"), ("a3", "W"), {}),
+        ((3, 5.0), ("b1", "W"), {}),
+        (("b1", "E"), ("b2", "W"), {}),
+        (("b2", "E"), ("b3", "W"), {}),
+        (("a3", 4.0), ("b1", 2.0), {"lock": "ch5_fort_winch", "inspect": "inspect_ch5_fort_shortcut_locked"}),
+    ],
+    "town": {"room": "b3", "x": 2.4, "flag": "ch5_fort_exit_open", "bar": "field_ch5_fort_exit_bar",
+             "scene": "Ravenholt", "map": "southern_ravenholt", "spawn": "from_fort_hatch", "position": (0.3, 12.2)},
+    "rooms": {
+        "a1": {"half": 16, "north": 6.0, "partitions": [(-3.0, -6.0, 0.2)],
+               "props": [("RavenCage", -9.6, -4.6, 0), ("RavenCage", -8.0, -4.6, 0), ("Crate", 8.0, -4.6, 10), ("Barrel", 11.0, 3.0, 0)]},
+        "a2": {"half": 17, "north": 6.4, "partitions": [(-7.0, -6.4, 0.2), (4.0, -1.4, 4.6)], "chest": (12.4, -4.8),
+               "note": (-1.0, -4.8, "inspect_ch5_fort_letters", "Sack"),
+               "props": [("RavenCage", -11.0, -4.8, 0), ("RavenCage", 8.6, -4.8, 0), ("Barrel", 11.4, 3.2, 0)]},
+        "a3": {"half": 13, "north": 6.0, "east": None, "encounter": False, "chest": (9.0, 2.4),
+               "lever": (-3.0, -4.2, "field_ch5_fort_winch", "ChainLift"),
+               "props": [("RavenCage", -8.4, -4.6, 0), ("Crate", 9.0, -4.4, 0)]},
+        "b1": {"half": 17, "north": 5.6, "partitions": [(-6.0, -1.8, 4.6)],
+               "props": [("HarvestBale", -11.4, 3.0, 40), ("Sack", 8.0, 3.2, 0), ("Sack", 9.2, 3.3, 30)]},
+        "b2": {"half": 16, "north": 6.4, "partitions": [(-6.0, -6.4, -0.2), (4.6, -1.4, 4.6)], "chest": (11.6, 2.6),
+               "note": (-1.6, -4.8, "inspect_ch5_fort_ledger", "DocumentDesk"),
+               "props": [("HarvestSheaf", 8.0, -4.8, 0), ("Sack", -11.0, 3.2, 80)]},
+        "b3": {"half": 11, "north": 5.4, "east": None, "encounter": False, "chest": (7.4, 2.4),
+               "props": [("Sack", -4.6, -3.8, 0), ("Barrel", 7.6, -3.8, 0)]},
+    },
+}
+# Benteng di puncak bukit: lantai bata, tembok batu, obor, dan malam di luar jendelanya.
+dungeon.THEMES["fortress"] = {
+    "scene": "RavenFortress", "map": "southern_raven_fortress", "land": "res://assets/textures/mat_stone_brick.tres",
+    "base": "res://assets/textures/mat_cliff.tres", "road": "res://assets/textures/mat_patch_cobble.tres",
+    "north": "StoneWall.tscn", "south": "Fence.tscn", "trees": "Pine.tscn", "dry": True,
+    "env": ("Color(0.72, 0.76, 0.98, 1)", 0.75, "Color(0.54, 0.54, 0.7, 1)", "Color(0.06, 0.06, 0.12, 1)",
+            "Color(0.2, 0.2, 0.32, 1)")}
+dungeon.PARTITIONS["fortress"] = ("StoneWall", 4.0)
+dungeon.LAMPS["fortress"] = "Torch.tscn"
+branch.BRANCHES["fortress"] = FORTRESS
+# Dua layar di luar kota: jalan gandum dari peta benua, dan jalan naik ke benteng.
+for theme_name, scene_name, map_name in (("grainroad", "RavenholtRoad", "southern_ravenholt_road"), ("ravenhill", "RavenholtHill", "southern_ravenholt_hill")):
+    dungeon.THEMES[theme_name] = {
+        "scene": scene_name, "map": map_name, "land": "res://assets/textures/mat_grass_dark.tres",
+        "base": "res://assets/textures/mat_mound_grass.tres", "road": "res://assets/textures/mat_patch_dirt.tres",
+        "north": "Fence.tscn" if theme_name == "grainroad" else "StoneWall.tscn", "south": "Fence.tscn", "trees": "Pine.tscn", "dry": True,
+        "env": ("Color(0.82, 0.78, 0.92, 1)", 0.95, "Color(0.56, 0.56, 0.74, 1)", "Color(0.2, 0.18, 0.3, 1)", "Color(0.36, 0.34, 0.48, 1)")
+        if theme_name == "grainroad" else
+        ("Color(0.6, 0.68, 0.94, 1)", 0.85, "Color(0.5, 0.54, 0.78, 1)", "Color(0.1, 0.11, 0.2, 1)", "Color(0.26, 0.28, 0.42, 1)")}
+# Pantai di luar Palmreach: jalan pasir di antara laut utara dan selatan.
+dungeon.THEMES["coast"] = {
+    "scene": "PalmreachCoast", "map": "southern_palmreach_coast", "land": "res://assets/textures/mat_sand.tres",
+    "base": "res://assets/textures/mat_sand.tres", "road": "res://assets/textures/mat_patch_dirt.tres",
+    "north": "Fence.tscn", "south": "Fence.tscn", "trees": "Rock.tscn", "cliff_offset": 0.0,
+    "env": ("Color(1, 0.94, 0.8, 1)", 1.4, "Color(0.72, 0.8, 0.88, 1)", "Color(0.6, 0.82, 0.92, 1)",
+            "Color(0.72, 0.88, 0.94, 1)")}
+dungeon.THEMES["reef"] = {
+    "scene": "PalmreachReef", "map": "southern_palmreach_reef", "land": "res://assets/textures/mat_sand.tres",
+    "base": "res://assets/textures/mat_cliff.tres", "road": "res://assets/textures/mat_patch_dirt.tres",
+    "north": "Cliff.tscn", "south": "Rock.tscn", "trees": "Cliff.tscn", "cliff_offset": 2.0,
+    "env": ("Color(1, 0.94, 0.8, 1)", 1.35, "Color(0.72, 0.8, 0.86, 1)", "Color(0.58, 0.8, 0.9, 1)",
+            "Color(0.7, 0.86, 0.92, 1)")}
 dungeon.THEMES["bridge"] = {
     "scene": "CinderholdBridge", "map": "southern_cinderhold_bridge", "land": "res://assets/textures/mat_stone_brick.tres",
     "base": "res://assets/textures/mat_cave_rock.tres", "road": "res://assets/textures/mat_patch_cobble.tres",
@@ -1043,6 +1158,299 @@ def story_area(s, name, x, dialogue):
            shape=s.sub("BoxShape3D", f"{name}Shape", size="Vector3(1.2, 2, 9.2)"))
 
 
+def shipyard_screen(n, encounters=True):
+    s = path_screen(n, encounters, "shipyard", (PALM_REEF, "from_shipyard"))
+    dungeon.lamps(s, "Light", "Lamp.tscn")
+    return s
+
+
+def build_shipyard_1():
+    s = shipyard_screen(1)
+    decorate(s, random.Random(701), [("Crate.tscn", -9.0, -3.4, 10), ("Coral.tscn", 4.0, -3.5, 0), ("Barrel.tscn", 9.6, 3.2, 0), ("Coral.tscn", -3.6, 3.3, 70)])
+    return s
+
+
+def build_shipyard_2():
+    s = shipyard_screen(2)
+    decorate(s, random.Random(702), [("Sack.tscn", 1.0, 3.4, 0), ("Crate.tscn", 2.2, 3.4, 20), ("Coral.tscn", -12.0, -3.4, 40)])
+    chest(s, 2, 14.0, -3.0, SHIPYARD_TABLE)
+    return s
+
+
+def build_shipyard_3():
+    s = shipyard_screen(3)
+    decorate(s, random.Random(703), [("Rowboat.tscn", -2.0, 3.2, 90), ("Barrel.tscn", 11.0, 3.4, 0), ("Coral.tscn", -7.0, -3.5, 10)])
+    chest(s, 3, -13.0, -3.0, SHIPYARD_TABLE)
+    return s
+
+
+def build_shipyard_4():
+    s = shipyard_screen(4, False)
+    decorate(s, random.Random(704), [("Crate.tscn", -7.0, -3.4, 0), ("Barrel.tscn", -5.8, -3.5, 0), ("Coral.tscn", 7.0, -3.5, 30)])
+    rest_fire(s, 0.0, "field_ch5_shipyard_campfire")
+    return s
+
+
+# Saluran laut di layar 5: X-nya, dan apakah ada rakit (hanya bisa dilewati saat pasang).
+TIDES = ((1, -7.0, False), (2, 0.5, True), (3, 8.0, False))
+
+
+def build_shipyard_5():
+    """Tiga saluran pasang surut (`TideGates.gd`): dua jalan pasir yang terbuka saat surut, dan satu rakit yang rata saat
+    pasang. Tuas di ujung timur menghentikan laut. Tanpa pertarungan acak, supaya airnya tidak diulang dari awal."""
+    s = shipyard_screen(5, False)
+    inspect = s.res("PackedScene", "res://scenes/world/Inspectable.tscn")
+    wet = s.sub("StandardMaterial3D", "WetSand", albedo_color="Color(0.38, 0.32, 0.24, 1)", roughness=0.6)
+    rim = s.sub("StandardMaterial3D", "RimStone", albedo_color="Color(0.42, 0.44, 0.48, 1)", roughness=0.9)
+    wood = s.sub("StandardMaterial3D", "RaftWood", albedo_color="Color(0.5, 0.35, 0.22, 1)", roughness=0.9)
+    rope = s.sub("StandardMaterial3D", "RaftRope", albedo_color="Color(0.76, 0.64, 0.42, 1)", roughness=0.95)
+    red = s.sub("StandardMaterial3D", "GaugeRed", albedo_color="Color(0.86, 0.3, 0.24, 1)", emission_enabled="true",
+                emission="Color(0.7, 0.16, 0.1, 1)", emission_energy_multiplier=0.8)
+    pale = s.sub("StandardMaterial3D", "GaugePale", albedo_color="Color(0.86, 0.84, 0.76, 1)", roughness=0.8)
+    bed_mesh = s.sub("BoxMesh", "BedMesh", material=wet, size="Vector3(2.4, 0.02, 9.6)")
+    rim_mesh = s.sub("BoxMesh", "RimMesh", material=rim, size="Vector3(0.18, 0.06, 9.6)")
+    water_mesh = s.sub("PlaneMesh", "TideStrip", material=s.res("Material", "res://assets/textures/mat_water.tres"), size="Vector2(2.4, 9.6)")
+    log_mesh = s.sub("BoxMesh", "LogMesh", material=wood, size="Vector3(2.5, 0.16, 0.44)")
+    rope_mesh = s.sub("BoxMesh", "RopeMesh", material=rope, size="Vector3(0.12, 0.19, 3.0)")
+    gate_shape = s.sub("BoxShape3D", "TideGate", size="Vector3(2.4, 3, 9.8)")
+    raft_gate = s.sub("BoxShape3D", "RaftGate", size="Vector3(2.4, 3, 3.0)")
+    side_shape = s.sub("BoxShape3D", "RaftSide", size="Vector3(2.4, 3, 3.6)")
+    s.node('[node name="Tides" type="Node3D" parent="Story" node_paths=PackedStringArray("player", "gauge")]',
+           script=s.res("Script", "res://scripts/world/TideGates.gd"), solved_flag='"ch5_shipyard_sluice_set"',
+           player='NodePath("../../Player")', gauge='NodePath("../../Props/GaugeBob")')
+    for n, x, has_raft in TIDES:
+        s.node(f'[node name="Bed{n}" type="MeshInstance3D" parent="Props"]', transform=xf(x, 0.02, 0), mesh=bed_mesh)
+        for side in (-1, 1):
+            s.node(f'[node name="Rim{n}{"L" if side < 0 else "R"}" type="MeshInstance3D" parent="Props"]',
+                   transform=xf(tidy(x + 1.29 * side), 0.03, 0), mesh=rim_mesh)
+        channel = f"Story/Tides/Channel{n}"
+        s.node(f'[node name="Channel{n}" type="StaticBody3D" parent="Story/Tides"]', transform=xf(x, 0, 0))
+        s.node(f'[node name="Gate" type="CollisionShape3D" parent="{channel}"]', transform=xf(0, 1.5, ROAD_Z if has_raft else 0),
+               shape=raft_gate if has_raft else gate_shape)
+        s.node(f'[node name="Water" type="MeshInstance3D" parent="{channel}"]', transform=xf(0, 0.05, 0), cast_shadow=0, mesh=water_mesh,
+               **{"instance_shader_parameters/half_size": "Vector2(1.2, 4.8)", "instance_shader_parameters/shore_sides": "Vector4(1, 1, 0, 0)"})
+        if has_raft:
+            s.node(f'[node name="Raft" type="Node3D" parent="{channel}"]')
+            for k in range(6):
+                s.node(f'[node name="Log{k + 1}" type="MeshInstance3D" parent="{channel}/Raft"]',
+                       transform=xf(0, 0.02, tidy(ROAD_Z - 1.25 + k * 0.5)), mesh=log_mesh)
+            for k, dx in enumerate((-0.9, 0.9), start=1):
+                s.node(f'[node name="Rope{k}" type="MeshInstance3D" parent="{channel}/Raft"]', transform=xf(dx, 0.02, ROAD_Z), mesh=rope_mesh)
+            for name, z in (("North", -2.8), ("South", 3.8)):
+                s.node(f'[node name="Raft{name}" type="CollisionShape3D" parent="Walls"]', transform=xf(x, 1.5, z), shape=side_shape)
+    # Tiang ukur dengan bandul merah: di bawah berarti surut, di atas berarti pasang.
+    gx, gz = -11.6, -3.0
+    s.node('[node name="GaugePost" type="MeshInstance3D" parent="Props"]', transform=xf(gx, 1.2, gz),
+           mesh=s.sub("BoxMesh", "GaugePostMesh", material=pale, size="Vector3(0.34, 2.4, 0.14)"))
+    for n, y in enumerate((0.6, 1.25, 1.9), start=1):
+        s.node(f'[node name="GaugeMark{n}" type="MeshInstance3D" parent="Props"]', transform=xf(gx, y, tidy(gz + 0.08)),
+               mesh=s.sub("BoxMesh", f"GaugeMarkMesh{n}", material=rim, size=f"Vector3({0.34 if n != 2 else 0.2}, 0.05, 0.04)"))
+    s.node('[node name="GaugeBob" type="MeshInstance3D" parent="Props"]', transform=xf(gx, 0.6, tidy(gz + 0.2)),
+           mesh=s.sub("SphereMesh", "GaugeBobMesh", material=red, radius=0.17, height=0.34, radial_segments=14, rings=8))
+    s.node('[node name="GaugeShape" type="CollisionShape3D" parent="Walls"]', transform=xf(gx, 1, gz),
+           shape=s.sub("BoxShape3D", "GaugeBox", size="Vector3(0.6, 2, 0.4)"))
+    prop(s, "NoteBoard", P + "RedMarker.tscn", -14.6, -3.3)
+    s.node(f'[node name="Note" parent="Story" instance={inspect}]', transform=xf(-14.6, 0, -2.4), dialogue_id='"field_ch5_shipyard_note"')
+    story_area(s, "SluiceTrigger", 12.4, "ch5_shipyard_sluice")
+    wheel(s, "SluiceWheel", 14.0, -2.6)
+    prop(s, "Prop1", P + "Coral.tscn", -3.4, -3.5, 20)
+    prop(s, "Prop2", P + "Crate.tscn", 4.6, -3.4, 10)
+    chest(s, 5, 4.4, 2.9, SHIPYARD_TABLE)
+    return s
+
+
+def build_shipyard_6():
+    s = shipyard_screen(6, False)
+    prop(s, "Hull", P + "ShipFrame.tscn", 0.6, -3.5, 0, 0.9)
+    decorate(s, random.Random(706), [("Crate.tscn", -7.0, -3.4, 0), ("Barrel.tscn", -5.8, -3.5, 0), ("Crate.tscn", 12.6, -3.2, 15)])
+    boss_room(s, "boss_ch5_drusk", 8.0, 2, "ch5_s7_boss_won", "ch5_s7_07_coral_shipyard", "ch5_s7_07_coral_shipyard")
+    s.node(f'[node name="DruskBeaten" parent="Actors" instance={s.res("PackedScene", "res://scenes/world/DialogueActor.tscn")}]',
+           transform=xf(8.0, 0, ROAD_Z), npc_id='"boss_ch5_drusk"', dialogue_id='"ch5_s7_07b_sand_ship"', enter_node_id='"start"', facing=2)
+    chest(s, 6, -11.0, 2.9, SHIPYARD_TABLE)
+    return s
+
+
+def fortress_screen(n, encounters=True):
+    s = path_screen(n, encounters, "fortress", (RAVEN_HILL, "from_fortress"))
+    dungeon.lamps(s, "Light", "Torch.tscn")
+    actor_fill(s)
+    return s
+
+
+def actor_fill(s):
+    """Cahaya tanpa bayangan yang hanya mengenai tokoh, supaya wajahnya terbaca di malam hari."""
+    for n, x in enumerate((-9.0, 9.0), start=1):
+        s.node(f'[node name="ActorFill{n}" type="OmniLight3D" parent="."]', transform=xf(x, 4.0, 5.0), light_color="Color(0.8, 0.84, 1, 1)",
+               light_energy=0.7, omni_range=14.0, light_cull_mask=2)
+
+
+def build_fortress_1():
+    s = fortress_screen(1)
+    decorate(s, random.Random(801), [("Crate.tscn", -9.0, -3.4, 10), ("ArmorStand.tscn", 3.0, -3.5, 0), ("ArmorStand.tscn", 6.0, -3.5, 0), ("Barrel.tscn", 9.6, 3.2, 0)])
+    return s
+
+
+def build_fortress_2():
+    s = fortress_screen(2)
+    decorate(s, random.Random(802), [("Sack.tscn", 1.0, 3.4, 0), ("Sack.tscn", 2.2, 3.4, 20), ("RavenCage.tscn", -11.0, -3.4, 0)])
+    chest(s, 2, 14.0, -3.0, FORT_TABLE)
+    return s
+
+
+def build_fortress_3():
+    s = fortress_screen(3)
+    decorate(s, random.Random(803), [("Sack.tscn", -2.0, 3.3, 0), ("HarvestSheaf.tscn", 11.0, 3.4, 0), ("ArmorStand.tscn", -7.0, -3.5, 0)])
+    chest(s, 3, -13.0, -3.0, FORT_TABLE)
+    return s
+
+
+def build_fortress_4():
+    s = fortress_screen(4, False)
+    decorate(s, random.Random(804), [("Table.tscn", -6.4, -3.2, 0), ("Barrel.tscn", -4.4, -3.5, 0), ("Shelf.tscn", 7.0, -3.6, 0)])
+    rest_fire(s, 0.0, "field_ch5_fort_campfire")
+    return s
+
+
+# Pos jaga di layar 5 dan loncengnya: X, ukuran, dan urutan pos yang dikosongkan (0 = paling barat).
+WATCH_POSTS = (-5.0, 1.0, 7.0)
+WATCH_BELLS = (("small", -13.0, 0.4, (2, 1, 0)), ("medium", -11.0, 0.55, (1, 2, 0)), ("large", -9.0, 0.72, (0, 1, 2)))
+
+
+def build_fortress_5():
+    """Tiga pos penjaga (`WatchBells.gd`): lonceng besar mengosongkannya dari barat ke timur, searah jalan pemain. Lonceng
+    bubar di ujung timur membuka semuanya. Tanpa pertarungan acak, supaya pergantiannya tidak diulang."""
+    s = fortress_screen(5, False)
+    inspect = s.res("PackedScene", "res://scenes/world/Inspectable.tscn")
+    sprite, shadow = s.res("Script", "res://scripts/utils/CharacterSprite3D.gd"), s.res("PackedScene", "res://scenes/world/BlobShadow.tscn")
+    bronze = s.sub("StandardMaterial3D", "BellBronze", albedo_color="Color(0.72, 0.52, 0.26, 1)", roughness=0.4, metallic=0.5)
+    wood = s.sub("StandardMaterial3D", "BellWood", albedo_color="Color(0.38, 0.27, 0.18, 1)", roughness=0.9)
+    cloth = s.sub("StandardMaterial3D", "PostCloth", albedo_color="Color(0.44, 0.12, 0.16, 1)", roughness=0.95)
+    orders = ", ".join(f'"ch5_fort_bell_{key}": PackedInt32Array({", ".join(map(str, order))})' for key, _, _, order in WATCH_BELLS)
+    s.node('[node name="Watch" type="Node3D" parent="Story" node_paths=PackedStringArray("player")]',
+           script=s.res("Script", "res://scripts/world/WatchBells.gd"), solved_flag='"ch5_fort_posts_dismissed"',
+           caught_dialogue_id='"field_ch5_fort_caught"', guard_id='"mon_ch5_keep_guard"', player='NodePath("../../Player")',
+           bell_orders="Dictionary[String, PackedInt32Array]({" + orders + "})")
+    gate = s.sub("BoxShape3D", "PostGate", size="Vector3(0.7, 3, 10)")
+    carpet = s.sub("BoxMesh", "PostCarpet", material=cloth, size="Vector3(1.5, 0.02, 9.2)")
+    for n, x in enumerate(WATCH_POSTS, start=1):
+        post = f"Story/Watch/Post{n}"
+        s.node(f'[node name="Post{n}" type="StaticBody3D" parent="Story/Watch"]', transform=xf(x, 0, 0))
+        s.node(f'[node name="Gate" type="CollisionShape3D" parent="{post}"]', transform=xf(0, 1.5, 0), shape=gate)
+        s.node(f'[node name="Carpet{n}" type="MeshInstance3D" parent="Props"]', transform=xf(x, 0.02, 0), mesh=carpet)
+        for k, z in enumerate((-2.4, 0.0, 2.4), start=1):
+            s.node(f'[node name="Guard{k}" type="Sprite3D" parent="{post}"]', transform=xf(0, 0.5, z), pixel_size=0.0078125,
+                   billboard=2, shaded="true", alpha_cut=1, texture_filter=0, script=sprite)
+            s.node(f'[node name="Shadow" parent="{post}/Guard{k}" node_paths=PackedStringArray("sprite") instance={shadow}]',
+                   transform=xf(0, -0.5, 0), sprite='NodePath("..")')
+    for key, x, size, _ in WATCH_BELLS:
+        for side in (-1, 1):
+            s.node(f'[node name="BellPost{key}{"L" if side < 0 else "R"}" type="MeshInstance3D" parent="Props"]', transform=xf(tidy(x + side * 0.55), 0.85, -3.4),
+                   mesh=s.sub("BoxMesh", "BellPostMesh", material=wood, size="Vector3(0.12, 1.7, 0.12)"))
+        s.node(f'[node name="BellBeam{key}" type="MeshInstance3D" parent="Props"]', transform=xf(x, 1.74, -3.4),
+               mesh=s.sub("BoxMesh", "BellBeamMesh", material=wood, size="Vector3(1.4, 0.14, 0.16)"))
+        s.node(f'[node name="Bell{key}" type="MeshInstance3D" parent="Props"]', transform=xf(x, tidy(1.64 - size * 0.5), -3.4),
+               mesh=s.sub("CylinderMesh", f"BellMesh{key}", material=bronze, top_radius=tidy(size * 0.24), bottom_radius=tidy(size * 0.55), height=size,
+                          radial_segments=16))
+        s.node(f'[node name="BellShape{key}" type="CollisionShape3D" parent="Walls"]', transform=xf(x, 1, -3.4),
+               shape=s.sub("BoxShape3D", "BellShape", size="Vector3(1.3, 2, 0.4)"))
+        s.node(f'[node name="Ring{key}" parent="Story" instance={inspect}]', transform=xf(x, 0, -2.4), dialogue_id=f'"field_ch5_fort_bell_{key}"',
+               blocked_by_flag='"ch5_fort_posts_dismissed"')
+    prop(s, "NoteBoard", P + "RedMarker.tscn", -14.8, -3.3)
+    s.node(f'[node name="Note" parent="Story" instance={inspect}]', transform=xf(-14.8, 0, -2.4), dialogue_id='"field_ch5_fort_note"')
+    story_area(s, "MasterBell", 12.2, "ch5_fort_master_bell")
+    prop(s, "MasterBellProp", P + "FogBell.tscn", 14.0, -2.8)
+    chest(s, 5, 4.0, 3.0, FORT_TABLE)
+    return s
+
+
+def build_fortress_6():
+    s = fortress_screen(6, False)
+    # Ruang isi: silinder besi hitam di tengah ruangan paling atas.
+    iron = s.sub("StandardMaterial3D", "ChamberIron", albedo_color="Color(0.17, 0.17, 0.21, 1)", roughness=0.45, metallic=0.5)
+    band = s.sub("StandardMaterial3D", "ChamberBand", albedo_color="Color(0.5, 0.38, 0.24, 1)", roughness=0.4, metallic=0.5)
+    s.node('[node name="Chamber" type="MeshInstance3D" parent="Props"]', transform=xf(11.0, 1.5, -2.7),
+           mesh=s.sub("CylinderMesh", "ChamberMesh", material=iron, top_radius=1.05, bottom_radius=1.15, height=3.0, radial_segments=20))
+    for n, y in enumerate((0.4, 1.5, 2.6), start=1):
+        s.node(f'[node name="ChamberBand{n}" type="MeshInstance3D" parent="Props"]', transform=xf(11.0, y, -2.7),
+               mesh=s.sub("CylinderMesh", "ChamberBandMesh", material=band, top_radius=1.2, bottom_radius=1.2, height=0.2, radial_segments=20))
+    s.node('[node name="ChamberShape" type="CollisionShape3D" parent="Walls"]', transform=xf(11.0, 1.5, -2.7),
+           shape=s.sub("CylinderShape3D", "ChamberBox", radius=1.2, height=3.0))
+    decorate(s, random.Random(806), [("ArmorStand.tscn", -8.0, -3.5, 0), ("ArmorStand.tscn", -4.0, -3.5, 0), ("ArmorStand.tscn", 0.0, -3.5, 0)])
+    boss_room(s, "boss_ch5_drace", 8.0, 2, "ch5_s8_boss_won", "ch5_s8_07_raven_fortress", "ch5_s8_07_raven_fortress")
+    npc = s.res("PackedScene", "res://scenes/world/NPC.tscn")
+    for n, z in enumerate((-1.6, 2.4), start=1):
+        s.node(f'[node name="Guard{n}" parent="Actors" instance={npc}]', transform=xf(9.4, 0, z), npc_id='"mon_ch5_keep_guard"', facing=2,
+               blocked_by_flag='"ch5_s8_boss_won"')
+    s.node(f'[node name="DraceBeaten" parent="Actors" instance={s.res("PackedScene", "res://scenes/world/DialogueActor.tscn")}]',
+           transform=xf(8.0, 0, ROAD_Z), npc_id='"boss_ch5_drace"', dialogue_id='"ch5_s8_07b_hollow_iron"', enter_node_id='"start"', facing=2)
+    chest(s, 6, -11.0, 2.9, FORT_TABLE)
+    return s
+
+
+def build_grain_road():
+    """Jalan gandum di bawah tembok Ravenholt (5.8.1): Kees dan kereta gandumnya. Hanya dimasuki sekali."""
+    s = cliff_path(1, None, (dungeon_map(), "southern_ravenholt"), False, "grainroad", "RavenholtRoad", "southern_ravenholt_road", {"half": 15})
+    actor_fill(s)
+    prop(s, "Wagon", P + "FarmCart.tscn", -7.4, -1.6, 90)
+    decorate(s, random.Random(811), [("Sack.tscn", -5.2, -2.6, 0), ("Sack.tscn", -4.4, -3.0, 40), ("Sack.tscn", -9.6, -2.8, 80), ("HarvestSheaf.tscn", 4.0, -3.3, 0),
+                                     ("HarvestBale.tscn", 7.0, 3.3, 10)])
+    npc = s.res("PackedScene", "res://scenes/world/NPC.tscn")
+    s.node(f'[node name="Kees" parent="Actors" instance={npc}]', transform=xf(-3.4, 0, -0.9), npc_id='"npc_ch5_amber_kees"', facing=6,
+           dialogue_ids='Array[String](["ch5_s8_01a_wheat_caravan"])')
+    story_area(s, "CaravanTrigger", 0.2, "ch5_s8_01a_wheat_caravan")
+    return s
+
+
+def build_raven_hill():
+    """Jalan naik di balik gerbang barat, dan pintu Benteng Gagak (5.8.7)."""
+    s = cliff_path(1, None, (RAVENHOLT, "from_hill"), False, "ravenhill", "RavenholtHill", "southern_ravenholt_hill", {"half": 15})
+    actor_fill(s)
+    dungeon.north_door(s, "DoorFortress", -6.0, branch.DEFAULT_NORTH, "stone", "res://scenes/world/chapter4/RavenFortress1.tscn", "from_west",
+                       "ch5_s8_fort_entered", "inspect_ch5_raven_fort_door")
+    prop(s, "Lamp1", P + "Torch.tscn", -8.0, -3.4)
+    prop(s, "Lamp2", P + "Torch.tscn", -4.0, -3.4)
+    decorate(s, random.Random(812), [("Rock.tscn", -12.0, -3.0, 0), ("Crate.tscn", 2.0, -3.3, 50), ("Barrel.tscn", 9.6, 3.2, 90), ("RavenCage.tscn", 5.0, -3.4, 0)])
+    # Benteng di belakang pintunya, hanya tampilan jauh.
+    s.node('[node name="Fortress" type="Node3D" parent="."]')
+    prop(s, "Keep", P + "FortKeep.tscn", -6.0, -14.0, 0, 1.0, parent="Fortress")
+    for n, x in enumerate((-15.0, 3.0), start=1):
+        prop(s, f"Tower{n}", P + "FortTower.tscn", x, -12.0, 0, 1.0, parent="Fortress")
+    story_area(s, "CloaksTrigger", -1.6, "ch5_s8_07a_borrowed_cloaks")
+    return s
+
+
+def build_coast():
+    """Pantai di luar Palmreach (5.7.1): enam kapal hitam di teluk, dihitung Lucan. Hanya dimasuki sekali."""
+    s = cliff_path(1, (PALMREACH, "from_world"), (dungeon_map(), "southern_palmreach"), False, "coast", "PalmreachCoast", "southern_palmreach_coast",
+                   {"bridge": True, "half": 15})
+    s.nodes = [node for node in s.nodes if '[node name="FarTower' not in node]
+    s.node('[node name="Ships" type="Node3D" parent="."]')
+    # Kapal ketiga dari kiri duduk lebih rendah: muatannya terlalu berat.
+    for n, (x, z, low) in enumerate(((-13.6, -9.4, 0.0), (-8.8, -8.4, 0.0), (-4.0, -7.6, 0.16), (0.8, -8.6, 0.0), (5.6, -7.8, 0.0), (10.4, -9.0, 0.0)), start=1):
+        prop(s, f"BlackShip{n}", P + "BlackShip.tscn", x, z, 180, 0.2, y=tidy(-0.02 - low), parent="Ships")
+    decorate(s, random.Random(711), [])
+    npc = s.res("PackedScene", "res://scenes/world/NPC.tscn")
+    s.node(f'[node name="Lucan" parent="Actors" instance={npc}]', transform=xf(-4.6, 0, -0.9), npc_id='"npc_ch5_palm_lucan"', facing=4,
+           dialogue_ids='Array[String](["ch5_s7_01_black_sails"])')
+    story_area(s, "BayTrigger", -1.0, "ch5_s7_01_black_sails")
+    return s
+
+
+def build_reef():
+    """Pantai Karang di balik gerbang barat: Rafe, Camar Buta, dan pintu besi Galangan Karang (5.7.7)."""
+    s = cliff_path(1, None, (PALMREACH, "from_reef"), False, "reef", "PalmreachReef", "southern_palmreach_reef", {"half": 15})
+    dungeon.north_door(s, "DoorShipyard", -6.0, branch.DEFAULT_NORTH, "stone", "res://scenes/world/chapter4/CoralShipyard1.tscn", "from_west",
+                       "ch5_s7_gate_open", "inspect_ch5_palm_iron_door")
+    decorate(s, random.Random(712), [("Coral.tscn", -12.0, -3.0, 0), ("Coral.tscn", 2.0, -3.3, 50), ("Coral.tscn", 9.6, 3.2, 90), ("Crate.tscn", -9.4, -3.3, 10)])
+    s.node('[node name="Boats" type="Node3D" parent="."]')
+    prop(s, "Gull", P + "Rowboat.tscn", -9.0, 6.6, 90, parent="Boats")
+    npc = s.res("PackedScene", "res://scenes/world/NPC.tscn")
+    s.node(f'[node name="Rafe" parent="Actors" instance={npc}]', transform=xf(-7.6, 0, -0.6), npc_id='"char_ch5_rafe"', facing=6,
+           blocked_by_flag='"ch5_s7_07_done"', dialogue_ids='Array[String](["ch5_s7_07a_royal_password", "field_ch5_rafe_reef"])')
+    story_area(s, "PasswordTrigger", -1.6, "ch5_s7_07a_royal_password")
+    return s
+
+
 def build_lift():
     """Mulut gunung Deepanvil (5.6.1): Gimble dan lift rantainya. Hanya dimasuki sekali, sebelum kotanya dikenal."""
     s = cliff_path(1, None, (dungeon_map(), "southern_deepanvil"), False, "halls", "DeepanvilLift", "southern_deepanvil_lift", {"half": 15})
@@ -1123,7 +1531,7 @@ def write_maps():
     path = ROOT / "data/json/maps.json"
     table = json.loads(path.read_text(encoding="utf-8"))
     maps = table.get("maps", table)
-    for theme in ("dam", "granary", "roots", "waystone", "furnace", "halls"):
+    for theme in ("dam", "granary", "roots", "waystone", "furnace", "halls", "shipyard", "fortress"):
         data, prefix = branch.BRANCHES[theme], dungeon.THEMES[theme]["map"]
         for room in (2, 3):
             maps[f"{prefix}_{room}"]["spawns"].update(branch.door_spawns(theme, room))
@@ -1153,7 +1561,11 @@ if __name__ == "__main__":
                                ("furnace", (build_furnace_1, build_furnace_2, build_furnace_3, build_furnace_4, build_furnace_5,
                                             build_furnace_6)),
                                ("halls", (build_halls_1, build_halls_2, build_halls_3, build_halls_4, build_halls_5,
-                                          build_halls_6))):
+                                          build_halls_6)),
+                               ("shipyard", (build_shipyard_1, build_shipyard_2, build_shipyard_3, build_shipyard_4,
+                                             build_shipyard_5, build_shipyard_6)),
+                               ("fortress", (build_fortress_1, build_fortress_2, build_fortress_3, build_fortress_4,
+                                             build_fortress_5, build_fortress_6))):
         prefix_name = dungeon.THEMES[theme_id]["scene"]
         for number, build in enumerate(builders, start=1):
             write(f"{prefix_name}{number}", build())
@@ -1164,4 +1576,8 @@ if __name__ == "__main__":
     write("CinderholdBridge", build_bridge())
     write("DeepanvilLift", build_lift())
     write("DeepanvilTunnel", build_tunnel())
+    write("PalmreachCoast", build_coast())
+    write("PalmreachReef", build_reef())
+    write("RavenholtRoad", build_grain_road())
+    write("RavenholtHill", build_raven_hill())
     write_maps()

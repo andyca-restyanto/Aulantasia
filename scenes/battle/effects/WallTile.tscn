@@ -1,0 +1,53 @@
+[gd_scene format=3]
+
+
+
+[sub_resource type="StandardMaterial3D" id="WallStone"]
+albedo_color = Color(0.44, 0.45, 0.5, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="WallCap"]
+albedo_color = Color(0.55, 0.56, 0.6, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="WallMesh"]
+material = SubResource("WallStone")
+size = Vector3(1.6, 0.9, 0.8)
+
+[sub_resource type="BoxMesh" id="CapMesh"]
+material = SubResource("WallCap")
+size = Vector3(1.6, 0.1, 0.92)
+
+[sub_resource type="BoxMesh" id="Merlon1Mesh"]
+material = SubResource("WallCap")
+size = Vector3(0.3, 0.24, 0.24)
+
+[sub_resource type="BoxMesh" id="Merlon2Mesh"]
+material = SubResource("WallCap")
+size = Vector3(0.3, 0.24, 0.24)
+
+[sub_resource type="BoxMesh" id="Merlon3Mesh"]
+material = SubResource("WallCap")
+size = Vector3(0.3, 0.24, 0.24)
+
+[node name="WallTile" type="Node3D"]
+
+[node name="Wall" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.450, 0.000)
+mesh = SubResource("WallMesh")
+
+[node name="Cap" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.940, 0.000)
+mesh = SubResource("CapMesh")
+
+[node name="Merlon1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -0.530, 1.100, 0.300)
+mesh = SubResource("Merlon1Mesh")
+
+[node name="Merlon2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.100, 0.300)
+mesh = SubResource("Merlon2Mesh")
+
+[node name="Merlon3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.530, 1.100, 0.300)
+mesh = SubResource("Merlon3Mesh")

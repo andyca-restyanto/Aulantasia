@@ -1,0 +1,515 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/FieldBase.tscn" id="fieldbase"]
+[ext_resource type="Script" path="res://scripts/world/HD2DWorldEnvironment.gd" id="hd2dworldenvironment"]
+[ext_resource type="Material" path="res://assets/textures/mat_sand.tres" id="mat_sand"]
+[ext_resource type="Material" path="res://assets/textures/mat_planks.tres" id="mat_planks"]
+[ext_resource type="Material" path="res://assets/textures/mat_cave_rock.tres" id="mat_cave_rock"]
+[ext_resource type="Material" path="res://assets/textures/mat_water.tres" id="mat_water"]
+[ext_resource type="Script" path="res://scripts/world/TownBoundary.gd" id="townboundary"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/CaveRock.tscn" id="caverock"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Fence.tscn" id="fence"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/CaveCliff.tscn" id="cavecliff"]
+[ext_resource type="Script" path="res://scripts/world/MapExit.gd" id="mapexit"]
+[ext_resource type="Script" path="res://scripts/world/DialogueFacing.gd" id="dialoguefacing"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Lamp.tscn" id="lamp"]
+[ext_resource type="PackedScene" path="res://scenes/world/Inspectable.tscn" id="inspectable"]
+[ext_resource type="Script" path="res://scripts/world/TideGates.gd" id="tidegates"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/RedMarker.tscn" id="redmarker"]
+[ext_resource type="Script" path="res://scripts/world/StoryTrigger.gd" id="storytrigger"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Coral.tscn" id="coral"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Crate.tscn" id="crate"]
+[ext_resource type="PackedScene" path="res://scenes/world/RandomLootChest.tscn" id="randomlootchest"]
+
+[sub_resource type="BoxShape3D" id="FloorShape"]
+size = Vector3(110, 1, 110)
+
+[sub_resource type="BoxMesh" id="Land_LandMain"]
+material = ExtResource("mat_sand")
+size = Vector3(52, 1.2, 13)
+
+[sub_resource type="PlaneMesh" id="Patch_Road"]
+material = ExtResource("mat_planks")
+size = Vector2(42, 3.0)
+
+[sub_resource type="BoxMesh" id="Land_CliffBase"]
+material = ExtResource("mat_cave_rock")
+size = Vector3(52, 1.2, 6)
+
+[sub_resource type="PlaneMesh" id="Water_River"]
+material = ExtResource("mat_water")
+size = Vector2(52, 8)
+
+[sub_resource type="BoxShape3D" id="RiverShape"]
+size = Vector3(60, 3, 8)
+
+[sub_resource type="BoxShape3D" id="WestExitShape"]
+size = Vector3(1, 2, 3.8)
+
+[sub_resource type="BoxShape3D" id="EastExitShape"]
+size = Vector3(1, 2, 3.8)
+
+[sub_resource type="StandardMaterial3D" id="WetSand"]
+albedo_color = Color(0.38, 0.32, 0.24, 1)
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="RimStone"]
+albedo_color = Color(0.42, 0.44, 0.48, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="RaftWood"]
+albedo_color = Color(0.5, 0.35, 0.22, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="RaftRope"]
+albedo_color = Color(0.76, 0.64, 0.42, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="GaugeRed"]
+albedo_color = Color(0.86, 0.3, 0.24, 1)
+emission_enabled = true
+emission = Color(0.7, 0.16, 0.1, 1)
+emission_energy_multiplier = 0.8
+
+[sub_resource type="StandardMaterial3D" id="GaugePale"]
+albedo_color = Color(0.86, 0.84, 0.76, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="BedMesh"]
+material = SubResource("WetSand")
+size = Vector3(2.4, 0.02, 9.6)
+
+[sub_resource type="BoxMesh" id="RimMesh"]
+material = SubResource("RimStone")
+size = Vector3(0.18, 0.06, 9.6)
+
+[sub_resource type="PlaneMesh" id="TideStrip"]
+material = ExtResource("mat_water")
+size = Vector2(2.4, 9.6)
+
+[sub_resource type="BoxMesh" id="LogMesh"]
+material = SubResource("RaftWood")
+size = Vector3(2.5, 0.16, 0.44)
+
+[sub_resource type="BoxMesh" id="RopeMesh"]
+material = SubResource("RaftRope")
+size = Vector3(0.12, 0.19, 3.0)
+
+[sub_resource type="BoxShape3D" id="TideGate"]
+size = Vector3(2.4, 3, 9.8)
+
+[sub_resource type="BoxShape3D" id="RaftGate"]
+size = Vector3(2.4, 3, 3.0)
+
+[sub_resource type="BoxShape3D" id="RaftSide"]
+size = Vector3(2.4, 3, 3.6)
+
+[sub_resource type="BoxMesh" id="GaugePostMesh"]
+material = SubResource("GaugePale")
+size = Vector3(0.34, 2.4, 0.14)
+
+[sub_resource type="BoxMesh" id="GaugeMarkMesh1"]
+material = SubResource("RimStone")
+size = Vector3(0.34, 0.05, 0.04)
+
+[sub_resource type="BoxMesh" id="GaugeMarkMesh2"]
+material = SubResource("RimStone")
+size = Vector3(0.2, 0.05, 0.04)
+
+[sub_resource type="BoxMesh" id="GaugeMarkMesh3"]
+material = SubResource("RimStone")
+size = Vector3(0.34, 0.05, 0.04)
+
+[sub_resource type="SphereMesh" id="GaugeBobMesh"]
+material = SubResource("GaugeRed")
+radius = 0.17
+height = 0.34
+radial_segments = 14
+rings = 8
+
+[sub_resource type="BoxShape3D" id="GaugeBox"]
+size = Vector3(0.6, 2, 0.4)
+
+[sub_resource type="BoxShape3D" id="SluiceTriggerShape"]
+size = Vector3(1.2, 2, 9.2)
+
+[sub_resource type="StandardMaterial3D" id="SluiceWheelStone"]
+albedo_color = Color(0.42, 0.4, 0.42, 1)
+
+[sub_resource type="CylinderMesh" id="SluiceWheelPostMesh"]
+top_radius = 0.09
+bottom_radius = 0.14
+height = 0.8
+material = SubResource("SluiceWheelStone")
+
+[sub_resource type="StandardMaterial3D" id="SluiceWheelIron"]
+albedo_color = Color(0.6, 0.34, 0.2, 1)
+metallic = 0.4
+roughness = 0.6
+
+[sub_resource type="TorusMesh" id="SluiceWheelRingMesh"]
+inner_radius = 0.2
+outer_radius = 0.3
+rings = 16
+ring_segments = 8
+material = SubResource("SluiceWheelIron")
+
+[node name="CoralShipyard5" instance=ExtResource("fieldbase")]
+map_id = "southern_coral_shipyard_5"
+
+[node name="CameraRig" parent="."]
+follow_limits = Rect2(-15, -2.0, 30, 4.0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+script = ExtResource("hd2dworldenvironment")
+background_color = Color(0.03, 0.08, 0.1, 1)
+ambient_color = Color(0.42, 0.62, 0.66, 1)
+ambient_energy = 0.46
+fog_color = Color(0.12, 0.3, 0.34, 1)
+fog_density = 0.008
+glow_intensity = 0.6
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.6428, 0.5693, -0.5126, 0, 0.6691, 0.7431, 0.766, -0.4777, 0.4301, 0, 12, 0)
+light_color = Color(0.72, 0.96, 0.98, 1)
+light_energy = 0.7
+shadow_enabled = true
+shadow_blur = 1.5
+directional_shadow_mode = 2
+directional_shadow_max_distance = 60.0
+
+[node name="Ground" type="StaticBody3D" parent="."]
+
+[node name="Props" type="Node3D" parent="."]
+
+[node name="Actors" type="Node3D" parent="."]
+
+[node name="Story" type="Node3D" parent="."]
+
+[node name="Walls" type="StaticBody3D" parent="."]
+
+[node name="Boundary" type="Node3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, -0.500, 0.000)
+shape = SubResource("FloorShape")
+
+[node name="LandMain" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, -0.600, -1.500)
+mesh = SubResource("Land_LandMain")
+
+[node name="Road" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.010, 0.500)
+cast_shadow = 0
+mesh = SubResource("Patch_Road")
+instance_shader_parameters/half_size = Vector2(21.0, 1.5)
+
+[node name="CliffBase" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, -0.600, -11.000)
+mesh = SubResource("Land_CliffBase")
+
+[node name="River" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, -0.428, 9.000)
+cast_shadow = 0
+mesh = SubResource("Water_River")
+instance_shader_parameters/half_size = Vector2(26.0, 4.0)
+instance_shader_parameters/shore_sides = Vector4(1, 1, 0, 0)
+
+[node name="River" type="CollisionShape3D" parent="Walls"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.500, 9.600)
+shape = SubResource("RiverShape")
+
+[node name="North" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(-20.0, -4.6, 20.0, -4.6)
+trees = Array[PackedScene]([ExtResource("cavecliff")])
+tree_rows = 2
+tree_distance = 5.8
+tree_spacing = 2.4
+piece = ExtResource("caverock")
+piece_length = 1.6
+piece_offset = 2.0
+
+[node name="EastNorth" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(20.0, -4.6, 20.0, -1.6)
+
+[node name="EastNorthRocks" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(20.0, -5.24, 20.0, -3.64)
+piece = ExtResource("caverock")
+piece_length = 1.6
+piece_offset = 2.0
+
+[node name="EastSouth" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(20.0, 2.6, 20.0, 4.6)
+trees = Array[PackedScene]([ExtResource("cavecliff")])
+tree_rows = 0
+tree_distance = 5.8
+tree_spacing = 2.4
+piece = ExtResource("fence")
+piece_length = 2.0
+
+[node name="South" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(20.0, 4.6, -20.0, 4.6)
+trees = Array[PackedScene]([ExtResource("cavecliff")])
+tree_rows = 0
+tree_distance = 5.8
+tree_spacing = 2.4
+piece = ExtResource("fence")
+piece_length = 2.0
+
+[node name="WestSouth" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(-20.0, 4.6, -20.0, 2.6)
+trees = Array[PackedScene]([ExtResource("cavecliff")])
+tree_rows = 0
+tree_distance = 5.8
+tree_spacing = 2.4
+piece = ExtResource("fence")
+piece_length = 2.0
+
+[node name="WestNorth" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(-20.0, -1.6, -20.0, -4.6)
+
+[node name="WestNorthRocks" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(-20.0, -3.16, -20.0, -4.76)
+piece = ExtResource("caverock")
+piece_length = 1.6
+piece_offset = 2.0
+
+[node name="EastCap" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(20.0, -1.6, 21.4, -1.6, 21.4, 2.6, 20.0, 2.6)
+
+[node name="WestCap" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(-20.0, 2.6, -21.4, 2.6, -21.4, -1.6, -20.0, -1.6)
+
+[node name="WestExit" type="Area3D" parent="Story"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -19.400, 0.000, 0.500)
+collision_layer = 0
+monitorable = false
+script = ExtResource("mapexit")
+target_scene_path = "res://scenes/world/chapter5/CoralShipyard4.tscn"
+spawn_id = "from_east"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/WestExit"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.000, 0.000)
+shape = SubResource("WestExitShape")
+
+[node name="EastExit" type="Area3D" parent="Story"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 19.400, 0.000, 0.500)
+collision_layer = 0
+monitorable = false
+script = ExtResource("mapexit")
+target_scene_path = "res://scenes/world/chapter5/CoralShipyard6.tscn"
+spawn_id = "from_west"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/EastExit"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.000, 0.000)
+shape = SubResource("EastExitShape")
+
+[node name="DialogueFacing" type="Node" parent="Story" node_paths=PackedStringArray("player")]
+script = ExtResource("dialoguefacing")
+player = NodePath("../../Player")
+
+[node name="Light1" parent="Props" instance=ExtResource("lamp")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -12.000, 0.000, -3.900)
+
+[node name="Light2" parent="Props" instance=ExtResource("lamp")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.000, -3.900)
+
+[node name="Light3" parent="Props" instance=ExtResource("lamp")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 12.000, 0.000, -3.900)
+
+[node name="Tides" type="Node3D" parent="Story" node_paths=PackedStringArray("player", "gauge")]
+script = ExtResource("tidegates")
+solved_flag = "ch5_shipyard_sluice_set"
+player = NodePath("../../Player")
+gauge = NodePath("../../Props/GaugeBob")
+
+[node name="Bed1" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -7.000, 0.020, 0.000)
+mesh = SubResource("BedMesh")
+
+[node name="Rim1L" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -8.290, 0.030, 0.000)
+mesh = SubResource("RimMesh")
+
+[node name="Rim1R" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -5.710, 0.030, 0.000)
+mesh = SubResource("RimMesh")
+
+[node name="Channel1" type="StaticBody3D" parent="Story/Tides"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -7.000, 0.000, 0.000)
+
+[node name="Gate" type="CollisionShape3D" parent="Story/Tides/Channel1"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.500, 0.000)
+shape = SubResource("TideGate")
+
+[node name="Water" type="MeshInstance3D" parent="Story/Tides/Channel1"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.050, 0.000)
+cast_shadow = 0
+mesh = SubResource("TideStrip")
+instance_shader_parameters/half_size = Vector2(1.2, 4.8)
+instance_shader_parameters/shore_sides = Vector4(1, 1, 0, 0)
+
+[node name="Bed2" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.500, 0.020, 0.000)
+mesh = SubResource("BedMesh")
+
+[node name="Rim2L" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -0.790, 0.030, 0.000)
+mesh = SubResource("RimMesh")
+
+[node name="Rim2R" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 1.790, 0.030, 0.000)
+mesh = SubResource("RimMesh")
+
+[node name="Channel2" type="StaticBody3D" parent="Story/Tides"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.500, 0.000, 0.000)
+
+[node name="Gate" type="CollisionShape3D" parent="Story/Tides/Channel2"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.500, 0.500)
+shape = SubResource("RaftGate")
+
+[node name="Water" type="MeshInstance3D" parent="Story/Tides/Channel2"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.050, 0.000)
+cast_shadow = 0
+mesh = SubResource("TideStrip")
+instance_shader_parameters/half_size = Vector2(1.2, 4.8)
+instance_shader_parameters/shore_sides = Vector4(1, 1, 0, 0)
+
+[node name="Raft" type="Node3D" parent="Story/Tides/Channel2"]
+
+[node name="Log1" type="MeshInstance3D" parent="Story/Tides/Channel2/Raft"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.020, -0.750)
+mesh = SubResource("LogMesh")
+
+[node name="Log2" type="MeshInstance3D" parent="Story/Tides/Channel2/Raft"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.020, -0.250)
+mesh = SubResource("LogMesh")
+
+[node name="Log3" type="MeshInstance3D" parent="Story/Tides/Channel2/Raft"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.020, 0.250)
+mesh = SubResource("LogMesh")
+
+[node name="Log4" type="MeshInstance3D" parent="Story/Tides/Channel2/Raft"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.020, 0.750)
+mesh = SubResource("LogMesh")
+
+[node name="Log5" type="MeshInstance3D" parent="Story/Tides/Channel2/Raft"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.020, 1.250)
+mesh = SubResource("LogMesh")
+
+[node name="Log6" type="MeshInstance3D" parent="Story/Tides/Channel2/Raft"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.020, 1.750)
+mesh = SubResource("LogMesh")
+
+[node name="Rope1" type="MeshInstance3D" parent="Story/Tides/Channel2/Raft"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -0.900, 0.020, 0.500)
+mesh = SubResource("RopeMesh")
+
+[node name="Rope2" type="MeshInstance3D" parent="Story/Tides/Channel2/Raft"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.900, 0.020, 0.500)
+mesh = SubResource("RopeMesh")
+
+[node name="RaftNorth" type="CollisionShape3D" parent="Walls"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.500, 1.500, -2.800)
+shape = SubResource("RaftSide")
+
+[node name="RaftSouth" type="CollisionShape3D" parent="Walls"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.500, 1.500, 3.800)
+shape = SubResource("RaftSide")
+
+[node name="Bed3" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 8.000, 0.020, 0.000)
+mesh = SubResource("BedMesh")
+
+[node name="Rim3L" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 6.710, 0.030, 0.000)
+mesh = SubResource("RimMesh")
+
+[node name="Rim3R" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 9.290, 0.030, 0.000)
+mesh = SubResource("RimMesh")
+
+[node name="Channel3" type="StaticBody3D" parent="Story/Tides"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 8.000, 0.000, 0.000)
+
+[node name="Gate" type="CollisionShape3D" parent="Story/Tides/Channel3"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.500, 0.000)
+shape = SubResource("TideGate")
+
+[node name="Water" type="MeshInstance3D" parent="Story/Tides/Channel3"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.050, 0.000)
+cast_shadow = 0
+mesh = SubResource("TideStrip")
+instance_shader_parameters/half_size = Vector2(1.2, 4.8)
+instance_shader_parameters/shore_sides = Vector4(1, 1, 0, 0)
+
+[node name="GaugePost" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -11.600, 1.200, -3.000)
+mesh = SubResource("GaugePostMesh")
+
+[node name="GaugeMark1" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -11.600, 0.600, -2.920)
+mesh = SubResource("GaugeMarkMesh1")
+
+[node name="GaugeMark2" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -11.600, 1.250, -2.920)
+mesh = SubResource("GaugeMarkMesh2")
+
+[node name="GaugeMark3" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -11.600, 1.900, -2.920)
+mesh = SubResource("GaugeMarkMesh3")
+
+[node name="GaugeBob" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -11.600, 0.600, -2.800)
+mesh = SubResource("GaugeBobMesh")
+
+[node name="GaugeShape" type="CollisionShape3D" parent="Walls"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -11.600, 1.000, -3.000)
+shape = SubResource("GaugeBox")
+
+[node name="NoteBoard" parent="Props" instance=ExtResource("redmarker")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -14.600, 0.000, -3.300)
+
+[node name="Note" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -14.600, 0.000, -2.400)
+dialogue_id = "field_ch5_shipyard_note"
+
+[node name="SluiceTrigger" type="Area3D" parent="Story"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 12.400, 0.000, 0.000)
+collision_layer = 0
+monitorable = false
+script = ExtResource("storytrigger")
+dialogue_id = "ch5_shipyard_sluice"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/SluiceTrigger"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.000, 0.000)
+shape = SubResource("SluiceTriggerShape")
+
+[node name="SluiceWheel" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 14.000, 0.400, -2.600)
+mesh = SubResource("SluiceWheelPostMesh")
+
+[node name="Ring" type="MeshInstance3D" parent="Props/SluiceWheel"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.42, 0.1)
+mesh = SubResource("SluiceWheelRingMesh")
+
+[node name="Prop1" parent="Props" instance=ExtResource("coral")]
+transform = Transform3D(0.9397, 0, 0.3420, 0, 1.0000, 0, -0.3420, 0, 0.9397, -3.400, 0.000, -3.500)
+
+[node name="Prop2" parent="Props" instance=ExtResource("crate")]
+transform = Transform3D(0.9848, 0, 0.1736, 0, 1.0000, 0, -0.1736, 0, 0.9848, 4.600, 0.000, -3.400)
+
+[node name="Chest" parent="Actors" instance=ExtResource("randomlootchest")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 4.400, 0.000, 2.900)
+chest_id = "ch5_coral_shipyard_5"
+loot_table_id = "ch5_coral_shipyard_5"

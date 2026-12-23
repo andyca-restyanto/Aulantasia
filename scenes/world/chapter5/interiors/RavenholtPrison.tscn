@@ -1,0 +1,526 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/HouseInterior.tscn" id="houseinterior"]
+[ext_resource type="Material" path="res://assets/textures/mat_stone_brick.tres" id="mat_stone_brick"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Torch.tscn" id="torch"]
+[ext_resource type="Script" path="res://scripts/world/FlagVisibility.gd" id="flagvisibility"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Sack.tscn" id="sack"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Barrel.tscn" id="barrel"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Stool.tscn" id="stool"]
+[ext_resource type="PackedScene" path="res://scenes/world/NPC.tscn" id="npc"]
+[ext_resource type="PackedScene" path="res://scenes/world/DialogueActor.tscn" id="dialogueactor"]
+[ext_resource type="Script" path="res://scripts/world/StoryTrigger.gd" id="storytrigger"]
+[ext_resource type="PackedScene" path="res://scenes/world/Inspectable.tscn" id="inspectable"]
+
+[sub_resource type="BoxMesh" id="StoneFloorMesh"]
+material = ExtResource("mat_stone_brick")
+size = Vector3(8.9, 0.03, 5.9)
+
+[sub_resource type="BoxMesh" id="StoneBackMesh"]
+material = ExtResource("mat_stone_brick")
+size = Vector3(8.9, 2.6, 0.24)
+
+[sub_resource type="BoxMesh" id="StoneSideLMesh"]
+material = ExtResource("mat_stone_brick")
+size = Vector3(0.2, 2.6, 5.9)
+
+[sub_resource type="BoxMesh" id="StoneSideRMesh"]
+material = ExtResource("mat_stone_brick")
+size = Vector3(0.2, 2.6, 5.9)
+
+[sub_resource type="StandardMaterial3D" id="CellIron"]
+albedo_color = Color(0.24, 0.25, 0.3, 1)
+roughness = 0.5
+
+[sub_resource type="CylinderMesh" id="Bar1Mesh"]
+material = SubResource("CellIron")
+top_radius = 0.035
+bottom_radius = 0.035
+height = 1.9
+radial_segments = 6
+
+[sub_resource type="CylinderMesh" id="Bar2Mesh"]
+material = SubResource("CellIron")
+top_radius = 0.035
+bottom_radius = 0.035
+height = 1.9
+radial_segments = 6
+
+[sub_resource type="CylinderMesh" id="Bar3Mesh"]
+material = SubResource("CellIron")
+top_radius = 0.035
+bottom_radius = 0.035
+height = 1.9
+radial_segments = 6
+
+[sub_resource type="CylinderMesh" id="Bar4Mesh"]
+material = SubResource("CellIron")
+top_radius = 0.035
+bottom_radius = 0.035
+height = 1.9
+radial_segments = 6
+
+[sub_resource type="CylinderMesh" id="Bar5Mesh"]
+material = SubResource("CellIron")
+top_radius = 0.035
+bottom_radius = 0.035
+height = 1.9
+radial_segments = 6
+
+[sub_resource type="CylinderMesh" id="Bar6Mesh"]
+material = SubResource("CellIron")
+top_radius = 0.035
+bottom_radius = 0.035
+height = 1.9
+radial_segments = 6
+
+[sub_resource type="CylinderMesh" id="Bar7Mesh"]
+material = SubResource("CellIron")
+top_radius = 0.035
+bottom_radius = 0.035
+height = 1.9
+radial_segments = 6
+
+[sub_resource type="CylinderMesh" id="Bar8Mesh"]
+material = SubResource("CellIron")
+top_radius = 0.035
+bottom_radius = 0.035
+height = 1.9
+radial_segments = 6
+
+[sub_resource type="CylinderMesh" id="Bar9Mesh"]
+material = SubResource("CellIron")
+top_radius = 0.035
+bottom_radius = 0.035
+height = 1.9
+radial_segments = 6
+
+[sub_resource type="CylinderMesh" id="Bar10Mesh"]
+material = SubResource("CellIron")
+top_radius = 0.035
+bottom_radius = 0.035
+height = 1.9
+radial_segments = 6
+
+[sub_resource type="CylinderMesh" id="Bar11Mesh"]
+material = SubResource("CellIron")
+top_radius = 0.035
+bottom_radius = 0.035
+height = 1.9
+radial_segments = 6
+
+[sub_resource type="CylinderMesh" id="Bar12Mesh"]
+material = SubResource("CellIron")
+top_radius = 0.035
+bottom_radius = 0.035
+height = 1.9
+radial_segments = 6
+
+[sub_resource type="CylinderMesh" id="Bar13Mesh"]
+material = SubResource("CellIron")
+top_radius = 0.035
+bottom_radius = 0.035
+height = 1.9
+radial_segments = 6
+
+[sub_resource type="CylinderMesh" id="Bar19Mesh"]
+material = SubResource("CellIron")
+top_radius = 0.035
+bottom_radius = 0.035
+height = 1.9
+radial_segments = 6
+
+[sub_resource type="CylinderMesh" id="Bar20Mesh"]
+material = SubResource("CellIron")
+top_radius = 0.035
+bottom_radius = 0.035
+height = 1.9
+radial_segments = 6
+
+[sub_resource type="CylinderMesh" id="Bar21Mesh"]
+material = SubResource("CellIron")
+top_radius = 0.035
+bottom_radius = 0.035
+height = 1.9
+radial_segments = 6
+
+[sub_resource type="CylinderMesh" id="Bar22Mesh"]
+material = SubResource("CellIron")
+top_radius = 0.035
+bottom_radius = 0.035
+height = 1.9
+radial_segments = 6
+
+[sub_resource type="CylinderMesh" id="Bar23Mesh"]
+material = SubResource("CellIron")
+top_radius = 0.035
+bottom_radius = 0.035
+height = 1.9
+radial_segments = 6
+
+[sub_resource type="CylinderMesh" id="Bar24Mesh"]
+material = SubResource("CellIron")
+top_radius = 0.035
+bottom_radius = 0.035
+height = 1.9
+radial_segments = 6
+
+[sub_resource type="CylinderMesh" id="Bar25Mesh"]
+material = SubResource("CellIron")
+top_radius = 0.035
+bottom_radius = 0.035
+height = 1.9
+radial_segments = 6
+
+[sub_resource type="CylinderMesh" id="Bar26Mesh"]
+material = SubResource("CellIron")
+top_radius = 0.035
+bottom_radius = 0.035
+height = 1.9
+radial_segments = 6
+
+[sub_resource type="CylinderMesh" id="Bar27Mesh"]
+material = SubResource("CellIron")
+top_radius = 0.035
+bottom_radius = 0.035
+height = 1.9
+radial_segments = 6
+
+[sub_resource type="CylinderMesh" id="Bar28Mesh"]
+material = SubResource("CellIron")
+top_radius = 0.035
+bottom_radius = 0.035
+height = 1.9
+radial_segments = 6
+
+[sub_resource type="CylinderMesh" id="Bar29Mesh"]
+material = SubResource("CellIron")
+top_radius = 0.035
+bottom_radius = 0.035
+height = 1.9
+radial_segments = 6
+
+[sub_resource type="CylinderMesh" id="Bar30Mesh"]
+material = SubResource("CellIron")
+top_radius = 0.035
+bottom_radius = 0.035
+height = 1.9
+radial_segments = 6
+
+[sub_resource type="CylinderMesh" id="Bar31Mesh"]
+material = SubResource("CellIron")
+top_radius = 0.035
+bottom_radius = 0.035
+height = 1.9
+radial_segments = 6
+
+[sub_resource type="BoxMesh" id="RailL1Mesh"]
+material = SubResource("CellIron")
+size = Vector3(3.6, 0.07, 0.09)
+
+[sub_resource type="BoxMesh" id="RailR1Mesh"]
+material = SubResource("CellIron")
+size = Vector3(3.6, 0.07, 0.09)
+
+[sub_resource type="BoxMesh" id="RailL2Mesh"]
+material = SubResource("CellIron")
+size = Vector3(3.6, 0.07, 0.09)
+
+[sub_resource type="BoxMesh" id="RailR2Mesh"]
+material = SubResource("CellIron")
+size = Vector3(3.6, 0.07, 0.09)
+
+[sub_resource type="BoxMesh" id="PostLMesh"]
+material = SubResource("CellIron")
+size = Vector3(0.12, 2.1, 0.12)
+
+[sub_resource type="BoxMesh" id="PostRMesh"]
+material = SubResource("CellIron")
+size = Vector3(0.12, 2.1, 0.12)
+
+[sub_resource type="CylinderMesh" id="DoorBar1Mesh"]
+material = SubResource("CellIron")
+top_radius = 0.035
+bottom_radius = 0.035
+height = 1.9
+radial_segments = 6
+
+[sub_resource type="CylinderMesh" id="DoorBar2Mesh"]
+material = SubResource("CellIron")
+top_radius = 0.035
+bottom_radius = 0.035
+height = 1.9
+radial_segments = 6
+
+[sub_resource type="CylinderMesh" id="DoorBar3Mesh"]
+material = SubResource("CellIron")
+top_radius = 0.035
+bottom_radius = 0.035
+height = 1.9
+radial_segments = 6
+
+[sub_resource type="CylinderMesh" id="DoorBar4Mesh"]
+material = SubResource("CellIron")
+top_radius = 0.035
+bottom_radius = 0.035
+height = 1.9
+radial_segments = 6
+
+[sub_resource type="CylinderMesh" id="DoorBar5Mesh"]
+material = SubResource("CellIron")
+top_radius = 0.035
+bottom_radius = 0.035
+height = 1.9
+radial_segments = 6
+
+[sub_resource type="BoxShape3D" id="CellShape"]
+size = Vector3(9, 2, 0.3)
+
+[sub_resource type="BoxShape3D" id="PrisonTriggerShape"]
+size = Vector3(0.2, 2, 0.2)
+
+[node name="RavenholtPrison" instance=ExtResource("houseinterior")]
+map_id = "southern_ravenholt_prison"
+
+[node name="LootChest" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 3.900, 0.000, 1.700)
+chest_id = "southern_ravenholt_prison"
+loot_table_id = "southern_ravenholt_prison"
+
+[node name="ExitDoor" parent="."]
+target_scene_path = "res://scenes/world/chapter5/interiors/RavenholtHall.tscn"
+spawn_id = "from_prison"
+
+[node name="StoneFloor" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.005, 0.000)
+mesh = SubResource("StoneFloorMesh")
+
+[node name="StoneBack" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.300, -2.900)
+mesh = SubResource("StoneBackMesh")
+
+[node name="StoneSideL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -4.400, 1.300, 0.000)
+mesh = SubResource("StoneSideLMesh")
+
+[node name="StoneSideR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 4.400, 1.300, 0.000)
+mesh = SubResource("StoneSideRMesh")
+
+[node name="CellTorch1" parent="Props" instance=ExtResource("torch")]
+transform = Transform3D(0.8000, 0, 0.0000, 0, 0.8000, 0, -0.0000, 0, 0.8000, -2.000, 0.000, -2.550)
+
+[node name="CellTorch2" parent="Props" instance=ExtResource("torch")]
+transform = Transform3D(0.8000, 0, 0.0000, 0, 0.8000, 0, -0.0000, 0, 0.8000, 2.000, 0.000, -2.550)
+
+[node name="Bar1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -4.350, 0.950, -1.250)
+mesh = SubResource("Bar1Mesh")
+
+[node name="Bar2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -4.060, 0.950, -1.250)
+mesh = SubResource("Bar2Mesh")
+
+[node name="Bar3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -3.770, 0.950, -1.250)
+mesh = SubResource("Bar3Mesh")
+
+[node name="Bar4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -3.480, 0.950, -1.250)
+mesh = SubResource("Bar4Mesh")
+
+[node name="Bar5" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -3.190, 0.950, -1.250)
+mesh = SubResource("Bar5Mesh")
+
+[node name="Bar6" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -2.900, 0.950, -1.250)
+mesh = SubResource("Bar6Mesh")
+
+[node name="Bar7" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -2.610, 0.950, -1.250)
+mesh = SubResource("Bar7Mesh")
+
+[node name="Bar8" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -2.320, 0.950, -1.250)
+mesh = SubResource("Bar8Mesh")
+
+[node name="Bar9" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -2.030, 0.950, -1.250)
+mesh = SubResource("Bar9Mesh")
+
+[node name="Bar10" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -1.740, 0.950, -1.250)
+mesh = SubResource("Bar10Mesh")
+
+[node name="Bar11" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -1.450, 0.950, -1.250)
+mesh = SubResource("Bar11Mesh")
+
+[node name="Bar12" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -1.160, 0.950, -1.250)
+mesh = SubResource("Bar12Mesh")
+
+[node name="Bar13" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -0.870, 0.950, -1.250)
+mesh = SubResource("Bar13Mesh")
+
+[node name="Bar19" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.870, 0.950, -1.250)
+mesh = SubResource("Bar19Mesh")
+
+[node name="Bar20" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 1.160, 0.950, -1.250)
+mesh = SubResource("Bar20Mesh")
+
+[node name="Bar21" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 1.450, 0.950, -1.250)
+mesh = SubResource("Bar21Mesh")
+
+[node name="Bar22" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 1.740, 0.950, -1.250)
+mesh = SubResource("Bar22Mesh")
+
+[node name="Bar23" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 2.030, 0.950, -1.250)
+mesh = SubResource("Bar23Mesh")
+
+[node name="Bar24" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 2.320, 0.950, -1.250)
+mesh = SubResource("Bar24Mesh")
+
+[node name="Bar25" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 2.610, 0.950, -1.250)
+mesh = SubResource("Bar25Mesh")
+
+[node name="Bar26" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 2.900, 0.950, -1.250)
+mesh = SubResource("Bar26Mesh")
+
+[node name="Bar27" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 3.190, 0.950, -1.250)
+mesh = SubResource("Bar27Mesh")
+
+[node name="Bar28" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 3.480, 0.950, -1.250)
+mesh = SubResource("Bar28Mesh")
+
+[node name="Bar29" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 3.770, 0.950, -1.250)
+mesh = SubResource("Bar29Mesh")
+
+[node name="Bar30" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 4.060, 0.950, -1.250)
+mesh = SubResource("Bar30Mesh")
+
+[node name="Bar31" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 4.350, 0.950, -1.250)
+mesh = SubResource("Bar31Mesh")
+
+[node name="RailL1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -2.600, 0.500, -1.250)
+mesh = SubResource("RailL1Mesh")
+
+[node name="RailR1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 2.600, 0.500, -1.250)
+mesh = SubResource("RailR1Mesh")
+
+[node name="RailL2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -2.600, 1.880, -1.250)
+mesh = SubResource("RailL2Mesh")
+
+[node name="RailR2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 2.600, 1.880, -1.250)
+mesh = SubResource("RailR2Mesh")
+
+[node name="PostL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -0.780, 1.050, -1.250)
+mesh = SubResource("PostLMesh")
+
+[node name="PostR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.780, 1.050, -1.250)
+mesh = SubResource("PostRMesh")
+
+[node name="CellClosed" type="Node3D" parent="."]
+script = ExtResource("flagvisibility")
+blocked_by_flag = "ch5_s8_prison_won"
+
+[node name="DoorBar1" type="MeshInstance3D" parent="CellClosed"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -0.580, 0.950, -1.250)
+mesh = SubResource("DoorBar1Mesh")
+
+[node name="DoorBar2" type="MeshInstance3D" parent="CellClosed"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -0.290, 0.950, -1.250)
+mesh = SubResource("DoorBar2Mesh")
+
+[node name="DoorBar3" type="MeshInstance3D" parent="CellClosed"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.950, -1.250)
+mesh = SubResource("DoorBar3Mesh")
+
+[node name="DoorBar4" type="MeshInstance3D" parent="CellClosed"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.290, 0.950, -1.250)
+mesh = SubResource("DoorBar4Mesh")
+
+[node name="DoorBar5" type="MeshInstance3D" parent="CellClosed"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.580, 0.950, -1.250)
+mesh = SubResource("DoorBar5Mesh")
+
+[node name="CellWall" type="StaticBody3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.000, -1.250)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CellWall"]
+shape = SubResource("CellShape")
+
+[node name="Store1" parent="Props" instance=ExtResource("sack")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 3.800, 0.000, -2.400)
+
+[node name="Store2" parent="Props" instance=ExtResource("sack")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -3.900, 0.000, -2.500)
+
+[node name="Store3" parent="Props" instance=ExtResource("barrel")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -3.900, 0.000, 0.600)
+
+[node name="Store4" parent="Props" instance=ExtResource("stool")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 1.800, 0.000, 0.000)
+
+[node name="Varek" parent="." instance=ExtResource("npc")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.000, -0.400)
+npc_id = "char_ch5_varek"
+blocked_by_flag = "ch5_s8_04_done"
+dialogue_ids = Array[String](["ch5_s8_04b_kings_recipe", "ch5_s8_04_varek_choice"])
+facing = 0
+
+[node name="Prisoner" parent="." instance=ExtResource("npc")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 2.400, 0.000, -2.200)
+npc_id = "npc_ch5_raven_porter"
+blocked_by_flag = "ch5_s8_04_done"
+facing = 0
+
+[node name="Jailer" parent="." instance=ExtResource("dialogueactor")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 1.500, 0.000, 1.200)
+npc_id = "npc_ch5_raven_soldier"
+dialogue_id = "ch5_s8_04_varek_choice"
+enter_node_id = "jailer"
+enter_offset = Vector3(-1.4, 0.0, 1.6)
+exit_offset = Vector3(-1.4, 0.0, 1.6)
+leaves_after_dialogue = false
+brake_distance = 0.6
+move_speed = 4.5
+facing = 2
+
+[node name="PrisonTrigger" type="Area3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.000, -20.000)
+collision_layer = 0
+monitorable = false
+script = ExtResource("storytrigger")
+dialogue_id = "ch5_s8_04_varek_choice"
+triggers_on_map_entered = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="./PrisonTrigger"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.000, 0.000)
+shape = SubResource("PrisonTriggerShape")
+
+[node name="CellInspect" parent="." instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -1.800, 0.000, -0.600)
+dialogue_id = "inspect_ch5_raven_cells"
+required_flag = "ch5_s8_04_done"

@@ -1,4 +1,4 @@
-"""Membuat sprite sementara Chapter 5 (Meridian Gate sampai Cinderhold) dengan mewarnai ulang sheet yang sudah ada (tanpa AI).
+"""Membuat sprite sementara Chapter 5 (Meridian Gate sampai Palmreach) dengan mewarnai ulang sheet yang sudah ada (tanpa AI).
 
 Jalankan dari folder proyek: python tools/recolor_ch5_npcs.py [--only cinder sigrun]
 `--only` membatasinya ke ID yang memuat salah satu kata itu.
@@ -11,6 +11,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
+import recolor_ch4_npcs as palettes
 from recolor_ch4_npcs import SPRITES, recolor, save
 
 OUTPUT = SPRITES / "ch5" / "npc"
@@ -95,6 +96,46 @@ VARIANTS = {
     # Pasukan Marsekal Drace di Cinderhold.
     "npc_ch5_cinder_kessel": ("npc_zepharion_officer", tone(345, "#5E2A3A", val=0.9)),
     "npc_ch5_cinder_soldier": ("npc_misstown_dock_guard", tone(235, "#34344A", sat=0.6, val=0.7)),
+    # Palmreach: biru laut, merah layar, dan kuning kunyit; armada Drusk biru gelap.
+    "npc_ch5_palm_lucan": ("npc_ch3_council_envoy", tone(188, "#2E7A80", sat=1.1)),
+    "npc_ch5_palm_ormond": ("npc_ch3_solis_innkeeper", tone(214, "#3E5E94")),
+    "npc_ch5_palm_emil": ("npc_vaelen_rider", tone(222, "#4A5678", sat=0.7)),
+    "npc_ch5_palm_mako": ("npc_misstown_ferryman", tone(8, "#96442E")),
+    "npc_ch5_palm_tilda": ("npc_vaelen_armorer", tone(168, "#2E7E68")),
+    "npc_ch5_palm_bosco": ("npc_vaelen_grocer", tone(118, "#4E7E3E")),
+    "npc_ch5_palm_innkeeper": ("npc_misstown_innkeeper", tone(334, "#A04468")),
+    "npc_ch5_palm_item_seller": ("npc_misstown_moneylender", tone(32, "#C8822E", sat=1.1)),
+    "npc_ch5_palm_armor_seller": ("npc_ch3_gildencross_innkeeper", tone(204, "#3E7AA0")),
+    "npc_ch5_palm_rune_seller": ("npc_misstown_rune_seller", tone(14, "#C0603E", sat=1.1)),
+    "npc_ch5_palm_sailmaker": ("npc_ch3_valenport_innkeeper", tone(24, "#B4702E")),
+    "npc_ch5_palm_diver": ("npc_ch3_ren", tone(186, "#2F8088")),
+    "npc_ch5_palm_spicer": ("npc_ch3_pawnbroker", tone(24, "#B45A28")),
+    "npc_ch5_palm_fisherwife": ("npc_frostgate_innkeeper", tone(206, "#3E6E9A")),
+    "npc_ch5_palm_shipwright": ("npc_aethelgard_armorer", tone(36, "#9A6A34")),
+    "npc_ch5_palm_porter": ("npc_ch3_ironhollow_armorer", tone(198, "#3A6E8A")),
+    "npc_ch5_palm_clerk": ("npc_misstown_customs", tone(150, "#3E7E5E")),
+    "npc_ch5_palm_child": ("npc_ch4_oakhaven_hollow_child", tone(196, "#3E88A0")),
+    # Ravenholt: kota benteng yang diduduki, jadi warnanya redup: biru arang, ungu tua, dan cokelat jelaga.
+    "npc_ch5_raven_innkeeper": ("npc_aethelgard_innkeeper", tone(262, "#5A4C74", sat=0.85)),
+    "npc_ch5_raven_item_seller": ("npc_vaelen_innkeeper", tone(18, "#8A5238", sat=0.9)),
+    "npc_ch5_raven_armor_seller": ("npc_ch3_solis_innkeeper", tone(214, "#46587A", sat=0.85)),
+    "npc_ch5_raven_rune_seller": ("npc_ch3_valenport_innkeeper", tone(172, "#3E6E66", sat=0.9)),
+    "npc_ch5_raven_smith": ("npc_forge_assistant", tone(12, "#7A3E30")),
+    "npc_ch5_raven_wendel": ("npc_vaelen_rune_seller", tone(42, "#A07A34", sat=0.95)),
+    "npc_ch5_raven_gisela": ("npc_ishwara_innkeeper", tone(232, "#3E4666", sat=0.8)),
+    "npc_ch5_raven_bookbinder": ("npc_ch3_valenport_grocer", tone(20, "#7E4C34")),
+    "npc_ch5_raven_tailor": ("npc_frostgate_innkeeper", tone(334, "#8C4464")),
+    "npc_ch5_raven_clockmaker": ("npc_vaelen_grocer", tone(196, "#3E6474", sat=0.85)),
+    "npc_ch5_raven_chandler": ("npc_misstown_innkeeper", tone(48, "#A08A48", sat=0.85)),
+    "npc_ch5_raven_mason": ("npc_fisherman", tone(30, "#70604E", sat=0.75)),
+    "npc_ch5_raven_child": ("npc_refugee_child", tone(222, "#4C6290")),
+    "npc_ch5_raven_steward": ("npc_ch3_gildencross_innkeeper", tone(280, "#5E4A72", sat=0.8)),
+    "npc_ch5_raven_porter": ("npc_wounded_villager", tone(208, "#4A5E70", sat=0.75)),
+    "npc_ch5_raven_soldier": ("npc_misstown_dock_guard", tone(352, "#5A2430", sat=0.85, val=0.8)),
+    "char_ch5_varek": ("char_ch4_aldric", tone(206, "#2C465E", sat=0.9, val=0.9, strength=0.45)),
+    "npc_ch5_palm_marine": ("npc_misstown_dock_guard", tone(228, "#26304E", sat=0.7, val=0.7)),
+    "char_ch5_rafe": ("char_ch2_garrick", tone(354, "#96283A", sat=1.1, strength=0.45)),
+    "char_ch5_jossa": ("npc_misstown_grocer", tone(20, "#CC662A", sat=1.15)),
     "char_ch5_zahra": ("char_ch2_lyra", tone(10, "#B8442E", sat=1.2, strength=0.5)),
     "char_ch5_nahla": ("npc_ch3_valenport_innkeeper", tone(262, "#5A3E8E", sat=1.1, strength=0.45)),
     "char_ch5_odalys": ("char_ch3_helena", tone(190, "#2F7E92", sat=1.2, strength=0.5)),
@@ -154,12 +195,40 @@ BATTLERS = {
     "boss_ch5_iron_reaper": ("boss_ch4_soul_excavator", tone(38, "#B8842C", sat=1.1, val=1.05, strength=0.55)),
     "boss_ch5_ember_warden": ("boss_aethelgard_construct", tone(16, "#B8481E", sat=1.25, val=1.0, strength=0.6)),
     "boss_ch5_morgrund": ("boss_ch3_northwatch_warden", tone(272, "#6A4E96", strength=0.45)),
+    "boss_ch5_drusk": ("boss_ch4_ondine_vass", tone(350, "#6E1E30", sat=1.0, val=0.8, strength=0.5)),
+    "boss_ch5_drace": ("boss_ch3_northwatch_warden", tone(350, "#8E2438", sat=1.05, val=0.95, strength=0.5)),
+    "mon_ch5_war_raven": ("mon_ch2_steppe_hawk", tone(236, "#23263A", sat=0.6, val=0.5, strength=0.7)),
+    "mon_ch5_keep_guard": ("mon_ch2_zeph_vanguard", tone(268, "#3E3356", sat=0.8, val=0.85, strength=0.5)),
     "boss_ch5_rotroot": ("mon_ch3_rime_weaver", tone(84, "#5E6E2A", sat=1.2, val=0.72, strength=0.75)),
 }
 
 
 # Warna untuk bagian pucat yang tidak kena `tone()`.
-STAINS = {"boss_ch5_rotroot": "#6E5A34"}
+STAINS = {"boss_ch5_rotroot": "#6E5A34", "mon_ch5_war_raven": "#2A2C3C"}
+
+
+# Bagian kepala yang tidak diwarnai (bawaan 0,4 tinggi badan); lebih kecil bila kerah bajunya ikut tertinggal.
+HEAD_SHARES = {"mon_ch5_war_raven": 0.0, "npc_ch5_raven_armor_seller": 0.3, "npc_ch5_raven_clockmaker": 0.36,
+               "npc_ch5_raven_soldier": 0.32, "npc_ch5_raven_steward": 0.34, "boss_ch5_drace": 0.3}
+# Rambut digelapkan supaya tidak kembar dengan tokoh sumbernya.
+DARK_HAIRED = {"char_ch5_varek"}
+
+
+def darken_hair(image, columns, rows):
+    pixels = np.asarray(image.convert("RGBA")).astype(float)
+    frame_w, frame_h = image.width // columns, image.height // rows
+    for row in range(rows):
+        for column in range(columns):
+            frame = pixels[row * frame_h:(row + 1) * frame_h, column * frame_w:(column + 1) * frame_w]
+            filled = np.flatnonzero(frame[..., 3].max(axis=1) > 0)
+            if filled.size == 0:
+                continue
+            top, height = filled[0], filled[-1] - filled[0] + 1
+            head = frame[top:top + int(height * 0.3)]
+            red, blue = head[..., 0], head[..., 2]
+            is_hair = (red - blue > 26) & ((red < 206) | (np.arange(head.shape[0])[:, None] < height * 0.09))
+            head[..., :3] = np.where(is_hair[..., None], head[..., :3] * np.array([0.36, 0.34, 0.42]), head[..., :3])
+    return Image.fromarray(pixels.round().astype("uint8"), "RGBA")
 
 
 def find_source(name):
@@ -232,7 +301,11 @@ def write(source_path, target_path, palette, tint="", grid=None):
         return
     with Image.open(source_path) as source:
         source.load()
+        character = target_path.name.split("_overworld_sheet")[0].split("_battle_sheet")[0].split("_sheet")[0]
+        palettes.HEAD_SHARE = HEAD_SHARES.get(character, 0.4)
         result, _softened = recolor(heat(source) if "ember" in target_path.name else source, palette)
+        if character in DARK_HAIRED:
+            result = darken_hair(result, 4, 3 if "battle" in target_path.name else 15 if "overworld" in target_path.name else 8)
         if tint:
             result = stain(result, tint)
         if grid:
@@ -256,7 +329,7 @@ if __name__ == "__main__":
             write(SPRITES / f"{source_id}_{suffix}.png", SPRITES / f"{target}_{suffix}.png", palette, STAINS.get(target, ""),
                   grid if target in DWARF_BATTLERS else None)
     # Rekrutan petarung juga butuh sheet arena.
-    for fighter in ("char_ch5_hesta", "char_ch5_odalys", "char_ch5_zahra"):
+    for fighter in ("char_ch5_hesta", "char_ch5_odalys", "char_ch5_zahra", "char_ch5_rafe", "char_ch5_varek"):
         source_id, palette = VARIANTS[fighter]
         write(SPRITES / f"{source_id}_battle_sheet.png", OUTPUT / f"{fighter}_battle_sheet.png", palette)
     # Hargrim meminjam palu Pengawas Tungku; badannya memang sudah pendek dan lebar.

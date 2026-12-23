@@ -78,6 +78,8 @@ class SaveSummary extends RefCounted:
 	## -1 pada simpanan dari sebelum waktu bermain dicatat.
 	var play_seconds: float = -1.0
 	var echo_count: int = 0
+	## Flag jalur cerita yang sudah dipilih (kunci `routes` di `save_slots`); kosong sebelum pilihannya.
+	var route: String = ""
 	## Waktu simpan (detik Unix, UTC).
 	var saved_at: int = 0
 
@@ -275,6 +277,10 @@ func get_slot_summary(slot_id: int) -> SaveSummary:
 	summary.saved_at = (
 		DataManager.read_int(data, "saved_at", 0) if data.has("saved_at")
 		else FileAccess.get_modified_time(LEGACY_SAVE_PATH))
+	for route_flag: String in DataManager.read_dict(
+			DataManager.get_entry("menu_text", "save_slots"), "routes"):
+		if data["flags"].get(route_flag, false):
+			summary.route = route_flag
 	var guest_ids: Array = data["guest_party"]
 	for character_id: String in data["roster"]:
 		if (
@@ -752,10 +758,14 @@ func remove_guest(character_id: String) -> bool:
 	return true
 
 
-## Statistik karakter di levelnya sekarang, termasuk bonus perlengkapan.
+## Statistik karakter di levelnya sekarang, termasuk bonus perlengkapan dan hidangan Jossa.
 func get_total_stats(state: CharacterState) -> Dictionary[String, int]:
-	return GearRules.get_total_stats(
+	var stats: Dictionary[String, int] = GearRules.get_total_stats(
 		DataManager.get_character(state.character_id), state.level, state.equipped_gear)
+	var meal: Dictionary[String, int] = CastleRules.get_meal_bonus()
+	for stat: String in meal:
+		stats[stat] = stats.get(stat, 0) + meal[stat]
+	return stats
 
 
 ## Membagikan EXP kemenangan: penuh untuk `survivor_ids` dan sebagian untuk `reserve_party`
@@ -865,6 +875,9 @@ func pass_night() -> void:
 	heal_all_party()
 	castle_spots.clear()
 	_grow_garden()
+	for meal_flag: String in CastleRules.get_meal_flags():
+		if get_flag(meal_flag):
+			set_flag(meal_flag, false)
 	if CastleRules.is_owned():
 		set_flag(CastleRules.NIGHT_FLAG)
 

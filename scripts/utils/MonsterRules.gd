@@ -41,11 +41,15 @@ static func get_spell_power_factor(monster: Dictionary) -> float:
 
 
 ## Aksi khusus untuk giliran ke-`turn` (mulai dari 1) menurut `ai`: tiap `special_interval` giliran,
-## `special_actions` dipakai bergantian. Kosong bila giliran itu cukup menyerang biasa.
-static func get_special_action(monster: Dictionary, turn: int) -> Dictionary:
-	if not monster.has("ai"):
-		return {}
-	var ai: Dictionary = DataManager.read_dict(monster, "ai")
+## `special_actions` dipakai bergantian. Kosong bila giliran itu cukup menyerang biasa. Dengan
+## `is_enraged` jadwalnya diambil dari sifat `last_order` (fase kedua bos).
+static func get_special_action(
+		monster: Dictionary, turn: int, is_enraged: bool = false) -> Dictionary:
+	var ai: Dictionary = get_trait(monster, "last_order") if is_enraged else {}
+	if ai.is_empty():
+		if not monster.has("ai"):
+			return {}
+		ai = DataManager.read_dict(monster, "ai")
 	var interval: int = maxi(1, DataManager.read_int(ai, "special_interval", 1))
 	var actions: Array = DataManager.read_array(ai, "special_actions")
 	if actions.is_empty() or turn % interval != 0:

@@ -1,0 +1,108 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/battle/WarBattleArena.tscn" id="arena"]
+[ext_resource type="Material" path="res://assets/textures/mat_grass_dark.tres" id="ground"]
+[ext_resource type="Material" path="res://assets/textures/mat_cobble.tres" id="road"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/VillageHall.tscn" id="villagehall"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/House.tscn" id="house"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Crate.tscn" id="crate"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Barrel.tscn" id="barrel"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/FortTower.tscn" id="forttower"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/FortWall.tscn" id="fortwall"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Pine.tscn" id="pine"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Lamp.tscn" id="lamp"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/FlagPole.tscn" id="flagpole"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/FlagBlack.tscn" id="flagblack"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/FarmCart.tscn" id="farmcart"]
+
+[node name="WarBattleRavenholt" instance=ExtResource("arena")]
+
+[node name="WorldEnvironment" parent="."]
+background_color = Color(0.24, 0.24, 0.4, 1)
+ambient_color = Color(0.62, 0.62, 0.84, 1)
+ambient_energy = 0.5
+fog_color = Color(0.42, 0.4, 0.56, 1)
+
+[node name="Sun" parent="."]
+light_color = Color(0.88, 0.82, 0.96, 1)
+light_energy = 1.1
+
+[node name="Ground" parent="."]
+material_override = ExtResource("ground")
+
+[node name="Grid" parent="."]
+tall_props = Array[PackedScene]([ExtResource("crate"), ExtResource("barrel")])
+low_props = Array[PackedScene]([ExtResource("crate"), ExtResource("barrel")])
+house_scene = ExtResource("house")
+road_material = ExtResource("road")
+
+[node name="TunnelMouth" parent="."]
+visible = false
+
+[node name="RootArch" parent="."]
+visible = false
+
+[node name="ElderTree" parent="Landmark"]
+visible = false
+
+[node name="Forest" parent="."]
+visible = false
+
+[node name="Village" type="Node3D" parent="."]
+
+[node name="Hall" parent="Village" instance=ExtResource("villagehall")]
+transform = Transform3D(0.9500, 0, 0.0000, 0, 0.95, 0, -0.0000, 0, 0.9500, 0, 0, -14.5)
+
+[node name="House1" parent="Village" instance=ExtResource("house")]
+transform = Transform3D(0.9500, 0, 0.0000, 0, 0.95, 0, -0.0000, 0, 0.9500, -9, 0, -11)
+
+[node name="House2" parent="Village" instance=ExtResource("house")]
+transform = Transform3D(0.9500, 0, 0.0000, 0, 0.95, 0, -0.0000, 0, 0.9500, 9, 0, -11)
+
+[node name="House3" parent="Village" instance=ExtResource("house")]
+transform = Transform3D(0.9500, 0, 0.0000, 0, 0.95, 0, -0.0000, 0, 0.9500, -15, 0, -9.5)
+
+[node name="House4" parent="Village" instance=ExtResource("house")]
+transform = Transform3D(0.9500, 0, 0.0000, 0, 0.95, 0, -0.0000, 0, 0.9500, 15, 0, -9.5)
+
+[node name="TowerW" parent="Village" instance=ExtResource("forttower")]
+transform = Transform3D(0.8000, 0, 0.0000, 0, 0.8, 0, -0.0000, 0, 0.8000, -15, 0, -1.2)
+
+[node name="TowerE" parent="Village" instance=ExtResource("forttower")]
+transform = Transform3D(0.8000, 0, 0.0000, 0, 0.8, 0, -0.0000, 0, 0.8000, 15, 0, -1.2)
+
+[node name="Pine1" parent="Village" instance=ExtResource("pine")]
+transform = Transform3D(0.5785, 0, 0.6894, 0, 0.9, 0, -0.6894, 0, 0.5785, -13, 0, 3)
+
+[node name="Pine2" parent="Village" instance=ExtResource("pine")]
+transform = Transform3D(-0.1563, 0, 0.8863, 0, 0.9, 0, -0.8863, 0, -0.1563, -14.5, 0, 6)
+
+[node name="Pine3" parent="Village" instance=ExtResource("pine")]
+transform = Transform3D(-0.7794, 0, 0.4500, 0, 0.9, 0, -0.4500, 0, -0.7794, 13, 0, 3)
+
+[node name="Pine4" parent="Village" instance=ExtResource("pine")]
+transform = Transform3D(-0.8457, 0, -0.3078, 0, 0.9, 0, 0.3078, 0, -0.8457, 14.5, 0, 6)
+
+[node name="Pine5" parent="Village" instance=ExtResource("pine")]
+transform = Transform3D(-0.3078, 0, -0.8457, 0, 0.9, 0, 0.8457, 0, -0.3078, -18, 0, 1)
+
+[node name="Pine6" parent="Village" instance=ExtResource("pine")]
+transform = Transform3D(0.4500, 0, -0.7794, 0, 0.9, 0, 0.7794, 0, 0.4500, 18, 0, 1)
+
+[node name="Pine7" parent="Village" instance=ExtResource("pine")]
+transform = Transform3D(0.8863, 0, -0.1563, 0, 0.9, 0, 0.1563, 0, 0.8863, -12.8, 0, 9)
+
+[node name="Pine8" parent="Village" instance=ExtResource("pine")]
+transform = Transform3D(0.6894, 0, 0.5785, 0, 0.9, 0, -0.5785, 0, 0.6894, 12.8, 0, 9)
+
+[node name="Lamp1" parent="Village" instance=ExtResource("lamp")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -4.2, 0, -9.2)
+
+[node name="Lamp2" parent="Village" instance=ExtResource("lamp")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 4.2, 0, -9.2)
+
+[node name="Wagon" parent="Village" instance=ExtResource("farmcart")]
+transform = Transform3D(0.7794, 0, 0.4500, 0, 0.9, 0, -0.4500, 0, 0.7794, -13, 0, -5.5)
+
+[node name="Pole" parent="Village" instance=ExtResource("flagpole")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 5.6, 0, -11.4)

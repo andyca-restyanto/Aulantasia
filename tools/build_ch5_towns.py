@@ -1,10 +1,11 @@
 """Membuat kota Chapter 5: Meridian Gate (`MeridianGate.tscn`), Amberfield (`Amberfield.tscn`), Willowmere
-(`Willowmere.tscn`), Dustmarch (`Dustmarch.tscn`), Cinderhold (`Cinderhold.tscn`), dan Deepanvil (`Deepanvil.tscn`) beserta interiornya, dengan standar dan fungsi yang sama seperti kota Timur (`build_ch4_towns.py`).
+(`Willowmere.tscn`), Dustmarch (`Dustmarch.tscn`), Cinderhold (`Cinderhold.tscn`), Deepanvil (`Deepanvil.tscn`), Palmreach (`Palmreach.tscn`), Ravenholt (`Ravenholt.tscn`) beserta interiornya, dengan standar dan fungsi yang sama seperti kota Timur (`build_ch4_towns.py`).
 
 Jalankan dari root proyek: python tools/build_ch5_towns.py
 Data warga, toko, dan dialognya di data/json; `spawns()` di sini harus sama dengan `spawns` kota itu di maps.json.
 Kota Selatan berikutnya cukup ditambahkan di `TOWNS`.
 """
+import math
 import random
 
 import build_ch4_towns as towns
@@ -39,6 +40,12 @@ GATE_OPENS = "ch5_s1_09_gate_opens"
 # Deepanvil: titik periksa patok batas Kobold dan batu lagu, masing-masing di depan bendanya.
 MARKS = ((0.2, -4.6), (26.4, 9.4), (-7.6, 15.2))
 VERSES = ((-17.4, -4.6), (9.4, -4.6), (-27.4, 11.4), (15.0, 15.2))
+# Palmreach: kendi minyak Ormond dan bahan kuali Jossa.
+OILS = ((9.6, 15.0), (16.8, -1.0), (21.0, 11.2))
+# Ravenholt: keranjang loteng murid Maelis, dan kurungan empat gagak pos Nenek Gisela.
+BASKETS = ((-8.6, 11.8), (7.4, 11.8), (14.9, 11.8))
+RAVENS = ((-18.4, -4.4), (9.6, -4.4), (-13.4, 15.8), (-27.4, -1.0))
+FOODS = ((-0.8, 15.0), (-27.2, 11.6), (26.4, 6.2))
 TOWNS = {
     "gate": {
         "scene": "MeridianGate", "map_id": "southern_gate", "location": "southern_gate",
@@ -406,6 +413,130 @@ TOWNS = {
             flagged("inspect", "DoorBranchLocked", (0.3, 11.0), until="ch5_halls_exit_open", dialogue_id="inspect_ch5_deep_hatch_locked"),
         ],
     },
+    # Teluk hangat: pasir, pohon palem, mercusuar di ujung timur, dan dermaga panjang di selatan.
+    "palmreach": {
+        "scene": "Palmreach", "map_id": "southern_palmreach", "location": "southern_palmreach",
+        "entry_spawns": ["from_world", "from_harbor"],
+        "facilities": [(0, "inn"), (1, "item_shop"), (2, "armor_shop"), (4, "rune_shop")],
+        "landmark": (3, "VillageHall", 0.0),
+        "homes": ["sailmaker", "diver", "spicer", "fisherwife", "shipwright"],
+        "land": "res://assets/textures/mat_sand.tres", "street": "res://assets/textures/mat_patch_cobble.tres",
+        "boundary": ("Fence", 2.0, ["Palm"]),
+        "sun": ("Color(1, 0.94, 0.8, 1)", 1.45), "ambient": "Color(0.74, 0.8, 0.88, 1)",
+        "background": "Color(0.6, 0.82, 0.92, 1)", "fog": "Color(0.72, 0.88, 0.94, 1)", "fog_density": 0.005,
+        "harbor": True,
+        "exit": (SOUTH_MAP, "southern_palmreach"),
+        "west_exit": {"target": MAPS + "chapter4/PalmreachReef.tscn", "spawn": "from_east", "flag": "ch5_s7_06_done",
+                      "inspect": "inspect_ch5_palm_reef_barred", "barricade": True},
+        "decor": [("Lighthouse", 23.0, -9.2, 0, 1.0), ("CellarHatch", 0.3, 9.6, 0, 1.0),
+                  ("Palm", -28.2, 10.6, 0, 1.0), ("Palm", -27.6, -6.6, 60, 0.95), ("Palm", 9.4, -7.4, 120, 1.0), ("Palm", 26.4, 1.0 - 2.6, 200, 1.05),
+                  ("Palm", 8.8, 5.6, 40, 0.9), ("Palm", -15.6, 5.4, 160, 0.95), ("Palm", 17.6, 8.6, 250, 0.9),
+                  ("FishingNet", 9.6, 16.2, 0, 1.0), ("Barrel", 7.8, 16.3, 0, 0.9), ("Stall", 14.6, -1.2, 0, 1.0), ("Stall", -10.6, -1.2, 0, 1.0),
+                  ("Crate", -1.6, 16.3, 10, 1.0), ("Sack", -0.6, 16.3, 0, 1.0), ("Crate", -22.6, 16.2, 0, 1.0), ("Barrel", -17.6, 16.3, 0, 1.0),
+                  ("Stall", 26.6, 5.0, 0, 0.9), ("Crate", 13.0, 16.2, 20, 1.0), ("Coral", -28.6, 14.8, 30, 1.1), ("Coral", 26.8, 15.8, 80, 0.9),
+                  ("Rowboat", 18.0, 19.2, 90, 1.0)],
+        "extra_spawns": {"from_reef": [-27.0, 0, 2.6], "from_hall": [5.0, 0, -5.7], "from_shipyard_hatch": [0.3, 0, 12.2]},
+        "extra_interiors": ["hall"],
+        "story": [
+            # 5.7.2 di dermaga timur, setelah menerima taruhan Rafe di penginapan.
+            flagged("npc", "DockGuard", (17.2, 15.2), "ch5_s7_02_started", "ch5_s7_dock_won", npc_id="npc_ch5_palm_marine", facing="up",
+                    dialogue_ids=["ch5_s7_02b_dock_guard"]),
+            flagged("npc", "DockGuard2", (19.0, 15.4), "ch5_s7_02_started", "ch5_s7_dock_won", npc_id="npc_ch5_palm_marine", facing="up",
+                    dialogue_ids=["ch5_s7_02b_dock_guard"]),
+            flagged("inspect", "Gull", (18.6, 15.8), "ch5_s7_02_done", dialogue_id="inspect_ch5_palm_gull"),
+            actor("RafeRuns", "char_ch5_rafe", "ch5_s7_02c_blind_gull", (18.8, 14.6), "start", (6.0, -1.8), "left", False),
+            actor("LucanRuns", "npc_ch5_palm_lucan", "ch5_s7_02c_blind_gull", (13.8, 14.2), "lucan", (-7.0, -0.8), "right"),
+            flagged("npc", "RafeWaits", (15.6, 14.8), "ch5_s7_02_done", "ch5_s7_06_done", npc_id="char_ch5_rafe", facing="down",
+                    dialogue_ids=["field_ch5_rafe_dock"]),
+            flagged("npc", "RafeCrew", (15.6, 14.8), "ch5_s7_07_done", "ch5_s7_09_done", npc_id="char_ch5_rafe", facing="down",
+                    dialogue_ids=["ch5_s7_08b_four_again", "ch5_s7_08_rafe_crew", "field_ch5_rafe_dock_late"]),
+            # 5.7.3 mercusuar.
+            flagged("inspect", "LighthouseDark", (23.8, -5.4), until="ch5_s7_03_done", dialogue_id="inspect_ch5_palm_lighthouse_dark"),
+            *[flagged("inspect", f"Oil{n}", (x, z), "ch5_s7_03_started", f"ch5_s7_03_oil_{n}", dialogue_id=f"ch5_s7_03_oil_{n}",
+                      prop=("Barrel", 0.5, -0.5, n * 30, 0.55)) for n, (x, z) in enumerate(OILS, start=1)],
+            # 5.7.4, 5.7.9 di Balai Syahbandar.
+            {"kind": "door", "name": "DoorHall", "position": (5.0, -6.9), "required_flag": "ch5_s7_02_done",
+             "target": MAPS + "chapter4/interiors/PalmreachHall.tscn"},
+            flagged("inspect", "HallLocked", (5.0, -6.9), until="ch5_s7_02_done", dialogue_id="inspect_ch5_palm_hall_locked"),
+            # 5.7.5 kuali Jossa (bisa terlewat).
+            {"kind": "recruit", "name": "Jossa", "npc_id": "char_ch5_jossa", "position": (-4.9, 5.5), "required_flag": "ch5_sub_jossa_open",
+             "dialogue_ids": ["ch5_s7_05b_last_ladle", "ch5_s7_05_jossa_pot"]},
+            flagged("inspect", "PotCold", (-6.0, 6.2), "ch5_sub_jossa_locked", dialogue_id="inspect_ch5_palm_pot_cold"),
+            flagged("inspect", "PotWarm", (-6.0, 6.2), "ch5_sub_jossa_done", dialogue_id="inspect_ch5_palm_pot"),
+            *[flagged("inspect", f"Food{n}", (x, z), "ch5_s7_05_started", f"ch5_s7_05_food_{n}", dialogue_id=f"ch5_s7_05_food_{n}")
+              for n, (x, z) in enumerate(FOODS, start=1)],
+            # 5.7.6 Maelis di dermaga tengah.
+            flagged("npc", "MaelisPier", (-7.6, 15.2), "ch5_s7_04_done", "ch5_s7_06_done", npc_id="npc_ch5_willow_maelis", facing="down",
+                    dialogue_ids=["ch5_s7_06_princess_name"]),
+            {"kind": "door", "name": "DoorBranch", "position": (0.3, 11.0), "target": MAPS + "chapter4/CoralShipyardB3.tscn",
+             "spawn": "from_town", "required_flag": "ch5_shipyard_exit_open"},
+            flagged("inspect", "DoorBranchLocked", (0.3, 11.0), until="ch5_shipyard_exit_open", dialogue_id="inspect_ch5_palm_hatch_locked"),
+        ],
+        "interior_story": {"inn": [
+            flagged("npc", "Rafe", (1.8, 0.0), "ch5_s7_01_done", "ch5_s7_dock_won", npc_id="char_ch5_rafe", facing="down",
+                    dialogue_ids=["ch5_s7_02_rafe_wager", "field_ch5_rafe_inn"])]},
+    },
+    # Bekas ibu kota Selatan di atas bukit, diduduki dan diberi jam malam sampai pertempuran terakhir dimenangkan.
+    "ravenholt": {
+        "scene": "Ravenholt", "map_id": "southern_ravenholt", "location": "southern_ravenholt",
+        "entry_spawns": ["from_world"],
+        "facilities": [(0, "smithy"), (1, "inn"), (2, "item_shop"), (4, "armor_shop"), (5, "rune_shop")],
+        "landmark": (3, "VillageHall", 0.0),
+        "homes": ["bookbinder", "tailor", "clockmaker", "chandler", "mason"],
+        "land": "res://assets/textures/mat_stone_brick.tres", "street": "res://assets/textures/mat_patch_cobble.tres",
+        "boundary": ("StoneWall", 2.0, ["Pine"]),
+        "sun": ("Color(0.6, 0.68, 0.94, 1)", 0.8), "ambient": "Color(0.5, 0.54, 0.78, 1)",
+        "background": "Color(0.1, 0.11, 0.2, 1)", "fog": "Color(0.26, 0.28, 0.42, 1)", "fog_density": 0.009,
+        "exit": (SOUTH_MAP, "southern_ravenholt"),
+        "west_exit": {"target": MAPS + "chapter4/RavenholtHill.tscn", "spawn": "from_east", "flag": "ch5_s8_06_done",
+                      "inspect": "inspect_ch5_raven_west_barred", "barricade": True},
+        "decor": [("CellarHatch", 0.3, 9.6, 0, 1.0), ("Crate", 10.8, -7.2, 0, 1.0), ("Crate", 11.7, -7.0, 16, 0.9), ("Barrel", 9.4, -7.2, 0, 1.0),
+                  ("FlagPole", 4.2, -0.7, 0, 1.0), ("Well", -16.6, 6.2, 0, 1.0), ("Stall", 14.6, -1.2, 0, 1.0), ("Stall", -10.6, -1.2, 0, 1.0),
+                  ("FortTower", -28.6, -11.6, 0, 0.7), ("FortTower", 27.4, -11.6, 0, 0.7), ("Barrel", -21.4, 15.8, 0, 1.0), ("Crate", 22.4, 15.8, 10, 1.0),
+                  ("Sack", -22.4, 15.8, 0, 1.0), ("Pine", -27.6, 15.0, 0, 0.8), ("Pine", 26.6, 15.6, 40, 0.8), ("ArmorStand", 13.0, -7.3, 0, 1.0),
+                  *[("RavenCage", x, z - 0.9, 0, 1.0) for x, z in RAVENS]],
+        "extra_spawns": {"from_hill": [-27.0, 0, 2.6], "from_hall": [5.0, 0, -5.7], "from_fort_hatch": [0.3, 0, 12.2]},
+        "extra_interiors": ["hall"],
+        "story": [
+            # 5.8.1 Wendel menunggu di dekat gerbang; adegannya mulai begitu rombongan keluar dari karung.
+            {"kind": "trigger", "name": "ArrivalTrigger", "dialogue_id": "ch5_s8_01_occupied_city", "position": (0.0, -40.0)},
+            # 5.8.2 Drace dan Vane di depan balai kota; pemicunya di kedua sisi jalan utara.
+            *[{"kind": "area", "name": f"Quarrel{side}", "dialogue_id": "ch5_s8_02_marshal_and_general", "position": (x, -5.0), "size": (1.2, 5.4)}
+              for side, x in (("East", 10.6), ("West", -1.0))],
+            actor("DraceQuarrel", "boss_ch5_drace", "ch5_s8_02_marshal_and_general", (4.2, -4.6), "", (0.8, -2.4), "right", on_stage=True),
+            actor("VaneQuarrel", "npc_general_vane", "ch5_s8_02_marshal_and_general", (6.4, -4.6), "", (-9.0, 0.6), "left", on_stage=True),
+            {"kind": "door", "name": "DoorHall", "position": (5.0, -6.9), "required_flag": "ch5_s8_02_done",
+             "target": MAPS + "chapter4/interiors/RavenholtHall.tscn", "spawn": "from_town"},
+            flagged("inspect", "HallLocked", (5.0, -6.9), until="ch5_s8_02_done", dialogue_id="inspect_ch5_raven_hall_locked"),
+            # 5.8.3 keranjang bertali di bawah tiga loteng.
+            *[entry for n, (x, z) in enumerate(BASKETS, start=1) for entry in (
+                flagged("inspect", f"Attic{n}", (x, z), "ch5_s8_03_started", f"ch5_s8_03_attic_{n}", dialogue_id=f"ch5_s8_03_attic_{n}"),
+                flagged("inspect", f"Basket{n}", (x, z), f"ch5_s8_03_attic_{n}", dialogue_id="inspect_ch5_raven_basket"))],
+            # 5.8.5 empat gagak pos; burungnya hilang begitu dilepas.
+            *[flagged("inspect", f"Raven{n}", (x, z), "ch5_s8_05_started", f"ch5_s8_05_raven_{n}", dialogue_id=f"ch5_s8_05_raven_{n}")
+              for n, (x, z) in enumerate(RAVENS, start=1)],
+            # 5.8.8 wakil tujuh kota, dan tiang bendera.
+            *[flagged("npc", name, position, "ch5_s8_07_done", "ch5_completed", npc_id=npc_id, facing="down",
+                      dialogue_ids=[f"ch5_s8_08_cloth_{n}", f"field_ch5_raven_{name.lower()}"])
+              for n, (name, npc_id, position) in enumerate((
+                  ("Wil", "npc_ch5_gate_wil", (20.6, 0.8)), ("Marga", "npc_ch5_amber_marga", (12.0, 5.4)), ("Birger", "npc_ch5_willow_birger", (-7.0, 0.6)),
+                  ("Tarek", "npc_ch5_dust_tarek", (-19.4, 0.8)), ("Brokk", "npc_ch5_cinder_brokk", (-15.4, -4.2)), ("Ulfa", "npc_ch5_deep_ulfa", (18.4, -4.2)),
+                  ("Lucan", "npc_ch5_palm_lucan", (2.6, 15.0))), start=1)],
+            flagged("inspect", "PoleBlack", (4.2, 0.5), until="ch5_s8_07_done", dialogue_id="inspect_ch5_raven_pole_black"),
+            flagged("inspect", "PoleEmpty", (4.2, 0.5), "ch5_s8_07_done", "ch5_s8_08_done", dialogue_id="inspect_ch5_raven_pole_empty"),
+            flagged("inspect", "PolePatch", (4.2, 0.5), "ch5_s8_08_done", dialogue_id="inspect_ch5_raven_pole_patch"),
+            # 5.8.9 Halden memulai pertempuran; Maelis menunggu keputusan pemain sejak menang.
+            flagged("npc", "Halden", (2.0, 0.9), "ch5_s8_07_done", "ch5_completed", npc_id="npc_frostgate_captain", facing="down",
+                    dialogue_ids=["ch5_s8_09_south_stands", "field_ch5_raven_halden"]),
+            flagged("npc", "MaelisWaits", (6.3, 0.9), "ch5_s8_war_won", "ch5_completed", npc_id="char_ch5_maelis", facing="down",
+                    dialogue_ids=["ch5_s8_09c_two_roads"]),
+            flagged("npc", "DraceTown", (-10.4, 5.2), "ch5_s8_war_won", "ch5_completed", npc_id="boss_ch5_drace", facing="down",
+                    dialogue_ids=["field_ch5_raven_drace"]),
+            {"kind": "door", "name": "DoorBranch", "position": (0.3, 11.0), "target": MAPS + "chapter4/RavenFortressB3.tscn",
+             "spawn": "from_town", "required_flag": "ch5_fort_exit_open"},
+            flagged("inspect", "DoorBranchLocked", (0.3, 11.0), until="ch5_fort_exit_open", dialogue_id="inspect_ch5_raven_hatch_locked"),
+        ],
+    },
 }
 towns.TOWNS.update(TOWNS)
 
@@ -631,6 +762,40 @@ def build_town(town):
         # Dinding gua jauh di belakang kota.
         for n, x in enumerate((-30.0, -21.0, -12.0, -3.0, 6.0, 15.0, 24.0, 32.0), start=1):
             prop(s, f"CaveWall{n}", P + "CaveCliff.tscn", x, -17.6, n * 40, 1.5)
+    if town == "palmreach":
+        # Kuali Jossa di atas api, dan lampu mercusuar yang menyala setelah 5.7.3.
+        prop(s, "KitchenFire", P + "Campfire.tscn", -6.0, 5.0)
+        iron = solid(s, "PotIron", "0.2, 0.2, 0.23, 1", 0.5)
+        part(s, "KitchenPot", "CylinderMesh", iron, (-6.0, 0.78, 5.0), parent="Props", top_radius=0.62, bottom_radius=0.42, height=0.62, radial_segments=16)
+        part(s, "KitchenSoup", "CylinderMesh", solid(s, "PotSoup", "0.86, 0.56, 0.24, 1"), (-6.0, 1.08, 5.0), parent="Props", top_radius=0.55, bottom_radius=0.55, height=0.04, radial_segments=16)
+        for n, dx in enumerate((-0.72, 0.72), start=1):
+            part(s, f"PotLeg{n}", "BoxMesh", iron, (-6.0 + dx, 0.5, 5.0), parent="Props", size="Vector3(0.08, 1.0, 0.08)")
+        visibility(s, "LighthouseLamp", required="ch5_s7_03_done")
+        prop(s, "Beam", P + "LighthouseGlow.tscn", 23.0, -9.2, parent="Story/LighthouseLamp")
+    if town == "ravenholt":
+        # Malam pendudukan sampai pertempuran terakhir dimenangkan, lalu fajar.
+        s.node('[node name="Dawn" type="Node" parent="." node_paths=PackedStringArray("sun", "world_environment")]',
+               script=s.res("Script", "res://scripts/world/LightTransition.gd"), trigger_flag='"ch5_s8_war_won"', sun='NodePath("../Sun")',
+               world_environment='NodePath("../WorldEnvironment")', duration_seconds=4.0, sun_color="Color(1, 0.84, 0.66, 1)", sun_energy=1.4,
+               background_color="Color(0.9, 0.72, 0.6, 1)", ambient_color="Color(0.74, 0.7, 0.76, 1)", ambient_energy=0.46,
+               fog_color="Color(0.94, 0.8, 0.7, 1)", fog_density=0.007)
+        # Hanya untuk tokoh: wajahnya tetap terbaca di malam hari.
+        for n, x in enumerate((21.0, 7.0, -7.0, -21.0), start=1):
+            s.node(f'[node name="ActorFill{n}" type="OmniLight3D" parent="."]', transform=xf(x, 4.5, 7.5), light_color="Color(0.76, 0.82, 1, 1)",
+                   light_energy=0.7, omni_range=17.0, light_cull_mask=2)
+        for n, (x, z) in enumerate(((-24.6, -4.0), (-8.8, -4.0), (17.0, -4.0), (-15.4, 11.0), (9.6, 11.0), (20.4, 11.0)), start=1):
+            prop(s, f"CurfewLamp{n}", P + "Lamp.tscn", x, z)
+        for name, after, until in (("FlagBlack", "", "ch5_s8_07_done"), ("FlagPatchwork", "ch5_s8_08_done", "")):
+            visibility(s, f"Show{name}", required=after, blocked=until)
+            prop(s, "Cloth", P + name + ".tscn", 4.2, -0.7, parent=f"Story/Show{name}")
+        for n, (x, z) in enumerate(RAVENS, start=1):
+            visibility(s, f"Bird{n}", blocked=f"ch5_s8_05_raven_{n}")
+            prop(s, "Raven", P + "CagedRaven.tscn", x, z - 0.9, parent=f"Story/Bird{n}")
+        # Tali keranjang dari jendela loteng ke tanah.
+        rope, wicker = solid(s, "AtticRope", "0.74, 0.64, 0.46, 1"), solid(s, "Wicker", "0.58, 0.42, 0.25, 1")
+        for n, (x, z) in enumerate(BASKETS, start=1):
+            part(s, f"AtticRope{n}", "BoxMesh", rope, (x, 1.7, z - 0.75), parent="Props", size="Vector3(0.04, 2.9, 0.04)")
+            part(s, f"AtticBasket{n}", "CylinderMesh", wicker, (x, 0.2, z - 0.75), parent="Props", top_radius=0.26, bottom_radius=0.2, height=0.3, radial_segments=12)
     if town == "willowmere":
         for n, (x, z, w, d) in enumerate(data["ponds"], start=1):
             # Geladaknya menyisakan air di kiri dan kanan, dan bersambung ke jalan di depan pintu.
@@ -776,6 +941,253 @@ def build_table_hall():
         {"kind": "trigger", "name": "StrikesTrigger", "dialogue_id": "ch5_s6_09_seven_strikes", "position": (2.0, -20.0)},
         {"kind": "inspect", "name": "TableInspect", "dialogue_id": "inspect_ch5_deep_table", "position": (0.0, 0.9)}], ".", ".")
     return f"{MAPS}chapter4/interiors/DeepanvilHall.tscn", s
+
+
+def build_harbor_hall():
+    """Balai Syahbandar Palmreach: meja peta teluk, empat wakil wilayah (5.7.4 dan 5.7.9)."""
+    s = interior_scene("PalmreachHall", "southern_palmreach_hall", "from_hall", (-3.9, 0, 1.7), "Palmreach")
+    wood, sea = solid(s, "TableWood", "0.44, 0.3, 0.2, 1"), solid(s, "TableSea", "0.34, 0.56, 0.68, 1", 0.6)
+    part(s, "TableTop", "BoxMesh", wood, (0, 0.6, -0.8), size="Vector3(2.6, 0.12, 1.3)")
+    part(s, "TableMap", "BoxMesh", sea, (0, 0.67, -0.8), size="Vector3(2.2, 0.03, 1.0)")
+    part(s, "TableBase", "BoxMesh", wood, (0, 0.27, -0.8), size="Vector3(1.9, 0.54, 0.8)")
+    black = solid(s, "MapShip", "0.12, 0.12, 0.15, 1")
+    for n, (x, z) in enumerate(((-0.8, -1.05), (-0.45, -0.95), (-0.1, -1.05), (0.25, -0.95), (0.6, -1.05), (0.9, -0.95)), start=1):
+        part(s, f"MapShip{n}", "BoxMesh", black, (x, 0.72, z), size="Vector3(0.16, 0.08, 0.08)")
+    s.node('[node name="TableWall" type="StaticBody3D" parent="."]', transform=xf(0, 1, -0.8))
+    s.node('[node name="CollisionShape3D" type="CollisionShape3D" parent="TableWall"]', shape=s.sub("BoxShape3D", "TableShape", size="Vector3(2.6, 2, 1.3)"))
+    towns.story_nodes(s, [
+        flagged("npc", name, position, npc_id=npc_id, facing=facing, dialogue_ids=[dialogue])
+        for name, npc_id, position, facing, dialogue in (
+            ("Halden", "npc_frostgate_captain", (-1.9, -1.5), "right", "field_ch5_palm_halden"),
+            ("Isadora", "npc_ch4_margravine_isadora", (-2.0, -0.2), "right", "field_ch5_palm_isadora"),
+            ("Faelar", "npc_sylvanveil_elder", (1.9, -1.5), "left", "field_ch5_palm_faelar"),
+            ("Ulfa", "npc_ch5_deep_ulfa", (2.0, -0.2), "left", "field_ch5_palm_ulfa"))] + [
+        flagged("npc", "Maelis", (0.9, -2.0), until="ch5_s7_04_done", npc_id="npc_ch5_willow_maelis", facing="down",
+                dialogue_ids=["ch5_s7_04_four_flags"]),
+        flagged("npc", "Lucan", (0.9, -2.0), "ch5_s7_07_done", "ch5_palmreach_cleared", npc_id="npc_ch5_palm_lucan", facing="down",
+                dialogue_ids=["ch5_s7_09_liberation_charter"]),
+        actor("RafeHall", "char_ch5_rafe", "ch5_s7_09b_one_line", (1.5, 1.5), "rafe", (-1.4, 2.0), facing="left"),
+        {"kind": "trigger", "name": "FlagsTrigger", "dialogue_id": "ch5_s7_04_four_flags", "position": (0.0, -20.0)},
+        {"kind": "trigger", "name": "CharterTrigger", "dialogue_id": "ch5_s7_09_liberation_charter", "position": (1.0, -20.0)},
+        flagged("inspect", "TableInspect", (0.0, 0.7), until="ch5_s7_09_done", dialogue_id="inspect_ch5_palm_table"),
+        flagged("inspect", "Charter", (0.0, 0.7), "ch5_s7_09_done", dialogue_id="inspect_ch5_palm_charter")], ".", ".")
+    return f"{MAPS}chapter4/interiors/PalmreachHall.tscn", s
+
+
+def tilted(x, y, z, yaw, pitch):
+    """Transform dengan ujung +X menunduk sebesar `pitch` derajat, lalu diputar `yaw`."""
+    a, b = math.radians(yaw), math.radians(pitch)
+    ca, sa, cb, sb = math.cos(a), math.sin(a), math.cos(b), math.sin(b)
+    rows = (ca * cb, ca * sb, sa, -sb, cb, 0.0, -sa * cb, -sa * sb, ca)
+    return "Transform3D(" + ", ".join(f"{value:.4f}" for value in (*rows, x, y, z)) + ")"
+
+
+def build_marshal_office():
+    """Kantor Drace di balai kota: buku catatan Vane (5.8.6, saat masuk) dan tangga ke penjara di bawahnya."""
+    s = interior_scene("RavenholtHall", "southern_ravenholt_hall", "from_hall", (-3.9, 0, 1.7), "Ravenholt")
+    prop(s, "Desk", P + "DocumentDesk.tscn", -0.6, -2.3)
+    prop(s, "Papers", P + "ManifestPapers.tscn", -0.6, -2.2)
+    prop(s, "Ledgers1", P + "Shelf.tscn", -3.4, -2.8)
+    prop(s, "Ledgers2", P + "Shelf.tscn", 1.7, -2.8)
+    prop(s, "Armor", P + "ArmorStand.tscn", -3.9, 0.2)
+    prop(s, "PrisonHatch", P + "CellarHatch.tscn", 2.9, -1.3, 0, 0.8)
+    towns.story_nodes(s, [
+        {"kind": "trigger", "name": "NotesTrigger", "dialogue_id": "ch5_s8_06_igniter", "position": (0.0, -20.0)},
+        {"kind": "door", "name": "DoorPrison", "position": (2.9, -0.4), "target": MAPS + "chapter4/interiors/RavenholtPrison.tscn"},
+        flagged("inspect", "DeskInspect", (-0.6, -1.2), "ch5_s8_06_done", dialogue_id="inspect_ch5_raven_desk")], ".", ".")
+    return f"{MAPS}chapter4/interiors/RavenholtHall.tscn", s
+
+
+def build_prison():
+    """Penjara di bawah balai kota: Varek menjaga jeruji, Nenek Gisela di baliknya (5.8.4, saat masuk)."""
+    s = interior_scene("RavenholtPrison", "southern_ravenholt_prison", "from_prison", (3.9, 0, 1.7), "interiors/RavenholtHall")
+    # Lapisan batu di atas lantai, dinding, dan jendela rumah kayunya: ruang bawah tanah tanpa cahaya luar.
+    brick = s.res("Material", "res://assets/textures/mat_stone_brick.tres")
+    part(s, "StoneFloor", "BoxMesh", brick, (0, 0.005, 0), size="Vector3(8.9, 0.03, 5.9)")
+    part(s, "StoneBack", "BoxMesh", brick, (0, 1.3, -2.9), size="Vector3(8.9, 2.6, 0.24)")
+    for side, x in (("L", -4.4), ("R", 4.4)):
+        part(s, f"StoneSide{side}", "BoxMesh", brick, (x, 1.3, 0), size="Vector3(0.2, 2.6, 5.9)")
+    for n, x in enumerate((-2.0, 2.0), start=1):
+        prop(s, f"CellTorch{n}", P + "Torch.tscn", x, -2.55, 0, 0.8)
+    iron = solid(s, "CellIron", "0.24, 0.25, 0.3, 1", 0.5)
+    for n in range(31):
+        x = towns_round(-4.35 + n * 0.29)
+        if not -0.75 < x < 0.75:
+            part(s, f"Bar{n + 1}", "CylinderMesh", iron, (x, 0.95, -1.25), top_radius=0.035, bottom_radius=0.035, height=1.9, radial_segments=6)
+    for n, y in enumerate((0.5, 1.88), start=1):
+        for side, x in (("L", -2.6), ("R", 2.6)):
+            part(s, f"Rail{side}{n}", "BoxMesh", iron, (x, y, -1.25), size="Vector3(3.6, 0.07, 0.09)")
+    for side, x in (("L", -0.78), ("R", 0.78)):
+        part(s, f"Post{side}", "BoxMesh", iron, (x, 1.05, -1.25), size="Vector3(0.12, 2.1, 0.12)")
+    # Pintu jeruji: tertutup sampai Varek membukanya.
+    visibility(s, "CellClosed", blocked="ch5_s8_prison_won", parent=".")
+    for n in range(5):
+        part(s, f"DoorBar{n + 1}", "CylinderMesh", iron, (towns_round(-0.58 + n * 0.29), 0.95, -1.25), parent="CellClosed", top_radius=0.035, bottom_radius=0.035,
+             height=1.9, radial_segments=6)
+    s.node('[node name="CellWall" type="StaticBody3D" parent="."]', transform=xf(0, 1, -1.25))
+    s.node('[node name="CollisionShape3D" type="CollisionShape3D" parent="CellWall"]', shape=s.sub("BoxShape3D", "CellShape", size="Vector3(9, 2, 0.3)"))
+    for n, (name, x, z) in enumerate((("Sack", 3.8, -2.4), ("Sack", -3.9, -2.5), ("Barrel", -3.9, 0.6), ("Stool", 1.8, 0.0)), start=1):
+        prop(s, f"Store{n}", f"{P}{name}.tscn", x, z)
+    towns.story_nodes(s, [
+        flagged("npc", "Varek", (0.0, -0.4), until="ch5_s8_04_done", npc_id="char_ch5_varek", facing="down",
+                dialogue_ids=["ch5_s8_04b_kings_recipe", "ch5_s8_04_varek_choice"]),
+        flagged("npc", "Prisoner", (2.4, -2.2), until="ch5_s8_04_done", npc_id="npc_ch5_raven_porter", facing="down"),
+        actor("Jailer", "npc_ch5_raven_soldier", "ch5_s8_04_varek_choice", (1.5, 1.2), "jailer", (-1.4, 1.6), facing="left", leaves=False),
+        {"kind": "trigger", "name": "PrisonTrigger", "dialogue_id": "ch5_s8_04_varek_choice", "position": (0.0, -20.0)},
+        flagged("inspect", "CellInspect", (-1.8, -0.6), "ch5_s8_04_done", dialogue_id="inspect_ch5_raven_cells")], ".", ".")
+    return f"{MAPS}chapter4/interiors/RavenholtPrison.tscn", s
+
+
+def write_ravenholt_props():
+    """Tiang dan bendera, kurungan gagak pos, dan tembok War Battle."""
+    s = prop_scene("FlagPole")
+    stone, wood = solid(s, "PoleStone", "0.46, 0.46, 0.5, 1"), solid(s, "PoleWood", "0.38, 0.27, 0.18, 1")
+    part(s, "Step1", "CylinderMesh", stone, (0, 0.14, 0), top_radius=0.95, bottom_radius=1.05, height=0.28, radial_segments=8)
+    part(s, "Step2", "CylinderMesh", stone, (0, 0.42, 0), top_radius=0.55, bottom_radius=0.65, height=0.3, radial_segments=8)
+    part(s, "Pole", "CylinderMesh", wood, (0, 2.05, 0), top_radius=0.07, bottom_radius=0.11, height=3.6, radial_segments=10)
+    part(s, "Knob", "SphereMesh", solid(s, "PoleGold", "0.86, 0.66, 0.3, 1", 0.4), (0, 3.95, 0), radius=0.15, height=0.3, radial_segments=12, rings=8)
+    collider(s, "CylinderShape3D", 1.0, radius=1.05, height=2.0)
+    write_prop("FlagPole", s)
+
+    s = prop_scene("FlagBlack", "Node3D")
+    part(s, "Cloth", "BoxMesh", solid(s, "BlackCloth", "0.09, 0.09, 0.12, 1"), (1.12, 3.1, 0), size="Vector3(2.0, 1.3, 0.05)")
+    red = solid(s, "RedMark", "0.66, 0.12, 0.14, 1")
+    for n, yaw in enumerate((45, -45), start=1):
+        s.node(f'[node name="Mark{n}" type="MeshInstance3D" parent="."]',
+               transform=f"Transform3D(0.7071, {-0.7071 if yaw > 0 else 0.7071}, 0, {0.7071 if yaw > 0 else -0.7071}, 0.7071, 0, 0, 0, 1, 1.12, 3.1, 0)",
+               mesh=s.sub("BoxMesh", f"MarkMesh{n}", material=red, size=f"Vector3(0.9, 0.14, {0.09 + n * 0.02:.2f})"))
+    write_prop("FlagBlack", s)
+
+    s = prop_scene("FlagPatchwork", "Node3D")
+    # Tujuh kain: spanduk gerbang, celemek, layar, tenda, sarung tangan, lap palu, dan bendera Drusk.
+    for n, (dx, dy, w, h, color) in enumerate(((0.42, 3.42, 0.7, 0.66, "0.93, 0.88, 0.72"), (1.12, 3.4, 0.72, 0.7, "0.86, 0.6, 0.22"), (1.82, 3.43, 0.7, 0.64, "0.52, 0.74, 0.82"),
+                                               (0.36, 2.76, 0.58, 0.68, "0.4, 0.34, 0.66"), (0.92, 2.75, 0.56, 0.64, "0.62, 0.32, 0.2"), (1.5, 2.76, 0.62, 0.7, "0.56, 0.58, 0.62"),
+                                               (2.06, 2.77, 0.52, 0.66, "0.95, 0.95, 0.96")), start=1):
+        part(s, f"Patch{n}", "BoxMesh", solid(s, f"Patch{n}", color + ", 1"), (dx, dy, 0.012 * (n % 3)), size=f"Vector3({w}, {h}, 0.05)")
+    write_prop("FlagPatchwork", s)
+
+    s = prop_scene("RavenCage")
+    iron, plank = solid(s, "CageIron", "0.3, 0.31, 0.36, 1", 0.5), solid(s, "CageWood", "0.42, 0.29, 0.19, 1")
+    part(s, "Stand", "BoxMesh", plank, (0, 0.3, 0), size="Vector3(0.9, 0.6, 0.7)")
+    part(s, "Floor", "CylinderMesh", iron, (0, 0.63, 0), top_radius=0.42, bottom_radius=0.42, height=0.06, radial_segments=16)
+    part(s, "Top", "CylinderMesh", iron, (0, 1.5, 0), top_radius=0.06, bottom_radius=0.43, height=0.22, radial_segments=16)
+    for n in range(12):
+        a = math.radians(n * 30)
+        part(s, f"Bar{n + 1}", "CylinderMesh", iron, (towns_round(0.4 * math.cos(a)), 1.02, towns_round(0.4 * math.sin(a))), top_radius=0.015, bottom_radius=0.015,
+             height=0.76, radial_segments=5)
+    collider(s, "BoxShape3D", 0.7, size="Vector3(0.95, 1.4, 0.8)")
+    write_prop("RavenCage", s)
+
+    s = prop_scene("CagedRaven", "Node3D")
+    black, beak = solid(s, "RavenBlack", "0.08, 0.08, 0.12, 1", 0.5), solid(s, "RavenBeak", "0.3, 0.28, 0.26, 1", 0.5)
+    s.node('[node name="Body" type="MeshInstance3D" parent="."]', transform="Transform3D(0.9063, 0.4226, 0, -0.4226, 0.9063, 0, 0, 0, 1, 0, 0.88, 0)",
+           mesh=s.sub("SphereMesh", "RavenBody", material=black, radius=0.15, height=0.4, radial_segments=12, rings=8))
+    part(s, "Head", "SphereMesh", black, (-0.1, 1.1, 0.02), radius=0.1, height=0.2, radial_segments=12, rings=8)
+    part(s, "Beak", "BoxMesh", beak, (-0.22, 1.09, 0.02), size="Vector3(0.12, 0.045, 0.05)")
+    part(s, "Tail", "BoxMesh", black, (0.17, 0.75, 0), size="Vector3(0.2, 0.05, 0.12)")
+    part(s, "Eye", "SphereMesh", solid(s, "RavenEye", "0.95, 0.85, 0.5, 1", 0.3), (-0.13, 1.13, 0.11), radius=0.02, height=0.04, radial_segments=6, rings=4)
+    write_prop("CagedRaven", s)
+
+    # Satu petak tembok (1,6 unit) untuk medan `T`, rendah di selatan supaya pasukan di belakangnya tetap terlihat.
+    s = prop_scene("WallTile", "Node3D")
+    wall, cap = solid(s, "WallStone", "0.44, 0.45, 0.5, 1"), solid(s, "WallCap", "0.55, 0.56, 0.6, 1")
+    part(s, "Wall", "BoxMesh", wall, (0, 0.45, 0), size="Vector3(1.6, 0.9, 0.8)")
+    part(s, "Cap", "BoxMesh", cap, (0, 0.94, 0), size="Vector3(1.6, 0.1, 0.92)")
+    for n, dx in enumerate((-0.53, 0, 0.53), start=1):
+        part(s, f"Merlon{n}", "BoxMesh", cap, (dx, 1.1, 0.3), size="Vector3(0.3, 0.24, 0.24)")
+    (ROOT / "scenes/battle/effects/WallTile.tscn").write_text(s.text(), encoding="utf-8", newline="\n")
+
+
+def write_palmreach_props():
+    """Pohon palem, mercusuar dan cahayanya, karang, dan rangka kapal."""
+    s = prop_scene("Palm")
+    bark, ring = solid(s, "Bark", "0.56, 0.42, 0.28, 1"), solid(s, "BarkRing", "0.44, 0.32, 0.21, 1")
+    leaf, tip = solid(s, "Leaf", "0.17, 0.36, 0.15, 1"), solid(s, "LeafTip", "0.27, 0.46, 0.18, 1")
+    # Batang melengkung dari potongan yang bergeser sedikit demi sedikit.
+    x = 0.0
+    for n in range(8):
+        part(s, f"Trunk{n + 1}", "CylinderMesh", bark, (towns_round(x), towns_round(0.24 + n * 0.46), 0), top_radius=0.17 - n * 0.006,
+             bottom_radius=0.21 - n * 0.008, height=0.5, radial_segments=9)
+        part(s, f"Ring{n + 1}", "CylinderMesh", ring, (towns_round(x), towns_round(0.47 + n * 0.46), 0), top_radius=0.2 - n * 0.007,
+             bottom_radius=0.18 - n * 0.007, height=0.07, radial_segments=9)
+        x += 0.02 + n * 0.018
+    top = 3.95
+    for n in range(13):
+        yaw = n * 27.7 + (n % 2) * 8
+        lift = -22 if n % 3 else -34
+        a = math.radians(yaw)
+        reach = 0.62 * math.cos(math.radians(lift))
+        cx, cy, cz = x + reach * math.cos(a), top - 0.62 * math.sin(math.radians(lift)), -reach * math.sin(a)
+        s.node(f'[node name="Frond{n + 1}" type="MeshInstance3D" parent="."]', transform=tilted(cx, cy, cz, yaw, lift),
+               mesh=s.sub("BoxMesh", f"FrondMesh{n + 1}", material=leaf, size="Vector3(1.3, 0.05, 0.3)"))
+        ex, ey, ez = x + 2 * reach * math.cos(a), top - 1.24 * math.sin(math.radians(lift)), -2 * reach * math.sin(a)
+        droop = 38 if n % 2 else 30
+        out = 0.6 * math.cos(math.radians(droop))
+        s.node(f'[node name="FrondTip{n + 1}" type="MeshInstance3D" parent="."]',
+               transform=tilted(ex + out * math.cos(a), ey - 0.6 * math.sin(math.radians(droop)), ez - out * math.sin(a), yaw, droop),
+               mesh=s.sub("BoxMesh", f"TipMesh{n + 1}", material=tip if n % 2 else leaf, size="Vector3(1.24, 0.045, 0.19)"))
+    nut = solid(s, "Coconut", "0.4, 0.26, 0.15, 1")
+    for n, (dx, dz) in enumerate(((0.2, 0.18), (-0.16, 0.2), (0.02, -0.22)), start=1):
+        part(s, f"Coconut{n}", "SphereMesh", nut, (towns_round(x + dx), 3.74, dz), radius=0.15, height=0.3, radial_segments=10, rings=6)
+    collider(s, "CylinderShape3D", 1.2, radius=0.32, height=2.4)
+    write_prop("Palm", s)
+
+    s = prop_scene("Lighthouse")
+    white, red = solid(s, "White", "0.92, 0.9, 0.84, 1"), solid(s, "Red", "0.72, 0.24, 0.2, 1")
+    stone, iron = solid(s, "Stone", "0.5, 0.48, 0.46, 1"), solid(s, "Iron", "0.24, 0.25, 0.3, 1", 0.5)
+    wood = solid(s, "Wood", "0.4, 0.27, 0.18, 1")
+    part(s, "Base", "CylinderMesh", stone, (0, 0.3, 0), top_radius=2.1, bottom_radius=2.3, height=0.6, radial_segments=20)
+    for n in range(5):
+        r0, r1 = 1.75 - n * 0.16, 1.75 - (n + 1) * 0.16
+        part(s, f"Drum{n + 1}", "CylinderMesh", red if n % 2 else white, (0, towns_round(1.3 + n * 1.4), 0), top_radius=r1, bottom_radius=r0,
+             height=1.4, radial_segments=20)
+    part(s, "Gallery", "CylinderMesh", iron, (0, 7.66, 0), top_radius=1.45, bottom_radius=1.2, height=0.18, radial_segments=20)
+    part(s, "GalleryRail", "TorusMesh", iron, (0, 8.2, 0), inner_radius=1.34, outer_radius=1.42, rings=24, ring_segments=6)
+    for n in range(8):
+        a = math.radians(n * 45)
+        part(s, f"RailPost{n + 1}", "BoxMesh", iron, (towns_round(1.38 * math.cos(a)), 7.96, towns_round(1.38 * math.sin(a))), size="Vector3(0.06, 0.5, 0.06)")
+    part(s, "LampRoom", "CylinderMesh", solid(s, "Glass", "0.44, 0.6, 0.66, 1", 0.25), (0, 8.35, 0), top_radius=0.78, bottom_radius=0.78, height=1.2, radial_segments=12)
+    part(s, "Roof", "CylinderMesh", red, (0, 9.35, 0), top_radius=0.06, bottom_radius=1.05, height=0.8, radial_segments=16)
+    part(s, "Door", "BoxMesh", wood, (0, 1.36, 1.72), size="Vector3(0.9, 1.6, 0.16)")
+    part(s, "DoorFrame", "BoxMesh", stone, (0, 1.42, 1.64), size="Vector3(1.14, 1.8, 0.16)")
+    part(s, "Step", "BoxMesh", stone, (0, 0.24, 2.3), size="Vector3(1.4, 0.48, 0.7)")
+    for n, y in enumerate((3.4, 5.8), start=1):
+        part(s, f"Window{n}", "BoxMesh", iron, (0, y, 1.42 if n == 1 else 1.16), size="Vector3(0.4, 0.6, 0.2)")
+    collider(s, "CylinderShape3D", 1.6, radius=2.3, height=3.2)
+    write_prop("Lighthouse", s)
+
+    s = prop_scene("LighthouseGlow", "Node3D")
+    glow = s.sub("StandardMaterial3D", "LampGlow", albedo_color="Color(1, 0.9, 0.6, 1)", emission_enabled="true", emission="Color(1, 0.8, 0.42, 1)",
+                 emission_energy_multiplier=2.4)
+    part(s, "Lamp", "CylinderMesh", glow, (0, 8.35, 0), top_radius=0.82, bottom_radius=0.82, height=1.1, radial_segments=12)
+    s.node('[node name="Light" type="OmniLight3D" parent="."]', transform=xf(0, 8.2, 2.4), light_color="Color(1, 0.86, 0.58, 1)", light_energy=2.6, omni_range=13.0)
+    write_prop("LighthouseGlow", s)
+
+    s = prop_scene("Coral")
+    pink, orange = solid(s, "Pink", "0.86, 0.42, 0.46, 1"), solid(s, "Orange", "0.9, 0.58, 0.34, 1")
+    part(s, "Rock", "SphereMesh", solid(s, "Rock", "0.42, 0.44, 0.48, 1"), (0, 0.1, 0), radius=0.7, height=0.7, radial_segments=9, rings=5)
+    for n, (dx, dz, height, radius, yaw, pitch, paint) in enumerate((
+            (0.0, 0.0, 1.3, 0.13, 0, -86, pink), (0.24, 0.1, 1.0, 0.1, 20, -62, pink), (-0.26, 0.06, 1.1, 0.1, 160, -64, pink),
+            (0.1, 0.26, 0.8, 0.09, 300, -58, orange), (-0.12, -0.2, 0.9, 0.09, 110, -60, orange), (0.42, -0.1, 0.6, 0.08, 350, -40, orange)), start=1):
+        s.node(f'[node name="Branch{n}" type="MeshInstance3D" parent="."]', transform=tilted(dx, 0.3 + height * 0.36, dz, yaw, pitch),
+               mesh=s.sub("BoxMesh", f"BranchMesh{n}", material=paint, size=f"Vector3({height}, {radius * 2:.2f}, {radius * 2:.2f})"))
+        part(s, f"Bud{n}", "SphereMesh", paint, (towns_round(dx + math.cos(math.radians(yaw)) * height * 0.5 * math.cos(math.radians(pitch))),
+             towns_round(0.3 + height * 0.36 - math.sin(math.radians(pitch)) * height * 0.5), towns_round(dz - math.sin(math.radians(yaw)) * height * 0.5 * math.cos(math.radians(pitch)))),
+             radius=radius * 1.5, height=radius * 3, radial_segments=8, rings=5)
+    collider(s, "CylinderShape3D", 0.6, radius=0.72, height=1.2)
+    write_prop("Coral", s)
+
+    s = prop_scene("ShipFrame")
+    wood, dark = solid(s, "FrameWood", "0.5, 0.35, 0.23, 1"), solid(s, "FrameKeel", "0.32, 0.22, 0.15, 1")
+    part(s, "Keel", "BoxMesh", dark, (0, 0.2, 0), size="Vector3(8.4, 0.4, 0.4)")
+    for n, (dx, radius) in enumerate(((-3.4, 0.9), (-2.3, 1.3), (-1.15, 1.5), (0, 1.6), (1.15, 1.5), (2.3, 1.25), (3.4, 0.8)), start=1):
+        s.node(f'[node name="Rib{n}" type="MeshInstance3D" parent="."]',
+               transform=f"Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, {dx}, {towns_round(radius * 0.92 + 0.1)}, 0)",
+               mesh=s.sub("TorusMesh", f"RibMesh{n}", material=wood, inner_radius=radius - 0.16, outer_radius=radius, rings=20, ring_segments=6))
+    for n, (y, z) in enumerate(((1.0, 1.46), (1.0, -1.46), (1.9, 1.5), (1.9, -1.5)), start=1):
+        part(s, f"Plank{n}", "BoxMesh", dark, (0, y, z), size="Vector3(5.0, 0.24, 0.1)")
+    collider(s, "BoxShape3D", 1.2, size="Vector3(8.4, 2.4, 3.2)")
+    write_prop("ShipFrame", s)
 
 
 def write_deepanvil_props():
@@ -927,6 +1339,8 @@ def write(path, scene):
         text = text.replace("props/House.tscn", "props/TentHouseRed.tscn").replace("props/HouseSlate.tscn", "props/TentHouseBlue.tscn")
     if path.endswith("/Deepanvil.tscn"):
         text = text.replace("props/Bush.tscn", "props/Rock.tscn")
+    if path.endswith("/Palmreach.tscn"):
+        text = text.replace("props/Bush.tscn", "props/Coral.tscn")
     if path.endswith("/Cinderhold.tscn"):
         # Kota di lereng gunung api: lava menggantikan air, batu menggantikan semak.
         text = text.replace("mat_water.tres", "mat_lava.tres").replace("props/Bush.tscn", "props/Rock.tscn")
@@ -951,5 +1365,10 @@ if __name__ == "__main__":
     write(*build_tower())
     write_deepanvil_props()
     write(*build_table_hall())
+    write_palmreach_props()
+    write(*build_harbor_hall())
+    write_ravenholt_props()
+    write(*build_marshal_office())
+    write(*build_prison())
     write_dustmarch_props()
     write_wheat_tile()

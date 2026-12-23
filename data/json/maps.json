@@ -5267,9 +5267,17 @@
     },
     "objectives": [
       {
-        "text": "Bicara dengan Nahla di batu induk, halaman markas, untuk kembali ke Deepanvil.",
+        "text": "Bicara dengan Nahla di batu induk, halaman markas, untuk kembali ke Ravenholt.",
         "condition": {
-          "required_flag": "ch5_deepanvil_arrived"
+          "required_flag": "ch5_ravenholt_arrived",
+          "blocked_by_flag": "ch5_completed"
+        }
+      },
+      {
+        "text": "Bicara dengan Nahla di batu induk, halaman markas, untuk kembali ke Palmreach.",
+        "condition": {
+          "required_flag": "ch5_palmreach_arrived",
+          "blocked_by_flag": "ch5_ravenholt_arrived"
         }
       },
       {
@@ -9579,13 +9587,43 @@
       },
       "southern_palmreach": {
         "display_name": "Palmreach",
-        "destinations": [],
-        "locked_notice": "southern_palmreach_locked"
+        "locked_notice": "southern_palmreach_locked",
+        "destinations": [
+          {
+            "scene_path": "res://scenes/world/chapter5/Palmreach.tscn",
+            "spawn_id": "from_world",
+            "condition": {
+              "required_flag": "ch5_palmreach_arrived"
+            }
+          },
+          {
+            "scene_path": "res://scenes/world/chapter5/PalmreachCoast.tscn",
+            "spawn_id": "from_east",
+            "condition": {
+              "required_flag": "ch5_deepanvil_cleared"
+            }
+          }
+        ]
       },
       "southern_ravenholt": {
         "display_name": "Ravenholt",
-        "destinations": [],
-        "locked_notice": "southern_ravenholt_locked"
+        "locked_notice": "southern_ravenholt_locked",
+        "destinations": [
+          {
+            "scene_path": "res://scenes/world/chapter5/Ravenholt.tscn",
+            "spawn_id": "from_world",
+            "condition": {
+              "required_flag": "ch5_s8_01_smuggled"
+            }
+          },
+          {
+            "scene_path": "res://scenes/world/chapter5/RavenholtRoad.tscn",
+            "spawn_id": "from_east",
+            "condition": {
+              "required_flag": "ch5_palmreach_cleared"
+            }
+          }
+        ]
       }
     },
     "signposts": {},
@@ -9863,9 +9901,107 @@
     },
     "objectives": [
       {
-        "text": "Jalan pantai ke Palmreach terlihat di timur Deepanvil. Kapal hitam menunggu di sana.",
+        "text": "Selatan sudah bebas. Perjalanan ke Utara akan dilanjutkan di chapter berikutnya.",
         "condition": {
-          "required_flag": "ch5_deepanvil_cleared"
+          "required_flag": "ch5_completed"
+        }
+      },
+      {
+        "text": "Beri tahu Maelis keputusanmu. Ia menunggu di alun-alun Ravenholt.",
+        "condition": {
+          "required_flag": "ch5_s8_09_done",
+          "blocked_by_flag": "ch5_completed"
+        }
+      },
+      {
+        "text": "Pasukan panen pulang sebelum fajar. Temui Kapten Halden di alun-alun Ravenholt.",
+        "condition": {
+          "required_flag": "ch5_s8_07_done",
+          "blocked_by_flag": "ch5_s8_09_done"
+        }
+      },
+      {
+        "text": "Hancurkan ruang isi di Benteng Gagak, di atas bukit lewat gerbang barat.",
+        "condition": {
+          "required_flag": "ch5_s8_06_done",
+          "blocked_by_flag": "ch5_s8_07_done"
+        }
+      },
+      {
+        "text": "Baca buku catatan Vane di kantor Drace, balai kota Ravenholt.",
+        "condition": {
+          "required_flag": "ch5_s8_04_done",
+          "blocked_by_flag": "ch5_s8_06_done"
+        }
+      },
+      {
+        "text": "Cari penjara di bawah balai kota, tengah jalan utara Ravenholt.",
+        "condition": {
+          "required_flag": "ch5_s8_02_done",
+          "blocked_by_flag": "ch5_s8_04_done"
+        }
+      },
+      {
+        "text": "Dengarkan Marsekal Drace dan Vane di depan balai kota, jalan utara Ravenholt.",
+        "condition": {
+          "required_flag": "ch5_s8_01_done",
+          "blocked_by_flag": "ch5_s8_02_done"
+        }
+      },
+      {
+        "text": "Ruang isi ada di Ravenholt, di atas bukit di utara Palmreach. Cari cara masuk tanpa ketahuan.",
+        "condition": {
+          "required_flag": "ch5_palmreach_cleared",
+          "blocked_by_flag": "ch5_s8_01_done"
+        }
+      },
+      {
+        "text": "Pertahankan teluk. Temui para wakil di Balai Syahbandar, tengah jalan utara Palmreach.",
+        "condition": {
+          "required_flag": "ch5_s7_07_done",
+          "blocked_by_flag": "ch5_palmreach_cleared"
+        }
+      },
+      {
+        "text": "Masuk ke Galangan Karang lewat Pantai Karang, di balik gerbang barat Palmreach.",
+        "condition": {
+          "required_flag": "ch5_s7_06_done",
+          "blocked_by_flag": "ch5_s7_07_done"
+        }
+      },
+      {
+        "text": "Temui Maelis di dermaga tengah Palmreach, jalan paling selatan.",
+        "condition": {
+          "required_flag": "ch5_s7_04_done",
+          "blocked_by_flag": "ch5_s7_06_done"
+        }
+      },
+      {
+        "text": "Empat wakil wilayah bertengkar di Balai Syahbandar, tengah jalan utara Palmreach.",
+        "condition": {
+          "required_flag": "ch5_s7_02_done",
+          "blocked_by_flag": "ch5_s7_04_done"
+        }
+      },
+      {
+        "text": "Usir penjaga Camar Buta di dermaga timur Palmreach, jalan paling selatan.",
+        "condition": {
+          "required_flag": "ch5_s7_02_started",
+          "blocked_by_flag": "ch5_s7_02_done"
+        }
+      },
+      {
+        "text": "Cari Rafe di penginapan Palmreach, jalan utara. Jangan mau diajak taruhan.",
+        "condition": {
+          "required_flag": "ch5_s7_01_done",
+          "blocked_by_flag": "ch5_s7_02_started"
+        }
+      },
+      {
+        "text": "Ruang isi berlayar ke Palmreach, kota teluk di timur Deepanvil.",
+        "condition": {
+          "required_flag": "ch5_deepanvil_cleared",
+          "blocked_by_flag": "ch5_s7_01_done"
         }
       },
       {
@@ -13336,6 +13472,1144 @@
   },
   "southern_thousand_hammers_b3": {
     "display_name": "Sumur Rantai (3/3)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -7,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -7,
+        0,
+        0.5
+      ],
+      "from_town": [
+        2.4,
+        0,
+        -2.6
+      ]
+    },
+    "objectives_of": "southern_map"
+  },
+  "southern_palmreach": {
+    "display_name": "Palmreach",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      25.4,
+      0,
+      2.6
+    ],
+    "spawns": {
+      "from_world": [
+        25.4,
+        0,
+        2.6
+      ],
+      "from_harbor": [
+        -4.0,
+        0,
+        14.6
+      ],
+      "from_inn": [
+        -22.0,
+        0,
+        -6.12
+      ],
+      "from_item_shop": [
+        -13.6,
+        0,
+        -6.63
+      ],
+      "from_armor_shop": [
+        -4.6,
+        0,
+        -6.63
+      ],
+      "from_rune_shop": [
+        13.4,
+        0,
+        -6.63
+      ],
+      "from_sailmaker_home": [
+        -19.8,
+        0,
+        12.02
+      ],
+      "from_diver_home": [
+        -11.8,
+        0,
+        12.02
+      ],
+      "from_spicer_home": [
+        4.2,
+        0,
+        12.02
+      ],
+      "from_fisherwife_home": [
+        11.7,
+        0,
+        12.02
+      ],
+      "from_shipwright_home": [
+        23.2,
+        0,
+        12.02
+      ],
+      "from_reef": [
+        -27.0,
+        0,
+        2.6
+      ],
+      "from_hall": [
+        5.0,
+        0,
+        -5.7
+      ],
+      "from_shipyard_hatch": [
+        0.3,
+        0,
+        12.2
+      ]
+    },
+    "objectives_of": "southern_map"
+  },
+  "southern_palmreach_inn": {
+    "display_name": "Penginapan Ombak Tidur",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_palmreach_item_shop": {
+    "display_name": "Barang Seberang Salvatore",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_palmreach_armor_shop": {
+    "display_name": "Zirah Leandro",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_palmreach_rune_shop": {
+    "display_name": "Rune Coralie",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_palmreach_sailmaker_home": {
+    "display_name": "Rumah Bu Odile",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_palmreach_diver_home": {
+    "display_name": "Rumah Ciro",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_palmreach_spicer_home": {
+    "display_name": "Rumah Pak Bram",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_palmreach_fisherwife_home": {
+    "display_name": "Rumah Marisol",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_palmreach_shipwright_home": {
+    "display_name": "Rumah Greta",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_palmreach_hall": {
+    "display_name": "Balai Syahbandar",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_palmreach_coast": {
+    "display_name": "Pantai Palmreach",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      11.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_east": [
+        11.0,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "southern_map"
+  },
+  "southern_palmreach_reef": {
+    "display_name": "Pantai Karang",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      11.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_east": [
+        11.0,
+        0,
+        0.5
+      ],
+      "from_shipyard": [
+        -6.0,
+        0,
+        -1.2
+      ]
+    },
+    "objectives_of": "southern_map"
+  },
+  "southern_coral_shipyard_1": {
+    "display_name": "Galangan Karang (1/6)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -16.0,
+        0,
+        0.5
+      ],
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "southern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch5_coral_shipyard",
+      "min_distance": 22,
+      "max_distance": 38,
+      "level_range": {
+        "min": 29,
+        "max": 30
+      }
+    }
+  },
+  "southern_coral_shipyard_2": {
+    "display_name": "Galangan Karang (2/6)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -16.0,
+        0,
+        0.5
+      ],
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ],
+      "from_a1": [
+        -5.0,
+        0,
+        -1.8
+      ]
+    },
+    "objectives_of": "southern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch5_coral_shipyard",
+      "min_distance": 22,
+      "max_distance": 38,
+      "level_range": {
+        "min": 29,
+        "max": 30
+      }
+    }
+  },
+  "southern_coral_shipyard_3": {
+    "display_name": "Galangan Karang (3/6)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -16.0,
+        0,
+        0.5
+      ],
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ],
+      "from_b1": [
+        5.0,
+        0,
+        -1.8
+      ]
+    },
+    "objectives_of": "southern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch5_coral_shipyard",
+      "min_distance": 22,
+      "max_distance": 38,
+      "level_range": {
+        "min": 29,
+        "max": 30
+      }
+    }
+  },
+  "southern_coral_shipyard_4": {
+    "display_name": "Galangan Karang (4/6)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -16.0,
+        0,
+        0.5
+      ],
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "southern_map"
+  },
+  "southern_coral_shipyard_5": {
+    "display_name": "Galangan Karang (5/6)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -16.0,
+        0,
+        0.5
+      ],
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "southern_map"
+  },
+  "southern_coral_shipyard_6": {
+    "display_name": "Galangan Karang (6/6)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -16.0,
+        0,
+        0.5
+      ],
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "southern_map"
+  },
+  "southern_coral_shipyard_a1": {
+    "display_name": "Gudang Layar (1/3)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -12,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -12,
+        0,
+        0.5
+      ],
+      "from_east": [
+        12,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "southern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch5_coral_shipyard",
+      "min_distance": 26,
+      "max_distance": 44,
+      "level_range": {
+        "min": 30,
+        "max": 31
+      }
+    }
+  },
+  "southern_coral_shipyard_a2": {
+    "display_name": "Gudang Layar (2/3)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -13,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -13,
+        0,
+        0.5
+      ],
+      "from_east": [
+        13,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "southern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch5_coral_shipyard",
+      "min_distance": 26,
+      "max_distance": 44,
+      "level_range": {
+        "min": 30,
+        "max": 31
+      }
+    }
+  },
+  "southern_coral_shipyard_a3": {
+    "display_name": "Gudang Layar (3/3)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -9,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -9,
+        0,
+        0.5
+      ],
+      "from_b1": [
+        4.0,
+        0,
+        -3.2
+      ]
+    },
+    "objectives_of": "southern_map"
+  },
+  "southern_coral_shipyard_b1": {
+    "display_name": "Kanal Penyelundup (1/3)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -13,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -13,
+        0,
+        0.5
+      ],
+      "from_east": [
+        13,
+        0,
+        0.5
+      ],
+      "from_a3": [
+        2.0,
+        0,
+        -2.8
+      ]
+    },
+    "objectives_of": "southern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch5_coral_shipyard",
+      "min_distance": 26,
+      "max_distance": 44,
+      "level_range": {
+        "min": 30,
+        "max": 31
+      }
+    }
+  },
+  "southern_coral_shipyard_b2": {
+    "display_name": "Kanal Penyelundup (2/3)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -12,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -12,
+        0,
+        0.5
+      ],
+      "from_east": [
+        12,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "southern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch5_coral_shipyard",
+      "min_distance": 26,
+      "max_distance": 44,
+      "level_range": {
+        "min": 30,
+        "max": 31
+      }
+    }
+  },
+  "southern_coral_shipyard_b3": {
+    "display_name": "Kanal Penyelundup (3/3)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -7,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -7,
+        0,
+        0.5
+      ],
+      "from_town": [
+        2.4,
+        0,
+        -2.6
+      ]
+    },
+    "objectives_of": "southern_map"
+  },
+  "southern_ravenholt": {
+    "display_name": "Ravenholt",
+    "bgm": "bgm_occupied_town",
+    "player_spawn": [
+      25.4,
+      0,
+      2.6
+    ],
+    "spawns": {
+      "from_world": [
+        25.4,
+        0,
+        2.6
+      ],
+      "from_smithy": [
+        -22.0,
+        0,
+        -6.08
+      ],
+      "from_inn": [
+        -13.0,
+        0,
+        -6.12
+      ],
+      "from_item_shop": [
+        -4.6,
+        0,
+        -6.63
+      ],
+      "from_armor_shop": [
+        13.4,
+        0,
+        -6.63
+      ],
+      "from_rune_shop": [
+        22.4,
+        0,
+        -6.63
+      ],
+      "from_bookbinder_home": [
+        -19.8,
+        0,
+        12.02
+      ],
+      "from_tailor_home": [
+        -11.8,
+        0,
+        12.02
+      ],
+      "from_clockmaker_home": [
+        4.2,
+        0,
+        12.02
+      ],
+      "from_chandler_home": [
+        11.7,
+        0,
+        12.02
+      ],
+      "from_mason_home": [
+        23.2,
+        0,
+        12.02
+      ],
+      "from_hill": [
+        -27.0,
+        0,
+        2.6
+      ],
+      "from_hall": [
+        5.0,
+        0,
+        -5.7
+      ],
+      "from_fort_hatch": [
+        0.3,
+        0,
+        12.2
+      ]
+    },
+    "objectives_of": "southern_map"
+  },
+  "southern_ravenholt_inn": {
+    "display_name": "Penginapan Tirai Tebal",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_ravenholt_item_shop": {
+    "display_name": "Bekal Hedwig",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_ravenholt_armor_shop": {
+    "display_name": "Zirah Anselm",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_ravenholt_rune_shop": {
+    "display_name": "Rune Edda-Lise",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_ravenholt_smithy": {
+    "display_name": "Bengkel Ruprecht",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_ravenholt_bookbinder_home": {
+    "display_name": "Rumah Pak Albrecht",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_ravenholt_tailor_home": {
+    "display_name": "Rumah Bu Rosamund",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_ravenholt_clockmaker_home": {
+    "display_name": "Rumah Pak Ottokar",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_ravenholt_chandler_home": {
+    "display_name": "Rumah Bu Ottilie",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_ravenholt_mason_home": {
+    "display_name": "Rumah Pak Ewald",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_ravenholt_hall": {
+    "display_name": "Kantor Marsekal",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ],
+    "spawns": {
+      "from_town": [
+        0,
+        0,
+        1.9
+      ],
+      "from_prison": [
+        2.9,
+        0,
+        0.6
+      ]
+    },
+    "objectives_of": "southern_map"
+  },
+  "southern_ravenholt_prison": {
+    "display_name": "Penjara Balai Kota",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ],
+    "objectives_of": "southern_map"
+  },
+  "southern_ravenholt_road": {
+    "display_name": "Jalan Gandum Ravenholt",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      11.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_east": [
+        11.0,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "southern_map"
+  },
+  "southern_ravenholt_hill": {
+    "display_name": "Bukit Gagak",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      11.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_east": [
+        11.0,
+        0,
+        0.5
+      ],
+      "from_fortress": [
+        -6.0,
+        0,
+        -1.2
+      ]
+    },
+    "objectives_of": "southern_map"
+  },
+  "southern_raven_fortress_1": {
+    "display_name": "Benteng Gagak (1/6)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -16.0,
+        0,
+        0.5
+      ],
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "southern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch5_raven_fortress",
+      "min_distance": 22,
+      "max_distance": 38,
+      "level_range": {
+        "min": 30,
+        "max": 31
+      }
+    }
+  },
+  "southern_raven_fortress_2": {
+    "display_name": "Benteng Gagak (2/6)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -16.0,
+        0,
+        0.5
+      ],
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ],
+      "from_a1": [
+        -5.0,
+        0,
+        -1.8
+      ]
+    },
+    "objectives_of": "southern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch5_raven_fortress",
+      "min_distance": 22,
+      "max_distance": 38,
+      "level_range": {
+        "min": 30,
+        "max": 31
+      }
+    }
+  },
+  "southern_raven_fortress_3": {
+    "display_name": "Benteng Gagak (3/6)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -16.0,
+        0,
+        0.5
+      ],
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ],
+      "from_b1": [
+        5.0,
+        0,
+        -1.8
+      ]
+    },
+    "objectives_of": "southern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch5_raven_fortress",
+      "min_distance": 22,
+      "max_distance": 38,
+      "level_range": {
+        "min": 30,
+        "max": 31
+      }
+    }
+  },
+  "southern_raven_fortress_4": {
+    "display_name": "Benteng Gagak (4/6)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -16.0,
+        0,
+        0.5
+      ],
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "southern_map"
+  },
+  "southern_raven_fortress_5": {
+    "display_name": "Benteng Gagak (5/6)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -16.0,
+        0,
+        0.5
+      ],
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "southern_map"
+  },
+  "southern_raven_fortress_6": {
+    "display_name": "Benteng Gagak (6/6)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -16.0,
+        0,
+        0.5
+      ],
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "southern_map"
+  },
+  "southern_raven_fortress_a1": {
+    "display_name": "Kandang Gagak (1/3)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -12,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -12,
+        0,
+        0.5
+      ],
+      "from_east": [
+        12,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "southern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch5_raven_fortress",
+      "min_distance": 26,
+      "max_distance": 44,
+      "level_range": {
+        "min": 31,
+        "max": 32
+      }
+    }
+  },
+  "southern_raven_fortress_a2": {
+    "display_name": "Kandang Gagak (2/3)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -13,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -13,
+        0,
+        0.5
+      ],
+      "from_east": [
+        13,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "southern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch5_raven_fortress",
+      "min_distance": 26,
+      "max_distance": 44,
+      "level_range": {
+        "min": 31,
+        "max": 32
+      }
+    }
+  },
+  "southern_raven_fortress_a3": {
+    "display_name": "Kandang Gagak (3/3)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -9,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -9,
+        0,
+        0.5
+      ],
+      "from_b1": [
+        4.0,
+        0,
+        -3.2
+      ]
+    },
+    "objectives_of": "southern_map"
+  },
+  "southern_raven_fortress_b1": {
+    "display_name": "Lumbung Rampasan (1/3)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -13,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -13,
+        0,
+        0.5
+      ],
+      "from_east": [
+        13,
+        0,
+        0.5
+      ],
+      "from_a3": [
+        2.0,
+        0,
+        -2.8
+      ]
+    },
+    "objectives_of": "southern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch5_raven_fortress",
+      "min_distance": 26,
+      "max_distance": 44,
+      "level_range": {
+        "min": 31,
+        "max": 32
+      }
+    }
+  },
+  "southern_raven_fortress_b2": {
+    "display_name": "Lumbung Rampasan (2/3)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -12,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -12,
+        0,
+        0.5
+      ],
+      "from_east": [
+        12,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "southern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch5_raven_fortress",
+      "min_distance": 26,
+      "max_distance": 44,
+      "level_range": {
+        "min": 31,
+        "max": 32
+      }
+    }
+  },
+  "southern_raven_fortress_b3": {
+    "display_name": "Lumbung Rampasan (3/3)",
     "bgm": "bgm_dungeon_tension",
     "player_spawn": [
       -7,

@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/HouseInterior.tscn" id="houseinterior"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Hearth.tscn" id="hearth"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Bed.tscn" id="bed"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Table.tscn" id="table"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Stool.tscn" id="stool"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Barrel.tscn" id="barrel"]
+
+[node name="PalmreachDiverHome" instance=ExtResource("houseinterior")]
+map_id = "southern_palmreach_diver_home"
+
+[node name="Furniture1" parent="Props" instance=ExtResource("hearth")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -2.100, 0.000, -2.600)
+
+[node name="Furniture2" parent="Props" instance=ExtResource("bed")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -3.800, 0.000, -1.700)
+
+[node name="Furniture3" parent="Props" instance=ExtResource("table")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -2.800, 0.000, 1.200)
+
+[node name="Furniture4" parent="Props" instance=ExtResource("stool")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -1.600, 0.000, 1.200)
+
+[node name="Furniture5" parent="Props" instance=ExtResource("barrel")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 4.000, 0.000, 0.900)
+
+[node name="LootChest" parent="."]
+chest_id = "southern_palmreach_diver_home"
+
+[node name="ResidentSpawn" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.000, -1.200)
+
+[node name="ExitDoor" parent="."]
+target_scene_path = "res://scenes/world/chapter5/Palmreach.tscn"
+spawn_id = "from_diver_home"

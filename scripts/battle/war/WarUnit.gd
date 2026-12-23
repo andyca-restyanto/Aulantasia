@@ -201,6 +201,16 @@ func change_troops(amount: int) -> void:
 		_tint_tween.tween_callback(_refresh_tint)
 
 
+## Meletakkan senjata: pasukannya mundur ke selatan lalu hilang.
+func play_surrender() -> void:
+	var tween: Tween = create_tween()
+	tween.tween_interval(0.35)
+	tween.tween_property(self, "position:z", position.z + 1.4, 0.7)
+	tween.parallel().tween_property(self, "scale", Vector3(0.05, 0.05, 0.05), 0.7)
+	await tween.finished
+	queue_free()
+
+
 func play_defeat() -> void:
 	var tween: Tween = create_tween().set_parallel()
 	tween.tween_property(self, "scale", Vector3(1.0, 0.05, 1.0), 0.35)

@@ -1,0 +1,742 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/FieldBase.tscn" id="fieldbase"]
+[ext_resource type="Script" path="res://scripts/world/HD2DWorldEnvironment.gd" id="hd2dworldenvironment"]
+[ext_resource type="Material" path="res://assets/textures/mat_sand.tres" id="mat_sand"]
+[ext_resource type="Material" path="res://assets/textures/mat_patch_cobble.tres" id="mat_patch_cobble"]
+[ext_resource type="Material" path="res://assets/textures/mat_water.tres" id="mat_water"]
+[ext_resource type="Material" path="res://assets/textures/mat_planks.tres" id="mat_planks"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Rowboat.tscn" id="rowboat"]
+[ext_resource type="Script" path="res://scripts/world/TownBoundary.gd" id="townboundary"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Fence.tscn" id="fence"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Palm.tscn" id="palm"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Coral.tscn" id="bush"]
+[ext_resource type="PackedScene" path="res://scenes/world/DoorPortal3D.tscn" id="doorportal3d"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Tavern.tscn" id="tavern"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/ShopItem.tscn" id="shopitem"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/ShopArmor.tscn" id="shoparmor"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/ShopRune.tscn" id="shoprune"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/VillageHall.tscn" id="villagehall"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/House.tscn" id="house"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/HouseSlate.tscn" id="houseslate"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Lighthouse.tscn" id="lighthouse"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/CellarHatch.tscn" id="cellarhatch"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/FishingNet.tscn" id="fishingnet"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Barrel.tscn" id="barrel"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Stall.tscn" id="stall"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Crate.tscn" id="crate"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Sack.tscn" id="sack"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Coral.tscn" id="coral"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Lamp.tscn" id="lamp"]
+[ext_resource type="Script" path="res://scripts/world/FlagBarrier.gd" id="flagbarrier"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Barricade.tscn" id="barricade"]
+[ext_resource type="PackedScene" path="res://scenes/world/Inspectable.tscn" id="inspectable"]
+[ext_resource type="Script" path="res://scripts/world/MapExit.gd" id="mapexit"]
+[ext_resource type="PackedScene" path="res://scenes/world/NPC.tscn" id="npc"]
+[ext_resource type="PackedScene" path="res://scenes/world/DialogueActor.tscn" id="dialogueactor"]
+[ext_resource type="Script" path="res://scripts/world/RecruitableNPC.gd" id="recruitablenpc"]
+[ext_resource type="Script" path="res://scripts/world/DialogueFacing.gd" id="dialoguefacing"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Campfire.tscn" id="campfire"]
+[ext_resource type="Script" path="res://scripts/world/FlagVisibility.gd" id="flagvisibility"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/LighthouseGlow.tscn" id="lighthouseglow"]
+
+[sub_resource type="BoxShape3D" id="FloorShape"]
+size = Vector3(160, 1, 120)
+
+[sub_resource type="BoxMesh" id="Land_Land1"]
+material = ExtResource("mat_sand")
+size = Vector3(27.0, 1.2, 59.0)
+
+[sub_resource type="BoxMesh" id="Land_Land2"]
+material = ExtResource("mat_sand")
+size = Vector3(27.0, 1.2, 31.0)
+
+[sub_resource type="BoxMesh" id="Land_Land3"]
+material = ExtResource("mat_sand")
+size = Vector3(27.0, 1.2, 28.0)
+
+[sub_resource type="BoxMesh" id="Land_Land4"]
+material = ExtResource("mat_sand")
+size = Vector3(66.0, 1.2, 59.0)
+
+[sub_resource type="BoxMesh" id="Land_Land5"]
+material = ExtResource("mat_sand")
+size = Vector3(27.0, 1.2, 59.0)
+
+[sub_resource type="BoxMesh" id="Land_Land6"]
+material = ExtResource("mat_sand")
+size = Vector3(27.0, 1.2, 31.0)
+
+[sub_resource type="BoxMesh" id="Land_Land7"]
+material = ExtResource("mat_sand")
+size = Vector3(27.0, 1.2, 28.0)
+
+[sub_resource type="PlaneMesh" id="Patch_MainStreet"]
+material = ExtResource("mat_patch_cobble")
+size = Vector2(63, 3.4)
+
+[sub_resource type="PlaneMesh" id="Patch_NorthStreet"]
+material = ExtResource("mat_patch_cobble")
+size = Vector2(54, 2.4)
+
+[sub_resource type="PlaneMesh" id="Patch_SouthStreet"]
+material = ExtResource("mat_patch_cobble")
+size = Vector2(54, 2.4)
+
+[sub_resource type="PlaneMesh" id="Patch_Connector1"]
+material = ExtResource("mat_patch_cobble")
+size = Vector2(2.0, 18.200000000000003)
+
+[sub_resource type="PlaneMesh" id="Patch_Connector2"]
+material = ExtResource("mat_patch_cobble")
+size = Vector2(2.0, 18.200000000000003)
+
+[sub_resource type="PlaneMesh" id="Patch_Connector3"]
+material = ExtResource("mat_patch_cobble")
+size = Vector2(2.0, 18.200000000000003)
+
+[sub_resource type="PlaneMesh" id="Water_Harbor"]
+material = ExtResource("mat_water")
+size = Vector2(66, 59.0)
+
+[sub_resource type="PlaneMesh" id="Patch_Quay"]
+material = ExtResource("mat_planks")
+size = Vector2(58, 1.6)
+
+[sub_resource type="PlaneMesh" id="Patch_Pier"]
+material = ExtResource("mat_planks")
+size = Vector2(2.2, 2.0)
+
+[sub_resource type="BoxShape3D" id="HarborWall"]
+size = Vector3(66, 3, 8)
+
+[sub_resource type="BoxShape3D" id="PierRail0"]
+size = Vector3(0.3, 3, 1.4)
+
+[sub_resource type="BoxShape3D" id="PierRail1"]
+size = Vector3(0.3, 3, 1.4)
+
+[sub_resource type="BoxShape3D" id="WestFogShape"]
+size = Vector3(0.8, 3, 4)
+
+[sub_resource type="BoxShape3D" id="WestExitShape"]
+size = Vector3(1, 2, 4)
+
+[sub_resource type="BoxShape3D" id="ExitShape"]
+size = Vector3(1, 2, 4)
+
+[sub_resource type="StandardMaterial3D" id="PotIron"]
+albedo_color = Color(0.2, 0.2, 0.23, 1)
+roughness = 0.5
+
+[sub_resource type="CylinderMesh" id="KitchenPotMesh"]
+material = SubResource("PotIron")
+top_radius = 0.62
+bottom_radius = 0.42
+height = 0.62
+radial_segments = 16
+
+[sub_resource type="StandardMaterial3D" id="PotSoup"]
+albedo_color = Color(0.86, 0.56, 0.24, 1)
+roughness = 0.9
+
+[sub_resource type="CylinderMesh" id="KitchenSoupMesh"]
+material = SubResource("PotSoup")
+top_radius = 0.55
+bottom_radius = 0.55
+height = 0.04
+radial_segments = 16
+
+[sub_resource type="BoxMesh" id="PotLeg1Mesh"]
+material = SubResource("PotIron")
+size = Vector3(0.08, 1.0, 0.08)
+
+[sub_resource type="BoxMesh" id="PotLeg2Mesh"]
+material = SubResource("PotIron")
+size = Vector3(0.08, 1.0, 0.08)
+
+[node name="Palmreach" instance=ExtResource("fieldbase")]
+map_id = "southern_palmreach"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+script = ExtResource("hd2dworldenvironment")
+background_color = Color(0.6, 0.82, 0.92, 1)
+ambient_color = Color(0.74, 0.8, 0.88, 1)
+ambient_energy = 0.46
+fog_color = Color(0.72, 0.88, 0.94, 1)
+fog_density = 0.005
+glow_intensity = 0.6
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.6428, 0.5693, -0.5126, 0, 0.6691, 0.7431, 0.766, -0.4777, 0.4301, 0, 12, 0)
+light_color = Color(1, 0.94, 0.8, 1)
+light_energy = 1.45
+shadow_enabled = true
+shadow_blur = 1.5
+directional_shadow_mode = 2
+directional_shadow_max_distance = 60.0
+
+[node name="Ground" type="StaticBody3D" parent="."]
+
+[node name="Props" type="Node3D" parent="."]
+
+[node name="Actors" type="Node3D" parent="."]
+
+[node name="Story" type="Node3D" parent="."]
+
+[node name="Walls" type="StaticBody3D" parent="."]
+
+[node name="Boundary" type="Node3D" parent="."]
+
+[node name="Player" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 25.400, 0.000, 2.600)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, -0.500, 4.000)
+shape = SubResource("FloorShape")
+
+[node name="Land1" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -47.500, -0.600, -11.500)
+mesh = SubResource("Land_Land1")
+
+[node name="Land2" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -47.500, -0.600, 33.500)
+mesh = SubResource("Land_Land2")
+
+[node name="Land3" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -47.500, -0.600, 63.000)
+mesh = SubResource("Land_Land3")
+
+[node name="Land4" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -1.000, -0.600, -11.500)
+mesh = SubResource("Land_Land4")
+
+[node name="Land5" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 45.500, -0.600, -11.500)
+mesh = SubResource("Land_Land5")
+
+[node name="Land6" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 45.500, -0.600, 33.500)
+mesh = SubResource("Land_Land6")
+
+[node name="Land7" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 45.500, -0.600, 63.000)
+mesh = SubResource("Land_Land7")
+
+[node name="MainStreet" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -0.500, 0.010, 2.600)
+cast_shadow = 0
+mesh = SubResource("Patch_MainStreet")
+instance_shader_parameters/half_size = Vector2(31.5, 1.7)
+
+[node name="NorthStreet" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -2.000, 0.014, -5.400)
+cast_shadow = 0
+mesh = SubResource("Patch_NorthStreet")
+instance_shader_parameters/half_size = Vector2(27.0, 1.2)
+
+[node name="SouthStreet" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -2.000, 0.014, 12.800)
+cast_shadow = 0
+mesh = SubResource("Patch_SouthStreet")
+instance_shader_parameters/half_size = Vector2(27.0, 1.2)
+
+[node name="Connector1" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -24.500, 0.018, 3.700)
+cast_shadow = 0
+mesh = SubResource("Patch_Connector1")
+instance_shader_parameters/half_size = Vector2(1.0, 9.100000000000001)
+
+[node name="Connector2" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -3.000, 0.018, 3.700)
+cast_shadow = 0
+mesh = SubResource("Patch_Connector2")
+instance_shader_parameters/half_size = Vector2(1.0, 9.100000000000001)
+
+[node name="Connector3" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 19.000, 0.018, 3.700)
+cast_shadow = 0
+mesh = SubResource("Patch_Connector3")
+instance_shader_parameters/half_size = Vector2(1.0, 9.100000000000001)
+
+[node name="Harbor" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -1.000, -0.428, 47.500)
+cast_shadow = 0
+mesh = SubResource("Water_Harbor")
+instance_shader_parameters/half_size = Vector2(33.0, 29.5)
+instance_shader_parameters/shore_sides = Vector4(1, 0, 0, 0)
+
+[node name="Quay" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -1.000, 0.020, 16.600)
+cast_shadow = 0
+mesh = SubResource("Patch_Quay")
+instance_shader_parameters/half_size = Vector2(29.0, 0.8)
+
+[node name="Pier" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -4.000, 0.022, 17.600)
+cast_shadow = 0
+mesh = SubResource("Patch_Pier")
+instance_shader_parameters/half_size = Vector2(1.1, 1.0)
+
+[node name="HarborWater" type="CollisionShape3D" parent="Walls"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -1.000, 1.500, 22.600)
+shape = SubResource("HarborWall")
+
+[node name="Boat1" parent="Props" instance=ExtResource("rowboat")]
+transform = Transform3D(0.0872, 0, 0.9962, 0, 1.0000, 0, -0.9962, 0, 0.0872, -12.000, -0.300, 19.200)
+
+[node name="Boat2" parent="Props" instance=ExtResource("rowboat")]
+transform = Transform3D(-0.0872, 0, 0.9962, 0, 1.0000, 0, -0.9962, 0, -0.0872, 6.000, -0.300, 19.400)
+
+[node name="Boat3" parent="Props" instance=ExtResource("rowboat")]
+transform = Transform3D(0.1736, 0, 0.9848, 0, 1.0000, 0, -0.9848, 0, 0.1736, 16.000, -0.300, 19.000)
+
+[node name="WestSouth" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(-30.0, 17.6, -30.0, 4.6)
+piece = ExtResource("fence")
+piece_length = 2.0
+trees = Array[PackedScene]([ExtResource("palm")])
+tree_rows = 2
+tree_distance = 2.4
+tree_spacing = 2.6
+
+[node name="WestNorth" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(-30.0, 0.6000000000000001, -30.0, -13.5)
+piece = ExtResource("fence")
+piece_length = 2.0
+trees = Array[PackedScene]([ExtResource("palm")])
+tree_rows = 2
+tree_distance = 2.4
+tree_spacing = 2.6
+
+[node name="North" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(-30.0, -13.5, 28.0, -13.5)
+piece = ExtResource("fence")
+piece_length = 2.0
+trees = Array[PackedScene]([ExtResource("palm")])
+tree_rows = 2
+tree_distance = 2.4
+tree_spacing = 2.6
+
+[node name="EastNorth" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(28.0, -13.5, 28.0, 0.6000000000000001)
+piece = ExtResource("fence")
+piece_length = 2.0
+trees = Array[PackedScene]([ExtResource("palm")])
+tree_rows = 2
+tree_distance = 2.4
+tree_spacing = 2.6
+
+[node name="EastSouth" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(28.0, 4.6, 28.0, 17.6)
+piece = ExtResource("fence")
+piece_length = 2.0
+trees = Array[PackedScene]([ExtResource("palm")])
+tree_rows = 2
+tree_distance = 2.4
+tree_spacing = 2.6
+
+[node name="QuayEast" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(28.0, 17.6, -2.6, 17.6)
+piece = ExtResource("fence")
+piece_length = 2.0
+tree_rows = 0
+
+[node name="QuayWest" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(-5.4, 17.6, -30.0, 17.6)
+piece = ExtResource("fence")
+piece_length = 2.0
+tree_rows = 0
+
+[node name="PierRail1" type="CollisionShape3D" parent="Walls"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -5.250, 1.500, 18.000)
+shape = SubResource("PierRail0")
+
+[node name="PierRail2" type="CollisionShape3D" parent="Walls"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -2.750, 1.500, 18.000)
+shape = SubResource("PierRail1")
+
+[node name="Tavern0" parent="Props" instance=ExtResource("tavern")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -22.000, 0.000, -9.000)
+
+[node name="DoorInn" parent="Story" instance=ExtResource("doorportal3d")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -22.000, 0.000, -7.120)
+target_scene_path = "res://scenes/world/chapter5/interiors/PalmreachInn.tscn"
+
+[node name="ShopItem1" parent="Props" instance=ExtResource("shopitem")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -13.000, 0.000, -9.000)
+
+[node name="DoorItemShop" parent="Story" instance=ExtResource("doorportal3d")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -13.600, 0.000, -7.630)
+target_scene_path = "res://scenes/world/chapter5/interiors/PalmreachItemShop.tscn"
+
+[node name="ShopArmor2" parent="Props" instance=ExtResource("shoparmor")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -4.000, 0.000, -9.000)
+
+[node name="DoorArmorShop" parent="Story" instance=ExtResource("doorportal3d")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -4.600, 0.000, -7.630)
+target_scene_path = "res://scenes/world/chapter5/interiors/PalmreachArmorShop.tscn"
+
+[node name="ShopRune4" parent="Props" instance=ExtResource("shoprune")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 14.000, 0.000, -9.000)
+
+[node name="DoorRuneShop" parent="Story" instance=ExtResource("doorportal3d")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 13.400, 0.000, -7.630)
+target_scene_path = "res://scenes/world/chapter5/interiors/PalmreachRuneShop.tscn"
+
+[node name="Landmark" parent="Props" instance=ExtResource("villagehall")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 5.000, 0.000, -9.000)
+
+[node name="Home1" parent="Props" instance=ExtResource("house")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -19.000, 0.000, 9.400)
+
+[node name="DoorSailmakerHome" parent="Story" instance=ExtResource("doorportal3d")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -19.800, 0.000, 11.020)
+target_scene_path = "res://scenes/world/chapter5/interiors/PalmreachSailmakerHome.tscn"
+
+[node name="Home2" parent="Props" instance=ExtResource("houseslate")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -11.000, 0.000, 9.400)
+
+[node name="DoorDiverHome" parent="Story" instance=ExtResource("doorportal3d")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -11.800, 0.000, 11.020)
+target_scene_path = "res://scenes/world/chapter5/interiors/PalmreachDiverHome.tscn"
+
+[node name="Home3" parent="Props" instance=ExtResource("house")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 5.000, 0.000, 9.400)
+
+[node name="DoorSpicerHome" parent="Story" instance=ExtResource("doorportal3d")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 4.200, 0.000, 11.020)
+target_scene_path = "res://scenes/world/chapter5/interiors/PalmreachSpicerHome.tscn"
+
+[node name="Home4" parent="Props" instance=ExtResource("houseslate")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 12.500, 0.000, 9.400)
+
+[node name="DoorFisherwifeHome" parent="Story" instance=ExtResource("doorportal3d")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 11.700, 0.000, 11.020)
+target_scene_path = "res://scenes/world/chapter5/interiors/PalmreachFisherwifeHome.tscn"
+
+[node name="Home5" parent="Props" instance=ExtResource("house")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 24.000, 0.000, 9.400)
+
+[node name="DoorShipwrightHome" parent="Story" instance=ExtResource("doorportal3d")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 23.200, 0.000, 11.020)
+target_scene_path = "res://scenes/world/chapter5/interiors/PalmreachShipwrightHome.tscn"
+
+[node name="Decor1" parent="Props" instance=ExtResource("lighthouse")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 23.000, 0.000, -9.200)
+
+[node name="Decor2" parent="Props" instance=ExtResource("cellarhatch")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.300, 0.000, 9.600)
+
+[node name="Decor3" parent="Props" instance=ExtResource("palm")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -28.200, 0.000, 10.600)
+
+[node name="Decor4" parent="Props" instance=ExtResource("palm")]
+transform = Transform3D(0.4750, 0, 0.8227, 0, 0.9500, 0, -0.8227, 0, 0.4750, -27.600, 0.000, -6.600)
+
+[node name="Decor5" parent="Props" instance=ExtResource("palm")]
+transform = Transform3D(-0.5000, 0, 0.8660, 0, 1.0000, 0, -0.8660, 0, -0.5000, 9.400, 0.000, -7.400)
+
+[node name="Decor6" parent="Props" instance=ExtResource("palm")]
+transform = Transform3D(-0.9867, 0, -0.3591, 0, 1.0500, 0, 0.3591, 0, -0.9867, 26.400, 0.000, -1.600)
+
+[node name="Decor7" parent="Props" instance=ExtResource("palm")]
+transform = Transform3D(0.6894, 0, 0.5785, 0, 0.9000, 0, -0.5785, 0, 0.6894, 8.800, 0.000, 5.600)
+
+[node name="Decor8" parent="Props" instance=ExtResource("palm")]
+transform = Transform3D(-0.8927, 0, 0.3249, 0, 0.9500, 0, -0.3249, 0, -0.8927, -15.600, 0.000, 5.400)
+
+[node name="Decor9" parent="Props" instance=ExtResource("palm")]
+transform = Transform3D(-0.3078, 0, -0.8457, 0, 0.9000, 0, 0.8457, 0, -0.3078, 17.600, 0.000, 8.600)
+
+[node name="Decor10" parent="Props" instance=ExtResource("fishingnet")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 9.600, 0.000, 16.200)
+
+[node name="Decor11" parent="Props" instance=ExtResource("barrel")]
+transform = Transform3D(0.9000, 0, 0.0000, 0, 0.9000, 0, -0.0000, 0, 0.9000, 7.800, 0.000, 16.300)
+
+[node name="Decor12" parent="Props" instance=ExtResource("stall")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 14.600, 0.000, -1.200)
+
+[node name="Decor13" parent="Props" instance=ExtResource("stall")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -10.600, 0.000, -1.200)
+
+[node name="Decor14" parent="Props" instance=ExtResource("crate")]
+transform = Transform3D(0.9848, 0, 0.1736, 0, 1.0000, 0, -0.1736, 0, 0.9848, -1.600, 0.000, 16.300)
+
+[node name="Decor15" parent="Props" instance=ExtResource("sack")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -0.600, 0.000, 16.300)
+
+[node name="Decor16" parent="Props" instance=ExtResource("crate")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -22.600, 0.000, 16.200)
+
+[node name="Decor17" parent="Props" instance=ExtResource("barrel")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -17.600, 0.000, 16.300)
+
+[node name="Decor18" parent="Props" instance=ExtResource("stall")]
+transform = Transform3D(0.9000, 0, 0.0000, 0, 0.9000, 0, -0.0000, 0, 0.9000, 26.600, 0.000, 5.000)
+
+[node name="Decor19" parent="Props" instance=ExtResource("crate")]
+transform = Transform3D(0.9397, 0, 0.3420, 0, 1.0000, 0, -0.3420, 0, 0.9397, 13.000, 0.000, 16.200)
+
+[node name="Decor20" parent="Props" instance=ExtResource("coral")]
+transform = Transform3D(0.9526, 0, 0.5500, 0, 1.1000, 0, -0.5500, 0, 0.9526, -28.600, 0.000, 14.800)
+
+[node name="Decor21" parent="Props" instance=ExtResource("coral")]
+transform = Transform3D(0.1563, 0, 0.8863, 0, 0.9000, 0, -0.8863, 0, 0.1563, 26.800, 0.000, 15.800)
+
+[node name="Decor22" parent="Props" instance=ExtResource("rowboat")]
+transform = Transform3D(0.0000, 0, 1.0000, 0, 1.0000, 0, -1.0000, 0, 0.0000, 18.000, 0.000, 19.200)
+
+[node name="StreetLamp1" parent="Props" instance=ExtResource("lamp")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -16.000, 0.000, 0.400)
+
+[node name="StreetLamp2" parent="Props" instance=ExtResource("lamp")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.600, 0.000, 0.400)
+
+[node name="StreetLamp3" parent="Props" instance=ExtResource("lamp")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 16.000, 0.000, 0.400)
+
+[node name="WestFog" type="StaticBody3D" parent="Story"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -29.400, 0.000, 2.600)
+script = ExtResource("flagbarrier")
+blocked_by_flag = "ch5_s7_06_done"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/WestFog"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.500, 0.000)
+shape = SubResource("WestFogShape")
+
+[node name="Bar1" parent="Story/WestFog" instance=ExtResource("barricade")]
+transform = Transform3D(0.0000, 0, 1.0000, 0, 1.0000, 0, -1.0000, 0, 0.0000, 0.000, 0.000, -1.000)
+
+[node name="Bar2" parent="Story/WestFog" instance=ExtResource("barricade")]
+transform = Transform3D(0.0000, 0, 1.0000, 0, 1.0000, 0, -1.0000, 0, 0.0000, 0.000, 0.000, 1.000)
+
+[node name="WestFogInspect" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -28.400, 0.000, 2.600)
+dialogue_id = "inspect_ch5_palm_reef_barred"
+blocked_by_flag = "ch5_s7_06_done"
+
+[node name="WestExit" type="Area3D" parent="Story"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -31.000, 0.000, 2.600)
+collision_layer = 0
+monitorable = false
+script = ExtResource("mapexit")
+target_scene_path = "res://scenes/world/chapter5/PalmreachReef.tscn"
+spawn_id = "from_east"
+required_flag = "ch5_s7_06_done"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/WestExit"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.000, 0.000)
+shape = SubResource("WestExitShape")
+
+[node name="WorldExit" type="Area3D" parent="Story"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 29.600, 0.000, 2.600)
+collision_layer = 0
+monitorable = false
+script = ExtResource("mapexit")
+target_scene_path = "res://scenes/world/chapter5/SouthernMap.tscn"
+spawn_id = "southern_palmreach"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/WorldExit"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.000, 0.000)
+shape = SubResource("ExitShape")
+
+[node name="Ferry" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -4.000, 0.000, 18.000)
+dialogue_id = "field_ch5_palmreach_ferry"
+
+[node name="DockGuard" parent="Actors" instance=ExtResource("npc")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 17.200, 0.000, 15.200)
+npc_id = "npc_ch5_palm_marine"
+required_flag = "ch5_s7_02_started"
+blocked_by_flag = "ch5_s7_dock_won"
+dialogue_ids = Array[String](["ch5_s7_02b_dock_guard"])
+facing = 4
+
+[node name="DockGuard2" parent="Actors" instance=ExtResource("npc")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 19.000, 0.000, 15.400)
+npc_id = "npc_ch5_palm_marine"
+required_flag = "ch5_s7_02_started"
+blocked_by_flag = "ch5_s7_dock_won"
+dialogue_ids = Array[String](["ch5_s7_02b_dock_guard"])
+facing = 4
+
+[node name="Gull" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 18.600, 0.000, 15.800)
+dialogue_id = "inspect_ch5_palm_gull"
+required_flag = "ch5_s7_02_done"
+
+[node name="RafeRuns" parent="Actors" instance=ExtResource("dialogueactor")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 18.800, 0.000, 14.600)
+npc_id = "char_ch5_rafe"
+dialogue_id = "ch5_s7_02c_blind_gull"
+enter_node_id = "start"
+enter_offset = Vector3(6.0, 0.0, -1.8)
+exit_offset = Vector3(6.0, 0.0, -1.8)
+leaves_after_dialogue = false
+brake_distance = 0.6
+move_speed = 4.5
+facing = 2
+
+[node name="LucanRuns" parent="Actors" instance=ExtResource("dialogueactor")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 13.800, 0.000, 14.200)
+npc_id = "npc_ch5_palm_lucan"
+dialogue_id = "ch5_s7_02c_blind_gull"
+enter_node_id = "lucan"
+enter_offset = Vector3(-7.0, 0.0, -0.8)
+exit_offset = Vector3(-7.0, 0.0, -0.8)
+leaves_after_dialogue = true
+brake_distance = 0.6
+move_speed = 4.5
+facing = 6
+
+[node name="RafeWaits" parent="Actors" instance=ExtResource("npc")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 15.600, 0.000, 14.800)
+npc_id = "char_ch5_rafe"
+required_flag = "ch5_s7_02_done"
+blocked_by_flag = "ch5_s7_06_done"
+dialogue_ids = Array[String](["field_ch5_rafe_dock"])
+facing = 0
+
+[node name="RafeCrew" parent="Actors" instance=ExtResource("npc")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 15.600, 0.000, 14.800)
+npc_id = "char_ch5_rafe"
+required_flag = "ch5_s7_07_done"
+blocked_by_flag = "ch5_s7_09_done"
+dialogue_ids = Array[String](["ch5_s7_08b_four_again", "ch5_s7_08_rafe_crew", "field_ch5_rafe_dock_late"])
+facing = 0
+
+[node name="LighthouseDark" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 23.800, 0.000, -5.400)
+dialogue_id = "inspect_ch5_palm_lighthouse_dark"
+blocked_by_flag = "ch5_s7_03_done"
+
+[node name="Oil1" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 9.600, 0.000, 15.000)
+dialogue_id = "ch5_s7_03_oil_1"
+required_flag = "ch5_s7_03_started"
+blocked_by_flag = "ch5_s7_03_oil_1"
+
+[node name="Prop" parent="Story/Oil1" instance=ExtResource("barrel")]
+transform = Transform3D(0.4763, 0, 0.2750, 0, 0.5500, 0, -0.2750, 0, 0.4763, 0.500, 0.000, -0.500)
+
+[node name="Oil2" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 16.800, 0.000, -1.000)
+dialogue_id = "ch5_s7_03_oil_2"
+required_flag = "ch5_s7_03_started"
+blocked_by_flag = "ch5_s7_03_oil_2"
+
+[node name="Prop" parent="Story/Oil2" instance=ExtResource("barrel")]
+transform = Transform3D(0.2750, 0, 0.4763, 0, 0.5500, 0, -0.4763, 0, 0.2750, 0.500, 0.000, -0.500)
+
+[node name="Oil3" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 21.000, 0.000, 11.200)
+dialogue_id = "ch5_s7_03_oil_3"
+required_flag = "ch5_s7_03_started"
+blocked_by_flag = "ch5_s7_03_oil_3"
+
+[node name="Prop" parent="Story/Oil3" instance=ExtResource("barrel")]
+transform = Transform3D(0.0000, 0, 0.5500, 0, 0.5500, 0, -0.5500, 0, 0.0000, 0.500, 0.000, -0.500)
+
+[node name="DoorHall" parent="Story" instance=ExtResource("doorportal3d")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 5.000, 0.000, -6.900)
+target_scene_path = "res://scenes/world/chapter5/interiors/PalmreachHall.tscn"
+spawn_id = ""
+required_flag = "ch5_s7_02_done"
+
+[node name="HallLocked" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 5.000, 0.000, -6.900)
+dialogue_id = "inspect_ch5_palm_hall_locked"
+blocked_by_flag = "ch5_s7_02_done"
+
+[node name="Jossa" parent="Actors" instance=ExtResource("npc")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -4.900, 0.000, 5.500)
+npc_id = "char_ch5_jossa"
+required_flag = "ch5_sub_jossa_open"
+script = ExtResource("recruitablenpc")
+dialogue_ids = Array[String](["ch5_s7_05b_last_ladle", "ch5_s7_05_jossa_pot"])
+
+[node name="PotCold" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -6.000, 0.000, 6.200)
+dialogue_id = "inspect_ch5_palm_pot_cold"
+required_flag = "ch5_sub_jossa_locked"
+
+[node name="PotWarm" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -6.000, 0.000, 6.200)
+dialogue_id = "inspect_ch5_palm_pot"
+required_flag = "ch5_sub_jossa_done"
+
+[node name="Food1" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -0.800, 0.000, 15.000)
+dialogue_id = "ch5_s7_05_food_1"
+required_flag = "ch5_s7_05_started"
+blocked_by_flag = "ch5_s7_05_food_1"
+
+[node name="Food2" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -27.200, 0.000, 11.600)
+dialogue_id = "ch5_s7_05_food_2"
+required_flag = "ch5_s7_05_started"
+blocked_by_flag = "ch5_s7_05_food_2"
+
+[node name="Food3" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 26.400, 0.000, 6.200)
+dialogue_id = "ch5_s7_05_food_3"
+required_flag = "ch5_s7_05_started"
+blocked_by_flag = "ch5_s7_05_food_3"
+
+[node name="MaelisPier" parent="Actors" instance=ExtResource("npc")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -7.600, 0.000, 15.200)
+npc_id = "npc_ch5_willow_maelis"
+required_flag = "ch5_s7_04_done"
+blocked_by_flag = "ch5_s7_06_done"
+dialogue_ids = Array[String](["ch5_s7_06_princess_name"])
+facing = 0
+
+[node name="DoorBranch" parent="Story" instance=ExtResource("doorportal3d")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.300, 0.000, 11.000)
+target_scene_path = "res://scenes/world/chapter5/CoralShipyardB3.tscn"
+spawn_id = "from_town"
+required_flag = "ch5_shipyard_exit_open"
+
+[node name="DoorBranchLocked" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.300, 0.000, 11.000)
+dialogue_id = "inspect_ch5_palm_hatch_locked"
+blocked_by_flag = "ch5_shipyard_exit_open"
+
+[node name="DialogueFacing" type="Node" parent="Story" node_paths=PackedStringArray("player")]
+script = ExtResource("dialoguefacing")
+player = NodePath("../../Player")
+
+[node name="KitchenFire" parent="Props" instance=ExtResource("campfire")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -6.000, 0.000, 5.000)
+
+[node name="KitchenPot" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -6.000, 0.780, 5.000)
+mesh = SubResource("KitchenPotMesh")
+
+[node name="KitchenSoup" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -6.000, 1.080, 5.000)
+mesh = SubResource("KitchenSoupMesh")
+
+[node name="PotLeg1" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -6.720, 0.500, 5.000)
+mesh = SubResource("PotLeg1Mesh")
+
+[node name="PotLeg2" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -5.280, 0.500, 5.000)
+mesh = SubResource("PotLeg2Mesh")
+
+[node name="LighthouseLamp" type="Node3D" parent="Story"]
+script = ExtResource("flagvisibility")
+required_flag = "ch5_s7_03_done"
+
+[node name="Beam" parent="Story/LighthouseLamp" instance=ExtResource("lighthouseglow")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 23.000, 0.000, -9.200)

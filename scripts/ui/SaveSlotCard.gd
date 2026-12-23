@@ -59,6 +59,9 @@ static func _describe_progress(summary: GameState.SaveSummary) -> String:
 			"hours": floori(float(minutes) / MINUTES_PER_HOUR),
 			"minutes": "%02d" % (minutes % MINUTES_PER_HOUR)}))
 	parts.append(read_text("echoes").format({"count": summary.echo_count}))
+	if not summary.route.is_empty():
+		parts.append(DataManager.read_string(DataManager.read_dict(
+			DataManager.get_entry("menu_text", "save_slots"), "routes"), summary.route, ""))
 	return read_text("separator").join(parts)
 
 
