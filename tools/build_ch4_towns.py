@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from build_ch4_scenes import Scene, xf, prop, patch, land, water, P  # noqa: E402
+from build_ch4_scenes import Scene, lower_counter, xf, prop, patch, land, water, P  # noqa: E402
 
 ROOT = Path(".")
 OUT = ROOT / "scenes/world/chapter4"
@@ -251,20 +251,30 @@ TOWNS = {
         "background": "Color(0.92, 0.78, 0.62, 1)", "fog": "Color(0.96, 0.84, 0.7, 1)",
         "harbor": True,
         "ponds": [(-16.0, 18.6, 9.0, 2.6), (3.0, 18.6, 9.0, 2.6)],
-        "decor": [("Windmill", 24.0, -9.0, 0, 0.8), ("Furnace", -27.5, 16.5, 0, 1.0), ("Crystal", -9.0, 5.8, 0, 0.8),
+        "decor": [("Windmill", 24.0, -9.0, 0, 0.8), ("Furnace", -27.2, 10.4, 0, 1.0), ("Crystal", -9.0, 5.8, 0, 0.8),
                   ("Crystal", 9.0, 5.8, 30, 0.8), ("Sack", 16.0, 16.2, 0, 1.0), ("Sack", 16.8, 16.4, 30, 1.0),
                   ("Crate", 19.5, 16.3, 0, 1.0), ("Crate", 21.0, 16.3, 15, 1.0), ("Crate", 22.5, 16.3, 0, 1.0)],
         # Tahap 5: Amara direkrut di adegan kedatangan (cadangannya di depan kuil, `VillageHall`); sub-story Aurel
         # (missable, terkunci saat `ch4_dawnspire_march`): Aurel di tungku kaca barat, tiga peti matahari di
-        # gudang garam timur, yang asli di tengah.
+        # gudang garam timur, yang asli di tengah. Tungkunya di ujung barat jalan selatan, bukan di dermaga: di sana
+        # ia dan Aurel tertutup pagar dermaga.
+        "npcs_face_party": True,
         "story": [
+            # Pemeran 4.5.1 sudah berdiri sejak peta dimuat. Dialognya mulai di pintu mana pun pemain tiba, jadi ada
+            # satu susunan di gerbang timur (`from_world`) dan satu di dermaga (`from_harbor`); yang jauh dibuang.
+            *[{"kind": "actor", "name": name + suffix, "npc_id": npc_id, "dialogue_id": "ch4_s5_01_salt_terraces",
+               "position": (x + dx, z + dz), "on_stage": True, "facing": "right", "entrance_radius": 9.0,
+               "exit_offset": (-9.5, 0.0, 0.0) if leaves else (0.0, 0.0, 0.0), "leaves": leaves}
+              for suffix, x, z in (("Gate", 25.4, 2.6), ("Harbor", -4.0, 14.6))
+              for name, npc_id, dx, dz, leaves in (("Lensgrinder", "npc_ch4_sunscar_lensgrinder", -3.5, -1.0, True),
+                                                   ("Amara", "char_ch4_amara", -2.6, 0.2, False))],
             {"kind": "trigger", "name": "SunTrigger", "dialogue_id": "ch4_s5_01_salt_terraces", "position": (0.0, -20.0)},
             {"kind": "recruit", "name": "Amara", "npc_id": "char_ch4_amara", "position": (-4.0, -5.6),
              "dialogue_ids": ["ch4_join_amara"], "required_flag": "ch4_sunscar_arrived"},
-            {"kind": "recruit", "name": "Aurel", "npc_id": "char_ch4_aurel", "position": (-25.4, 15.0),
+            {"kind": "recruit", "name": "Aurel", "npc_id": "char_ch4_aurel", "position": (-25.6, 12.4),
              "dialogue_ids": ["ch4_sub_aurel_done", "ch4_sub_aurel_01_furnace"], "required_flag": "ch4_sub_aurel_open"},
             {"kind": "inspect", "name": "FurnaceCold", "dialogue_id": "inspect_ch4_aurel_furnace_cold",
-             "position": (-25.4, 15.0), "required_flag": "ch4_sub_aurel_locked"},
+             "position": (-27.2, 12.2), "required_flag": "ch4_sub_aurel_locked"},
             {"kind": "inspect", "name": "SunCrate1", "dialogue_id": "inspect_ch4_aurel_crate_warm", "position": (19.5, 15.1),
              "required_flag": "ch4_sub_aurel_open", "blocked_by_flag": "ch4_sub_aurel_active"},
             {"kind": "inspect", "name": "SunCrate2", "dialogue_id": "ch4_sub_aurel_02_crate", "position": (21.0, 15.1),
@@ -292,12 +302,31 @@ TOWNS = {
                       "flag": "ch4_dawnspire_march", "inspect": "inspect_ch4_tower_gate_closed", "barricade": True},
         "extra_spawns": {"from_council": [5.0, 0, -5.9], "from_towers": [-27.4, 0, 2.6]},
         "extra_interiors": ["council"],
+        "npcs_face_party": True,
         "story": [
+            # 4.5.2 di gerbang timur: Penjaga Bastion (`npcs.json`) sudah berjaga, Aldric berjalan turun dari kota lalu
+            # kembali ke posnya. Jangan memasang NPC Aldric lain sebelum `ch4_regent_order_seen`, supaya tidak kembar.
+            {"kind": "actor", "name": "AldricGate", "npc_id": "char_ch4_aldric", "dialogue_id": "ch4_s5_02_bastion_gate",
+             "position": (22.6, 2.3), "enter_node_id": "l01", "enter_offset": (-7.0, 0.0, 0.0),
+             "exit_offset": (-9.5, 0.0, 0.0), "leaves": True, "facing": "right"},
+            # 4.5.3 di jalan sebelah timur benteng selatan; tepat di depan benteng, pemerannya tertutup temboknya
+            # dan bayangannya. Percival menyelinap dari sisi benteng.
+            {"kind": "actor", "name": "PercivalSneak", "npc_id": "char_ch4_percival", "dialogue_id": "ch4_s5_03_aldric_choice",
+             "position": (2.3, 14.6), "enter_node_id": "p01", "enter_offset": (-3.0, 0.0, 1.9), "facing": "up"},
             {"kind": "trigger", "name": "GateTrigger", "dialogue_id": "ch4_s5_02_bastion_gate", "position": (0.0, -20.0)},
             {"kind": "trigger", "name": "DawnTrigger", "dialogue_id": "ch4_s5_06_dawn_over_east", "position": (3.0, -20.0)},
-            {"kind": "npc", "name": "AldricGuard", "npc_id": "char_ch4_aldric", "position": (-6.0, 15.4),
-             "dialogue_ids": ["field_ch4_aldric_gate"], "blocked_by_flag": "ch4_regent_order_seen"},
-            {"kind": "recruit", "name": "Aldric", "npc_id": "char_ch4_aldric", "position": (-6.0, 15.4),
+            # Simpanan yang menamatkan epilog sebelum layar akhir Chapter 4 ada.
+            {"kind": "trigger", "name": "ChapterEndTrigger", "dialogue_id": "ch4_s5_06c_chapter_end", "position": (3.4, -20.0)},
+            # 4.5.6b di gerbang barat (`return_spawn_id` War Battle), sudah menunggu saat peta dimuat setelah menang.
+            # Yumi punya pemeran sendiri karena bisa sedang di cadangan atau bar; Cassian (Guest) dari PartyStage.
+            {"kind": "actor", "name": "MargravineDawn", "npc_id": "npc_ch4_margravine_isadora",
+             "dialogue_id": "ch4_s5_06b_epilogue", "position": (-25.1, 1.5), "on_stage": True,
+             "exit_offset": (8.0, 0.0, 0.0), "leaves": True, "move_speed": 2.5, "facing": "left"},
+            {"kind": "actor", "name": "RenDawn", "npc_id": "npc_ch3_ren", "dialogue_id": "ch4_s5_06b_epilogue",
+             "position": (-24.0, 2.8), "on_stage": True, "exit_offset": (8.0, 0.0, 0.0), "leaves": True, "facing": "left"},
+            {"kind": "actor", "name": "YumiDawn", "npc_id": "char_02", "dialogue_id": "ch4_s5_06b_epilogue",
+             "position": (-26.8, 1.4), "on_stage": True, "facing": "right"},
+            {"kind": "recruit", "name": "Aldric", "npc_id": "char_ch4_aldric", "position": (3.4, 14.0),
              "dialogue_ids": ["ch4_s5_03_aldric_choice"], "required_flag": "ch4_regent_order_seen"},
             {"kind": "door", "name": "DoorCouncil", "target": "res://scenes/world/chapter4/interiors/DawnspireBastionCouncil.tscn",
              "position": (5.0, -6.9)},
@@ -434,7 +463,8 @@ def story_nodes(s, entries, actors, story):
                    leaves_after_dialogue="true" if entry.get("leaves") else "false",
                    brake_distance=entry.get("brake_distance", 0.6), move_speed=entry.get("move_speed", 4.5),
                    facing=FACING[entry.get("facing", "down")],
-                   **({"starts_on_stage": "true"} if entry.get("on_stage") else {}))
+                   **({"starts_on_stage": "true"} if entry.get("on_stage") else {}),
+                   **({"entrance_radius": entry["entrance_radius"]} if entry.get("entrance_radius") else {}))
         elif kind == "prop":
             prop(s, entry["name"], P + entry["prop"] + ".tscn", x, z, entry.get("yaw", 0.0), entry.get("scale", 1.0),
                  parent=actors if actors != "Actors" else "Props")
@@ -644,6 +674,8 @@ def build_interior(town, kind, home=""):
            map_id=f'"{interior_map_id(town, kind, home)}"')
     for n, (furniture, x, z, yaw) in enumerate(INTERIOR_FURNITURE[kind if kind != "home" else "home"]):
         prop(s, f"Furniture{n + 1}", P + furniture + ".tscn", x, z, yaw)
+    if kind in ("inn", "item_shop", "armor_shop", "rune_shop"):
+        lower_counter(s, kind == "inn")
     if kind == "inn":
         s.node('[node name="Innkeeper" parent="."]', town_id=f'"{data["map_id"]}"')
         prop(s, "GuestTable", P + "TavernTable.tscn", *INN_TABLE)
@@ -706,6 +738,12 @@ def build_extra_interior(town, kind):
         entries = [
             {"kind": "npc", "name": "Regent", "npc_id": "boss_ch4_regent_thorne", "position": (0.0, -2.6),
              "blocked_by_flag": "ch4_dawnspire_march"},
+            # Saksi kota yang petarung bisa sedang di cadangan atau bar markas, jadi mereka punya pemeran sendiri;
+            # saksi lain (spesialis markas) dimunculkan PartyStage.
+            {"kind": "actor", "name": "FenrikWitness", "npc_id": "char_ch4_fenrik", "dialogue_id": "ch4_s5_04_six_cities",
+             "position": (3.2, 1.0), "on_stage": True, "facing": "up"},
+            {"kind": "actor", "name": "AmaraWitness", "npc_id": "char_ch4_amara", "dialogue_id": "ch4_s5_04_six_cities",
+             "position": (-3.2, 1.0), "on_stage": True, "facing": "up"},
             {"kind": "trigger", "name": "CouncilTrigger", "dialogue_id": "ch4_s5_04_six_cities", "position": (0.0, -20.0)},
         ]
     elif kind == "moot":

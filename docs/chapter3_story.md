@@ -327,7 +327,7 @@ Halamannya di depan gerbang kastil (`AethelCrownGate.tscn`). Penginapan dan toko
 | Toko Rune | Ovelle (`npc_ch3_hq_rune_seller`) | Petugas baru | `rune_shop` `aethel_crown` |
 | Toko Item | Pak Wessel (`npc_ch3_hq_item_seller`) | Petugas baru | `item_shop` `aethel_crown` |
 | Toko Equipment | Marta (`npc_ch3_hq_gear_seller`) | Petugas baru | `armor_shop` `aethel_crown` |
-| Penginapan dan bar | Penjaga Bar (`npc_hq_bartender`) | Petugas lama | Tidur gratis, simpan, ganti anggota party |
+| Penginapan dan bar | Penjaga Bar (`npc_hq_bartender`) | Petugas lama | Tidur gratis, simpan, ganti anggota party (sejak Marlow direkrut hanya ganti anggota party) |
 | Gedung pelatihan | - | - | Bramwell, Kael, Kaelen, Thalion |
 | Bengkel tempa | Stonehand | Spesialis markas | Tempa senjata, biaya Potch saja |
 

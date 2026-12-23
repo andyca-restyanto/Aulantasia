@@ -91,7 +91,7 @@ Sejak `ch4_mine_sealed`, Brineport dan Sunscar punya dermaga yang saling menyebe
 | 4.5.6 Fajar di Timur | Otomatis setelah turun ke halaman Bastion | Pilihan "Mulai sekarang" / "Siapkan dulu", War Battle Dawnspire, lalu epilog | `ch4_completed` |
 
 - **Teka-teki cermin:** urutannya tertulis di prasasti. Layar 2: fajar, siang, senja. Layar 4: fajar, siang, senja, malam. Memutar cermin di luar urutan mengembalikan semua cermin di ruangan itu; cermin terakhir membuka pintu cahaya.
-- **Penutup:** tidak ada layar akhir chapter. Setelah `ch4_completed` pemain tetap di Dawnspire dengan tujuan "Vane lari ke selatan. Sungai Selatan masih tertutup kayu hanyut." Chapter 5 belum dibuat.
+- **Penutup:** setelah epilog tampil layar "Chapter 4 Tamat". "Lanjut Menjelajah" mengembalikan pemain ke Dawnspire dengan tujuan "Vane lari ke selatan. Sungai Selatan masih tertutup kayu hanyut." Chapter 5 belum dibuat.
 
 ### Tokoh yang wajib ikut per fase
 

@@ -5188,6 +5188,45 @@
         }
       ]
     },
+    "hq_bar_keeper_party": {
+      "trigger_condition": {
+        "required_flag": "castle_hq_obtained"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "npc_hq_bartender",
+          "speaker_name": "Penjaga Bar",
+          "emotion": "neutral",
+          "portrait_side": "right",
+          "text": "Kamar sama catatan perjalanan sekarang urusan Marlow, di meja sebelah. Aku pegang gelas dan teman-temanmu. Mau ganti orang?",
+          "choices": [
+            {
+              "label": "Atur Anggota Party",
+              "next_node": null,
+              "actions": [
+                {
+                  "type": "open_party_bar"
+                }
+              ]
+            },
+            {
+              "label": "Nanti Saja",
+              "next_node": "later"
+            }
+          ]
+        },
+        {
+          "node_id": "later",
+          "speaker_id": "npc_hq_bartender",
+          "speaker_name": "Penjaga Bar",
+          "emotion": "happy",
+          "portrait_side": "right",
+          "text": "Ya sudah. Mereka aman kok di sini. Minumannya saja yang cepat habis.",
+          "next_node": null
+        }
+      ]
+    },
     "hq_firmament_tablet": {
       "trigger_condition": {
         "required_flag": "castle_hq_obtained",
@@ -29914,19 +29953,6 @@
         }
       ]
     },
-    "field_ch4_aldric_gate": {
-      "nodes": [
-        {
-          "node_id": "start",
-          "speaker_id": "char_ch4_aldric",
-          "speaker_name": "Aldric",
-          "emotion": "neutral",
-          "portrait_side": "right",
-          "text": "Gerbang dalam ditutup atas perintah Margravine. Orang asing tidak boleh lewat.",
-          "next_node": null
-        }
-      ]
-    },
     "ch4_s5_03_aldric_choice": {
       "trigger_condition": {
         "required_flag": "ch4_regent_order_seen",
@@ -30504,6 +30530,10 @@
       ]
     },
     "ch4_s5_06b_epilogue": {
+      "trigger_condition": {
+        "required_flag": "ch4_dawnspire_war_won",
+        "blocked_by_flag": "ch4_completed"
+      },
       "nodes": [
         {
           "node_id": "start",
@@ -30578,8 +30608,49 @@
               "type": "set_flag",
               "flag_name": "ch4_completed",
               "value": true
+            },
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_end_shown",
+              "value": true
+            },
+            {
+              "type": "trigger_chapter_end",
+              "chapter_number": 4,
+              "next_scene": "res://scenes/ui/ChapterTransition.tscn",
+              "fade_seconds": 2.0
             }
           ]
+        }
+      ]
+    },
+    "ch4_s5_06c_chapter_end": {
+      "trigger_condition": {
+        "required_flag": "ch4_completed",
+        "blocked_by_flag": "ch4_end_shown"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Lonceng Tujuh Menara berbunyi pelan. Timur sudah punya Dewannya lagi, dan jalan ke selatan masih menunggu.",
+          "actions": [
+            {
+              "type": "set_flag",
+              "flag_name": "ch4_end_shown",
+              "value": true
+            },
+            {
+              "type": "trigger_chapter_end",
+              "chapter_number": 4,
+              "next_scene": "res://scenes/ui/ChapterTransition.tscn",
+              "fade_seconds": 2.0
+            }
+          ],
+          "next_node": null
         }
       ]
     },

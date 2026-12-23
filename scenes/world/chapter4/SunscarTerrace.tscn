@@ -28,6 +28,7 @@
 [ext_resource type="PackedScene" path="res://scenes/world/props/Lamp.tscn" id="lamp"]
 [ext_resource type="Script" path="res://scripts/world/MapExit.gd" id="mapexit"]
 [ext_resource type="PackedScene" path="res://scenes/world/Inspectable.tscn" id="inspectable"]
+[ext_resource type="PackedScene" path="res://scenes/world/DialogueActor.tscn" id="dialogueactor"]
 [ext_resource type="Script" path="res://scripts/world/StoryTrigger.gd" id="storytrigger"]
 [ext_resource type="Script" path="res://scripts/world/RecruitableNPC.gd" id="recruitablenpc"]
 [ext_resource type="PackedScene" path="res://scenes/world/NPC.tscn" id="npc"]
@@ -507,7 +508,7 @@ target_scene_path = "res://scenes/world/chapter4/interiors/SunscarTerraceLensgri
 transform = Transform3D(0.8000, 0, 0.0000, 0, 0.8000, 0, -0.0000, 0, 0.8000, 24.000, 0.000, -9.000)
 
 [node name="Decor2" parent="Props" instance=ExtResource("furnace")]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -27.500, 0.000, 16.500)
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -27.200, 0.000, 10.400)
 
 [node name="Decor3" parent="Props" instance=ExtResource("crystal")]
 transform = Transform3D(0.8000, 0, 0.0000, 0, 0.8000, 0, -0.0000, 0, 0.8000, -9.000, 0.000, 5.800)
@@ -555,6 +556,62 @@ shape = SubResource("ExitShape")
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -4.000, 0.000, 18.000)
 dialogue_id = "field_ch4_sunscar_ferry"
 
+[node name="LensgrinderGate" parent="Actors" instance=ExtResource("dialogueactor")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 21.900, 0.000, 1.600)
+npc_id = "npc_ch4_sunscar_lensgrinder"
+dialogue_id = "ch4_s5_01_salt_terraces"
+enter_node_id = ""
+enter_offset = Vector3(0.0, 0.0, 0.0)
+exit_offset = Vector3(-9.5, 0.0, 0.0)
+leaves_after_dialogue = true
+brake_distance = 0.6
+move_speed = 4.5
+facing = 6
+starts_on_stage = true
+entrance_radius = 9.0
+
+[node name="AmaraGate" parent="Actors" instance=ExtResource("dialogueactor")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 22.800, 0.000, 2.800)
+npc_id = "char_ch4_amara"
+dialogue_id = "ch4_s5_01_salt_terraces"
+enter_node_id = ""
+enter_offset = Vector3(0.0, 0.0, 0.0)
+exit_offset = Vector3(0.0, 0.0, 0.0)
+leaves_after_dialogue = false
+brake_distance = 0.6
+move_speed = 4.5
+facing = 6
+starts_on_stage = true
+entrance_radius = 9.0
+
+[node name="LensgrinderHarbor" parent="Actors" instance=ExtResource("dialogueactor")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -7.500, 0.000, 13.600)
+npc_id = "npc_ch4_sunscar_lensgrinder"
+dialogue_id = "ch4_s5_01_salt_terraces"
+enter_node_id = ""
+enter_offset = Vector3(0.0, 0.0, 0.0)
+exit_offset = Vector3(-9.5, 0.0, 0.0)
+leaves_after_dialogue = true
+brake_distance = 0.6
+move_speed = 4.5
+facing = 6
+starts_on_stage = true
+entrance_radius = 9.0
+
+[node name="AmaraHarbor" parent="Actors" instance=ExtResource("dialogueactor")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -6.600, 0.000, 14.800)
+npc_id = "char_ch4_amara"
+dialogue_id = "ch4_s5_01_salt_terraces"
+enter_node_id = ""
+enter_offset = Vector3(0.0, 0.0, 0.0)
+exit_offset = Vector3(0.0, 0.0, 0.0)
+leaves_after_dialogue = false
+brake_distance = 0.6
+move_speed = 4.5
+facing = 6
+starts_on_stage = true
+entrance_radius = 9.0
+
 [node name="SunTrigger" type="Area3D" parent="Story"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.000, -20.000)
 collision_layer = 0
@@ -575,14 +632,14 @@ script = ExtResource("recruitablenpc")
 dialogue_ids = Array[String](["ch4_join_amara"])
 
 [node name="Aurel" parent="Actors" instance=ExtResource("npc")]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -25.400, 0.000, 15.000)
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -25.600, 0.000, 12.400)
 npc_id = "char_ch4_aurel"
 required_flag = "ch4_sub_aurel_open"
 script = ExtResource("recruitablenpc")
 dialogue_ids = Array[String](["ch4_sub_aurel_done", "ch4_sub_aurel_01_furnace"])
 
 [node name="FurnaceCold" parent="Story" instance=ExtResource("inspectable")]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -25.400, 0.000, 15.000)
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -27.200, 0.000, 12.200)
 dialogue_id = "inspect_ch4_aurel_furnace_cold"
 required_flag = "ch4_sub_aurel_locked"
 
@@ -607,3 +664,4 @@ blocked_by_flag = "ch4_sub_aurel_active"
 [node name="DialogueFacing" type="Node" parent="Story" node_paths=PackedStringArray("player")]
 script = ExtResource("dialoguefacing")
 player = NodePath("../../Player")
+npcs_face_party = true

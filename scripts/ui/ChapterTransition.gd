@@ -1,7 +1,7 @@
 class_name ChapterTransition
 extends Control
 ## Layar penutup chapter: judul, ringkasan, dan jumlah Gema yang terkumpul, serta tombol ke TitleScreen.
-## Chapter yang punya `continue` (`scene_path`, `spawn_id`) juga bisa langsung dilanjutkan dari sini.
+## Chapter yang punya `continue` (`scene_path`, `spawn_id`, `label` opsional) juga bisa langsung dilanjutkan dari sini.
 ## Teks tiap chapter berasal dari `data/json/chapters.json`.
 
 @export var fade_seconds: float = 1.5
@@ -31,8 +31,9 @@ func _ready() -> void:
 	_next_label.text = DataManager.read_string(chapter, "next", "")
 	_continue_data = DataManager.read_dict(chapter, "continue") if chapter.has("continue") else {}
 	_continue_button.visible = not _continue_data.is_empty()
-	_continue_button.text = DataManager.read_string(texts, "continue", "").format(
-		{"number": number + 1})
+	_continue_button.text = (
+		DataManager.read_string(_continue_data, "label", "") if _continue_data.has("label")
+		else DataManager.read_string(texts, "continue", "").format({"number": number + 1}))
 	_continue_button.pressed.connect(_on_continue_button_pressed)
 	_title_button.text = DataManager.read_string(texts, "return_to_title", "")
 	_title_button.pressed.connect(_on_title_button_pressed)

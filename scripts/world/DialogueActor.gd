@@ -25,6 +25,9 @@ const KNOCKBACK: float = 0.45
 ## Sudah berdiri di tempatnya sebelum dialog dimulai, selama `trigger_condition` dialognya terpenuhi.
 ## Untuk tokoh yang menurut cerita sudah menunggu di sana dan pergi setelahnya; `enter_node_id` dikosongkan.
 @export var starts_on_stage: bool = false
+## Lebih dari 0 = pemeran ini dibuang bila pemain masuk peta lebih jauh dari ini. Untuk adegan yang bisa
+## dimulai dari beberapa pintu masuk: pasang satu susunan pemeran di tiap pintu.
+@export_range(0.0, 30.0, 0.5, "suffix:m") var entrance_radius: float = 0.0
 ## Kosong = tetap di tempat sampai dialog selesai.
 @export var exit_node_id: String = ""
 ## Saat dialog selesai ia berjalan dulu ke `exit_offset`, bukan langsung hilang.
@@ -45,6 +48,8 @@ var _destination: Vector3 = Vector3.ZERO
 var _is_leaving: bool = false
 var _is_seated: bool = false
 var _speed: float = 0.0
+## Arah langkahnya; `facing` baru dipakai lagi setelah sampai.
+var _move_facing: CharacterSprite3D.Facing = CharacterSprite3D.Facing.DOWN
 ## Dialognya sedang berjalan (hanya dipakai bila `starts_on_stage`).
 var _is_performing: bool = false
 
@@ -61,6 +66,8 @@ func _ready() -> void:
 	if starts_on_stage:
 		EventBus.flag_changed.connect(_on_event_bus_flag_changed)
 		_refresh_waiting()
+	if entrance_radius > 0.0:
+		EventBus.map_entered.connect(_on_event_bus_map_entered, CONNECT_ONE_SHOT)
 	EventBus.dialogue_node_shown.connect(_on_event_bus_dialogue_node_shown)
 	EventBus.dialogue_finished.connect(_on_event_bus_dialogue_finished)
 
@@ -79,8 +86,8 @@ func _process(delta: float) -> void:
 	if ground_direction.is_zero_approx():
 		_sprite.show_idle(facing)
 	else:
-		_sprite.advance_walk(
-			CharacterSprite3D.get_facing(ground_direction), delta, speed > RUN_SPEED)
+		_move_facing = CharacterSprite3D.get_moving_facing(ground_direction, _move_facing)
+		_sprite.advance_walk(_move_facing, delta, speed > RUN_SPEED)
 
 
 ## Tampil dan masuk dari `enter_offset` ke posisinya.
@@ -170,6 +177,8 @@ func _refresh_waiting() -> void:
 func _move_to(destination: Vector3, speed: float) -> void:
 	_destination = destination
 	_speed = speed
+	var direction: Vector3 = destination - position
+	_move_facing = CharacterSprite3D.get_facing(Vector2(direction.x, direction.z))
 	set_process(true)
 
 
@@ -208,6 +217,17 @@ func _on_event_bus_dialogue_finished(finished_dialogue_id: String) -> void:
 		return
 	set_process(false)
 	hide()
+
+
+func _on_event_bus_map_entered(_map_id: String, _display_name: String) -> void:
+	var map: WorldMap = owner as WorldMap
+	if map == null or map.get_player_position().distance_to(get_stage_position()) <= entrance_radius:
+		return
+	# Dialog peta ini bisa dimulai di frame yang sama, sebelum node-nya benar-benar terhapus.
+	dialogue_id = ""
+	hide()
+	remove_from_group(PartyStage.CAST_GROUP)
+	queue_free()
 
 
 func _on_event_bus_flag_changed(_flag_name: String, _value: bool) -> void:

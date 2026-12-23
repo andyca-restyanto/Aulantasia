@@ -365,7 +365,7 @@ Chapter 4 menaikkan batas tempa tanpa bahan atau bijih. Sudah dimasukkan ke `upg
   | Marlow | Rest Corner (`"service": "inn"`) | `CastleBar.tscn`, di belakang meja kedua |
   | Corvina | Equipment Shop | `CastleArmorShop.tscn`, di belakang meja |
 
-- **Marlow** menjaga penginapan lewat `field_ch4_marlow_inn` (Menginap, Save Game, Nanti Saja). Penjaga Bar tetap ada untuk mengganti anggota party. **Corvina** membuka toko perlengkapan markas yang sama (`CastleResidentNPC` membuka `shop` fasilitasnya setelah ucapannya). Rest Corner sekarang ber-`service`, jadi petarung tidak bisa ditempatkan di sana (`CastleRules.get_post()`).
+- **Marlow** mengambil alih penginapan markas lewat `field_ch4_marlow_inn` (Menginap, Save Game, Nanti Saja), dan **Corvina** toko perlengkapannya, begitu direkrut (`successor` di `shops.json`). Penjaga Bar tinggal mengganti anggota party, dan Marta hanya mengobrol. Rest Corner sekarang ber-`service`, jadi petarung tidak bisa ditempatkan di sana (`CastleRules.get_post()`).
 - `CastleBar.tscn` dan `CastleArmorShop.tscn` mendapat node `Residents` (`CastleResidentSpawner`, `area_id` `courtyard_inn` dan `courtyard_armor_shop`). Tidak ada benda lain yang dipindah.
 - Tidak ada level kastil baru. Kenaikan tetap lewat `CastleProgress` di Balairung setelah bermalam. Dua belas rekrutan baru (total Rekrutan Aktif bisa sampai 34) mendorong markas ke Level 3 (26-50).
 - Adegan markas Chapter 4 (kedatangan pengungsi tambang, rapat sebelum Dawnspire) dipasang di `CastleEventHall.tscn` dan didaftarkan di `event_hall.dialogues` pada `castle.json`, sehingga `CastleEventHint.gd` di Aula Utama memberi tahu pemain. Aula Utama tetap tanpa pemicu.

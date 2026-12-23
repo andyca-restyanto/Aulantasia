@@ -170,3 +170,48 @@ for k, v in J('missables.json').items():
         continue
     open_flag = v['close_flags'][0]
     print(f'  {k}: open={open_flag} dinyalakan={open_flag in ch4_set} done_dinyalakan={k in ch4_set} kunci={v["locked_by_flag"]} kunci_dinyalakan={v["locked_by_flag"] in ch4_set}')
+
+# Yang berjalan wajib punya gambar menyamping sendiri. Sheet yang semua arahnya meminjam gambar depan
+# membuat tokohnya berjalan menyamping sambil menghadap kamera ("jalan kepiting").
+from PIL import Image  # noqa: E402
+
+actors = {n['id']: n for n in J('npcs.json')['npcs']}
+for table in ('characters.json', 'monsters.json'):
+    data = J(table)
+    entries = data.get(table[:-5], data)
+    if isinstance(entries, dict):
+        entries = [dict(v, id=k) for k, v in entries.items() if isinstance(v, dict)]
+    actors.update({entry['id']: entry for entry in entries})
+
+
+def has_side_art(npc_id):
+    assets = actors.get(npc_id, {}).get('assets', {})
+    path = (assets.get('overworld_sprite') or '').replace('res://', '')
+    rows, front, side = 15, 1, 7
+    if not path or not os.path.exists(os.path.join(ROOT, path)):
+        path, rows, front, side = (assets.get('sprite_sheet') or '').replace('res://', ''), 8, 0, 2
+    if not path or not os.path.exists(os.path.join(ROOT, path)):
+        return False
+    with Image.open(os.path.join(ROOT, path)) as image:
+        sheet = image.convert('RGBA')
+    height = sheet.height // rows
+    row = lambda index: sheet.crop((0, index * height, sheet.width, (index + 1) * height)).tobytes()
+    return row(front) != row(side)
+
+
+crabs = []
+for town, citizens in J('ambient_npcs.json')['towns'].items():
+    for citizen in citizens:
+        if 'waypoints' in citizen and not has_side_art(citizen['sprite_id']):
+            crabs.append(f"{town}: warga {citizen['sprite_id']}")
+for fn in glob.glob(os.path.join(ROOT, 'scenes/world/chapter4/**/*.tscn'), recursive=True):
+    for block in open(fn, encoding='utf-8').read().split('\n[node ')[1:]:
+        npc = re.search(r'^npc_id = "([^"]+)"', block, re.M)
+        moves = [m for m in re.findall(r'^(?:enter|exit)_offset = Vector3\(([^)]*)\)', block, re.M)
+                 if any(float(x) for x in m.split(','))]
+        if npc and moves and not has_side_art(npc.group(1)):
+            crabs.append(f"{os.path.basename(fn)}: {block.split(chr(34))[1]} ({npc.group(1)})")
+print('\n== Berjalan tanpa gambar menyamping ==')
+print('\n'.join('  ' + c for c in crabs) or '  tidak ada')
+if crabs:
+    sys.exit(1)

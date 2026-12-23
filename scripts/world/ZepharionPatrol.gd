@@ -114,7 +114,8 @@ func _walk_towards(goal: Vector3, speed: float, delta: float, is_running: bool =
 	position = position.move_toward(goal, speed * delta)
 	if position.is_equal_approx(goal):
 		return true
-	_set_facing(CharacterSprite3D.get_facing(Vector2(direction.x, direction.z)))
+	_set_facing(CharacterSprite3D.get_moving_facing(
+		Vector2(direction.x, direction.z), _facing))
 	_sprite.advance_walk(_facing, delta, is_running)
 	return false
 

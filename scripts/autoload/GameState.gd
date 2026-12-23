@@ -262,6 +262,9 @@ func get_slot_summary(slot_id: int) -> SaveSummary:
 		return null
 	var summary: SaveSummary = SaveSummary.new()
 	summary.chapter = DataManager.read_int(data, "completed_chapter", 0) + 1
+	# Setelah chapter terakhir tamat belum ada chapter berikutnya untuk ditulis di kartu slot.
+	if not DataManager.has_entry("chapters", "chapter_%d" % summary.chapter):
+		summary.chapter -= 1
 	summary.map_id = DataManager.read_optional_string(data["location"], "map_id")
 	if data.has("play_seconds"):
 		summary.play_seconds = DataManager.read_float(data, "play_seconds", 0.0)

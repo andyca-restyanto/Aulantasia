@@ -116,7 +116,8 @@ func _walk(delta: float) -> void:
 	var direction: Vector3 = target - position
 	position = position.move_toward(target, _walk_speed * delta)
 	if not position.is_equal_approx(target):
-		facing = CharacterSprite3D.get_facing(Vector2(direction.x, direction.z))
+		facing = CharacterSprite3D.get_moving_facing(
+			Vector2(direction.x, direction.z), facing)
 		_sprite.advance_walk(facing, delta)
 		return
 	if _waypoint_index == 0:

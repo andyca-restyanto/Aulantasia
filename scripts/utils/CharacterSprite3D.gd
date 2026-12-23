@@ -38,6 +38,9 @@ const DEFAULT_RUN_ANIM_SCALE: float = 1.4
 ## Irama napas saat diam, dalam frame per detik.
 const IDLE_FPS: float = 3.0
 const OCTANT_ANGLE: float = TAU / 8.0
+## Batas `get_moving_facing()`: jarak (unit) dan sudut (radian).
+const FACING_DEADZONE: float = 0.05
+const FACING_MARGIN: float = 0.09
 ## Oktan sudut layar (0 = kanan, berputar searah jarum jam karena sumbu Y layar ke bawah) -> Facing.
 const OCTANT_TO_FACING: Array[Facing] = [
 	Facing.RIGHT, Facing.DOWN_RIGHT, Facing.DOWN, Facing.DOWN_LEFT,
@@ -113,6 +116,17 @@ static func get_octant(direction: Vector2) -> int:
 
 static func get_facing(direction: Vector2) -> Facing:
 	return OCTANT_TO_FACING[get_octant(direction)]
+
+
+## Arah hadap untuk gerakan sebesar `direction` (unit). Tetap `current` bila gerakannya terlalu kecil
+## atau baru sedikit melewati batas oktannya, supaya sprite tidak bergetar di antara dua arah.
+static func get_moving_facing(direction: Vector2, current: Facing) -> Facing:
+	if direction.length() < FACING_DEADZONE:
+		return current
+	var current_angle: float = OCTANT_TO_FACING.find(current) * OCTANT_ANGLE
+	if absf(angle_difference(current_angle, direction.angle())) < OCTANT_ANGLE * 0.5 + FACING_MARGIN:
+		return current
+	return get_facing(direction)
 
 
 func _process(delta: float) -> void:

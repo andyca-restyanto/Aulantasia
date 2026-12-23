@@ -18,6 +18,13 @@ func _ready() -> void:
 	super()
 
 
+## Rekrutan yang mengambil alih layanan ini di markas (`successor` di `shops.json`: Marlow untuk
+## penginapan, Corvina untuk toko perlengkapan). Kosong selama ia belum direkrut.
+func get_successor_id() -> String:
+	var character_id: String = DataManager.read_optional_string(_facility, "successor")
+	return character_id if GameState.is_recruited(character_id) else ""
+
+
 func _is_present() -> bool:
 	return super() and not npc_id.is_empty() and _is_allowed()
 

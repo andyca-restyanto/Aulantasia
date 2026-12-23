@@ -466,21 +466,21 @@ Objektif tahap: Kobold dipaksa menggali dudukan Soul Cannon; penampungan pengung
 Objektif tahap: lensa Sunscar dipakai memfokuskan Soul Cannon; Margravine diracun dan Regent memalsukan capnya.
 
 **Sudah dibuat.** Yang berbeda dari rancangan di bawah:
-- Tata letak Sunscar (`story` di `tools/build_ch4_towns.py`): `SunTrigger` saat peta dimuat, Amara cadangan (`ch4_join_amara`) di depan kuil, Aurel di tungku kaca barat (dekor `Furnace`), dan tiga peti matahari di gudang garam timur dekat karung (yang asli di tengah, `SunCrate2`).
-- Tata letak Dawnspire: Aldric berdiri di depan benteng selatan (`FortKeep`) sebagai `NPC.tscn` (`field_ch4_aldric_gate`) sampai `ch4_regent_order_seen`, lalu sebagai `RecruitableNPC` di titik yang sama; balai Dewan adalah `interiors/DawnspireBastionCouncil.tscn` (`extra_interiors` `council`, bukan `DawnspireCouncilHall.tscn`) di bangunan `VillageHall` deret utara; gerbang barat dipalang sampai `ch4_dawnspire_march`, lalu menuju `SevenTowers1.tscn`.
+- Tata letak Sunscar (`story` di `tools/build_ch4_towns.py`): `SunTrigger` saat peta dimuat, Amara cadangan (`ch4_join_amara`) di depan kuil, Aurel di tungku kaca di ujung barat jalan selatan (dekor `Furnace`, jauh dari pagar dermaga), dan tiga peti matahari di gudang garam timur dekat karung (yang asli di tengah, `SunCrate2`).
+- Tata letak Dawnspire: di 4.5.2 Garda Bastion sudah berjaga di gerbang timur dan Aldric (`AldricGate`, `DialogueActor`) berjalan turun dari kota lalu pergi; sejak `ch4_regent_order_seen` ia berdiri sebagai `RecruitableNPC` di jalan sebelah timur benteng selatan (3.4, 14.0), karena tepat di depan benteng ia tertutup temboknya. Percival (`PercivalSneak`) menyelinap dari sisi benteng; balai Dewan adalah `interiors/DawnspireBastionCouncil.tscn` (`extra_interiors` `council`, bukan `DawnspireCouncilHall.tscn`) di bangunan `VillageHall` deret utara; gerbang barat dipalang sampai `ch4_dawnspire_march`, lalu menuju `SevenTowers1.tscn`.
 - 4.5.1 langsung merekrut Amara; `ch4_join_amara` hanya cadangan bila adegan itu terputus.
 - 4.5.3 merekrut Aldric lalu Percival di satu dialog, dengan baris bersyarat Cassian, Garrick, dan Lyra. `ch4_join_aldric` dan `ch4_join_percival` tetap di data, tetapi tidak dipakai.
-- 4.5.4 dimulai saat balai Dewan dimuat. Saksi enam kota adalah baris bersyarat (`recruited`), bukan `DialogueActor`. 1000 Potch kas Dewan ada di peti pojok balai, karena dialog tidak bisa memberi Potch. Regent berdiri di kursi ketua sampai `ch4_dawnspire_march`.
+- 4.5.4 dimulai saat balai Dewan dimuat. Saksi enam kota adalah baris bersyarat (`recruited`). Fenrik dan Amara punya `DialogueActor` sendiri karena bisa sedang di cadangan atau bar; saksi lain dimunculkan `PartyStage`. 1000 Potch kas Dewan ada di peti pojok balai, karena dialog tidak bisa memberi Potch. Regent berdiri di kursi ketua sampai `ch4_dawnspire_march`.
 - Fase tokoh kunci `ch4_dawnspire` (`ch4_dawnspire_march` sampai `ch4_completed`): Raiden dan Aldric, Guest Percival.
 - 4.5.5b memindahkan rombongan ke Dawnspire (spawn `from_towers`); 4.5.6 dimulai saat peta dimuat, dengan pilihan "Mulai sekarang" / "Siapkan dulu".
-- **Penutup tanpa layar akhir.** 4.5.6b hanya menyalakan `ch4_completed`; tidak ada `trigger_chapter_end` atau `ChapterTransition.tscn` (CLAUDE.md melarang layar akhir chapter). Pemain tetap di Dawnspire dengan objektif "Vane lari ke selatan. Sungai Selatan masih tertutup kayu hanyut." Begitu Chapter 5 dibuat, tambahkan `set_chapter` 5 dan perjalanannya di akhir `ch4_s5_06b_epilogue`.
+- **Penutup dengan layar akhir.** 4.5.6b menyalakan `ch4_completed` dan `ch4_end_shown`, lalu membuka `ChapterTransition.tscn`. "Lanjut Menjelajah" mengembalikan pemain ke Dawnspire dengan objektif "Vane lari ke selatan. Sungai Selatan masih tertutup kayu hanyut." Begitu Chapter 5 dibuat, ganti `trigger_chapter_end` di akhir `ch4_s5_06b_epilogue` dan `ch4_s5_06c_chapter_end` dengan perjalanannya.
 - Hadiah 3000 Potch 4.5.6 adalah `reward_potch` War Battle-nya; `victory_flag`-nya `ch4_dawnspire_war_won`.
 
 ### 4.5.1 Teras Garam (`ch4_s5_01_salt_terraces`), sudah dibuat
 
 - **Objektif:** "Ke Sunscar Terrace, lewat jalan rawa atau kapal dari Brineport."
 - **Pemicu:** `triggers_on_map_entered` di `SunscarTerrace.tscn` (dari peta atau dermaga). `trigger_condition`: `required_flag` `ch4_mine_sealed`, `blocked_by_flag` `ch4_sunscar_arrived`.
-- **Pemeran:** Raiden, Yumi, Amara (`RecruitableNPC` di kuil kolam garam), pendeta matahari (`npc_ch4_sunscar_sunpriest`), pengasah lensa (`npc_ch4_sunscar_lensgrinder`), Aurel (`NPC.tscn` di tungku kaca, sudah berdiri).
+- **Pemeran:** Raiden, Yumi (tokoh kunci fase `ch4_sunscar`, sejak `ch4_mine_sealed`), Amara dan pengasah lensa (`npc_ch4_sunscar_lensgrinder`), keduanya `DialogueActor` ber-`starts_on_stage` di gerbang timur dan di dermaga. Yang jauh dari pintu tempat pemain tiba dibuang (`entrance_radius`).
 - **Dialog kunci:**
   > **Pengasah Lensa:** Lensa paling besar dikirim ke Dawnspire bulan lalu. "Untuk menara pengawas," katanya. Lensa segede pintu buat ngawasin apa?
   > **Yumi:** Buat nyalain meriam. Vane nembak ke langit di tambang. Dia lagi ngetes fokusnya.
@@ -493,7 +493,7 @@ Objektif tahap: lensa Sunscar dipakai memfokuskan Soul Cannon; Margravine diracu
 
 - **Objektif:** "Lensa dan para tetua dibawa ke Dawnspire. Datangi gerbang Bastion."
 - **Pemicu:** `triggers_on_map_entered` di `DawnspireBastion.tscn`. `trigger_condition`: `required_flag` `ch4_amara_joined`, `blocked_by_flag` `ch4_regent_order_seen`.
-- **Pemeran:** Raiden, Amara, Aldric Venn (`NPC.tscn` di gerbang dalam), penjaga Bastion (`npc_ch4_dawnspire_bastion_guard`).
+- **Pemeran:** Raiden, Amara, Aldric Venn (`DialogueActor` `AldricGate`), penjaga Bastion (`npc_ch4_dawnspire_bastion_guard`).
 - **Dialog kunci:**
   > **Aldric:** Atas perintah Margravine, orang asing tidak masuk ke gerbang dalam. Ini capnya.
   > **Amara:** Cap Margravine? Margravine nggak pernah pakai tinta merah. Tinta kuil itu emas.
@@ -560,6 +560,7 @@ Objektif tahap: lensa Sunscar dipakai memfokuskan Soul Cannon; Margravine diracu
 - **Objektif:** "Sisa pasukan Zepharion menyerang Bastion. Pertahankan Dawnspire sampai fajar."
 - **Pemicu:** `triggers_on_map_entered` di `DawnspireBastion.tscn` (keluar dari menara). `trigger_condition`: `required_flag` `ch4_regent_fallen`, `blocked_by_flag` `ch4_completed`.
 - **War Battle:** `war_ch4_dawnspire_dawn` (bagian 7.10), `on_win_dialogue` `ch4_s5_06b_epilogue` *(baru)*.
+- **Pemeran penutup:** Margravine Isadora, Ren, dan Yumi adalah `DialogueActor` ber-`starts_on_stage` di gerbang barat (spawn `from_towers`), tampil sejak `ch4_dawnspire_war_won` sampai `ch4_completed`; Margravine dan Ren lalu berjalan ke kota. Cassian dari `PartyStage`.
 - **Dialog penutup (`ch4_s5_06b_epilogue`):**
   > **Margravine Isadora:** Dewan Enam Kota berkumpul lagi hari ini. Kursi ketujuh kami buka untuk Aethel-Crown.
   > **Cassian (bila direkrut):** Perjanjian Timur dan markas. Sungai Timur sekarang jalan dagang, bukan jalan rantai.
@@ -723,7 +724,7 @@ Semua rekrutan memakai `RecruitableNPC.gd` di tempatnya, kecuali yang direkrut d
 | Aldric (petarung) | `ch4_join_aldric` | `ch4_regent_order_seen`, `not_recruited` | Pos gerbang dalam Dawnspire | Berbicara (4.5.3) | `ch4_aldric_joined` |
 | Percival (spesialis) | `ch4_join_percival` | `ch4_aldric_joined`, `not_recruited` | Pos gerbang dalam | Langsung setelah Aldric (4.5.3) | `ch4_percival_joined` |
 
-- **Marlow** menjaga penginapan markas sejak bergabung: `field_ch4_marlow_inn` (Menginap, Save Game, Nanti Saja), `Residents` di `CastleBar.tscn`. Penjaga Bar tetap ada untuk mengganti anggota party. Penginapan Jangkar Asin tetap buka dengan `npc_ch4_brineport_innkeeper`.
+- **Marlow** mengambil alih penginapan markas sejak bergabung: `field_ch4_marlow_inn` (Menginap, Save Game, Nanti Saja), `Residents` di `CastleBar.tscn`. Penjaga Bar tinggal mengganti anggota party. Penginapan Jangkar Asin tetap buka dengan `npc_ch4_brineport_innkeeper`.
 - **Corvina** membuka Equipment Shop markas lewat `shop` fasilitasnya, di `CastleArmorShop.tscn`. Ia Guest wajib selama fase `ch4_grey_mine`, lalu kembali ke tokonya.
 - **Petarung saat party penuh:** Fenrik, Amara, dan Aldric membuka `PartyRosterUI` sendiri. Naskah tidak mengandaikan mereka langsung bertarung, kecuali lewat `story_party.json` (Fenrik di `ch4_howlfen_pack`, Aldric di `ch4_dawnspire`).
 - Tidak ada rekrutan wajib yang bisa terlewat: dialog rekrutnya dipanggil dari story atau NPC-nya tetap berdiri sampai direkrut, dan story berikutnya mensyaratkan flag rekrutnya.
