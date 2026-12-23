@@ -227,7 +227,9 @@ MINIATURES = {
     "hollow": [("AncientTree", 0.0, -3.6, 0.3, 0), ("ElfHouse", -2.6, -2.0, 0.32, 0), ("ElfHouse", 2.6, -2.2, 0.32, 0)],
     "port": [("Warehouse", -2.6, -2.4, 0.32, 0), ("Tavern", 2.4, -2.6, 0.3, 0), ("HouseSlate", 0.0, -3.6, 0.3, 0)],
     "marsh": [("Tent", -2.6, -1.8, 0.32, 0), ("Tent", 2.4, -1.8, 0.32, 0), ("WatchTower", 0.0, -3.6, 0.3, 0)],
-    "burrow": [("MineEntrance", 0.0, -2.8, 0.42, 0), ("OrePile", -2.4, -1.4, 0.4, 0), ("Minecart", 2.2, -1.2, 0.4, 90)],
+    # Mulut tambangnya tepat di belakang titik masuk, di kaki lereng yang diratakan jalannya, jadi pemain masuk
+    # begitu sampai di pintunya.
+    "burrow": [("MineEntrance", 0.0, -1.0, 0.42, 0), ("OrePile", -2.0, 0.2, 0.4, 0), ("Minecart", 2.0, 0.4, 0.4, 90)],
     "terrace": [("Windmill", -2.8, -2.6, 0.36, 0), ("HouseSlate", 0.0, -3.2, 0.3, 0), ("Furnace", 2.6, -2.4, 0.36, 0)],
     "bastion": [("FortKeep", 0.0, -3.6, 0.3, 0), ("FortTower", -2.8, -2.4, 0.3, 0), ("FortTower", 2.8, -2.4, 0.3, 0)],
 }

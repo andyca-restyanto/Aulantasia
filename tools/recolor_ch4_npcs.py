@@ -78,9 +78,18 @@ VARIANTS: list[tuple[str, str, str]] = [
     ("howlfen", "frogcatcher", "npc_ch4_lycan_citizen"),
     ("burrowdeep", "villager", "npc_ch4_kobold_citizen"),
     ("burrowdeep", "merchant", "npc_ch4_kobold_citizen"),
-    ("burrowdeep", "miner", "npc_miner"),
-    ("burrowdeep", "foreman", "npc_mine_foreman"),
-    ("burrowdeep", "laborer", "npc_forge_assistant"),
+    # Burrowdeep hanya dihuni Kobold: semua peran memakai tubuh warga Kobold dengan warna baju dan sisik
+    # sendiri di VARIANT_PALETTES (bukan sprite Skrit atau Corvina, supaya tidak kembar).
+    ("burrowdeep", "miner", "npc_ch4_kobold_citizen"),
+    ("burrowdeep", "foreman", "npc_ch4_kobold_citizen"),
+    ("burrowdeep", "laborer", "npc_ch4_kobold_citizen"),
+    ("burrowdeep", "item_seller", "npc_ch4_kobold_citizen"),
+    ("burrowdeep", "rune_seller", "npc_ch4_kobold_citizen"),
+    ("burrowdeep", "tallyclerk", "npc_ch4_kobold_citizen"),
+    ("burrowdeep", "blaster", "npc_ch4_kobold_citizen"),
+    ("burrowdeep", "goggler", "npc_ch4_kobold_citizen"),
+    ("burrowdeep", "lampwright", "npc_ch4_kobold_citizen"),
+    ("burrowdeep", "tunnelcook", "npc_ch4_kobold_citizen"),
     ("sunscar_terrace", "villager", "npc_farmer"),
     ("sunscar_terrace", "servant", "npc_ishwara_tailor"),
     ("sunscar_terrace", "salt_worker", "npc_miner"),
@@ -97,6 +106,31 @@ VARIANT_PALETTES: dict[str, dict] = {
     "npc_ch4_howlfen_reedcutter": {"hue": 185, "sat": 0.7, "val": 0.9, "tint": "#2E5A5E", "tint_strength": 0.25},
     "npc_ch4_howlfen_drummer": {"hue": 355, "sat": 0.9, "val": 0.85, "tint": "#7A2A2A", "tint_strength": 0.25},
     "npc_ch4_howlfen_frogcatcher": {"hue": 60, "sat": 0.6, "val": 1.0, "tint": "#6A6A3A", "tint_strength": 0.2},
+    # `scale_*` (hanya sumber di SCALED_SOURCES): geser rona, saturasi, dan kecerahan sisik.
+    "npc_ch4_burrowdeep_villager": {"hue": 28, "sat": 1.6, "val": 0.8, "tint": "#7A5230", "tint_strength": 0.3,
+        "scale_hue": 0, "scale_sat": 1, "scale_val": 0.96},
+    "npc_ch4_burrowdeep_merchant": {"hue": 345, "sat": 2.2, "val": 0.8, "tint": "#8A3A44", "tint_strength": 0.35,
+        "scale_hue": 6, "scale_sat": 0.95, "scale_val": 1.04},
+    "npc_ch4_burrowdeep_miner": {"hue": 212, "sat": 1.9, "val": 0.72, "tint": "#3E5A78", "tint_strength": 0.35,
+        "scale_hue": -6, "scale_sat": 0.9, "scale_val": 0.86},
+    "npc_ch4_burrowdeep_foreman": {"hue": 8, "sat": 2.6, "val": 0.72, "tint": "#8A2E22", "tint_strength": 0.4,
+        "scale_hue": -10, "scale_sat": 0.8, "scale_val": 0.74},
+    "npc_ch4_burrowdeep_laborer": {"hue": 30, "sat": 0.9, "val": 0.5, "tint": "#4A3A2C", "tint_strength": 0.35,
+        "scale_hue": -4, "scale_sat": 1.05, "scale_val": 0.8},
+    "npc_ch4_burrowdeep_item_seller": {"hue": 48, "sat": 2.4, "val": 0.95, "tint": "#B08A34", "tint_strength": 0.35,
+        "scale_hue": 10, "scale_sat": 0.85, "scale_val": 1.05},
+    "npc_ch4_burrowdeep_rune_seller": {"hue": 275, "sat": 1.9, "val": 0.85, "tint": "#6A4A8E", "tint_strength": 0.4,
+        "scale_hue": -8, "scale_sat": 0.75, "scale_val": 0.98},
+    "npc_ch4_burrowdeep_tallyclerk": {"hue": 180, "sat": 1.9, "val": 0.8, "tint": "#2E6A6E", "tint_strength": 0.4,
+        "scale_hue": 12, "scale_sat": 0.65, "scale_val": 0.92},
+    "npc_ch4_burrowdeep_blaster": {"hue": 20, "sat": 3.0, "val": 0.95, "tint": "#C0622A", "tint_strength": 0.4,
+        "scale_hue": -12, "scale_sat": 0.7, "scale_val": 0.66},
+    "npc_ch4_burrowdeep_goggler": {"hue": 228, "sat": 1.8, "val": 0.62, "tint": "#34406E", "tint_strength": 0.4,
+        "scale_hue": 8, "scale_sat": 0.8, "scale_val": 0.88},
+    "npc_ch4_burrowdeep_lampwright": {"hue": 52, "sat": 2.0, "val": 1.1, "tint": "#D8C070", "tint_strength": 0.35,
+        "scale_hue": 4, "scale_sat": 0.7, "scale_val": 1.08},
+    "npc_ch4_burrowdeep_tunnelcook": {"hue": 35, "sat": 0.35, "val": 1.25, "tint": "#E8E0D0", "tint_strength": 0.4,
+        "scale_hue": -2, "scale_sat": 1, "scale_val": 0.92},
 }
 # Varian kedua dari sumber yang sama di satu kota dibedakan dengan geser rona tambahan.
 SECOND_VARIANT_HUE = 25
@@ -107,6 +141,15 @@ SKIN_HUE = (8 / 360, 38 / 360)
 SKIN_SAT = (0.16, 0.55)
 SKIN_VAL = 0.45
 MIN_SATURATION = 0.16
+# Sumber bersisik: sisik jingganya jenuh sedangkan bajunya krem pucat, kebalikan dari kulit manusia. Sisik
+# dikenali dari rona dan saturasi di seluruh badan (kepala, lengan, ekor), jadi warnanya selalu serasi.
+SCALED_SOURCES = {"npc_ch4_kobold_citizen"}
+SCALE_HUE = (8 / 360, 40 / 360)
+SCALE_SAT = 0.52
+SCALED_CLOTH_SAT = 0.06
+# Garis tepi gelap dan cakar kaki (bagian terbawah siluet) sumber bersisik tidak ikut diwarnai.
+SCALED_OUTLINE_VAL = 0.2
+FEET_SHARE = 0.07
 # Hasil di dekat hijau kunci dilunakkan supaya tidak terhapus build_sprite_sheets / TextureFallback.
 KEY_HUE = (85 / 360, 155 / 360)
 KEY_SAT = 0.55
@@ -162,8 +205,20 @@ def head_mask(alpha: np.ndarray) -> np.ndarray:
     return mask
 
 
+def feet_mask(alpha: np.ndarray) -> np.ndarray:
+    """True di telapak kaki tiap frame 128x128."""
+    mask = np.zeros(alpha.shape, dtype=bool)
+    for top in range(0, alpha.shape[0], FRAME):
+        for left in range(0, alpha.shape[1], FRAME):
+            rows = np.nonzero(alpha[top:top + FRAME, left:left + FRAME].max(axis=1) > 0)[0]
+            if rows.size:
+                feet_start = rows[-1] + 1 - int((rows[-1] - rows[0] + 1) * FEET_SHARE)
+                mask[top + feet_start:top + rows[-1] + 1, left:left + FRAME] = True
+    return mask
+
+
 def recolor(image: Image.Image, palette: dict, extra_hue: float = 0.0,
-            extra_val: float = 1.0) -> tuple[Image.Image, int]:
+            extra_val: float = 1.0, has_scales: bool = False) -> tuple[Image.Image, int]:
     """Mengembalikan gambar baru dan jumlah piksel yang dilunakkan dari dekat hijau kunci."""
     rgba = np.asarray(image.convert("RGBA")).astype(float) / 255
     rgb, alpha = rgba[..., :3], rgba[..., 3]
@@ -171,6 +226,11 @@ def recolor(image: Image.Image, palette: dict, extra_hue: float = 0.0,
     skin = ((hue >= SKIN_HUE[0]) & (hue <= SKIN_HUE[1]) & (sat >= SKIN_SAT[0])
             & (sat <= SKIN_SAT[1]) & (val >= SKIN_VAL))
     cloth = (alpha > 0) & (sat >= MIN_SATURATION) & ~skin & ~head_mask(alpha)
+    scales = np.zeros(alpha.shape, dtype=bool)
+    if has_scales:
+        scales = ((alpha > 0) & (sat >= SCALE_SAT) & (hue >= SCALE_HUE[0]) & (hue <= SCALE_HUE[1]))
+        cloth = (alpha > 0) & (sat >= SCALED_CLOTH_SAT) & (val >= SCALED_OUTLINE_VAL) & ~scales
+        cloth &= ~head_mask(alpha) & ~feet_mask(alpha)
     # Rona rata-rata kain (rata-rata melingkar, berbobot saturasi).
     weight = np.where(cloth, sat, 0)
     angle = hue * 2 * np.pi
@@ -181,6 +241,9 @@ def recolor(image: Image.Image, palette: dict, extra_hue: float = 0.0,
         cloth, (target + np.clip(offset * palette["spread"], -MAX_OFFSET, MAX_OFFSET)) % 1.0, hue)
     new_sat = np.where(cloth, np.clip(sat * palette["sat"], 0, 1), sat)
     new_val = np.where(cloth, np.clip(val * palette["val"] * extra_val, 0, 1), val)
+    new_hue = np.where(scales, (hue + palette.get("scale_hue", 0) / 360) % 1.0, new_hue)
+    new_sat = np.where(scales, np.clip(sat * palette.get("scale_sat", 1), 0, 1), new_sat)
+    new_val = np.where(scales, np.clip(val * palette.get("scale_val", 1), 0, 1), new_val)
     near_key = cloth & (new_hue >= KEY_HUE[0]) & (new_hue <= KEY_HUE[1]) & (new_sat > KEY_SAT)
     new_sat = np.where(near_key, SAFE_SAT, new_sat)
     shifted = hsv_to_rgb((new_hue, new_sat, new_val))
@@ -188,6 +251,7 @@ def recolor(image: Image.Image, palette: dict, extra_hue: float = 0.0,
     tint = hex_to_rgb(palette["tint"]) * new_val[..., None] / max(hex_to_rgb(palette["tint"]).max(), 1e-3)
     strength = palette["tint_strength"]
     mixed = np.where(cloth[..., None], shifted * (1 - strength) + np.clip(tint, 0, 1) * strength, rgb)
+    mixed = np.where(scales[..., None], shifted, mixed)
     mixed = np.where((alpha > 0)[..., None], mixed, 0.0)
     out = np.concatenate([np.clip(mixed, 0, 1), alpha[..., None]], axis=-1)
     result = Image.fromarray((out * 255 + 0.5).astype(np.uint8), "RGBA")
@@ -228,7 +292,8 @@ def build_variants(only: list[str] | None) -> int:
                 continue
             with Image.open(source_path) as source:
                 source.load()
-                result, softened = recolor(source, palette, extra_hue, extra_val)
+                result, softened = recolor(
+                    source, palette, extra_hue, extra_val, source_id in SCALED_SOURCES)
                 output = OUTPUT / f"{target}_{suffix}.png"
                 save(result, output, source,
                      f"{source_id}_{suffix}.png, palet {town}, varian {order + 1}")

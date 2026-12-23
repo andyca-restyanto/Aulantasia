@@ -5009,7 +5009,21 @@
           ],
           "facing": "down",
           "condition": {
-            "required_flag": "ch3_eastern_call_heard"
+            "required_flag": "ch3_eastern_call_heard",
+            "blocked_by_flag": "ch4_burrow_moot_done"
+          }
+        },
+        {
+          "scene_path": "res://scenes/castle/CastleEventHall.tscn",
+          "area": "interior",
+          "position": [
+            1.3,
+            0,
+            3.4
+          ],
+          "facing": "down",
+          "condition": {
+            "required_flag": "ch4_mine_sealed"
           }
         }
       ],
@@ -8608,8 +8622,8 @@
     },
     {
       "id": "npc_ch4_burrowdeep_miner",
-      "name": "Penambang",
-      "role": "Penambang manusia di Burrowdeep",
+      "name": "Penambang Kobold",
+      "role": "Penambang Kobold Burrowdeep",
       "town": "Burrowdeep, Timur Aulantasia",
       "sprite_id": "npc_ch4_burrowdeep_miner",
       "placements": [
@@ -8630,7 +8644,7 @@
       "dialogues": [
         {
           "condition": {},
-          "text": "Aku kerja bareng Kobold sepuluh tahun. Mereka hitung semua, termasuk utang budi."
+          "text": "Sepuluh tahun gali. Sepuluh lorong. Semua aku hitung, termasuk utang budi."
         }
       ],
       "field_sprite": {
@@ -8659,9 +8673,10 @@
             11
           ]
         },
-        "placeholder_color": "#5e3422"
+        "placeholder_color": "#3e5a78"
       },
       "assets": {
+        "overworld_sprite": "res://assets/sprites/ch4/npc/npc_ch4_burrowdeep_miner_overworld_sheet.png",
         "sprite_sheet": "res://assets/sprites/ch4/npc/npc_ch4_burrowdeep_miner_sheet.png"
       }
     },
@@ -8682,7 +8697,22 @@
           ],
           "facing": "left",
           "condition": {
-            "min_chapter": 4
+            "min_chapter": 4,
+            "blocked_by_flag": "ch4_cannon_damaged"
+          }
+        },
+        {
+          "scene_path": "res://scenes/world/chapter4/Burrowdeep.tscn",
+          "area": "exterior",
+          "position": [
+            15.5,
+            0,
+            6.0
+          ],
+          "facing": "left",
+          "condition": {
+            "min_chapter": 4,
+            "required_flag": "ch4_mine_sealed"
           }
         }
       ],
@@ -8718,9 +8748,10 @@
             11
           ]
         },
-        "placeholder_color": "#6a3a26"
+        "placeholder_color": "#7a2a22"
       },
       "assets": {
+        "overworld_sprite": "res://assets/sprites/ch4/npc/npc_ch4_burrowdeep_foreman_overworld_sheet.png",
         "sprite_sheet": "res://assets/sprites/ch4/npc/npc_ch4_burrowdeep_foreman_sheet.png"
       }
     },
@@ -8763,9 +8794,10 @@
             11
           ]
         },
-        "placeholder_color": "#58321e"
+        "placeholder_color": "#4a4038"
       },
       "assets": {
+        "overworld_sprite": "res://assets/sprites/ch4/npc/npc_ch4_burrowdeep_laborer_overworld_sheet.png",
         "sprite_sheet": "res://assets/sprites/ch4/npc/npc_ch4_burrowdeep_laborer_sheet.png"
       }
     },
@@ -10501,7 +10533,7 @@
       "name": "Pak Lumen",
       "role": "Pedagang perbekalan lorong",
       "town": "Burrowdeep, Timur Aulantasia",
-      "sprite_id": "npc_aethelgard_grocer",
+      "sprite_id": "npc_ch4_burrowdeep_item_seller",
       "placements": [],
       "dialogues": [
         {
@@ -10535,11 +10567,11 @@
             11
           ]
         },
-        "placeholder_color": "#8a6f9c"
+        "placeholder_color": "#a08434"
       },
       "assets": {
-        "overworld_sprite": "res://assets/sprites/npc_aethelgard_grocer_overworld_sheet.png",
-        "sprite_sheet": "res://assets/sprites/npc_aethelgard_grocer_sheet.png"
+        "overworld_sprite": "res://assets/sprites/ch4/npc/npc_ch4_burrowdeep_item_seller_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/ch4/npc/npc_ch4_burrowdeep_item_seller_sheet.png"
       }
     },
     {
@@ -10593,7 +10625,7 @@
       "name": "Bu Quartz",
       "role": "Penjual Rune tambang",
       "town": "Burrowdeep, Timur Aulantasia",
-      "sprite_id": "npc_vaelen_rune_seller",
+      "sprite_id": "npc_ch4_burrowdeep_rune_seller",
       "placements": [],
       "dialogues": [
         {
@@ -10627,11 +10659,11 @@
             11
           ]
         },
-        "placeholder_color": "#9c8a6f"
+        "placeholder_color": "#6a4a8e"
       },
       "assets": {
-        "overworld_sprite": "res://assets/sprites/npc_vaelen_rune_seller_overworld_sheet.png",
-        "sprite_sheet": "res://assets/sprites/npc_vaelen_rune_seller_sheet.png"
+        "overworld_sprite": "res://assets/sprites/ch4/npc/npc_ch4_burrowdeep_rune_seller_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/ch4/npc/npc_ch4_burrowdeep_rune_seller_sheet.png"
       }
     },
     {
@@ -10684,6 +10716,7 @@
         "placeholder_color": "#58321e"
       },
       "assets": {
+        "overworld_sprite": "res://assets/sprites/ch4/npc/npc_ch4_burrowdeep_laborer_overworld_sheet.png",
         "sprite_sheet": "res://assets/sprites/ch4/npc/npc_ch4_burrowdeep_laborer_sheet.png"
       }
     },
@@ -10692,7 +10725,7 @@
       "name": "Tik",
       "role": "Juru hitung lorong",
       "town": "Burrowdeep, Timur Aulantasia",
-      "sprite_id": "npc_ch3_pawnbroker",
+      "sprite_id": "npc_ch4_burrowdeep_tallyclerk",
       "placements": [
         {
           "scene_path": "res://scenes/world/chapter4/interiors/BurrowdeepTallyclerkHome.tscn",
@@ -10734,11 +10767,11 @@
             11
           ]
         },
-        "placeholder_color": "#7c5c3c"
+        "placeholder_color": "#2e7a7a"
       },
       "assets": {
-        "overworld_sprite": "res://assets/sprites/npc_ch3_pawnbroker_overworld_sheet.png",
-        "sprite_sheet": "res://assets/sprites/npc_tavern_keeper_sheet.png"
+        "overworld_sprite": "res://assets/sprites/ch4/npc/npc_ch4_burrowdeep_tallyclerk_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/ch4/npc/npc_ch4_burrowdeep_tallyclerk_sheet.png"
       }
     },
     {
@@ -10746,7 +10779,7 @@
       "name": "Pak Boom",
       "role": "Juru ledak tambang",
       "town": "Burrowdeep, Timur Aulantasia",
-      "sprite_id": "npc_misstown_dock_guard",
+      "sprite_id": "npc_ch4_burrowdeep_blaster",
       "placements": [
         {
           "scene_path": "res://scenes/world/chapter4/interiors/BurrowdeepBlasterHome.tscn",
@@ -10788,11 +10821,11 @@
             11
           ]
         },
-        "placeholder_color": "#5f7f8c"
+        "placeholder_color": "#b0501e"
       },
       "assets": {
-        "overworld_sprite": "res://assets/sprites/npc_misstown_dock_guard_overworld_sheet.png",
-        "sprite_sheet": "res://assets/sprites/npc_misstown_dock_guard_sheet.png"
+        "overworld_sprite": "res://assets/sprites/ch4/npc/npc_ch4_burrowdeep_blaster_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/ch4/npc/npc_ch4_burrowdeep_blaster_sheet.png"
       }
     },
     {
@@ -10800,7 +10833,7 @@
       "name": "Squint",
       "role": "Pembuat kacamata gelap",
       "town": "Burrowdeep, Timur Aulantasia",
-      "sprite_id": "npc_ch3_banker",
+      "sprite_id": "npc_ch4_burrowdeep_goggler",
       "placements": [
         {
           "scene_path": "res://scenes/world/chapter4/interiors/BurrowdeepGogglerHome.tscn",
@@ -10842,11 +10875,11 @@
             11
           ]
         },
-        "placeholder_color": "#b89a4c"
+        "placeholder_color": "#2e3c70"
       },
       "assets": {
-        "overworld_sprite": "res://assets/sprites/npc_ch3_banker_overworld_sheet.png",
-        "sprite_sheet": "res://assets/sprites/npc_oakhaven_rune_seller_sheet.png"
+        "overworld_sprite": "res://assets/sprites/ch4/npc/npc_ch4_burrowdeep_goggler_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/ch4/npc/npc_ch4_burrowdeep_goggler_sheet.png"
       }
     },
     {
@@ -10854,7 +10887,7 @@
       "name": "Bu Wick",
       "role": "Pembuat lampu lorong",
       "town": "Burrowdeep, Timur Aulantasia",
-      "sprite_id": "npc_ishwara_rune_seller",
+      "sprite_id": "npc_ch4_burrowdeep_lampwright",
       "placements": [
         {
           "scene_path": "res://scenes/world/chapter4/interiors/BurrowdeepLampwrightHome.tscn",
@@ -10896,11 +10929,11 @@
             11
           ]
         },
-        "placeholder_color": "#9b9b6e"
+        "placeholder_color": "#c0b050"
       },
       "assets": {
-        "overworld_sprite": "res://assets/sprites/npc_ch3_valenport_grocer_overworld_sheet.png",
-        "sprite_sheet": "res://assets/sprites/npc_ishwara_rune_seller_sheet.png"
+        "overworld_sprite": "res://assets/sprites/ch4/npc/npc_ch4_burrowdeep_lampwright_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/ch4/npc/npc_ch4_burrowdeep_lampwright_sheet.png"
       }
     },
     {
@@ -10908,7 +10941,7 @@
       "name": "Pak Ladle",
       "role": "Juru masak lorong",
       "town": "Burrowdeep, Timur Aulantasia",
-      "sprite_id": "npc_oakhaven_grocer",
+      "sprite_id": "npc_ch4_burrowdeep_tunnelcook",
       "placements": [
         {
           "scene_path": "res://scenes/world/chapter4/interiors/BurrowdeepTunnelcookHome.tscn",
@@ -10950,11 +10983,11 @@
             11
           ]
         },
-        "placeholder_color": "#a8a266"
+        "placeholder_color": "#d8d4cc"
       },
       "assets": {
-        "overworld_sprite": "res://assets/sprites/npc_ch3_solis_grocer_overworld_sheet.png",
-        "sprite_sheet": "res://assets/sprites/npc_oakhaven_grocer_sheet.png"
+        "overworld_sprite": "res://assets/sprites/ch4/npc/npc_ch4_burrowdeep_tunnelcook_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/ch4/npc/npc_ch4_burrowdeep_tunnelcook_sheet.png"
       }
     },
     {

@@ -75,7 +75,7 @@ Setelah Tahap 1, perahu markas bisa berlayar ke Sungai Timur (pilihan "Sungai Ti
 | 4.4.3 Musyawarah Lorong | Masuk balai musyawarah (`BurrowdeepMoot.tscn`) di deret utara | Musyawarah Kobold; peti 600 Potch | `ch4_burrow_moot_done` |
 | 4.4.4 Dua Ribu Nama | Tambang Kelabu layar 1 (gerbang barat kota) | Penampungan pengungsi bersama Ren | `ch4_mine_entered` |
 | 4.4.5 Dudukan Meriam | Tambang Kelabu layar 7: lori di layar 5, api unggun di layar 4 | Bos Mesin Penggali Jiwa; Vane kabur; rombongan pindah ke Burrowdeep | `ch4_cannon_damaged` |
-| 4.4.6 Lorong Keluar | Otomatis di Burrowdeep | Pilihan "Mulai sekarang" / "Siapkan dulu", lalu War Battle lorong. **Batas Skrit.** Gerbang barat runtuh sejak `ch4_cannon_damaged` | `ch4_mine_sealed` (setelah `ch4_s4_06b_sealed`) |
+| 4.4.6 Lorong Keluar | Otomatis di gerbang barat Burrowdeep, atau bicara dengan Kepala Lorong di sana | Pilihan "Mulai sekarang" / "Siapkan dulu", lalu War Battle lorong. **Batas Skrit.** Gerbang barat runtuh sejak `ch4_cannon_damaged` | `ch4_mine_sealed` (setelah `ch4_s4_06b_sealed`) |
 
 Sejak `ch4_mine_sealed`, Brineport dan Sunscar punya dermaga yang saling menyeberang.
 

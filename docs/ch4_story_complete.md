@@ -365,9 +365,9 @@ Objektif tahap: Kobold dipaksa menggali dudukan Soul Cannon; penampungan pengung
 - Tata letak Burrowdeep (data `story`, `west_exit`, dan `extra_interiors` di `tools/build_ch4_towns.py`): balai musyawarah (`interiors/BurrowdeepMoot.tscn`, bangunan `VillageHall` di slot kosong deret utara), Corvina di depan kios selatan, Skrit di dekat kios timur, pintu lorong sembilan di mulut tambang tua (`MineEntrance`), dan gerbang lorong empat puluh di ujung barat (palang sampai `ch4_burrow_moot_done`, runtuhan sejak `ch4_cannon_damaged`).
 - 4.4.2 memuat baris `ch4_join_corvina` (Lyra dan Cassian bila direkrut) dan langsung merekrut Corvina.
 - 600 Potch dari 4.4.3 ada di peti balai musyawarah, karena dialog tidak bisa memberi Potch.
-- Ren (`npc_ch3_ren`) ikut perahu konvoi diam-diam dan menunggu di meja mandor Tambang Kelabu layar 1 sampai `ch4_mine_sealed`.
+- Ren (`npc_ch3_ren`) ikut perahu konvoi diam-diam dan menunggu di meja mandor tepat di dalam pintu timur Tambang Kelabu layar 1, sudah terlihat sejak rombongan masuk (sebelum 4.4.4) sampai `ch4_mine_sealed`. Selama itu (`ch4_burrow_moot_done` sampai `ch4_mine_sealed`) ia tidak ada di Balairung markas.
 - Mesin penggali berdiri di dudukan sebagai `NPC.tscn` (seperti Alpha), tanpa `HeavyEntranceCutscene`.
-- 4.4.5b memindahkan rombongan ke Burrowdeep (spawn `from_mine`). 4.4.6 dimulai saat peta Burrowdeep dimuat (`ExodusTrigger`), dengan pilihan "Mulai sekarang" / "Siapkan dulu" seperti 4.2.6 dan 4.3.6; selama itu lorong sembilan masih bisa dimasuki. Tidak ada `StoryTrigger` cadangan di layar 7.
+- 4.4.5b memindahkan rombongan ke Burrowdeep (spawn `from_mine`). 4.4.6 dimulai di gerbang barat (area `ExodusTrigger` memuat titik tibanya; Kepala Lorong menunggu di sana sebagai `ForemanExodus` dan bisa diajak bicara untuk memulainya), dengan pilihan "Mulai sekarang" / "Siapkan dulu" seperti 4.2.6 dan 4.3.6; selama itu lorong sembilan masih bisa dimasuki. Tidak ada `StoryTrigger` cadangan di layar 7.
 - Hadiah 2200 Potch 4.4.6 adalah `reward_potch` War Battle-nya; `victory_flag`-nya `ch4_mine_war_won`, dan `ch4_mine_sealed` dinyalakan `ch4_s4_06b_sealed`.
 - Fase tokoh kunci `ch4_grey_mine` (Raiden dan Bramwell, Guest Corvina) sudah ada di `story_party.json`.
 
@@ -375,7 +375,7 @@ Objektif tahap: Kobold dipaksa menggali dudukan Soul Cannon; penampungan pengung
 
 - **Objektif:** "Pengungsi ditahan di bawah tanah. Cari kota Kobold, Burrowdeep."
 - **Pemicu:** `triggers_on_map_entered` di `Burrowdeep.tscn`. `trigger_condition`: `required_flag` `ch4_howlfen_siege_won`, `blocked_by_flag` `ch4_burrowdeep_arrived`.
-- **Pemeran:** Raiden, Fenrik dan Bramwell bila di party (fase berakhir; tidak wajib), penjaga kacamata (`npc_ch4_burrowdeep_goggler`), Skrit (`NPC.tscn` di lorong pasar, sudah berdiri).
+- **Pemeran:** Raiden, Fenrik dan Bramwell bila di party (fase berakhir; tidak wajib), penjaga kacamata (`GogglerGate`, `npc_ch4_burrowdeep_goggler`) dan Skrit (`SkritGate`), keduanya `DialogueActor` ber-`starts_on_stage` di depan gerbang timur: sudah berdiri sejak peta dimuat, menghadap rombongan, lalu berjalan pergi ke barat. Setelah itu Skrit menunggu di pasar (`NPC.tscn`).
 - **Dialog kunci:**
   > **Penjaga Kacamata:** Orang tinggi. Satu, dua, tiga. Kepala kalian kena lentera. Tunduk. Bayar dua keping.
   > **Raiden:** Kami cari orang-orang dari Brineport. Dibawa ke tambang.

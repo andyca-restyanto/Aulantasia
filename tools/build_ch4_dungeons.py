@@ -441,10 +441,12 @@ def mine_lamps(s):
 
 
 def build_mine_1():
-    # Penampungan: meja mandor dan buku daftar (4.4.4 saat masuk); Ren menunggu di sana sampai tambang ditutup.
+    # Penampungan: meja mandor dan buku daftar tepat di dalam pintu timur (4.4.4 saat masuk, pemain di 16, 0,5).
+    # Ren sudah di sana sejak pertama kali masuk sampai tambang ditutup; jangan memberinya `required_flag` dari
+    # flag yang baru dinyalakan akhir dialog itu.
     s = cliff_path(1, (mine_scene(2), "from_east"), (BURROWDEEP, "from_mine"), False, "mine")
     mine_lamps(s)
-    decorate(s, random.Random(71), [("DocumentDesk.tscn", 4.0, -3.0, 0), ("Crate.tscn", 9.0, -3.2, 0),
+    decorate(s, random.Random(71), [("DocumentDesk.tscn", 12.7, -2.3, 0), ("Crate.tscn", 9.0, -3.2, 0),
                                     ("Crate.tscn", 10.2, -3.0, 30), ("Barrel.tscn", -8.0, 3.4, 0)])
     story = [("MineTrigger", "ch4_s4_04_grey_mine")]
     for name, dialogue in story:
@@ -455,8 +457,8 @@ def build_mine_1():
         s.node(f'[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/{name}"]',
                transform=xf(0, 1, 0), shape=shape)
     s.node(f'[node name="Ren" parent="Actors" instance={s.res("PackedScene", "res://scenes/world/NPC.tscn")}]',
-           transform=xf(6.0, 0, -2.2), npc_id='"npc_ch3_ren"', facing=2,
-           dialogue_ids='Array[String](["field_ch4_mine_ren"])', required_flag='"ch4_mine_entered"',
+           transform=xf(13.0, 0, -0.8), npc_id='"npc_ch3_ren"', facing=6,
+           dialogue_ids='Array[String](["field_ch4_mine_ren"])',
            blocked_by_flag='"ch4_mine_sealed"')
     return s
 

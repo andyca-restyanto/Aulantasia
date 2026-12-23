@@ -138,6 +138,8 @@ func _report_missing_cast(dialogue_id: String) -> void:
 			# Yang masuk belakangan dihitung di tempat berdirinya.
 			cast_id = actor.npc_id
 			present[cast_id] = actor.get_stage_position().distance_to(player.global_position)
+			if actor.starts_on_stage or actor.visible:
+				_report_unseen(dialogue_id, cast_id, actor, actor.get_sprite())
 		elif npc != null and npc.visible and npc.is_inside_tree():
 			cast_id = npc.npc_id
 			var distance: float = npc.global_position.distance_to(player.global_position)
@@ -154,6 +156,22 @@ func _report_missing_cast(dialogue_id: String) -> void:
 			push_warning("[DialogueCast] %s: pembicara '%s' berdiri %.1f unit dari pemain (di luar layar)." % [
 				dialogue_id, speaker_id, present[speaker_id]])
 		present[speaker_id] = 0.0
+
+
+## Build debug: menulis pemeran yang ada di peta tetapi tidak akan terlihat (tersembunyi, tembus pandang,
+## atau tanpa gambar).
+func _report_unseen(
+		dialogue_id: String, cast_id: String, member: Node3D, sprite: CharacterSprite3D) -> void:
+	var problem: String = ""
+	if not member.is_visible_in_tree() or not sprite.visible:
+		problem = "tersembunyi"
+	elif sprite.modulate.a < 1.0:
+		problem = "tembus pandang (alpha %.2f)" % sprite.modulate.a
+	elif sprite.texture == null:
+		problem = "tidak punya gambar"
+	if not problem.is_empty():
+		push_warning("[DialogueCast] %s: pemeran '%s' %s saat dialog dimulai." % [
+			dialogue_id, cast_id, problem])
 
 
 func _is_known_actor(actor_id: String) -> bool:

@@ -71,9 +71,16 @@ Palet per kota ada di `TOWNS` pada `tools/recolor_ch4_npcs.py`. Kepala (40% atas
 | Howlfen | `npc_ch4_howlfen_frogcatcher` | `npc_ch4_lycan_citizen` | ada | ada |
 | Burrowdeep | `npc_ch4_burrowdeep_villager` | `npc_ch4_kobold_citizen` | ada | ada |
 | Burrowdeep | `npc_ch4_burrowdeep_merchant` | `npc_ch4_kobold_citizen` | ada | ada |
-| Burrowdeep | `npc_ch4_burrowdeep_miner` | `npc_miner` | ada | - |
-| Burrowdeep | `npc_ch4_burrowdeep_foreman` | `npc_mine_foreman` | ada | - |
-| Burrowdeep | `npc_ch4_burrowdeep_laborer` | `npc_forge_assistant` | ada | - |
+| Burrowdeep | `npc_ch4_burrowdeep_miner` | `npc_ch4_kobold_citizen` | ada | ada |
+| Burrowdeep | `npc_ch4_burrowdeep_foreman` | `npc_ch4_kobold_citizen` | ada | ada |
+| Burrowdeep | `npc_ch4_burrowdeep_laborer` | `npc_ch4_kobold_citizen` | ada | ada |
+| Burrowdeep | `npc_ch4_burrowdeep_item_seller` | `npc_ch4_kobold_citizen` | ada | ada |
+| Burrowdeep | `npc_ch4_burrowdeep_rune_seller` | `npc_ch4_kobold_citizen` | ada | ada |
+| Burrowdeep | `npc_ch4_burrowdeep_tallyclerk` | `npc_ch4_kobold_citizen` | ada | ada |
+| Burrowdeep | `npc_ch4_burrowdeep_blaster` | `npc_ch4_kobold_citizen` | ada | ada |
+| Burrowdeep | `npc_ch4_burrowdeep_goggler` | `npc_ch4_kobold_citizen` | ada | ada |
+| Burrowdeep | `npc_ch4_burrowdeep_lampwright` | `npc_ch4_kobold_citizen` | ada | ada |
+| Burrowdeep | `npc_ch4_burrowdeep_tunnelcook` | `npc_ch4_kobold_citizen` | ada | ada |
 | Sunscar Terrace | `npc_ch4_sunscar_terrace_villager` | `npc_farmer` | ada | - |
 | Sunscar Terrace | `npc_ch4_sunscar_terrace_servant` | `npc_ishwara_tailor` | ada | - |
 | Sunscar Terrace | `npc_ch4_sunscar_terrace_salt_worker` | `npc_miner` | ada | - |
@@ -85,13 +92,13 @@ Palet per kota ada di `TOWNS` pada `tools/recolor_ch4_npcs.py`. Kepala (40% atas
 
 Sheet dan potret yang dirujuk `data/json/` (path langsung, atau `portrait_prefix` untuk potret). Gambar mentah dan acuan tidak dimuat game, jadi tidak dihitung.
 
-- Dirujuk data: 156 berkas.
+- Dirujuk data: 173 berkas.
 - Belum dirujuk: 0 berkas.
 
 ## 5. Ringkasan
 
 - Generated: 147/147 gambar mentah ada.
-- Recolor: 30/30 NPC general ada.
+- Recolor: 37/37 NPC general ada.
 
 ## 6. Melanjutkan
 

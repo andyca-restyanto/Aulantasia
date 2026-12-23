@@ -196,9 +196,35 @@ TOWNS = {
                       "closed_by": "ch4_cannon_damaged", "closed_inspect": "inspect_ch4_mine_collapsed"},
         "extra_spawns": {"from_mine": [-27.4, 0, 2.6], "from_moot": [5.0, 0, -5.9], "from_tunnel_nine": [23.0, 0, -6.4]},
         "extra_interiors": ["moot"],
+        # Penjaga Kacamata dan Skrit menatap rombongan Raiden di gerbang (4.4.1).
+        "npcs_face_party": True,
         "story": [
+            # Pemeran 4.4.1 di depan gerbang timur (`from_world` 25,4, 2,6): sudah berdiri sejak peta dimuat, lalu
+            # berjalan pergi ke luar tepi kiri layar. Skrit masih punya NPC di pasar dan Squint di rumahnya,
+            # tetapi keduanya jauh dari layar ini, dan `trigger_condition` yang sekali jalan mencegah mereka kembar.
+            # Jangan digeser ke z 3,7 atau lebih: di sana mereka tertutup atap rumah juru masak yang memudar.
+            {"kind": "actor", "name": "GogglerGate", "npc_id": "npc_ch4_burrowdeep_goggler",
+             "dialogue_id": "ch4_s4_01_burrowdeep_gate", "position": (22.9, 2.6), "on_stage": True,
+             "exit_offset": (-9.5, 0.0, 0.0), "leaves": True, "facing": "right"},
+            {"kind": "actor", "name": "SkritGate", "npc_id": "char_ch4_skrit",
+             "dialogue_id": "ch4_s4_01_burrowdeep_gate", "position": (21.9, 1.5), "on_stage": True,
+             "exit_offset": (-9.0, 0.0, 0.0), "leaves": True, "facing": "right", "move_speed": 5.5},
             {"kind": "trigger", "name": "GateTrigger", "dialogue_id": "ch4_s4_01_burrowdeep_gate", "position": (0.0, -20.0)},
-            {"kind": "trigger", "name": "ExodusTrigger", "dialogue_id": "ch4_s4_06_exodus_tunnels", "position": (3.0, -20.0)},
+            # 4.4.6 di gerbang barat (`from_mine` -27,4, 2,6): areanya memuat titik tibanya, jadi dialognya langsung mulai.
+            # Bukan `triggers_on_map_entered`, supaya setelah "Siapkan dulu" ia tidak terulang di tiap pintu kota, jauh
+            # dari Kepala Lorong. Ia menunggu di sana sampai War Battle dimenangkan dan bisa diajak bicara untuk memulai.
+            {"kind": "area", "name": "ExodusTrigger", "dialogue_id": "ch4_s4_06_exodus_tunnels", "position": (-26.6, 2.6),
+             "size": (4.0, 4.0)},
+            {"kind": "npc", "name": "ForemanExodus", "npc_id": "npc_ch4_burrowdeep_foreman", "position": (-24.8, 3.0),
+             "dialogue_ids": ["ch4_s4_06_exodus_tunnels"], "facing": "left", "required_flag": "ch4_cannon_damaged",
+             "blocked_by_flag": "ch4_mine_war_won"},
+            # 4.4.6b setelah menang: Kepala Lorong masih di tempat yang sama, Ren naik bersama pengungsi.
+            {"kind": "actor", "name": "ForemanSealed", "npc_id": "npc_ch4_burrowdeep_foreman",
+             "dialogue_id": "ch4_s4_06b_sealed", "position": (-24.8, 3.0), "on_stage": True,
+             "exit_offset": (9.5, 0.0, 0.0), "leaves": True, "facing": "left"},
+            {"kind": "actor", "name": "RenSealed", "npc_id": "npc_ch3_ren",
+             "dialogue_id": "ch4_s4_06b_sealed", "position": (-23.5, 1.8), "on_stage": True,
+             "exit_offset": (9.5, 0.0, 0.0), "leaves": True, "facing": "left"},
             {"kind": "door", "name": "DoorMoot", "target": "res://scenes/world/chapter4/interiors/BurrowdeepMoot.tscn",
              "position": (5.0, -6.9)},
             {"kind": "recruit", "name": "Corvina", "npc_id": "char_ch4_corvina", "position": (-9.0, 16.9),
@@ -397,7 +423,8 @@ def story_nodes(s, entries, actors, story):
                    transform=xf(0, 1, 0), shape=shape)
         elif kind == "actor":
             # DialogueActor: hanya tampil selama `dialogue_id`, masuk dari `enter_offset` pada `enter_node_id`
-            # (kosong = sejak awal), lalu pergi ke `exit_offset` dan hilang. Dialognya sekali jalan, jadi tidak kembar.
+            # lalu pergi ke `exit_offset` dan hilang. Dengan `on_stage` ia sudah berdiri di tempatnya sejak peta
+            # dimuat (selama dialognya masih bisa dimulai). Dialognya sekali jalan, jadi tidak kembar.
             ex, ey, ez = entry.get("enter_offset", (0.0, 0.0, 0.0))
             gx, gy, gz = entry.get("exit_offset", (0.0, 0.0, 0.0))
             s.node(f'[node name="{entry["name"]}" parent="{actors}" instance={s.res("PackedScene", "res://scenes/world/DialogueActor.tscn")}]',
@@ -406,7 +433,8 @@ def story_nodes(s, entries, actors, story):
                    enter_offset=f"Vector3({ex}, {ey}, {ez})", exit_offset=f"Vector3({gx}, {gy}, {gz})",
                    leaves_after_dialogue="true" if entry.get("leaves") else "false",
                    brake_distance=entry.get("brake_distance", 0.6), move_speed=entry.get("move_speed", 4.5),
-                   facing=FACING[entry.get("facing", "down")])
+                   facing=FACING[entry.get("facing", "down")],
+                   **({"starts_on_stage": "true"} if entry.get("on_stage") else {}))
         elif kind == "prop":
             prop(s, entry["name"], P + entry["prop"] + ".tscn", x, z, entry.get("yaw", 0.0), entry.get("scale", 1.0),
                  parent=actors if actors != "Actors" else "Props")
@@ -690,8 +718,11 @@ def build_extra_interior(town, kind):
         s.node('[node name="ExitDoor" parent="."]', target_scene_path=f'"res://scenes/world/chapter4/{data["scene"]}.tscn"',
                spawn_id='"from_moot"')
         entries = [
+            # Selama 4.4.6 Kepala Lorong ada di gerbang barat (`ForemanExodus`), jadi kursinya di sini kosong.
             {"kind": "npc", "name": "Foreman", "npc_id": "npc_ch4_burrowdeep_foreman", "position": (-0.8, -2.4),
-             "dialogue_ids": ["field_ch4_burrow_foreman"]},
+             "dialogue_ids": ["field_ch4_burrow_foreman"], "blocked_by_flag": "ch4_cannon_damaged"},
+            {"kind": "npc", "name": "ForemanReturned", "npc_id": "npc_ch4_burrowdeep_foreman", "position": (-0.8, -2.4),
+             "dialogue_ids": ["field_ch4_burrow_foreman"], "required_flag": "ch4_mine_sealed"},
             {"kind": "npc", "name": "TallyClerk", "npc_id": "npc_ch4_burrowdeep_tallyclerk", "position": (1.2, -2.4),
              "dialogue_ids": ["field_ch4_burrow_tallyclerk"]},
             {"kind": "trigger", "name": "MootTrigger", "dialogue_id": "ch4_s4_03_burrow_moot", "position": (0.0, -20.0)},

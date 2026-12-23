@@ -22,6 +22,9 @@ const KNOCKBACK: float = 0.45
 @export var npc_id: String = ""
 @export var dialogue_id: String = ""
 @export var enter_node_id: String = ""
+## Sudah berdiri di tempatnya sebelum dialog dimulai, selama `trigger_condition` dialognya terpenuhi.
+## Untuk tokoh yang menurut cerita sudah menunggu di sana dan pergi setelahnya; `enter_node_id` dikosongkan.
+@export var starts_on_stage: bool = false
 ## Kosong = tetap di tempat sampai dialog selesai.
 @export var exit_node_id: String = ""
 ## Saat dialog selesai ia berjalan dulu ke `exit_offset`, bukan langsung hilang.
@@ -42,6 +45,8 @@ var _destination: Vector3 = Vector3.ZERO
 var _is_leaving: bool = false
 var _is_seated: bool = false
 var _speed: float = 0.0
+## Dialognya sedang berjalan (hanya dipakai bila `starts_on_stage`).
+var _is_performing: bool = false
 
 @onready var _stage_position: Vector3 = position
 @onready var _sprite: CharacterSprite3D = %Sprite
@@ -53,6 +58,9 @@ func _ready() -> void:
 	add_to_group(PartyStage.CAST_GROUP)
 	_sprite.display_scale = miniature_scale
 	_sprite.setup(DataManager.get_actor(npc_id))
+	if starts_on_stage:
+		EventBus.flag_changed.connect(_on_event_bus_flag_changed)
+		_refresh_waiting()
 	EventBus.dialogue_node_shown.connect(_on_event_bus_dialogue_node_shown)
 	EventBus.dialogue_finished.connect(_on_event_bus_dialogue_finished)
 
@@ -151,6 +159,14 @@ func collapse(direction: float) -> void:
 	hide()
 
 
+## Tampil di tempatnya selama dialognya masih bisa dimulai; hilang bila tidak.
+func _refresh_waiting() -> void:
+	if GameState.can_trigger_dialogue(dialogue_id):
+		appear_at(get_stage_position())
+	else:
+		hide()
+
+
 func _move_to(destination: Vector3, speed: float) -> void:
 	_destination = destination
 	_speed = speed
@@ -173,6 +189,10 @@ func _stop() -> void:
 func _on_event_bus_dialogue_node_shown(shown_dialogue_id: String, node_id: String) -> void:
 	if shown_dialogue_id != dialogue_id:
 		return
+	if starts_on_stage and not _is_performing:
+		_is_performing = true
+		# Pengaman: tetap tampil walau dialog dimulai tanpa lewat pemicunya.
+		appear_at(get_stage_position())
 	if node_id == enter_node_id:
 		enter()
 	elif node_id == exit_node_id:
@@ -182,8 +202,15 @@ func _on_event_bus_dialogue_node_shown(shown_dialogue_id: String, node_id: Strin
 func _on_event_bus_dialogue_finished(finished_dialogue_id: String) -> void:
 	if finished_dialogue_id != dialogue_id:
 		return
+	_is_performing = false
 	if leaves_after_dialogue and visible:
 		_leave()
 		return
 	set_process(false)
 	hide()
+
+
+func _on_event_bus_flag_changed(_flag_name: String, _value: bool) -> void:
+	# Selama dialog dan saat berjalan pergi, tampilannya diatur dialog.
+	if not _is_performing and not _is_leaving:
+		_refresh_waiting()
