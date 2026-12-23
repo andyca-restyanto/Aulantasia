@@ -206,3 +206,33 @@ Aturan yang sama untuk kelimanya:
 
 - `python tools/audit_ch4_story.py` memeriksa flag yang dibaca tetapi belum dinyalakan, `dialogue_id` dan tujuan pintu di scene, spawn, dan kelima missable.
 - Kunci dan flag missable: `data/json/missables.json`. Letak rekrutan, peti, dan pintu: data `story` per kota di `tools/build_ch4_towns.py`.
+
+## Cabang dungeon (opsional)
+
+Tiap dungeon punya delapan layar tambahan dalam dua cabang. Tidak ada yang wajib, dan tidak ada yang melewati bos.
+
+| Dungeon | Pintu masuk cabang | Tuas jalan pintas | Keluar ke kota |
+|---|---|---|---|
+| Rantai Sungai Timur | Dinding utara layar 2 dan 3 | Kerekan di Jalur Pintu Air 4 | Rumah pompa Eastwatch |
+| Gudang Garam Bawah | Dinding utara layar 2 dan 3 | Tuas pintu baja di Bungker Mesiu 4 | Palka di lorong pelabuhan Brineport |
+| Kolam Bulan Tenggelam | Dinding utara layar 2 dan 3 | Batu cermin di Kuil Pantulan 4 | Gerbang utara Howlfen |
+| Tambang Kelabu | Dinding utara layar 2 dan 4 | Katup uap di Rel Lori Kobold 3 | Palka teras tambang Burrowdeep, tertutup setelah tambang runtuh |
+| Tujuh Menara | Dinding utara layar 3 dan 4 | Roda gerbang di Sayap Arsenal 3 | Pintu pelataran dalam Dawnspire |
+
+Pintu kota ada di layar 4 cabang B dan harus dibuka dari dalam dulu; setelah itu bisa dipakai masuk dan keluar. Peti Tambang Kelabu harus diambil sebelum tambangnya ditutup.
+
+## Cerita kota (opsional)
+
+Satu cerita di tiap kota, dimulai dengan berbicara kepada pemberinya. Tidak ada yang bisa terlewat, dan tidak ada yang menjadi syarat cerita utama atau rekrutan.
+
+| Kota | Cerita | Terbuka sejak | Pemberi cerita | Langkah |
+|---|---|---|---|---|
+| Eastwatch Ford | Gema di Balik Bendungan | `ch4_ford_cleared` | Warga Arungan | Baca papan di gerobak timur, tarik tali atas lalu tali tengah di bendungan tepi sungai, bawa arsip pulang |
+| Oakhaven Hollow | Benih Lumbung Musim Hujan | `ch4_hollow_cleared` dan `ch4_marlow_joined` | Tetua Hollow | Tiga karung benih, urutan bebas; yang di batang tumbang dijaga dua orang-orangan sawah |
+| Brineport | Lentera Kapal Tanpa Bendera | `ch4_brineport_sealed` | Buruh Dermaga | Lentera barat dermaga, tanda "dua pendek, satu panjang" di peti timur, lawan penyelundup |
+| Howlfen | Lagu Kabut untuk Anak-Anak Klan | `ch4_howlfen_siege_won` | Tetua Fenris | Sentuh batu kabut (barat), bulan (tengah), air (timur); salah urut mengulang |
+| Burrowdeep | Cetak Biru Rel Terdalam | `ch4_mine_sealed` | Skitter | Tiga potong gambar, urutan bebas; yang di kios timur dijaga dua mandor bayaran |
+| Sunscar Terrace | Cermin Suar di Puncak Angin | `ch4_amara_joined` | Pekerja Kolam Garam | Dua patokan, lalu putar lensa di kincir ke tenggara, miring dua garis |
+| Dawnspire Bastion | Nama-Nama di Dinding Fajar | `ch4_completed` | Pelayan Bastion | Tiga daftar nama, urutan bebas, lalu piagam di dinding pelataran tenggara |
+
+Ucapan para wakil kota di Dawnspire berubah menurut cerita kota mana saja yang sudah diselesaikan.

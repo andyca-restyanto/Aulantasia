@@ -24,6 +24,7 @@
 [ext_resource type="PackedScene" path="res://scenes/world/props/Torch.tscn" id="torch"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Stall.tscn" id="stall"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/VillageHall.tscn" id="villagehall"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/CellarHatch.tscn" id="cellarhatch"]
 [ext_resource type="Script" path="res://scripts/world/FlagBarrier.gd" id="flagbarrier"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Barricade.tscn" id="barricade"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Rock.tscn" id="rock"]
@@ -335,6 +336,15 @@ transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 24.
 [node name="Decor15" parent="Props" instance=ExtResource("villagehall")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 5.000, 0.000, -9.000)
 
+[node name="Decor16" parent="Props" instance=ExtResource("cellarhatch")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.300, 0.000, 9.600)
+
+[node name="Decor17" parent="Props" instance=ExtResource("minecart")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -1.500, 0.000, 8.600)
+
+[node name="Decor18" parent="Props" instance=ExtResource("orepile")]
+transform = Transform3D(0.6928, 0, 0.4000, 0, 0.8000, 0, -0.4000, 0, 0.6928, 0.600, 0.000, 7.200)
+
 [node name="WestFog" type="StaticBody3D" parent="Story"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -29.400, 0.000, 2.600)
 script = ExtResource("flagbarrier")
@@ -403,6 +413,23 @@ spawn_id = "eastern_burrowdeep"
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Story/WorldExit"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.000, 0.000)
 shape = SubResource("ExitShape")
+
+[node name="DoorBranch" parent="Story" instance=ExtResource("doorportal3d")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.300, 0.000, 11.000)
+target_scene_path = "res://scenes/world/chapter4/GreyMineB4.tscn"
+spawn_id = "from_town"
+required_flag = "ch4_grey_mine_exit_open"
+blocked_by_flag = "ch4_cannon_damaged"
+
+[node name="DoorBranchLocked" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.300, 0.000, 11.000)
+dialogue_id = "inspect_ch4_burrowdeep_hatch_locked"
+blocked_by_flag = "ch4_grey_mine_exit_open"
+
+[node name="DoorBranchSealed" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.300, 0.000, 11.000)
+dialogue_id = "inspect_ch4_burrowdeep_hatch_sealed"
+required_flag = "ch4_cannon_damaged"
 
 [node name="GogglerGate" parent="Actors" instance=ExtResource("dialogueactor")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 22.900, 0.000, 2.600)
@@ -517,6 +544,24 @@ blocked_by_flag = "ch4_mine_sealed"
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 23.000, 0.000, -7.400)
 dialogue_id = "inspect_ch4_tunnel_nine_sealed"
 required_flag = "ch4_mine_sealed"
+
+[node name="DrillCart" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -18.000, 0.000, 16.600)
+dialogue_id = "ch4_town_burrowdeep_piece_1"
+required_flag = "ch4_town_burrowdeep_started"
+blocked_by_flag = "ch4_town_burrowdeep_piece_1"
+
+[node name="DrillOre" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -25.000, 0.000, 16.000)
+dialogue_id = "ch4_town_burrowdeep_piece_2"
+required_flag = "ch4_town_burrowdeep_started"
+blocked_by_flag = "ch4_town_burrowdeep_piece_2"
+
+[node name="DrillStall" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 24.000, 0.000, 16.200)
+dialogue_id = "ch4_town_burrowdeep_piece_3"
+required_flag = "ch4_town_burrowdeep_started"
+blocked_by_flag = "ch4_town_burrowdeep_foremen_beaten"
 
 [node name="DialogueFacing" type="Node" parent="Story" node_paths=PackedStringArray("player")]
 script = ExtResource("dialoguefacing")

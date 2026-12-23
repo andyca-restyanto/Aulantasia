@@ -3,8 +3,8 @@
 [ext_resource type="PackedScene" path="res://scenes/world/FieldBase.tscn" id="fieldbase"]
 [ext_resource type="Script" path="res://scripts/world/HD2DWorldEnvironment.gd" id="hd2dworldenvironment"]
 [ext_resource type="Material" path="res://assets/textures/mat_grass_dark.tres" id="mat_grass_dark"]
-[ext_resource type="Material" path="res://assets/textures/mat_mound_grass.tres" id="mat_mound_grass"]
 [ext_resource type="Material" path="res://assets/textures/mat_planks.tres" id="mat_planks"]
+[ext_resource type="Material" path="res://assets/textures/mat_mound_grass.tres" id="mat_mound_grass"]
 [ext_resource type="Material" path="res://assets/textures/mat_water.tres" id="mat_water"]
 [ext_resource type="Script" path="res://scripts/world/TownBoundary.gd" id="townboundary"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Bush.tscn" id="bush"]
@@ -26,13 +26,13 @@ size = Vector3(110, 1, 110)
 material = ExtResource("mat_grass_dark")
 size = Vector3(52, 1.2, 13)
 
-[sub_resource type="BoxMesh" id="Land_CliffBase"]
-material = ExtResource("mat_mound_grass")
-size = Vector3(52, 1.2, 6)
-
 [sub_resource type="PlaneMesh" id="Patch_Road"]
 material = ExtResource("mat_planks")
 size = Vector2(42, 3.0)
+
+[sub_resource type="BoxMesh" id="Land_CliffBase"]
+material = ExtResource("mat_mound_grass")
+size = Vector3(52, 1.2, 6)
 
 [sub_resource type="PlaneMesh" id="Water_River"]
 material = ExtResource("mat_water")
@@ -55,6 +55,9 @@ size = Vector3(1.2, 2, 9.2)
 
 [node name="SunkenPool5" instance=ExtResource("fieldbase")]
 map_id = "eastern_sunken_pool_5"
+
+[node name="CameraRig" parent="."]
+follow_limits = Rect2(-15, -2.0, 30, 4.0)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 script = ExtResource("hd2dworldenvironment")
@@ -94,15 +97,15 @@ shape = SubResource("FloorShape")
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, -0.600, -1.500)
 mesh = SubResource("Land_LandMain")
 
-[node name="CliffBase" type="MeshInstance3D" parent="Ground"]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, -0.600, -11.000)
-mesh = SubResource("Land_CliffBase")
-
 [node name="Road" type="MeshInstance3D" parent="Ground"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.010, 0.500)
 cast_shadow = 0
 mesh = SubResource("Patch_Road")
 instance_shader_parameters/half_size = Vector2(21.0, 1.5)
+
+[node name="CliffBase" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, -0.600, -11.000)
+mesh = SubResource("Land_CliffBase")
 
 [node name="River" type="MeshInstance3D" parent="Ground"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, -0.428, 9.000)
@@ -118,62 +121,62 @@ shape = SubResource("RiverShape")
 [node name="North" type="Node3D" parent="Boundary"]
 script = ExtResource("townboundary")
 points = PackedVector2Array(-20.0, -4.6, 20.0, -4.6)
-piece = ExtResource("bush")
-piece_length = 1.6
 trees = Array[PackedScene]([ExtResource("pine")])
 tree_rows = 2
 tree_distance = 2.2
 tree_spacing = 2.4
+piece = ExtResource("bush")
+piece_length = 1.6
 
 [node name="EastNorth" type="Node3D" parent="Boundary"]
 script = ExtResource("townboundary")
 points = PackedVector2Array(20.0, -4.6, 20.0, -1.6)
-piece = ExtResource("bush")
-piece_length = 1.6
 trees = Array[PackedScene]([ExtResource("pine")])
 tree_rows = 1
 tree_distance = 2.2
 tree_spacing = 2.4
+piece = ExtResource("bush")
+piece_length = 1.6
 
 [node name="EastSouth" type="Node3D" parent="Boundary"]
 script = ExtResource("townboundary")
 points = PackedVector2Array(20.0, 2.6, 20.0, 4.6)
-piece = ExtResource("bush")
-piece_length = 1.6
 trees = Array[PackedScene]([ExtResource("pine")])
 tree_rows = 0
 tree_distance = 2.2
 tree_spacing = 2.4
+piece = ExtResource("bush")
+piece_length = 1.6
 
 [node name="South" type="Node3D" parent="Boundary"]
 script = ExtResource("townboundary")
 points = PackedVector2Array(20.0, 4.6, -20.0, 4.6)
-piece = ExtResource("fence")
-piece_length = 2.0
 trees = Array[PackedScene]([ExtResource("pine")])
 tree_rows = 0
 tree_distance = 2.2
 tree_spacing = 2.4
+piece = ExtResource("fence")
+piece_length = 2.0
 
 [node name="WestSouth" type="Node3D" parent="Boundary"]
 script = ExtResource("townboundary")
 points = PackedVector2Array(-20.0, 4.6, -20.0, 2.6)
-piece = ExtResource("bush")
-piece_length = 1.6
 trees = Array[PackedScene]([ExtResource("pine")])
 tree_rows = 0
 tree_distance = 2.2
 tree_spacing = 2.4
+piece = ExtResource("bush")
+piece_length = 1.6
 
 [node name="WestNorth" type="Node3D" parent="Boundary"]
 script = ExtResource("townboundary")
 points = PackedVector2Array(-20.0, -1.6, -20.0, -4.6)
-piece = ExtResource("bush")
-piece_length = 1.6
 trees = Array[PackedScene]([ExtResource("pine")])
 tree_rows = 1
 tree_distance = 2.2
 tree_spacing = 2.4
+piece = ExtResource("bush")
+piece_length = 1.6
 
 [node name="EastCap" type="Node3D" parent="Boundary"]
 script = ExtResource("townboundary")

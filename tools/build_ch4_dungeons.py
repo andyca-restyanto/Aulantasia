@@ -6,23 +6,29 @@ Tambang Kelabu (tahap 4, `GreyMine1-7.tscn`, berjalan ke barat), Lorong Sembilan
 Jalankan dari root proyek: python tools/build_ch4_dungeons.py
 Tiap layar adalah jalan tebing dari barat ke timur: tebing di utara, sungai di selatan. Layar 1 kembali ke
 Eastwatch Ford (spawn `from_chain_post`); layar 4 berisi pos rantai, bos tahap 1, dan jalan pintas turun ke
-Eastwatch yang terbuka sejak `ch4_ledger_found`. Spawn `from_west` dan `from_east` sama dengan `maps.json`
+Eastwatch yang terbuka sejak `ch4_ledger_found`. Tiap dungeon juga punya delapan layar cabang
+(`{Scene}A1`-`A4`, `B1`-`B4`), jalan pintas bertuas, dan pintu keluar kota menurut `ch4_branch_layout.py`;
+`spawns` semua layar itu ditulis ke `maps.json` dari tata letak yang sama. Spawn `from_west` dan `from_east` sama dengan `maps.json`
 (`eastern_chain_post_{n}`). Data, dialog, dan peti ditulis bersama naskah tahap 1 (`docs/ch4_story_complete.md`).
 """
+import json
 import random
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_ch4_scenes import Scene, xf, prop, patch, water, land, environment, P  # noqa: E402
+import ch4_branch_layout as branch  # noqa: E402
 
 ROOT = Path(sys.argv[1] if len(sys.argv) > 1 else ".")
 OUT = ROOT / "scenes/world/chapter4"
 EAST_FORD = "res://scenes/world/chapter4/EastwatchFord.tscn"
 WEST_X, EAST_X = -20.0, 20.0
-EXIT_X = 19.4
 # Kedalaman kantong di belakang celah pintu; `MapExit` (x 18,9-19,9) tetap di dalamnya.
 CAP_DEPTH = 1.4
+EXIT_INSET = 0.6
+# Kamera berhenti sejauh ini dari tepi barat dan timur ruang (setengah lebar layarnya sekitar 7,5 unit).
+CAMERA_MARGIN = 5.0
 ROAD_Z = 0.5
 
 
@@ -38,9 +44,11 @@ def vault_scene(n):
 THEMES = {
     "chain": {"scene": "ChainPost", "map": "eastern_chain_post", "land": "res://assets/textures/mat_grass_dark.tres",
               "base": "res://assets/textures/mat_cliff.tres", "road": "res://assets/textures/mat_patch_dirt.tres",
-              "north": "Cliff.tscn", "south": "Fence.tscn", "trees": "Pine.tscn",
+              "north": "Cliff.tscn", "south": "Fence.tscn", "trees": "Pine.tscn", "cliff_offset": 2.0,
               "env": ("Color(1, 0.88, 0.74, 1)", 1.4, "Color(0.7, 0.74, 0.82, 1)", "Color(0.72, 0.78, 0.86, 1)",
                       "Color(0.82, 0.86, 0.9, 1)")},
+    # `cliff_offset`: tebing menjorok sekitar 2 unit ke dalam garis tabrakannya, jadi digeser keluar supaya pintu,
+    # peti, dan pemain di dekat dinding tidak tertimbun.
     # `rock_offset`: batu gua digeser ke luar garis tabrakannya; lihat `CAVE_*` di atas `cliff_path()`.
     # Gudang di bawah tanah: lantai papan, dinding batu, kanal garam di selatan, cahaya obor redup.
     "vault": {"scene": "SaltVault", "map": "eastern_salt_vault", "land": "res://assets/textures/mat_stone_brick.tres",
@@ -101,18 +109,70 @@ CAVE_DOOR_ROCKS = {
 CAVE_DOOR_FENCES = ("EastSouth", "WestSouth")
 
 
-def cliff_path(n, west, east, encounters, theme="chain", name="", map_id=""):
+def tidy(value):
+    """Bilangan bulat ditulis tanpa `.0`, seperti angka yang ditulis tangan."""
+    return int(value) if float(value).is_integer() else round(value, 3)
+
+
+def cave_door_rocks(half, north):
+    """Batu tampilan di sisi utara celah pintu: ujungnya tetap berhenti di z -1,6, dan jumlahnya mengikuti
+    kedalaman ruang (satu batu tiap 1,6 unit)."""
+    extra = 1.6 * max(0, round((north - branch.DEFAULT_NORTH) / 1.6))
+    if half == EAST_X and not extra:
+        return CAVE_DOOR_ROCKS
+    return {"EastNorth": f"{half}, {round(-5.24 - extra, 2)}, {half}, -3.64",
+            "WestNorth": f"-{half}, -3.16, -{half}, {round(-4.76 - extra, 2)}"}
+
+
+def split_north(half, north, doors, gap_pieces):
+    """Dinding utara dibagi di tiap pintu: (nama, titik, pakai potongan). Tabrakannya tetap menyambung."""
+    if not doors or not gap_pieces:
+        return [("North", f"{-half}, {-north}, {half}, {-north}", True)]
+    sides, x = [], -half
+    for n, (door_x, gap) in enumerate(sorted(doors), start=1):
+        sides.append((f"North{n}", f"{x}, {-north}, {door_x - gap}, {-north}", True))
+        sides.append((f"NorthDoor{n}", f"{door_x - gap}, {-north}, {door_x + gap}, {-north}", False))
+        x = door_x + gap
+    sides.append((f"North{len(doors) + 1}", f"{x}, {-north}, {half}, {-north}", True))
+    return sides
+
+
+def channel(s, n, x, bridge_z, north):
+    """Kanal selebar 3 unit yang memotong ruang; hanya jembatannya yang bisa dilewati."""
+    water(s, f"Channel{n}", x, round((5 - north - 3.4) / 2, 3), 3, round(north + 8.4, 3), shores="Vector4(1, 1, 0, 0)")
+    prop(s, f"Bridge{n}", P + "CanalBridge.tscn", x, bridge_z, 90)
+    for side, z0, z1 in (("North", -north, bridge_z - 1.0), ("South", bridge_z + 1.0, 4.6)):
+        shape = s.sub("BoxShape3D", f"Channel{n}{side}Shape", size=f"Vector3(2.6, 3, {round(z1 - z0, 3)})")
+        s.node(f'[node name="Channel{n}{side}" type="CollisionShape3D" parent="Walls"]',
+               transform=xf(x, 1.5, round((z0 + z1) / 2, 3)), shape=shape)
+
+
+def cliff_path(n, west, east, encounters, theme="chain", name="", map_id="", spec=None):
     """Kerangka satu layar lorong barat-timur; `west`/`east` = (scene, spawn[, required_flag]).
 
-    `west` `None` = buntu: tepi barat tertutup penuh. `name`/`map_id` mengganti nama scene dan peta tema."""
-    t = THEMES[theme]
+    `west` atau `east` `None` = buntu: tepinya tertutup penuh. `name`/`map_id` mengganti nama scene dan peta
+    tema. `n` boleh ID layar cabang, dengan ukuran, kanal, dan sekatnya di `spec` (`ch4_branch_layout.py`)."""
+    t, spec = THEMES[theme], spec or {}
+    half, bridge = float(spec.get("half", EAST_X)), spec.get("bridge", False)
+    north = branch.DEFAULT_NORTH if name else branch.room_north(theme, n)
+    south = 3.0 if bridge else 4.6
+    links = [] if name else [link for link in branch.ends(theme, n) if isinstance(link[0], float)]
+    town = {} if name else branch.BRANCHES.get(theme, {}).get("town", {})
+    kinds = [(side, options.get("door", "mine")) for side, _, _, options in links]
+    if town.get("room") == n:
+        kinds.append((town["x"], town.get("door", "mine")))
     s = Scene()
-    s.node(f'[node name="{name or t["scene"] + str(n)}" instance={s.res("PackedScene", "res://scenes/world/FieldBase.tscn")}]',
+    s.door_gaps = [(x, branch.DOOR_KINDS[kind]["gap"]) for x, kind in kinds]
+    s.node(f'[node name="{name or t["scene"] + str(n).upper()}" instance={s.res("PackedScene", "res://scenes/world/FieldBase.tscn")}]',
            map_id=f'"{map_id or t["map"] + "_" + str(n)}"')
+    # Kamera berhenti sebelum tepi ruang, jadi bagian luar tembok tidak memenuhi layar.
+    reach = max(half - CAMERA_MARGIN, 0.0)
+    s.node('[node name="CameraRig" parent="."]',
+           follow_limits=f"Rect2({tidy(-reach)}, {tidy(-north + 2.6)}, {tidy(reach * 2)}, {tidy(north - 0.6)})")
     environment(s, *t["env"])
     s.node('[node name="Ground" type="StaticBody3D" parent="."]')
-    for name in ("Props", "Actors", "Story"):
-        s.node(f'[node name="{name}" type="Node3D" parent="."]')
+    for part in ("Props", "Actors", "Story"):
+        s.node(f'[node name="{part}" type="Node3D" parent="."]')
     s.node('[node name="Walls" type="StaticBody3D" parent="."]')
     s.node('[node name="Boundary" type="Node3D" parent="."]')
     floor = s.sub("BoxShape3D", "FloorShape", size="Vector3(110, 1, 110)")
@@ -120,11 +180,28 @@ def cliff_path(n, west, east, encounters, theme="chain", name="", map_id=""):
            transform=xf(0, -0.5, 0), shape=floor)
     # Daratan dari kaki tebing (z -8) sampai z 5; di selatannya sungai yang tidak bisa diinjak. Kedua kotak
     # bersambung tanpa tumpang tindih: permukaan atasnya sama tinggi (y 0), jadi bagian yang menumpuk
-    # berkedip (z-fighting), paling jelas di Kolam Bulan Tenggelam.
-    land(s, "LandMain", 0, -1.5, 52, 13, t["land"])
-    land(s, "CliffBase", 0, -11, 52, 6, t["base"])
-    patch(s, "Road", t["road"], 0, ROAD_Z, 42, 3.0)
-    water(s, "River", 0, 9, 52, 8)
+    # berkedip (z-fighting), paling jelas di Kolam Bulan Tenggelam. Kanal memotong `LandMain`, dan airnya
+    # berhenti tepat di tepi sungai (z 5) dengan alasan yang sama.
+    channels = sorted(spec.get("channels", []))
+    if bridge:
+        land(s, "LandMain", 0, 0.4, 52, 5.8, t["land"])
+        patch(s, "Road", t["road"], 0, ROAD_Z, tidy(half * 2 + 2), 3.0)
+        water(s, "River", 0, 9, 52, 11.4)
+        water(s, "Moat", 0, -9.5, 52, 14)
+        for i, x in enumerate((-17.0, -3.0, 12.0)):
+            prop(s, f"FarTower{i + 1}", P + "FortTower.tscn", x, -9.5 - i % 2, 0, 1.2, y=-1.2)
+    else:
+        top = -(north + 3.4)
+        edges = [-26.0] + [x + side for x, _ in channels for side in (-1.5, 1.5)] + [26.0]
+        for i, (x0, x1) in enumerate(zip(edges[::2], edges[1::2]), start=1):
+            suffix = "" if not channels else str(i)
+            land(s, f"LandMain{suffix}", tidy((x0 + x1) / 2), tidy((top + 5) / 2), tidy(x1 - x0), tidy(5 - top), t["land"])
+            r0, r1 = max(x0, -half - 1.0), min(x1, half + 1.0)
+            patch(s, f"Road{suffix}", t["road"], tidy((r0 + r1) / 2), ROAD_Z, tidy(r1 - r0), 3.0)
+        land(s, "CliffBase", 0, tidy(top - 3), 52, 6, t["base"])
+        water(s, "River", 0, 9, 52, 8)
+        for i, (x, bridge_z) in enumerate(channels, start=1):
+            channel(s, i, x, bridge_z, north)
     river = s.sub("BoxShape3D", "RiverShape", size="Vector3(60, 3, 8)")
     s.node('[node name="River" type="CollisionShape3D" parent="Walls"]', transform=xf(0, 1.5, 9.6), shape=river)
 
@@ -132,46 +209,63 @@ def cliff_path(n, west, east, encounters, theme="chain", name="", map_id=""):
     cliff, fence = s.res("PackedScene", P + t["north"]), s.res("PackedScene", P + t["south"])
     pine = s.res("PackedScene", P + t["trees"])
     offset = t.get("rock_offset", 0.0)
-    for name, points, piece, length, rows in (
-            ("North", f"{WEST_X}, -4.6, {EAST_X}, -4.6", cliff, 1.6, 2),
-            ("EastNorth", f"{EAST_X}, -4.6, {EAST_X}, -1.6", cliff, 1.6, 1),
-            ("EastSouth", f"{EAST_X}, 2.6, {EAST_X}, 4.6", cliff, 1.6, 0),
-            ("South", f"{EAST_X}, 4.6, {WEST_X}, 4.6", fence, 2.0, 0),
-            *((("WestSouth", f"{WEST_X}, 4.6, {WEST_X}, 2.6", cliff, 1.6, 0),
-               ("WestNorth", f"{WEST_X}, -1.6, {WEST_X}, -4.6", cliff, 1.6, 1)) if west else
-              (("West", f"{WEST_X}, 4.6, {WEST_X}, -4.6", cliff, 1.6, 1),))):
-        if offset and name in CAVE_DOOR_ROCKS:
+    rocks = cave_door_rocks(half, north)
+    # Batu gua sudah berada di belakang bingkai pintunya, jadi dindingnya tidak perlu dibuka.
+    north_sides = split_north(half, north, s.door_gaps, not offset)
+    tree_rows = 0 if bridge else 2
+    for side, points, piece, length, rows in (
+            *((side, points, cliff if solid else None, 1.6, tree_rows) for side, points, solid in north_sides),
+            *((("EastNorth", f"{half}, {-north}, {half}, -1.6", cliff, 1.6, 0 if bridge else 1),
+               ("EastSouth", f"{half}, 2.6, {half}, {south}", cliff, 1.6, 0)) if east else
+              (("East", f"{half}, {-north}, {half}, {south}", cliff, 1.6, 0 if bridge else 1),)),
+            ("South", f"{half}, {south}, {-half}, {south}", fence, 2.0, 0),
+            *((("WestSouth", f"{-half}, {south}, {-half}, 2.6", cliff, 1.6, 0),
+               ("WestNorth", f"{-half}, -1.6, {-half}, {-north}", cliff, 1.6, 0 if bridge else 1)) if west else
+              (("West", f"{-half}, {south}, {-half}, {-north}", cliff, 1.6, 0 if bridge else 1),))):
+        if offset and side in rocks:
             # Tabrakan saja di garis asli, lalu batunya sendiri tanpa tebing di belakang.
-            s.node(f'[node name="{name}" type="Node3D" parent="Boundary"]', script=boundary,
+            s.node(f'[node name="{side}" type="Node3D" parent="Boundary"]', script=boundary,
                    points=f"PackedVector2Array({points})")
-            s.node(f'[node name="{name}Rocks" type="Node3D" parent="Boundary"]', script=boundary,
-                   points=f"PackedVector2Array({CAVE_DOOR_ROCKS[name]})", piece=piece, piece_length=length,
+            s.node(f'[node name="{side}Rocks" type="Node3D" parent="Boundary"]', script=boundary,
+                   points=f"PackedVector2Array({rocks[side]})", piece=piece, piece_length=length,
                    piece_offset=offset)
             continue
-        if offset and name in CAVE_DOOR_FENCES:
+        if offset and side in CAVE_DOOR_FENCES:
             piece, length, rows = fence, 2.0, 0
-        extra = {"piece_offset": offset} if offset and piece == cliff else {}
-        distance = CAVE_TREE_DISTANCE if offset else 2.2
-        s.node(f'[node name="{name}" type="Node3D" parent="Boundary"]', script=boundary,
-               points=f"PackedVector2Array({points})", piece=piece, piece_length=length,
-               trees=f"Array[PackedScene]([{pine}])", tree_rows=rows, tree_distance=distance, tree_spacing=2.4,
-               **extra)
+        shift = offset or t.get("cliff_offset", 0.0)
+        extra = {"piece_offset": shift} if shift and piece == cliff else {}
+        distance = CAVE_TREE_DISTANCE if offset else 2.2 + shift
+        if piece is None:
+            # Celah di belakang pintu: tabrakan dan pohon saja; pohonnya di belakang bingkai pintu.
+            distance = max(distance, 3.6)
+        else:
+            extra = {"piece": piece, "piece_length": length, **extra}
+        s.node(f'[node name="{side}" type="Node3D" parent="Boundary"]', script=boundary,
+               points=f"PackedVector2Array({points})", trees=f"Array[PackedScene]([{pine}])", tree_rows=rows,
+               tree_distance=distance, tree_spacing=2.4, **extra)
 
     # Celah pintu di tepi timur/barat ditutup kantong tabrakan berbentuk U di belakangnya, supaya pemain
     # tidak berjalan keluar tembok selama `MapExit`-nya belum aktif (flag belum menyala, baru muncul di
     # atasnya, atau sekembali dari pertarungan). Tanpa `piece`, jadi hanya tabrakan.
-    for name, sign, used in (("EastCap", 1.0, True), ("WestCap", -1.0, bool(west))):
+    for side, sign, used in (("EastCap", 1.0, bool(east)), ("WestCap", -1.0, bool(west))):
         if not used:
             continue
-        edge, back = EAST_X * sign, (EAST_X + CAP_DEPTH) * sign
+        edge, back = half * sign, (half + CAP_DEPTH) * sign
         points = f"{edge}, -1.6, {back}, -1.6, {back}, 2.6, {edge}, 2.6"
         if sign < 0:
             points = f"{edge}, 2.6, {back}, 2.6, {back}, -1.6, {edge}, -1.6"
-        s.node(f'[node name="{name}" type="Node3D" parent="Boundary"]', script=boundary,
+        s.node(f'[node name="{side}" type="Node3D" parent="Boundary"]', script=boundary,
                points=f"PackedVector2Array({points})")
     if west:
-        map_exit(s, "WestExit", -EXIT_X, *west)
-    map_exit(s, "EastExit", EXIT_X, *east)
+        map_exit(s, "WestExit", -(half - EXIT_INSET), *west)
+    if east:
+        map_exit(s, "EastExit", half - EXIT_INSET, *east)
+    for side, other, spawn, options in links:
+        north_door(s, f"Door{str(other).upper()}", side, north, options.get("door", "mine"), room_scene(theme, other),
+                   spawn, options.get("lock", ""), options.get("inspect", ""))
+    if town.get("room") == n:
+        north_door(s, "DoorTown", town["x"], north, town.get("door", "mine"),
+                   f"res://scenes/world/chapter4/{town['scene']}.tscn", town["spawn"], town["flag"], town["bar"])
     if encounters:
         s.node('[node name="EncounterManager" type="Node" parent="."]',
                script=s.res("Script", "res://scripts/world/EncounterManager.gd"))
@@ -181,6 +275,23 @@ def cliff_path(n, west, east, encounters, theme="chain", name="", map_id=""):
     s.node('[node name="DialogueFacing" type="Node" parent="Story" node_paths=PackedStringArray("player")]',
            script=s.res("Script", "res://scripts/world/DialogueFacing.gd"), player='NodePath("../../Player")')
     return s
+
+
+def room_scene(theme, room):
+    return f"res://scenes/world/chapter4/{THEMES[theme]['scene']}{str(room).upper()}.tscn"
+
+
+def north_door(s, name, x, north, kind, target, spawn, flag="", locked_dialogue=""):
+    """Pintu di dinding utara. Dengan `flag` pintunya baru bisa dipakai setelah flag itu menyala; sebelumnya
+    di tempat yang sama ada benda yang memutar `locked_dialogue`."""
+    prop(s, f"{name}Frame", P + ("MineEntrance.tscn" if kind == "mine" else "StoneDoorway.tscn"), x, -north)
+    z = round(-north + branch.DOOR_KINDS[kind]["point"], 2)
+    s.node(f'[node name="{name}" parent="Story" instance={s.res("PackedScene", "res://scenes/world/DoorPortal3D.tscn")}]',
+           transform=xf(x, 0, z), target_scene_path=f'"{target}"', spawn_id=f'"{spawn}"',
+           **({"required_flag": f'"{flag}"'} if flag else {}))
+    if flag:
+        s.node(f'[node name="{name}Locked" parent="Story" instance={s.res("PackedScene", "res://scenes/world/Inspectable.tscn")}]',
+               transform=xf(x, 0, z), dialogue_id=f'"{locked_dialogue}"', blocked_by_flag=f'"{flag}"')
 
 
 def flood(s, x, flag, inspect_dialogue, inspect_x):
@@ -219,13 +330,26 @@ def boss_room(s, npc_id, x, facing, flag, dialogue_id, dialogue_ids=None):
            transform=xf(0, 1, 0), shape=trigger)
 
 
+def is_near_door(s, x, margin=0.6):
+    return any(abs(x - door_x) < gap + margin for door_x, gap in s.door_gaps)
+
+
+def lamps(s, prefix, path, half=20.0, z=-3.9):
+    """Tiga lampu di dinding utara, kecuali yang menutupi pintu."""
+    for i, x in enumerate((-0.6 * half, 0.0, 0.6 * half)):
+        if not is_near_door(s, x):
+            prop(s, f"{prefix}{i + 1}", P + path, round(x, 2), z)
+
+
 def decorate(s, rng, items):
     for i, (path, x, z, yaw) in enumerate(items):
         prop(s, f"Prop{i + 1}", P + path, x, z, yaw)
     # Batu kecil di tepi tebing, jauh dari jalan.
     for i in range(6):
-        prop(s, f"Pebble{i + 1}", P + "Rock.tscn", round(rng.uniform(-17, 17), 2), round(rng.uniform(-4.0, -3.2), 2),
-             rng.uniform(0, 360), round(rng.uniform(0.6, 0.9), 2))
+        x, z = round(rng.uniform(-17, 17), 2), round(rng.uniform(-4.0, -3.2), 2)
+        yaw, scale = rng.uniform(0, 360), round(rng.uniform(0.6, 0.9), 2)
+        if not is_near_door(s, x):
+            prop(s, f"Pebble{i + 1}", P + "Rock.tscn", x, z, yaw, scale)
 
 
 def build_1():
@@ -284,8 +408,7 @@ def build_4():
 
 
 def vault_torches(s):
-    for i, x in enumerate((-12.0, 0.0, 12.0)):
-        prop(s, f"Torch{i + 1}", P + "Torch.tscn", x, -3.9)
+    lamps(s, "Torch", "Torch.tscn")
 
 
 def build_vault_1():
@@ -436,8 +559,7 @@ BURROWDEEP = "res://scenes/world/chapter4/Burrowdeep.tscn"
 
 
 def mine_lamps(s):
-    for i, x in enumerate((-12.0, 0.0, 12.0)):
-        prop(s, f"Torch{i + 1}", P + "Torch.tscn", x, -3.9)
+    lamps(s, "Torch", "Torch.tscn")
 
 
 def build_mine_1():
@@ -560,8 +682,7 @@ DAWNSPIRE = "res://scenes/world/chapter4/DawnspireBastion.tscn"
 
 
 def tower_lamps(s):
-    for i, x in enumerate((-12.0, 0.0, 12.0)):
-        prop(s, f"Lamp{i + 1}", P + "Lamp.tscn", x, -3.8)
+    lamps(s, "Lamp", "Lamp.tscn", z=-3.8)
 
 
 def mirror_room(s, screen, positions, plaque_x, gate_x):
@@ -639,6 +760,79 @@ def build_tower_6():
     return s
 
 
+PARTITIONS = {"chain": ("Fence", 2.0), "vault": ("StoneWall", 4.0), "mine": ("Fence", 2.0), "pool": ("Bush", 1.3),
+              "tower": ("StoneWall", 4.0)}
+LAMPS = {"vault": "Torch.tscn", "mine": "Torch.tscn", "tower": "Lamp.tscn", "pool": "Lamp.tscn"}
+
+
+def build_branch(theme, room):
+    """Satu layar cabang dari `ch4_branch_layout.py`."""
+    data = branch.BRANCHES[theme]
+    spec = data["rooms"][room]
+    exits = {"W": None, "E": None}
+    for side, other, spawn, _options in branch.ends(theme, room):
+        if side in exits:
+            exits[side] = (room_scene(theme, other), spawn)
+    s = cliff_path(room, exits["W"], exits["E"], spec.get("encounter", True), theme, spec=spec)
+    north = branch.room_north(theme, room)
+    if theme in LAMPS and not spec.get("bridge"):
+        lamps(s, "Light", LAMPS[theme], spec["half"], round(-north + 0.7, 2))
+    piece, length = PARTITIONS[theme]
+    for i, (x, z0, z1) in enumerate(spec.get("partitions", []), start=1):
+        s.node(f'[node name="Partition{i}" type="Node3D" parent="Boundary"]',
+               script=s.res("Script", "res://scripts/world/TownBoundary.gd"),
+               points=f"PackedVector2Array({x}, {z0}, {x}, {z1})", piece=s.res("PackedScene", f"{P}{piece}.tscn"),
+               piece_length=length, tree_rows=0)
+    if spec.get("rail"):
+        # Dua batang rel di sepanjang jalan; tanpa tabrakan.
+        bar = s.sub("BoxMesh", "RailMesh", material=s.res("Material", "res://assets/textures/mat_iron.tres"),
+                    size=f"Vector3({spec['half'] * 2}, 0.06, 0.1)")
+        for i, z in enumerate((-0.05, 1.05), start=1):
+            s.node(f'[node name="Rail{i}" type="MeshInstance3D" parent="Ground"]', transform=xf(0, 0.035, z), mesh=bar)
+    for i, (path, x, z, yaw) in enumerate(spec.get("props", []), start=1):
+        prop(s, f"Prop{i}", f"{P}{path}.tscn", x, z, yaw)
+    for name in ("lever", "note"):
+        if name not in spec:
+            continue
+        x, z, dialogue, path = spec[name]
+        if path:
+            prop(s, f"{name.title()}Prop", f"{P}{path}.tscn", x, round(z - 1.0, 2), 90 if path == "Minecart" else 0)
+        lock = next((o["lock"] for *_, o in data["links"] if "lock" in o), "")
+        s.node(f'[node name="{name.title()}" parent="Story" instance={s.res("PackedScene", "res://scenes/world/Inspectable.tscn")}]',
+               transform=xf(x, 0, z), dialogue_id=f'"{dialogue}"',
+               **({"blocked_by_flag": f'"{lock}"'} if name == "lever" else {}))
+    if "chest" in spec:
+        chest(s, room, *spec["chest"], data["table"])
+    return s
+
+
+def write_maps():
+    """`spawns` pintu utara di layar utama dan seluruh data peta layar cabang, dari tata letak yang sama."""
+    path = ROOT / "data/json/maps.json"
+    table = json.loads(path.read_text(encoding="utf-8"))
+    maps = table.get("maps", table)
+    for theme, data in branch.BRANCHES.items():
+        prefix = THEMES[theme]["map"]
+        for room in {end[0] for link in data["links"] for end in link[:2] if isinstance(end[0], int)}:
+            maps[f"{prefix}_{room}"]["spawns"].update(branch.door_spawns(theme, room))
+        for room, spec in data["rooms"].items():
+            edge = tidy(spec["half"] - 4)
+            sides = {side for side, *_ in branch.ends(theme, room)}
+            spawns = {name: [x, 0, ROAD_Z] for side, name, x in
+                      (("W", "from_west", -edge), ("E", "from_east", edge)) if side in sides}
+            spawns.update(branch.door_spawns(theme, room))
+            entry = {"display_name": f"{data['titles'][room[0]]} ({room[1]}/4)", "bgm": "bgm_dungeon_tension",
+                     "player_spawn": next(iter(spawns.values())), "spawns": spawns, "objectives_of": "eastern_map"}
+            if spec.get("encounter", True):
+                low, high = data["level"]
+                entry["random_encounters"] = {"encounter_id": data["encounter"], "min_distance": 26, "max_distance": 44,
+                                              "level_range": {"min": low, "max": high}}
+            maps[f"{prefix}_{room}"] = entry
+        town = data["town"]
+        maps[town["map"]]["spawns"][town["spawn"]] = [town["position"][0], 0, town["position"][1]]
+    path.write_text(json.dumps(table, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+
+
 if __name__ == "__main__":
     for name, build in (("ChainPost1", build_1), ("ChainPost2", build_2), ("ChainPost3", build_3),
                         ("ChainPost4", build_4), ("SaltVault1", build_vault_1), ("SaltVault2", build_vault_2),
@@ -653,3 +847,9 @@ if __name__ == "__main__":
         path = OUT / f"{name}.tscn"
         path.write_text(build().text(), encoding="utf-8", newline="\n")
         print("TULIS", path)
+    for theme, data in branch.BRANCHES.items():
+        for room in data["rooms"]:
+            path = OUT / f"{THEMES[theme]['scene']}{room.upper()}.tscn"
+            path.write_text(build_branch(theme, room).text(), encoding="utf-8", newline="\n")
+            print("TULIS", path)
+    write_maps()

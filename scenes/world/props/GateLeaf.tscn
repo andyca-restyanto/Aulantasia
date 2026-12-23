@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/textures/mat_planks.tres" id="mat_planks"]
+[ext_resource type="Material" path="res://assets/textures/mat_iron.tres" id="mat_iron"]
+[ext_resource type="Material" path="res://assets/textures/mat_wood.tres" id="mat_wood"]
+
+[sub_resource type="StandardMaterial3D" id="dark"]
+albedo_color = Color(0.03, 0.03, 0.04, 1)
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="m0"]
+material = ExtResource("mat_planks")
+size = Vector3(3.7, 2.5, 0.16)
+
+[sub_resource type="BoxMesh" id="m1"]
+material = ExtResource("mat_iron")
+size = Vector3(3.6, 0.16, 0.08)
+
+[sub_resource type="BoxMesh" id="m2"]
+material = ExtResource("mat_iron")
+size = Vector3(3.6, 0.16, 0.08)
+
+[sub_resource type="BoxMesh" id="m3"]
+material = ExtResource("mat_wood")
+size = Vector3(3.4, 0.22, 0.16)
+
+[sub_resource type="BoxShape3D" id="s0"]
+size = Vector3(3.8, 3, 0.5)
+
+[node name="GateLeaf" type="StaticBody3D"]
+
+[node name="Leaf" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1.0000, -0.0000, 0, 0.0000, 1.0000, 0, 1.25, 0)
+mesh = SubResource("m0")
+
+[node name="BandLow" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1.0000, -0.0000, 0, 0.0000, 1.0000, 0, 0.6, 0.12)
+mesh = SubResource("m1")
+
+[node name="BandHigh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1.0000, -0.0000, 0, 0.0000, 1.0000, 0, 1.9, 0.12)
+mesh = SubResource("m2")
+
+[node name="Bar" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1.0000, -0.0000, 0, 0.0000, 1.0000, 0, 1.25, 0.16)
+mesh = SubResource("m3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("s0")

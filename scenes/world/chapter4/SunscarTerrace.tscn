@@ -32,6 +32,8 @@
 [ext_resource type="Script" path="res://scripts/world/StoryTrigger.gd" id="storytrigger"]
 [ext_resource type="Script" path="res://scripts/world/RecruitableNPC.gd" id="recruitablenpc"]
 [ext_resource type="PackedScene" path="res://scenes/world/NPC.tscn" id="npc"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/RuneStand.tscn" id="runestand"]
+[ext_resource type="Script" path="res://scripts/world/FlagVisibility.gd" id="flagvisibility"]
 [ext_resource type="Script" path="res://scripts/world/DialogueFacing.gd" id="dialoguefacing"]
 
 [sub_resource type="BoxShape3D" id="FloorShape"]
@@ -660,6 +662,55 @@ transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 22.
 dialogue_id = "inspect_ch4_aurel_crate_warm"
 required_flag = "ch4_sub_aurel_open"
 blocked_by_flag = "ch4_sub_aurel_active"
+
+[node name="BeaconLandMark" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -10.300, 0.000, 5.900)
+dialogue_id = "ch4_town_sunscar_mark_land"
+required_flag = "ch4_town_sunscar_started"
+blocked_by_flag = "ch4_town_sunscar_mark_land"
+
+[node name="BeaconSeaMark" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 14.400, 0.000, 15.400)
+dialogue_id = "ch4_town_sunscar_mark_sea"
+required_flag = "ch4_town_sunscar_started"
+blocked_by_flag = "ch4_town_sunscar_mark_sea"
+
+[node name="BeaconStand" parent="Props" instance=ExtResource("runestand")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 21.400, 0.000, -6.600)
+
+[node name="BeaconLens" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 21.400, 0.000, -5.600)
+dialogue_id = "ch4_town_sunscar_02_windpeak"
+required_flag = "ch4_town_sunscar_ready"
+blocked_by_flag = "ch4_town_sunscar_lit"
+
+[node name="BeaconLit" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 21.400, 0.000, -5.600)
+dialogue_id = "inspect_ch4_town_sunscar_beacon"
+required_flag = "ch4_town_sunscar_lit"
+
+[node name="BeaconGlow" type="Node3D" parent="Story"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 21.400, 0.000, -6.200)
+script = ExtResource("flagvisibility")
+required_flag = "ch4_town_sunscar_lit"
+
+[node name="Light" type="OmniLight3D" parent="Story/BeaconGlow"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 2.000, 0.000)
+light_color = Color(1, 0.86, 0.56, 1)
+light_energy = 2.4
+omni_range = 7.0
+
+[node name="PrismBeacon" parent="Actors" instance=ExtResource("dialogueactor")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 19.600, 0.000, -5.000)
+npc_id = "npc_ch4_sunscar_lensgrinder"
+dialogue_id = "ch4_town_sunscar_02_windpeak"
+enter_node_id = "l01"
+enter_offset = Vector3(-7.0, 0.0, 0.0)
+exit_offset = Vector3(-7.0, 0.0, 0.0)
+leaves_after_dialogue = true
+brake_distance = 0.6
+move_speed = 4.5
+facing = 6
 
 [node name="DialogueFacing" type="Node" parent="Story" node_paths=PackedStringArray("player")]
 script = ExtResource("dialoguefacing")

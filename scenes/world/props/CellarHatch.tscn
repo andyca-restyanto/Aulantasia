@@ -1,0 +1,83 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/textures/mat_stone_brick.tres" id="mat_stone_brick"]
+[ext_resource type="Material" path="res://assets/textures/mat_planks.tres" id="mat_planks"]
+[ext_resource type="Material" path="res://assets/textures/mat_wood.tres" id="mat_wood"]
+[ext_resource type="Material" path="res://assets/textures/mat_iron.tres" id="mat_iron"]
+
+[sub_resource type="StandardMaterial3D" id="dark"]
+albedo_color = Color(0.03, 0.03, 0.04, 1)
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="m0"]
+material = ExtResource("mat_stone_brick")
+size = Vector3(0.3, 0.5, 1.8)
+
+[sub_resource type="BoxMesh" id="m1"]
+material = ExtResource("mat_stone_brick")
+size = Vector3(0.3, 0.5, 1.8)
+
+[sub_resource type="BoxMesh" id="m2"]
+material = ExtResource("mat_stone_brick")
+size = Vector3(1.64, 0.5, 0.3)
+
+[sub_resource type="BoxMesh" id="m3"]
+material = SubResource("dark")
+size = Vector3(1.64, 0.04, 1.5)
+
+[sub_resource type="BoxMesh" id="m4"]
+material = ExtResource("mat_planks")
+size = Vector3(1.6, 0.3, 0.3)
+
+[sub_resource type="BoxMesh" id="m5"]
+material = ExtResource("mat_planks")
+size = Vector3(1.6, 0.18, 0.3)
+
+[sub_resource type="BoxMesh" id="m6"]
+material = ExtResource("mat_planks")
+size = Vector3(1.7, 1.5, 0.1)
+
+[sub_resource type="BoxMesh" id="m7"]
+material = ExtResource("mat_iron")
+size = Vector3(1.5, 0.12, 0.06)
+
+[sub_resource type="BoxShape3D" id="s0"]
+size = Vector3(2.3, 1.4, 1.9)
+
+[node name="CellarHatch" type="StaticBody3D"]
+
+[node name="RimLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1.0000, -0.0000, 0, 0.0000, 1.0000, -1.0, 0.25, 0)
+mesh = SubResource("m0")
+
+[node name="RimRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1.0000, -0.0000, 0, 0.0000, 1.0000, 1.0, 0.25, 0)
+mesh = SubResource("m1")
+
+[node name="RimBack" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1.0000, -0.0000, 0, 0.0000, 1.0000, 0, 0.25, -0.75)
+mesh = SubResource("m2")
+
+[node name="Hole" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1.0000, -0.0000, 0, 0.0000, 1.0000, 0, 0.03, 0.12)
+mesh = SubResource("m3")
+
+[node name="Step1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1.0000, -0.0000, 0, 0.0000, 1.0000, 0, 0.16, 0.7)
+mesh = SubResource("m4")
+
+[node name="Step2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1.0000, -0.0000, 0, 0.0000, 1.0000, 0, 0.1, 0.34)
+mesh = SubResource("m5")
+
+[node name="Lid" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9703, 0.2419, 0, -0.2419, 0.9703, 0, 1.12, -1.12)
+mesh = SubResource("m6")
+
+[node name="LidBar" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9703, 0.2419, 0, -0.2419, 0.9703, 0, 1.2, -1.05)
+mesh = SubResource("m7")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+shape = SubResource("s0")

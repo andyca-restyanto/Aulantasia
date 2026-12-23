@@ -572,6 +572,8 @@ Objektif tahap: lensa Sunscar dipakai memfokuskan Soul Cannon; Margravine diracu
 
 ## 7. Dungeon dan War Battle
 
+Tiap dungeon juga punya delapan layar cabang opsional; tabelnya di `docs/ch4_panduan_cerita.md`.
+
 ### 7.1 Rantai Sungai Timur (tahap 1)
 
 Sudah dibuat: `tools/build_ch4_dungeons.py` (`ChainPost1-4.tscn`, `map_id` `eastern_chain_post_{n}`).
@@ -784,6 +786,23 @@ Setiap titik tanpa jalan kembali punya **baris peringatan** dari rekan party (`c
 2. **Gudang garam.** Tiga `Inspectable` peti; hanya satu (`ch4_sub_aurel_02_crate` *(baru)*) menyalakan `ch4_sub_aurel_active` dan memberi `aurel_lens_mold` *(baru, Key Item: "Cetakan Lensa Induk")*. Dua lainnya baris "Petinya hangat. Isinya cuma garam." Tanpa pertarungan.
 3. **Kembali (`ch4_sub_aurel_done`, sudah ada).** `trigger_condition`: `required_flag` `ch4_sub_aurel_active`, `not_recruited`.
 - **Terlewat:** tungku kaca dingin, `Inspectable` "abu di tungku sudah dingin; Aurel pergi" (`ch4_sub_aurel_locked`).
+
+### 8.3 Cerita kota (opsional), sudah dibuat
+
+Dialog dan flag-nya berawalan `ch4_town_{ford,hollow,brineport,howlfen,burrowdeep,sunscar,dawnspire}_`: `_started`, flag tiap langkah, lalu `_done`. Naskahnya di `dialogue.json`.
+
+| Kota | Cerita | Terbuka sejak | Pemberi cerita | Langkah |
+|---|---|---|---|---|
+| Eastwatch Ford | Gema di Balik Bendungan | `ch4_ford_cleared` | Warga Arungan | Baca papan di gerobak timur, tarik tali atas lalu tali tengah di bendungan tepi sungai, bawa arsip pulang |
+| Oakhaven Hollow | Benih Lumbung Musim Hujan | `ch4_hollow_cleared` dan `ch4_marlow_joined` | Tetua Hollow | Tiga karung benih, urutan bebas; yang di batang tumbang dijaga dua orang-orangan sawah |
+| Brineport | Lentera Kapal Tanpa Bendera | `ch4_brineport_sealed` | Buruh Dermaga | Lentera barat dermaga, tanda "dua pendek, satu panjang" di peti timur, lawan penyelundup |
+| Howlfen | Lagu Kabut untuk Anak-Anak Klan | `ch4_howlfen_siege_won` | Tetua Fenris | Sentuh batu kabut (barat), bulan (tengah), air (timur); salah urut mengulang |
+| Burrowdeep | Cetak Biru Rel Terdalam | `ch4_mine_sealed` | Skitter | Tiga potong gambar, urutan bebas; yang di kios timur dijaga dua mandor bayaran |
+| Sunscar Terrace | Cermin Suar di Puncak Angin | `ch4_amara_joined` | Pekerja Kolam Garam | Dua patokan, lalu putar lensa di kincir ke tenggara, miring dua garis |
+| Dawnspire Bastion | Nama-Nama di Dinding Fajar | `ch4_completed` | Pelayan Bastion | Tiga daftar nama, urutan bebas, lalu piagam di dinding pelataran tenggara |
+
+- Pertarungannya `battle_ch4_town_{hollow_scarecrows,brineport_smugglers,burrowdeep_foremen}`.
+- Key Item: `ford_ration_archive`, `nakhoda_false_seal`, `burrow_drill_blueprint` (ketiganya diserahkan di akhir), dan `dawn_accord_charter` (disimpan pemain).
 
 ## 9. Hadiah progres
 

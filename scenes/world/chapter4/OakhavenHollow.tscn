@@ -27,6 +27,8 @@
 [ext_resource type="Script" path="res://scripts/world/RecruitableNPC.gd" id="recruitablenpc"]
 [ext_resource type="PackedScene" path="res://scenes/world/NPC.tscn" id="npc"]
 [ext_resource type="PackedScene" path="res://scenes/world/Inspectable.tscn" id="inspectable"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Sack.tscn" id="sack"]
+[ext_resource type="PackedScene" path="res://scenes/world/DialogueActor.tscn" id="dialogueactor"]
 [ext_resource type="Script" path="res://scripts/world/DialogueFacing.gd" id="dialoguefacing"]
 
 [sub_resource type="BoxShape3D" id="FloorShape"]
@@ -319,6 +321,57 @@ required_flag = "ch4_sub_wren_active"
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 8.600, 0.000, 5.600)
 dialogue_id = "inspect_ch4_wren_treehouse_empty"
 required_flag = "ch4_sub_wren_locked"
+
+[node name="SeedLogPile" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -26.000, 0.000, -7.600)
+dialogue_id = "ch4_town_hollow_seed_1"
+required_flag = "ch4_town_hollow_started"
+blocked_by_flag = "ch4_town_hollow_seed_1"
+
+[node name="Prop" parent="Story/SeedLogPile" instance=ExtResource("sack")]
+transform = Transform3D(0.9397, 0, 0.3420, 0, 1.0000, 0, -0.3420, 0, 0.9397, -0.200, 0.000, -0.900)
+
+[node name="SeedOldTree" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 10.000, 0.000, 16.400)
+dialogue_id = "ch4_town_hollow_seed_2"
+required_flag = "ch4_town_hollow_started"
+blocked_by_flag = "ch4_town_hollow_seed_2"
+
+[node name="Prop" parent="Story/SeedOldTree" instance=ExtResource("sack")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.000, -0.900)
+
+[node name="SeedFallenLog" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 22.000, 0.000, 16.400)
+dialogue_id = "ch4_town_hollow_seed_3"
+required_flag = "ch4_town_hollow_started"
+blocked_by_flag = "ch4_town_hollow_scarecrows_beaten"
+
+[node name="Prop" parent="Story/SeedFallenLog" instance=ExtResource("sack")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.200, 0.000, -0.900)
+
+[node name="MarlowGranary" parent="Actors" instance=ExtResource("dialogueactor")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -4.900, 0.000, 5.200)
+npc_id = "char_ch4_marlow"
+dialogue_id = "ch4_town_hollow_01_granary"
+enter_node_id = "l01"
+enter_offset = Vector3(8.5, 0.0, -1.8)
+exit_offset = Vector3(8.5, 0.0, -1.8)
+leaves_after_dialogue = true
+brake_distance = 0.6
+move_speed = 4.5
+facing = 0
+
+[node name="MarlowRain" parent="Actors" instance=ExtResource("dialogueactor")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -4.900, 0.000, 5.200)
+npc_id = "char_ch4_marlow"
+dialogue_id = "ch4_town_hollow_02_first_rain"
+enter_node_id = "start"
+enter_offset = Vector3(8.5, 0.0, -1.8)
+exit_offset = Vector3(8.5, 0.0, -1.8)
+leaves_after_dialogue = true
+brake_distance = 0.6
+move_speed = 4.5
+facing = 0
 
 [node name="DialogueFacing" type="Node" parent="Story" node_paths=PackedStringArray("player")]
 script = ExtResource("dialoguefacing")

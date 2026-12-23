@@ -39,6 +39,9 @@ const WORLD_COLLISION_MASK: int = 1
 @export_range(0.0, 5.0, 0.05) var look_ahead_distance: float = 0.0
 @export_range(0.1, 10.0, 0.1) var look_ahead_smoothing: float = 2.5
 @export_range(0.5, 20.0, 0.1) var look_ahead_speed: float = 5.0
+## Batas (X, Z) tempat kamera boleh mengikuti target, supaya bagian luar ruangan tidak memenuhi layar.
+## Ukuran nol = tanpa batas. Geseran adegan tetap berlaku di atasnya.
+@export var follow_limits: Rect2 = Rect2()
 ## Kamera maju selama titiknya berada di dalam benda padat.
 @export var avoids_geometry: bool = false
 
@@ -88,7 +91,7 @@ func _physics_process(delta: float) -> void:
 	if target == null:
 		return
 	_update_look_ahead(delta)
-	var goal: Vector3 = target.global_position + target_offset + _shot_offset + _look_ahead
+	var goal: Vector3 = _limit(target.global_position + _look_ahead) + target_offset + _shot_offset
 	if follow_smoothing <= 0.0:
 		global_position = goal
 	else:
@@ -98,12 +101,20 @@ func _physics_process(delta: float) -> void:
 		_avoid_geometry(delta)
 
 
+func _limit(point: Vector3) -> Vector3:
+	if not follow_limits.has_area():
+		return point
+	return Vector3(
+		clampf(point.x, follow_limits.position.x, follow_limits.end.x), point.y,
+		clampf(point.z, follow_limits.position.y, follow_limits.end.y))
+
+
 ## Memindahkan rig langsung ke target tanpa smoothing (dipakai saat spawn/teleport).
 func snap_to_target() -> void:
 	if target != null:
 		_look_ahead = Vector3.ZERO
 		_last_target_position = target.global_position
-		global_position = target.global_position + target_offset + _shot_offset
+		global_position = _limit(target.global_position) + target_offset + _shot_offset
 
 
 ## Sudut kamera sementara yang ditumpuk di atas setelan scene: pengali jarak, tambahan kemiringan,

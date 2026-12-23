@@ -182,6 +182,13 @@ def build_ford():
            target_scene_path='"res://scenes/world/chapter4/interiors/EastwatchFordInn.tscn"')
     s.node(f'[node name="DoorItemShop" parent="Story" instance={door}]', transform=xf(5.0, 0, -4.23),
            target_scene_path='"res://scenes/world/chapter4/interiors/EastwatchFordItemShop.tscn"')
+    # Rumah pompa: ujung Terowongan Rantai (`ch4_branch_layout.py`), terkunci dari dalam sampai palangnya diangkat.
+    s.node(f'[node name="DoorPumpHouse" parent="Story" instance={door}]', transform=xf(17.6, 0, -3.98),
+           target_scene_path='"res://scenes/world/chapter4/ChainPostB4.tscn"', spawn_id='"from_town"',
+           required_flag='"ch4_chain_post_exit_open"')
+    s.node(f'[node name="PumpHouseLocked" parent="Story" instance={s.res("PackedScene", "res://scenes/world/Inspectable.tscn")}]',
+           transform=xf(17.6, 0, -3.98), dialogue_id='"inspect_ch4_ford_pump_house_locked"',
+           blocked_by_flag='"ch4_chain_post_exit_open"')
 
     for i, (path, x, z, yaw) in enumerate((
             ("Lamp.tscn", 1.4, -2.9, 0), ("Lamp.tscn", 9.4, -2.9, 0), ("Lamp.tscn", -6.2, -2.6, 0),
@@ -191,7 +198,8 @@ def build_ford():
             ("Rowboat.tscn", RIVER_X - 0.1, -5.0, 85), ("Rowboat.tscn", RIVER_X + 0.1, 0.5, 92),
             ("Rowboat.tscn", RIVER_X + 0.1, 4.6, 95),
             ("FarmCart.tscn", 19.6, 4.3, 0), ("Handcart.tscn", 15.4, 4.4, 160), ("Sack.tscn", 13.6, 4.8, 0),
-            ("Stall.tscn", 11.8, -2.8, 0))):
+            ("Stall.tscn", 11.8, -2.8, 0), ("Barrel.tscn", 20.9, -3.6, 0), ("Barrel.tscn", 21.6, -4.2, 0),
+            ("LogPile.tscn", 21.8, -6.2, 90))):
         prop(s, f"Prop{i + 1}", P + path, x, z, yaw, y=-0.3 if path == "Rowboat.tscn" else 0.0)
     scatter(s, rng, "FarTree", [P + "Tree.tscn", P + "Pine.tscn"], -40, -18, -14, 10, 16)
     s.node(f'[node name="FarTower" parent="Props" instance={s.res("PackedScene", P + "WatchTower.tscn")}]',
@@ -256,6 +264,20 @@ def build_ford():
            dialogue_id='"ch4_s1_06_river_unchained"', triggers_on_map_entered="true")
     s.node('[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/UnchainTrigger"]',
            transform=xf(0, 1, 0), shape=river_trigger)
+
+    # Cerita kota "Gema di Balik Bendungan" (`ch4_town_ford_*`): bendungan tua di tepi sungai, selatan dermaga rakit.
+    # Pemberi ceritanya Warga Arungan (npcs.json), jadi tidak ada pemicu otomatis.
+    for n, z in enumerate((4.6, 5.9)):
+        prop(s, f"DamGate{n + 1}", P + "GateLeaf.tscn", -12.6, z, 90, 0.45)
+    s.node(f'[node name="DamInspect" parent="Story" instance={inspect}]', transform=xf(-11.2, 0, 5.2),
+           dialogue_id='"ch4_town_ford_02_dam"', required_flag='"ch4_town_ford_started"',
+           blocked_by_flag='"ch4_town_ford_archive"')
+    s.node(f'[node name="DamQuiet" parent="Story" instance={inspect}]', transform=xf(-11.2, 0, 5.2),
+           dialogue_id='"inspect_ch4_town_ford_dam_quiet"', required_flag='"ch4_town_ford_archive"')
+    s.node(f'[node name="DamBoard" parent="Story" instance={inspect}]', transform=xf(17.4, 0, 3.6),
+           dialogue_id='"ch4_town_ford_board"', required_flag='"ch4_town_ford_started"',
+           blocked_by_flag='"ch4_town_ford_archive"')
+    prop(s, "DamSign", P + "RedMarker.tscn", 17.4, 4.6)
 
     # Kuda beban Brineport milik konvoi, dan kuda perang Dawnspire di pos tarif.
     s.node(f'[node name="ConvoyHorse" parent="Actors" instance={s.res("PackedScene", P + "HorseBrineport.tscn")}]',

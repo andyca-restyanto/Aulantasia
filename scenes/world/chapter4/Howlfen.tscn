@@ -20,6 +20,8 @@
 [ext_resource type="PackedScene" path="res://scenes/world/props/Stump.tscn" id="stump"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Lamp.tscn" id="lamp"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/WoodcutterHut.tscn" id="woodcutterhut"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/NorthGate.tscn" id="northgate"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/GateLeaf.tscn" id="gateleaf"]
 [ext_resource type="Script" path="res://scripts/world/FlagBarrier.gd" id="flagbarrier"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/FogWallNight.tscn" id="fogwallnight"]
 [ext_resource type="PackedScene" path="res://scenes/world/Inspectable.tscn" id="inspectable"]
@@ -706,6 +708,15 @@ transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 17.
 [node name="Decor12" parent="Props" instance=ExtResource("woodcutterhut")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -21.000, 0.000, -9.400)
 
+[node name="Decor13" parent="Props" instance=ExtResource("northgate")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 14.000, 0.000, -12.300)
+
+[node name="Decor14" parent="Props" instance=ExtResource("gateleaf")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 14.000, 0.000, -12.300)
+
+[node name="Decor15" parent="Props" instance=ExtResource("lamp")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 10.200, 0.000, -10.800)
+
 [node name="WestFog" type="StaticBody3D" parent="Story"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -29.400, 0.000, 2.600)
 script = ExtResource("flagbarrier")
@@ -747,6 +758,17 @@ spawn_id = "eastern_howlfen"
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Story/WorldExit"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.000, 0.000)
 shape = SubResource("ExitShape")
+
+[node name="DoorBranch" parent="Story" instance=ExtResource("doorportal3d")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 14.000, 0.000, -10.800)
+target_scene_path = "res://scenes/world/chapter4/SunkenPoolB4.tscn"
+spawn_id = "from_town"
+required_flag = "ch4_sunken_pool_exit_open"
+
+[node name="DoorBranchLocked" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 14.000, 0.000, -10.800)
+dialogue_id = "inspect_ch4_howlfen_north_gate_locked"
+blocked_by_flag = "ch4_sunken_pool_exit_open"
 
 [node name="SwampTrigger" type="Area3D" parent="Story"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 27.000, 0.000, -12.000)
@@ -867,6 +889,45 @@ transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 11.
 dialogue_id = "inspect_ch4_ulva_leaf_floating"
 required_flag = "ch4_sub_ulva_open"
 blocked_by_flag = "ch4_sub_ulva_leaf_3"
+
+[node name="StoneFog" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -9.000, 0.000, 16.600)
+dialogue_id = "ch4_town_howlfen_stone_1"
+required_flag = "ch4_town_howlfen_started"
+blocked_by_flag = "ch4_town_howlfen_stone_3"
+
+[node name="Prop" parent="Story/StoneFog" instance=ExtResource("rock")]
+transform = Transform3D(0.1216, 0, 0.6894, 0, 0.7000, 0, -0.6894, 0, 0.1216, 0.000, 0.000, 1.000)
+
+[node name="StoneMoon" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 6.400, 0.000, 16.600)
+dialogue_id = "ch4_town_howlfen_stone_2"
+required_flag = "ch4_town_howlfen_started"
+blocked_by_flag = "ch4_town_howlfen_stone_3"
+
+[node name="Prop" parent="Story/StoneMoon" instance=ExtResource("rock")]
+transform = Transform3D(-0.6578, 0, 0.2394, 0, 0.7000, 0, -0.2394, 0, -0.6578, 0.000, 0.000, 1.000)
+
+[node name="StoneWater" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 18.600, 0.000, 16.600)
+dialogue_id = "ch4_town_howlfen_stone_3"
+required_flag = "ch4_town_howlfen_started"
+blocked_by_flag = "ch4_town_howlfen_stone_3"
+
+[node name="Prop" parent="Story/StoneWater" instance=ExtResource("rock")]
+transform = Transform3D(-0.3500, 0, -0.6062, 0, 0.7000, 0, 0.6062, 0, -0.3500, 0.000, 0.000, 1.000)
+
+[node name="ThaneSong" parent="Actors" instance=ExtResource("dialogueactor")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 4.400, 0.000, 13.600)
+npc_id = "npc_ch4_howlfen_drummer"
+dialogue_id = "ch4_town_howlfen_02_fog_song"
+enter_node_id = "start"
+enter_offset = Vector3(7.0, 0.0, -1.2)
+exit_offset = Vector3(7.0, 0.0, -1.2)
+leaves_after_dialogue = true
+brake_distance = 0.6
+move_speed = 4.5
+facing = 2
 
 [node name="FullMoon" type="Node" parent="." node_paths=PackedStringArray("sun", "world_environment")]
 script = ExtResource("lighttransition")

@@ -208,7 +208,8 @@ for fn in glob.glob(os.path.join(ROOT, 'scenes/world/chapter4/**/*.tscn'), recur
     for block in open(fn, encoding='utf-8').read().split('\n[node ')[1:]:
         npc = re.search(r'^npc_id = "([^"]+)"', block, re.M)
         moves = [m for m in re.findall(r'^(?:enter|exit)_offset = Vector3\(([^)]*)\)', block, re.M)
-                 if any(float(x) for x in m.split(','))]
+                 # Yang terutama naik-turun layar memakai gambar depan atau belakang, bukan samping.
+                 if abs(float(m.split(',')[0])) > abs(float(m.split(',')[2])) * 0.5]
         if npc and moves and not has_side_art(npc.group(1)):
             crabs.append(f"{os.path.basename(fn)}: {block.split(chr(34))[1]} ({npc.group(1)})")
 print('\n== Berjalan tanpa gambar menyamping ==')

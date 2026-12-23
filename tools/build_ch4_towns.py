@@ -86,11 +86,17 @@ TOWNS = {
         "decor": [("Crate", -27.0, 16.2, 0, 1.0), ("Barrel", -26.0, 16.4, 0, 1.0), ("FishingNet", -14.0, 16.0, 0, 1.0),
                   ("Sack", 8.6, 16.2, 0, 1.0), ("Crate", 10.0, 16.0, 30, 1.0), ("Barrel", 24.0, 16.3, 0, 1.0),
                   ("Stall", -9.0, 5.8, 0, 1.0), ("Stall", 9.0, 5.8, 0, 1.0),
-                  ("Crate", 17.0, 16.1, 0, 1.0), ("Crate", 18.9, 16.1, 20, 1.0), ("FishingNet", 18.0, 16.4, 0, 0.8)],
+                  ("Crate", 17.0, 16.1, 0, 1.0), ("Crate", 18.9, 16.1, 20, 1.0), ("FishingNet", 18.0, 16.4, 0, 0.8),
+                  ("CellarHatch", 0.3, 9.6, 0, 1.0), ("Barrel", -1.4, 9.0, 0, 0.9)],
         # Tahap 2: balai Serikat di gudang landmark (pintu di depannya), kantor bea di belakang balai, dan
         # gudang garam bawah (`SaltVault1-5.tscn`) dari kantor bea; jalan pintasnya naik ke dermaga (`from_salt_vault`).
         "extra_spawns": {"from_guild_hall": [23.0, 0, -6.56], "from_salt_vault": [-8.0, 0, 14.6]},
         "story": [
+            # Pintu cabang dungeon (`ch4_branch_layout.py`): terkunci dari dalam sampai palangnya diangkat dari sana.
+            {"kind": "door", "name": "DoorBranch", "target": "res://scenes/world/chapter4/SaltVaultB4.tscn", "spawn": "from_town",
+             "position": (0.3, 11.0), "required_flag": "ch4_salt_vault_exit_open"},
+            {"kind": "inspect", "name": "DoorBranchLocked", "dialogue_id": "inspect_ch4_brineport_hatch_locked", "position": (0.3, 11.0),
+             "blocked_by_flag": "ch4_salt_vault_exit_open"},
             {"kind": "trigger", "name": "FogTrigger", "dialogue_id": "ch4_s2_01_brineport_fog", "position": (-27.0, -12.0)},
             # Nerys berlari dari arah dermaga ke rombongan yang baru masuk gerbang timur (`from_world`).
             {"kind": "actor", "name": "NerysFog", "npc_id": "char_ch4_nerys", "dialogue_id": "ch4_s2_01_brineport_fog",
@@ -133,13 +139,19 @@ TOWNS = {
         "decor": [("Rock", -2.0, 17.2, 0, 1.2), ("Rock", 2.0, 19.6, 60, 1.0), ("Rock", -4.4, 20.2, 120, 1.1),
                   ("Rock", 0.0, 15.6, 200, 0.9), ("Campfire", -1.0, 18.2, 0, 1.0), ("WatchTower", 23.0, -9.0, 0, 1.0),
                   ("Stump", 5.0, -9.0, 0, 1.0), ("Lamp", -9.0, 0.4, 0, 1.0), ("Lamp", 9.0, 0.4, 0, 1.0),
-                  ("Lamp", -9.0, 11.2, 0, 1.0), ("Lamp", 17.0, 11.2, 0, 1.0), ("WoodcutterHut", -21.0, -9.4, 0, 1.0)],
+                  ("Lamp", -9.0, 11.2, 0, 1.0), ("Lamp", 17.0, 11.2, 0, 1.0), ("WoodcutterHut", -21.0, -9.4, 0, 1.0),
+                  ("NorthGate", 14.0, -12.3, 0, 1.0), ("GateLeaf", 14.0, -12.3, 0, 1.0), ("Lamp", 10.2, -10.8, 0, 1.0)],
         # Tahap 3: lingkar batu (Fenrik) di selatan, pondok Ulva di barat laut, gerbang barat ke Kolam Bulan
         # Tenggelam (`SunkenPool1-5.tscn`), tertutup kabut sampai `ch4_howlfen_full_moon`.
         "west_exit": {"target": "res://scenes/world/chapter4/SunkenPool1.tscn", "spawn": "from_east",
                       "flag": "ch4_howlfen_full_moon", "inspect": "inspect_ch4_pool_path_fog"},
         "extra_spawns": {"from_pool": [-27.4, 0, 2.6]},
         "story": [
+            # Pintu cabang dungeon (`ch4_branch_layout.py`): terkunci dari dalam sampai palangnya diangkat dari sana.
+            {"kind": "door", "name": "DoorBranch", "target": "res://scenes/world/chapter4/SunkenPoolB4.tscn", "spawn": "from_town",
+             "position": (14.0, -10.8), "required_flag": "ch4_sunken_pool_exit_open"},
+            {"kind": "inspect", "name": "DoorBranchLocked", "dialogue_id": "inspect_ch4_howlfen_north_gate_locked", "position": (14.0, -10.8),
+             "blocked_by_flag": "ch4_sunken_pool_exit_open"},
             {"kind": "trigger", "name": "SwampTrigger", "dialogue_id": "ch4_s3_01_swamp_edge", "position": (27.0, -12.0)},
             # Pemeran 4.3.1 di depan gerbang timur (`from_world` 25,4, 2,6), di dalam layar dan cahaya `GateFill`, sebaris
             # dengan rombongan supaya arah ke titik tengahnya `right` (menyamping), bukan `down_right` (tampak menatap kamera).
@@ -187,7 +199,8 @@ TOWNS = {
                   ("OrePile", -27.0, 17.0, 0, 1.0), ("Minecart", -20.0, 18.0, 90, 1.0), ("Furnace", 8.0, 18.5, 0, 1.0),
                   ("Crystal", 14.0, 19.0, 0, 1.0), ("Crystal", -6.0, 19.5, 40, 0.8), ("Torch", -9.0, 5.6, 0, 1.0),
                   ("Torch", 9.0, 5.6, 0, 1.0), ("Torch", -9.0, -0.4, 0, 1.0), ("Torch", 9.0, -0.4, 0, 1.0),
-                  ("Stall", -9.0, 18.6, 0, 1.0), ("Stall", 24.0, 18.0, 0, 1.0), ("VillageHall", 5.0, -9.0, 0, 1.0)],
+                  ("Stall", -9.0, 18.6, 0, 1.0), ("Stall", 24.0, 18.0, 0, 1.0), ("VillageHall", 5.0, -9.0, 0, 1.0),
+                  ("CellarHatch", 0.3, 9.6, 0, 1.0), ("Minecart", -1.5, 8.6, 0, 1.0), ("OrePile", 0.6, 7.2, 30, 0.8)],
         # Tahap 4: balai musyawarah (`BurrowdeepMoot.tscn`) di slot kosong deret utara, gerbang lorong empat
         # puluh di barat ke Tambang Kelabu (`GreyMine1-7.tscn`), runtuh sejak `ch4_cannon_damaged`, dan lorong
         # sembilan (sub-story Skrit) di mulut tambang tua sampai `ch4_mine_sealed`.
@@ -199,6 +212,14 @@ TOWNS = {
         # Penjaga Kacamata dan Skrit menatap rombongan Raiden di gerbang (4.4.1).
         "npcs_face_party": True,
         "story": [
+            # Pintu cabang dungeon (`ch4_branch_layout.py`): terkunci dari dalam sampai palangnya diangkat dari sana.
+            {"kind": "door", "name": "DoorBranch", "target": "res://scenes/world/chapter4/GreyMineB4.tscn", "spawn": "from_town",
+             "position": (0.3, 11.0), "required_flag": "ch4_grey_mine_exit_open",
+             "blocked_by_flag": "ch4_cannon_damaged"},
+            {"kind": "inspect", "name": "DoorBranchLocked", "dialogue_id": "inspect_ch4_burrowdeep_hatch_locked", "position": (0.3, 11.0),
+             "blocked_by_flag": "ch4_grey_mine_exit_open"},
+            {"kind": "inspect", "name": "DoorBranchSealed", "dialogue_id": "inspect_ch4_burrowdeep_hatch_sealed",
+             "position": (0.3, 11.0), "required_flag": "ch4_cannon_damaged"},
             # Pemeran 4.4.1 di depan gerbang timur (`from_world` 25,4, 2,6): sudah berdiri sejak peta dimuat, lalu
             # berjalan pergi ke luar tepi kiri layar. Skrit masih punya NPC di pasar dan Squint di rumahnya,
             # tetapi keduanya jauh dari layar ini, dan `trigger_condition` yang sekali jalan mencegah mereka kembar.
@@ -295,7 +316,8 @@ TOWNS = {
         "background": "Color(0.86, 0.76, 0.68, 1)", "fog": "Color(0.92, 0.82, 0.72, 1)",
         "decor": [("FortKeep", -6.0, 18.8, 0, 1.0), ("FortTower", -24.0, 18.6, 0, 1.0), ("FortTower", 15.0, 18.6, 0, 1.0),
                   ("FortTower", 24.0, -9.0, 0, 0.9), ("Lamp", -9.0, 0.4, 0, 1.0), ("Lamp", 9.0, 0.4, 0, 1.0),
-                  ("Lamp", -9.0, 5.0, 0, 1.0), ("Lamp", 9.0, 5.0, 0, 1.0), ("Well", 6.0, 16.4, 0, 1.0)],
+                  ("Lamp", -9.0, 5.0, 0, 1.0), ("Lamp", 9.0, 5.0, 0, 1.0), ("Well", 6.0, 16.4, 0, 1.0),
+                  ("StoneDoorway", 19.0, -8.8, 0, 1.0)],
         # Tahap 5: Aldric di pos gerbang dalam (depan benteng selatan), balai Dewan (`DawnspireBastionCouncil.tscn`) di
         # balai kota landmark, dan gerbang barat ke Tujuh Menara (`SevenTowers1-6.tscn`) sejak `ch4_dawnspire_march`.
         "west_exit": {"target": "res://scenes/world/chapter4/SevenTowers1.tscn", "spawn": "from_east",
@@ -304,6 +326,11 @@ TOWNS = {
         "extra_interiors": ["council"],
         "npcs_face_party": True,
         "story": [
+            # Pintu cabang dungeon (`ch4_branch_layout.py`): terkunci dari dalam sampai palangnya diangkat dari sana.
+            {"kind": "door", "name": "DoorBranch", "target": "res://scenes/world/chapter4/SevenTowersB4.tscn", "spawn": "from_town",
+             "position": (19.0, -7.6), "required_flag": "ch4_seven_towers_exit_open"},
+            {"kind": "inspect", "name": "DoorBranchLocked", "dialogue_id": "inspect_ch4_dawnspire_court_door_locked", "position": (19.0, -7.6),
+             "blocked_by_flag": "ch4_seven_towers_exit_open"},
             # 4.5.2 di gerbang timur: Penjaga Bastion (`npcs.json`) sudah berjaga, Aldric berjalan turun dari kota lalu
             # kembali ke posnya. Jangan memasang NPC Aldric lain sebelum `ch4_regent_order_seen`, supaya tidak kembar.
             {"kind": "actor", "name": "AldricGate", "npc_id": "char_ch4_aldric", "dialogue_id": "ch4_s5_02_bastion_gate",
@@ -407,7 +434,7 @@ def story_nodes(s, entries, actors, story):
     """Node cerita (rekrutan, tokoh, benda yang diperiksa, pemicu, pintu), syaratnya lewat flag.
 
     `kind`: `recruit` (RecruitableNPC), `npc` (NPC.tscn, `npc_id` boleh ID monster atau karakter),
-    `inspect` (Inspectable), `trigger` (StoryTrigger yang berjalan saat peta dimuat), `door` (DoorPortal3D).
+    `inspect` (Inspectable, `prop` opsional), `glow` (lampu menurut flag), `trigger` (StoryTrigger yang berjalan saat peta dimuat), `door` (DoorPortal3D).
     """
     for entry in entries:
         x, z = entry.get("position", (0.0, -40.0))
@@ -427,6 +454,17 @@ def story_nodes(s, entries, actors, story):
         elif kind == "inspect":
             s.node(f'[node name="{entry["name"]}" parent="{story}" instance={s.res("PackedScene", "res://scenes/world/Inspectable.tscn")}]',
                    transform=xf(x, 0, z), dialogue_id=f'"{entry["dialogue_id"]}"', **flags)
+            if entry.get("prop"):
+                # Bendanya ikut muncul dan hilang (beserta tabrakannya) bersama titik periksanya.
+                name, dx, dz, yaw, scale = entry["prop"]
+                prop(s, "Prop", P + name + ".tscn", dx, dz, yaw, scale, parent=f"{story}/{entry['name']}")
+        elif kind == "glow":
+            # Cahaya yang menyala menurut flag, mis. suar yang sudah lurus.
+            s.node(f'[node name="{entry["name"]}" type="Node3D" parent="{story}"]', transform=xf(x, 0, z),
+                   script=s.res("Script", "res://scripts/world/FlagVisibility.gd"), **flags)
+            s.node(f'[node name="Light" type="OmniLight3D" parent="{story}/{entry["name"]}"]',
+                   transform=xf(0, entry["height"], 0), light_color=entry["color"], light_energy=entry["energy"],
+                   omni_range=entry["range"])
         elif kind == "door":
             s.node(f'[node name="{entry["name"]}" parent="{story}" instance={s.res("PackedScene", "res://scenes/world/DoorPortal3D.tscn")}]',
                    transform=xf(x, 0, z), target_scene_path=f'"{entry["target"]}"', spawn_id=f'"{entry.get("spawn", "")}"',
@@ -470,6 +508,102 @@ def story_nodes(s, entries, actors, story):
                  parent=actors if actors != "Actors" else "Props")
         else:
             raise ValueError(kind)
+
+
+def _town_story(town):
+    """Node cerita kota opsional (`ch4_town_*`): tiap langkah satu titik periksa yang hilang begitu selesai.
+
+    Pemberi ceritanya warga yang sudah berdiri di jalan (`dialogues` di npcs.json), jadi tidak ada pemicu otomatis
+    dan tidak ada yang menghalangi cerita utama.
+    """
+    p = f"ch4_town_{town}"
+
+    def step(name, dialogue, position, after, until, prop_=None):
+        entry = {"kind": "inspect", "name": name, "dialogue_id": dialogue, "position": position,
+                 "required_flag": after, "blocked_by_flag": until}
+        return {**entry, "prop": prop_} if prop_ else entry
+
+    def cast(name, npc_id, dialogue, position, offset, **extra):
+        return {"kind": "actor", "name": name, "npc_id": npc_id, "dialogue_id": dialogue, "position": position,
+                "enter_node_id": "start", "enter_offset": (offset[0], 0.0, offset[1]),
+                "exit_offset": (offset[0], 0.0, offset[1]), "leaves": True, **extra}
+
+    if town == "hollow":
+        return [
+            step("SeedLogPile", f"{p}_seed_1", (-26.0, -7.6), f"{p}_started", f"{p}_seed_1", ("Sack", -0.2, -0.9, 20, 1.0)),
+            step("SeedOldTree", f"{p}_seed_2", (10.0, 16.4), f"{p}_started", f"{p}_seed_2", ("Sack", 0.0, -0.9, 0, 1.0)),
+            step("SeedFallenLog", f"{p}_seed_3", (22.0, 16.4), f"{p}_started", f"{p}_scarecrows_beaten",
+                 ("Sack", 0.2, -0.9, 0, 1.0)),
+            cast("MarlowGranary", "char_ch4_marlow", f"{p}_01_granary", (-4.9, 5.2), (8.5, -1.8), enter_node_id="l01"),
+            cast("MarlowRain", "char_ch4_marlow", f"{p}_02_first_rain", (-4.9, 5.2), (8.5, -1.8)),
+        ]
+    if town == "brineport":
+        return [
+            step("SmugglerLantern", f"{p}_02_lantern", (-24.0, 15.4), f"{p}_started", f"{p}_lantern_read",
+                 ("PaperLantern", 0.0, -0.8, 0, 1.0)),
+            {"kind": "inspect", "name": "GuardedLantern", "dialogue_id": f"inspect_{p}_lantern", "position": (-24.0, 15.4),
+             "required_flag": f"{p}_lantern_read", "prop": ("PaperLantern", 0.0, -0.8, 0, 1.0)},
+            step("SmugglerCrate", f"{p}_03_signal", (22.4, 15.2), f"{p}_lantern_read", f"{p}_smugglers_beaten",
+                 ("Crate", 1.2, 0.2, 10, 1.0)),
+            cast("Smuggler", "npc_ch4_howlfen_siege_soldier", f"{p}_03_signal", (20.4, 15.0), (-8.0, 0.0),
+                 enter_node_id="right", facing="right"),
+            # Kapten Ilse keluar dari toko Rune-nya (pintu di 4,4, -7,6) menyeberangi jalan utama.
+            cast("IlseCaptains", "npc_ch4_brineport_rune_seller", f"{p}_04_captains", (3.2, 5.6), (1.2, -9.0)),
+        ]
+    if town == "howlfen":
+        return [step(name, f"{p}_stone_{n}", position, f"{p}_started", f"{p}_stone_3", ("Rock", dx, dz, n * 80, 0.7))
+                for n, (name, position, dx, dz) in enumerate((("StoneFog", (-9.0, 16.6), 0.0, 1.0),
+                                                              ("StoneMoon", (6.4, 16.6), 0.0, 1.0),
+                                                              ("StoneWater", (18.6, 16.6), 0.0, 1.0)), start=1)] + [
+            # Thane datang dari rumahnya di jalan selatan (pintu di 11,7, 11).
+            cast("ThaneSong", "npc_ch4_howlfen_drummer", f"{p}_02_fog_song", (4.4, 13.6), (7.0, -1.2), facing="left"),
+        ]
+    if town == "burrowdeep":
+        return [
+            step("DrillCart", f"{p}_piece_1", (-18.0, 16.6), f"{p}_started", f"{p}_piece_1"),
+            step("DrillOre", f"{p}_piece_2", (-25.0, 16.0), f"{p}_started", f"{p}_piece_2"),
+            step("DrillStall", f"{p}_piece_3", (24.0, 16.2), f"{p}_started", f"{p}_foremen_beaten"),
+        ]
+    if town == "sunscar":
+        return [
+            step("BeaconLandMark", f"{p}_mark_land", (-10.3, 5.9), f"{p}_started", f"{p}_mark_land"),
+            step("BeaconSeaMark", f"{p}_mark_sea", (14.4, 15.4), f"{p}_started", f"{p}_mark_sea"),
+            {"kind": "prop", "name": "BeaconStand", "prop": "RuneStand", "position": (21.4, -6.6)},
+            step("BeaconLens", f"{p}_02_windpeak", (21.4, -5.6), f"{p}_ready", f"{p}_lit"),
+            {"kind": "inspect", "name": "BeaconLit", "dialogue_id": f"inspect_{p}_beacon", "position": (21.4, -5.6),
+             "required_flag": f"{p}_lit"},
+            {"kind": "glow", "name": "BeaconGlow", "position": (21.4, -6.2), "required_flag": f"{p}_lit", "height": 2.0,
+             "color": "Color(1, 0.86, 0.56, 1)", "energy": 2.4, "range": 7.0},
+            cast("PrismBeacon", "npc_ch4_sunscar_lensgrinder", f"{p}_02_windpeak", (19.6, -5.0), (-7.0, 0.0),
+                 enter_node_id="l01", facing="right"),
+        ]
+    if town == "dawnspire":
+        accord = f"{p}_02_dawn_accord"
+        return [
+            step("NamesWell", f"{p}_names_1", (6.0, 14.7), f"{p}_started", f"{p}_names_1"),
+            step("NamesTower", f"{p}_names_2", (-24.0, 15.2), f"{p}_started", f"{p}_names_2"),
+            step("NamesLamp", f"{p}_names_3", (9.0, 5.9), f"{p}_started", f"{p}_names_3"),
+            {"kind": "prop", "name": "NameWall1", "prop": "StoneWall", "position": (20.6, 15.6)},
+            {"kind": "prop", "name": "NameWall2", "prop": "StoneWall", "position": (24.6, 15.6)},
+            step("WallBlank", f"inspect_{p}_wall_blank", (22.6, 16.8), "ch4_completed", f"{p}_ready"),
+            step("WallAccord", accord, (22.6, 16.8), f"{p}_ready", f"{p}_done"),
+            {"kind": "inspect", "name": "WallNames", "dialogue_id": f"inspect_{p}_wall", "position": (22.6, 16.8),
+             "required_flag": f"{p}_done"},
+            {"kind": "glow", "name": "WallGlow", "position": (22.6, 17.4), "required_flag": f"{p}_done", "height": 1.8,
+             "color": "Color(1, 0.84, 0.6, 1)", "energy": 1.6, "range": 6.0},
+            # Wakil tujuh kota sudah menunggu di dinding sejak semua nama terkumpul. Kapten Ilse pergi ke arah kamera
+            # karena gambar menyampingnya belum ada.
+        ] + [{"kind": "actor", "name": name, "npc_id": npc_id, "dialogue_id": accord, "position": position,
+              "on_stage": True, "exit_offset": exit_offset, "leaves": True, "facing": "up"}
+             for name, npc_id, position, exit_offset in (
+            ("AccordMargravine", "npc_ch4_margravine_isadora", (20.7, 17.0), (-8.0, 0.0, 0.0)),
+            ("AccordFord", "npc_ch4_eastwatch_ford_raftman", (19.4, 17.8), (-8.0, 0.0, 0.0)),
+            ("AccordHollow", "npc_ch4_hollow_elder", (20.3, 18.8), (-8.0, 0.0, 0.0)),
+            ("AccordBrineport", "npc_ch4_brineport_rune_seller", (21.7, 19.3), (0.0, 0.0, 3.0)),
+            ("AccordHowlfen", "npc_ch4_howlfen_fenris", (23.5, 19.3), (-10.0, 0.0, 0.0)),
+            ("AccordBurrowdeep", "npc_ch4_burrowdeep_skitter", (24.9, 18.8), (-11.0, 0.0, 0.0)),
+            ("AccordSunscar", "npc_ch4_sunscar_lensgrinder", (25.8, 17.8), (-12.0, 0.0, 0.0)))]
+    return []
 
 
 def build_town(town):
@@ -637,7 +771,7 @@ def build_town(town):
         inspect = s.res("PackedScene", "res://scenes/world/Inspectable.tscn")
         s.node(f'[node name="Ferry" parent="Story" instance={inspect}]', transform=xf(-4.0, 0, 18.0),
                dialogue_id=f'"field_ch4_{town}_ferry"')
-    story_nodes(s, data.get("story", []), "Actors", "Story")
+    story_nodes(s, data.get("story", []) + _town_story(town), "Actors", "Story")
     if data.get("night"):
         light = s.res("Script", "res://scripts/world/LightTransition.gd")
         s.node('[node name="FullMoon" type="Node" parent="." node_paths=PackedStringArray("sun", "world_environment")]',

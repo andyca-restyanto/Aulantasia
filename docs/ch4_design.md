@@ -160,7 +160,7 @@ Pengungsi Central yang menyeberang di Eastwatch Ford ditarik tarif Regent. Yang 
 | 5 | `ch4_s1_05_chain_post` | Dungeon Rantai Sungai Timur | Bos tahap 1; buku catatan pemeriksa ditemukan | `ch4_ledger_found` |
 | 6 | `ch4_s1_06_river_unchained` | Eastwatch Ford | War Battle: pasukan Dewan merebut kembali arungan. Menang menyalakan `ch4_river_east_open` dan perahu bebas sampai Eastwatch | `ch4_ford_cleared`, `ch4_hollow_cleared` |
 
-- **Dungeon:** Rantai Sungai Timur, empat layar, pos rantai di tebing.
+- **Dungeon:** Rantai Sungai Timur, empat layar, pos rantai di tebing. Seperti keempat dungeon Chapter 4 lain, ada delapan layar cabang opsional, jalan pintas bertuas, dan pintu keluar kota (`tools/ch4_branch_layout.py`, tabelnya di `CLAUDE.md`).
 - **Bos:** Kepala Pemeriksa Wabah.
 - **War Battle:** `war_ch4_eastwatch_ford`. Bertahan di dua tepi arungan; musuh menyeberang lewat petak air dangkal yang memperlambat (`terrain` baru `ford`). Pasukan Edda menjadi `fallback_units` rakit.
 
@@ -385,6 +385,7 @@ Chapter 4 menaikkan batas tempa tanpa bahan atau bijih. Sudah dimasukkan ke `upg
 | `blacksmith.json` | Tempa Lv 6-8 (`min_chapter` 4) |
 | `war_rules.json` | Unit enam petarung baru, `fenrik_clan`, `ulva_herbalists`, `kobold_tunnelers`, `dawnspire_guard`, `brineport_guild` |
 | `npcs.json` | 24 NPC general Timur `npc_ch4_{kota}_{peran}` (sheet recolor di `assets/sprites/ch4/npc/`) dan dua warga dasar ras |
+| `dialogue.json`, `encounters.json`, `items_equip.json`, `npcs.json` | Tujuh cerita kota opsional `ch4_town_*` (tabelnya di `docs/ch4_panduan_cerita.md`), dengan Tetua Fenris, Lulu, Bram, Skitter, dan Tusk-Ear Pip |
 | `castle.json` | `positions`, `specialists`, dan ucapan rekrutan Chapter 4; Rest Corner ber-`"service": "inn"` |
 
 Semua flag pemicunya hanya dinyalakan oleh konten Chapter 4 yang belum dibuat, jadi data ini tidak muncul di Chapter 1-3. Flag kemenangan pertarungan baru: `ch4_s{1-5}_boss_won`, `ch4_fenrik_beaten`, `ch4_moonmad_pack_calmed`, `ch4_sub_nerys_dockhands_beaten`, dan `ch4_sub_skrit_tunnel_cleared`.
