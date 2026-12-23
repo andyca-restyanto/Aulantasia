@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" path="res://scenes/world/props/Sack.tscn" id="sack"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Barrel.tscn" id="barrel"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Crate.tscn" id="crate"]
+[ext_resource type="Script" path="res://scripts/world/CastleResidentSpawner.gd" id="castleresidentspawner"]
 
 [node name="CastleItemShop" instance=ExtResource("shopinterior")]
 map_id = "castle_item_shop"
@@ -34,3 +35,7 @@ spawn_id = "from_item_shop"
 [node name="Shopkeeper" parent="."]
 town_id = "aethel_crown"
 facility_id = "item_shop"
+
+[node name="Residents" type="Node3D" parent="."]
+script = ExtResource("castleresidentspawner")
+area_id = "courtyard_item_shop"

@@ -1,0 +1,52 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/tex_cloth_cream.png" id="tex_cloth_cream"]
+
+[sub_resource type="StandardMaterial3D" id="ClothMaterial"]
+albedo_color = Color(0.3, 0.46, 0.7, 1)
+roughness = 0.95
+uv1_scale = Vector3(0.25, 0.25, 0.25)
+albedo_texture = ExtResource("tex_cloth_cream")
+uv1_triplanar = true
+texture_filter = 2
+
+[sub_resource type="PrismMesh" id="ClothMesh"]
+material = SubResource("ClothMaterial")
+size = Vector3(3, 2, 3.2)
+
+[sub_resource type="StandardMaterial3D" id="Dark"]
+albedo_color = Color(0.12, 0.09, 0.08, 1)
+roughness = 0.9
+
+[sub_resource type="PrismMesh" id="OpeningMesh"]
+material = SubResource("Dark")
+size = Vector3(1, 1.4, 0.06)
+
+[sub_resource type="StandardMaterial3D" id="Pole"]
+albedo_color = Color(0.42, 0.28, 0.18, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="RidgeMesh"]
+material = SubResource("Pole")
+size = Vector3(0.08, 0.08, 3.5)
+
+[sub_resource type="BoxShape3D" id="Collider"]
+size = Vector3(3, 2, 3.2)
+
+[node name="TentBlue" type="StaticBody3D"]
+
+[node name="Cloth" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.000, 0.000)
+mesh = SubResource("ClothMesh")
+
+[node name="Opening" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.700, 1.600)
+mesh = SubResource("OpeningMesh")
+
+[node name="Ridge" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 2.000, 0.000)
+mesh = SubResource("RidgeMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.000, 0.000)
+shape = SubResource("Collider")

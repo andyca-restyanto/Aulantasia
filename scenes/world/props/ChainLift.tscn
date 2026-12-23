@@ -1,0 +1,143 @@
+[gd_scene format=3]
+
+
+
+[sub_resource type="StandardMaterial3D" id="Wood"]
+albedo_color = Color(0.42, 0.29, 0.19, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Iron"]
+albedo_color = Color(0.34, 0.35, 0.4, 1)
+roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="Brass"]
+albedo_color = Color(0.8, 0.6, 0.28, 1)
+roughness = 0.4
+
+[sub_resource type="BoxMesh" id="DeckMesh"]
+material = SubResource("Wood")
+size = Vector3(1.9, 0.18, 1.6)
+
+[sub_resource type="BoxMesh" id="DeckRimMesh"]
+material = SubResource("Iron")
+size = Vector3(2.0, 0.1, 1.7)
+
+[sub_resource type="BoxMesh" id="Post1Mesh"]
+material = SubResource("Iron")
+size = Vector3(0.1, 2.3, 0.1)
+
+[sub_resource type="CylinderMesh" id="Chain1Mesh"]
+material = SubResource("Brass")
+top_radius = 0.035
+bottom_radius = 0.035
+height = 2.0
+radial_segments = 6
+
+[sub_resource type="BoxMesh" id="Post2Mesh"]
+material = SubResource("Iron")
+size = Vector3(0.1, 2.3, 0.1)
+
+[sub_resource type="CylinderMesh" id="Chain2Mesh"]
+material = SubResource("Brass")
+top_radius = 0.035
+bottom_radius = 0.035
+height = 2.0
+radial_segments = 6
+
+[sub_resource type="BoxMesh" id="Post3Mesh"]
+material = SubResource("Iron")
+size = Vector3(0.1, 2.3, 0.1)
+
+[sub_resource type="CylinderMesh" id="Chain3Mesh"]
+material = SubResource("Brass")
+top_radius = 0.035
+bottom_radius = 0.035
+height = 2.0
+radial_segments = 6
+
+[sub_resource type="BoxMesh" id="Post4Mesh"]
+material = SubResource("Iron")
+size = Vector3(0.1, 2.3, 0.1)
+
+[sub_resource type="CylinderMesh" id="Chain4Mesh"]
+material = SubResource("Brass")
+top_radius = 0.035
+bottom_radius = 0.035
+height = 2.0
+radial_segments = 6
+
+[sub_resource type="BoxMesh" id="TopMesh"]
+material = SubResource("Wood")
+size = Vector3(2.1, 0.14, 1.8)
+
+[sub_resource type="BoxMesh" id="RailMesh"]
+material = SubResource("Iron")
+size = Vector3(1.8, 0.08, 0.06)
+
+[sub_resource type="TorusMesh" id="WheelMesh"]
+material = SubResource("Brass")
+inner_radius = 0.2
+outer_radius = 0.32
+rings = 16
+ring_segments = 8
+
+[sub_resource type="BoxShape3D" id="Collider"]
+size = Vector3(2.0, 2.4, 1.7)
+
+[node name="ChainLift" type="StaticBody3D"]
+
+[node name="Deck" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.090, 0.000)
+mesh = SubResource("DeckMesh")
+
+[node name="DeckRim" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.080, 0.000)
+mesh = SubResource("DeckRimMesh")
+
+[node name="Post1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -0.920, 1.250, -0.740)
+mesh = SubResource("Post1Mesh")
+
+[node name="Chain1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -0.736, 3.300, -0.592)
+mesh = SubResource("Chain1Mesh")
+
+[node name="Post2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.920, 1.250, -0.740)
+mesh = SubResource("Post2Mesh")
+
+[node name="Chain2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.736, 3.300, -0.592)
+mesh = SubResource("Chain2Mesh")
+
+[node name="Post3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -0.920, 1.250, 0.740)
+mesh = SubResource("Post3Mesh")
+
+[node name="Chain3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -0.736, 3.300, 0.592)
+mesh = SubResource("Chain3Mesh")
+
+[node name="Post4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.920, 1.250, 0.740)
+mesh = SubResource("Post4Mesh")
+
+[node name="Chain4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.736, 3.300, 0.592)
+mesh = SubResource("Chain4Mesh")
+
+[node name="Top" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 2.440, 0.000)
+mesh = SubResource("TopMesh")
+
+[node name="Rail" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.950, -0.740)
+mesh = SubResource("RailMesh")
+
+[node name="Wheel" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 2.780, 0.000)
+mesh = SubResource("WheelMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.200, 0.000)
+shape = SubResource("Collider")

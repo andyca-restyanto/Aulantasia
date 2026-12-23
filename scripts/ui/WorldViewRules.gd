@@ -8,6 +8,9 @@ extends RefCounted
 const TABLE: String = "world_view"
 ## Sama dengan `steps` di `smooth()` pada tools/build_central_rivers.py.
 const CURVE_STEPS: int = 10
+## Key Item yang menambahkan jumlah peti tersisa pada nama dungeon.
+const ATLAS_ITEM: String = "world_atlas"
+const CHEST_FLAG: String = "chest_%s_opened"
 
 
 static func get_section(section: String) -> Dictionary:
@@ -33,10 +36,12 @@ static func get_region_offset(region_id: String) -> Vector2:
 
 ## Nama lokasi dari `locations` petanya di `maps.json`, jadi sama dengan yang tampil di peta.
 ##
-## Lokasi ber-`map` memakai nama peta itu. Selama flag `closed_until` belum menyala, namanya ditambah
+## Lokasi ber-`name` (dungeon) memakai nama itu, dan yang ber-`map` memakai nama peta itu. Selama flag `closed_until` belum menyala, namanya ditambah
 ## keterangan bahwa jalannya belum terbuka.
 static func get_location_name(location_id: String) -> String:
 	var location: Dictionary = DataManager.read_dict(get_section("locations"), location_id)
+	if location.has("name"):
+		return DataManager.read_string(location, "name", location_id)
 	if location.has("map"):
 		var map_id: String = DataManager.read_string(location, "map", "")
 		var map_name: String = DataManager.read_string(
@@ -49,6 +54,21 @@ static func get_location_name(location_id: String) -> String:
 	var locations: Dictionary = DataManager.read_dict(region, "locations")
 	return DataManager.read_string(
 		DataManager.read_dict(locations, location_id), "display_name", location_id)
+
+
+## Nama untuk ditulis di peta: pemilik Atlas juga melihat sisa peti lokasi yang punya `chests` (pola ID
+## peti di `loot.json`).
+static func get_location_label(location_id: String) -> String:
+	var location_name: String = get_location_name(location_id)
+	var location: Dictionary = DataManager.read_dict(get_section("locations"), location_id)
+	if not location.has("chests") or GameState.get_item_count(ATLAS_ITEM) == 0:
+		return location_name
+	var pattern: String = DataManager.read_string(location, "chests", "")
+	var remaining: int = 0
+	for chest_id: String in DataManager.get_ids("loot"):
+		if chest_id.match(pattern) and not GameState.get_flag(CHEST_FLAG % chest_id):
+			remaining += 1
+	return get_text("chests_left").format({"name": location_name, "count": remaining})
 
 
 static func get_location_position(location_id: String) -> Vector2:

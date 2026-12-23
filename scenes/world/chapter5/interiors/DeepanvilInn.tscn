@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/InnInterior.tscn" id="inninterior"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Shelf.tscn" id="shelf"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Hearth.tscn" id="hearth"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Bed.tscn" id="bed"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/TavernTable.tscn" id="taverntable"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Chair.tscn" id="chair"]
+
+[node name="DeepanvilInn" instance=ExtResource("inninterior")]
+map_id = "southern_deepanvil_inn"
+
+[node name="Furniture1" parent="Props" instance=ExtResource("shelf")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -2.400, 0.000, -2.700)
+
+[node name="Furniture2" parent="Props" instance=ExtResource("hearth")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.400, 0.000, -2.600)
+
+[node name="Furniture3" parent="Props" instance=ExtResource("bed")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 3.800, 0.000, 0.500)
+
+[node name="Furniture4" parent="Props" instance=ExtResource("bed")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 2.400, 0.000, 0.500)
+
+[node name="Counter" parent="Props"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -1.600, -0.350, -1.200)
+
+[node name="GuestLedger" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -1.900, -0.350, -1.100)
+
+[node name="Innkeeper" parent="."]
+town_id = "southern_deepanvil"
+
+[node name="GuestTable" parent="Props" instance=ExtResource("taverntable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -2.600, 0.000, 1.700)
+
+[node name="GuestChair1" parent="Props" instance=ExtResource("chair")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -3.200, 0.000, 0.960)
+
+[node name="GuestChair2" parent="Props" instance=ExtResource("chair")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -2.000, 0.000, 0.960)
+
+[node name="ResidentSpawn" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.000, -1.100)
+
+[node name="ExitDoor" parent="."]
+target_scene_path = "res://scenes/world/chapter5/Deepanvil.tscn"
+spawn_id = "from_inn"

@@ -1,0 +1,376 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/FieldBase.tscn" id="fieldbase"]
+[ext_resource type="Script" path="res://scripts/world/HD2DWorldEnvironment.gd" id="hd2dworldenvironment"]
+[ext_resource type="Material" path="res://assets/textures/mat_stone_brick.tres" id="mat_stone_brick"]
+[ext_resource type="Material" path="res://assets/textures/mat_patch_cobble.tres" id="mat_patch_cobble"]
+[ext_resource type="Material" path="res://assets/textures/mat_lava.tres" id="mat_water"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/FortTower.tscn" id="forttower"]
+[ext_resource type="Script" path="res://scripts/world/TownBoundary.gd" id="townboundary"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Fence.tscn" id="fence"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Rock.tscn" id="rock"]
+[ext_resource type="Script" path="res://scripts/world/MapExit.gd" id="mapexit"]
+[ext_resource type="Script" path="res://scripts/world/DialogueFacing.gd" id="dialoguefacing"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Cliff.tscn" id="cliff"]
+[ext_resource type="PackedScene" path="res://scenes/world/Inspectable.tscn" id="inspectable"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Barricade.tscn" id="barricade"]
+[ext_resource type="Script" path="res://scripts/world/StoryTrigger.gd" id="storytrigger"]
+[ext_resource type="PackedScene" path="res://scenes/world/NPC.tscn" id="npc"]
+
+[sub_resource type="BoxShape3D" id="FloorShape"]
+size = Vector3(110, 1, 110)
+
+[sub_resource type="BoxMesh" id="Land_LandMain"]
+material = ExtResource("mat_stone_brick")
+size = Vector3(52, 1.2, 5.8)
+
+[sub_resource type="PlaneMesh" id="Patch_Road"]
+material = ExtResource("mat_patch_cobble")
+size = Vector2(42, 3.0)
+
+[sub_resource type="PlaneMesh" id="Water_River"]
+material = ExtResource("mat_water")
+size = Vector2(52, 11.4)
+
+[sub_resource type="PlaneMesh" id="Water_Moat"]
+material = ExtResource("mat_water")
+size = Vector2(52, 14)
+
+[sub_resource type="BoxShape3D" id="RiverShape"]
+size = Vector3(60, 3, 8)
+
+[sub_resource type="BoxShape3D" id="EastExitShape"]
+size = Vector3(1, 2, 3.8)
+
+[sub_resource type="StandardMaterial3D" id="GatePost1Stone"]
+albedo_color = Color(0.42, 0.4, 0.42, 1)
+
+[sub_resource type="CylinderMesh" id="GatePost1PostMesh"]
+top_radius = 0.09
+bottom_radius = 0.14
+height = 0.8
+material = SubResource("GatePost1Stone")
+
+[sub_resource type="StandardMaterial3D" id="GatePost1Iron"]
+albedo_color = Color(0.6, 0.34, 0.2, 1)
+metallic = 0.4
+roughness = 0.6
+
+[sub_resource type="TorusMesh" id="GatePost1RingMesh"]
+inner_radius = 0.2
+outer_radius = 0.3
+rings = 16
+ring_segments = 8
+material = SubResource("GatePost1Iron")
+
+[sub_resource type="StandardMaterial3D" id="GatePost2Stone"]
+albedo_color = Color(0.42, 0.4, 0.42, 1)
+
+[sub_resource type="CylinderMesh" id="GatePost2PostMesh"]
+top_radius = 0.09
+bottom_radius = 0.14
+height = 0.8
+material = SubResource("GatePost2Stone")
+
+[sub_resource type="StandardMaterial3D" id="GatePost2Iron"]
+albedo_color = Color(0.6, 0.34, 0.2, 1)
+metallic = 0.4
+roughness = 0.6
+
+[sub_resource type="TorusMesh" id="GatePost2RingMesh"]
+inner_radius = 0.2
+outer_radius = 0.3
+rings = 16
+ring_segments = 8
+material = SubResource("GatePost2Iron")
+
+[sub_resource type="StandardMaterial3D" id="GatePost3Stone"]
+albedo_color = Color(0.42, 0.4, 0.42, 1)
+
+[sub_resource type="CylinderMesh" id="GatePost3PostMesh"]
+top_radius = 0.09
+bottom_radius = 0.14
+height = 0.8
+material = SubResource("GatePost3Stone")
+
+[sub_resource type="StandardMaterial3D" id="GatePost3Iron"]
+albedo_color = Color(0.6, 0.34, 0.2, 1)
+metallic = 0.4
+roughness = 0.6
+
+[sub_resource type="TorusMesh" id="GatePost3RingMesh"]
+inner_radius = 0.2
+outer_radius = 0.3
+rings = 16
+ring_segments = 8
+material = SubResource("GatePost3Iron")
+
+[sub_resource type="BoxShape3D" id="SiegeShape"]
+size = Vector3(1.2, 2, 9.2)
+
+[node name="CinderholdBridge" instance=ExtResource("fieldbase")]
+map_id = "southern_cinderhold_bridge"
+
+[node name="CameraRig" parent="."]
+follow_limits = Rect2(-15, -2.0, 30, 4.0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+script = ExtResource("hd2dworldenvironment")
+background_color = Color(0.34, 0.22, 0.2, 1)
+ambient_color = Color(0.7, 0.58, 0.58, 1)
+ambient_energy = 0.46
+fog_color = Color(0.52, 0.32, 0.26, 1)
+fog_density = 0.008
+glow_intensity = 0.6
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.6428, 0.5693, -0.5126, 0, 0.6691, 0.7431, 0.766, -0.4777, 0.4301, 0, 12, 0)
+light_color = Color(1, 0.74, 0.52, 1)
+light_energy = 1.15
+shadow_enabled = true
+shadow_blur = 1.5
+directional_shadow_mode = 2
+directional_shadow_max_distance = 60.0
+
+[node name="Ground" type="StaticBody3D" parent="."]
+
+[node name="Props" type="Node3D" parent="."]
+
+[node name="Actors" type="Node3D" parent="."]
+
+[node name="Story" type="Node3D" parent="."]
+
+[node name="Walls" type="StaticBody3D" parent="."]
+
+[node name="Boundary" type="Node3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, -0.500, 0.000)
+shape = SubResource("FloorShape")
+
+[node name="LandMain" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, -0.600, 0.400)
+mesh = SubResource("Land_LandMain")
+
+[node name="Road" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.010, 0.500)
+cast_shadow = 0
+mesh = SubResource("Patch_Road")
+instance_shader_parameters/half_size = Vector2(21.0, 1.5)
+
+[node name="River" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, -0.428, 9.000)
+cast_shadow = 0
+mesh = SubResource("Water_River")
+instance_shader_parameters/half_size = Vector2(26.0, 5.7)
+instance_shader_parameters/shore_sides = Vector4(1, 1, 0, 0)
+
+[node name="Moat" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, -0.428, -9.500)
+cast_shadow = 0
+mesh = SubResource("Water_Moat")
+instance_shader_parameters/half_size = Vector2(26.0, 7.0)
+instance_shader_parameters/shore_sides = Vector4(1, 1, 0, 0)
+
+[node name="River" type="CollisionShape3D" parent="Walls"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.500, 9.600)
+shape = SubResource("RiverShape")
+
+[node name="North" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(-20.0, -4.6, 20.0, -4.6)
+trees = Array[PackedScene]([ExtResource("rock")])
+tree_rows = 0
+tree_distance = 2.2
+tree_spacing = 2.4
+piece = ExtResource("fence")
+piece_length = 1.6
+
+[node name="EastNorth" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(20.0, -4.6, 20.0, -1.6)
+trees = Array[PackedScene]([ExtResource("rock")])
+tree_rows = 0
+tree_distance = 2.2
+tree_spacing = 2.4
+piece = ExtResource("fence")
+piece_length = 1.6
+
+[node name="EastSouth" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(20.0, 2.6, 20.0, 3.0)
+trees = Array[PackedScene]([ExtResource("rock")])
+tree_rows = 0
+tree_distance = 2.2
+tree_spacing = 2.4
+piece = ExtResource("fence")
+piece_length = 1.6
+
+[node name="South" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(20.0, 3.0, -20.0, 3.0)
+trees = Array[PackedScene]([ExtResource("rock")])
+tree_rows = 0
+tree_distance = 2.2
+tree_spacing = 2.4
+piece = ExtResource("fence")
+piece_length = 2.0
+
+[node name="West" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(-20.0, 3.0, -20.0, -4.6)
+trees = Array[PackedScene]([ExtResource("rock")])
+tree_rows = 0
+tree_distance = 2.2
+tree_spacing = 2.4
+piece = ExtResource("fence")
+piece_length = 1.6
+
+[node name="EastCap" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(20.0, -1.6, 21.4, -1.6, 21.4, 2.6, 20.0, 2.6)
+
+[node name="EastExit" type="Area3D" parent="Story"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 19.400, 0.000, 0.500)
+collision_layer = 0
+monitorable = false
+script = ExtResource("mapexit")
+target_scene_path = "res://scenes/world/chapter5/Cinderhold.tscn"
+spawn_id = "from_bridge"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/EastExit"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.000, 0.000)
+shape = SubResource("EastExitShape")
+
+[node name="DialogueFacing" type="Node" parent="Story" node_paths=PackedStringArray("player")]
+script = ExtResource("dialoguefacing")
+player = NodePath("../../Player")
+
+[node name="LavaGlow1" type="OmniLight3D" parent="Props"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -15.000, 0.800, -5.400)
+light_color = Color(1, 0.46, 0.18, 1)
+light_energy = 1.3
+omni_range = 7.5
+
+[node name="LavaGlow2" type="OmniLight3D" parent="Props"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -15.000, 0.800, 5.000)
+light_color = Color(1, 0.46, 0.18, 1)
+light_energy = 1.3
+omni_range = 7.5
+
+[node name="LavaGlow3" type="OmniLight3D" parent="Props"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -5.000, 0.800, -5.400)
+light_color = Color(1, 0.46, 0.18, 1)
+light_energy = 1.3
+omni_range = 7.5
+
+[node name="LavaGlow4" type="OmniLight3D" parent="Props"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -5.000, 0.800, 5.000)
+light_color = Color(1, 0.46, 0.18, 1)
+light_energy = 1.3
+omni_range = 7.5
+
+[node name="LavaGlow5" type="OmniLight3D" parent="Props"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 5.000, 0.800, -5.400)
+light_color = Color(1, 0.46, 0.18, 1)
+light_energy = 1.3
+omni_range = 7.5
+
+[node name="LavaGlow6" type="OmniLight3D" parent="Props"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 5.000, 0.800, 5.000)
+light_color = Color(1, 0.46, 0.18, 1)
+light_energy = 1.3
+omni_range = 7.5
+
+[node name="LavaGlow7" type="OmniLight3D" parent="Props"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 15.000, 0.800, -5.400)
+light_color = Color(1, 0.46, 0.18, 1)
+light_energy = 1.3
+omni_range = 7.5
+
+[node name="LavaGlow8" type="OmniLight3D" parent="Props"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 15.000, 0.800, 5.000)
+light_color = Color(1, 0.46, 0.18, 1)
+light_energy = 1.3
+omni_range = 7.5
+
+[node name="Crag1" parent="Props" instance=ExtResource("cliff")]
+transform = Transform3D(0.7713, 0, 0.9193, 0, 1.2000, 0, -0.9193, 0, 0.7713, -13.000, -0.800, -11.000)
+
+[node name="Crag2" parent="Props" instance=ExtResource("cliff")]
+transform = Transform3D(-0.2084, 0, 1.1818, 0, 1.2000, 0, -1.1818, 0, -0.2084, -2.000, -0.800, -13.000)
+
+[node name="Crag3" parent="Props" instance=ExtResource("cliff")]
+transform = Transform3D(-1.0392, 0, 0.6000, 0, 1.2000, 0, -0.6000, 0, -1.0392, 10.000, -0.800, -11.600)
+
+[node name="GatePost1" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -8.000, 0.400, -1.950)
+mesh = SubResource("GatePost1PostMesh")
+
+[node name="Ring" type="MeshInstance3D" parent="Props/GatePost1"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.42, 0.1)
+mesh = SubResource("GatePost1RingMesh")
+
+[node name="LavaGate1" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -8.000, 0.000, -1.100)
+dialogue_id = "field_ch5_cinder_gate_1"
+
+[node name="GatePost2" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.400, -1.950)
+mesh = SubResource("GatePost2PostMesh")
+
+[node name="Ring" type="MeshInstance3D" parent="Props/GatePost2"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.42, 0.1)
+mesh = SubResource("GatePost2RingMesh")
+
+[node name="LavaGate2" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.000, -1.100)
+dialogue_id = "field_ch5_cinder_gate_2"
+
+[node name="GatePost3" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 8.000, 0.400, -1.950)
+mesh = SubResource("GatePost3PostMesh")
+
+[node name="Ring" type="MeshInstance3D" parent="Props/GatePost3"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.42, 0.1)
+mesh = SubResource("GatePost3RingMesh")
+
+[node name="LavaGate3" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 8.000, 0.000, -1.100)
+dialogue_id = "field_ch5_cinder_gate_3"
+
+[node name="WestBar1" parent="Props" instance=ExtResource("barricade")]
+transform = Transform3D(0.0000, 0, 1.0000, 0, 1.0000, 0, -1.0000, 0, 0.0000, -15.400, 0.000, -1.000)
+
+[node name="WestBar2" parent="Props" instance=ExtResource("barricade")]
+transform = Transform3D(0.0000, 0, 1.0000, 0, 1.0000, 0, -1.0000, 0, 0.0000, -15.400, 0.000, 0.600)
+
+[node name="WestBar3" parent="Props" instance=ExtResource("barricade")]
+transform = Transform3D(0.0000, 0, 1.0000, 0, 1.0000, 0, -1.0000, 0, 0.0000, -15.400, 0.000, 2.000)
+
+[node name="SiegeTrigger" type="Area3D" parent="Story"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -11.600, 0.000, 0.000)
+collision_layer = 0
+monitorable = false
+script = ExtResource("storytrigger")
+dialogue_id = "ch5_s5_09_forge_siege"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/SiegeTrigger"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.000, 0.000)
+shape = SubResource("SiegeShape")
+
+[node name="Brokk" parent="Actors" instance=ExtResource("npc")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -13.400, 0.000, 0.200)
+npc_id = "npc_ch5_cinder_brokk"
+facing = 6
+required_flag = "ch5_s5_07_done"
+blocked_by_flag = "ch5_s5_09_done"
+dialogue_ids = Array[String](["ch5_s5_09b_dagna_joins", "ch5_s5_09_forge_siege"])
+
+[node name="Dagna" parent="Actors" instance=ExtResource("npc")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -13.200, 0.000, 1.500)
+npc_id = "char_ch5_dagna"
+facing = 6
+required_flag = "ch5_s5_07_done"
+blocked_by_flag = "ch5_s5_09_done"
+dialogue_ids = Array[String](["ch5_s5_09b_dagna_joins", "ch5_s5_09_forge_siege"])

@@ -1,0 +1,90 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/tex_cloth_cream.png" id="tex_cloth_cream"]
+
+[sub_resource type="StandardMaterial3D" id="NightCloth"]
+albedo_color = Color(0.34, 0.3, 0.42, 1)
+roughness = 0.95
+uv1_scale = Vector3(0.25, 0.25, 0.25)
+albedo_texture = ExtResource("tex_cloth_cream")
+uv1_triplanar = true
+texture_filter = 2
+
+[sub_resource type="StandardMaterial3D" id="Silver"]
+albedo_color = Color(0.8, 0.82, 0.88, 1)
+roughness = 0.35
+
+[sub_resource type="BoxMesh" id="WallsMesh"]
+material = SubResource("NightCloth")
+size = Vector3(6, 2.4, 4.4)
+
+[sub_resource type="PrismMesh" id="RoofMesh"]
+material = SubResource("NightCloth")
+size = Vector3(7.2, 2.2, 5.2)
+
+[sub_resource type="BoxMesh" id="TrimMesh"]
+material = SubResource("Silver")
+size = Vector3(6.1, 0.14, 4.5)
+
+[sub_resource type="BoxMesh" id="HemMesh"]
+material = SubResource("Silver")
+size = Vector3(6.1, 0.16, 4.5)
+
+[sub_resource type="StandardMaterial3D" id="Dark"]
+albedo_color = Color(0.07, 0.06, 0.09, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="DoorMesh"]
+material = SubResource("Dark")
+size = Vector3(1.2, 1.76, 0.08)
+
+[sub_resource type="CylinderMesh" id="Rope1Mesh"]
+material = SubResource("Silver")
+top_radius = 0.05
+bottom_radius = 0.05
+height = 2.2
+radial_segments = 8
+
+[sub_resource type="CylinderMesh" id="Rope2Mesh"]
+material = SubResource("Silver")
+top_radius = 0.05
+bottom_radius = 0.05
+height = 2.2
+radial_segments = 8
+
+[sub_resource type="BoxShape3D" id="Collider"]
+size = Vector3(6.2, 3, 4.6)
+
+[node name="TentGrand" type="StaticBody3D"]
+
+[node name="Walls" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.200, 0.000)
+mesh = SubResource("WallsMesh")
+
+[node name="Roof" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 3.500, 0.000)
+mesh = SubResource("RoofMesh")
+
+[node name="Trim" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 2.280, 0.000)
+mesh = SubResource("TrimMesh")
+
+[node name="Hem" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.080, 0.000)
+mesh = SubResource("HemMesh")
+
+[node name="Door" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.980, 2.240)
+mesh = SubResource("DoorMesh")
+
+[node name="Rope1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -0.720, 1.100, 2.340)
+mesh = SubResource("Rope1Mesh")
+
+[node name="Rope2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.720, 1.100, 2.340)
+mesh = SubResource("Rope2Mesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.500, 0.000)
+shape = SubResource("Collider")

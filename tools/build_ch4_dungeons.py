@@ -199,7 +199,11 @@ def cliff_path(n, west, east, encounters, theme="chain", name="", map_id="", spe
             r0, r1 = max(x0, -half - 1.0), min(x1, half + 1.0)
             patch(s, f"Road{suffix}", t["road"], tidy((r0 + r1) / 2), ROAD_Z, tidy(r1 - r0), 3.0)
         land(s, "CliffBase", 0, tidy(top - 3), 52, 6, t["base"])
-        water(s, "River", 0, 9, 52, 8)
+        if t.get("dry"):
+            # Tanpa sungai: daratannya berlanjut ke selatan pagar.
+            land(s, "FarBank", 0, 9, 52, 8, t["land"])
+        else:
+            water(s, "River", 0, 9, 52, 8)
         for i, (x, bridge_z) in enumerate(channels, start=1):
             channel(s, i, x, bridge_z, north)
     river = s.sub("BoxShape3D", "RiverShape", size="Vector3(60, 3, 8)")

@@ -168,6 +168,8 @@ var potch: int:
 		return _potch
 
 var _flags: Dictionary[String, bool] = {}
+## Monster yang pernah dikalahkan: ID -> jumlahnya. Dibaca buku monster Linnea (MonsterBookUI).
+var _defeated_monsters: Dictionary[String, int] = {}
 var _roster: Dictionary[String, CharacterState] = {}
 var _party_slots: Array[String] = []
 ## Anggota roster yang hanya bergabung sementara (lihat `RECRUIT_GUEST`), termasuk yang sedang dipinjam cerita.
@@ -207,6 +209,7 @@ func _process(delta: float) -> void:
 ## Mereset seluruh state, lalu merekrut karakter dengan `recruited_by_default`.
 func reset_new_game() -> void:
 	_flags.clear()
+	_defeated_monsters.clear()
 	_roster.clear()
 	_guest_ids.clear()
 	_absent_members.clear()
@@ -309,6 +312,7 @@ func save_game(slot_id: int) -> bool:
 		"guest_party": _guest_ids,
 		"absent_members": _absent_members,
 		"castle_spots": castle_spots,
+		"defeated_monsters": _defeated_monsters,
 		"items": _item_counts,
 		"potch": _potch,
 		"loot_seed": loot_seed,
@@ -400,6 +404,7 @@ func load_game(slot_id: int) -> bool:
 		for absent_id: String in saved_absent:
 			if is_recruited(absent_id):
 				_absent_members[absent_id] = DataManager.read_int(saved_absent, absent_id, 0)
+	_restore_defeated_monsters(data)
 	castle_spots.clear()
 	# Simpanan dari sebelum ada penempatan acak tidak punya kunci ini; undiannya dibuat lagi.
 	if data.has("castle_spots"):
@@ -547,6 +552,37 @@ func _restore_roster(saved_roster: Dictionary) -> void:
 		if saved.has("awaiting_hq_bar"):
 			state.awaiting_hq_bar = DataManager.read_bool(saved, "awaiting_hq_bar", false)
 		_roster[character_id] = state
+
+
+func _restore_defeated_monsters(data: Dictionary) -> void:
+	_defeated_monsters.clear()
+	if data.has("defeated_monsters"):
+		var saved: Dictionary = DataManager.read_dict(data, "defeated_monsters")
+		for monster_id: String in saved:
+			_defeated_monsters[monster_id] = DataManager.read_int(saved, monster_id, 0)
+		return
+	# Simpanan dari sebelum ada buku monster: hanya pertarungan cerita yang bisa diketahui, dari
+	# `victory_flag`-nya.
+	for encounter_id: String in DataManager.get_ids("encounters"):
+		var encounter: Dictionary = DataManager.get_entry("encounters", encounter_id)
+		var victory_flag: String = DataManager.read_optional_string(encounter, "victory_flag")
+		if victory_flag.is_empty() or not get_flag(victory_flag) or not encounter.has("enemy_slots"):
+			continue
+		var enemy_ids: Array[String] = []
+		for enemy_id: Variant in DataManager.read_array(encounter, "enemy_slots"):
+			if enemy_id != null:
+				enemy_ids.append(str(enemy_id))
+		record_defeated_monsters(enemy_ids)
+
+
+## Mencatat musuh yang baru dikalahkan untuk buku monster.
+func record_defeated_monsters(monster_ids: Array[String]) -> void:
+	for monster_id: String in monster_ids:
+		_defeated_monsters[monster_id] = get_defeated_count(monster_id) + 1
+
+
+func get_defeated_count(monster_id: String) -> int:
+	return _defeated_monsters.get(monster_id, 0)
 
 
 func _restore_gear(state: CharacterState, saved_gear: Dictionary) -> void:
@@ -828,8 +864,20 @@ func heal_all_party() -> void:
 func pass_night() -> void:
 	heal_all_party()
 	castle_spots.clear()
+	_grow_garden()
 	if CastleRules.is_owned():
 		set_flag(CastleRules.NIGHT_FLAG)
+
+
+## Kebun Oswin tumbuh satu tahap tiap bermalam sejak ditanami (`garden` di `castle.json`).
+func _grow_garden() -> void:
+	var garden: Dictionary = CastleRules.get_garden()
+	if not get_flag(DataManager.read_string(garden, "planted_flag", "")):
+		return
+	for stage_flag: Variant in DataManager.read_array(garden, "stage_flags"):
+		if not get_flag(str(stage_flag)):
+			set_flag(str(stage_flag))
+			return
 
 
 ## Mengisi penuh spell charge semua karakter yang direkrut, termasuk cadangan.
@@ -1671,6 +1719,10 @@ func _apply_action(action: Dictionary) -> void:
 			var flag_name: String = DataManager.read_string(action, "flag_name", "")
 			if not flag_name.is_empty():
 				set_flag(flag_name, DataManager.read_bool(action, "value", true))
+		"toggle_flag":
+			var toggled_flag: String = DataManager.read_string(action, "flag_name", "")
+			if not toggled_flag.is_empty():
+				set_flag(toggled_flag, not get_flag(toggled_flag))
 		"consume_item":
 			var item_id: String = DataManager.read_string(action, "item_id", "")
 			if not remove_item(item_id, DataManager.read_int(action, "amount", 1)):
@@ -1685,6 +1737,18 @@ func _apply_action(action: Dictionary) -> void:
 				push_warning("GameState: rune '%s' tidak bisa dipasang aksi dialog." % rune_id)
 		"open_blacksmith":
 			EventBus.blacksmith_requested.emit()
+		"open_monster_book":
+			# Ditunda agar dialog yang memintanya sempat ditutup lebih dulu.
+			EventBus.monster_book_requested.emit.call_deferred()
+		"open_waystone_travel":
+			# Ditunda agar dialog yang memintanya sempat ditutup lebih dulu.
+			EventBus.waystone_travel_requested.emit.call_deferred()
+		"open_castle_lift":
+			# Ditunda agar dialog yang memintanya sempat ditutup lebih dulu.
+			EventBus.castle_lift_requested.emit.call_deferred()
+		"move_weights":
+			EventBus.weights_move_requested.emit(
+				DataManager.read_string(action, "place", ""), DataManager.read_int(action, "amount", 0))
 		"open_party_bar":
 			# Ditunda agar dialog yang memintanya sempat ditutup lebih dulu.
 			EventBus.party_bar_requested.emit.call_deferred()

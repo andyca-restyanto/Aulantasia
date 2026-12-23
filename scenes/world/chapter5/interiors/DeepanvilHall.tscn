@@ -1,0 +1,265 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/HouseInterior.tscn" id="houseinterior"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Stool.tscn" id="stool"]
+[ext_resource type="PackedScene" path="res://scenes/world/NPC.tscn" id="npc"]
+[ext_resource type="PackedScene" path="res://scenes/world/DialogueActor.tscn" id="dialogueactor"]
+[ext_resource type="Script" path="res://scripts/world/StoryTrigger.gd" id="storytrigger"]
+[ext_resource type="PackedScene" path="res://scenes/world/Inspectable.tscn" id="inspectable"]
+
+[sub_resource type="StandardMaterial3D" id="TableStone"]
+albedo_color = Color(0.42, 0.4, 0.46, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="TableGold"]
+albedo_color = Color(0.86, 0.66, 0.32, 1)
+roughness = 0.45
+
+[sub_resource type="CylinderMesh" id="TableTopMesh"]
+material = SubResource("TableStone")
+top_radius = 1.25
+bottom_radius = 1.2
+height = 0.16
+radial_segments = 14
+
+[sub_resource type="CylinderMesh" id="TableRimMesh"]
+material = SubResource("TableGold")
+top_radius = 1.28
+bottom_radius = 1.28
+height = 0.05
+radial_segments = 14
+
+[sub_resource type="CylinderMesh" id="TableFootMesh"]
+material = SubResource("TableStone")
+top_radius = 0.5
+bottom_radius = 0.7
+height = 0.54
+radial_segments = 10
+
+[sub_resource type="CylinderShape3D" id="TableShape"]
+radius = 1.25
+height = 2.0
+
+[sub_resource type="StandardMaterial3D" id="HammerHaft"]
+albedo_color = Color(0.4, 0.27, 0.17, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="Haft1Mesh"]
+material = SubResource("HammerHaft")
+size = Vector3(0.07, 0.6, 0.05)
+
+[sub_resource type="BoxMesh" id="Head1Mesh"]
+material = SubResource("TableStone")
+size = Vector3(0.36, 0.2, 0.12)
+
+[sub_resource type="BoxMesh" id="Haft2Mesh"]
+material = SubResource("HammerHaft")
+size = Vector3(0.07, 0.6, 0.05)
+
+[sub_resource type="BoxMesh" id="Head2Mesh"]
+material = SubResource("TableStone")
+size = Vector3(0.36, 0.2, 0.12)
+
+[sub_resource type="BoxMesh" id="Haft3Mesh"]
+material = SubResource("HammerHaft")
+size = Vector3(0.07, 0.6, 0.05)
+
+[sub_resource type="BoxMesh" id="Head3Mesh"]
+material = SubResource("TableStone")
+size = Vector3(0.36, 0.2, 0.12)
+
+[sub_resource type="BoxMesh" id="Haft4Mesh"]
+material = SubResource("HammerHaft")
+size = Vector3(0.07, 0.6, 0.05)
+
+[sub_resource type="BoxMesh" id="Head4Mesh"]
+material = SubResource("TableStone")
+size = Vector3(0.36, 0.2, 0.12)
+
+[sub_resource type="BoxMesh" id="Haft5Mesh"]
+material = SubResource("HammerHaft")
+size = Vector3(0.07, 0.6, 0.05)
+
+[sub_resource type="BoxMesh" id="Head5Mesh"]
+material = SubResource("TableStone")
+size = Vector3(0.36, 0.2, 0.12)
+
+[sub_resource type="BoxMesh" id="Haft6Mesh"]
+material = SubResource("HammerHaft")
+size = Vector3(0.07, 0.6, 0.05)
+
+[sub_resource type="BoxMesh" id="Head6Mesh"]
+material = SubResource("TableGold")
+size = Vector3(0.36, 0.2, 0.12)
+
+[sub_resource type="BoxMesh" id="Haft7Mesh"]
+material = SubResource("HammerHaft")
+size = Vector3(0.07, 0.6, 0.05)
+
+[sub_resource type="BoxMesh" id="Head7Mesh"]
+material = SubResource("TableStone")
+size = Vector3(0.36, 0.2, 0.12)
+
+[sub_resource type="BoxShape3D" id="TableTriggerShape"]
+size = Vector3(0.2, 2, 0.2)
+
+[sub_resource type="BoxShape3D" id="WeightTriggerShape"]
+size = Vector3(0.2, 2, 0.2)
+
+[sub_resource type="BoxShape3D" id="StrikesTriggerShape"]
+size = Vector3(0.2, 2, 0.2)
+
+[node name="DeepanvilHall" instance=ExtResource("houseinterior")]
+map_id = "southern_deepanvil_hall"
+
+[node name="LootChest" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -3.900, 0.000, 1.700)
+chest_id = "southern_deepanvil_hall"
+loot_table_id = "southern_deepanvil_hall"
+
+[node name="ExitDoor" parent="."]
+target_scene_path = "res://scenes/world/chapter5/Deepanvil.tscn"
+spawn_id = "from_hall"
+
+[node name="TableTop" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.600, -0.700)
+mesh = SubResource("TableTopMesh")
+
+[node name="TableRim" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.610, -0.700)
+mesh = SubResource("TableRimMesh")
+
+[node name="TableFoot" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.270, -0.700)
+mesh = SubResource("TableFootMesh")
+
+[node name="TableWall" type="StaticBody3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.000, -0.700)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TableWall"]
+shape = SubResource("TableShape")
+
+[node name="Haft1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -3.000, 2.050, -2.860)
+mesh = SubResource("Haft1Mesh")
+
+[node name="Head1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -3.000, 2.360, -2.840)
+mesh = SubResource("Head1Mesh")
+
+[node name="Haft2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -2.000, 2.050, -2.860)
+mesh = SubResource("Haft2Mesh")
+
+[node name="Head2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -2.000, 2.360, -2.840)
+mesh = SubResource("Head2Mesh")
+
+[node name="Haft3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -1.000, 2.050, -2.860)
+mesh = SubResource("Haft3Mesh")
+
+[node name="Head3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -1.000, 2.360, -2.840)
+mesh = SubResource("Head3Mesh")
+
+[node name="Haft4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 2.050, -2.860)
+mesh = SubResource("Haft4Mesh")
+
+[node name="Head4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 2.360, -2.840)
+mesh = SubResource("Head4Mesh")
+
+[node name="Haft5" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 1.000, 2.050, -2.860)
+mesh = SubResource("Haft5Mesh")
+
+[node name="Head5" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 1.000, 2.360, -2.840)
+mesh = SubResource("Head5Mesh")
+
+[node name="Haft6" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 2.000, 2.050, -2.860)
+mesh = SubResource("Haft6Mesh")
+
+[node name="Head6" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 2.000, 2.360, -2.840)
+mesh = SubResource("Head6Mesh")
+
+[node name="Haft7" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 3.000, 2.050, -2.860)
+mesh = SubResource("Haft7Mesh")
+
+[node name="Head7" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 3.000, 2.360, -2.840)
+mesh = SubResource("Head7Mesh")
+
+[node name="EmptyChair" parent="Props" instance=ExtResource("stool")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 2.700, 0.000, 0.900)
+
+[node name="Morgrund" parent="." instance=ExtResource("npc")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.000, -2.350)
+npc_id = "npc_ch5_deep_morgrund"
+blocked_by_flag = "ch5_s6_06_done"
+dialogue_ids = Array[String](["field_ch5_morgrund_hall"])
+facing = 0
+
+[node name="Sif" parent="." instance=ExtResource("npc")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.000, -2.350)
+npc_id = "npc_ch5_deep_sif"
+required_flag = "ch5_s6_07_done"
+dialogue_ids = Array[String](["field_ch5_sif_hall"])
+facing = 0
+
+[node name="GimbleHall" parent="." instance=ExtResource("dialogueactor")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 1.500, 0.000, 1.600)
+npc_id = "char_ch5_gimble"
+dialogue_id = "ch5_s6_09_seven_strikes"
+enter_node_id = "gimble"
+enter_offset = Vector3(-1.4, 0.0, 2.0)
+exit_offset = Vector3(-1.4, 0.0, 2.0)
+leaves_after_dialogue = true
+brake_distance = 0.6
+move_speed = 4.5
+facing = 2
+
+[node name="TableTrigger" type="Area3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.000, -20.000)
+collision_layer = 0
+monitorable = false
+script = ExtResource("storytrigger")
+dialogue_id = "ch5_s6_02_hammer_table"
+triggers_on_map_entered = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="./TableTrigger"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.000, 0.000)
+shape = SubResource("TableTriggerShape")
+
+[node name="WeightTrigger" type="Area3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 1.000, 0.000, -20.000)
+collision_layer = 0
+monitorable = false
+script = ExtResource("storytrigger")
+dialogue_id = "ch5_s6_06_weight_of_word"
+triggers_on_map_entered = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="./WeightTrigger"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.000, 0.000)
+shape = SubResource("WeightTriggerShape")
+
+[node name="StrikesTrigger" type="Area3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 2.000, 0.000, -20.000)
+collision_layer = 0
+monitorable = false
+script = ExtResource("storytrigger")
+dialogue_id = "ch5_s6_09_seven_strikes"
+triggers_on_map_entered = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="./StrikesTrigger"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.000, 0.000)
+shape = SubResource("StrikesTriggerShape")
+
+[node name="TableInspect" parent="." instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.000, 0.900)
+dialogue_id = "inspect_ch5_deep_table"

@@ -237,6 +237,13 @@
       "dialogues": {
         "char_ch3_stonehand": [
           {
+            "condition": {
+              "required_flag": "ch5_s5_03_started",
+              "blocked_by_flag": "ch5_s5_03_hammer"
+            },
+            "dialogue_id": "ch5_s5_03a_stonehand_hammer"
+          },
+          {
             "condition": {},
             "dialogue_id": "field_ch3_stonehand_forge"
           }
@@ -421,7 +428,10 @@
       "specialists": {
         "char_04": "Latihan tanding untuk anggota yang levelnya tertinggal.",
         "char_ch4_fenrik": "Melatih tanding cara klan: cepat, rendah, dan nggak pernah dari belakang.",
-        "char_ch4_aldric": "Melatih barisan perisai untuk pasukan berat."
+        "char_ch4_aldric": "Melatih barisan perisai untuk pasukan berat.",
+        "char_ch5_hesta": "Melatih petani dan pendatang baru memegang senjata pertama mereka.",
+        "char_ch5_zahra": "Mengajari cara memegang dua pedang tanpa melukai diri sendiri.",
+        "char_ch5_hargrim": "Mengajari cara berdiri di satu tempat tanpa mundur. Lebih sulit daripada kelihatannya."
       },
       "position": [
         0,
@@ -447,6 +457,24 @@
             "condition": {},
             "text": "Perisai itu bukan buat sembunyi. Perisai itu buat orang di belakangmu."
           }
+        ],
+        "char_ch5_hesta": [
+          {
+            "condition": {},
+            "text": "Yang belum pernah pegang senjata, baris di depanku. Dulu kami juga begitu."
+          }
+        ],
+        "char_ch5_zahra": [
+          {
+            "condition": {},
+            "text": "Orang selalu tanya kenapa dua pedang. Jawabannya: karena tanganku dua."
+          }
+        ],
+        "char_ch5_hargrim": [
+          {
+            "condition": {},
+            "text": "Lampu di Lorong Kosong masih menyala. Gimble mengirim kabar tiap minggu. Aku tidak meminta. Aku menunggu kabarnya."
+          }
         ]
       },
       "positions": {
@@ -459,6 +487,21 @@
           -1.2,
           0,
           -0.6
+        ],
+        "char_ch5_hesta": [
+          2.0,
+          0,
+          1.2
+        ],
+        "char_ch5_zahra": [
+          3.0,
+          0,
+          2.0
+        ],
+        "char_ch5_hargrim": [
+          -3.0,
+          0,
+          1.6
         ]
       }
     },
@@ -547,7 +590,8 @@
       "area": "second_floor",
       "unlock_level": 2,
       "specialists": {
-        "char_ch2_lyra": "Menggambar peta wilayah baru dan menandai peti yang belum dibuka."
+        "char_ch2_lyra": "Menggambar peta wilayah baru dan menandai peti yang belum dibuka.",
+        "char_ch5_ines": "Menggambar Atlas Aulantasia dan menandai wilayah Selatan."
       },
       "position": [
         0,
@@ -561,6 +605,19 @@
             "condition": {},
             "text": "Petanya kugambar ulang dari awal. Kali ini yang pegang cuma kita."
           }
+        ],
+        "char_ch5_ines": [
+          {
+            "condition": {},
+            "text": "Lyra menggambar yang kecil, aku yang besar. Kami belum sepakat soal warna laut."
+          }
+        ]
+      },
+      "positions": {
+        "char_ch5_ines": [
+          1.6,
+          0,
+          -2.9
         ]
       }
     },
@@ -708,7 +765,8 @@
       "unlock_level": 2,
       "specialists": {
         "char_ch2_thalion": "Melatih pasukan pemanah.",
-        "char_ch4_wren": "Melatih pemanah membidik dari dahan."
+        "char_ch4_wren": "Melatih pemanah membidik dari dahan.",
+        "char_ch5_sigrun": "Mengajari cara menahan napas, dan kapan sebaiknya tidak menembak."
       },
       "position": [
         5.4,
@@ -728,6 +786,12 @@
             "condition": {},
             "text": "Dari sini sasaran kelihatan kecil. Dari dahan di Hollow, kelihatan lebih kecil lagi."
           }
+        ],
+        "char_ch5_sigrun": [
+          {
+            "condition": {},
+            "text": "Sasarannya terlalu diam. Kakakku paling tidak masih bisa menguap."
+          }
         ]
       },
       "positions": {
@@ -735,6 +799,11 @@
           5.4,
           0,
           2.4
+        ],
+        "char_ch5_sigrun": [
+          5.4,
+          0,
+          3.6
         ]
       }
     },
@@ -743,7 +812,8 @@
       "area": "second_floor",
       "unlock_level": 2,
       "specialists": {
-        "char_ch2_elara": "Menyembunyikan kastil dalam kabut dan menjaga catatan Sylvanveil."
+        "char_ch2_elara": "Menyembunyikan kastil dalam kabut dan menjaga catatan Sylvanveil.",
+        "char_ch5_odalys": "Mengatur hujan di atas danau markas, seperlunya saja."
       },
       "position": [
         10.4,
@@ -757,6 +827,24 @@
             "condition": {},
             "text": "Kabutnya tipis saja malam ini. Dari jauh, kastil ini terlihat seperti bukit biasa."
           }
+        ],
+        "char_ch5_odalys": [
+          {
+            "condition": {},
+            "text": "Elara mengurus kabut, aku mengurus hujan. Kami sepakat gantian hari Selasa."
+          }
+        ]
+      },
+      "positions": {
+        "char_ch2_elara": [
+          10.4,
+          0,
+          3.4
+        ],
+        "char_ch5_odalys": [
+          8.9,
+          0,
+          3.4
         ]
       }
     },
@@ -807,11 +895,28 @@
       "area": "courtyard_rune_shop",
       "unlock_level": 2,
       "specialists": {
-        "npc_ch3_hq_rune_seller": "Menjual Rune."
+        "npc_ch3_hq_rune_seller": "Menjual Rune.",
+        "char_ch5_dagna": "Menjual Rune, dan bertanya dulu kepada batunya."
       },
       "shop": {
         "town_id": "aethel_crown",
         "facility_id": "rune_shop"
+      },
+      "positions": {
+        "char_ch5_dagna": [
+          1.9,
+          0,
+          -1.6
+        ]
+      },
+      "facing": "down",
+      "dialogues": {
+        "char_ch5_dagna": [
+          {
+            "condition": {},
+            "text": "Pilih yang mana saja. Nanti kubilang kalau batunya tidak suka padamu."
+          }
+        ]
       }
     },
     "Item Shop": {
@@ -819,12 +924,29 @@
       "area": "courtyard_item_shop",
       "unlock_level": 1,
       "specialists": {
-        "npc_ch3_hq_item_seller": "Menjual obat dan bekal."
+        "npc_ch3_hq_item_seller": "Menjual obat dan bekal.",
+        "char_ch5_pippa": "Menjual obat dan bekal dari tas yang nggak pernah kosong."
       },
       "shop": {
         "town_id": "aethel_crown",
         "facility_id": "item_shop"
-      }
+      },
+      "positions": {
+        "char_ch5_pippa": [
+          -1.2,
+          0,
+          -2.0
+        ]
+      },
+      "dialogues": {
+        "char_ch5_pippa": [
+          {
+            "condition": {},
+            "text": "Segala ada! Kalau nggak ada, berarti belum kucari sampai dasar tas."
+          }
+        ]
+      },
+      "facing": "down"
     },
     "Equipment Shop": {
       "name": "Toko Perlengkapan",
@@ -854,6 +976,98 @@
         ]
       },
       "facing": "down"
+    },
+    "Herb Garden": {
+      "name": "Kebun Oswin",
+      "area": "courtyard_garden",
+      "unlock_level": 1,
+      "specialists": {
+        "char_ch5_oswin": "Menanam satu dari tiga benih. Panennya obat dan bekal, setelah dua kali bermalam."
+      },
+      "facing": "down",
+      "positions": {
+        "char_ch5_oswin": [
+          -14.9,
+          0,
+          2.8
+        ]
+      },
+      "dialogues": {
+        "char_ch5_oswin": [
+          {
+            "condition": {},
+            "dialogue_id": "field_ch5_oswin_garden"
+          }
+        ]
+      }
+    },
+    "Monster Archive": {
+      "name": "Arsip Monster",
+      "area": "second_floor",
+      "unlock_level": 2,
+      "specialists": {
+        "char_ch5_linnea": "Mencatat setiap monster yang pernah dikalahkan. Bicara dengannya untuk membuka buku monster."
+      },
+      "position": [
+        4.4,
+        0,
+        3.4
+      ],
+      "facing": "down",
+      "dialogues": {
+        "char_ch5_linnea": [
+          {
+            "condition": {},
+            "dialogue_id": "field_ch5_linnea_book"
+          }
+        ]
+      }
+    },
+    "Waystone Circle": {
+      "name": "Batu Induk",
+      "area": "courtyard_garden",
+      "unlock_level": 1,
+      "specialists": {
+        "char_ch5_nahla": "Mengantar rombongan ke kota yang pernah dikunjungi, dan menjaga batu induk dari jemuran."
+      },
+      "facing": "down",
+      "positions": {
+        "char_ch5_nahla": [
+          16.9,
+          0,
+          2.4
+        ]
+      },
+      "dialogues": {
+        "char_ch5_nahla": [
+          {
+            "condition": {},
+            "dialogue_id": "field_ch5_nahla_travel"
+          }
+        ]
+      }
+    },
+    "Castle Lift": {
+      "name": "Lift Gimble",
+      "area": "left_wing",
+      "unlock_level": 2,
+      "specialists": {
+        "char_ch5_gimble": "Mengantar naik turun ke semua lantai kastil yang sudah terbuka."
+      },
+      "position": [
+        -11.3,
+        0,
+        0.7
+      ],
+      "facing": "down",
+      "dialogues": {
+        "char_ch5_gimble": [
+          {
+            "condition": {},
+            "dialogue_id": "field_ch5_gimble_lift"
+          }
+        ]
+      }
     }
   },
   "roaming": {
@@ -1086,7 +1300,69 @@
       "ch3_extra_03a_invitation",
       "ch3_ev15b_northwatch_march",
       "ch3_ev18_eastern_call",
-      "ch3_ev19_preparations"
+      "ch3_ev19_preparations",
+      "ch5_s0_01_southern_call"
+    ]
+  },
+  "garden": {
+    "planted_flag": "ch5_garden_planted",
+    "stage_flags": [
+      "ch5_garden_sprout",
+      "ch5_garden_ripe"
+    ]
+  },
+  "lift": {
+    "stops": [
+      {
+        "name": "Lantai Empat",
+        "scene_path": "res://scenes/castle/CastleFloor4.tscn",
+        "spawn_id": "from_down",
+        "condition": {
+          "required_flag": "castle_level_4"
+        }
+      },
+      {
+        "name": "Lantai Tiga",
+        "scene_path": "res://scenes/castle/CastleFloor3.tscn",
+        "spawn_id": "from_down",
+        "condition": {
+          "required_flag": "castle_level_3"
+        }
+      },
+      {
+        "name": "Ruangan Lantai Dua",
+        "scene_path": "res://scenes/castle/CastleFloor2.tscn",
+        "spawn_id": "from_down",
+        "condition": {
+          "required_flag": "castle_level_2"
+        }
+      },
+      {
+        "name": "Balairung",
+        "scene_path": "res://scenes/castle/CastleEventHall.tscn",
+        "spawn_id": "entry",
+        "condition": {}
+      },
+      {
+        "name": "Aula Utama",
+        "scene_path": "res://scenes/castle/CastleGreatHall.tscn",
+        "spawn_id": "from_rooms",
+        "condition": {}
+      },
+      {
+        "name": "Halaman",
+        "scene_path": "res://scenes/world/chapter3/AethelCrownGate.tscn",
+        "spawn_id": "from_waystone",
+        "condition": {}
+      },
+      {
+        "name": "Dermaga Bawah Tanah",
+        "scene_path": "res://scenes/castle/CastleBasement.tscn",
+        "spawn_id": "from_up",
+        "condition": {
+          "required_flag": "castle_level_3"
+        }
+      }
     ]
   }
 }

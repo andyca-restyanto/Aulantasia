@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/WaystonePad.gd" id="waystonepad"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Waystone.tscn" id="waystone"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/WaystoneGlow.tscn" id="waystoneglow"]
+
+[sub_resource type="BoxShape3D" id="Reach"]
+size = Vector3(1, 1, 0.8)
+
+[node name="WaystonePad" type="Area3D"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("waystonepad")
+prompt_key = "waystone"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.500, 0.000)
+shape = SubResource("Reach")
+
+[node name="Stone" parent="." instance=ExtResource("waystone")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.000, -0.950)
+
+[node name="Glow" parent="." instance=ExtResource("waystoneglow")]
+unique_name_in_owner = true
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.000, -0.950)
+
+[node name="Arrival" type="Marker3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.000, 0.500)

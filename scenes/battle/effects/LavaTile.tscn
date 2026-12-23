@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/textures/mat_lava.tres" id="lava"]
+
+[sub_resource type="PlaneMesh" id="LavaMesh"]
+material = ExtResource("lava")
+size = Vector2(1.6, 1.6)
+
+[node name="LavaTile" type="Node3D"]
+
+[node name="Surface" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+cast_shadow = 0
+mesh = SubResource("LavaMesh")

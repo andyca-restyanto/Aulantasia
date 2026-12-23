@@ -1,0 +1,351 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/FieldBase.tscn" id="fieldbase"]
+[ext_resource type="Script" path="res://scripts/world/HD2DWorldEnvironment.gd" id="hd2dworldenvironment"]
+[ext_resource type="Material" path="res://assets/textures/mat_cave.tres" id="mat_cave"]
+[ext_resource type="Material" path="res://assets/textures/mat_patch_cobble.tres" id="mat_patch_cobble"]
+[ext_resource type="Material" path="res://assets/textures/mat_cave_rock.tres" id="mat_cave_rock"]
+[ext_resource type="Material" path="res://assets/textures/mat_water.tres" id="mat_water"]
+[ext_resource type="Script" path="res://scripts/world/TownBoundary.gd" id="townboundary"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/CaveRock.tscn" id="caverock"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Fence.tscn" id="fence"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/CaveCliff.tscn" id="cavecliff"]
+[ext_resource type="Script" path="res://scripts/world/MapExit.gd" id="mapexit"]
+[ext_resource type="Script" path="res://scripts/world/DialogueFacing.gd" id="dialoguefacing"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Lamp.tscn" id="lamp"]
+[ext_resource type="PackedScene" path="res://scenes/world/NPC.tscn" id="npc"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Campfire.tscn" id="campfire"]
+
+[sub_resource type="BoxShape3D" id="FloorShape"]
+size = Vector3(110, 1, 110)
+
+[sub_resource type="BoxMesh" id="Land_LandMain"]
+material = ExtResource("mat_cave")
+size = Vector3(52, 1.2, 13)
+
+[sub_resource type="PlaneMesh" id="Patch_Road"]
+material = ExtResource("mat_patch_cobble")
+size = Vector2(42, 3.0)
+
+[sub_resource type="BoxMesh" id="Land_CliffBase"]
+material = ExtResource("mat_cave_rock")
+size = Vector3(52, 1.2, 6)
+
+[sub_resource type="PlaneMesh" id="Water_River"]
+material = ExtResource("mat_water")
+size = Vector2(52, 8)
+
+[sub_resource type="BoxShape3D" id="RiverShape"]
+size = Vector3(60, 3, 8)
+
+[sub_resource type="BoxShape3D" id="WestExitShape"]
+size = Vector3(1, 2, 3.8)
+
+[sub_resource type="BoxShape3D" id="EastExitShape"]
+size = Vector3(1, 2, 3.8)
+
+[sub_resource type="StandardMaterial3D" id="HaftWood"]
+albedo_color = Color(0.42, 0.29, 0.19, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="HeadIron"]
+albedo_color = Color(0.5, 0.52, 0.6, 1)
+metallic = 0.5
+roughness = 0.45
+
+[sub_resource type="BoxMesh" id="HaftMesh"]
+material = SubResource("HaftWood")
+size = Vector3(0.09, 1.2, 0.09)
+
+[sub_resource type="BoxMesh" id="HeadMesh"]
+material = SubResource("HeadIron")
+size = Vector3(0.52, 0.3, 0.26)
+
+[sub_resource type="BoxMesh" id="RackMesh"]
+material = SubResource("HaftWood")
+size = Vector3(3.4, 0.14, 0.5)
+
+[sub_resource type="BoxShape3D" id="RackShape"]
+size = Vector3(3.4, 1.8, 0.5)
+
+[node name="ThousandHammers4" instance=ExtResource("fieldbase")]
+map_id = "southern_thousand_hammers_4"
+
+[node name="CameraRig" parent="."]
+follow_limits = Rect2(-15, -2.0, 30, 4.0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+script = ExtResource("hd2dworldenvironment")
+background_color = Color(0.04, 0.04, 0.08, 1)
+ambient_color = Color(0.52, 0.52, 0.7, 1)
+ambient_energy = 0.46
+fog_color = Color(0.16, 0.16, 0.27, 1)
+fog_density = 0.008
+glow_intensity = 0.6
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.6428, 0.5693, -0.5126, 0, 0.6691, 0.7431, 0.766, -0.4777, 0.4301, 0, 12, 0)
+light_color = Color(0.72, 0.8, 1, 1)
+light_energy = 0.75
+shadow_enabled = true
+shadow_blur = 1.5
+directional_shadow_mode = 2
+directional_shadow_max_distance = 60.0
+
+[node name="Ground" type="StaticBody3D" parent="."]
+
+[node name="Props" type="Node3D" parent="."]
+
+[node name="Actors" type="Node3D" parent="."]
+
+[node name="Story" type="Node3D" parent="."]
+
+[node name="Walls" type="StaticBody3D" parent="."]
+
+[node name="Boundary" type="Node3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, -0.500, 0.000)
+shape = SubResource("FloorShape")
+
+[node name="LandMain" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, -0.600, -1.500)
+mesh = SubResource("Land_LandMain")
+
+[node name="Road" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.010, 0.500)
+cast_shadow = 0
+mesh = SubResource("Patch_Road")
+instance_shader_parameters/half_size = Vector2(21.0, 1.5)
+
+[node name="CliffBase" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, -0.600, -11.000)
+mesh = SubResource("Land_CliffBase")
+
+[node name="River" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, -0.428, 9.000)
+cast_shadow = 0
+mesh = SubResource("Water_River")
+instance_shader_parameters/half_size = Vector2(26.0, 4.0)
+instance_shader_parameters/shore_sides = Vector4(1, 1, 0, 0)
+
+[node name="River" type="CollisionShape3D" parent="Walls"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.500, 9.600)
+shape = SubResource("RiverShape")
+
+[node name="North" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(-20.0, -4.6, 20.0, -4.6)
+trees = Array[PackedScene]([ExtResource("cavecliff")])
+tree_rows = 2
+tree_distance = 5.8
+tree_spacing = 2.4
+piece = ExtResource("caverock")
+piece_length = 1.6
+piece_offset = 2.0
+
+[node name="EastNorth" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(20.0, -4.6, 20.0, -1.6)
+
+[node name="EastNorthRocks" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(20.0, -5.24, 20.0, -3.64)
+piece = ExtResource("caverock")
+piece_length = 1.6
+piece_offset = 2.0
+
+[node name="EastSouth" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(20.0, 2.6, 20.0, 4.6)
+trees = Array[PackedScene]([ExtResource("cavecliff")])
+tree_rows = 0
+tree_distance = 5.8
+tree_spacing = 2.4
+piece = ExtResource("fence")
+piece_length = 2.0
+
+[node name="South" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(20.0, 4.6, -20.0, 4.6)
+trees = Array[PackedScene]([ExtResource("cavecliff")])
+tree_rows = 0
+tree_distance = 5.8
+tree_spacing = 2.4
+piece = ExtResource("fence")
+piece_length = 2.0
+
+[node name="WestSouth" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(-20.0, 4.6, -20.0, 2.6)
+trees = Array[PackedScene]([ExtResource("cavecliff")])
+tree_rows = 0
+tree_distance = 5.8
+tree_spacing = 2.4
+piece = ExtResource("fence")
+piece_length = 2.0
+
+[node name="WestNorth" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(-20.0, -1.6, -20.0, -4.6)
+
+[node name="WestNorthRocks" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(-20.0, -3.16, -20.0, -4.76)
+piece = ExtResource("caverock")
+piece_length = 1.6
+piece_offset = 2.0
+
+[node name="EastCap" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(20.0, -1.6, 21.4, -1.6, 21.4, 2.6, 20.0, 2.6)
+
+[node name="WestCap" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(-20.0, 2.6, -21.4, 2.6, -21.4, -1.6, -20.0, -1.6)
+
+[node name="WestExit" type="Area3D" parent="Story"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -19.400, 0.000, 0.500)
+collision_layer = 0
+monitorable = false
+script = ExtResource("mapexit")
+target_scene_path = "res://scenes/world/chapter5/ThousandHammers3.tscn"
+spawn_id = "from_east"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/WestExit"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.000, 0.000)
+shape = SubResource("WestExitShape")
+
+[node name="EastExit" type="Area3D" parent="Story"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 19.400, 0.000, 0.500)
+collision_layer = 0
+monitorable = false
+script = ExtResource("mapexit")
+target_scene_path = "res://scenes/world/chapter5/ThousandHammers5.tscn"
+spawn_id = "from_west"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/EastExit"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.000, 0.000)
+shape = SubResource("EastExitShape")
+
+[node name="DialogueFacing" type="Node" parent="Story" node_paths=PackedStringArray("player")]
+script = ExtResource("dialoguefacing")
+player = NodePath("../../Player")
+
+[node name="Light1" parent="Props" instance=ExtResource("lamp")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -12.000, 0.000, -3.900)
+
+[node name="Light2" parent="Props" instance=ExtResource("lamp")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.000, -3.900)
+
+[node name="Light3" parent="Props" instance=ExtResource("lamp")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 12.000, 0.000, -3.900)
+
+[node name="HammerRack1" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -7.000, 0.000, -3.700)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/HammerRack1"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.900, 0.000)
+shape = SubResource("RackShape")
+
+[node name="Rail" type="MeshInstance3D" parent="Props/HammerRack1"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.100, 0.000)
+mesh = SubResource("RackMesh")
+
+[node name="Haft1" type="MeshInstance3D" parent="Props/HammerRack1"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -1.320, 0.760, 0.000)
+mesh = SubResource("HaftMesh")
+
+[node name="Head1" type="MeshInstance3D" parent="Props/HammerRack1"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -1.320, 1.420, 0.000)
+mesh = SubResource("HeadMesh")
+
+[node name="Haft2" type="MeshInstance3D" parent="Props/HammerRack1"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -0.660, 0.760, 0.000)
+mesh = SubResource("HaftMesh")
+
+[node name="Head2" type="MeshInstance3D" parent="Props/HammerRack1"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -0.660, 1.420, 0.000)
+mesh = SubResource("HeadMesh")
+
+[node name="Haft3" type="MeshInstance3D" parent="Props/HammerRack1"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.760, 0.000)
+mesh = SubResource("HaftMesh")
+
+[node name="Head3" type="MeshInstance3D" parent="Props/HammerRack1"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.420, 0.000)
+mesh = SubResource("HeadMesh")
+
+[node name="Haft4" type="MeshInstance3D" parent="Props/HammerRack1"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.660, 0.760, 0.000)
+mesh = SubResource("HaftMesh")
+
+[node name="Head4" type="MeshInstance3D" parent="Props/HammerRack1"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.660, 1.420, 0.000)
+mesh = SubResource("HeadMesh")
+
+[node name="Haft5" type="MeshInstance3D" parent="Props/HammerRack1"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 1.320, 0.760, 0.000)
+mesh = SubResource("HaftMesh")
+
+[node name="Head5" type="MeshInstance3D" parent="Props/HammerRack1"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 1.320, 1.420, 0.000)
+mesh = SubResource("HeadMesh")
+
+[node name="HammerRack2" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 7.000, 0.000, -3.700)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/HammerRack2"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.900, 0.000)
+shape = SubResource("RackShape")
+
+[node name="Rail" type="MeshInstance3D" parent="Props/HammerRack2"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.100, 0.000)
+mesh = SubResource("RackMesh")
+
+[node name="Haft1" type="MeshInstance3D" parent="Props/HammerRack2"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -1.320, 0.760, 0.000)
+mesh = SubResource("HaftMesh")
+
+[node name="Head1" type="MeshInstance3D" parent="Props/HammerRack2"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -1.320, 1.420, 0.000)
+mesh = SubResource("HeadMesh")
+
+[node name="Haft2" type="MeshInstance3D" parent="Props/HammerRack2"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -0.660, 0.760, 0.000)
+mesh = SubResource("HaftMesh")
+
+[node name="Head2" type="MeshInstance3D" parent="Props/HammerRack2"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -0.660, 1.420, 0.000)
+mesh = SubResource("HeadMesh")
+
+[node name="Haft3" type="MeshInstance3D" parent="Props/HammerRack2"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.760, 0.000)
+mesh = SubResource("HaftMesh")
+
+[node name="Head3" type="MeshInstance3D" parent="Props/HammerRack2"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.420, 0.000)
+mesh = SubResource("HeadMesh")
+
+[node name="Haft4" type="MeshInstance3D" parent="Props/HammerRack2"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.660, 0.760, 0.000)
+mesh = SubResource("HaftMesh")
+
+[node name="Head4" type="MeshInstance3D" parent="Props/HammerRack2"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.660, 1.420, 0.000)
+mesh = SubResource("HeadMesh")
+
+[node name="Haft5" type="MeshInstance3D" parent="Props/HammerRack2"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 1.320, 0.760, 0.000)
+mesh = SubResource("HaftMesh")
+
+[node name="Head5" type="MeshInstance3D" parent="Props/HammerRack2"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 1.320, 1.420, 0.000)
+mesh = SubResource("HeadMesh")
+
+[node name="RestFire" parent="Actors" instance=ExtResource("npc")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.000, -2.000)
+dialogue_ids = Array[String](["field_ch5_halls_campfire"])
+prompt_key = "rest"
+
+[node name="Campfire" parent="Actors/RestFire" instance=ExtResource("campfire")]

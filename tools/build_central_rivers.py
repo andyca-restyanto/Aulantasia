@@ -28,6 +28,9 @@ BRIDGE_WIDTH = 1.7
 HEIGHT_RANGE, HEIGHT_ZERO, SHORE_RANGE, SHORE_ZERO = 10.2, 1.0, 12.0, 6.0
 # Benda yang dipasang build_scene(); hiasan di sekitarnya dibuang.
 PLACED = [(40.3, 0.8), (39.3, 3.4), (-46.6, -4.2), (-2.8, 35.2), (-48.4, -3.9), (-48.0, 1.6)]
+# Miniatur Meridian Gate (build_meridian()); hiasan sejauh ini darinya dibuang.
+MERIDIAN, MERIDIAN_CLEARANCE = (4.0, 41.6), 3.4
+ROAD_CLEARANCE = 1.3
 
 DATA = json.load(open("data/json/rivers.json", encoding="utf8"))
 
@@ -98,6 +101,13 @@ def carve():
     height[..., 0] = np.where(near, np.round((level + HEIGHT_ZERO) / HEIGHT_RANGE * 255), height[..., 0])
     height[..., 1] = np.where(near, np.round((shore + SHORE_ZERO) / SHORE_RANGE * 255), height[..., 1])
     sand = np.clip(1.25 - distance / 0.55, 0, 1) * 255
+    # Jalan tambahan yang tidak ada di peta asalnya, mis. ke Meridian Gate (`layout.roads`).
+    for road in DATA["layout"].get("roads", []):
+        reach = line_distance(smooth(road["points"]), x, z) - road["half_width"]
+        reach += 0.14 * np.sin(x * 1.3 + z * 0.7)
+        paint = np.clip(0.5 - reach / 0.5, 0, 1) * 235
+        ground[..., 0] = np.maximum(ground[..., 0], paint)
+        ground[..., 2] = np.minimum(ground[..., 2], 255 - paint)
     ground[..., 1] = np.maximum(ground[..., 1], sand)
     ground[..., 2] = np.minimum(ground[..., 2], 255 - sand)
     Image.fromarray(height.clip(0, 255).astype(np.uint8)).save(TEXTURES + "central_height.png")
@@ -156,6 +166,20 @@ class Scene:
         else:
             head = '[node name="%s" type="%s" parent="%s"]' % (name, kind, parent)
         self.nodes.append("\n".join(part for part in [head, place, extra] if part) + "\n")
+
+
+def build_meridian(s):
+    """Miniatur dan titik masuk Meridian Gate di ujung selatan Central (`central_meridian`)."""
+    for key in ("NorthGate", "FortWall", "FortTower", "Tent", "Stall"):
+        s.ext("PackedScene", "scenes/world/props/%s.tscn" % key, "south_" + key.lower())
+    s.node("Meridian", ".", transform(MERIDIAN[0], 0, MERIDIAN[1]), kind="Node3D")
+    for n, (key, x, z, scale, yaw) in enumerate([
+            ("NorthGate", 0, 1.0, 0.42, 0), ("FortWall", -2.2, 1.0, 0.4, 0), ("FortWall", 2.2, 1.0, 0.4, 0),
+            ("FortTower", -3.7, 0.9, 0.34, 0), ("FortTower", 3.7, 0.9, 0.34, 0),
+            ("Tent", -2.4, -0.8, 0.36, 0.5), ("Stall", 2.5, -0.7, 0.36, 0)]):
+        s.node("Piece%d" % n, "Meridian", transform(x, 0, z, scale, yaw), instance="south_" + key.lower())
+    s.node("MeridianPortal", "Meridian", transform(0, 0, 0),
+           'location_id = "central_meridian"\nreturn_offset = Vector3(0, 0, -1.8)', instance="portal")
 
 
 def build_scene(triangles):
@@ -240,6 +264,7 @@ def build_scene(triangles):
         s.node(name, ".", transform(x, 0, z), 'signpost_id = "%s"' % sign_id, instance="sign")
         s.node(name + "Shape", "Banks", transform(x, 0.5, z), 'shape = SubResource("post_shape")',
                kind="CollisionShape3D")
+    build_meridian(s)
     text = "[gd_scene format=3]\n\n" + "\n".join(s.resources) + "\n\n" + "\n".join(s.subs) \
         + '\n[node name="CentralRivers" type="Node3D"]\n\n' + "\n".join(s.nodes)
     open(RIVER_SCENE, "w", encoding="utf8", newline="\n").write(text)
@@ -255,6 +280,9 @@ def clear_decor():
         keep = (river_distance(x, z) > (0.75 if "mini_" in middle else 0.15)) & (bridge_distance(x, z) > 0.3)
         for dx, dz in PLACED:
             keep &= np.hypot(x - dx, z - dz) > 1.1
+        keep &= np.hypot(x - MERIDIAN[0], z - MERIDIAN[1]) > MERIDIAN_CLEARANCE
+        for road in DATA["layout"].get("roads", []):
+            keep &= line_distance(smooth(road["points"]), x, z) > ROAD_CLEARANCE
         print("hiasan dibuang:", count - keep.sum(), "dari", count)
         if keep.all():
             return match[0]
@@ -321,13 +349,27 @@ def paint_world(central_height, central_ground):
         east_ground = np.array(Image.open(TEXTURES + "eastern_ground.png").convert("RGBA"))
         level = np.where(in_east, sample(east_height, x - ex, z - ez, eo)[..., 0] / 255 * 10.2 - 1, level)
         ground = np.where(in_east[..., None], sample(east_ground, x - ex, z - ez, eo)[..., :3], ground)
+    # Benua Selatan (Chapter 5), di bawah Central; petanya dari tools/build_eastern_map.py southern.
+    if "southern_map" in view["regions"] and os.path.exists(TEXTURES + "southern_height.png"):
+        layout = json.load(open("tools/southern_map_layout.json", encoding="utf8"))
+        sx, sz = view["regions"]["southern_map"]["offset"]
+        so, ss = layout["origin"], layout["size"]
+        in_south = ((x >= sx + so[0]) & (x < sx + so[0] + ss[0]) & (z >= sz + so[1]) & (z < sz + so[1] + ss[1]))
+        south_height = np.array(Image.open(TEXTURES + "southern_height.png").convert("RGB"))
+        south_ground = np.array(Image.open(TEXTURES + "southern_ground.png").convert("RGBA"))
+        level = np.where(in_south, sample(south_height, x - sx, z - sz, so)[..., 0] / 255 * 10.2 - 1, level)
+        ground = np.where(in_south[..., None], sample(south_ground, x - sx, z - sz, so)[..., :3], ground)
+        # Laut di kiri Benua Selatan (di bawah Timur), dengan pantai yang tidak lurus.
+        level = np.where((x < sx + so[0] + 2 + warp * 0.5) & (z > 36 + warp * 0.15), -1, level)
+        # Pegunungan batas di selatan peta Selatan tidak ikut digambar.
+        level = np.where(z > sz + so[1] + ss[1] - 6 + warp * 0.15, -1, level)
     # Laut selatan diteruskan sampai tepi gambar dengan garis pantai yang tidak lurus.
     level = np.where((x >= seam + warp * 0.8 - 3) & (z > 34 + warp * 0.5) & ~in_world, -1, level)
     level = np.where((x > seam - 9 + warp) & (z > 33 + warp * 0.4) & (x < seam + 14), -1, level)
     level = np.where(line_distance(LINES["west"] + np.array([cx, cz]), x, z) < 1.4, -1, level)
     level = np.where(line_distance(smooth(DATA["rivers"]["west"]["sea_route"]), x, z) < 2.2, -1, level)
     south_end = LINES["south"][-1] + np.array([cx, cz])
-    level = np.where(line_distance(np.array([south_end - (0, 2), south_end + (2, 12)]), x, z) < 1.2, -1, level)
+    level = np.where(line_distance(np.array([south_end - (0, 2), south_end + (0.4, 5)]), x, z) < 1.2, -1, level)
 
     # Pegunungan di sambungan disamakan tingginya supaya tidak ada garis lurus.
     gap = np.abs(x - seam)

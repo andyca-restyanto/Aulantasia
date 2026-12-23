@@ -1,11 +1,19 @@
-"""Audit statis story Chapter 4: flag, pemicu scene, tujuan pintu, spawn, dan missable.
+"""Audit statis story Chapter 4 atau 5: flag, pemicu scene, tujuan pintu, spawn, dan missable.
 
-Jalankan dari root proyek: python tools/audit_ch4_story.py
+Jalankan dari root proyek: python tools/audit_ch4_story.py [--chapter 5] (bawaannya Chapter 4).
 Tidak mengubah file apa pun. "Dibaca tetapi tidak pernah dinyalakan" berarti tahap yang
 menunggu flag itu belum bisa dicapai: kontennya belum dibuat, atau namanya salah ketik.
 """
 import json, os, re, sys, glob
-ROOT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ARGS = sys.argv[1:]
+CHAPTER = 4
+if '--chapter' in ARGS:
+    at = ARGS.index('--chapter')
+    CHAPTER = int(ARGS[at + 1])
+    del ARGS[at:at + 2]
+CH = f'ch{CHAPTER}'
+CONTINENT = {4: 'eastern_map', 5: 'southern_map'}[CHAPTER]
+ROOT = ARGS[0] if ARGS else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 J = lambda n: json.load(open(os.path.join(ROOT, 'data/json', n), encoding='utf-8'))
 
 dialogues = J('dialogue.json')['dialogues']
@@ -26,7 +34,7 @@ def add(d, flag, src):
 def walk(obj, src):
     if isinstance(obj, dict):
         t = obj.get('type')
-        if t in ('set_flag',) and 'flag_name' in obj:
+        if t in ('set_flag', 'toggle_flag') and 'flag_name' in obj:
             if obj.get('value', True):
                 add(set_flags, obj['flag_name'], src)
         for k, v in obj.items():
@@ -73,22 +81,22 @@ for fn in glob.glob(os.path.join(ROOT, 'scripts/**/*.gd'), recursive=True):
     for f in re.findall(r'set_flag\(\s*"([^"]+)"', txt):
         add(set_flags, f, os.path.relpath(fn, ROOT))
 
-ch4_read = {f: s for f, s in read_flags.items() if f.startswith('ch4_')}
-ch4_set = {f: s for f, s in set_flags.items() if f.startswith('ch4_')}
+ch4_read = {f: s for f, s in read_flags.items() if f.startswith(CH + '_')}
+ch4_set = {f: s for f, s in set_flags.items() if f.startswith(CH + '_')}
 never_set = sorted(f for f in ch4_read if f not in ch4_set)
 
-print('== Flag ch4 yang dibaca tetapi tidak pernah dinyalakan ==')
+print(f'== Flag {CH} yang dibaca tetapi tidak pernah dinyalakan ==')
 for f in never_set:
     srcs = sorted(set(ch4_read[f]))
     print(f'  {f}: {", ".join(srcs[:6])}{" ..." if len(srcs) > 6 else ""}')
-print('== Flag ch4 yang dinyalakan tetapi tidak pernah dibaca ==')
+print(f'== Flag {CH} yang dinyalakan tetapi tidak pernah dibaca ==')
 for f in sorted(f for f in ch4_set if f not in ch4_read):
     print(f'  {f}: {", ".join(sorted(set(ch4_set[f]))[:3])}')
 
 # Dialog: next_node dan referensi
-print('== Dialog ch4: node putus / pemicu tanpa penjaga ==')
+print(f'== Dialog {CH}: node putus / pemicu tanpa penjaga ==')
 for did, d in dialogues.items():
-    if 'ch4' not in did:
+    if CH not in did:
         continue
     nodes = {n['node_id'] for n in d.get('nodes', [])}
     for n in d.get('nodes', []):
@@ -99,11 +107,11 @@ for did, d in dialogues.items():
             if c.get('next_node') and c['next_node'] not in nodes:
                 print(f'  {did}.{n["node_id"]}: choice -> {c["next_node"]} tidak ada')
     tc = d.get('trigger_condition')
-    if did.startswith('ch4_s') and tc is not None and not tc.get('blocked_by_flag') and not tc.get('not_recruited'):
+    if did.startswith(CH + '_s') and tc is not None and not tc.get('blocked_by_flag') and not tc.get('not_recruited'):
         print(f'  {did}: trigger_condition tanpa blocked_by_flag (bisa terulang)')
 
 # Scene chapter 4: dialogue id, tujuan pintu, spawn
-print('== Scene Chapter 4: referensi ==')
+print(f'== Scene Chapter {CHAPTER}: referensi ==')
 def map_id_of(scene_txt):
     m = re.search(r'^map_id = "([^"]+)"', scene_txt, re.M)
     return m.group(1) if m else None
@@ -121,7 +129,7 @@ def spawns_of(map_id):
         return None
     return set((m.get('spawns') or {}).keys())
 
-ch4_scenes = [f for f in scene_files if 'chapter4' in f.replace('\\', '/')]
+ch4_scenes = [f for f in scene_files if f'chapter{CHAPTER}' in f.replace('\\', '/')]
 for fn in ch4_scenes:
     rel = os.path.relpath(fn, ROOT).replace('\\', '/')
     txt = open(fn, encoding='utf-8').read()
@@ -150,8 +158,8 @@ for fn in ch4_scenes:
                 print(f'  {rel}:{name}: spawn {sm.group(1)} tidak ada di {scene_map.get(target)}')
 
 # Lokasi peta Timur
-print('== Lokasi eastern_map ==')
-em = maps['eastern_map']
+print(f'== Lokasi {CONTINENT} ==')
+em = maps[CONTINENT]
 for lid, loc in em['locations'].items():
     for dst in loc.get('destinations', []):
         sp = spawns_of(scene_map.get(dst['scene_path']))
@@ -161,12 +169,12 @@ for lid, loc in em['locations'].items():
         settable = flag is None or flag in ch4_set
         print(f'  {lid} -> {dst["scene_path"].split("/")[-1]}:{dst["spawn_id"]} spawn_ok={ok} cond={cond} flag_bisa_menyala={settable}')
     if lid not in (em.get('spawns') or {}):
-        print(f'  {lid}: tidak ada spawn kembali di eastern_map.spawns')
+        print(f'  {lid}: tidak ada spawn kembali di {CONTINENT}.spawns')
 
 # Missables
-print('== Missables ch4 ==')
+print(f'== Missables {CH} ==')
 for k, v in J('missables.json').items():
-    if not k.startswith('ch4'):
+    if not k.startswith(CH):
         continue
     open_flag = v['close_flags'][0]
     print(f'  {k}: open={open_flag} dinyalakan={open_flag in ch4_set} done_dinyalakan={k in ch4_set} kunci={v["locked_by_flag"]} kunci_dinyalakan={v["locked_by_flag"] in ch4_set}')
@@ -204,7 +212,7 @@ for town, citizens in J('ambient_npcs.json')['towns'].items():
     for citizen in citizens:
         if 'waypoints' in citizen and not has_side_art(citizen['sprite_id']):
             crabs.append(f"{town}: warga {citizen['sprite_id']}")
-for fn in glob.glob(os.path.join(ROOT, 'scenes/world/chapter4/**/*.tscn'), recursive=True):
+for fn in glob.glob(os.path.join(ROOT, f'scenes/world/chapter{CHAPTER}/**/*.tscn'), recursive=True):
     for block in open(fn, encoding='utf-8').read().split('\n[node ')[1:]:
         npc = re.search(r'^npc_id = "([^"]+)"', block, re.M)
         moves = [m for m in re.findall(r'^(?:enter|exit)_offset = Vector3\(([^)]*)\)', block, re.M)

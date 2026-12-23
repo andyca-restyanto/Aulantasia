@@ -1,0 +1,287 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/FieldBase.tscn" id="fieldbase"]
+[ext_resource type="Script" path="res://scripts/world/HD2DWorldEnvironment.gd" id="hd2dworldenvironment"]
+[ext_resource type="Material" path="res://assets/textures/mat_stone_brick.tres" id="mat_stone_brick"]
+[ext_resource type="Material" path="res://assets/textures/mat_planks.tres" id="mat_planks"]
+[ext_resource type="Material" path="res://assets/textures/mat_cave_rock.tres" id="mat_cave_rock"]
+[ext_resource type="Material" path="res://assets/textures/mat_water.tres" id="mat_water"]
+[ext_resource type="Script" path="res://scripts/world/TownBoundary.gd" id="townboundary"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/CaveRock.tscn" id="caverock"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Fence.tscn" id="fence"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/CaveCliff.tscn" id="cavecliff"]
+[ext_resource type="Script" path="res://scripts/world/MapExit.gd" id="mapexit"]
+[ext_resource type="Script" path="res://scripts/world/DialogueFacing.gd" id="dialoguefacing"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Torch.tscn" id="torch"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Sack.tscn" id="sack"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/HarvestBale.tscn" id="harvestbale"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Crate.tscn" id="crate"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Rock.tscn" id="rock"]
+[ext_resource type="PackedScene" path="res://scenes/world/NPC.tscn" id="npc"]
+[ext_resource type="Script" path="res://scripts/world/FlagBarrier.gd" id="flagbarrier"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Barricade.tscn" id="barricade"]
+[ext_resource type="Script" path="res://scripts/world/StoryTrigger.gd" id="storytrigger"]
+[ext_resource type="PackedScene" path="res://scenes/world/DialogueActor.tscn" id="dialogueactor"]
+[ext_resource type="PackedScene" path="res://scenes/world/RandomLootChest.tscn" id="randomlootchest"]
+
+[sub_resource type="BoxShape3D" id="FloorShape"]
+size = Vector3(110, 1, 110)
+
+[sub_resource type="BoxMesh" id="Land_LandMain"]
+material = ExtResource("mat_stone_brick")
+size = Vector3(52, 1.2, 13)
+
+[sub_resource type="PlaneMesh" id="Patch_Road"]
+material = ExtResource("mat_planks")
+size = Vector2(42, 3.0)
+
+[sub_resource type="BoxMesh" id="Land_CliffBase"]
+material = ExtResource("mat_cave_rock")
+size = Vector3(52, 1.2, 6)
+
+[sub_resource type="PlaneMesh" id="Water_River"]
+material = ExtResource("mat_water")
+size = Vector2(52, 8)
+
+[sub_resource type="BoxShape3D" id="RiverShape"]
+size = Vector3(60, 3, 8)
+
+[sub_resource type="BoxShape3D" id="WestExitShape"]
+size = Vector3(1, 2, 3.8)
+
+[sub_resource type="BoxShape3D" id="BossGateShape"]
+size = Vector3(0.8, 3, 9.2)
+
+[sub_resource type="BoxShape3D" id="BossTriggerShape"]
+size = Vector3(1.2, 2, 9.2)
+
+[node name="SealedGranary6" instance=ExtResource("fieldbase")]
+map_id = "southern_sealed_granary_6"
+
+[node name="CameraRig" parent="."]
+follow_limits = Rect2(-15, -2.0, 30, 4.0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+script = ExtResource("hd2dworldenvironment")
+background_color = Color(0.07, 0.05, 0.04, 1)
+ambient_color = Color(0.6, 0.53, 0.46, 1)
+ambient_energy = 0.46
+fog_color = Color(0.24, 0.18, 0.13, 1)
+fog_density = 0.008
+glow_intensity = 0.6
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.6428, 0.5693, -0.5126, 0, 0.6691, 0.7431, 0.766, -0.4777, 0.4301, 0, 12, 0)
+light_color = Color(1, 0.82, 0.56, 1)
+light_energy = 0.8
+shadow_enabled = true
+shadow_blur = 1.5
+directional_shadow_mode = 2
+directional_shadow_max_distance = 60.0
+
+[node name="Ground" type="StaticBody3D" parent="."]
+
+[node name="Props" type="Node3D" parent="."]
+
+[node name="Actors" type="Node3D" parent="."]
+
+[node name="Story" type="Node3D" parent="."]
+
+[node name="Walls" type="StaticBody3D" parent="."]
+
+[node name="Boundary" type="Node3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, -0.500, 0.000)
+shape = SubResource("FloorShape")
+
+[node name="LandMain" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, -0.600, -1.500)
+mesh = SubResource("Land_LandMain")
+
+[node name="Road" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.010, 0.500)
+cast_shadow = 0
+mesh = SubResource("Patch_Road")
+instance_shader_parameters/half_size = Vector2(21.0, 1.5)
+
+[node name="CliffBase" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, -0.600, -11.000)
+mesh = SubResource("Land_CliffBase")
+
+[node name="River" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, -0.428, 9.000)
+cast_shadow = 0
+mesh = SubResource("Water_River")
+instance_shader_parameters/half_size = Vector2(26.0, 4.0)
+instance_shader_parameters/shore_sides = Vector4(1, 1, 0, 0)
+
+[node name="River" type="CollisionShape3D" parent="Walls"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.500, 9.600)
+shape = SubResource("RiverShape")
+
+[node name="North" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(-20.0, -4.6, 20.0, -4.6)
+trees = Array[PackedScene]([ExtResource("cavecliff")])
+tree_rows = 2
+tree_distance = 5.8
+tree_spacing = 2.4
+piece = ExtResource("caverock")
+piece_length = 1.6
+piece_offset = 2.0
+
+[node name="East" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(20.0, -4.6, 20.0, 4.6)
+trees = Array[PackedScene]([ExtResource("cavecliff")])
+tree_rows = 1
+tree_distance = 5.8
+tree_spacing = 2.4
+piece = ExtResource("caverock")
+piece_length = 1.6
+piece_offset = 2.0
+
+[node name="South" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(20.0, 4.6, -20.0, 4.6)
+trees = Array[PackedScene]([ExtResource("cavecliff")])
+tree_rows = 0
+tree_distance = 5.8
+tree_spacing = 2.4
+piece = ExtResource("fence")
+piece_length = 2.0
+
+[node name="WestSouth" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(-20.0, 4.6, -20.0, 2.6)
+trees = Array[PackedScene]([ExtResource("cavecliff")])
+tree_rows = 0
+tree_distance = 5.8
+tree_spacing = 2.4
+piece = ExtResource("fence")
+piece_length = 2.0
+
+[node name="WestNorth" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(-20.0, -1.6, -20.0, -4.6)
+
+[node name="WestNorthRocks" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(-20.0, -3.16, -20.0, -4.76)
+piece = ExtResource("caverock")
+piece_length = 1.6
+piece_offset = 2.0
+
+[node name="WestCap" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(-20.0, 2.6, -21.4, 2.6, -21.4, -1.6, -20.0, -1.6)
+
+[node name="WestExit" type="Area3D" parent="Story"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -19.400, 0.000, 0.500)
+collision_layer = 0
+monitorable = false
+script = ExtResource("mapexit")
+target_scene_path = "res://scenes/world/chapter5/SealedGranary5.tscn"
+spawn_id = "from_east"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/WestExit"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.000, 0.000)
+shape = SubResource("WestExitShape")
+
+[node name="DialogueFacing" type="Node" parent="Story" node_paths=PackedStringArray("player")]
+script = ExtResource("dialoguefacing")
+player = NodePath("../../Player")
+
+[node name="Light1" parent="Props" instance=ExtResource("torch")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -12.000, 0.000, -3.900)
+
+[node name="Light2" parent="Props" instance=ExtResource("torch")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.000, -3.900)
+
+[node name="Light3" parent="Props" instance=ExtResource("torch")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 12.000, 0.000, -3.900)
+
+[node name="Prop1" parent="Props" instance=ExtResource("sack")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 12.000, 0.000, -3.200)
+
+[node name="Prop2" parent="Props" instance=ExtResource("sack")]
+transform = Transform3D(0.7660, 0, 0.6428, 0, 1.0000, 0, -0.6428, 0, 0.7660, 13.000, 0.000, -3.300)
+
+[node name="Prop3" parent="Props" instance=ExtResource("harvestbale")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 14.400, 0.000, 3.400)
+
+[node name="Prop4" parent="Props" instance=ExtResource("harvestbale")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -6.000, 0.000, 3.500)
+
+[node name="Prop5" parent="Props" instance=ExtResource("crate")]
+transform = Transform3D(0.9848, 0, 0.1736, 0, 1.0000, 0, -0.1736, 0, 0.9848, 0.000, 0.000, 3.400)
+
+[node name="Pebble1" parent="Props" instance=ExtResource("rock")]
+transform = Transform3D(-0.1936, 0, -0.8174, 0, 0.8400, 0, 0.8174, 0, -0.1936, 5.080, 0.000, -3.430)
+
+[node name="Pebble2" parent="Props" instance=ExtResource("rock")]
+transform = Transform3D(-0.5020, 0, -0.6735, 0, 0.8400, 0, 0.6735, 0, -0.5020, -9.890, 0.000, -3.660)
+
+[node name="Pebble3" parent="Props" instance=ExtResource("rock")]
+transform = Transform3D(0.3824, 0, 0.5623, 0, 0.6800, 0, -0.5623, 0, 0.3824, 10.940, 0.000, -3.430)
+
+[node name="Pebble4" parent="Props" instance=ExtResource("rock")]
+transform = Transform3D(-0.2358, 0, 0.6378, 0, 0.6800, 0, -0.6378, 0, -0.2358, -13.330, 0.000, -3.890)
+
+[node name="Pebble5" parent="Props" instance=ExtResource("rock")]
+transform = Transform3D(0.7543, 0, 0.3217, 0, 0.8200, 0, -0.3217, 0, 0.7543, 12.560, 0.000, -3.540)
+
+[node name="Pebble6" parent="Props" instance=ExtResource("rock")]
+transform = Transform3D(-0.5282, 0, -0.4282, 0, 0.6800, 0, 0.4282, 0, -0.5282, 2.270, 0.000, -3.610)
+
+[node name="Boss" parent="Actors" instance=ExtResource("npc")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 8.000, 0.000, 0.500)
+npc_id = "boss_ch5_iron_reaper"
+facing = 2
+blocked_by_flag = "ch5_s2_boss_won"
+dialogue_ids = Array[String](["ch5_s2_07_sealed_granary"])
+
+[node name="BossGate" type="StaticBody3D" parent="Story"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 9.600, 0.000, 0.000)
+script = ExtResource("flagbarrier")
+blocked_by_flag = "ch5_s2_boss_won"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/BossGate"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.500, 0.000)
+shape = SubResource("BossGateShape")
+
+[node name="Bar1" parent="Story/BossGate" instance=ExtResource("barricade")]
+transform = Transform3D(0.0000, 0, 1.0000, 0, 1.0000, 0, -1.0000, 0, 0.0000, 0.000, 0.000, -1.400)
+
+[node name="Bar2" parent="Story/BossGate" instance=ExtResource("barricade")]
+transform = Transform3D(0.0000, 0, 1.0000, 0, 1.0000, 0, -1.0000, 0, 0.0000, 0.000, 0.000, 2.400)
+
+[node name="BossTrigger" type="Area3D" parent="Story"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 4.400, 0.000, 0.000)
+collision_layer = 0
+monitorable = false
+script = ExtResource("storytrigger")
+dialogue_id = "ch5_s2_07_sealed_granary"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/BossTrigger"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.000, 0.000)
+shape = SubResource("BossTriggerShape")
+
+[node name="Crane" parent="Actors" instance=ExtResource("npc")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 7.400, 0.000, -1.700)
+npc_id = "npc_ch5_baron_crane"
+facing = 2
+blocked_by_flag = "ch5_s2_boss_won"
+
+[node name="CraneBeaten" parent="Actors" instance=ExtResource("dialogueactor")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 7.400, 0.000, 0.500)
+npc_id = "npc_ch5_baron_crane"
+dialogue_id = "ch5_s2_07b_harvest_stops"
+enter_node_id = "start"
+facing = 2
+
+[node name="Chest" parent="Actors" instance=ExtResource("randomlootchest")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -11.000, 0.000, -3.000)
+chest_id = "ch5_sealed_granary_6"
+loot_table_id = "ch5_sealed_granary_6"

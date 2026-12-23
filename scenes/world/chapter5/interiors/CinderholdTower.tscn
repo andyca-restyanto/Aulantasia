@@ -1,0 +1,70 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/HouseInterior.tscn" id="houseinterior"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Crate.tscn" id="crate"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Barrel.tscn" id="barrel"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Sack.tscn" id="sack"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Stool.tscn" id="stool"]
+[ext_resource type="Script" path="res://scripts/world/RecruitableNPC.gd" id="recruitablenpc"]
+[ext_resource type="PackedScene" path="res://scenes/world/NPC.tscn" id="npc"]
+[ext_resource type="PackedScene" path="res://scenes/world/DialogueActor.tscn" id="dialogueactor"]
+[ext_resource type="Script" path="res://scripts/world/StoryTrigger.gd" id="storytrigger"]
+
+[sub_resource type="BoxShape3D" id="ShotTriggerShape"]
+size = Vector3(0.2, 2, 0.2)
+
+[node name="CinderholdTower" instance=ExtResource("houseinterior")]
+map_id = "southern_cinderhold_tower"
+
+[node name="LootChest" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -3.900, 0.000, 0.400)
+chest_id = "southern_cinderhold_tower"
+loot_table_id = "southern_cinderhold_tower"
+
+[node name="ExitDoor" parent="."]
+target_scene_path = "res://scenes/world/chapter5/Cinderhold.tscn"
+spawn_id = "from_tower"
+
+[node name="Store1" parent="Props" instance=ExtResource("crate")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 3.800, 0.000, -2.400)
+
+[node name="Store2" parent="Props" instance=ExtResource("barrel")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 2.700, 0.000, -2.600)
+
+[node name="Store3" parent="Props" instance=ExtResource("sack")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -3.900, 0.000, -2.400)
+
+[node name="Store4" parent="Props" instance=ExtResource("stool")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -1.000, 0.000, -2.200)
+
+[node name="Sigrun" parent="." instance=ExtResource("npc")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.400, 0.000, -1.700)
+npc_id = "char_ch5_sigrun"
+blocked_by_flag = "ch5_sub_sigrun_locked"
+script = ExtResource("recruitablenpc")
+dialogue_ids = Array[String](["ch5_s5_05_sigrun_shot"])
+facing = 4
+
+[node name="BrokkTower" parent="." instance=ExtResource("dialogueactor")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 1.900, 0.000, 0.000)
+npc_id = "npc_ch5_cinder_brokk"
+dialogue_id = "ch5_s5_05_sigrun_shot"
+enter_node_id = "brokk"
+enter_offset = Vector3(0.2, 0.0, 2.0)
+exit_offset = Vector3(0.2, 0.0, 2.0)
+leaves_after_dialogue = false
+brake_distance = 0.6
+move_speed = 4.5
+facing = 2
+
+[node name="ShotTrigger" type="Area3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.000, -20.000)
+collision_layer = 0
+monitorable = false
+script = ExtResource("storytrigger")
+dialogue_id = "ch5_s5_05_sigrun_shot"
+triggers_on_map_entered = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="./ShotTrigger"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.000, 0.000)
+shape = SubResource("ShotTriggerShape")

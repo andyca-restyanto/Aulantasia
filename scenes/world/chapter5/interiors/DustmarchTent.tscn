@@ -1,0 +1,56 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/HouseInterior.tscn" id="houseinterior"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/TavernTable.tscn" id="taverntable"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/DocumentDesk.tscn" id="documentdesk"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Torch.tscn" id="torch"]
+[ext_resource type="PackedScene" path="res://scenes/world/NPC.tscn" id="npc"]
+[ext_resource type="PackedScene" path="res://scenes/world/Inspectable.tscn" id="inspectable"]
+[ext_resource type="Script" path="res://scripts/world/StoryTrigger.gd" id="storytrigger"]
+
+[sub_resource type="BoxShape3D" id="TentTriggerShape"]
+size = Vector3(0.2, 2, 0.2)
+
+[node name="DustmarchTent" instance=ExtResource("houseinterior")]
+map_id = "southern_dustmarch_tent"
+
+[node name="LootChest" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 3.900, 0.000, -2.200)
+chest_id = "southern_dustmarch_tent"
+loot_table_id = "southern_dustmarch_tent"
+
+[node name="ExitDoor" parent="."]
+target_scene_path = "res://scenes/world/chapter5/Dustmarch.tscn"
+spawn_id = "from_tent"
+
+[node name="TeaTable" parent="Props" instance=ExtResource("taverntable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 1.700, 0.000, -0.900)
+
+[node name="Papers" parent="Props" instance=ExtResource("documentdesk")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -2.600, 0.000, -2.600)
+
+[node name="Lantern" parent="Props" instance=ExtResource("torch")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.000, -2.900)
+
+[node name="Malakor" parent="." instance=ExtResource("npc")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.000, -1.300)
+npc_id = "boss_ch5_malakor"
+blocked_by_flag = "ch5_s4_malakor_left"
+facing = 0
+
+[node name="ColdTea" parent="." instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.000, -1.300)
+dialogue_id = "inspect_ch5_dust_tent_empty"
+required_flag = "ch5_s4_06_done"
+
+[node name="TentTrigger" type="Area3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.000, -20.000)
+collision_layer = 0
+monitorable = false
+script = ExtResource("storytrigger")
+dialogue_id = "ch5_s4_06_silver_cloak"
+triggers_on_map_entered = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="./TentTrigger"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.000, 0.000)
+shape = SubResource("TentTriggerShape")

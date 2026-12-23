@@ -45,6 +45,8 @@ var _enemy_stagger_rounds: int = 0
 var _has_fled: bool = false
 ## Potch yang dibawa tiap musuh pencuri; kembali ke pemain saat musuhnya tumbang.
 var _stolen_potch: Dictionary[BattleUnit, int] = {}
+## Musuh yang sudah memanggil bantuan; `summon` hanya bekerja sekali untuk tiap musuh.
+var _summoners: Array[BattleUnit] = []
 
 
 func start_battle(
@@ -57,6 +59,11 @@ func start_battle(
 		push_error("TurnManager: pertarungan butuh minimal satu unit hidup di tiap pihak.")
 		return
 	_run_battle()
+
+
+## Dipanggil BattleArena untuk musuh yang baru datang; gilirannya mulai ronde berikutnya.
+func add_enemy(unit: BattleUnit) -> void:
+	_enemies.append(unit)
 
 
 func are_enemies_staggered() -> bool:
@@ -173,6 +180,7 @@ func _run_battle() -> void:
 		var action: BattleAction = null
 		if _current_unit.team == BattleUnit.Team.ENEMY:
 			EventBus.battle_turn_started.emit(_current_unit)
+			await _regrow(_current_unit)
 			action = _choose_enemy_action(_current_unit)
 		else:
 			while action == null:
@@ -185,6 +193,7 @@ func _run_battle() -> void:
 
 		await _perform_action(action)
 		_return_stolen_potch()
+		await _burst_steam_armor()
 		await _revive_fallen()
 		await get_tree().create_timer(action_delay_seconds).timeout
 	_finish_battle()
@@ -265,6 +274,8 @@ func _create_special_action(enemy: BattleUnit) -> BattleAction:
 		targets = _get_living(_get_opponents(enemy))
 	else:
 		data = MonsterRules.get_skill(monster, DataManager.read_string(entry, "skill_id", ""))
+		if DataManager.read_optional_string(data, "effect_type") == "summon" and _summoners.has(enemy):
+			return null
 		targets = _get_skill_targets(enemy, data)
 	if data.is_empty() or targets.is_empty():
 		return null
@@ -302,6 +313,9 @@ func _perform_action(action: BattleAction) -> void:
 		EventBus.battle_action_resolved.emit(action, [] as Array[DamageCalculator.HitResult])
 		await action.actor.escape(UniteCinematic.get_center(_get_living(_party)))
 		return
+	if skill_effect == "summon":
+		await _perform_summon(action)
+		return
 	match action.type:
 		BattleAction.Type.RUNE:
 			action.actor.spend_charge(action.data)
@@ -322,6 +336,9 @@ func _perform_action(action: BattleAction) -> void:
 			target.apply_result(result)
 			results.append(result)
 	EventBus.battle_action_resolved.emit(action, results)
+	if action.type == BattleAction.Type.RUNE:
+		_stop_regrowth(action, results)
+		_crack_steam_armor(action, results)
 	if skill_effect == "harden":
 		action.actor.shell_multiplier = DataManager.read_float(
 			action.data, "physical_damage_multiplier", 1.0)
@@ -336,6 +353,15 @@ func _perform_action(action: BattleAction) -> void:
 	if action.type == BattleAction.Type.ATTACK:
 		for result: DamageCalculator.HitResult in results:
 			await _perform_counter(action.actor, result)
+
+
+## Memanggil semua ID di `monsters` skill itu. Yang tidak kebagian slot kosong tidak datang.
+func _perform_summon(action: BattleAction) -> void:
+	_summoners.append(action.actor)
+	EventBus.battle_action_resolved.emit(action, [] as Array[DamageCalculator.HitResult])
+	await action.actor.play_resonance_charge()
+	for enemy_id: Variant in DataManager.read_array(action.data, "monsters"):
+		EventBus.battle_summon_requested.emit(str(enemy_id))
 
 
 ## Pukulan tambahan dari Rune ber-`attack_count`, ke sasaran yang sama selama ia masih berdiri.
@@ -422,6 +448,64 @@ func _revive_fallen() -> void:
 			await get_tree().create_timer(action_delay_seconds).timeout
 			enemy.revive()
 			EventBus.battle_effect_triggered.emit("revive", {"target": enemy.display_name})
+
+
+## Sifat `regrow`: pulih di awal gilirannya, kecuali sejak giliran terakhirnya ia terkena sihir
+## berelemen `stopped_by`.
+func _regrow(enemy: BattleUnit) -> void:
+	var amount: int = enemy.get_regrowth()
+	if amount <= 0:
+		return
+	var values: Dictionary = {"target": enemy.display_name}
+	if enemy.is_regrowth_stopped:
+		enemy.is_regrowth_stopped = false
+		EventBus.battle_effect_triggered.emit("regrow_stopped", values)
+	elif enemy.current_hp < enemy.get_max_hp():
+		enemy.apply_result(DamageCalculator.create_heal(enemy, amount))
+		EventBus.battle_effect_triggered.emit("regrow", values)
+	else:
+		return
+	await get_tree().create_timer(action_delay_seconds).timeout
+
+
+func _stop_regrowth(action: BattleAction, results: Array[DamageCalculator.HitResult]) -> void:
+	var element: String = RuneRules.get_spell_element(
+		DataManager.read_optional_string(action.data, "anim_id"))
+	if element.is_empty():
+		return
+	for result: DamageCalculator.HitResult in results:
+		if result.is_heal or result.is_miss or result.target.team != BattleUnit.Team.ENEMY:
+			continue
+		var regrow: Dictionary = MonsterRules.get_trait(
+			DataManager.get_enemy(result.target.unit_id), "regrow")
+		if not regrow.is_empty() and DataManager.read_string(regrow, "stopped_by", "") == element:
+			result.target.is_regrowth_stopped = true
+
+
+## Sihir berelemen `cracked_by` meretakkan tabung baju uap, sekali tiap kena.
+func _crack_steam_armor(action: BattleAction, results: Array[DamageCalculator.HitResult]) -> void:
+	var element: String = RuneRules.get_spell_element(
+		DataManager.read_optional_string(action.data, "anim_id"))
+	for result: DamageCalculator.HitResult in results:
+		var target: BattleUnit = result.target
+		if result.is_heal or result.is_miss or target.steam_multiplier >= 1.0:
+			continue
+		var steam: Dictionary = MonsterRules.get_trait(
+			DataManager.get_enemy(target.unit_id), "steam_armor")
+		if element.is_empty() or DataManager.read_string(steam, "cracked_by", "") != element:
+			continue
+		target.steam_cracks += 1
+		if not target.should_burst_steam():
+			EventBus.battle_effect_triggered.emit("steam_cracked", {"target": target.display_name})
+
+
+func _burst_steam_armor() -> void:
+	for enemy: BattleUnit in _enemies:
+		if not enemy.should_burst_steam():
+			continue
+		enemy.burst_steam()
+		EventBus.battle_effect_triggered.emit("steam_burst", {"target": enemy.display_name})
+		await get_tree().create_timer(action_delay_seconds).timeout
 
 
 func _return_stolen_potch() -> void:

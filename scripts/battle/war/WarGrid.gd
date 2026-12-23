@@ -25,7 +25,7 @@ const LOW_PROP_ROW: int = 5
 var size: Vector2i = Vector2i.ZERO
 
 var _cells: Dictionary[Vector2i, String] = {}
-## Semak yang berdiri di petak, agar bisa dihapus saat terbakar.
+## Semak atau gandum yang berdiri di petak, agar bisa dihapus saat terbakar.
 var _bushes: Dictionary[Vector2i, Node3D] = {}
 var _highlights: Array[MeshInstance3D] = []
 var _tile_mesh: PlaneMesh
@@ -201,6 +201,12 @@ func _add_props(cell: Vector2i, symbol: String) -> void:
 			road.material_override = road_material
 			road.position = get_world(cell) + Vector3.UP * 0.008
 			add_child(road)
+		_:
+			# Medan dengan benda sendiri (mis. gandum) menyebutnya di `prop_scene` pada `terrain`.
+			var terrain: Dictionary = WarRules.get_terrain(symbol)
+			if terrain.has("prop_scene"):
+				_bushes[cell] = _add_prop(
+					load(DataManager.read_string(terrain, "prop_scene", "")) as PackedScene, cell, 1.0, 0.0)
 
 
 func _add_prop(scene: PackedScene, cell: Vector2i, prop_scale: float, yaw: float) -> Node3D:

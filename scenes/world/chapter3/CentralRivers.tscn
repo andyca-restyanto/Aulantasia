@@ -13,6 +13,11 @@
 [ext_resource type="Material" path="res://assets/textures/mat_wood.tres" id="wood"]
 [ext_resource type="Material" path="res://assets/textures/mat_black_hull.tres" id="iron"]
 [ext_resource type="Script" path="res://scripts/world/FlagVisibility.gd" id="flag"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/NorthGate.tscn" id="south_northgate"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/FortWall.tscn" id="south_fortwall"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/FortTower.tscn" id="south_forttower"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Tent.tscn" id="south_tent"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Stall.tscn" id="south_stall"]
 
 [sub_resource type="ConcavePolygonShape3D" id="banks"]
 backface_collision = true
@@ -465,3 +470,32 @@ signpost_id = "to_river_south"
 [node name="SignSouthShape" type="CollisionShape3D" parent="Banks"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -2.800, 0.500, 35.200)
 shape = SubResource("post_shape")
+
+[node name="Meridian" type="Node3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 4.000, 0.000, 41.600)
+
+[node name="Piece0" parent="Meridian" instance=ExtResource("south_northgate")]
+transform = Transform3D(0.4200, 0, 0.0000, 0, 0.4200, 0, -0.0000, 0, 0.4200, 0.000, 0.000, 1.000)
+
+[node name="Piece1" parent="Meridian" instance=ExtResource("south_fortwall")]
+transform = Transform3D(0.4000, 0, 0.0000, 0, 0.4000, 0, -0.0000, 0, 0.4000, -2.200, 0.000, 1.000)
+
+[node name="Piece2" parent="Meridian" instance=ExtResource("south_fortwall")]
+transform = Transform3D(0.4000, 0, 0.0000, 0, 0.4000, 0, -0.0000, 0, 0.4000, 2.200, 0.000, 1.000)
+
+[node name="Piece3" parent="Meridian" instance=ExtResource("south_forttower")]
+transform = Transform3D(0.3400, 0, 0.0000, 0, 0.3400, 0, -0.0000, 0, 0.3400, -3.700, 0.000, 0.900)
+
+[node name="Piece4" parent="Meridian" instance=ExtResource("south_forttower")]
+transform = Transform3D(0.3400, 0, 0.0000, 0, 0.3400, 0, -0.0000, 0, 0.3400, 3.700, 0.000, 0.900)
+
+[node name="Piece5" parent="Meridian" instance=ExtResource("south_tent")]
+transform = Transform3D(0.3159, 0, 0.1726, 0, 0.3600, 0, -0.1726, 0, 0.3159, -2.400, 0.000, -0.800)
+
+[node name="Piece6" parent="Meridian" instance=ExtResource("south_stall")]
+transform = Transform3D(0.3600, 0, 0.0000, 0, 0.3600, 0, -0.0000, 0, 0.3600, 2.500, 0.000, -0.700)
+
+[node name="MeridianPortal" parent="Meridian" instance=ExtResource("portal")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.000, 0.000)
+location_id = "central_meridian"
+return_offset = Vector3(0, 0, -1.8)

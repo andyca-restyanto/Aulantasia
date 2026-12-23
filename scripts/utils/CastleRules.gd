@@ -228,5 +228,20 @@ static func get_event_hall_notice() -> String:
 	return DataManager.read_string(_get_event_hall(), "notice", "")
 
 
+## Kebun Oswin: `planted_flag`, lalu `stage_flags` yang menyala satu per satu tiap bermalam.
+static func get_garden() -> Dictionary:
+	return DataManager.get_entry(TABLE, "garden")
+
+
 static func _get_event_hall() -> Dictionary:
 	return DataManager.get_entry(TABLE, "event_hall")
+
+
+## Lantai yang bisa dituju lift Gimble (`lift.stops` di `castle.json`); yang belum terbuka tidak disebut.
+static func get_lift_stops() -> Array[Dictionary]:
+	var stops: Array[Dictionary] = []
+	for entry: Variant in DataManager.read_array(DataManager.get_entry(TABLE, "lift"), "stops"):
+		var stop: Dictionary = entry if entry is Dictionary else {}
+		if GameState.is_condition_met(DataManager.read_dict(stop, "condition")):
+			stops.append(stop)
+	return stops

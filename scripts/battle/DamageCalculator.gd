@@ -163,9 +163,9 @@ static func _apply_damage(
 	damage *= rng.randf_range(1.0 - variance, 1.0 + variance)
 	if target.is_defending:
 		damage *= DataManager.read_float(shared_rules, "defend_multiplier", 1.0)
-	# Cangkang hanya menahan serangan fisik, jadi sihir tetap masuk penuh.
+	# Cangkang, baju uap, dan Rune `damage_reduction` hanya menahan serangan fisik, jadi sihir tetap masuk penuh.
 	if defense_stat == "def":
-		damage *= target.shell_multiplier
+		damage *= target.shell_multiplier * target.steam_multiplier * (1.0 - target.get_damage_reduction())
 
 	var result: HitResult = HitResult.new()
 	result.target = target

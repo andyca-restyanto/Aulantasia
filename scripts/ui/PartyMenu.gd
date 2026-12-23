@@ -24,6 +24,9 @@ var _detail_card: PartyMemberCard
 var _selected: PartyMemberCard
 var _is_in_dialogue: bool = false
 
+## WorldMapUI dibuka dari tas (Atlas), bukan dari tombolnya.
+var _returns_to_inventory: bool = false
+
 @onready var _page: Control = %Page
 @onready var _gear_panel: GearPanel = %GearPanel
 @onready var _gear_button: Button = %GearButton
@@ -87,7 +90,9 @@ func _ready() -> void:
 	_field_spell_button.pressed.connect(_on_field_spell_button_pressed)
 	_field_spells.closed.connect(_on_sub_page_closed.bind(_field_spell_button))
 	_world_map_button.pressed.connect(_on_world_map_button_pressed)
-	_world_map.closed.connect(_on_sub_page_closed.bind(_world_map_button))
+	_world_map.closed.connect(_on_world_map_closed)
+	_inventory.world_map_requested.connect(_on_inventory_world_map_requested)
+	_inventory.return_home_requested.connect(_on_inventory_return_home_requested)
 	_save_button.pressed.connect(_on_save_button_pressed)
 	_settings_button.pressed.connect(_on_settings_button_pressed)
 	_title_button.pressed.connect(_on_title_button_pressed)
@@ -409,6 +414,33 @@ func _on_world_map_button_pressed() -> void:
 	_select(null)
 	_page.hide()
 	_world_map.open()
+
+
+## World Map dibuka lewat Atlas di tas, jadi menutupnya kembali ke tas.
+func _on_inventory_world_map_requested() -> void:
+	_returns_to_inventory = true
+	_world_map.open()
+
+
+func _on_inventory_return_home_requested() -> void:
+	var texts: Dictionary = DataManager.get_entry("menu_text", "waystone")
+	var is_confirmed: bool = await _confirm_panel.ask(
+		DataManager.read_string(texts, "return_confirm", ""),
+		DataManager.read_string(texts, "return_yes", ""),
+		DataManager.read_string(texts, "return_no", ""))
+	if not is_confirmed:
+		_inventory.resume()
+		return
+	close()
+	WaystoneRules.return_home()
+
+
+func _on_world_map_closed() -> void:
+	if _returns_to_inventory:
+		_returns_to_inventory = false
+		_inventory.resume()
+		return
+	_on_sub_page_closed(_world_map_button)
 
 
 ## HP dan MP bisa berubah karena item atau sihir yang dipakai, dan Nama Gema muncul setelah Prasasti

@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/HouseInterior.tscn" id="houseinterior"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Bed.tscn" id="bed"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Fence.tscn" id="fence"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Sack.tscn" id="sack"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Barrel.tscn" id="barrel"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Crate.tscn" id="crate"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Torch.tscn" id="torch"]
+[ext_resource type="PackedScene" path="res://scenes/world/NPC.tscn" id="npc"]
+
+[node name="DustmarchCellar" instance=ExtResource("houseinterior")]
+map_id = "southern_dustmarch_cellar"
+
+[node name="LootChest" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -3.900, 0.000, 0.600)
+chest_id = "southern_dustmarch_cellar"
+loot_table_id = "southern_dustmarch_cellar"
+
+[node name="ExitDoor" parent="."]
+target_scene_path = "res://scenes/world/chapter5/Dustmarch.tscn"
+spawn_id = "from_cellar"
+
+[node name="CellBed" parent="Props" instance=ExtResource("bed")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 3.900, 0.000, -2.000)
+
+[node name="CellBars1" parent="Props" instance=ExtResource("fence")]
+transform = Transform3D(0.9000, 0, 0.0000, 0, 0.9000, 0, -0.0000, 0, 0.9000, 2.000, 0.000, -0.600)
+
+[node name="CellBars2" parent="Props" instance=ExtResource("fence")]
+transform = Transform3D(0.9000, 0, 0.0000, 0, 0.9000, 0, -0.0000, 0, 0.9000, 3.800, 0.000, -0.600)
+
+[node name="Store1" parent="Props" instance=ExtResource("sack")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -3.800, 0.000, -2.400)
+
+[node name="Store2" parent="Props" instance=ExtResource("barrel")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -2.800, 0.000, -2.600)
+
+[node name="Store3" parent="Props" instance=ExtResource("crate")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -1.600, 0.000, -2.500)
+
+[node name="Torch" parent="Props" instance=ExtResource("torch")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.200, 0.000, -2.800)
+
+[node name="Malakor" parent="." instance=ExtResource("npc")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 2.200, 0.000, -1.200)
+npc_id = "boss_ch5_malakor"
+dialogue_ids = Array[String](["ch5_s4_08_malakor_cell", "field_ch5_malakor_cell"])
+facing = 0

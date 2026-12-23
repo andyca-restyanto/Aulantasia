@@ -147,6 +147,45 @@
       "burn": 0,
       "is_goal": true,
       "tile_color": "#d8b46a66"
+    },
+    "g": {
+      "name": "Ladang Gandum",
+      "move_cost": 2,
+      "defense": 0.2,
+      "burn": 0,
+      "tile_color": "#c89a3a55",
+      "prop_scene": "res://scenes/battle/effects/WheatTile.tscn"
+    },
+    "A": {
+      "name": "Mulut Lumbung Desa",
+      "move_cost": 1,
+      "defense": 0.15,
+      "burn": 0,
+      "is_goal": true,
+      "tile_color": "#c8a46a66"
+    },
+    "V": {
+      "name": "Lava",
+      "move_cost": 0,
+      "defense": 0.0,
+      "burn": 0,
+      "tile_color": "#e0561a88",
+      "prop_scene": "res://scenes/battle/effects/LavaTile.tscn"
+    },
+    "B": {
+      "name": "Tebing",
+      "move_cost": 0,
+      "defense": 0.0,
+      "burn": 0,
+      "prop_scene": "res://scenes/world/props/Rock.tscn"
+    },
+    "C": {
+      "name": "Gerbang Bengkel",
+      "move_cost": 1,
+      "defense": 0.15,
+      "burn": 0,
+      "is_goal": true,
+      "tile_color": "#d8864a66"
     }
   },
   "classes": {
@@ -623,6 +662,78 @@
         "effect": "troops",
         "amount": 14,
         "role": "support"
+      },
+      "char_ch5_ines": {
+        "name": "Garis Medan",
+        "effect": "defense",
+        "amount": 1,
+        "role": "support"
+      },
+      "char_ch5_pippa": {
+        "name": "Tas Serba Ada",
+        "effect": "troops",
+        "amount": 12,
+        "role": "support"
+      },
+      "char_ch5_oswin": {
+        "name": "Bekal Ladang",
+        "effect": "troops",
+        "amount": 15,
+        "role": "support"
+      },
+      "char_ch5_hesta": {
+        "name": "Barisan Sabit",
+        "effect": "attack",
+        "amount": 2,
+        "role": "melee"
+      },
+      "char_ch5_odalys": {
+        "name": "Hujan Penutup",
+        "effect": "skill_power",
+        "amount": 0.2,
+        "role": "mage"
+      },
+      "char_ch5_linnea": {
+        "name": "Catatan Kelemahan",
+        "effect": "attack",
+        "amount": 2,
+        "role": "support"
+      },
+      "char_ch5_zahra": {
+        "name": "Tebasan Ganda",
+        "effect": "attack",
+        "amount": 3,
+        "role": "melee"
+      },
+      "char_ch5_nahla": {
+        "name": "Jalan Belakang",
+        "effect": "skill_uses",
+        "amount": 1,
+        "role": "support"
+      },
+      "char_ch5_sigrun": {
+        "name": "Panah Ketiga",
+        "effect": "attack",
+        "amount": 3,
+        "role": "archer"
+      },
+      "char_ch5_dagna": {
+        "name": "Rune Penjaga",
+        "effect": "defense",
+        "amount": 2,
+        "role": "support"
+      },
+      "char_ch5_hargrim": {
+        "name": "Kursi Ketujuh",
+        "effect": "defense",
+        "amount": 3,
+        "role": "melee"
+      },
+      "char_ch5_gimble": {
+        "name": "Lift Darurat",
+        "effect": "troops",
+        "amount": 12,
+        "role": "support"
       }
     }
   },
@@ -1033,6 +1144,106 @@
       "attack_style": "spear",
       "skill": null,
       "soldier_id": "npc_ch4_eastwatch_ford_raftman"
+    },
+    "char_ch5_hesta": {
+      "actor_id": "char_ch5_hesta",
+      "name": "Barisan Sabit Hesta",
+      "class": "infantry",
+      "attack": 13,
+      "defense": 11,
+      "attack_style": "cleave",
+      "skill": "charge",
+      "soldier_id": "npc_ch5_amber_kees"
+    },
+    "amber_farmers": {
+      "actor_id": "npc_ch5_amber_kees",
+      "name": "Petani Amberfield",
+      "class": "infantry",
+      "attack": 9,
+      "defense": 9,
+      "attack_style": "spear",
+      "skill": null,
+      "soldier_id": "npc_ch5_amber_kees"
+    },
+    "league_guards": {
+      "actor_id": "npc_ch5_amber_guard",
+      "name": "Penjaga Liga",
+      "class": "infantry",
+      "attack": 9,
+      "defense": 9,
+      "attack_style": "blade",
+      "skill": null,
+      "soldier_id": "npc_ch5_amber_guard"
+    },
+    "char_ch5_odalys": {
+      "actor_id": "char_ch5_odalys",
+      "name": "Regu Hujan Odalys",
+      "class": "mages",
+      "attack": 12,
+      "defense": 9,
+      "attack_style": "wind_orb",
+      "skill": "mist",
+      "soldier_id": "npc_ch5_willow_halvar"
+    },
+    "char_ch5_zahra": {
+      "actor_id": "char_ch5_zahra",
+      "name": "Regu Angin Gurun",
+      "class": "infantry",
+      "attack": 15,
+      "defense": 9,
+      "attack_style": "twin_blades",
+      "skill": "ambush",
+      "soldier_id": "npc_ch5_dust_tarek"
+    },
+    "char_ch5_sigrun": {
+      "actor_id": "char_ch5_sigrun",
+      "name": "Busur Silang Klan",
+      "class": "archers",
+      "attack": 14,
+      "defense": 10,
+      "attack_style": "bow",
+      "skill": "volley",
+      "soldier_id": "npc_ch5_cinder_runa"
+    },
+    "cinder_smiths": {
+      "actor_id": "npc_ch5_cinder_striker",
+      "name": "Regu Palu Cinderhold",
+      "class": "heavy",
+      "attack": 11,
+      "defense": 13,
+      "attack_style": "hammer",
+      "skill": null,
+      "soldier_id": "npc_ch5_cinder_stoker"
+    },
+    "cinder_bolts": {
+      "actor_id": "npc_ch5_cinder_odd",
+      "name": "Regu Busur Silang",
+      "class": "archers",
+      "attack": 11,
+      "defense": 9,
+      "attack_style": "bow",
+      "skill": null,
+      "soldier_id": "npc_ch5_cinder_stig"
+    },
+    "cinder_brokk": {
+      "actor_id": "npc_ch5_cinder_brokk",
+      "name": "Pemogok Brokk",
+      "class": "heavy",
+      "attack": 13,
+      "defense": 13,
+      "attack_style": "hammer",
+      "skill": "rally",
+      "soldier_id": "npc_ch5_cinder_striker"
+    },
+    "char_ch5_hargrim": {
+      "actor_id": "char_ch5_hargrim",
+      "name": "Penjaga Janji",
+      "class": "heavy",
+      "attack": 13,
+      "defense": 15,
+      "attack_style": "hammer",
+      "skill": "rally",
+      "soldier_id": "npc_ch5_deep_miner"
     }
   }
 }

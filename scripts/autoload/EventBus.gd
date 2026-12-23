@@ -105,6 +105,23 @@ signal firmament_tablet_requested
 @warning_ignore("unused_signal")
 signal firmament_tablet_closed
 
+## Minta MonsterBookUI dibuka (aksi dialog `open_monster_book`, buku Linnea di markas).
+@warning_ignore("unused_signal")
+signal monster_book_requested
+
+## Minta WaystoneUI dibuka (aksi dialog `open_waystone_travel`, Nahla di markas).
+@warning_ignore("unused_signal")
+signal waystone_travel_requested
+
+## Minta daftar lantai kastil dibuka di WaystoneUI (aksi dialog `open_castle_lift`, lift Gimble di markas).
+@warning_ignore("unused_signal")
+signal castle_lift_requested
+
+## Memindahkan besi pemberat (aksi dialog `move_weights`), didengar CounterweightLifts. `place` adalah
+## `rack` atau nama node lift. `amount` positif = taruh, negatif = ambil, 0 = ambil semuanya.
+@warning_ignore("unused_signal")
+signal weights_move_requested(place: String, amount: int)
+
 ## Minta BlacksmithUI dibuka (aksi dialog `open_blacksmith`).
 @warning_ignore("unused_signal")
 signal blacksmith_requested
@@ -160,6 +177,10 @@ signal battle_unite_started(action: BattleAction)
 ## Dipancarkan setelah party mencoba kabur; bila berhasil, `battle_finished(false)` menyusul.
 @warning_ignore("unused_signal")
 signal battle_flee_attempted(actor: BattleUnit, is_success: bool)
+
+## Minta BattleArena menurunkan satu musuh lagi (skill ber-`effect_type` `summon`) ke slot kosong.
+@warning_ignore("unused_signal")
+signal battle_summon_requested(enemy_id: String)
 
 ## Dipancarkan saat kemampuan khusus monster bekerja. `message_key` = kunci di `messages` pada
 ## `battle_text.json`, `values` = isi teksnya.

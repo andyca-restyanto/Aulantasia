@@ -72,6 +72,8 @@ save('thunder', (noise(.8, 2) * np.exp(-time(.8) * 16) + noise(.8, 24) * np.exp(
 save('wind', noise(1.0, 9) * swell(1.0))
 save('light', bells(.9, [1047, 1568, 2093], .05, 5))
 save('impact', (noise(.25, 6) + sweep(.25, 220, 60)) * np.exp(-time(.25) * 16))
+# Sentuhan Batu Jalan: nada naik lalu lonceng jauh.
+save('waystone', sweep(.7, 180, 900) * swell(.7) + .7 * bells(.7, [784, 1175], .12, 6))
 save('heal', bells(1.3, [523, 659, 784, 1047, 1319], .09, 3.5))
 
 

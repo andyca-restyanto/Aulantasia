@@ -7,6 +7,10 @@ extends Control
 ## Teksnya `inventory` di `menu_text.json`.
 
 signal closed
+## Key Item Atlas dipakai; PartyMenu membuka WorldMapUI lalu memanggil `resume()`.
+signal world_map_requested
+## Batu Pulang dipakai; PartyMenu menanyakan kepastiannya, lalu memindahkan pemain atau `resume()`.
+signal return_home_requested
 
 const COMPACT_STYLE: StringName = &"CompactButton"
 const SELECTED_STYLE: StringName = &"SelectedCardButton"
@@ -20,6 +24,8 @@ const TABS: Array[String] = [TAB_ITEM, TAB_RUNE, TAB_EQUIPMENT, TAB_KEY_ITEM]
 
 ## Nilai `use_action` Key Item di `items_equip.json`.
 const ACTION_FIRMAMENT_TABLET: String = "open_firmament_tablet"
+const ACTION_WORLD_MAP: String = "open_world_map"
+const ACTION_RETURN_HOME: String = "return_to_hq"
 
 var _tab: String = TAB_ITEM
 var _tab_buttons: Dictionary[String, Button] = {}
@@ -296,15 +302,40 @@ func _use_key_item(item_id: String) -> void:
 			_is_waiting_for_tablet = true
 			hide()
 			EventBus.firmament_tablet_requested.emit()
+		ACTION_WORLD_MAP:
+			if not world_map_requested.has_connections():
+				return
+			hide()
+			world_map_requested.emit()
+		ACTION_RETURN_HOME:
+			_request_return_home()
 		_:
 			push_warning("InventoryUI: use_action milik '%s' tidak dikenal." % item_id)
+
+
+## Di tempat yang melarangnya (`blocks_return` di `waystones.json`) hanya alasannya yang ditulis.
+func _request_return_home() -> void:
+	var map: WorldMap = get_tree().current_scene as WorldMap
+	if map == null or not return_home_requested.has_connections():
+		return
+	var reason: String = WaystoneRules.get_return_block(map.map_id)
+	if not reason.is_empty():
+		_hint_label.text = reason
+		return
+	hide()
+	return_home_requested.emit()
 
 
 func _on_event_bus_firmament_tablet_closed() -> void:
 	if _is_waiting_for_tablet:
 		_is_waiting_for_tablet = false
-		show()
-		_entry_button.grab_focus()
+		resume()
+
+
+## Tampil lagi di baris yang tadi dipilih, setelah layar yang dibuka Key Item ditutup.
+func resume() -> void:
+	show()
+	_entry_button.grab_focus()
 
 
 # --- Bantuan ---

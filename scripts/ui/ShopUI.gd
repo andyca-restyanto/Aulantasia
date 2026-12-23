@@ -130,8 +130,13 @@ func close() -> void:
 ## Dagangan toko ini. Barang yang bukan jenisnya (mis. perlengkapan di toko item) dilewati.
 func _get_stock(town_id: String, shop: Dictionary) -> Array[String]:
 	var stock: Array[String] = []
-	for goods_id: String in DataManager.read_array(
-			shop, "rune_ids" if _is_rune_shop() else "item_ids"):
+	var goods: Array = DataManager.read_array(
+		shop, "rune_ids" if _is_rune_shop() else "item_ids").duplicate()
+	# Barang bawaan rekrutan yang mengambil alih toko ini (`successor`, mis. Dagna di toko Rune markas).
+	if shop.has("successor_ids") and GameState.is_recruited(
+			DataManager.read_optional_string(shop, "successor")):
+		goods.append_array(DataManager.read_array(shop, "successor_ids"))
+	for goods_id: String in goods:
 		if _is_sold_here(goods_id):
 			stock.append(goods_id)
 		else:

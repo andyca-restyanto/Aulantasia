@@ -40,6 +40,7 @@ func _ready() -> void:
 		else _request.enemy_slots)
 	_hud.setup(_turn_manager, get_party_units(), _request)
 	EventBus.battle_finished.connect(_on_event_bus_battle_finished)
+	EventBus.battle_summon_requested.connect(_on_event_bus_battle_summon_requested)
 	EventBus.battle_started.emit(encounter_id)
 	_turn_manager.start_battle(get_party_units(), get_enemy_units(), _request)
 
@@ -91,6 +92,14 @@ func _spawn_enemies(enemy_slots: Array) -> void:
 	_number_duplicate_enemies()
 
 
+## Slot musuh pertama yang belum pernah dipakai, atau -1. Mayat tidak digantikan.
+func _find_empty_enemy_slot() -> int:
+	for slot: int in _enemy_slots.get_child_count():
+		if not _enemy_units.any(func(unit: BattleUnit) -> bool: return unit.slot == slot):
+			return slot
+	return -1
+
+
 ## Musuh pertarungan acak berlevel acak sesuai `level_range` petanya atau zona monsternya. Musuh cerita memakai level dari
 ## `enemy_levels` di `encounters.json`, atau level dasarnya bila tidak disebut.
 func _get_enemy_level(enemy_id: String) -> int:
@@ -126,12 +135,15 @@ func _give_monster_rewards() -> void:
 	var experience: int = _turn_manager.get_total_reward("exp")
 	var potch: int = _turn_manager.get_total_reward("potch")
 	var drops: Dictionary[String, int] = {}
+	var defeated_ids: Array[String] = []
 	for unit: BattleUnit in defeated:
+		defeated_ids.append(unit.unit_id)
 		var monster: Dictionary = DataManager.get_enemy(unit.unit_id)
 		for drop: Dictionary in DataManager.read_array(monster, "drop_table"):
 			if randf() < DataManager.read_float(drop, "chance", 0.0):
 				var item_id: String = DataManager.read_string(drop, "item_id", "")
 				drops[item_id] = drops.get(item_id, 0) + 1
+	GameState.record_defeated_monsters(defeated_ids)
 	_hud.show_experience_reward(experience)
 	_hud.show_potch_reward(potch)
 	_hud.show_group_bonus(defeated.size())
@@ -188,6 +200,23 @@ func _apply_floor_texture(path: String) -> void:
 	if material.normal_enabled:
 		material.normal_texture = load(normal_path)
 	_floor.material_override = material
+
+
+func _on_event_bus_battle_summon_requested(enemy_id: String) -> void:
+	var slot: int = _find_empty_enemy_slot()
+	if slot < 0:
+		return
+	var unit: BattleUnit = _spawn_unit(_enemy_slots, slot)
+	unit.setup_enemy(enemy_id, slot, _get_enemy_level(enemy_id))
+	_enemy_units.append(unit)
+	var twins: Array[BattleUnit] = _enemy_units.filter(
+		func(other: BattleUnit) -> bool: return other.unit_id == enemy_id)
+	if twins.size() > 1:
+		# Sama seperti `_number_duplicate_enemies()`, tetapi nama yang sudah berhuruf tidak dihitung ulang.
+		var base_name: String = DataManager.read_string(DataManager.get_enemy(enemy_id), "name", enemy_id)
+		for index: int in twins.size():
+			twins[index].display_name = "%s %s" % [base_name, char("A".unicode_at(0) + index)]
+	_turn_manager.add_enemy(unit)
 
 
 ## Setelah menang: menyalakan `victory_flag` encounter (opsional), lalu memberi

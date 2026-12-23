@@ -473,7 +473,7 @@ Objektif tahap: lensa Sunscar dipakai memfokuskan Soul Cannon; Margravine diracu
 - 4.5.4 dimulai saat balai Dewan dimuat. Saksi enam kota adalah baris bersyarat (`recruited`). Fenrik dan Amara punya `DialogueActor` sendiri karena bisa sedang di cadangan atau bar; saksi lain dimunculkan `PartyStage`. 1000 Potch kas Dewan ada di peti pojok balai, karena dialog tidak bisa memberi Potch. Regent berdiri di kursi ketua sampai `ch4_dawnspire_march`.
 - Fase tokoh kunci `ch4_dawnspire` (`ch4_dawnspire_march` sampai `ch4_completed`): Raiden dan Aldric, Guest Percival.
 - 4.5.5b memindahkan rombongan ke Dawnspire (spawn `from_towers`); 4.5.6 dimulai saat peta dimuat, dengan pilihan "Mulai sekarang" / "Siapkan dulu".
-- **Penutup dengan layar akhir.** 4.5.6b menyalakan `ch4_completed` dan `ch4_end_shown`, lalu membuka `ChapterTransition.tscn`. "Lanjut Menjelajah" mengembalikan pemain ke Dawnspire dengan objektif "Vane lari ke selatan. Sungai Selatan masih tertutup kayu hanyut." Begitu Chapter 5 dibuat, ganti `trigger_chapter_end` di akhir `ch4_s5_06b_epilogue` dan `ch4_s5_06c_chapter_end` dengan perjalanannya.
+- **Penutup langsung bersambung.** 4.5.6b menyalakan `ch4_completed` dan `ch4_end_shown`, menetapkan Chapter 5, lalu pindah ke Balairung markas (`ch5_s0_01_southern_call`). Simpanan lama tanpa `ch4_end_shown` mendapatkannya lewat `ch4_s5_06c_chapter_end` di Dawnspire.
 - Hadiah 3000 Potch 4.5.6 adalah `reward_potch` War Battle-nya; `victory_flag`-nya `ch4_dawnspire_war_won`.
 
 ### 4.5.1 Teras Garam (`ch4_s5_01_salt_terraces`), sudah dibuat

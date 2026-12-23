@@ -79,8 +79,14 @@ var turns_taken: int = 0
 var block_chance: float = 0.0
 ## Pengali damage fisik selama masuk cangkang (skill `harden`); 1 = tidak bercangkang.
 var shell_multiplier: float = 1.0
+## Pengali damage fisik selama baju uapnya utuh (sifat `steam_armor`); 1 = tidak berbaju uap atau sudah pecah.
+var steam_multiplier: float = 1.0
+## Berapa kali tabung uapnya sudah retak karena elemen `cracked_by`.
+var steam_cracks: int = 0
 ## Sihir yang mengenainya menjadi HP sebesar rasio ini; 0 = sihir melukainya seperti biasa.
 var magic_absorb_ratio: float = 0.0
+## Terkena elemen penghenti sifat `regrow` sejak giliran terakhirnya, jadi giliran ini ia tidak pulih.
+var is_regrowth_stopped: bool = false
 ## Kehilangan giliran berikutnya karena terjerat.
 var is_bound: bool = false:
 	set(value):
@@ -155,6 +161,9 @@ func setup_enemy(enemy_id: String, formation_slot: int, enemy_level: int) -> voi
 	var absorb: Dictionary = MonsterRules.get_trait(data, "magic_absorb")
 	if not absorb.is_empty():
 		magic_absorb_ratio = DataManager.read_float(absorb, "ratio", 0.0)
+	var steam: Dictionary = MonsterRules.get_trait(data, "steam_armor")
+	if not steam.is_empty():
+		steam_multiplier = DataManager.read_float(steam, "physical_damage_multiplier", 1.0)
 	var revival: Dictionary = MonsterRules.get_trait(data, "revive")
 	if not revival.is_empty():
 		_revive_ratio = DataManager.read_float(revival, "hp_ratio", 0.0)
@@ -194,6 +203,11 @@ func get_attack_count() -> int:
 	return int(RuneRules.get_passive_maximum(_rune_ids, "attack_count", 1.0))
 
 
+## Bagian damage senjata yang ditahan efek pasif Rune (0-1).
+func get_damage_reduction() -> float:
+	return clampf(RuneRules.get_passive_total(_rune_ids, "damage_reduction"), 0.0, 0.8)
+
+
 func get_spells() -> Array[Dictionary]:
 	return _spells
 
@@ -218,6 +232,39 @@ func lose_charge() -> bool:
 			EventBus.battle_unit_changed.emit(self)
 			return true
 	return false
+
+
+## HP yang tumbuh lagi di awal giliran musuh bersifat `regrow` (`hp_ratio` dari HP penuhnya, atau
+## `weak_hp_ratio` bila `weakened_by_flag` menyala); 0 bila ia tidak punya sifat itu.
+func get_regrowth() -> int:
+	if team != Team.ENEMY:
+		return 0
+	var regrow: Dictionary = MonsterRules.get_trait(DataManager.get_enemy(unit_id), "regrow")
+	if regrow.is_empty():
+		return 0
+	var is_weak: bool = regrow.has("weakened_by_flag") and GameState.get_flag(
+		DataManager.read_string(regrow, "weakened_by_flag", ""))
+	return roundi(get_max_hp() * DataManager.read_float(
+		regrow, "weak_hp_ratio" if is_weak else "hp_ratio", 0.0))
+
+
+## Benar bila tabung uapnya masih utuh padahal HP-nya sudah di bawah `break_ratio` atau retaknya sudah cukup.
+func should_burst_steam() -> bool:
+	if steam_multiplier >= 1.0 or not is_alive():
+		return false
+	var steam: Dictionary = MonsterRules.get_trait(DataManager.get_enemy(unit_id), "steam_armor")
+	return (
+		current_hp <= get_max_hp() * DataManager.read_float(steam, "break_ratio", 0.0)
+		or steam_cracks >= DataManager.read_int(steam, "cracks_needed", 1))
+
+
+## Tabung uap pecah untuk selamanya: damage fisik kembali penuh dan DEF turun sebesar `def_loss`.
+func burst_steam() -> void:
+	steam_multiplier = 1.0
+	_stats["def"] = maxi(0, get_stat("def") - DataManager.read_int(
+		MonsterRules.get_trait(DataManager.get_enemy(unit_id), "steam_armor"), "def_loss", 0))
+	BattleEffect.spawn(
+		AURA_SCENE, get_parent(), global_position, BattleEffect.get_color("action_colors", "skill"))
 
 
 func can_revive() -> bool:

@@ -1,0 +1,575 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/FieldBase.tscn" id="fieldbase"]
+[ext_resource type="Script" path="res://scripts/world/HD2DWorldEnvironment.gd" id="hd2dworldenvironment"]
+[ext_resource type="Material" path="res://assets/textures/mat_sand.tres" id="mat_sand"]
+[ext_resource type="Material" path="res://assets/textures/mat_patch_dirt.tres" id="mat_patch_dirt"]
+[ext_resource type="Script" path="res://scripts/world/TownBoundary.gd" id="townboundary"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Fence.tscn" id="fence"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Rock.tscn" id="rock"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Bush.tscn" id="bush"]
+[ext_resource type="PackedScene" path="res://scenes/world/DoorPortal3D.tscn" id="doorportal3d"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Tavern.tscn" id="tavern"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/ShopItem.tscn" id="shopitem"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/ShopArmor.tscn" id="shoparmor"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/ShopRune.tscn" id="shoprune"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/TentGrand.tscn" id="tentgrand"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/TentHouseRed.tscn" id="house"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/TentHouseBlue.tscn" id="houseslate"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/MineEntrance.tscn" id="mineentrance"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Well.tscn" id="well"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Stall.tscn" id="stall"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Sack.tscn" id="sack"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/CellarHatch.tscn" id="cellarhatch"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Camel.tscn" id="camel"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Barrel.tscn" id="barrel"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/TentRed.tscn" id="tentred"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/TentBlue.tscn" id="tentblue"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/TentOchre.tscn" id="tentochre"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Crate.tscn" id="crate"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Campfire.tscn" id="campfire"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Lamp.tscn" id="lamp"]
+[ext_resource type="Script" path="res://scripts/world/FlagBarrier.gd" id="flagbarrier"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Barricade.tscn" id="barricade"]
+[ext_resource type="PackedScene" path="res://scenes/world/Inspectable.tscn" id="inspectable"]
+[ext_resource type="Script" path="res://scripts/world/MapExit.gd" id="mapexit"]
+[ext_resource type="Script" path="res://scripts/world/StoryTrigger.gd" id="storytrigger"]
+[ext_resource type="PackedScene" path="res://scenes/world/DialogueActor.tscn" id="dialogueactor"]
+[ext_resource type="Script" path="res://scripts/world/RecruitableNPC.gd" id="recruitablenpc"]
+[ext_resource type="PackedScene" path="res://scenes/world/NPC.tscn" id="npc"]
+[ext_resource type="Script" path="res://scripts/world/DialogueFacing.gd" id="dialoguefacing"]
+[ext_resource type="Script" path="res://scripts/world/FlagVisibility.gd" id="flagvisibility"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Waystone.tscn" id="waystone"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/WaystoneGlow.tscn" id="waystoneglow"]
+
+[sub_resource type="BoxShape3D" id="FloorShape"]
+size = Vector3(160, 1, 120)
+
+[sub_resource type="BoxMesh" id="Land_Land1"]
+material = ExtResource("mat_sand")
+size = Vector3(120.0, 1.2, 90.0)
+
+[sub_resource type="PlaneMesh" id="Patch_MainStreet"]
+material = ExtResource("mat_patch_dirt")
+size = Vector2(63, 3.4)
+
+[sub_resource type="PlaneMesh" id="Patch_NorthStreet"]
+material = ExtResource("mat_patch_dirt")
+size = Vector2(54, 2.4)
+
+[sub_resource type="PlaneMesh" id="Patch_SouthStreet"]
+material = ExtResource("mat_patch_dirt")
+size = Vector2(54, 2.4)
+
+[sub_resource type="PlaneMesh" id="Patch_Connector1"]
+material = ExtResource("mat_patch_dirt")
+size = Vector2(2.0, 18.200000000000003)
+
+[sub_resource type="PlaneMesh" id="Patch_Connector2"]
+material = ExtResource("mat_patch_dirt")
+size = Vector2(2.0, 18.200000000000003)
+
+[sub_resource type="PlaneMesh" id="Patch_Connector3"]
+material = ExtResource("mat_patch_dirt")
+size = Vector2(2.0, 18.200000000000003)
+
+[sub_resource type="BoxShape3D" id="WestFogShape"]
+size = Vector3(0.8, 3, 4)
+
+[sub_resource type="BoxShape3D" id="WestExitShape"]
+size = Vector3(1, 2, 4)
+
+[sub_resource type="BoxShape3D" id="ExitShape"]
+size = Vector3(1, 2, 4)
+
+[sub_resource type="BoxShape3D" id="GateTriggerShape"]
+size = Vector3(1.2, 2, 5.0)
+
+[node name="Dustmarch" instance=ExtResource("fieldbase")]
+map_id = "southern_dustmarch"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+script = ExtResource("hd2dworldenvironment")
+background_color = Color(0.9, 0.78, 0.58, 1)
+ambient_color = Color(0.78, 0.7, 0.66, 1)
+ambient_energy = 0.46
+fog_color = Color(0.94, 0.8, 0.58, 1)
+fog_density = 0.008
+glow_intensity = 0.6
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.6428, 0.5693, -0.5126, 0, 0.6691, 0.7431, 0.766, -0.4777, 0.4301, 0, 12, 0)
+light_color = Color(1, 0.88, 0.66, 1)
+light_energy = 1.5
+shadow_enabled = true
+shadow_blur = 1.5
+directional_shadow_mode = 2
+directional_shadow_max_distance = 60.0
+
+[node name="Ground" type="StaticBody3D" parent="."]
+
+[node name="Props" type="Node3D" parent="."]
+
+[node name="Actors" type="Node3D" parent="."]
+
+[node name="Story" type="Node3D" parent="."]
+
+[node name="Walls" type="StaticBody3D" parent="."]
+
+[node name="Boundary" type="Node3D" parent="."]
+
+[node name="Player" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 25.400, 0.000, 2.600)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, -0.500, 4.000)
+shape = SubResource("FloorShape")
+
+[node name="Land1" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -1.000, -0.600, 4.000)
+mesh = SubResource("Land_Land1")
+
+[node name="MainStreet" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -0.500, 0.010, 2.600)
+cast_shadow = 0
+mesh = SubResource("Patch_MainStreet")
+instance_shader_parameters/half_size = Vector2(31.5, 1.7)
+
+[node name="NorthStreet" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -2.000, 0.014, -5.400)
+cast_shadow = 0
+mesh = SubResource("Patch_NorthStreet")
+instance_shader_parameters/half_size = Vector2(27.0, 1.2)
+
+[node name="SouthStreet" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -2.000, 0.014, 12.800)
+cast_shadow = 0
+mesh = SubResource("Patch_SouthStreet")
+instance_shader_parameters/half_size = Vector2(27.0, 1.2)
+
+[node name="Connector1" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -24.500, 0.018, 3.700)
+cast_shadow = 0
+mesh = SubResource("Patch_Connector1")
+instance_shader_parameters/half_size = Vector2(1.0, 9.100000000000001)
+
+[node name="Connector2" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -3.000, 0.018, 3.700)
+cast_shadow = 0
+mesh = SubResource("Patch_Connector2")
+instance_shader_parameters/half_size = Vector2(1.0, 9.100000000000001)
+
+[node name="Connector3" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 19.000, 0.018, 3.700)
+cast_shadow = 0
+mesh = SubResource("Patch_Connector3")
+instance_shader_parameters/half_size = Vector2(1.0, 9.100000000000001)
+
+[node name="WestSouth" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(-30.0, 23.0, -30.0, 4.6)
+piece = ExtResource("fence")
+piece_length = 2.0
+trees = Array[PackedScene]([ExtResource("rock")])
+tree_rows = 2
+tree_distance = 2.4
+tree_spacing = 2.6
+
+[node name="WestNorth" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(-30.0, 0.6000000000000001, -30.0, -13.5)
+piece = ExtResource("fence")
+piece_length = 2.0
+trees = Array[PackedScene]([ExtResource("rock")])
+tree_rows = 2
+tree_distance = 2.4
+tree_spacing = 2.6
+
+[node name="North" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(-30.0, -13.5, 28.0, -13.5)
+piece = ExtResource("fence")
+piece_length = 2.0
+trees = Array[PackedScene]([ExtResource("rock")])
+tree_rows = 2
+tree_distance = 2.4
+tree_spacing = 2.6
+
+[node name="EastNorth" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(28.0, -13.5, 28.0, 0.6000000000000001)
+piece = ExtResource("fence")
+piece_length = 2.0
+trees = Array[PackedScene]([ExtResource("rock")])
+tree_rows = 2
+tree_distance = 2.4
+tree_spacing = 2.6
+
+[node name="EastSouth" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(28.0, 4.6, 28.0, 23.0)
+piece = ExtResource("fence")
+piece_length = 2.0
+trees = Array[PackedScene]([ExtResource("rock")])
+tree_rows = 2
+tree_distance = 2.4
+tree_spacing = 2.6
+
+[node name="South" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(28.0, 23.0, -30.0, 23.0)
+piece = ExtResource("bush")
+piece_length = 1.3
+trees = Array[PackedScene]([ExtResource("rock")])
+tree_rows = 2
+tree_distance = 6.2
+tree_spacing = 2.6
+
+[node name="Tavern1" parent="Props" instance=ExtResource("tavern")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -13.000, 0.000, -9.000)
+
+[node name="DoorInn" parent="Story" instance=ExtResource("doorportal3d")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -13.000, 0.000, -7.120)
+target_scene_path = "res://scenes/world/chapter5/interiors/DustmarchInn.tscn"
+
+[node name="ShopItem2" parent="Props" instance=ExtResource("shopitem")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -4.000, 0.000, -9.000)
+
+[node name="DoorItemShop" parent="Story" instance=ExtResource("doorportal3d")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -4.600, 0.000, -7.630)
+target_scene_path = "res://scenes/world/chapter5/interiors/DustmarchItemShop.tscn"
+
+[node name="ShopArmor3" parent="Props" instance=ExtResource("shoparmor")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 5.000, 0.000, -9.000)
+
+[node name="DoorArmorShop" parent="Story" instance=ExtResource("doorportal3d")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 4.400, 0.000, -7.630)
+target_scene_path = "res://scenes/world/chapter5/interiors/DustmarchArmorShop.tscn"
+
+[node name="ShopRune4" parent="Props" instance=ExtResource("shoprune")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 14.000, 0.000, -9.000)
+
+[node name="DoorRuneShop" parent="Story" instance=ExtResource("doorportal3d")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 13.400, 0.000, -7.630)
+target_scene_path = "res://scenes/world/chapter5/interiors/DustmarchRuneShop.tscn"
+
+[node name="Landmark" parent="Props" instance=ExtResource("tentgrand")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 23.000, 0.000, -9.000)
+
+[node name="Home1" parent="Props" instance=ExtResource("house")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -19.000, 0.000, 9.400)
+
+[node name="DoorWeaverHome" parent="Story" instance=ExtResource("doorportal3d")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -19.800, 0.000, 11.020)
+target_scene_path = "res://scenes/world/chapter5/interiors/DustmarchWeaverHome.tscn"
+
+[node name="Home2" parent="Props" instance=ExtResource("houseslate")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -11.000, 0.000, 9.400)
+
+[node name="DoorDyerHome" parent="Story" instance=ExtResource("doorportal3d")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -11.800, 0.000, 11.020)
+target_scene_path = "res://scenes/world/chapter5/interiors/DustmarchDyerHome.tscn"
+
+[node name="Home3" parent="Props" instance=ExtResource("house")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 5.000, 0.000, 9.400)
+
+[node name="DoorCamelherdHome" parent="Story" instance=ExtResource("doorportal3d")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 4.200, 0.000, 11.020)
+target_scene_path = "res://scenes/world/chapter5/interiors/DustmarchCamelherdHome.tscn"
+
+[node name="Home4" parent="Props" instance=ExtResource("houseslate")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 12.500, 0.000, 9.400)
+
+[node name="DoorWatercarrierHome" parent="Story" instance=ExtResource("doorportal3d")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 11.700, 0.000, 11.020)
+target_scene_path = "res://scenes/world/chapter5/interiors/DustmarchWatercarrierHome.tscn"
+
+[node name="Home5" parent="Props" instance=ExtResource("house")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 24.000, 0.000, 9.400)
+
+[node name="DoorStorytellerHome" parent="Story" instance=ExtResource("doorportal3d")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 23.200, 0.000, 11.020)
+target_scene_path = "res://scenes/world/chapter5/interiors/DustmarchStorytellerHome.tscn"
+
+[node name="Decor1" parent="Props" instance=ExtResource("mineentrance")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -21.500, 0.000, -11.600)
+
+[node name="Decor2" parent="Props" instance=ExtResource("well")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -5.400, 0.000, 8.000)
+
+[node name="Decor3" parent="Props" instance=ExtResource("stall")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -10.400, 0.000, -1.000)
+
+[node name="Decor4" parent="Props" instance=ExtResource("stall")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -14.000, 0.000, -1.000)
+
+[node name="Decor5" parent="Props" instance=ExtResource("sack")]
+transform = Transform3D(0.9397, 0, 0.3420, 0, 1.0000, 0, -0.3420, 0, 0.9397, -12.200, 0.000, -1.200)
+
+[node name="Decor6" parent="Props" instance=ExtResource("cellarhatch")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -20.400, 0.000, -1.800)
+
+[node name="Decor7" parent="Props" instance=ExtResource("cellarhatch")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.300, 0.000, 9.600)
+
+[node name="Decor8" parent="Props" instance=ExtResource("camel")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 8.400, 0.000, -1.700)
+
+[node name="Decor9" parent="Props" instance=ExtResource("barrel")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 6.000, 0.000, -2.000)
+
+[node name="Decor10" parent="Props" instance=ExtResource("tentred")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -24.600, 0.000, 16.600)
+
+[node name="Decor11" parent="Props" instance=ExtResource("tentblue")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -14.600, 0.000, 16.800)
+
+[node name="Decor12" parent="Props" instance=ExtResource("tentochre")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 2.600, 0.000, 16.800)
+
+[node name="Decor13" parent="Props" instance=ExtResource("tentred")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 15.800, 0.000, 16.800)
+
+[node name="Decor14" parent="Props" instance=ExtResource("tentblue")]
+transform = Transform3D(0.9000, 0, 0.0000, 0, 0.9000, 0, -0.0000, 0, 0.9000, 25.600, 0.000, 16.600)
+
+[node name="Decor15" parent="Props" instance=ExtResource("crate")]
+transform = Transform3D(0.9659, 0, 0.2588, 0, 1.0000, 0, -0.2588, 0, 0.9659, -9.800, 0.000, 15.800)
+
+[node name="Decor16" parent="Props" instance=ExtResource("campfire")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -19.800, 0.000, 15.600)
+
+[node name="Decor17" parent="Props" instance=ExtResource("rock")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 20.600, 0.000, 6.200)
+
+[node name="StreetLamp1" parent="Props" instance=ExtResource("lamp")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -16.000, 0.000, 0.400)
+
+[node name="StreetLamp2" parent="Props" instance=ExtResource("lamp")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.600, 0.000, 0.400)
+
+[node name="StreetLamp3" parent="Props" instance=ExtResource("lamp")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 16.000, 0.000, 0.400)
+
+[node name="WestFog" type="StaticBody3D" parent="Story"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -29.400, 0.000, 2.600)
+script = ExtResource("flagbarrier")
+blocked_by_flag = "ch5_s4_01_done"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/WestFog"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.500, 0.000)
+shape = SubResource("WestFogShape")
+
+[node name="Bar1" parent="Story/WestFog" instance=ExtResource("barricade")]
+transform = Transform3D(0.0000, 0, 1.0000, 0, 1.0000, 0, -1.0000, 0, 0.0000, 0.000, 0.000, -1.000)
+
+[node name="Bar2" parent="Story/WestFog" instance=ExtResource("barricade")]
+transform = Transform3D(0.0000, 0, 1.0000, 0, 1.0000, 0, -1.0000, 0, 0.0000, 0.000, 0.000, 1.000)
+
+[node name="WestFogInspect" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -28.400, 0.000, 2.600)
+dialogue_id = "inspect_ch5_dust_dunes_barred"
+blocked_by_flag = "ch5_s4_01_done"
+
+[node name="WestExit" type="Area3D" parent="Story"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -31.000, 0.000, 2.600)
+collision_layer = 0
+monitorable = false
+script = ExtResource("mapexit")
+target_scene_path = "res://scenes/world/chapter5/DustmarchDunes.tscn"
+spawn_id = "from_east"
+required_flag = "ch5_s4_01_done"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/WestExit"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.000, 0.000)
+shape = SubResource("WestExitShape")
+
+[node name="WorldExit" type="Area3D" parent="Story"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 29.600, 0.000, 2.600)
+collision_layer = 0
+monitorable = false
+script = ExtResource("mapexit")
+target_scene_path = "res://scenes/world/chapter5/SouthernMap.tscn"
+spawn_id = "southern_dustmarch"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/WorldExit"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.000, 0.000)
+shape = SubResource("ExitShape")
+
+[node name="GateTrigger" type="Area3D" parent="Story"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 18.600, 0.000, 2.600)
+collision_layer = 0
+monitorable = false
+script = ExtResource("storytrigger")
+dialogue_id = "ch5_s4_01_tents_in_wind"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/GateTrigger"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.000, 0.000)
+shape = SubResource("GateTriggerShape")
+
+[node name="TarekStreet" parent="Actors" instance=ExtResource("dialogueactor")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 13.200, 0.000, 2.400)
+npc_id = "npc_ch5_dust_tarek"
+dialogue_id = "ch5_s4_02_well_price"
+enter_node_id = "l03"
+enter_offset = Vector3(-7.0, 0.0, 0.6)
+exit_offset = Vector3(-7.0, 0.0, 0.6)
+leaves_after_dialogue = true
+brake_distance = 0.6
+move_speed = 4.5
+facing = 6
+
+[node name="Nahla" parent="Actors" instance=ExtResource("npc")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -19.800, 0.000, -7.400)
+npc_id = "char_ch5_nahla"
+blocked_by_flag = "ch5_s4_09_done"
+script = ExtResource("recruitablenpc")
+dialogue_ids = Array[String](["ch5_s4_09_road_home", "ch5_s4_04_nahla_stones", "field_ch5_nahla_wait"])
+facing = 2
+
+[node name="IdrisStones" parent="Actors" instance=ExtResource("dialogueactor")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -23.400, 0.000, -6.800)
+npc_id = "npc_ch5_dust_idris"
+dialogue_id = "ch5_s4_09_road_home"
+enter_node_id = "start"
+enter_offset = Vector3(0.0, 0.0, 5.0)
+exit_offset = Vector3(0.0, 0.0, 5.0)
+leaves_after_dialogue = false
+brake_distance = 0.6
+move_speed = 4.5
+facing = 6
+
+[node name="DoorRuins" parent="Story" instance=ExtResource("doorportal3d")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -21.500, 0.000, -10.000)
+target_scene_path = "res://scenes/world/chapter5/WaystoneRuins1.tscn"
+spawn_id = "from_west"
+required_flag = "ch5_s4_06_done"
+
+[node name="RuinsLocked" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -21.500, 0.000, -10.000)
+dialogue_id = "inspect_ch5_dust_ruins_locked"
+blocked_by_flag = "ch5_s4_06_done"
+
+[node name="Zahra" parent="Actors" instance=ExtResource("npc")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 3.600, 0.000, 0.200)
+npc_id = "char_ch5_zahra"
+required_flag = "ch5_sub_zahra_open"
+script = ExtResource("recruitablenpc")
+dialogue_ids = Array[String](["ch5_s4_05b_zahra_joins", "ch5_s4_05_zahra_duel", "field_ch5_zahra_wait"])
+facing = 0
+
+[node name="ZahraGone" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 3.600, 0.000, 0.200)
+dialogue_id = "inspect_ch5_dust_zahra_gone"
+required_flag = "ch5_sub_zahra_locked"
+
+[node name="SilverThread1" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -8.600, 0.000, 0.200)
+dialogue_id = "ch5_s4_05_thread_1"
+required_flag = "ch5_sub_zahra_active"
+blocked_by_flag = "ch5_s4_05_thread_1"
+
+[node name="SilverThread2" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 15.400, 0.000, 10.400)
+dialogue_id = "ch5_s4_05_thread_2"
+required_flag = "ch5_sub_zahra_active"
+blocked_by_flag = "ch5_s4_05_thread_2"
+
+[node name="SilverThread3" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 18.600, 0.000, -8.600)
+dialogue_id = "ch5_s4_05_thread_3"
+required_flag = "ch5_sub_zahra_active"
+blocked_by_flag = "ch5_s4_05_thread_3"
+
+[node name="DoorTent" parent="Story" instance=ExtResource("doorportal3d")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 23.000, 0.000, -5.900)
+target_scene_path = "res://scenes/world/chapter5/interiors/DustmarchTent.tscn"
+spawn_id = ""
+required_flag = "ch5_s4_04_done"
+
+[node name="TentLocked" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 23.000, 0.000, -5.900)
+dialogue_id = "inspect_ch5_dust_tent_locked"
+blocked_by_flag = "ch5_s4_04_done"
+
+[node name="DoorCellar" parent="Story" instance=ExtResource("doorportal3d")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -20.400, 0.000, -0.400)
+target_scene_path = "res://scenes/world/chapter5/interiors/DustmarchCellar.tscn"
+spawn_id = ""
+required_flag = "ch5_s4_07_done"
+
+[node name="CellarLocked" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -20.400, 0.000, -0.400)
+dialogue_id = "inspect_ch5_dust_cellar_locked"
+blocked_by_flag = "ch5_s4_07_done"
+
+[node name="DoorBranch" parent="Story" instance=ExtResource("doorportal3d")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.300, 0.000, 11.000)
+target_scene_path = "res://scenes/world/chapter5/WaystoneRuinsB3.tscn"
+spawn_id = "from_town"
+required_flag = "ch5_ruins_exit_open"
+
+[node name="DoorBranchLocked" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.300, 0.000, 11.000)
+dialogue_id = "inspect_ch5_dust_hatch_locked"
+blocked_by_flag = "ch5_ruins_exit_open"
+
+[node name="DialogueFacing" type="Node" parent="Story" node_paths=PackedStringArray("player")]
+script = ExtResource("dialoguefacing")
+player = NodePath("../../Player")
+
+[node name="StoneLight" type="Node3D" parent="Story"]
+script = ExtResource("flagvisibility")
+required_flag = "ch5_s4_stones_lit"
+
+[node name="Waystone1" parent="Props" instance=ExtResource("waystone")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -24.400, 0.000, -11.600)
+
+[node name="Glow1" parent="Story/StoneLight" instance=ExtResource("waystoneglow")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -24.400, 0.000, -11.600)
+
+[node name="Waystone2" parent="Props" instance=ExtResource("waystone")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -18.600, 0.000, -11.600)
+
+[node name="Glow2" parent="Story/StoneLight" instance=ExtResource("waystoneglow")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -18.600, 0.000, -11.600)
+
+[node name="Waystone3" parent="Props" instance=ExtResource("waystone")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -25.200, 0.000, -9.600)
+
+[node name="Glow3" parent="Story/StoneLight" instance=ExtResource("waystoneglow")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -25.200, 0.000, -9.600)
+
+[node name="Waystone4" parent="Props" instance=ExtResource("waystone")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -17.800, 0.000, -9.600)
+
+[node name="Glow4" parent="Story/StoneLight" instance=ExtResource("waystoneglow")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -17.800, 0.000, -9.600)
+
+[node name="Waystone5" parent="Props" instance=ExtResource("waystone")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -25.000, 0.000, -7.500)
+
+[node name="Glow5" parent="Story/StoneLight" instance=ExtResource("waystoneglow")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -25.000, 0.000, -7.500)
+
+[node name="Waystone6" parent="Props" instance=ExtResource("waystone")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -18.000, 0.000, -7.500)
+
+[node name="Glow6" parent="Story/StoneLight" instance=ExtResource("waystoneglow")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -18.000, 0.000, -7.500)
+
+[node name="CamelsHome" type="Node3D" parent="Story"]
+script = ExtResource("flagvisibility")
+required_flag = "ch5_s4_02_done"
+
+[node name="Camel1" parent="Story/CamelsHome" instance=ExtResource("camel")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 11.000, 0.000, -2.000)
+collision_layer = 0
+
+[node name="Camel2" parent="Story/CamelsHome" instance=ExtResource("camel")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 13.600, 0.000, -1.600)
+collision_layer = 0
+
+[node name="Camel3" parent="Story/CamelsHome" instance=ExtResource("camel")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 16.400, 0.000, -2.200)
+collision_layer = 0

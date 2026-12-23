@@ -4335,6 +4335,11 @@
         12.8,
         0,
         -3.1
+      ],
+      "from_waystone": [
+        18.2,
+        0,
+        3.4
       ]
     },
     "objectives_of": "central_map"
@@ -4769,6 +4774,11 @@
         34.2,
         0,
         3.4
+      ],
+      "central_meridian": [
+        4.0,
+        0,
+        39.8
       ]
     },
     "locations": {
@@ -4885,12 +4895,25 @@
             }
           }
         ]
+      },
+      "central_meridian": {
+        "display_name": "Meridian Gate",
+        "locked_notice": "central_meridian_locked",
+        "destinations": [
+          {
+            "scene_path": "res://scenes/world/chapter5/MeridianGate.tscn",
+            "spawn_id": "from_world",
+            "condition": {
+              "required_flag": "ch5_started"
+            }
+          }
+        ]
       }
     },
     "signposts": {
       "to_valenport_dock": "▲  Dermaga Sungai     ◀  Valenport",
       "to_river_east": "◀  Sungai Timur (dirantai Zepharion)",
-      "to_river_south": "▼  Sungai Selatan (mampet kayu hanyut)",
+      "to_river_south": "▼  Meridian Gate, Sungai Selatan",
       "to_frostgate": "Frostgate, Wilayah Barat  ▶",
       "crossroads": "▲  Valenport     ◀  Solis-Acre, Ironhollow",
       "to_solis": "▼  Solis-Acre",
@@ -5145,6 +5168,35 @@
               4.2
             ]
           ]
+        },
+        {
+          "width": 2.2,
+          "points": [
+            [
+              9.4,
+              26.6
+            ],
+            [
+              4.6,
+              28.4
+            ],
+            [
+              1.4,
+              31.6
+            ],
+            [
+              1.0,
+              36
+            ],
+            [
+              2.4,
+              39.4
+            ],
+            [
+              4,
+              41.6
+            ]
+          ]
         }
       ],
       "zones": [
@@ -5214,6 +5266,46 @@
       ]
     },
     "objectives": [
+      {
+        "text": "Bicara dengan Nahla di batu induk, halaman markas, untuk kembali ke Deepanvil.",
+        "condition": {
+          "required_flag": "ch5_deepanvil_arrived"
+        }
+      },
+      {
+        "text": "Bicara dengan Nahla di batu induk, halaman markas, untuk kembali ke Cinderhold.",
+        "condition": {
+          "required_flag": "ch5_cinderhold_arrived",
+          "blocked_by_flag": "ch5_deepanvil_arrived"
+        }
+      },
+      {
+        "text": "Bicara dengan Nahla di batu induk, halaman markas, untuk kembali ke Dustmarch.",
+        "condition": {
+          "required_flag": "ch5_dustmarch_cleared",
+          "blocked_by_flag": "ch5_cinderhold_arrived"
+        }
+      },
+      {
+        "text": "Cerita berlanjut di Benua Selatan, lewat gerbang barat Meridian Gate.",
+        "condition": {
+          "required_flag": "ch5_gate_cleared"
+        }
+      },
+      {
+        "text": "Meridian Gate ada di ujung selatan Central. Jalannya memutar di kiri Solis-Acre.",
+        "condition": {
+          "required_flag": "ch5_started",
+          "blocked_by_flag": "ch5_s1_01_done"
+        }
+      },
+      {
+        "text": "Ada tamu dari Selatan di Balairung, lewat Aula Utama di lantai dua Aethel-Crown.",
+        "condition": {
+          "required_flag": "ch4_completed",
+          "blocked_by_flag": "ch5_started"
+        }
+      },
       {
         "text": "Ke Timur: naik perahu konvoi Odo dari dermaga markas, menyusuri Sungai Timur ke Eastwatch Ford.",
         "condition": {
@@ -6135,9 +6227,10 @@
     },
     "objectives": [
       {
-        "text": "Vane lari ke selatan. Sungai Selatan masih tertutup kayu hanyut.",
+        "text": "Timur sudah aman. Ada tamu dari Selatan di Balairung Aethel-Crown.",
         "condition": {
-          "required_flag": "ch4_completed"
+          "required_flag": "ch4_completed",
+          "blocked_by_flag": "ch5_started"
         }
       },
       {
@@ -9351,5 +9444,3916 @@
       ]
     },
     "objectives_of": "eastern_map"
+  },
+  "southern_map": {
+    "display_name": "Benua Selatan",
+    "bgm": "bgm_world_map",
+    "player_spawn": [
+      -13.0,
+      0,
+      -37.2
+    ],
+    "spawns": {
+      "southern_gate": [
+        -13.0,
+        0,
+        -37.2
+      ],
+      "southern_amberfield": [
+        -36.0,
+        0,
+        -23.2
+      ],
+      "southern_willowmere": [
+        -10.4,
+        0,
+        -13.0
+      ],
+      "southern_dustmarch": [
+        -45.2,
+        0,
+        7.0
+      ],
+      "southern_cinderhold": [
+        -22.0,
+        0,
+        14.8
+      ],
+      "southern_deepanvil": [
+        2.0,
+        0,
+        22.8
+      ],
+      "southern_palmreach": [
+        26.0,
+        0,
+        26.7
+      ],
+      "southern_ravenholt": [
+        45.0,
+        0,
+        1.8
+      ]
+    },
+    "locations": {
+      "southern_gate": {
+        "display_name": "Meridian Gate",
+        "destinations": [
+          {
+            "scene_path": "res://scenes/world/chapter5/MeridianGate.tscn",
+            "spawn_id": "from_south"
+          }
+        ]
+      },
+      "southern_amberfield": {
+        "display_name": "Amberfield",
+        "locked_notice": "southern_amberfield_locked",
+        "destinations": [
+          {
+            "scene_path": "res://scenes/world/chapter5/Amberfield.tscn",
+            "spawn_id": "from_world",
+            "condition": {
+              "required_flag": "ch5_gate_cleared"
+            }
+          }
+        ]
+      },
+      "southern_willowmere": {
+        "display_name": "Willowmere",
+        "locked_notice": "southern_willowmere_locked",
+        "destinations": [
+          {
+            "scene_path": "res://scenes/world/chapter5/Willowmere.tscn",
+            "spawn_id": "from_world",
+            "condition": {
+              "required_flag": "ch5_amberfield_cleared"
+            }
+          }
+        ]
+      },
+      "southern_dustmarch": {
+        "display_name": "Dustmarch",
+        "locked_notice": "southern_dustmarch_locked",
+        "destinations": [
+          {
+            "scene_path": "res://scenes/world/chapter5/Dustmarch.tscn",
+            "spawn_id": "from_world",
+            "condition": {
+              "required_flag": "ch5_willowmere_cleared"
+            }
+          }
+        ]
+      },
+      "southern_cinderhold": {
+        "display_name": "Cinderhold",
+        "locked_notice": "southern_cinderhold_locked",
+        "destinations": [
+          {
+            "scene_path": "res://scenes/world/chapter5/Cinderhold.tscn",
+            "spawn_id": "from_world",
+            "condition": {
+              "required_flag": "ch5_dustmarch_cleared"
+            }
+          }
+        ]
+      },
+      "southern_deepanvil": {
+        "display_name": "Deepanvil",
+        "locked_notice": "southern_deepanvil_locked",
+        "destinations": [
+          {
+            "scene_path": "res://scenes/world/chapter5/Deepanvil.tscn",
+            "spawn_id": "from_world",
+            "condition": {
+              "required_flag": "ch5_s6_lift_ridden"
+            }
+          },
+          {
+            "scene_path": "res://scenes/world/chapter5/DeepanvilLift.tscn",
+            "spawn_id": "from_east",
+            "condition": {
+              "required_flag": "ch5_cinderhold_cleared"
+            }
+          }
+        ]
+      },
+      "southern_palmreach": {
+        "display_name": "Palmreach",
+        "destinations": [],
+        "locked_notice": "southern_palmreach_locked"
+      },
+      "southern_ravenholt": {
+        "display_name": "Ravenholt",
+        "destinations": [],
+        "locked_notice": "southern_ravenholt_locked"
+      }
+    },
+    "signposts": {},
+    "random_encounters": {
+      "safe_paths": [
+        {
+          "width": 2.2,
+          "points": [
+            [
+              -13,
+              -39
+            ],
+            [
+              -13,
+              -36
+            ],
+            [
+              -18,
+              -31
+            ],
+            [
+              -26,
+              -26
+            ],
+            [
+              -32,
+              -22.6
+            ],
+            [
+              -36,
+              -23.2
+            ],
+            [
+              -36,
+              -25
+            ]
+          ]
+        },
+        {
+          "width": 2.2,
+          "points": [
+            [
+              -36,
+              -23.2
+            ],
+            [
+              -31,
+              -19
+            ],
+            [
+              -23,
+              -15.5
+            ],
+            [
+              -16,
+              -13.5
+            ],
+            [
+              -10.4,
+              -13
+            ]
+          ]
+        },
+        {
+          "width": 2.2,
+          "points": [
+            [
+              -10.4,
+              -13
+            ],
+            [
+              -16,
+              -8
+            ],
+            [
+              -25,
+              -3
+            ],
+            [
+              -35,
+              2
+            ],
+            [
+              -45.2,
+              7
+            ]
+          ]
+        },
+        {
+          "width": 2.2,
+          "points": [
+            [
+              -45.2,
+              7
+            ],
+            [
+              -40,
+              12
+            ],
+            [
+              -32,
+              16.5
+            ],
+            [
+              -26,
+              16.6
+            ],
+            [
+              -22,
+              14.8
+            ],
+            [
+              -22,
+              13
+            ]
+          ]
+        },
+        {
+          "width": 2.2,
+          "points": [
+            [
+              -22,
+              14.8
+            ],
+            [
+              -16,
+              18.5
+            ],
+            [
+              -8,
+              23
+            ],
+            [
+              -2,
+              24.4
+            ],
+            [
+              2,
+              22.8
+            ],
+            [
+              2,
+              21
+            ]
+          ]
+        },
+        {
+          "width": 2.2,
+          "points": [
+            [
+              2,
+              22.8
+            ],
+            [
+              8,
+              25
+            ],
+            [
+              15,
+              24.5
+            ],
+            [
+              21,
+              25
+            ],
+            [
+              26,
+              26.7
+            ],
+            [
+              26,
+              28.5
+            ]
+          ]
+        },
+        {
+          "width": 2.2,
+          "points": [
+            [
+              26,
+              26.7
+            ],
+            [
+              31,
+              21
+            ],
+            [
+              35,
+              14
+            ],
+            [
+              39,
+              7
+            ],
+            [
+              42,
+              2.8
+            ],
+            [
+              45,
+              1.8
+            ],
+            [
+              45,
+              0
+            ]
+          ]
+        }
+      ],
+      "zones": [
+        {
+          "encounter_id": "random_ch5_south_fields",
+          "min_distance": 16,
+          "max_distance": 28,
+          "level_range": {
+            "min": 24,
+            "max": 25
+          },
+          "area": {
+            "from": [
+              -64,
+              0,
+              -48
+            ],
+            "to": [
+              64,
+              0,
+              -4
+            ]
+          }
+        },
+        {
+          "encounter_id": "random_ch5_south_desert",
+          "min_distance": 16,
+          "max_distance": 28,
+          "level_range": {
+            "min": 26,
+            "max": 27
+          },
+          "area": {
+            "from": [
+              -64,
+              0,
+              -4
+            ],
+            "to": [
+              -28,
+              0,
+              48
+            ]
+          }
+        },
+        {
+          "encounter_id": "random_ch5_south_highlands",
+          "min_distance": 16,
+          "max_distance": 28,
+          "level_range": {
+            "min": 27,
+            "max": 28
+          },
+          "area": {
+            "from": [
+              -28,
+              0,
+              -4
+            ],
+            "to": [
+              64,
+              0,
+              48
+            ]
+          }
+        }
+      ]
+    },
+    "objectives": [
+      {
+        "text": "Jalan pantai ke Palmreach terlihat di timur Deepanvil. Kapal hitam menunggu di sana.",
+        "condition": {
+          "required_flag": "ch5_deepanvil_cleared"
+        }
+      },
+      {
+        "text": "Morgrund tertangkap. Kembali ke Balai Meja Palu, tengah jalan utara Deepanvil.",
+        "condition": {
+          "required_flag": "ch5_s6_07_done",
+          "blocked_by_flag": "ch5_deepanvil_cleared"
+        }
+      },
+      {
+        "text": "Kejar Morgrund di Lorong Seribu Palu, lewat Lorong Kosong di balik gerbang barat.",
+        "condition": {
+          "required_flag": "ch5_s6_06_done",
+          "blocked_by_flag": "ch5_s6_07_done"
+        }
+      },
+      {
+        "text": "Bawa Hargrim ke Balai Meja Palu, tengah jalan utara Deepanvil.",
+        "condition": {
+          "required_flag": "ch5_s6_04_done",
+          "blocked_by_flag": "ch5_s6_06_done"
+        }
+      },
+      {
+        "text": "Cari Hargrim, pemilik kursi ketujuh, di Lorong Kosong lewat gerbang barat.",
+        "condition": {
+          "required_flag": "ch5_s6_02_done",
+          "blocked_by_flag": "ch5_s6_04_done"
+        }
+      },
+      {
+        "text": "Hadiri sidang para Thane di Balai Meja Palu, tengah jalan utara Deepanvil.",
+        "condition": {
+          "required_flag": "ch5_s6_01_done",
+          "blocked_by_flag": "ch5_s6_02_done"
+        }
+      },
+      {
+        "text": "Temui orang yang menunggu di dekat lift Deepanvil.",
+        "condition": {
+          "required_flag": "ch5_s6_lift_ridden",
+          "blocked_by_flag": "ch5_s6_01_done"
+        }
+      },
+      {
+        "text": "Ruang isi dikirim ke Deepanvil, ibu kota Dwarf, di tenggara Cinderhold.",
+        "condition": {
+          "required_flag": "ch5_cinderhold_cleared",
+          "blocked_by_flag": "ch5_s6_lift_ridden"
+        }
+      },
+      {
+        "text": "Pasukan Drace di seberang. Temui Brokk dan Dagna di jembatan lava, lewat gerbang barat.",
+        "condition": {
+          "required_flag": "ch5_s5_07_done",
+          "blocked_by_flag": "ch5_s5_09_done"
+        }
+      },
+      {
+        "text": "Hancurkan cetakan di Tungku Purba, ujung barat jalan utara Cinderhold.",
+        "condition": {
+          "required_flag": "ch5_s5_06_done",
+          "blocked_by_flag": "ch5_s5_07_done"
+        }
+      },
+      {
+        "text": "Gambar pesanan terakhir sudah sampai. Temui Dagna di Balai Palu.",
+        "condition": {
+          "required_flag": "ch5_s5_04_done",
+          "blocked_by_flag": "ch5_s5_06_done"
+        }
+      },
+      {
+        "text": "Bujuk tiga keluarga di jalan selatan pindah ke lorong pendingin, lalu temui Brokk.",
+        "condition": {
+          "required_flag": "ch5_s5_02_done",
+          "blocked_by_flag": "ch5_s5_04_done"
+        }
+      },
+      {
+        "text": "Cari Dagna di Balai Palu, tengah jalan utara Cinderhold.",
+        "condition": {
+          "required_flag": "ch5_s5_01_done",
+          "blocked_by_flag": "ch5_s5_02_done"
+        }
+      },
+      {
+        "text": "Semua bengkel Cinderhold berhenti. Cari tahu sebabnya, di tenggara Dustmarch.",
+        "condition": {
+          "required_flag": "ch5_dustmarch_cleared",
+          "blocked_by_flag": "ch5_s5_01_done"
+        }
+      },
+      {
+        "text": "Temui Nahla di lingkaran batu Dustmarch.",
+        "condition": {
+          "required_flag": "ch5_s4_07_done",
+          "blocked_by_flag": "ch5_s4_09_done"
+        }
+      },
+      {
+        "text": "Susul Malakor ke reruntuhan di belakang lingkaran batu, barat laut Dustmarch.",
+        "condition": {
+          "required_flag": "ch5_s4_06_done",
+          "blocked_by_flag": "ch5_s4_07_done"
+        }
+      },
+      {
+        "text": "Datangi tenda besar di ujung timur jalan utara Dustmarch.",
+        "condition": {
+          "required_flag": "ch5_s4_04_done",
+          "blocked_by_flag": "ch5_s4_06_done"
+        }
+      },
+      {
+        "text": "Bawa surat Maelis ke Nahla di lingkaran batu, barat laut Dustmarch.",
+        "condition": {
+          "required_flag": "ch5_s4_02_done",
+          "blocked_by_flag": "ch5_s4_04_done"
+        }
+      },
+      {
+        "text": "Bawa pulang tiga unta dari bukit pasir di balik gerbang barat, lalu temui Pak Idris.",
+        "condition": {
+          "required_flag": "ch5_s4_01_done",
+          "blocked_by_flag": "ch5_s4_02_done"
+        }
+      },
+      {
+        "text": "Bawa surat Maelis ke Dustmarch, di barat daya Willowmere.",
+        "condition": {
+          "required_flag": "ch5_willowmere_cleared",
+          "blocked_by_flag": "ch5_s4_01_done"
+        }
+      },
+      {
+        "text": "Temui Maelis di dermaga Willowmere.",
+        "condition": {
+          "required_flag": "ch5_s3_07_done",
+          "blocked_by_flag": "ch5_willowmere_cleared"
+        }
+      },
+      {
+        "text": "Turun ke Akar Willow Tua, pintu di samping pohon besar, barat laut Willowmere.",
+        "condition": {
+          "required_flag": "ch5_s3_06_done",
+          "blocked_by_flag": "ch5_s3_07_done"
+        }
+      },
+      {
+        "text": "Bawa tutup tong itu ke Pak Birger, jalan utama Willowmere sebelah timur.",
+        "condition": {
+          "required_flag": "ch5_s3_04_done",
+          "blocked_by_flag": "ch5_s3_06_done"
+        }
+      },
+      {
+        "text": "Selidiki hulu danau lewat gerbang barat Willowmere.",
+        "condition": {
+          "required_flag": "ch5_s3_02_done",
+          "blocked_by_flag": "ch5_s3_04_done"
+        }
+      },
+      {
+        "text": "Temui Maelis di sekolah panggung, ujung timur jalan utara Willowmere.",
+        "condition": {
+          "required_flag": "ch5_s3_01_done",
+          "blocked_by_flag": "ch5_s3_02_done"
+        }
+      },
+      {
+        "text": "Danau Willowmere sakit. Ikuti jalan ke timur dari Amberfield.",
+        "condition": {
+          "required_flag": "ch5_amberfield_cleared",
+          "blocked_by_flag": "ch5_s3_01_done"
+        }
+      },
+      {
+        "text": "Bicara dengan Hesta di ujung barat Amberfield, lalu pertahankan desa.",
+        "condition": {
+          "required_flag": "ch5_s2_07_done",
+          "blocked_by_flag": "ch5_amberfield_cleared"
+        }
+      },
+      {
+        "text": "Baron Crane lari ke lumbung bawah tanah, di samping wisma Liga.",
+        "condition": {
+          "required_flag": "ch5_s2_06_done",
+          "blocked_by_flag": "ch5_s2_07_done"
+        }
+      },
+      {
+        "text": "Masuk ke wisma Liga di ujung timur jalan utara Amberfield bersama Cassian.",
+        "condition": {
+          "required_flag": "ch5_s2_04_done",
+          "blocked_by_flag": "ch5_s2_06_done"
+        }
+      },
+      {
+        "text": "Jemput Oswin di gudang besar, jalan utara Amberfield sebelah timur.",
+        "condition": {
+          "required_flag": "ch5_s2_02_done",
+          "blocked_by_flag": "ch5_s2_04_done"
+        }
+      },
+      {
+        "text": "Temui Hesta, pemimpin petani, di ujung barat jalan utama Amberfield.",
+        "condition": {
+          "required_flag": "ch5_s2_01_done",
+          "blocked_by_flag": "ch5_s2_02_done"
+        }
+      },
+      {
+        "text": "Padamkan tiga titik api di Amberfield, lalu bicara dengan Bu Marga.",
+        "condition": {
+          "required_flag": "ch5_s2_01_started",
+          "blocked_by_flag": "ch5_s2_01_done"
+        }
+      },
+      {
+        "text": "Amberfield terbakar. Ikuti jalan ke barat daya dari Meridian Gate.",
+        "condition": {
+          "required_flag": "ch5_gate_cleared",
+          "blocked_by_flag": "ch5_s2_01_started"
+        }
+      },
+      {
+        "text": "Kunci gerbang ada di tanganmu. Buka gerbang selatan di ujung barat Meridian Gate.",
+        "condition": {
+          "required_flag": "ch5_s1_07_done",
+          "blocked_by_flag": "ch5_gate_cleared"
+        }
+      },
+      {
+        "text": "Kejar Brusk ke bendungan kayu, lewat gerbang utara Meridian Gate.",
+        "condition": {
+          "required_flag": "ch5_s1_06_done",
+          "blocked_by_flag": "ch5_s1_07_done"
+        }
+      },
+      {
+        "text": "Periksa tumpukan kayu hanyut di dermaga selatan, sebelah barat.",
+        "condition": {
+          "required_flag": "ch5_ines_joined",
+          "blocked_by_flag": "ch5_s1_06_done"
+        }
+      },
+      {
+        "text": "Temui Ines, tukang peta yang ditahan di pos jaga, ujung timur jalan utara.",
+        "condition": {
+          "required_flag": "ch5_s1_02_done",
+          "blocked_by_flag": "ch5_ines_joined"
+        }
+      },
+      {
+        "text": "Bicara dengan pedagang bertas besar di pasar tengah Meridian Gate.",
+        "condition": {
+          "required_flag": "ch5_s1_01_done",
+          "blocked_by_flag": "ch5_s1_02_done"
+        }
+      },
+      {
+        "text": "Ada suara ketukan dari gerbang selatan. Lihat ke ujung barat jalan utama.",
+        "condition": {
+          "required_flag": "ch5_started",
+          "blocked_by_flag": "ch5_s1_01_done"
+        }
+      }
+    ]
+  },
+  "southern_gate": {
+    "display_name": "Meridian Gate",
+    "bgm": "bgm_eastward_trail",
+    "player_spawn": [
+      25.4,
+      0,
+      2.6
+    ],
+    "spawns": {
+      "from_world": [
+        25.4,
+        0,
+        2.6
+      ],
+      "from_harbor": [
+        -4.0,
+        0,
+        14.6
+      ],
+      "from_inn": [
+        -13.0,
+        0,
+        -6.12
+      ],
+      "from_item_shop": [
+        4.4,
+        0,
+        -6.63
+      ],
+      "from_smithy": [
+        14.0,
+        0,
+        -6.08
+      ],
+      "from_tollkeeper_home": [
+        -19.8,
+        0,
+        12.02
+      ],
+      "from_seamster_home": [
+        -11.8,
+        0,
+        12.02
+      ],
+      "from_drover_home": [
+        4.2,
+        0,
+        12.02
+      ],
+      "from_teacher_home": [
+        11.7,
+        0,
+        12.02
+      ],
+      "from_brewer_home": [
+        23.2,
+        0,
+        12.02
+      ],
+      "from_south": [
+        -27.0,
+        0,
+        2.6
+      ],
+      "from_dam": [
+        -4.0,
+        0,
+        -9.2
+      ],
+      "from_guardhouse": [
+        23.0,
+        0,
+        -5.9
+      ],
+      "river_dock_meridian": [
+        -4.0,
+        0,
+        14.6
+      ],
+      "from_dam_hatch": [
+        0.3,
+        0,
+        12.2
+      ]
+    },
+    "objectives_of": "southern_map"
+  },
+  "southern_gate_inn": {
+    "display_name": "Penginapan Dua Pintu",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_gate_item_shop": {
+    "display_name": "Bekal Perbatasan",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_gate_smithy": {
+    "display_name": "Bengkel Engsel",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_gate_tollkeeper_home": {
+    "display_name": "Rumah Pak Otto",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_gate_seamster_home": {
+    "display_name": "Rumah Bu Liesel",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_gate_drover_home": {
+    "display_name": "Rumah Pak Harun",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_gate_teacher_home": {
+    "display_name": "Rumah Bu Agatha",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_gate_brewer_home": {
+    "display_name": "Rumah Pak Bastian",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_gate_guardhouse": {
+    "display_name": "Pos Jaga Meridian Gate",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_driftwood_dam_1": {
+    "display_name": "Bendungan Kayu Hanyut (1/6)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -16.0,
+        0,
+        0.5
+      ],
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "southern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch5_driftwood_dam",
+      "min_distance": 22,
+      "max_distance": 38,
+      "level_range": {
+        "min": 23,
+        "max": 24
+      }
+    }
+  },
+  "southern_driftwood_dam_2": {
+    "display_name": "Bendungan Kayu Hanyut (2/6)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -16.0,
+        0,
+        0.5
+      ],
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ],
+      "from_a1": [
+        -4.0,
+        0,
+        -1.8
+      ]
+    },
+    "objectives_of": "southern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch5_driftwood_dam",
+      "min_distance": 22,
+      "max_distance": 38,
+      "level_range": {
+        "min": 23,
+        "max": 24
+      }
+    }
+  },
+  "southern_driftwood_dam_3": {
+    "display_name": "Bendungan Kayu Hanyut (3/6)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -16.0,
+        0,
+        0.5
+      ],
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ],
+      "from_b1": [
+        8.0,
+        0,
+        -1.8
+      ]
+    },
+    "objectives_of": "southern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch5_driftwood_dam",
+      "min_distance": 22,
+      "max_distance": 38,
+      "level_range": {
+        "min": 23,
+        "max": 24
+      }
+    }
+  },
+  "southern_driftwood_dam_4": {
+    "display_name": "Bendungan Kayu Hanyut (4/6)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -16.0,
+        0,
+        0.5
+      ],
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "southern_map"
+  },
+  "southern_driftwood_dam_5": {
+    "display_name": "Bendungan Kayu Hanyut (5/6)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -16.0,
+        0,
+        0.5
+      ],
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "southern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch5_driftwood_dam",
+      "min_distance": 22,
+      "max_distance": 38,
+      "level_range": {
+        "min": 23,
+        "max": 24
+      }
+    }
+  },
+  "southern_driftwood_dam_6": {
+    "display_name": "Bendungan Kayu Hanyut (6/6)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -16.0,
+        0,
+        0.5
+      ],
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "southern_map"
+  },
+  "southern_driftwood_dam_a1": {
+    "display_name": "Gubuk Penebang (1/3)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -12,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -12,
+        0,
+        0.5
+      ],
+      "from_east": [
+        12,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "southern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch5_driftwood_dam",
+      "min_distance": 26,
+      "max_distance": 44,
+      "level_range": {
+        "min": 24,
+        "max": 25
+      }
+    }
+  },
+  "southern_driftwood_dam_a2": {
+    "display_name": "Gubuk Penebang (2/3)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -13,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -13,
+        0,
+        0.5
+      ],
+      "from_east": [
+        13,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "southern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch5_driftwood_dam",
+      "min_distance": 26,
+      "max_distance": 44,
+      "level_range": {
+        "min": 24,
+        "max": 25
+      }
+    }
+  },
+  "southern_driftwood_dam_a3": {
+    "display_name": "Gubuk Penebang (3/3)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -9,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -9,
+        0,
+        0.5
+      ],
+      "from_b1": [
+        4.0,
+        0,
+        -3.8
+      ]
+    },
+    "objectives_of": "southern_map"
+  },
+  "southern_driftwood_dam_b1": {
+    "display_name": "Terowongan Arus (1/3)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -12,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -12,
+        0,
+        0.5
+      ],
+      "from_east": [
+        12,
+        0,
+        0.5
+      ],
+      "from_a3": [
+        3.0,
+        0,
+        -3.2
+      ]
+    },
+    "objectives_of": "southern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch5_driftwood_dam",
+      "min_distance": 26,
+      "max_distance": 44,
+      "level_range": {
+        "min": 24,
+        "max": 25
+      }
+    }
+  },
+  "southern_driftwood_dam_b2": {
+    "display_name": "Terowongan Arus (2/3)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -13,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -13,
+        0,
+        0.5
+      ],
+      "from_east": [
+        13,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "southern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch5_driftwood_dam",
+      "min_distance": 26,
+      "max_distance": 44,
+      "level_range": {
+        "min": 24,
+        "max": 25
+      }
+    }
+  },
+  "southern_driftwood_dam_b3": {
+    "display_name": "Terowongan Arus (3/3)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -8,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -8,
+        0,
+        0.5
+      ],
+      "from_town": [
+        3.0,
+        0,
+        -2.6
+      ]
+    },
+    "objectives_of": "southern_map"
+  },
+  "southern_amberfield": {
+    "display_name": "Amberfield",
+    "bgm": "bgm_eastward_trail",
+    "player_spawn": [
+      25.4,
+      0,
+      2.6
+    ],
+    "spawns": {
+      "from_world": [
+        25.4,
+        0,
+        2.6
+      ],
+      "from_inn": [
+        -13.0,
+        0,
+        -6.12
+      ],
+      "from_item_shop": [
+        -4.6,
+        0,
+        -6.63
+      ],
+      "from_miller_home": [
+        -19.8,
+        0,
+        12.02
+      ],
+      "from_gleaner_home": [
+        -11.8,
+        0,
+        12.02
+      ],
+      "from_thatcher_home": [
+        4.2,
+        0,
+        12.02
+      ],
+      "from_beekeeper_home": [
+        11.7,
+        0,
+        12.02
+      ],
+      "from_shepherd_home": [
+        23.2,
+        0,
+        12.02
+      ],
+      "from_barn": [
+        14.0,
+        0,
+        -6.4
+      ],
+      "from_hall": [
+        23.0,
+        0,
+        -5.9
+      ],
+      "from_granary": [
+        18.9,
+        0,
+        -5.7
+      ],
+      "from_granary_hatch": [
+        0.3,
+        0,
+        12.2
+      ],
+      "from_stand": [
+        -19.4,
+        0,
+        2.6
+      ]
+    },
+    "objectives_of": "southern_map"
+  },
+  "southern_amberfield_inn": {
+    "display_name": "Penginapan Jerami",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_amberfield_item_shop": {
+    "display_name": "Bekal Ladang",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_amberfield_miller_home": {
+    "display_name": "Rumah Pak Joren",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_amberfield_gleaner_home": {
+    "display_name": "Rumah Bu Marga",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_amberfield_thatcher_home": {
+    "display_name": "Rumah Pak Tilman",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_amberfield_beekeeper_home": {
+    "display_name": "Rumah Nenek Ottil",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_amberfield_shepherd_home": {
+    "display_name": "Rumah Bu Sella",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_amberfield_barn": {
+    "display_name": "Gudang Liga",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_amberfield_hall": {
+    "display_name": "Wisma Liga Tuan Tanah",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_sealed_granary_1": {
+    "display_name": "Lumbung Bawah Tanah (1/6)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -16.0,
+        0,
+        0.5
+      ],
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "southern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch5_sealed_granary",
+      "min_distance": 22,
+      "max_distance": 38,
+      "level_range": {
+        "min": 24,
+        "max": 25
+      }
+    }
+  },
+  "southern_sealed_granary_2": {
+    "display_name": "Lumbung Bawah Tanah (2/6)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -16.0,
+        0,
+        0.5
+      ],
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ],
+      "from_a1": [
+        6.0,
+        0,
+        -1.8
+      ]
+    },
+    "objectives_of": "southern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch5_sealed_granary",
+      "min_distance": 22,
+      "max_distance": 38,
+      "level_range": {
+        "min": 24,
+        "max": 25
+      }
+    }
+  },
+  "southern_sealed_granary_3": {
+    "display_name": "Lumbung Bawah Tanah (3/6)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -16.0,
+        0,
+        0.5
+      ],
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ],
+      "from_b1": [
+        -6.0,
+        0,
+        -1.8
+      ]
+    },
+    "objectives_of": "southern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch5_sealed_granary",
+      "min_distance": 22,
+      "max_distance": 38,
+      "level_range": {
+        "min": 24,
+        "max": 25
+      }
+    }
+  },
+  "southern_sealed_granary_4": {
+    "display_name": "Lumbung Bawah Tanah (4/6)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -16.0,
+        0,
+        0.5
+      ],
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "southern_map"
+  },
+  "southern_sealed_granary_5": {
+    "display_name": "Lumbung Bawah Tanah (5/6)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -16.0,
+        0,
+        0.5
+      ],
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "southern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch5_sealed_granary",
+      "min_distance": 22,
+      "max_distance": 38,
+      "level_range": {
+        "min": 24,
+        "max": 25
+      }
+    }
+  },
+  "southern_sealed_granary_6": {
+    "display_name": "Lumbung Bawah Tanah (6/6)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -16.0,
+        0,
+        0.5
+      ],
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "southern_map"
+  },
+  "southern_sealed_granary_a1": {
+    "display_name": "Gudang Upeti (1/3)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -11,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -11,
+        0,
+        0.5
+      ],
+      "from_east": [
+        11,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "southern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch5_sealed_granary",
+      "min_distance": 26,
+      "max_distance": 44,
+      "level_range": {
+        "min": 25,
+        "max": 26
+      }
+    }
+  },
+  "southern_sealed_granary_a2": {
+    "display_name": "Gudang Upeti (2/3)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -14,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -14,
+        0,
+        0.5
+      ],
+      "from_east": [
+        14,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "southern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch5_sealed_granary",
+      "min_distance": 26,
+      "max_distance": 44,
+      "level_range": {
+        "min": 25,
+        "max": 26
+      }
+    }
+  },
+  "southern_sealed_granary_a3": {
+    "display_name": "Gudang Upeti (3/3)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -8,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -8,
+        0,
+        0.5
+      ],
+      "from_b1": [
+        3.0,
+        0,
+        -3.2
+      ]
+    },
+    "objectives_of": "southern_map"
+  },
+  "southern_sealed_granary_b1": {
+    "display_name": "Lorong Tikus (1/3)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -13,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -13,
+        0,
+        0.5
+      ],
+      "from_east": [
+        13,
+        0,
+        0.5
+      ],
+      "from_a3": [
+        5.0,
+        0,
+        -2.6
+      ]
+    },
+    "objectives_of": "southern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch5_sealed_granary",
+      "min_distance": 26,
+      "max_distance": 44,
+      "level_range": {
+        "min": 25,
+        "max": 26
+      }
+    }
+  },
+  "southern_sealed_granary_b2": {
+    "display_name": "Lorong Tikus (2/3)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -12,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -12,
+        0,
+        0.5
+      ],
+      "from_east": [
+        12,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "southern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch5_sealed_granary",
+      "min_distance": 26,
+      "max_distance": 44,
+      "level_range": {
+        "min": 25,
+        "max": 26
+      }
+    }
+  },
+  "southern_sealed_granary_b3": {
+    "display_name": "Lorong Tikus (3/3)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -7,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -7,
+        0,
+        0.5
+      ],
+      "from_town": [
+        2.0,
+        0,
+        -2.6
+      ]
+    },
+    "objectives_of": "southern_map"
+  },
+  "southern_willowmere": {
+    "display_name": "Willowmere",
+    "bgm": "bgm_eastward_trail",
+    "player_spawn": [
+      25.4,
+      0,
+      2.6
+    ],
+    "spawns": {
+      "from_world": [
+        25.4,
+        0,
+        2.6
+      ],
+      "from_harbor": [
+        -4.0,
+        0,
+        14.6
+      ],
+      "from_inn": [
+        -13.0,
+        0,
+        -6.12
+      ],
+      "from_item_shop": [
+        -4.6,
+        0,
+        -6.63
+      ],
+      "from_rune_shop": [
+        13.4,
+        0,
+        -6.63
+      ],
+      "from_netmaker_home": [
+        -19.8,
+        0,
+        12.02
+      ],
+      "from_ferrywoman_home": [
+        -11.8,
+        0,
+        12.02
+      ],
+      "from_herbalist_home": [
+        4.2,
+        0,
+        12.02
+      ],
+      "from_potter_home": [
+        11.7,
+        0,
+        12.02
+      ],
+      "from_reedweaver_home": [
+        23.2,
+        0,
+        12.02
+      ],
+      "from_school": [
+        22.2,
+        0,
+        -5.6
+      ],
+      "from_roots": [
+        -18.6,
+        0,
+        -5.7
+      ],
+      "from_upstream": [
+        -27.0,
+        0,
+        2.6
+      ],
+      "from_roots_hatch": [
+        0.3,
+        0,
+        12.2
+      ]
+    },
+    "objectives_of": "southern_map"
+  },
+  "southern_willowmere_inn": {
+    "display_name": "Penginapan Rumah Panggung",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_willowmere_item_shop": {
+    "display_name": "Obat Danau",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_willowmere_rune_shop": {
+    "display_name": "Rumah Rune Air",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_willowmere_netmaker_home": {
+    "display_name": "Rumah Pak Sten",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_willowmere_ferrywoman_home": {
+    "display_name": "Rumah Bu Ragna",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_willowmere_herbalist_home": {
+    "display_name": "Rumah Nenek Alva",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_willowmere_potter_home": {
+    "display_name": "Rumah Pak Jorun",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_willowmere_reedweaver_home": {
+    "display_name": "Rumah Bu Linde",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_willowmere_school": {
+    "display_name": "Sekolah Danau",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_willowmere_upstream": {
+    "display_name": "Hulu Willowmere",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "southern_map"
+  },
+  "southern_willow_roots_1": {
+    "display_name": "Akar Willow Tua (1/6)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -16.0,
+        0,
+        0.5
+      ],
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "southern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch5_willow_roots",
+      "min_distance": 22,
+      "max_distance": 38,
+      "level_range": {
+        "min": 25,
+        "max": 26
+      }
+    }
+  },
+  "southern_willow_roots_2": {
+    "display_name": "Akar Willow Tua (2/6)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -16.0,
+        0,
+        0.5
+      ],
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ],
+      "from_a1": [
+        -6.0,
+        0,
+        -1.8
+      ]
+    },
+    "objectives_of": "southern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch5_willow_roots",
+      "min_distance": 22,
+      "max_distance": 38,
+      "level_range": {
+        "min": 25,
+        "max": 26
+      }
+    }
+  },
+  "southern_willow_roots_3": {
+    "display_name": "Akar Willow Tua (3/6)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -16.0,
+        0,
+        0.5
+      ],
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ],
+      "from_b1": [
+        6.0,
+        0,
+        -1.8
+      ]
+    },
+    "objectives_of": "southern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch5_willow_roots",
+      "min_distance": 22,
+      "max_distance": 38,
+      "level_range": {
+        "min": 25,
+        "max": 26
+      }
+    }
+  },
+  "southern_willow_roots_4": {
+    "display_name": "Akar Willow Tua (4/6)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -16.0,
+        0,
+        0.5
+      ],
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "southern_map"
+  },
+  "southern_willow_roots_5": {
+    "display_name": "Akar Willow Tua (5/6)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -16.0,
+        0,
+        0.5
+      ],
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "southern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch5_willow_roots",
+      "min_distance": 22,
+      "max_distance": 38,
+      "level_range": {
+        "min": 25,
+        "max": 26
+      }
+    }
+  },
+  "southern_willow_roots_6": {
+    "display_name": "Akar Willow Tua (6/6)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -16.0,
+        0,
+        0.5
+      ],
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "southern_map"
+  },
+  "southern_willow_roots_a1": {
+    "display_name": "Pondok Penjaga Danau (1/3)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -12,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -12,
+        0,
+        0.5
+      ],
+      "from_east": [
+        12,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "southern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch5_willow_roots",
+      "min_distance": 26,
+      "max_distance": 44,
+      "level_range": {
+        "min": 26,
+        "max": 27
+      }
+    }
+  },
+  "southern_willow_roots_a2": {
+    "display_name": "Pondok Penjaga Danau (2/3)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -11,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -11,
+        0,
+        0.5
+      ],
+      "from_east": [
+        11,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "southern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch5_willow_roots",
+      "min_distance": 26,
+      "max_distance": 44,
+      "level_range": {
+        "min": 26,
+        "max": 27
+      }
+    }
+  },
+  "southern_willow_roots_a3": {
+    "display_name": "Pondok Penjaga Danau (3/3)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -9,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -9,
+        0,
+        0.5
+      ],
+      "from_b1": [
+        4.0,
+        0,
+        -3.2
+      ]
+    },
+    "objectives_of": "southern_map"
+  },
+  "southern_willow_roots_b1": {
+    "display_name": "Sumur Akar (1/3)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -13,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -13,
+        0,
+        0.5
+      ],
+      "from_east": [
+        13,
+        0,
+        0.5
+      ],
+      "from_a3": [
+        1.0,
+        0,
+        -2.8
+      ]
+    },
+    "objectives_of": "southern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch5_willow_roots",
+      "min_distance": 26,
+      "max_distance": 44,
+      "level_range": {
+        "min": 26,
+        "max": 27
+      }
+    }
+  },
+  "southern_willow_roots_b2": {
+    "display_name": "Sumur Akar (2/3)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -14,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -14,
+        0,
+        0.5
+      ],
+      "from_east": [
+        14,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "southern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch5_willow_roots",
+      "min_distance": 26,
+      "max_distance": 44,
+      "level_range": {
+        "min": 26,
+        "max": 27
+      }
+    }
+  },
+  "southern_willow_roots_b3": {
+    "display_name": "Sumur Akar (3/3)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -7,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -7,
+        0,
+        0.5
+      ],
+      "from_town": [
+        2.4,
+        0,
+        -2.6
+      ]
+    },
+    "objectives_of": "southern_map"
+  },
+  "southern_dustmarch": {
+    "display_name": "Dustmarch",
+    "bgm": "bgm_eastward_trail",
+    "player_spawn": [
+      25.4,
+      0,
+      2.6
+    ],
+    "spawns": {
+      "from_world": [
+        25.4,
+        0,
+        2.6
+      ],
+      "from_inn": [
+        -13.0,
+        0,
+        -6.12
+      ],
+      "from_item_shop": [
+        -4.6,
+        0,
+        -6.63
+      ],
+      "from_armor_shop": [
+        4.4,
+        0,
+        -6.63
+      ],
+      "from_rune_shop": [
+        13.4,
+        0,
+        -6.63
+      ],
+      "from_weaver_home": [
+        -19.8,
+        0,
+        12.02
+      ],
+      "from_dyer_home": [
+        -11.8,
+        0,
+        12.02
+      ],
+      "from_camelherd_home": [
+        4.2,
+        0,
+        12.02
+      ],
+      "from_watercarrier_home": [
+        11.7,
+        0,
+        12.02
+      ],
+      "from_storyteller_home": [
+        23.2,
+        0,
+        12.02
+      ],
+      "from_ruins": [
+        -21.5,
+        0,
+        -8.6
+      ],
+      "from_dunes": [
+        -27.0,
+        0,
+        2.6
+      ],
+      "from_tent": [
+        23.0,
+        0,
+        -4.7
+      ],
+      "from_cellar": [
+        -20.4,
+        0,
+        0.8
+      ],
+      "from_ruins_hatch": [
+        0.3,
+        0,
+        12.2
+      ]
+    },
+    "objectives_of": "southern_map"
+  },
+  "southern_dustmarch_inn": {
+    "display_name": "Penginapan Tikar Terbentang",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_dustmarch_item_shop": {
+    "display_name": "Bekal Kafilah",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_dustmarch_armor_shop": {
+    "display_name": "Jahitan Faris",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_dustmarch_rune_shop": {
+    "display_name": "Rune Empat Angin",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_dustmarch_weaver_home": {
+    "display_name": "Rumah Bu Zaina",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_dustmarch_dyer_home": {
+    "display_name": "Rumah Pak Rashid",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_dustmarch_camelherd_home": {
+    "display_name": "Rumah Pak Yazid",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_dustmarch_watercarrier_home": {
+    "display_name": "Rumah Umar",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_dustmarch_storyteller_home": {
+    "display_name": "Rumah Kakek Harun",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_dustmarch_tent": {
+    "display_name": "Tenda Besar",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_dustmarch_cellar": {
+    "display_name": "Gudang Kafilah",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_dustmarch_dunes": {
+    "display_name": "Bukit Pasir Dustmarch",
+    "bgm": "bgm_eastward_trail",
+    "player_spawn": [
+      16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "southern_map"
+  },
+  "southern_waystone_ruins_1": {
+    "display_name": "Reruntuhan Batu Jalan (1/6)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -16.0,
+        0,
+        0.5
+      ],
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "southern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch5_waystone_ruins",
+      "min_distance": 22,
+      "max_distance": 38,
+      "level_range": {
+        "min": 26,
+        "max": 27
+      }
+    }
+  },
+  "southern_waystone_ruins_2": {
+    "display_name": "Reruntuhan Batu Jalan (2/6)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -16.0,
+        0,
+        0.5
+      ],
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ],
+      "from_a1": [
+        6.0,
+        0,
+        -1.8
+      ]
+    },
+    "objectives_of": "southern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch5_waystone_ruins",
+      "min_distance": 22,
+      "max_distance": 38,
+      "level_range": {
+        "min": 26,
+        "max": 27
+      }
+    }
+  },
+  "southern_waystone_ruins_3": {
+    "display_name": "Reruntuhan Batu Jalan (3/6)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -16.0,
+        0,
+        0.5
+      ],
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ],
+      "from_b1": [
+        -6.0,
+        0,
+        -1.8
+      ]
+    },
+    "objectives_of": "southern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch5_waystone_ruins",
+      "min_distance": 22,
+      "max_distance": 38,
+      "level_range": {
+        "min": 26,
+        "max": 27
+      }
+    }
+  },
+  "southern_waystone_ruins_4": {
+    "display_name": "Reruntuhan Batu Jalan (4/6)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -16.0,
+        0,
+        0.5
+      ],
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "southern_map"
+  },
+  "southern_waystone_ruins_5": {
+    "display_name": "Reruntuhan Batu Jalan (5/6)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -16.0,
+        0,
+        0.5
+      ],
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "southern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch5_waystone_ruins",
+      "min_distance": 22,
+      "max_distance": 38,
+      "level_range": {
+        "min": 26,
+        "max": 27
+      }
+    }
+  },
+  "southern_waystone_ruins_6": {
+    "display_name": "Reruntuhan Batu Jalan (6/6)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -16.0,
+        0,
+        0.5
+      ],
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "southern_map"
+  },
+  "southern_waystone_ruins_a1": {
+    "display_name": "Ruang Para Penjaga (1/3)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -11,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -11,
+        0,
+        0.5
+      ],
+      "from_east": [
+        11,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "southern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch5_waystone_ruins",
+      "min_distance": 26,
+      "max_distance": 44,
+      "level_range": {
+        "min": 26,
+        "max": 27
+      }
+    }
+  },
+  "southern_waystone_ruins_a2": {
+    "display_name": "Ruang Para Penjaga (2/3)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -13,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -13,
+        0,
+        0.5
+      ],
+      "from_east": [
+        13,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "southern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch5_waystone_ruins",
+      "min_distance": 26,
+      "max_distance": 44,
+      "level_range": {
+        "min": 26,
+        "max": 27
+      }
+    }
+  },
+  "southern_waystone_ruins_a3": {
+    "display_name": "Ruang Para Penjaga (3/3)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -8,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -8,
+        0,
+        0.5
+      ],
+      "from_b1": [
+        4.0,
+        0,
+        -3.2
+      ]
+    },
+    "objectives_of": "southern_map"
+  },
+  "southern_waystone_ruins_b1": {
+    "display_name": "Lorong Angin (1/3)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -12,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -12,
+        0,
+        0.5
+      ],
+      "from_east": [
+        12,
+        0,
+        0.5
+      ],
+      "from_a3": [
+        1.0,
+        0,
+        -2.8
+      ]
+    },
+    "objectives_of": "southern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch5_waystone_ruins",
+      "min_distance": 26,
+      "max_distance": 44,
+      "level_range": {
+        "min": 26,
+        "max": 27
+      }
+    }
+  },
+  "southern_waystone_ruins_b2": {
+    "display_name": "Lorong Angin (2/3)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -14,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -14,
+        0,
+        0.5
+      ],
+      "from_east": [
+        14,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "southern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch5_waystone_ruins",
+      "min_distance": 26,
+      "max_distance": 44,
+      "level_range": {
+        "min": 26,
+        "max": 27
+      }
+    }
+  },
+  "southern_waystone_ruins_b3": {
+    "display_name": "Lorong Angin (3/3)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -7,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -7,
+        0,
+        0.5
+      ],
+      "from_town": [
+        2.4,
+        0,
+        -2.6
+      ]
+    },
+    "objectives_of": "southern_map"
+  },
+  "southern_cinderhold": {
+    "display_name": "Cinderhold",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      25.4,
+      0,
+      2.6
+    ],
+    "spawns": {
+      "from_world": [
+        25.4,
+        0,
+        2.6
+      ],
+      "from_inn": [
+        -13.0,
+        0,
+        -6.12
+      ],
+      "from_armor_shop": [
+        -4.6,
+        0,
+        -6.63
+      ],
+      "from_smithy": [
+        14.0,
+        0,
+        -6.08
+      ],
+      "from_bellringer_home": [
+        -19.8,
+        0,
+        12.02
+      ],
+      "from_pitworker_home": [
+        -11.8,
+        0,
+        12.02
+      ],
+      "from_potter_home": [
+        4.2,
+        0,
+        12.02
+      ],
+      "from_midwife_home": [
+        11.7,
+        0,
+        12.02
+      ],
+      "from_cook_home": [
+        23.2,
+        0,
+        12.02
+      ],
+      "from_furnace": [
+        -21.5,
+        0,
+        -8.6
+      ],
+      "from_bridge": [
+        -27.0,
+        0,
+        2.6
+      ],
+      "from_hall": [
+        5.0,
+        0,
+        -5.7
+      ],
+      "from_tower": [
+        23.0,
+        0,
+        -6.6
+      ],
+      "from_furnace_hatch": [
+        0.3,
+        0,
+        12.2
+      ]
+    },
+    "objectives_of": "southern_map"
+  },
+  "southern_cinderhold_inn": {
+    "display_name": "Penginapan Batu Hangat",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_cinderhold_armor_shop": {
+    "display_name": "Zirah Drusa",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_cinderhold_smithy": {
+    "display_name": "Bengkel Ylva",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_cinderhold_bellringer_home": {
+    "display_name": "Rumah Hilda",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_cinderhold_pitworker_home": {
+    "display_name": "Rumah Odd",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_cinderhold_potter_home": {
+    "display_name": "Rumah Runa",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_cinderhold_midwife_home": {
+    "display_name": "Rumah Embla",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_cinderhold_cook_home": {
+    "display_name": "Rumah Stig",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_cinderhold_hall": {
+    "display_name": "Balai Palu",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_cinderhold_tower": {
+    "display_name": "Menara Jaga",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_cinderhold_bridge": {
+    "display_name": "Jembatan Lava Cinderhold",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ],
+      "from_stand": [
+        -9.0,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "southern_map"
+  },
+  "southern_first_furnace_1": {
+    "display_name": "Tungku Purba (1/6)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -16.0,
+        0,
+        0.5
+      ],
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "southern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch5_first_furnace",
+      "min_distance": 22,
+      "max_distance": 38,
+      "level_range": {
+        "min": 27,
+        "max": 28
+      }
+    }
+  },
+  "southern_first_furnace_2": {
+    "display_name": "Tungku Purba (2/6)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -16.0,
+        0,
+        0.5
+      ],
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ],
+      "from_a1": [
+        -5.0,
+        0,
+        -1.8
+      ]
+    },
+    "objectives_of": "southern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch5_first_furnace",
+      "min_distance": 22,
+      "max_distance": 38,
+      "level_range": {
+        "min": 27,
+        "max": 28
+      }
+    }
+  },
+  "southern_first_furnace_3": {
+    "display_name": "Tungku Purba (3/6)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -16.0,
+        0,
+        0.5
+      ],
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ],
+      "from_b1": [
+        5.0,
+        0,
+        -1.8
+      ]
+    },
+    "objectives_of": "southern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch5_first_furnace",
+      "min_distance": 22,
+      "max_distance": 38,
+      "level_range": {
+        "min": 27,
+        "max": 28
+      }
+    }
+  },
+  "southern_first_furnace_4": {
+    "display_name": "Tungku Purba (4/6)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -16.0,
+        0,
+        0.5
+      ],
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "southern_map"
+  },
+  "southern_first_furnace_5": {
+    "display_name": "Tungku Purba (5/6)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -16.0,
+        0,
+        0.5
+      ],
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "southern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch5_first_furnace",
+      "min_distance": 22,
+      "max_distance": 38,
+      "level_range": {
+        "min": 27,
+        "max": 28
+      }
+    }
+  },
+  "southern_first_furnace_6": {
+    "display_name": "Tungku Purba (6/6)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -16.0,
+        0,
+        0.5
+      ],
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "southern_map"
+  },
+  "southern_first_furnace_a1": {
+    "display_name": "Gudang Cetakan (1/3)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -12,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -12,
+        0,
+        0.5
+      ],
+      "from_east": [
+        12,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "southern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch5_first_furnace",
+      "min_distance": 26,
+      "max_distance": 44,
+      "level_range": {
+        "min": 28,
+        "max": 29
+      }
+    }
+  },
+  "southern_first_furnace_a2": {
+    "display_name": "Gudang Cetakan (2/3)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -13,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -13,
+        0,
+        0.5
+      ],
+      "from_east": [
+        13,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "southern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch5_first_furnace",
+      "min_distance": 26,
+      "max_distance": 44,
+      "level_range": {
+        "min": 28,
+        "max": 29
+      }
+    }
+  },
+  "southern_first_furnace_a3": {
+    "display_name": "Gudang Cetakan (3/3)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -9,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -9,
+        0,
+        0.5
+      ],
+      "from_b1": [
+        4.0,
+        0,
+        -3.2
+      ]
+    },
+    "objectives_of": "southern_map"
+  },
+  "southern_first_furnace_b1": {
+    "display_name": "Lorong Pendingin (1/3)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -12,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -12,
+        0,
+        0.5
+      ],
+      "from_east": [
+        12,
+        0,
+        0.5
+      ],
+      "from_a3": [
+        2.0,
+        0,
+        -2.8
+      ]
+    },
+    "objectives_of": "southern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch5_first_furnace",
+      "min_distance": 26,
+      "max_distance": 44,
+      "level_range": {
+        "min": 28,
+        "max": 29
+      }
+    }
+  },
+  "southern_first_furnace_b2": {
+    "display_name": "Lorong Pendingin (2/3)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -14,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -14,
+        0,
+        0.5
+      ],
+      "from_east": [
+        14,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "southern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch5_first_furnace",
+      "min_distance": 26,
+      "max_distance": 44,
+      "level_range": {
+        "min": 28,
+        "max": 29
+      }
+    }
+  },
+  "southern_first_furnace_b3": {
+    "display_name": "Lorong Pendingin (3/3)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -7,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -7,
+        0,
+        0.5
+      ],
+      "from_town": [
+        2.4,
+        0,
+        -2.6
+      ]
+    },
+    "objectives_of": "southern_map"
+  },
+  "southern_deepanvil": {
+    "display_name": "Deepanvil",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      25.4,
+      0,
+      2.6
+    ],
+    "spawns": {
+      "from_world": [
+        25.4,
+        0,
+        2.6
+      ],
+      "from_smithy": [
+        -22.0,
+        0,
+        -6.08
+      ],
+      "from_inn": [
+        -13.0,
+        0,
+        -6.12
+      ],
+      "from_item_shop": [
+        -4.6,
+        0,
+        -6.63
+      ],
+      "from_armor_shop": [
+        13.4,
+        0,
+        -6.63
+      ],
+      "from_rune_shop": [
+        22.4,
+        0,
+        -6.63
+      ],
+      "from_lampwright_home": [
+        -19.8,
+        0,
+        12.02
+      ],
+      "from_ropemaker_home": [
+        -11.8,
+        0,
+        12.02
+      ],
+      "from_widow_home": [
+        4.2,
+        0,
+        12.02
+      ],
+      "from_clerk_home": [
+        11.7,
+        0,
+        12.02
+      ],
+      "from_miner_home": [
+        23.2,
+        0,
+        12.02
+      ],
+      "from_tunnel": [
+        -27.0,
+        0,
+        2.6
+      ],
+      "from_hall": [
+        5.0,
+        0,
+        -5.7
+      ],
+      "from_halls_hatch": [
+        0.3,
+        0,
+        12.2
+      ]
+    },
+    "objectives_of": "southern_map"
+  },
+  "southern_deepanvil_inn": {
+    "display_name": "Penginapan Lampu Tua",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_deepanvil_item_shop": {
+    "display_name": "Bekal Halvor",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_deepanvil_armor_shop": {
+    "display_name": "Zirah Ragnvar",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_deepanvil_rune_shop": {
+    "display_name": "Rune Ysolda",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_deepanvil_smithy": {
+    "display_name": "Bengkel Eindra",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_deepanvil_lampwright_home": {
+    "display_name": "Rumah Ingvar",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_deepanvil_ropemaker_home": {
+    "display_name": "Rumah Jorund",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_deepanvil_widow_home": {
+    "display_name": "Rumah Hedda",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_deepanvil_clerk_home": {
+    "display_name": "Rumah Orm",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_deepanvil_miner_home": {
+    "display_name": "Rumah Bersi",
+    "bgm": "bgm_ishwara_peaceful",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_deepanvil_hall": {
+    "display_name": "Balai Meja Palu",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      0,
+      0,
+      1.9
+    ]
+  },
+  "southern_deepanvil_lift": {
+    "display_name": "Mulut Gunung Deepanvil",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      11.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_east": [
+        11.0,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "southern_map"
+  },
+  "southern_deepanvil_tunnel": {
+    "display_name": "Lorong Kosong",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      13.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_east": [
+        13.0,
+        0,
+        0.5
+      ],
+      "from_halls": [
+        7.0,
+        0,
+        -1.2
+      ]
+    },
+    "objectives_of": "southern_map"
+  },
+  "southern_thousand_hammers_1": {
+    "display_name": "Lorong Seribu Palu (1/6)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -16.0,
+        0,
+        0.5
+      ],
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "southern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch5_thousand_hammers",
+      "min_distance": 22,
+      "max_distance": 38,
+      "level_range": {
+        "min": 28,
+        "max": 29
+      }
+    }
+  },
+  "southern_thousand_hammers_2": {
+    "display_name": "Lorong Seribu Palu (2/6)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -16.0,
+        0,
+        0.5
+      ],
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ],
+      "from_a1": [
+        -5.0,
+        0,
+        -1.8
+      ]
+    },
+    "objectives_of": "southern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch5_thousand_hammers",
+      "min_distance": 22,
+      "max_distance": 38,
+      "level_range": {
+        "min": 28,
+        "max": 29
+      }
+    }
+  },
+  "southern_thousand_hammers_3": {
+    "display_name": "Lorong Seribu Palu (3/6)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -16.0,
+        0,
+        0.5
+      ],
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ],
+      "from_b1": [
+        5.0,
+        0,
+        -1.8
+      ]
+    },
+    "objectives_of": "southern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch5_thousand_hammers",
+      "min_distance": 22,
+      "max_distance": 38,
+      "level_range": {
+        "min": 28,
+        "max": 29
+      }
+    }
+  },
+  "southern_thousand_hammers_4": {
+    "display_name": "Lorong Seribu Palu (4/6)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -16.0,
+        0,
+        0.5
+      ],
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "southern_map"
+  },
+  "southern_thousand_hammers_5": {
+    "display_name": "Lorong Seribu Palu (5/6)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -16.0,
+        0,
+        0.5
+      ],
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "southern_map"
+  },
+  "southern_thousand_hammers_6": {
+    "display_name": "Lorong Seribu Palu (6/6)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -16.0,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -16.0,
+        0,
+        0.5
+      ],
+      "from_east": [
+        16.0,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "southern_map"
+  },
+  "southern_thousand_hammers_a1": {
+    "display_name": "Makam Para Penepat (1/3)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -11,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -11,
+        0,
+        0.5
+      ],
+      "from_east": [
+        11,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "southern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch5_thousand_hammers",
+      "min_distance": 26,
+      "max_distance": 44,
+      "level_range": {
+        "min": 29,
+        "max": 30
+      }
+    }
+  },
+  "southern_thousand_hammers_a2": {
+    "display_name": "Makam Para Penepat (2/3)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -14,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -14,
+        0,
+        0.5
+      ],
+      "from_east": [
+        14,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "southern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch5_thousand_hammers",
+      "min_distance": 26,
+      "max_distance": 44,
+      "level_range": {
+        "min": 29,
+        "max": 30
+      }
+    }
+  },
+  "southern_thousand_hammers_a3": {
+    "display_name": "Makam Para Penepat (3/3)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -9,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -9,
+        0,
+        0.5
+      ],
+      "from_b1": [
+        4.0,
+        0,
+        -3.2
+      ]
+    },
+    "objectives_of": "southern_map"
+  },
+  "southern_thousand_hammers_b1": {
+    "display_name": "Sumur Rantai (1/3)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -13,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -13,
+        0,
+        0.5
+      ],
+      "from_east": [
+        13,
+        0,
+        0.5
+      ],
+      "from_a3": [
+        2.0,
+        0,
+        -2.8
+      ]
+    },
+    "objectives_of": "southern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch5_thousand_hammers",
+      "min_distance": 26,
+      "max_distance": 44,
+      "level_range": {
+        "min": 29,
+        "max": 30
+      }
+    }
+  },
+  "southern_thousand_hammers_b2": {
+    "display_name": "Sumur Rantai (2/3)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -12,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -12,
+        0,
+        0.5
+      ],
+      "from_east": [
+        12,
+        0,
+        0.5
+      ]
+    },
+    "objectives_of": "southern_map",
+    "random_encounters": {
+      "encounter_id": "random_ch5_thousand_hammers",
+      "min_distance": 26,
+      "max_distance": 44,
+      "level_range": {
+        "min": 29,
+        "max": 30
+      }
+    }
+  },
+  "southern_thousand_hammers_b3": {
+    "display_name": "Sumur Rantai (3/3)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -7,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -7,
+        0,
+        0.5
+      ],
+      "from_town": [
+        2.4,
+        0,
+        -2.6
+      ]
+    },
+    "objectives_of": "southern_map"
   }
 }

@@ -1,7 +1,9 @@
-"""Membuat Peta Benua Timur (Chapter 4): eastern_height.png, eastern_ground.png, kedua materialnya,
-dan scenes/world/chapter4/EasternMap.tscn, dari tools/eastern_map_layout.json.
+"""Membuat peta benua Chapter 4 dan 5: {wilayah}_height.png, {wilayah}_ground.png, kedua materialnya,
+dan scene petanya, dari tools/{wilayah}_map_layout.json.
 
-Jalankan dari root proyek: python tools/build_eastern_map.py
+Jalankan dari root proyek:
+    python tools/build_eastern_map.py            # Benua Timur (EasternMap.tscn)
+    python tools/build_eastern_map.py southern   # Benua Selatan (SouthernMap.tscn)
 Lalu perbarui gambar layar World Map: python tools/build_central_rivers.py --world-view
 
 Pengodean petanya sama dengan peta Central (world_terrain.gdshader, world_sea.gdshader):
@@ -16,9 +18,24 @@ import sys
 import numpy as np
 from PIL import Image
 
-LAYOUT_PATH = "tools/eastern_map_layout.json"
+# Scene, nama node, dan warna suasana tiap wilayah.
+REGIONS = {
+    # Cahaya pagi Timur: jingga.
+    "eastern": {"scene": "scenes/world/chapter4/EasternMap.tscn", "node": "EasternMap",
+                "background": "0.86, 0.78, 0.7", "ambient": "0.84, 0.78, 0.76", "fog": "0.94, 0.84, 0.74",
+                "sun": "1, 0.86, 0.68", "sun_energy": 1.45},
+    # Siang Selatan: kuning gandum yang hangat.
+    "southern": {"scene": "scenes/world/chapter5/SouthernMap.tscn", "node": "SouthernMap",
+                 "background": "0.88, 0.83, 0.68", "ambient": "0.82, 0.8, 0.72", "fog": "0.96, 0.89, 0.72",
+                 "sun": "1, 0.93, 0.74", "sun_energy": 1.55},
+}
+REGION = sys.argv[1] if len(sys.argv) > 1 else "eastern"
+if REGION not in REGIONS:
+    sys.exit("Wilayah yang dikenal: " + ", ".join(REGIONS))
+LOOK = REGIONS[REGION]
+LAYOUT_PATH = f"tools/{REGION}_map_layout.json"
 TEXTURES = "assets/textures/"
-SCENE = "scenes/world/chapter4/EasternMap.tscn"
+SCENE = LOOK["scene"]
 TEXELS = 4
 HEIGHT_RANGE, HEIGHT_ZERO, SHORE_RANGE, SHORE_ZERO = 10.2, 1.0, 12.0, 6.0
 WALKABLE_LEVEL = 0.42
@@ -119,9 +136,12 @@ def build_maps():
         rise *= 1 + noise(shape, 6, 4) * 0.5 + noise(shape, 3, 5) * 0.25
         level = np.maximum(level, rise)
     # Tepi peta (kiri, atas, kanan) naik menjadi pegunungan supaya menyatu dengan gambar World Map;
-    # celah di kanan untuk Sungai Timur.
+    # celah di tempat sungainya masuk (kanan untuk Sungai Timur, atas untuk Sungai Selatan).
     edge = np.minimum.reduce([x - ORIGIN[0], z - ORIGIN[1], ORIGIN[0] + SIZE[0] - x, ORIGIN[1] + SIZE[1] - z])
-    river_gap = (x > ORIGIN[0] + SIZE[0] - 12) & (np.abs(z - RIVER[0][1]) < 5)
+    if LAYOUT["river"].get("rim_gap") == "top":
+        river_gap = (z < ORIGIN[1] + 12) & (np.abs(x - RIVER[0][0]) < 4)
+    else:
+        river_gap = (x > ORIGIN[0] + SIZE[0] - 12) & (np.abs(z - RIVER[0][1]) < 5)
     rim = np.clip(1 - edge / 7.0, 0, 1) ** 1.3 * (8.2 + noise(shape, 4, 8) * 3)
     level = np.maximum(level, np.where(river_gap, 0, rim))
     sea_rim = np.clip(1 - (ORIGIN[1] + SIZE[1] - z) / 5.0, 0, 1) * rim
@@ -140,11 +160,15 @@ def build_maps():
     ground[..., 2] = np.where(forest & (roads > 1.2) & ~water, 200, 0)
     sand = np.clip(1.3 - shore / 0.6, 0, 1) * 255 * ~water
     ground[..., 1] = np.where(level < 0.6, sand, 0)
+    for number, area in enumerate(LAYOUT.get("deserts", [])):
+        # Gurun: pasir penuh di tengah, menipis tidak rata di tepinya.
+        e = ellipse(x, z, area["center"], area["radius"]) + noise(shape, 6, 20 + number) * 0.5
+        ground[..., 1] = np.maximum(ground[..., 1], np.clip((1.15 - e) * 3, 0, 1) * 255 * ~water)
     ground[..., 0] = np.where(roads < ROAD_HALF_WIDTH + noise(shape, 2, 7) * 0.3, 205, 0)
     ground[..., 2] = np.where(ground[..., 0] > 0, 0, ground[..., 2])
 
-    Image.fromarray(height.clip(0, 255).astype(np.uint8)).save(TEXTURES + "eastern_height.png")
-    Image.fromarray(ground.clip(0, 255).astype(np.uint8)).save(TEXTURES + "eastern_ground.png")
+    Image.fromarray(height.clip(0, 255).astype(np.uint8)).save(TEXTURES + f"{REGION}_height.png")
+    Image.fromarray(ground.clip(0, 255).astype(np.uint8)).save(TEXTURES + f"{REGION}_ground.png")
     walkable = (level < WALKABLE_LEVEL) & (shore > 0.35) & (x < LAYOUT["coast"]["walkable_max_x"])
     walkable &= (x > ORIGIN[0] + 1) & (x < ORIGIN[0] + SIZE[0] - 1)
     walkable &= (z > ORIGIN[1] + 1) & (z < ORIGIN[1] + SIZE[1] - 1)
@@ -181,8 +205,8 @@ def wall_triangles(walkable):
 def material(kind):
     if kind == "terrain":
         textures = [("Shader", "res://assets/textures/world_terrain.gdshader", "1_shader"),
-                    ("Texture2D", "res://assets/textures/eastern_height.png", "2_height_map"),
-                    ("Texture2D", "res://assets/textures/eastern_ground.png", "3_ground_map"),
+                    ("Texture2D", f"res://assets/textures/{REGION}_height.png", "2_height_map"),
+                    ("Texture2D", f"res://assets/textures/{REGION}_ground.png", "3_ground_map"),
                     ("Texture2D", "res://assets/textures/tex_grass.png", "5_grass_texture"),
                     ("Texture2D", "res://assets/textures/tex_grass_dark.png", "6_forest_texture"),
                     ("Texture2D", "res://assets/textures/tex_dirt.png", "7_road_texture"),
@@ -193,7 +217,7 @@ def material(kind):
                   "sand_texture", "rock_texture", "snow_texture"]
     else:
         textures = [("Shader", "res://assets/textures/world_sea.gdshader", "1_shader"),
-                    ("Texture2D", "res://assets/textures/eastern_height.png", "2_height_map")]
+                    ("Texture2D", f"res://assets/textures/{REGION}_height.png", "2_height_map")]
         params = ["height_map", "noise_texture"]
     lines = ['[gd_resource type="ShaderMaterial" format=3]', ""]
     lines += [f'[ext_resource type="{k}" path="{p}" id="{i}"]' for k, p, i in textures]
@@ -209,7 +233,7 @@ def material(kind):
             lines.append(f'shader_parameter/{param} = ExtResource("{resource_ids[param]}")')
     lines += [f"shader_parameter/map_origin = Vector2({ORIGIN[0]}, {ORIGIN[1]})",
               f"shader_parameter/map_size = Vector2({SIZE[0]}, {SIZE[1]})"]
-    name = "mat_eastern_terrain.tres" if kind == "terrain" else "mat_eastern_sea.tres"
+    name = f"mat_{REGION}_{kind}.tres"
     open(TEXTURES + name, "w", encoding="utf8", newline="\n").write("\n".join(lines) + "\n")
 
 
@@ -231,6 +255,19 @@ MINIATURES = {
     # begitu sampai di pintunya.
     "burrow": [("MineEntrance", 0.0, -1.0, 0.42, 0), ("OrePile", -2.0, 0.2, 0.4, 0), ("Minecart", 2.0, 0.4, 0.4, 90)],
     "terrace": [("Windmill", -2.4, -1.5, 0.36, 0), ("HouseSlate", 0.0, -1.2, 0.3, 0), ("Furnace", 2.2, -1.1, 0.36, 0)],
+    # Benua Selatan (Chapter 5).
+    "gate": [("FortTower", -2.0, -1.2, 0.32, 0), ("FortTower", 2.0, -1.2, 0.32, 0), ("Stall", -3.4, 0.6, 0.34, 0),
+             ("Tent", 3.4, 0.4, 0.3, 0)],
+    "granary": [("Windmill", -2.6, -1.8, 0.4, 0), ("Warehouse", 2.4, -2.0, 0.34, 0), ("House", 0.0, -2.8, 0.3, 0),
+                ("HarvestSheaf", -1.6, 0.4, 0.5, 0), ("HarvestSheaf", 1.7, 0.5, 0.5, 0)],
+    "lake": [("House", -2.6, -1.8, 0.3, 0), ("HouseSlate", 2.6, -1.6, 0.3, 0), ("Tree", 0.0, -3.4, 1.1, 0)],
+    "caravan": [("Tent", -2.6, -1.4, 0.32, 0), ("Tent", 2.6, -1.4, 0.32, 0), ("Stall", 0.0, -2.4, 0.36, 0),
+                ("RuneStand", -1.4, 0.6, 0.4, 0)],
+    "forge": [("MineEntrance", 0.0, -1.2, 0.42, 0), ("Furnace", -2.4, -0.6, 0.38, 0), ("Forge", 2.4, -0.6, 0.34, 0)],
+    "deep": [("MineEntrance", 0.0, -1.2, 0.46, 0), ("FortTower", -2.4, -0.9, 0.26, 0), ("FortTower", 2.4, -0.9, 0.26, 0)],
+    "bay": [("Warehouse", -2.8, -1.6, 0.32, 0), ("Tavern", 2.6, -1.6, 0.3, 0), ("WatchTower", 0.0, -2.4, 0.32, 0)],
+    "raven": [("FortKeep", 0.0, -2.0, 0.34, 0), ("FortTower", -2.6, -1.2, 0.34, 0), ("FortTower", 2.6, -1.2, 0.34, 0),
+              ("RedMarker", -1.4, 0.4, 0.4, 0)],
     "bastion": [("FortKeep", 0.0, -1.5, 0.3, 0), ("FortTower", -2.3, -1.1, 0.3, 0), ("FortTower", 2.3, -1.1, 0.3, 0)],
 }
 
@@ -289,8 +326,8 @@ def build_scene(level, forest, walkable, roads):
     s = Scene()
     rng = np.random.default_rng(12)
     root = s.res("PackedScene", "res://scenes/world/FieldBase.tscn")
-    terrain = s.res("Material", "res://assets/textures/mat_eastern_terrain.tres")
-    sea = s.res("Material", "res://assets/textures/mat_eastern_sea.tres")
+    terrain = s.res("Material", f"res://assets/textures/mat_{REGION}_terrain.tres")
+    sea = s.res("Material", f"res://assets/textures/mat_{REGION}_sea.tres")
     floor = s.sub("BoxShape3D", "Floor", f"size = Vector3({SIZE[0]}, 1, {SIZE[1]})")
     tile = s.sub("PlaneMesh", "Tile", f"material = {terrain}", f"size = Vector2({TILE}, {TILE})",
                  "subdivide_width = 80", "subdivide_depth = 80")
@@ -306,23 +343,23 @@ def build_scene(level, forest, walkable, roads):
                     f'mesh = {s.res("ArrayMesh", "res://assets/environment/mini_tree.res")}',
                     "buffer = PackedFloat32Array(" + ", ".join(trees) + ")")
 
-    s.node(f'[node name="EasternMap" instance={root}]', 'map_id = "eastern_map"',
+    s.node(f'[node name="{LOOK["node"]}" instance={root}]', f'map_id = "{REGION}_map"',
            f'script = {s.res("Script", "res://scripts/world/WorldMapController.gd")}')
     s.node('[node name="WorldEnvironment" type="WorldEnvironment" parent="."]',
            f'script = {s.res("Script", "res://scripts/world/HD2DWorldEnvironment.gd")}',
-           "background_color = Color(0.86, 0.78, 0.7, 1)", "ambient_color = Color(0.84, 0.78, 0.76, 1)",
-           "ambient_energy = 0.45", "fog_color = Color(0.94, 0.84, 0.74, 1)", "fog_density = 0.006",
+           f"background_color = Color({LOOK['background']}, 1)", f"ambient_color = Color({LOOK['ambient']}, 1)",
+           "ambient_energy = 0.45", f"fog_color = Color({LOOK['fog']}, 1)", "fog_density = 0.006",
            "glow_intensity = 0.6")
-    # Cahaya pagi Timur: jingga, tetap menyamping seperti peta luar lain (azimut 50, tinggi 48).
+    # Mataharinya menyamping seperti peta luar lain (azimut 50, tinggi 48).
     s.node('[node name="Sun" type="DirectionalLight3D" parent="."]',
            "transform = Transform3D(0.6428, 0.5693, -0.5126, 0, 0.6691, 0.7431, 0.766, -0.4777, 0.4301, 0, 12, 0)",
-           "light_color = Color(1, 0.86, 0.68, 1)", "light_energy = 1.45", "shadow_enabled = true",
+           f"light_color = Color({LOOK['sun']}, 1)", f"light_energy = {LOOK['sun_energy']}", "shadow_enabled = true",
            "shadow_blur = 1.5", "directional_shadow_mode = 2", "directional_shadow_max_distance = 60.0")
     for name in ("Ground", "Walls"):
         s.node(f'[node name="{name}" type="StaticBody3D" parent="."]')
     for name in ("Props", "Actors", "Story"):
         s.node(f'[node name="{name}" type="Node3D" parent="."]')
-    start = LAYOUT["locations"]["eastern_ford"]
+    start = LAYOUT["locations"][LAYOUT.get("start", "eastern_ford")]
     sx, sz = start["position"][0] + start["return"][0], start["position"][1] + start["return"][1]
     s.node('[node name="Player" parent="."]', f"transform = {xf(sx, 0, sz)}", "miniature_scale = 0.7")
     s.node('[node name="CameraRig" parent="."]', "target_offset = Vector3(0, 0.3, 0)", "distance = 15.0",

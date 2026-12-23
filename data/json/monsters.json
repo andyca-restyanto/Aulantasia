@@ -4638,6 +4638,862 @@
         "battle_sheet": "res://assets/sprites/mon_ch4_kobold_tunneler_battle_sheet.png",
         "sprite_sheet": "res://assets/sprites/mon_ch4_kobold_tunneler_sheet.png"
       }
+    },
+    {
+      "id": "boss_ch5_brusk",
+      "name": "Komandan Brusk",
+      "zone": "southern_driftwood_dam",
+      "is_boss": true,
+      "base_level": 25,
+      "level_range": {
+        "min": 25,
+        "max": 25
+      },
+      "weapon": {
+        "name": "Pedang Gerbang",
+        "range": "M",
+        "attack_style": "cleave",
+        "base_attack": 76
+      },
+      "base_stats": {
+        "hp": 5100,
+        "pwr": 46,
+        "skl": 25,
+        "def": 54,
+        "spd": 20,
+        "mgc": 12,
+        "mdf": 38,
+        "lck": 12
+      },
+      "skills": [
+        {
+          "id": "brusk_call_guards",
+          "name": "Panggil Penjaga",
+          "target": "self",
+          "effect_type": "summon",
+          "monsters": [
+            "mon_ch2_zeph_vanguard",
+            "mon_ch2_zeph_vanguard"
+          ],
+          "description": "Memanggil dua penjaga dari balik tumpukan kayu. Hanya sekali."
+        },
+        {
+          "id": "gate_cleave",
+          "name": "Tebasan Gerbang",
+          "target": "row_enemies",
+          "effect_type": "physical_damage",
+          "power_multiplier": 1.2,
+          "description": "Ayunan selebar pintu gerbang ke satu baris."
+        }
+      ],
+      "ai": {
+        "special_interval": 2,
+        "special_actions": [
+          {
+            "skill_id": "brusk_call_guards"
+          },
+          {
+            "skill_id": "gate_cleave"
+          }
+        ]
+      },
+      "scaling_per_level": {
+        "hp": 0.08,
+        "base_attack": 0.05,
+        "pwr": 0.05,
+        "skl": 0.03,
+        "def": 0.04,
+        "spd": 0.02,
+        "mgc": 0.04,
+        "mdf": 0.04,
+        "lck": 0.01,
+        "exp": 0.12,
+        "potch": 0.1
+      },
+      "exp": 1500,
+      "potch": 8600,
+      "drop_table": [
+        {
+          "item_id": "bastion_elixir",
+          "chance": 1.0
+        },
+        {
+          "item_id": "mega_medicine",
+          "chance": 1.0
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#6e5432"
+      },
+      "battle_sprite": {
+        "hframes": 4,
+        "vframes": 3,
+        "stance": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "windup": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "strike": [
+          8,
+          9,
+          10
+        ],
+        "recover": 11,
+        "stance_fps": 4,
+        "drawn_direction": -1
+      },
+      "assets": {
+        "battle_sheet": "res://assets/sprites/boss_ch5_brusk_battle_sheet.png",
+        "sprite_sheet": "res://assets/sprites/boss_ch5_brusk_sheet.png"
+      }
+    },
+    {
+      "id": "boss_ch5_iron_reaper",
+      "name": "Penuai Besi",
+      "zone": "southern_sealed_granary",
+      "is_boss": true,
+      "base_level": 26,
+      "level_range": {
+        "min": 26,
+        "max": 26
+      },
+      "weapon": {
+        "name": "Sabit Mesin",
+        "range": "L",
+        "attack_style": "cleave",
+        "base_attack": 77
+      },
+      "base_stats": {
+        "hp": 4900,
+        "pwr": 48,
+        "skl": 22,
+        "def": 56,
+        "spd": 18,
+        "mgc": 10,
+        "mdf": 40,
+        "lck": 10
+      },
+      "ai": {
+        "special_interval": 3,
+        "special_actions": [
+          {
+            "skill_id": "reaping_row"
+          }
+        ]
+      },
+      "scaling_per_level": {
+        "hp": 0.08,
+        "base_attack": 0.05,
+        "pwr": 0.05,
+        "skl": 0.03,
+        "def": 0.04,
+        "spd": 0.02,
+        "mgc": 0.04,
+        "mdf": 0.04,
+        "lck": 0.01,
+        "exp": 0.12,
+        "potch": 0.1
+      },
+      "exp": 1700,
+      "potch": 9400,
+      "drop_table": [
+        {
+          "item_id": "harvest_pie",
+          "chance": 1.0
+        },
+        {
+          "item_id": "bastion_elixir",
+          "chance": 1.0
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#b8842c",
+        "proportion": [
+          1.7,
+          1.7
+        ]
+      },
+      "battle_sprite": {
+        "hframes": 4,
+        "vframes": 3,
+        "proportion": [
+          1.7,
+          1.7
+        ],
+        "stance": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "windup": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "strike": [
+          8,
+          9,
+          10
+        ],
+        "recover": 11,
+        "stance_fps": 4,
+        "drawn_direction": -1
+      },
+      "assets": {
+        "battle_sheet": "res://assets/sprites/boss_ch5_iron_reaper_battle_sheet.png",
+        "sprite_sheet": "res://assets/sprites/boss_ch5_iron_reaper_sheet.png"
+      },
+      "skills": [
+        {
+          "id": "reaping_row",
+          "name": "Sabetan Panen",
+          "target": "row_enemies",
+          "effect_type": "physical_damage",
+          "power_multiplier": 1.35,
+          "description": "Sabit raksasa menyapu satu baris."
+        }
+      ]
+    },
+    {
+      "id": "boss_ch5_rotroot",
+      "name": "Induk Akar Busuk",
+      "zone": "southern_willow_roots",
+      "is_boss": true,
+      "base_level": 27,
+      "level_range": {
+        "min": 27,
+        "max": 27
+      },
+      "weapon": {
+        "name": "Cambuk Akar",
+        "range": "L",
+        "attack_style": "claw",
+        "base_attack": 79
+      },
+      "base_stats": {
+        "hp": 5700,
+        "pwr": 49,
+        "skl": 23,
+        "def": 58,
+        "spd": 17,
+        "mgc": 14,
+        "mdf": 38,
+        "lck": 10
+      },
+      "ai": {
+        "special_interval": 3,
+        "special_actions": [
+          {
+            "skill_id": "root_grip"
+          }
+        ]
+      },
+      "scaling_per_level": {
+        "hp": 0.08,
+        "base_attack": 0.05,
+        "pwr": 0.05,
+        "skl": 0.03,
+        "def": 0.04,
+        "spd": 0.02,
+        "mgc": 0.04,
+        "mdf": 0.04,
+        "lck": 0.01,
+        "exp": 0.12,
+        "potch": 0.1
+      },
+      "exp": 1900,
+      "potch": 10200,
+      "drop_table": [
+        {
+          "item_id": "willow_bark_tonic",
+          "chance": 1.0
+        },
+        {
+          "item_id": "clearwater_draught",
+          "chance": 1.0
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#5e6e2a",
+        "proportion": [
+          2.4,
+          2.4
+        ]
+      },
+      "battle_sprite": {
+        "hframes": 4,
+        "vframes": 3,
+        "proportion": [
+          2.6,
+          2.6
+        ],
+        "stance": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "windup": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "strike": [
+          8,
+          9,
+          10
+        ],
+        "recover": 11,
+        "stance_fps": 4,
+        "drawn_direction": -1
+      },
+      "assets": {
+        "battle_sheet": "res://assets/sprites/boss_ch5_rotroot_battle_sheet.png",
+        "sprite_sheet": "res://assets/sprites/boss_ch5_rotroot_sheet.png"
+      },
+      "skills": [
+        {
+          "id": "root_grip",
+          "name": "Cengkeraman Akar",
+          "target": "row_enemies",
+          "effect_type": "physical_damage",
+          "power_multiplier": 0.95,
+          "on_hit": {
+            "type": "bind",
+            "chance": 0.35
+          },
+          "description": "Akar melilit satu baris dan bisa menjerat."
+        }
+      ],
+      "traits": {
+        "regrow": {
+          "hp_ratio": 0.012,
+          "weak_hp_ratio": 0.006,
+          "stopped_by": "Fire",
+          "weakened_by_flag": "ch5_s3_torches_lent"
+        }
+      }
+    },
+    {
+      "id": "boss_ch5_malakor",
+      "name": "Inkuisitor Malakor",
+      "zone": "southern_waystone_ruins",
+      "is_boss": true,
+      "base_level": 28,
+      "level_range": {
+        "min": 28,
+        "max": 28
+      },
+      "weapon": {
+        "name": "Tongkat Penghisap",
+        "range": "L",
+        "attack_style": "dark_orb",
+        "base_attack": 82
+      },
+      "base_stats": {
+        "hp": 5800,
+        "pwr": 49,
+        "skl": 26,
+        "def": 56,
+        "spd": 25,
+        "mgc": 78,
+        "mdf": 48,
+        "lck": 14
+      },
+      "rune_ids": [
+        "rune_voltaic_spire"
+      ],
+      "spell_power_factor": 0.55,
+      "ai": {
+        "special_interval": 3,
+        "special_actions": [
+          {
+            "skill_id": "rune_siphon"
+          },
+          {
+            "rune_id": "rune_voltaic_spire",
+            "spell_level": 2
+          },
+          {
+            "skill_id": "rune_siphon"
+          },
+          {
+            "rune_id": "rune_voltaic_spire",
+            "spell_level": 3
+          }
+        ]
+      },
+      "scaling_per_level": {
+        "hp": 0.08,
+        "base_attack": 0.05,
+        "pwr": 0.05,
+        "skl": 0.03,
+        "def": 0.04,
+        "spd": 0.02,
+        "mgc": 0.04,
+        "mdf": 0.04,
+        "lck": 0.01,
+        "exp": 0.12,
+        "potch": 0.1
+      },
+      "exp": 2100,
+      "potch": 11200,
+      "drop_table": [
+        {
+          "item_id": "caravan_spice_stew",
+          "chance": 1.0
+        },
+        {
+          "item_id": "clearwater_draught",
+          "chance": 1.0
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#4b1f6b"
+      },
+      "battle_sprite": {
+        "hframes": 4,
+        "vframes": 3,
+        "stance": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "windup": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "strike": [
+          8,
+          9,
+          10
+        ],
+        "recover": 11,
+        "stance_fps": 4,
+        "drawn_direction": -1
+      },
+      "assets": {
+        "sprite_sheet": "res://assets/sprites/enemy_inquisitor_malakor_sheet.png"
+      },
+      "skills": [
+        {
+          "id": "rune_siphon",
+          "name": "Isap Rune",
+          "target": "row_enemies",
+          "effect_type": "physical_damage",
+          "power_multiplier": 0.8,
+          "on_hit": {
+            "type": "drain_charge"
+          },
+          "description": "Tongkatnya menyedot 1 charge Rune dari tiap lawan yang terkena."
+        }
+      ]
+    },
+    {
+      "id": "enemy_ch5_zahra_duel",
+      "name": "Zahra",
+      "zone": "southern_dustmarch",
+      "is_boss": true,
+      "base_level": 27,
+      "level_range": {
+        "min": 27,
+        "max": 27
+      },
+      "weapon": {
+        "name": "Dua Bilah Gurun",
+        "range": "S",
+        "attack_style": "twin_blades",
+        "base_attack": 76
+      },
+      "base_stats": {
+        "hp": 3300,
+        "pwr": 48,
+        "skl": 32,
+        "def": 54,
+        "spd": 31,
+        "mgc": 10,
+        "mdf": 34,
+        "lck": 18
+      },
+      "skills": [
+        {
+          "id": "desert_gale",
+          "name": "Angin Gurun",
+          "target": "single_enemy",
+          "effect_type": "physical_damage",
+          "power_multiplier": 1.4,
+          "description": "Dua bilah, empat tebasan, satu tarikan napas."
+        }
+      ],
+      "ai": {
+        "special_interval": 3,
+        "special_actions": [
+          {
+            "skill_id": "desert_gale"
+          }
+        ]
+      },
+      "scaling_per_level": {
+        "hp": 0.08,
+        "base_attack": 0.05,
+        "pwr": 0.05,
+        "skl": 0.03,
+        "def": 0.04,
+        "spd": 0.02,
+        "mgc": 0.04,
+        "mdf": 0.04,
+        "lck": 0.01,
+        "exp": 0.12,
+        "potch": 0.1
+      },
+      "exp": 900,
+      "potch": 0,
+      "drop_table": [
+        {
+          "item_id": "oasis_waterskin",
+          "chance": 1.0
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#b8442e"
+      },
+      "battle_sprite": {
+        "hframes": 4,
+        "vframes": 3,
+        "stance": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "windup": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "strike": [
+          8,
+          9,
+          10
+        ],
+        "recover": 11,
+        "stance_fps": 4,
+        "drawn_direction": -1
+      },
+      "assets": {
+        "battle_sheet": "res://assets/sprites/ch5/npc/char_ch5_zahra_battle_sheet.png",
+        "sprite_sheet": "res://assets/sprites/ch5/npc/char_ch5_zahra_sheet.png"
+      }
+    },
+    {
+      "id": "boss_ch5_ember_warden",
+      "name": "Penjaga Bara",
+      "zone": "southern_first_furnace",
+      "is_boss": true,
+      "base_level": 30,
+      "level_range": {
+        "min": 30,
+        "max": 30
+      },
+      "weapon": {
+        "name": "Lengan Cetakan",
+        "range": "M",
+        "attack_style": "hammer",
+        "base_attack": 89
+      },
+      "base_stats": {
+        "hp": 6600,
+        "pwr": 54,
+        "skl": 24,
+        "def": 60,
+        "spd": 15,
+        "mgc": 70,
+        "mdf": 32,
+        "lck": 8
+      },
+      "rune_ids": [
+        "rune_magma_heart"
+      ],
+      "spell_power_factor": 0.45,
+      "ai": {
+        "special_interval": 2,
+        "special_actions": [
+          {
+            "skill_id": "ember_crust"
+          },
+          {
+            "skill_id": "mould_sweep"
+          },
+          {
+            "rune_id": "rune_magma_heart",
+            "spell_level": 2
+          }
+        ]
+      },
+      "scaling_per_level": {
+        "hp": 0.08,
+        "base_attack": 0.05,
+        "pwr": 0.05,
+        "skl": 0.03,
+        "def": 0.04,
+        "spd": 0.02,
+        "mgc": 0.04,
+        "mdf": 0.04,
+        "lck": 0.01,
+        "exp": 0.12,
+        "potch": 0.1
+      },
+      "exp": 2350,
+      "potch": 12400,
+      "drop_table": [
+        {
+          "item_id": "stone_pot_stew",
+          "chance": 1.0
+        },
+        {
+          "item_id": "clearwater_draught",
+          "chance": 1.0
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 4,
+        "idle_fps": 3,
+        "proportion": [
+          1.8,
+          1.8
+        ],
+        "placeholder_color": "#d0602a"
+      },
+      "battle_sprite": {
+        "hframes": 4,
+        "vframes": 3,
+        "proportion": [
+          1.8,
+          1.8
+        ],
+        "stance": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "windup": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "strike": [
+          8,
+          9,
+          10
+        ],
+        "cast": [
+          4,
+          5,
+          6,
+          7,
+          9
+        ],
+        "recover": 11,
+        "stance_fps": 3,
+        "drawn_direction": -1
+      },
+      "assets": {
+        "battle_sheet": "res://assets/sprites/boss_ch5_ember_warden_battle_sheet.png",
+        "sprite_sheet": "res://assets/sprites/boss_ch5_ember_warden_sheet.png"
+      },
+      "traits": {
+        "counter": {
+          "chance": 0.5,
+          "power_multiplier": 0.6
+        }
+      },
+      "skills": [
+        {
+          "id": "ember_crust",
+          "name": "Kulit Mendingin",
+          "target": "self",
+          "effect_type": "harden",
+          "physical_damage_multiplier": 0.35,
+          "description": "Baranya padam sebentar dan kulitnya membatu. Senjata nyaris tidak berguna, sihir tetap tembus."
+        },
+        {
+          "id": "mould_sweep",
+          "name": "Sapuan Cetakan",
+          "target": "row_enemies",
+          "effect_type": "physical_damage",
+          "power_multiplier": 1.15,
+          "description": "Lengan besinya menyapu satu baris."
+        }
+      ]
+    },
+    {
+      "id": "boss_ch5_morgrund",
+      "name": "Thane Morgrund",
+      "zone": "southern_thousand_hammers",
+      "is_boss": true,
+      "base_level": 31,
+      "level_range": {
+        "min": 31,
+        "max": 31
+      },
+      "weapon": {
+        "name": "Tombak Uap Leluhur",
+        "range": "M",
+        "attack_style": "spear",
+        "base_attack": 94
+      },
+      "base_stats": {
+        "hp": 6200,
+        "pwr": 56,
+        "skl": 25,
+        "def": 64,
+        "spd": 14,
+        "mgc": 40,
+        "mdf": 34,
+        "lck": 10
+      },
+      "skills": [
+        {
+          "id": "steam_burst",
+          "name": "Semburan Uap",
+          "target": "row_enemies",
+          "effect_type": "physical_damage",
+          "power_multiplier": 1.1,
+          "description": "Uap panas menyembur dari tabungnya dan menyapu satu baris."
+        },
+        {
+          "id": "thane_verdict",
+          "name": "Putusan Thane",
+          "target": "single_enemy",
+          "effect_type": "physical_damage",
+          "power_multiplier": 1.45,
+          "on_hit": {
+            "type": "bind",
+            "chance": 0.4
+          },
+          "description": "Pukulan berat yang bisa menjepit lawan di lantai."
+        }
+      ],
+      "ai": {
+        "special_interval": 2,
+        "special_actions": [
+          {
+            "skill_id": "steam_burst"
+          },
+          {
+            "skill_id": "thane_verdict"
+          }
+        ]
+      },
+      "scaling_per_level": {
+        "hp": 0.08,
+        "base_attack": 0.05,
+        "pwr": 0.05,
+        "skl": 0.03,
+        "def": 0.04,
+        "spd": 0.02,
+        "mgc": 0.04,
+        "mdf": 0.04,
+        "lck": 0.01,
+        "exp": 0.12,
+        "potch": 0.1
+      },
+      "exp": 2600,
+      "potch": 13800,
+      "drop_table": [
+        {
+          "item_id": "seven_thane_pot",
+          "chance": 1.0
+        },
+        {
+          "item_id": "clearwater_draught",
+          "chance": 1.0
+        }
+      ],
+      "field_sprite": {
+        "proportion": [
+          1.15,
+          1.15
+        ],
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#6a4e96"
+      },
+      "battle_sprite": {
+        "proportion": [
+          1.15,
+          1.15
+        ],
+        "hframes": 4,
+        "vframes": 3,
+        "stance": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "windup": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "strike": [
+          8,
+          9,
+          10
+        ],
+        "recover": 11,
+        "stance_fps": 4,
+        "drawn_direction": -1
+      },
+      "assets": {
+        "battle_sheet": "res://assets/sprites/boss_ch5_morgrund_battle_sheet.png",
+        "sprite_sheet": "res://assets/sprites/boss_ch5_morgrund_sheet.png"
+      },
+      "traits": {
+        "steam_armor": {
+          "physical_damage_multiplier": 0.6,
+          "break_ratio": 0.5,
+          "cracked_by": "Water",
+          "cracks_needed": 3,
+          "def_loss": 16
+        }
+      }
     }
   ]
 }

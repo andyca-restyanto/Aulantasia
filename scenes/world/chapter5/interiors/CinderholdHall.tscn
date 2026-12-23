@@ -1,0 +1,146 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/HouseInterior.tscn" id="houseinterior"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/DocumentDesk.tscn" id="documentdesk"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/ManifestPapers.tscn" id="manifestpapers"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/RuneStand.tscn" id="runestand"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Anvil.tscn" id="anvil"]
+[ext_resource type="PackedScene" path="res://scenes/world/NPC.tscn" id="npc"]
+[ext_resource type="PackedScene" path="res://scenes/world/DialogueActor.tscn" id="dialogueactor"]
+[ext_resource type="Script" path="res://scripts/world/StoryTrigger.gd" id="storytrigger"]
+[ext_resource type="PackedScene" path="res://scenes/world/Inspectable.tscn" id="inspectable"]
+
+[sub_resource type="StandardMaterial3D" id="PactStone"]
+albedo_color = Color(0.36, 0.34, 0.38, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="PactSlabMesh"]
+material = SubResource("PactStone")
+size = Vector3(2.0, 2.3, 0.3)
+
+[sub_resource type="BoxMesh" id="PactBaseMesh"]
+material = SubResource("PactStone")
+size = Vector3(2.5, 0.24, 0.6)
+
+[sub_resource type="StandardMaterial3D" id="PactGold"]
+albedo_color = Color(0.86, 0.6, 0.28, 1)
+roughness = 0.45
+
+[sub_resource type="BoxMesh" id="PactLine1Mesh"]
+material = SubResource("PactGold")
+size = Vector3(1.2, 0.08, 0.04)
+
+[sub_resource type="BoxMesh" id="PactLine2Mesh"]
+material = SubResource("PactGold")
+size = Vector3(1.5, 0.08, 0.04)
+
+[sub_resource type="BoxMesh" id="PactLine3Mesh"]
+material = SubResource("PactGold")
+size = Vector3(1.36, 0.08, 0.04)
+
+[sub_resource type="BoxMesh" id="PactLine4Mesh"]
+material = SubResource("PactGold")
+size = Vector3(1.5, 0.08, 0.04)
+
+[sub_resource type="BoxMesh" id="PactLine5Mesh"]
+material = SubResource("PactGold")
+size = Vector3(0.7, 0.08, 0.04)
+
+[sub_resource type="BoxShape3D" id="PactShape"]
+size = Vector3(2.5, 2, 0.7)
+
+[sub_resource type="BoxShape3D" id="PactTriggerShape"]
+size = Vector3(0.2, 2, 0.2)
+
+[node name="CinderholdHall" instance=ExtResource("houseinterior")]
+map_id = "southern_cinderhold_hall"
+
+[node name="LootChest" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 3.900, 0.000, 0.400)
+chest_id = "southern_cinderhold_hall"
+loot_table_id = "southern_cinderhold_hall"
+
+[node name="ExitDoor" parent="."]
+target_scene_path = "res://scenes/world/chapter5/Cinderhold.tscn"
+spawn_id = "from_hall"
+
+[node name="PactSlab" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.150, -2.600)
+mesh = SubResource("PactSlabMesh")
+
+[node name="PactBase" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.120, -2.550)
+mesh = SubResource("PactBaseMesh")
+
+[node name="PactLine1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.950, -2.430)
+mesh = SubResource("PactLine1Mesh")
+
+[node name="PactLine2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.660, -2.430)
+mesh = SubResource("PactLine2Mesh")
+
+[node name="PactLine3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.370, -2.430)
+mesh = SubResource("PactLine3Mesh")
+
+[node name="PactLine4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.080, -2.430)
+mesh = SubResource("PactLine4Mesh")
+
+[node name="PactLine5" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.790, -2.430)
+mesh = SubResource("PactLine5Mesh")
+
+[node name="PactWall" type="StaticBody3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.000, -2.500)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PactWall"]
+shape = SubResource("PactShape")
+
+[node name="Desk" parent="Props" instance=ExtResource("documentdesk")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 2.700, 0.000, -1.900)
+
+[node name="Papers" parent="Props" instance=ExtResource("manifestpapers")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 2.700, 0.000, -1.800)
+
+[node name="RuneStand" parent="Props" instance=ExtResource("runestand")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -3.800, 0.000, -2.300)
+
+[node name="Anvil" parent="Props" instance=ExtResource("anvil")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -3.600, 0.000, 0.600)
+
+[node name="Dagna" parent="." instance=ExtResource("npc")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -1.500, 0.000, -1.300)
+npc_id = "char_ch5_dagna"
+blocked_by_flag = "ch5_s5_09_done"
+dialogue_ids = Array[String](["ch5_s5_06_last_order", "field_ch5_dagna_wait"])
+facing = 0
+
+[node name="BrokkHall" parent="." instance=ExtResource("dialogueactor")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 1.700, 0.000, 0.400)
+npc_id = "npc_ch5_cinder_brokk"
+dialogue_id = "ch5_s5_02_hammer_pact"
+enter_node_id = "brokk"
+enter_offset = Vector3(-1.2, 0.0, 2.2)
+exit_offset = Vector3(-1.2, 0.0, 2.2)
+leaves_after_dialogue = true
+brake_distance = 0.6
+move_speed = 4.5
+facing = 2
+
+[node name="PactTrigger" type="Area3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.000, -20.000)
+collision_layer = 0
+monitorable = false
+script = ExtResource("storytrigger")
+dialogue_id = "ch5_s5_02_hammer_pact"
+triggers_on_map_entered = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="./PactTrigger"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.000, 0.000)
+shape = SubResource("PactTriggerShape")
+
+[node name="PactInspect" parent="." instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.000, -1.600)
+dialogue_id = "inspect_ch5_cinder_pact"

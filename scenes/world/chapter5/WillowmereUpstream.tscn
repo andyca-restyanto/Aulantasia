@@ -1,0 +1,294 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/FieldBase.tscn" id="fieldbase"]
+[ext_resource type="Script" path="res://scripts/world/HD2DWorldEnvironment.gd" id="hd2dworldenvironment"]
+[ext_resource type="Material" path="res://assets/textures/mat_grass_dark.tres" id="mat_grass_dark"]
+[ext_resource type="Material" path="res://assets/textures/mat_patch_dirt.tres" id="mat_patch_dirt"]
+[ext_resource type="Material" path="res://assets/textures/mat_cliff.tres" id="mat_cliff"]
+[ext_resource type="Material" path="res://assets/textures/mat_water.tres" id="mat_water"]
+[ext_resource type="Script" path="res://scripts/world/TownBoundary.gd" id="townboundary"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Cliff.tscn" id="cliff"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Fence.tscn" id="fence"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Tree.tscn" id="tree"]
+[ext_resource type="Script" path="res://scripts/world/MapExit.gd" id="mapexit"]
+[ext_resource type="Script" path="res://scripts/world/DialogueFacing.gd" id="dialoguefacing"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/FallenLog.tscn" id="fallenlog"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Stump.tscn" id="stump"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Bush.tscn" id="bush"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Rock.tscn" id="rock"]
+[ext_resource type="PackedScene" path="res://scenes/world/Inspectable.tscn" id="inspectable"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Barrel.tscn" id="barrel"]
+[ext_resource type="Script" path="res://scripts/world/FlagVisibility.gd" id="flagvisibility"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/GreenSmoke.tscn" id="greensmoke"]
+[ext_resource type="Script" path="res://scripts/world/StoryTrigger.gd" id="storytrigger"]
+[ext_resource type="PackedScene" path="res://scenes/world/RandomLootChest.tscn" id="randomlootchest"]
+
+[sub_resource type="BoxShape3D" id="FloorShape"]
+size = Vector3(110, 1, 110)
+
+[sub_resource type="BoxMesh" id="Land_LandMain"]
+material = ExtResource("mat_grass_dark")
+size = Vector3(52, 1.2, 13)
+
+[sub_resource type="PlaneMesh" id="Patch_Road"]
+material = ExtResource("mat_patch_dirt")
+size = Vector2(42, 3.0)
+
+[sub_resource type="BoxMesh" id="Land_CliffBase"]
+material = ExtResource("mat_cliff")
+size = Vector3(52, 1.2, 6)
+
+[sub_resource type="PlaneMesh" id="Water_River"]
+material = ExtResource("mat_water")
+size = Vector2(52, 8)
+
+[sub_resource type="BoxShape3D" id="RiverShape"]
+size = Vector3(60, 3, 8)
+
+[sub_resource type="BoxShape3D" id="EastExitShape"]
+size = Vector3(1, 2, 3.8)
+
+[sub_resource type="StandardMaterial3D" id="MurkMaterial"]
+albedo_color = Color(0.34, 0.5, 0.1, 0.8)
+roughness = 0.35
+transparency = 1
+
+[sub_resource type="PlaneMesh" id="RiverMurkMesh"]
+material = SubResource("MurkMaterial")
+size = Vector2(52, 8.0)
+
+[sub_resource type="BoxShape3D" id="BarrelTriggerShape"]
+size = Vector3(1.2, 2, 9.2)
+
+[node name="WillowmereUpstream" instance=ExtResource("fieldbase")]
+map_id = "southern_willowmere_upstream"
+
+[node name="CameraRig" parent="."]
+follow_limits = Rect2(-15, -2.0, 30, 4.0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+script = ExtResource("hd2dworldenvironment")
+background_color = Color(0.5, 0.6, 0.48, 1)
+ambient_color = Color(0.6, 0.7, 0.6, 1)
+ambient_energy = 0.46
+fog_color = Color(0.56, 0.68, 0.5, 1)
+fog_density = 0.008
+glow_intensity = 0.6
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.6428, 0.5693, -0.5126, 0, 0.6691, 0.7431, 0.766, -0.4777, 0.4301, 0, 12, 0)
+light_color = Color(0.86, 0.94, 0.7, 1)
+light_energy = 1.15
+shadow_enabled = true
+shadow_blur = 1.5
+directional_shadow_mode = 2
+directional_shadow_max_distance = 60.0
+
+[node name="Ground" type="StaticBody3D" parent="."]
+
+[node name="Props" type="Node3D" parent="."]
+
+[node name="Actors" type="Node3D" parent="."]
+
+[node name="Story" type="Node3D" parent="."]
+
+[node name="Walls" type="StaticBody3D" parent="."]
+
+[node name="Boundary" type="Node3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, -0.500, 0.000)
+shape = SubResource("FloorShape")
+
+[node name="LandMain" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, -0.600, -1.500)
+mesh = SubResource("Land_LandMain")
+
+[node name="Road" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.010, 0.500)
+cast_shadow = 0
+mesh = SubResource("Patch_Road")
+instance_shader_parameters/half_size = Vector2(21.0, 1.5)
+
+[node name="CliffBase" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, -0.600, -11.000)
+mesh = SubResource("Land_CliffBase")
+
+[node name="River" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, -0.428, 9.000)
+cast_shadow = 0
+mesh = SubResource("Water_River")
+instance_shader_parameters/half_size = Vector2(26.0, 4.0)
+instance_shader_parameters/shore_sides = Vector4(1, 1, 0, 0)
+
+[node name="River" type="CollisionShape3D" parent="Walls"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.500, 9.600)
+shape = SubResource("RiverShape")
+
+[node name="North" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(-20.0, -4.6, 20.0, -4.6)
+trees = Array[PackedScene]([ExtResource("tree")])
+tree_rows = 2
+tree_distance = 4.2
+tree_spacing = 2.4
+piece = ExtResource("cliff")
+piece_length = 1.6
+piece_offset = 2.0
+
+[node name="EastNorth" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(20.0, -4.6, 20.0, -1.6)
+trees = Array[PackedScene]([ExtResource("tree")])
+tree_rows = 1
+tree_distance = 4.2
+tree_spacing = 2.4
+piece = ExtResource("cliff")
+piece_length = 1.6
+piece_offset = 2.0
+
+[node name="EastSouth" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(20.0, 2.6, 20.0, 4.6)
+trees = Array[PackedScene]([ExtResource("tree")])
+tree_rows = 0
+tree_distance = 4.2
+tree_spacing = 2.4
+piece = ExtResource("cliff")
+piece_length = 1.6
+piece_offset = 2.0
+
+[node name="South" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(20.0, 4.6, -20.0, 4.6)
+trees = Array[PackedScene]([ExtResource("tree")])
+tree_rows = 0
+tree_distance = 4.2
+tree_spacing = 2.4
+piece = ExtResource("fence")
+piece_length = 2.0
+
+[node name="West" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(-20.0, 4.6, -20.0, -4.6)
+trees = Array[PackedScene]([ExtResource("tree")])
+tree_rows = 1
+tree_distance = 4.2
+tree_spacing = 2.4
+piece = ExtResource("cliff")
+piece_length = 1.6
+piece_offset = 2.0
+
+[node name="EastCap" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(20.0, -1.6, 21.4, -1.6, 21.4, 2.6, 20.0, 2.6)
+
+[node name="EastExit" type="Area3D" parent="Story"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 19.400, 0.000, 0.500)
+collision_layer = 0
+monitorable = false
+script = ExtResource("mapexit")
+target_scene_path = "res://scenes/world/chapter5/Willowmere.tscn"
+spawn_id = "from_upstream"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/EastExit"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.000, 0.000)
+shape = SubResource("EastExitShape")
+
+[node name="DialogueFacing" type="Node" parent="Story" node_paths=PackedStringArray("player")]
+script = ExtResource("dialoguefacing")
+player = NodePath("../../Player")
+
+[node name="Prop1" parent="Props" instance=ExtResource("fallenlog")]
+transform = Transform3D(0.9848, 0, 0.1736, 0, 1.0000, 0, -0.1736, 0, 0.9848, 11.000, 0.000, -3.200)
+
+[node name="Prop2" parent="Props" instance=ExtResource("stump")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 4.000, 0.000, 3.400)
+
+[node name="Prop3" parent="Props" instance=ExtResource("bush")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 8.000, 0.000, 3.600)
+
+[node name="Pebble1" parent="Props" instance=ExtResource("rock")]
+transform = Transform3D(0.6066, 0, -0.0647, 0, 0.6100, 0, 0.0647, 0, 0.6066, 0.860, 0.000, -3.400)
+
+[node name="Pebble2" parent="Props" instance=ExtResource("rock")]
+transform = Transform3D(0.3257, 0, 0.5625, 0, 0.6500, 0, -0.5625, 0, 0.3257, -6.060, 0.000, -3.910)
+
+[node name="Pebble3" parent="Props" instance=ExtResource("rock")]
+transform = Transform3D(-0.1784, 0, -0.6975, 0, 0.7200, 0, 0.6975, 0, -0.1784, -3.630, 0.000, -3.640)
+
+[node name="Pebble4" parent="Props" instance=ExtResource("rock")]
+transform = Transform3D(-0.7952, 0, -0.2379, 0, 0.8300, 0, 0.2379, 0, -0.7952, -5.740, 0.000, -3.560)
+
+[node name="Pebble5" parent="Props" instance=ExtResource("rock")]
+transform = Transform3D(0.5241, 0, -0.4333, 0, 0.6800, 0, 0.4333, 0, 0.5241, 16.560, 0.000, -3.710)
+
+[node name="Pebble6" parent="Props" instance=ExtResource("rock")]
+transform = Transform3D(-0.7586, 0, -0.2205, 0, 0.7900, 0, 0.2205, 0, -0.7586, -2.490, 0.000, -3.470)
+
+[node name="Barrel1" parent="Props" instance=ExtResource("barrel")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -13.000, 0.000, -2.800)
+
+[node name="Barrel2" parent="Props" instance=ExtResource("barrel")]
+transform = Transform3D(0.7660, 0, 0.6428, 0, 1.0000, 0, -0.6428, 0, 0.7660, -12.000, 0.000, -3.000)
+
+[node name="Barrel3" parent="Props" instance=ExtResource("barrel")]
+transform = Transform3D(0.9848, 0, 0.1736, 0, 1.0000, 0, -0.1736, 0, 0.9848, -11.000, 0.000, -2.700)
+
+[node name="Barrel4" parent="Props" instance=ExtResource("barrel")]
+transform = Transform3D(0.3420, 0, 0.9397, 0, 1.0000, 0, -0.9397, 0, 0.3420, -9.900, 0.000, -3.000)
+
+[node name="Barrel5" parent="Props" instance=ExtResource("barrel")]
+transform = Transform3D(0.9397, 0, 0.3420, 0, 1.0000, 0, -0.3420, 0, 0.9397, -12.500, 0.000, -1.800)
+
+[node name="Barrel6" parent="Props" instance=ExtResource("barrel")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -10.500, 0.000, -1.900)
+
+[node name="Barrel7" parent="Props" instance=ExtResource("barrel")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -9.200, 0.000, 3.200)
+
+[node name="Barrel8" parent="Props" instance=ExtResource("barrel")]
+transform = Transform3D(0.8660, 0, 0.5000, 0, 1.0000, 0, -0.5000, 0, 0.8660, -8.200, 0.000, 3.400)
+
+[node name="Barrel9" parent="Props" instance=ExtResource("barrel")]
+transform = Transform3D(0.5000, 0, 0.8660, 0, 1.0000, 0, -0.8660, 0, 0.5000, -7.000, 0.000, 3.200)
+
+[node name="Leaking" type="Node3D" parent="Story"]
+script = ExtResource("flagvisibility")
+blocked_by_flag = "ch5_s3_07_done"
+
+[node name="Fumes1" parent="Story/Leaking" instance=ExtResource("greensmoke")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -12.400, 0.000, -2.200)
+
+[node name="Fumes2" parent="Story/Leaking" instance=ExtResource("greensmoke")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -8.400, 0.000, 3.900)
+
+[node name="RiverMurk" type="Node3D" parent="Story"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, -0.360, 9.000)
+script = ExtResource("flagvisibility")
+blocked_by_flag = "ch5_s3_07_done"
+
+[node name="Surface" type="MeshInstance3D" parent="Story/RiverMurk"]
+cast_shadow = 0
+mesh = SubResource("RiverMurkMesh")
+
+[node name="Barrels" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -10.800, 0.000, -0.900)
+dialogue_id = "inspect_ch5_willow_upstream_done"
+required_flag = "ch5_s3_07_done"
+
+[node name="BarrelTrigger" type="Area3D" parent="Story"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -5.600, 0.000, 0.000)
+collision_layer = 0
+monitorable = false
+script = ExtResource("storytrigger")
+dialogue_id = "ch5_s3_04_upstream_barrels"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/BarrelTrigger"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.000, 0.000)
+shape = SubResource("BarrelTriggerShape")
+
+[node name="Chest" parent="Actors" instance=ExtResource("randomlootchest")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -14.600, 0.000, 2.600)
+chest_id = "ch5_willowmere_upstream_1"
+loot_table_id = "ch5_willowmere_upstream_1"

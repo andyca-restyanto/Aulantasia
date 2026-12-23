@@ -103,7 +103,7 @@ func _draw() -> void:
 			if DataManager.read_bool(location, "detail", false) != wants_detail:
 				continue
 			_draw_label(
-				WorldViewRules.get_location_name(location_id),
+				WorldViewRules.get_location_label(location_id),
 				_to_screen(WorldViewRules.get_location_position(location_id)), icon_half,
 				DETAIL_FONT_SIZE if wants_detail else NAME_FONT_SIZE, NAME_COLOR, not wants_detail)
 	for river: Dictionary in _rivers:

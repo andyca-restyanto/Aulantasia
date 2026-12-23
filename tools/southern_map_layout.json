@@ -1,0 +1,56 @@
+{
+  "_comment": "Tata letak Peta Benua Selatan (SouthernMap.tscn), dibaca tools/build_eastern_map.py southern. Koordinat lokal peta (x ke kanan, z ke bawah). Benua ini di bawah Central; Sungai Selatan masuk dari tepi atas dan berujung di danau Willowmere.",
+  "origin": [-64, -48],
+  "size": [128, 96],
+  "world_offset": [-240, 94],
+  "start": "southern_gate",
+  "locations": {
+    "southern_gate": {"position": [-13.0, -39.0], "return": [0.0, 1.8], "icon": "fort", "props": "gate"},
+    "southern_amberfield": {"position": [-36.0, -25.0], "return": [0.0, 1.8], "icon": "town", "props": "granary"},
+    "southern_willowmere": {"position": [-8.6, -13.0], "return": [-1.8, 0.0], "icon": "forest", "props": "lake"},
+    "southern_dustmarch": {"position": [-47.0, 7.0], "return": [1.8, 0.0], "icon": "pass", "props": "caravan"},
+    "southern_cinderhold": {"position": [-22.0, 13.0], "return": [0.0, 1.8], "icon": "fort", "props": "forge"},
+    "southern_deepanvil": {"position": [2.0, 21.0], "return": [0.0, 1.8], "icon": "pass", "props": "deep"},
+    "southern_palmreach": {"position": [26.0, 28.5], "return": [0.0, -1.8], "icon": "dock", "props": "bay"},
+    "southern_ravenholt": {"position": [45.0, 0.0], "return": [0.0, 1.8], "icon": "castle", "props": "raven"}
+  },
+  "roads": [
+    {"points": [[-13, -39], [-13, -36], [-18, -31], [-26, -26], [-32, -22.6], [-36, -23.2], [-36, -25]], "condition": {"required_flag": "ch5_gate_cleared"}},
+    {"points": [[-36, -23.2], [-31, -19], [-23, -15.5], [-16, -13.5], [-10.4, -13]], "condition": {"required_flag": "ch5_amberfield_cleared"}},
+    {"points": [[-10.4, -13], [-16, -8], [-25, -3], [-35, 2], [-45.2, 7]], "condition": {"required_flag": "ch5_willowmere_cleared"}},
+    {"points": [[-45.2, 7], [-40, 12], [-32, 16.5], [-26, 16.6], [-22, 14.8], [-22, 13]], "condition": {"required_flag": "ch5_dustmarch_cleared"}},
+    {"points": [[-22, 14.8], [-16, 18.5], [-8, 23], [-2, 24.4], [2, 22.8], [2, 21]], "condition": {"required_flag": "ch5_cinderhold_cleared"}},
+    {"points": [[2, 22.8], [8, 25], [15, 24.5], [21, 25], [26, 26.7], [26, 28.5]], "condition": {"required_flag": "ch5_deepanvil_cleared"}},
+    {"points": [[26, 26.7], [31, 21], [35, 14], [39, 7], [42, 2.8], [45, 1.8], [45, 0]], "condition": {"required_flag": "ch5_palmreach_cleared"}}
+  ],
+  "river": {"points": [[-5, -48], [-4.6, -44], [-6, -39], [-3, -33], [0, -28], [-1, -23], [2, -18], [2, -14]], "half_width": 1.6, "rim_gap": "top"},
+  "forests": [
+    {"center": [-4, -20], "radius": [9, 6]},
+    {"center": [16, -12], "radius": [12, 9]},
+    {"center": [26, -30], "radius": [14, 7]},
+    {"center": [44, 18], "radius": [9, 8]}
+  ],
+  "deserts": [
+    {"center": [-47, 5], "radius": [15, 14]},
+    {"center": [-40, 22], "radius": [12, 9]}
+  ],
+  "marsh_ponds": [
+    {"center": [2.5, -12.5], "radius": [7.5, 5.0]},
+    {"center": [14, -4], "radius": [2.4, 1.5]},
+    {"center": [30, 8], "radius": [2.0, 1.3]}
+  ],
+  "mountains": [
+    {"center": [-14, -46], "radius": [46, 6], "height": 6.5},
+    {"center": [36, -44], "radius": [30, 7], "height": 6.0},
+    {"center": [-22, 5.5], "radius": [8, 6], "height": 8.4},
+    {"center": [4, 12], "radius": [13, 8], "height": 7.0},
+    {"center": [48, -13], "radius": [12, 11], "height": 5.5},
+    {"center": [-60, -20], "radius": [7, 18], "height": 6.0}
+  ],
+  "coast": {"south": 37.0, "bays": [[26, 34.5, 9, 4.8]], "walkable_max_x": 62},
+  "level_ranges": {
+    "random_ch5_south_fields": {"min": 24, "max": 25},
+    "random_ch5_south_desert": {"min": 26, "max": 27},
+    "random_ch5_south_highlands": {"min": 27, "max": 28}
+  }
+}

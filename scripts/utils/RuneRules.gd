@@ -52,6 +52,18 @@ static func get_spells(rune: Dictionary) -> Array:
 	return DataManager.read_array(rune, "spells")
 
 
+## Elemen Rune pemilik sihir ber-`anim_id` itu (unik di `runes.json`), atau kosong bila tidak ada.
+static func get_spell_element(anim_id: String) -> String:
+	if anim_id.is_empty():
+		return ""
+	for rune_id: String in DataManager.get_ids("runes"):
+		var rune: Dictionary = DataManager.get_rune(rune_id)
+		for spell: Dictionary in get_spells(rune):
+			if DataManager.read_optional_string(spell, "anim_id") == anim_id:
+				return DataManager.read_optional_string(rune, "element")
+	return ""
+
+
 ## Jumlah `amount` semua `passive_effect` bertipe `type` dari Rune yang terpasang.
 static func get_passive_total(rune_ids: Array[String], type: String) -> float:
 	var total: float = 0.0

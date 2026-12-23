@@ -1,0 +1,71 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/HouseInterior.tscn" id="houseinterior"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/FeastTable.tscn" id="feasttable"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Torch.tscn" id="torch"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Shelf.tscn" id="shelf"]
+[ext_resource type="PackedScene" path="res://scenes/world/NPC.tscn" id="npc"]
+[ext_resource type="Script" path="res://scripts/world/StoryTrigger.gd" id="storytrigger"]
+
+[sub_resource type="BoxShape3D" id="DinnerTriggerShape"]
+size = Vector3(0.2, 2, 0.2)
+
+[node name="AmberfieldHall" instance=ExtResource("houseinterior")]
+map_id = "southern_amberfield_hall"
+
+[node name="LootChest" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 3.900, 0.000, -2.400)
+chest_id = "southern_amberfield_hall"
+loot_table_id = "southern_amberfield_hall"
+
+[node name="ExitDoor" parent="."]
+target_scene_path = "res://scenes/world/chapter5/Amberfield.tscn"
+spawn_id = "from_hall"
+
+[node name="Table" parent="Props" instance=ExtResource("feasttable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.000, -1.200)
+
+[node name="Banner1" parent="Props" instance=ExtResource("torch")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -3.400, 0.000, -2.800)
+
+[node name="Banner2" parent="Props" instance=ExtResource("torch")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 2.600, 0.000, -2.800)
+
+[node name="Pantry" parent="Props" instance=ExtResource("shelf")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -2.000, 0.000, -2.800)
+
+[node name="Crane" parent="." instance=ExtResource("npc")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.000, -0.300)
+npc_id = "npc_ch5_baron_crane"
+blocked_by_flag = "ch5_s2_06_done"
+facing = 0
+
+[node name="Landowner" parent="." instance=ExtResource("npc")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -2.000, 0.000, -1.200)
+npc_id = "npc_ch5_amber_landowner"
+blocked_by_flag = "ch5_s2_06_done"
+facing = 6
+
+[node name="Landlady" parent="." instance=ExtResource("npc")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 2.000, 0.000, -1.200)
+npc_id = "npc_ch5_amber_landlady"
+blocked_by_flag = "ch5_s2_06_done"
+facing = 2
+
+[node name="Lieutenant" parent="." instance=ExtResource("npc")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 3.000, 0.000, -0.200)
+npc_id = "npc_zepharion_officer"
+blocked_by_flag = "ch5_s2_06_done"
+facing = 2
+
+[node name="DinnerTrigger" type="Area3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.000, -20.000)
+collision_layer = 0
+monitorable = false
+script = ExtResource("storytrigger")
+dialogue_id = "ch5_s2_06_landowner_dinner"
+triggers_on_map_entered = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="./DinnerTrigger"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.000, 0.000)
+shape = SubResource("DinnerTriggerShape")

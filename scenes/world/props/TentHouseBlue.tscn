@@ -1,0 +1,143 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/tex_cloth_cream.png" id="tex_cloth_cream"]
+
+[sub_resource type="StandardMaterial3D" id="RoofMaterial"]
+albedo_color = Color(0.3, 0.46, 0.7, 1)
+roughness = 0.95
+uv1_scale = Vector3(0.25, 0.25, 0.25)
+albedo_texture = ExtResource("tex_cloth_cream")
+uv1_triplanar = true
+texture_filter = 2
+
+[sub_resource type="StandardMaterial3D" id="Pole"]
+albedo_color = Color(0.42, 0.28, 0.18, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Gold"]
+albedo_color = Color(0.9, 0.7, 0.3, 1)
+roughness = 0.4
+
+[sub_resource type="StandardMaterial3D" id="WallMaterial"]
+albedo_color = Color(0.94, 0.86, 0.7, 1)
+roughness = 0.95
+uv1_scale = Vector3(0.25, 0.25, 0.25)
+albedo_texture = ExtResource("tex_cloth_cream")
+uv1_triplanar = true
+texture_filter = 2
+
+[sub_resource type="BoxMesh" id="WallsMesh"]
+material = SubResource("WallMaterial")
+size = Vector3(4, 1.9, 3)
+
+[sub_resource type="BoxMesh" id="HemMesh"]
+material = SubResource("RoofMaterial")
+size = Vector3(4.08, 0.32, 3.08)
+
+[sub_resource type="BoxMesh" id="BandMesh"]
+material = SubResource("RoofMaterial")
+size = Vector3(4.08, 0.2, 3.08)
+
+[sub_resource type="PrismMesh" id="RoofMesh"]
+material = SubResource("RoofMaterial")
+size = Vector3(5.0, 1.5, 3.7)
+
+[sub_resource type="StandardMaterial3D" id="Dark"]
+albedo_color = Color(0.14, 0.1, 0.09, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="DoorMesh"]
+material = SubResource("Dark")
+size = Vector3(0.86, 1.52, 0.06)
+
+[sub_resource type="BoxMesh" id="CurtainMesh"]
+material = SubResource("RoofMaterial")
+size = Vector3(0.24, 1.52, 0.08)
+
+[sub_resource type="CylinderMesh" id="Pole1Mesh"]
+material = SubResource("Pole")
+top_radius = 0.07
+bottom_radius = 0.07
+height = 2.1
+radial_segments = 8
+
+[sub_resource type="CylinderMesh" id="Pole2Mesh"]
+material = SubResource("Pole")
+top_radius = 0.07
+bottom_radius = 0.07
+height = 2.1
+radial_segments = 8
+
+[sub_resource type="CylinderMesh" id="Pole3Mesh"]
+material = SubResource("Pole")
+top_radius = 0.07
+bottom_radius = 0.07
+height = 2.1
+radial_segments = 8
+
+[sub_resource type="CylinderMesh" id="Pole4Mesh"]
+material = SubResource("Pole")
+top_radius = 0.07
+bottom_radius = 0.07
+height = 2.1
+radial_segments = 8
+
+[sub_resource type="SphereMesh" id="FinialMesh"]
+material = SubResource("Gold")
+radius = 0.11
+height = 0.22
+radial_segments = 10
+rings = 5
+
+[sub_resource type="BoxShape3D" id="Collider"]
+size = Vector3(4.24, 2.6, 3.24)
+
+[node name="TentHouseBlue" type="StaticBody3D"]
+
+[node name="Walls" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.950, 0.000)
+mesh = SubResource("WallsMesh")
+
+[node name="Hem" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.160, 0.000)
+mesh = SubResource("HemMesh")
+
+[node name="Band" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.720, 0.000)
+mesh = SubResource("BandMesh")
+
+[node name="Roof" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 2.620, 0.000)
+mesh = SubResource("RoofMesh")
+
+[node name="Door" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -0.800, 0.760, 1.520)
+mesh = SubResource("DoorMesh")
+
+[node name="Curtain" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -0.360, 0.760, 1.590)
+mesh = SubResource("CurtainMesh")
+
+[node name="Pole1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -2.060, 1.050, 1.560)
+mesh = SubResource("Pole1Mesh")
+
+[node name="Pole2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 2.060, 1.050, 1.560)
+mesh = SubResource("Pole2Mesh")
+
+[node name="Pole3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -2.060, 1.050, -1.560)
+mesh = SubResource("Pole3Mesh")
+
+[node name="Pole4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 2.060, 1.050, -1.560)
+mesh = SubResource("Pole4Mesh")
+
+[node name="Finial" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 3.420, 1.700)
+mesh = SubResource("FinialMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.300, 0.000)
+shape = SubResource("Collider")

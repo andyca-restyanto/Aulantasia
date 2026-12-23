@@ -41,6 +41,30 @@
 [ext_resource type="PackedScene" path="res://scenes/world/props/Warehouse.tscn" id="warehouse"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/TrainingDummy.tscn" id="trainingdummy"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/HayBale.tscn" id="haybale"]
+[ext_resource type="Script" path="res://scripts/world/CastleResidentSpawner.gd" id="castleresidentspawner"]
+[ext_resource type="Script" path="res://scripts/world/FlagVisibility.gd" id="flagvisibility"]
+[ext_resource type="PackedScene" path="res://scenes/battle/effects/WheatTile.tscn" id="wheattile"]
+[ext_resource type="Material" path="res://assets/textures/mat_tuft.tres" id="tuft"]
+[ext_resource type="Material" path="res://assets/textures/mat_tuft_dark.tres" id="tuftdark"]
+
+[ext_resource type="PackedScene" path="res://scenes/world/props/Waystone.tscn" id="waystone_prop"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/WaystoneGlow.tscn" id="waystone_glow"]
+[ext_resource type="PackedScene" path="res://scenes/world/Inspectable.tscn" id="inspectable_scene"]
+
+[sub_resource type="QuadMesh" id="Seedling"]
+material = ExtResource("tuft")
+size = Vector2(0.22, 0.16)
+center_offset = Vector3(0, 0.08, 0)
+
+[sub_resource type="QuadMesh" id="SproutLeaf"]
+material = ExtResource("tuft")
+size = Vector2(0.42, 0.36)
+center_offset = Vector3(0, 0.18, 0)
+
+[sub_resource type="QuadMesh" id="BitterLeaf"]
+material = ExtResource("tuftdark")
+size = Vector2(0.62, 0.6)
+center_offset = Vector3(0, 0.3, 0)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1"]
 size = Vector3(140, 1, 110)
@@ -1079,3 +1103,194 @@ mesh = SubResource("BoxMesh_x49")
 [node name="Shape" type="CollisionShape3D" parent="TrainYard/Closed/Site"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("BoxShape3D_x50")
+
+[node name="GardenResidents" type="Node3D" parent="."]
+script = ExtResource("castleresidentspawner")
+floor_number = 0
+area_id = "courtyard_garden"
+
+[node name="OswinBed" type="StaticBody3D" parent="Garden/Open"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.6, 0, 3.3)
+script = ExtResource("flagbarrier")
+required_flag = "ch5_oswin_joined"
+
+[node name="Box" type="MeshInstance3D" parent="Garden/Open/OswinBed"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17, 0)
+mesh = SubResource("BoxMesh_x51")
+
+[node name="Soil" type="MeshInstance3D" parent="Garden/Open/OswinBed"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.34, 0)
+mesh = SubResource("BoxMesh_x52")
+
+[node name="Shape" type="CollisionShape3D" parent="Garden/Open/OswinBed"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_x53")
+
+[node name="Seeds" type="Node3D" parent="Garden/Open/OswinBed"]
+script = ExtResource("flagvisibility")
+required_flag = "ch5_garden_planted"
+blocked_by_flag = "ch5_garden_sprout"
+
+[node name="Plant0" type="MeshInstance3D" parent="Garden/Open/OswinBed/Seeds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.05, 0.36, -0.18)
+cast_shadow = 0
+mesh = SubResource("Seedling")
+
+[node name="Plant1" type="MeshInstance3D" parent="Garden/Open/OswinBed/Seeds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.70, 0.36, 0.18)
+cast_shadow = 0
+mesh = SubResource("Seedling")
+
+[node name="Plant2" type="MeshInstance3D" parent="Garden/Open/OswinBed/Seeds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 0.36, -0.18)
+cast_shadow = 0
+mesh = SubResource("Seedling")
+
+[node name="Plant3" type="MeshInstance3D" parent="Garden/Open/OswinBed/Seeds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00, 0.36, 0.18)
+cast_shadow = 0
+mesh = SubResource("Seedling")
+
+[node name="Plant4" type="MeshInstance3D" parent="Garden/Open/OswinBed/Seeds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, 0.36, -0.18)
+cast_shadow = 0
+mesh = SubResource("Seedling")
+
+[node name="Plant5" type="MeshInstance3D" parent="Garden/Open/OswinBed/Seeds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.70, 0.36, 0.18)
+cast_shadow = 0
+mesh = SubResource("Seedling")
+
+[node name="Plant6" type="MeshInstance3D" parent="Garden/Open/OswinBed/Seeds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.05, 0.36, -0.18)
+cast_shadow = 0
+mesh = SubResource("Seedling")
+
+[node name="Sprout" type="Node3D" parent="Garden/Open/OswinBed"]
+script = ExtResource("flagvisibility")
+required_flag = "ch5_garden_sprout"
+blocked_by_flag = "ch5_garden_ripe"
+
+[node name="Plant0" type="MeshInstance3D" parent="Garden/Open/OswinBed/Sprout"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.05, 0.36, -0.18)
+cast_shadow = 0
+mesh = SubResource("SproutLeaf")
+
+[node name="Plant1" type="MeshInstance3D" parent="Garden/Open/OswinBed/Sprout"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.63, 0.36, 0.18)
+cast_shadow = 0
+mesh = SubResource("SproutLeaf")
+
+[node name="Plant2" type="MeshInstance3D" parent="Garden/Open/OswinBed/Sprout"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.21, 0.36, -0.18)
+cast_shadow = 0
+mesh = SubResource("SproutLeaf")
+
+[node name="Plant3" type="MeshInstance3D" parent="Garden/Open/OswinBed/Sprout"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.21, 0.36, 0.18)
+cast_shadow = 0
+mesh = SubResource("SproutLeaf")
+
+[node name="Plant4" type="MeshInstance3D" parent="Garden/Open/OswinBed/Sprout"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.63, 0.36, -0.18)
+cast_shadow = 0
+mesh = SubResource("SproutLeaf")
+
+[node name="Plant5" type="MeshInstance3D" parent="Garden/Open/OswinBed/Sprout"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.05, 0.36, 0.18)
+cast_shadow = 0
+mesh = SubResource("SproutLeaf")
+
+[node name="Ripe" type="Node3D" parent="Garden/Open/OswinBed"]
+script = ExtResource("flagvisibility")
+required_flag = "ch5_garden_ripe"
+
+[node name="Dew" type="Node3D" parent="Garden/Open/OswinBed/Ripe"]
+script = ExtResource("flagvisibility")
+required_flag = "ch5_garden_dew"
+
+[node name="Plant0" parent="Garden/Open/OswinBed/Ripe/Dew" instance=ExtResource("bush")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -0.9, 0.36, 0)
+
+[node name="Plant1" parent="Garden/Open/OswinBed/Ripe/Dew" instance=ExtResource("bush")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0.0, 0.36, 0)
+
+[node name="Plant2" parent="Garden/Open/OswinBed/Ripe/Dew" instance=ExtResource("bush")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0.9, 0.36, 0)
+
+[node name="Wheat" type="Node3D" parent="Garden/Open/OswinBed/Ripe"]
+script = ExtResource("flagvisibility")
+required_flag = "ch5_garden_wheat"
+
+[node name="Plant0" parent="Garden/Open/OswinBed/Ripe/Wheat" instance=ExtResource("wheattile")]
+transform = Transform3D(0.55, 0, 0, 0, 0.55, 0, 0, 0, 0.55, -0.9, 0.36, 0)
+
+[node name="Plant1" parent="Garden/Open/OswinBed/Ripe/Wheat" instance=ExtResource("wheattile")]
+transform = Transform3D(0.55, 0, 0, 0, 0.55, 0, 0, 0, 0.55, 0.0, 0.36, 0)
+
+[node name="Plant2" parent="Garden/Open/OswinBed/Ripe/Wheat" instance=ExtResource("wheattile")]
+transform = Transform3D(0.55, 0, 0, 0, 0.55, 0, 0, 0, 0.55, 0.9, 0.36, 0)
+
+[node name="Bitter" type="Node3D" parent="Garden/Open/OswinBed/Ripe"]
+script = ExtResource("flagvisibility")
+required_flag = "ch5_garden_bitter"
+
+[node name="Plant0" type="MeshInstance3D" parent="Garden/Open/OswinBed/Ripe/Bitter"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.05, 0.36, -0.18)
+cast_shadow = 0
+mesh = SubResource("BitterLeaf")
+
+[node name="Plant1" type="MeshInstance3D" parent="Garden/Open/OswinBed/Ripe/Bitter"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.63, 0.36, 0.18)
+cast_shadow = 0
+mesh = SubResource("BitterLeaf")
+
+[node name="Plant2" type="MeshInstance3D" parent="Garden/Open/OswinBed/Ripe/Bitter"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.21, 0.36, -0.18)
+cast_shadow = 0
+mesh = SubResource("BitterLeaf")
+
+[node name="Plant3" type="MeshInstance3D" parent="Garden/Open/OswinBed/Ripe/Bitter"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.21, 0.36, 0.18)
+cast_shadow = 0
+mesh = SubResource("BitterLeaf")
+
+[node name="Plant4" type="MeshInstance3D" parent="Garden/Open/OswinBed/Ripe/Bitter"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.63, 0.36, -0.18)
+cast_shadow = 0
+mesh = SubResource("BitterLeaf")
+
+[node name="Plant5" type="MeshInstance3D" parent="Garden/Open/OswinBed/Ripe/Bitter"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.05, 0.36, 0.18)
+cast_shadow = 0
+mesh = SubResource("BitterLeaf")
+
+[node name="MotherStone" parent="Props" instance=ExtResource("waystone_prop")]
+transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 18.4, 0, 0.6)
+
+[node name="MotherStoneLight" type="Node3D" parent="Story"]
+transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 18.4, 0, 0.6)
+script = ExtResource("flagvisibility")
+required_flag = "ch5_s4_09_done"
+
+[node name="Glow" parent="Story/MotherStoneLight" instance=ExtResource("waystone_glow")]
+
+[node name="MotherStoneInspect" parent="Story" instance=ExtResource("inspectable_scene")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.4, 0, 2.0)
+required_flag = "ch5_dustmarch_cleared"
+dialogue_id = "inspect_ch5_hq_mother_stone"
+
+[node name="NahlaArrives" parent="Actors" instance=ExtResource("npc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.9, 0, 2.4)
+npc_id = "char_ch5_nahla"
+facing = 6
+required_flag = "ch5_s4_09_done"
+blocked_by_flag = "ch5_dustmarch_cleared"
+
+[node name="MotherStoneTrigger" type="Area3D" parent="Story"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -40)
+collision_layer = 0
+monitorable = false
+script = ExtResource("storytrigger")
+dialogue_id = "ch5_s4_09b_mother_stone"
+triggers_on_map_entered = true

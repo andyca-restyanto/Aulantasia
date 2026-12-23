@@ -155,77 +155,426 @@
     }
   },
   "cast_styles": {
-    "aim": {"pose": "cast", "seconds": 0.5, "step": 0.25, "rings": 1, "charge_height": 0.6, "charge_size": 0.35},
-    "sweep": {"pose": "cast", "seconds": 0.5, "step": 0.45, "rings": 1, "charge_height": 0.35, "charge_size": 0.28},
-    "raise": {"pose": "cast", "seconds": 0.65, "step": 0.0, "rings": 2, "charge_height": 1.6, "charge_size": 0.45},
-    "slam": {"pose": "leap", "seconds": 0.5, "step": 0.15, "rings": 2, "charge_height": 0.1, "charge_size": 0.5},
-    "pray": {"pose": "brace", "seconds": 0.7, "step": 0.0, "rings": 2, "charge_height": 0.9, "charge_size": 0.25},
-    "channel": {"pose": "cast", "seconds": 1.0, "step": 0.0, "rings": 4, "charge_height": 1.5, "charge_size": 0.5}
+    "aim": {
+      "pose": "cast",
+      "seconds": 0.5,
+      "step": 0.25,
+      "rings": 1,
+      "charge_height": 0.6,
+      "charge_size": 0.35
+    },
+    "sweep": {
+      "pose": "cast",
+      "seconds": 0.5,
+      "step": 0.45,
+      "rings": 1,
+      "charge_height": 0.35,
+      "charge_size": 0.28
+    },
+    "raise": {
+      "pose": "cast",
+      "seconds": 0.65,
+      "step": 0.0,
+      "rings": 2,
+      "charge_height": 1.6,
+      "charge_size": 0.45
+    },
+    "slam": {
+      "pose": "leap",
+      "seconds": 0.5,
+      "step": 0.15,
+      "rings": 2,
+      "charge_height": 0.1,
+      "charge_size": 0.5
+    },
+    "pray": {
+      "pose": "brace",
+      "seconds": 0.7,
+      "step": 0.0,
+      "rings": 2,
+      "charge_height": 0.9,
+      "charge_size": 0.25
+    },
+    "channel": {
+      "pose": "cast",
+      "seconds": 1.0,
+      "step": 0.0,
+      "rings": 4,
+      "charge_height": 1.5,
+      "charge_size": 0.5
+    }
   },
   "spell_vfx": {
-    "projectile": {"texture": "res://assets/textures/fx_orb.png", "size": 0.42, "count": 1, "speed": 9.0, "arc_height": 0.3, "spins_per_second": 0.0, "sfx": "sfx_shot"},
-    "beam": {"size": 0.07, "count": 1, "seconds": 0.35, "sfx": "sfx_light"},
-    "bolt": {"size": 0.045, "count": 2, "height": 5.0, "sfx": "sfx_thunder"},
-    "chain": {"size": 0.04, "count": 2, "seconds": 0.1, "sfx": "sfx_thunder"},
-    "rain": {"texture": "res://assets/textures/fx_orb.png", "size": 0.28, "count": 5, "seconds": 0.7, "height": 3.6, "sfx": "sfx_blast"},
-    "pillar": {"size": 0.26, "count": 1, "height": 2.4, "sfx": "sfx_blast"},
-    "wave": {"size": 0.14, "count": 8, "height": 0.6, "sfx": "sfx_wind"},
-    "spike": {"size": 0.17, "count": 6, "height": 1.0, "sfx": "sfx_blast"},
-    "slash": {"texture": "res://assets/textures/fx_swing_blade.png", "size": 1.5, "count": 2, "seconds": 0.12, "sfx": "sfx_slash"},
-    "vortex": {"texture": "res://assets/textures/fx_spark.png", "size": 0.28, "count": 14, "seconds": 0.9, "height": 2.2, "sfx": "sfx_wind"},
-    "explosion": {"texture": "res://assets/textures/fx_orb.png", "size": 0.8, "count": 2, "seconds": 0.45, "sfx": "sfx_blast"},
-    "heal_aura": {"texture": "res://assets/textures/fx_orb.png", "size": 0.34, "count": 1, "seconds": 0.5, "height": 1.9, "sfx": "sfx_light"},
-    "heal_rain": {"texture": "res://assets/textures/fx_spark.png", "size": 0.2, "count": 7, "seconds": 0.8, "height": 2.6, "sfx": "sfx_light"},
-    "heal_dome": {"size": 1.0, "count": 2, "seconds": 0.6, "sfx": "sfx_light"}
+    "projectile": {
+      "texture": "res://assets/textures/fx_orb.png",
+      "size": 0.42,
+      "count": 1,
+      "speed": 9.0,
+      "arc_height": 0.3,
+      "spins_per_second": 0.0,
+      "sfx": "sfx_shot"
+    },
+    "beam": {
+      "size": 0.07,
+      "count": 1,
+      "seconds": 0.35,
+      "sfx": "sfx_light"
+    },
+    "bolt": {
+      "size": 0.045,
+      "count": 2,
+      "height": 5.0,
+      "sfx": "sfx_thunder"
+    },
+    "chain": {
+      "size": 0.04,
+      "count": 2,
+      "seconds": 0.1,
+      "sfx": "sfx_thunder"
+    },
+    "rain": {
+      "texture": "res://assets/textures/fx_orb.png",
+      "size": 0.28,
+      "count": 5,
+      "seconds": 0.7,
+      "height": 3.6,
+      "sfx": "sfx_blast"
+    },
+    "pillar": {
+      "size": 0.26,
+      "count": 1,
+      "height": 2.4,
+      "sfx": "sfx_blast"
+    },
+    "wave": {
+      "size": 0.14,
+      "count": 8,
+      "height": 0.6,
+      "sfx": "sfx_wind"
+    },
+    "spike": {
+      "size": 0.17,
+      "count": 6,
+      "height": 1.0,
+      "sfx": "sfx_blast"
+    },
+    "slash": {
+      "texture": "res://assets/textures/fx_swing_blade.png",
+      "size": 1.5,
+      "count": 2,
+      "seconds": 0.12,
+      "sfx": "sfx_slash"
+    },
+    "vortex": {
+      "texture": "res://assets/textures/fx_spark.png",
+      "size": 0.28,
+      "count": 14,
+      "seconds": 0.9,
+      "height": 2.2,
+      "sfx": "sfx_wind"
+    },
+    "explosion": {
+      "texture": "res://assets/textures/fx_orb.png",
+      "size": 0.8,
+      "count": 2,
+      "seconds": 0.45,
+      "sfx": "sfx_blast"
+    },
+    "heal_aura": {
+      "texture": "res://assets/textures/fx_orb.png",
+      "size": 0.34,
+      "count": 1,
+      "seconds": 0.5,
+      "height": 1.9,
+      "sfx": "sfx_light"
+    },
+    "heal_rain": {
+      "texture": "res://assets/textures/fx_spark.png",
+      "size": 0.2,
+      "count": 7,
+      "seconds": 0.8,
+      "height": 2.6,
+      "sfx": "sfx_light"
+    },
+    "heal_dome": {
+      "size": 1.0,
+      "count": 2,
+      "seconds": 0.6,
+      "sfx": "sfx_light"
+    }
   },
   "spell_anims": {
-    "blessing_light": {"accent": "#ffffff"},
-    "shining_rays": {"accent": "#ffffff", "texture": "res://assets/textures/fx_spark.png", "count": 6},
-    "radiant_aegis": {"accent": "#ffd98a", "count": 3},
-    "dawnbreaker": {"accent": "#ffb35c", "size": 0.09},
-    "flaming_arrows": {"accent": "#ffd24a", "texture": "res://assets/textures/fx_arrow.png", "size": 0.6, "count": 3, "speed": 12.0, "arc_height": 0.6},
-    "fire_wall": {"accent": "#ffb035", "count": 3},
-    "scorching_sun": {"accent": "#ffd24a", "size": 1.0},
-    "solar_cataclysm": {"accent": "#ffd24a", "size": 0.32, "count": 8, "seconds": 1.1, "height": 4.6},
-    "cakrawala_radiance": {"accent": "#9fc4ff", "count": 2},
-    "firmament_grace": {"accent": "#9fc4ff", "count": 9},
-    "sovereign_edge": {"accent": "#9fc4ff", "texture": "res://assets/textures/fx_swing_cleave.png", "count": 3},
-    "firmament_judgement": {"accent": "#ffd98a", "count": 2, "height": 5.0},
-    "healing_breeze": {"accent": "#d8ffe4", "count": 2},
-    "northern_gale": {"accent": "#d8ffe4", "height": 0.8},
-    "cyclone_waltz": {"accent": "#d8ffe4", "count": 20},
-    "zephyr_requiem": {"accent": "#d8ffe4", "texture": "res://assets/textures/fx_swing_claw.png", "count": 4, "seconds": 0.1, "sfx": "sfx_wind"},
-    "dew_drop": {"accent": "#e4f6ff", "height": 2.6},
-    "silver_rain": {"accent": "#e6ecff", "texture": "res://assets/textures/fx_orb.png", "size": 0.12, "count": 10},
-    "rising_tide": {"accent": "#e4f6ff", "count": 10, "height": 0.75},
-    "ocean_mercy": {"accent": "#a8fff0", "count": 4, "seconds": 0.8},
-    "thunder_spark": {"accent": "#ffffff", "count": 1},
-    "storm_chain": {"accent": "#ffffff", "count": 2},
-    "thunder_lance": {"accent": "#ffffff", "texture": "res://assets/textures/fx_arrow.png", "size": 0.75, "count": 1, "speed": 16.0, "arc_height": 0.0, "sfx": "sfx_thunder"},
-    "heaven_wrath": {"accent": "#ffffff", "texture": "res://assets/textures/fx_spark.png", "count": 7, "seconds": 1.0, "height": 5.0, "sfx": "sfx_thunder"},
-    "stone_lance": {"accent": "#8a6a3a"},
-    "bastion_embrace": {"accent": "#8fd47a"},
-    "quake_rift": {"accent": "#8a6a3a", "size": 0.2, "count": 9, "height": 0.4, "sfx": "sfx_blast"},
-    "titan_wrath": {"accent": "#ff9a4a", "count": 4, "seconds": 0.6},
-    "prism_ray": {"accent": "#c8f0ff", "count": 3, "size": 0.05},
-    "halo_ward": {"accent": "#ffffff", "count": 2, "seconds": 0.7},
-    "refraction": {"accent": "#c8f0ff", "count": 3, "seconds": 0.12, "sfx": "sfx_light"},
-    "spire_dawn": {"accent": "#ffffff", "count": 3, "height": 5.5, "sfx": "sfx_light"},
-    "ice_shard": {"accent": "#ffffff", "texture": "res://assets/textures/fx_knife.png", "size": 0.5, "count": 3, "speed": 13.0, "arc_height": 0.0},
-    "frost_veil": {"accent": "#ffffff", "count": 12, "height": 0.4},
-    "mirror_thaw": {"accent": "#ffffff", "texture": "res://assets/textures/fx_orb.png", "size": 0.15, "count": 9},
-    "glacier_fall": {"accent": "#e4f6ff", "size": 0.24, "count": 10, "height": 1.8},
-    "ember_comfort": {"accent": "#ffd24a", "texture": "res://assets/textures/fx_spark.png", "count": 2},
-    "warm_hall": {"accent": "#ffd98a", "count": 10, "seconds": 1.0},
-    "cinder_guard": {"accent": "#ffd98a", "count": 4, "height": 1.8},
-    "crown_bonfire": {"accent": "#fff0a8", "size": 1.1, "count": 3, "seconds": 0.6},
-    "rune_pulse": {"accent": "#8affff", "count": 1, "speed": 7.0, "size": 0.5},
-    "alchemical_overload": {"accent": "#8affff", "count": 3},
-    "core_lance": {"accent": "#8affff", "size": 0.11},
-    "aether_meltdown": {"accent": "#8affff", "count": 2, "height": 3.4},
-    "false_dawn_ray": {"accent": "#ffd27a", "size": 0.09},
-    "burning_dawn": {"accent": "#ffb347", "count": 10},
-    "sun_lens": {"accent": "#ffe08a", "height": 3.0},
-    "dawnless_morning": {"accent": "#ff9a3c", "count": 3}
+    "willow_drop": {
+      "accent": "#8fd6e8",
+      "count": 2
+    },
+    "morning_drizzle": {
+      "accent": "#a8e6c8",
+      "count": 10
+    },
+    "needle_rain": {
+      "accent": "#7cc4e8",
+      "size": 0.18,
+      "count": 14
+    },
+    "upturned_lake": {
+      "accent": "#5fb8d8",
+      "count": 22,
+      "height": 3.0
+    },
+    "blessing_light": {
+      "accent": "#ffffff"
+    },
+    "shining_rays": {
+      "accent": "#ffffff",
+      "texture": "res://assets/textures/fx_spark.png",
+      "count": 6
+    },
+    "radiant_aegis": {
+      "accent": "#ffd98a",
+      "count": 3
+    },
+    "dawnbreaker": {
+      "accent": "#ffb35c",
+      "size": 0.09
+    },
+    "flaming_arrows": {
+      "accent": "#ffd24a",
+      "texture": "res://assets/textures/fx_arrow.png",
+      "size": 0.6,
+      "count": 3,
+      "speed": 12.0,
+      "arc_height": 0.6
+    },
+    "fire_wall": {
+      "accent": "#ffb035",
+      "count": 3
+    },
+    "scorching_sun": {
+      "accent": "#ffd24a",
+      "size": 1.0
+    },
+    "solar_cataclysm": {
+      "accent": "#ffd24a",
+      "size": 0.32,
+      "count": 8,
+      "seconds": 1.1,
+      "height": 4.6
+    },
+    "cakrawala_radiance": {
+      "accent": "#9fc4ff",
+      "count": 2
+    },
+    "firmament_grace": {
+      "accent": "#9fc4ff",
+      "count": 9
+    },
+    "sovereign_edge": {
+      "accent": "#9fc4ff",
+      "texture": "res://assets/textures/fx_swing_cleave.png",
+      "count": 3
+    },
+    "firmament_judgement": {
+      "accent": "#ffd98a",
+      "count": 2,
+      "height": 5.0
+    },
+    "healing_breeze": {
+      "accent": "#d8ffe4",
+      "count": 2
+    },
+    "northern_gale": {
+      "accent": "#d8ffe4",
+      "height": 0.8
+    },
+    "cyclone_waltz": {
+      "accent": "#d8ffe4",
+      "count": 20
+    },
+    "zephyr_requiem": {
+      "accent": "#d8ffe4",
+      "texture": "res://assets/textures/fx_swing_claw.png",
+      "count": 4,
+      "seconds": 0.1,
+      "sfx": "sfx_wind"
+    },
+    "dew_drop": {
+      "accent": "#e4f6ff",
+      "height": 2.6
+    },
+    "silver_rain": {
+      "accent": "#e6ecff",
+      "texture": "res://assets/textures/fx_orb.png",
+      "size": 0.12,
+      "count": 10
+    },
+    "rising_tide": {
+      "accent": "#e4f6ff",
+      "count": 10,
+      "height": 0.75
+    },
+    "ocean_mercy": {
+      "accent": "#a8fff0",
+      "count": 4,
+      "seconds": 0.8
+    },
+    "thunder_spark": {
+      "accent": "#ffffff",
+      "count": 1
+    },
+    "storm_chain": {
+      "accent": "#ffffff",
+      "count": 2
+    },
+    "thunder_lance": {
+      "accent": "#ffffff",
+      "texture": "res://assets/textures/fx_arrow.png",
+      "size": 0.75,
+      "count": 1,
+      "speed": 16.0,
+      "arc_height": 0.0,
+      "sfx": "sfx_thunder"
+    },
+    "heaven_wrath": {
+      "accent": "#ffffff",
+      "texture": "res://assets/textures/fx_spark.png",
+      "count": 7,
+      "seconds": 1.0,
+      "height": 5.0,
+      "sfx": "sfx_thunder"
+    },
+    "stone_lance": {
+      "accent": "#8a6a3a"
+    },
+    "bastion_embrace": {
+      "accent": "#8fd47a"
+    },
+    "quake_rift": {
+      "accent": "#8a6a3a",
+      "size": 0.2,
+      "count": 9,
+      "height": 0.4,
+      "sfx": "sfx_blast"
+    },
+    "titan_wrath": {
+      "accent": "#ff9a4a",
+      "count": 4,
+      "seconds": 0.6
+    },
+    "prism_ray": {
+      "accent": "#c8f0ff",
+      "count": 3,
+      "size": 0.05
+    },
+    "halo_ward": {
+      "accent": "#ffffff",
+      "count": 2,
+      "seconds": 0.7
+    },
+    "refraction": {
+      "accent": "#c8f0ff",
+      "count": 3,
+      "seconds": 0.12,
+      "sfx": "sfx_light"
+    },
+    "spire_dawn": {
+      "accent": "#ffffff",
+      "count": 3,
+      "height": 5.5,
+      "sfx": "sfx_light"
+    },
+    "ice_shard": {
+      "accent": "#ffffff",
+      "texture": "res://assets/textures/fx_knife.png",
+      "size": 0.5,
+      "count": 3,
+      "speed": 13.0,
+      "arc_height": 0.0
+    },
+    "frost_veil": {
+      "accent": "#ffffff",
+      "count": 12,
+      "height": 0.4
+    },
+    "mirror_thaw": {
+      "accent": "#ffffff",
+      "texture": "res://assets/textures/fx_orb.png",
+      "size": 0.15,
+      "count": 9
+    },
+    "glacier_fall": {
+      "accent": "#e4f6ff",
+      "size": 0.24,
+      "count": 10,
+      "height": 1.8
+    },
+    "ember_comfort": {
+      "accent": "#ffd24a",
+      "texture": "res://assets/textures/fx_spark.png",
+      "count": 2
+    },
+    "warm_hall": {
+      "accent": "#ffd98a",
+      "count": 10,
+      "seconds": 1.0
+    },
+    "cinder_guard": {
+      "accent": "#ffd98a",
+      "count": 4,
+      "height": 1.8
+    },
+    "crown_bonfire": {
+      "accent": "#fff0a8",
+      "size": 1.1,
+      "count": 3,
+      "seconds": 0.6
+    },
+    "rune_pulse": {
+      "accent": "#8affff",
+      "count": 1,
+      "speed": 7.0,
+      "size": 0.5
+    },
+    "alchemical_overload": {
+      "accent": "#8affff",
+      "count": 3
+    },
+    "core_lance": {
+      "accent": "#8affff",
+      "size": 0.11
+    },
+    "aether_meltdown": {
+      "accent": "#8affff",
+      "count": 2,
+      "height": 3.4
+    },
+    "false_dawn_ray": {
+      "accent": "#ffd27a",
+      "size": 0.09
+    },
+    "burning_dawn": {
+      "accent": "#ffb347",
+      "count": 10
+    },
+    "sun_lens": {
+      "accent": "#ffe08a",
+      "height": 3.0
+    },
+    "dawnless_morning": {
+      "accent": "#ff9a3c",
+      "count": 3
+    },
+    "magma_spit": {
+      "accent": "#ff8a2a"
+    },
+    "magma_crust": {
+      "accent": "#ff8a2a"
+    },
+    "magma_rain": {
+      "accent": "#ff8a2a"
+    },
+    "magma_eruption": {
+      "accent": "#ff8a2a"
+    }
   }
 }

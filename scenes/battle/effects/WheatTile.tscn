@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/textures/mat_wheat_clump.tres" id="mat_wheat_clump"]
+
+[sub_resource type="QuadMesh" id="WheatQuad"]
+material = ExtResource("mat_wheat_clump")
+size = Vector2(0.7, 0.8)
+center_offset = Vector3(0, 0.4, 0)
+
+[sub_resource type="MultiMesh" id="WheatMesh"]
+transform_format = 1
+instance_count = 8
+mesh = SubResource("WheatQuad")
+buffer = PackedFloat32Array(1.095, 0, -0.187, -0.586, 0, 1.095, 0, 0, 0.187, 0, 1.095, -0.42, 0.917, 0, 0.003, -0.173, 0, 0.917, 0, 0, -0.003, 0, 0.917, -0.377, 0.921, 0, -0.151, 0.07, 0, 0.921, 0, 0, 0.151, 0, 0.921, -0.363, 0.937, 0, -0.104, 0.526, 0, 0.937, 0, 0, 0.104, 0, 0.937, -0.285, 1.073, 0, -0.044, -0.513, 0, 1.073, 0, 0, 0.044, 0, 1.073, 0.44, 1.158, 0, -0.097, -0.067, 0, 1.158, 0, 0, 0.097, 0, 1.158, 0.259, 0.993, 0, 0.126, 0.096, 0, 0.993, 0, 0, -0.126, 0, 0.993, 0.274, 1.092, 0, -0.056, 0.467, 0, 1.092, 0, 0, 0.056, 0, 1.092, 0.366)
+
+[node name="WheatTile" type="Node3D"]
+
+[node name="Wheat" type="MultiMeshInstance3D" parent="."]
+cast_shadow = 0
+multimesh = SubResource("WheatMesh")
