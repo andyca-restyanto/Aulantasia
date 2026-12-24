@@ -20,12 +20,18 @@ Potret tidak ikut: NPC general tampil tanpa potret di dialog.
 """
 
 import argparse
+import os
 import sys
+from multiprocessing import Pool
 from pathlib import Path
 
 import numpy as np
 from PIL import Image
 from PIL.PngImagePlugin import PngInfo
+
+# Tanpa ini Python meninggalkan folder __pycache__ di tools/.
+sys.dont_write_bytecode = True
+from build_sprite_sheets import FRAME, limit_colors  # noqa: E402
 
 SPRITES = Path("assets/sprites")
 OUTPUT = SPRITES / "ch4" / "npc"
@@ -171,7 +177,7 @@ SAFE_SAT = 0.4
 MAX_OFFSET = 40 / 360
 # Kepala (bagian atas siluet tiap frame) tidak diwarnai ulang, supaya wajah, kulit gelap, dan rambut
 # tetap sama dengan sumbernya.
-FRAME = 128
+COLUMNS = 4
 HEAD_SHARE = 0.4
 
 
@@ -207,26 +213,28 @@ def hsv_to_rgb(hsv: tuple[np.ndarray, np.ndarray, np.ndarray]) -> np.ndarray:
 
 
 def head_mask(alpha: np.ndarray) -> np.ndarray:
-    """True di bagian kepala tiap frame 128x128."""
+    """True di bagian kepala tiap frame."""
+    size = alpha.shape[1] // COLUMNS
     mask = np.zeros(alpha.shape, dtype=bool)
-    for top in range(0, alpha.shape[0], FRAME):
-        for left in range(0, alpha.shape[1], FRAME):
-            rows = np.nonzero(alpha[top:top + FRAME, left:left + FRAME].max(axis=1) > 0)[0]
+    for top in range(0, alpha.shape[0], size):
+        for left in range(0, alpha.shape[1], size):
+            rows = np.nonzero(alpha[top:top + size, left:left + size].max(axis=1) > 0)[0]
             if rows.size:
                 head_end = rows[0] + int((rows[-1] - rows[0] + 1) * HEAD_SHARE)
-                mask[top + rows[0]:top + head_end, left:left + FRAME] = True
+                mask[top + rows[0]:top + head_end, left:left + size] = True
     return mask
 
 
 def feet_mask(alpha: np.ndarray) -> np.ndarray:
-    """True di telapak kaki tiap frame 128x128."""
+    """True di telapak kaki tiap frame."""
+    size = alpha.shape[1] // COLUMNS
     mask = np.zeros(alpha.shape, dtype=bool)
-    for top in range(0, alpha.shape[0], FRAME):
-        for left in range(0, alpha.shape[1], FRAME):
-            rows = np.nonzero(alpha[top:top + FRAME, left:left + FRAME].max(axis=1) > 0)[0]
+    for top in range(0, alpha.shape[0], size):
+        for left in range(0, alpha.shape[1], size):
+            rows = np.nonzero(alpha[top:top + size, left:left + size].max(axis=1) > 0)[0]
             if rows.size:
                 feet_start = rows[-1] + 1 - int((rows[-1] - rows[0] + 1) * FEET_SHARE)
-                mask[top + feet_start:top + rows[-1] + 1, left:left + FRAME] = True
+                mask[top + feet_start:top + rows[-1] + 1, left:left + size] = True
     return mask
 
 
@@ -279,7 +287,9 @@ def save(image: Image.Image, path: Path, source: Image.Image, note: str) -> None
     if PLACEHOLDER_MARK in source.info:
         info.add_text(PLACEHOLDER_MARK, str(source.info[PLACEHOLDER_MARK]))
     path.parent.mkdir(parents=True, exist_ok=True)
-    image.save(path, pnginfo=info)
+    if image.width > FRAME * COLUMNS:
+        image = limit_colors(image)
+    image.save(path, pnginfo=info, optimize=True)
 
 
 def build_variants(only: list[str] | None) -> int:
@@ -330,7 +340,8 @@ def main() -> None:
         for town, role, source_id in VARIANTS:
             print(f"npc_ch4_{town}_{role:<16} <- {source_id}")
         return
-    missing = build_variants(options.only)
+    with Pool(min(6, os.cpu_count() or 1)) as pool:
+        missing = sum(pool.map(build_variants, [[town] for town in options.only or TOWNS], chunksize=1))
     if missing:
         print(f"{missing} varian menunggu sumbernya (warga ras baru dibuat lewat "
               "tools/openrouter_nanobanana3.py, lalu tools/build_sprite_sheets.py).")

@@ -191,6 +191,11 @@ func is_alive() -> bool:
 	return current_hp > 0
 
 
+## Lebar dan tinggi badannya dibanding petarung biasa, mis. 1,8 untuk boss raksasa.
+func get_body_scale() -> Vector2:
+	return _sprite.get_proportion()
+
+
 func get_rune_ids() -> Array[String]:
 	return _rune_ids
 

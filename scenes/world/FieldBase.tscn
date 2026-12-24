@@ -24,13 +24,14 @@
 
 [ext_resource type="Script" path="res://scripts/world/DialogueGestures.gd" id="20_dialoguegestures"]
 [ext_resource type="Script" path="res://scripts/world/ExplorationDirector.gd" id="21_explorationdirector"]
+[ext_resource type="Script" path="res://scripts/world/DialogueFraming.gd" id="22_dialogueframing"]
 
 [sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_1"]
 dof_blur_far_enabled = true
-dof_blur_far_distance = 16.5
+dof_blur_far_distance = 13.0
 dof_blur_far_transition = 7.0
 dof_blur_near_enabled = true
-dof_blur_near_distance = 11.0
+dof_blur_near_distance = 7.5
 dof_blur_near_transition = 3.5
 dof_blur_amount = 0.12
 
@@ -47,7 +48,7 @@ target = NodePath("../Player")
 
 [node name="Camera" type="Camera3D" parent="CameraRig"]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 0.819152, 0.573576, 0, -0.573576, 0.819152, 0, 7.743, 11.059)
+transform = Transform3D(1, 0, 0, 0, 0.819152, 0.573576, 0, -0.573576, 0.819152, 0, 5.736, 8.192)
 attributes = SubResource("CameraAttributesPractical_1")
 current = true
 fov = 35.0
@@ -101,6 +102,11 @@ player = NodePath("../Player")
 [node name="DialogueGestures" type="Node" parent="." node_paths=PackedStringArray("player")]
 script = ExtResource("20_dialoguegestures")
 player = NodePath("../Player")
+
+[node name="DialogueFraming" type="Node" parent="." node_paths=PackedStringArray("player", "camera_rig")]
+script = ExtResource("22_dialogueframing")
+player = NodePath("../Player")
+camera_rig = NodePath("../CameraRig")
 
 [node name="OcclusionFader" type="Node" parent="." node_paths=PackedStringArray("target")]
 script = ExtResource("12_occlusionfader")

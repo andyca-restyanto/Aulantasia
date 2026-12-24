@@ -3,15 +3,18 @@
 Jalankan dari folder proyek: python tools/recolor_ch5_npcs.py [--only cinder sigrun]
 `--only` membatasinya ke ID yang memuat salah satu kata itu.
 Memakai `recolor()` dari recolor_ch4_npcs.py. Hasil warga dan rekrutan di assets/sprites/ch5/npc/, sheet bos di
-assets/sprites/. Hanya kainnya yang berganti warna; begitu gambar aslinya ada, arahkan `assets` tokohnya ke sana.
+assets/sprites/. Hanya kainnya yang berganti warna. Yang gambar aslinya sudah ada (tools/build_sprite_sheets.py) dilewati.
 """
 import argparse
+import os
+from multiprocessing import Pool
 from pathlib import Path
 
 import numpy as np
 from PIL import Image
 
 import recolor_ch4_npcs as palettes
+from build_sprite_sheets import find_source as find_raw
 from recolor_ch4_npcs import SPRITES, recolor, save
 
 OUTPUT = SPRITES / "ch5" / "npc"
@@ -294,14 +297,15 @@ DWARF_BATTLERS = {"boss_ch5_morgrund"}
 
 
 def write(source_path, target_path, palette, tint="", grid=None):
-    if ONLY and not any(word in target_path.name for word in ONLY):
-        return
     if not source_path.exists():
         print("LEWAT ", source_path, "(belum ada)")
         return
+    character = target_path.name.split("_overworld_sheet")[0].split("_battle_sheet")[0].split("_sheet")[0]
+    if find_raw(f"{character}_overworld_sheet") or find_raw(f"{character}_battle_sheet"):
+        print("LEWAT ", target_path.name, "(gambar aslinya sudah ada)")
+        return
     with Image.open(source_path) as source:
         source.load()
-        character = target_path.name.split("_overworld_sheet")[0].split("_battle_sheet")[0].split("_sheet")[0]
         palettes.HEAD_SHARE = HEAD_SHARES.get(character, 0.4)
         result, _softened = recolor(heat(source) if "ember" in target_path.name else source, palette)
         if character in DARK_HAIRED:
@@ -314,26 +318,42 @@ def write(source_path, target_path, palette, tint="", grid=None):
     print("BUAT  ", target_path.as_posix())
 
 
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--only", nargs="*", default=[])
-    ONLY.extend(parser.parse_args().only)
+def list_jobs():
+    """Argumen `write()` untuk setiap sheet."""
+    jobs = []
+
+    def add(*job, grid=None):
+        jobs.append((*job, "", grid) if len(job) == 3 else (*job, grid) if len(job) == 4 else job)
+
     for target, (source_id, palette) in VARIANTS.items():
         for suffix in ("sheet", "overworld_sheet"):
-            write(find_source(f"{source_id}_{suffix}.png"), OUTPUT / f"{target}_{suffix}.png", palette)
+            add(find_source(f"{source_id}_{suffix}.png"), OUTPUT / f"{target}_{suffix}.png", palette)
     for target, (source_id, palette) in DWARVES.items():
         for suffix, grid in (("sheet", (4, 8)), ("overworld_sheet", (4, 15))):
-            write(find_source(f"{source_id}_{suffix}.png"), OUTPUT / f"{target}_{suffix}.png", palette, grid=grid)
+            add(find_source(f"{source_id}_{suffix}.png"), OUTPUT / f"{target}_{suffix}.png", palette, grid=grid)
     for target, (source_id, palette) in BATTLERS.items():
         for suffix, grid in (("sheet", (4, 8)), ("battle_sheet", (4, 3))):
-            write(SPRITES / f"{source_id}_{suffix}.png", SPRITES / f"{target}_{suffix}.png", palette, STAINS.get(target, ""),
+            add(SPRITES / f"{source_id}_{suffix}.png", SPRITES / f"{target}_{suffix}.png", palette, STAINS.get(target, ""),
                   grid if target in DWARF_BATTLERS else None)
     # Rekrutan petarung juga butuh sheet arena.
     for fighter in ("char_ch5_hesta", "char_ch5_odalys", "char_ch5_zahra", "char_ch5_rafe", "char_ch5_varek"):
         source_id, palette = VARIANTS[fighter]
-        write(SPRITES / f"{source_id}_battle_sheet.png", OUTPUT / f"{fighter}_battle_sheet.png", palette)
+        add(SPRITES / f"{source_id}_battle_sheet.png", OUTPUT / f"{fighter}_battle_sheet.png", palette)
     # Hargrim meminjam palu Pengawas Tungku; badannya memang sudah pendek dan lebar.
-    write(SPRITES / "boss_ch3_furnace_overseer_battle_sheet.png", OUTPUT / "char_ch5_hargrim_battle_sheet.png",
+    add(SPRITES / "boss_ch3_furnace_overseer_battle_sheet.png", OUTPUT / "char_ch5_hargrim_battle_sheet.png",
           DWARVES["char_ch5_hargrim"][1], grid=(4, 3))
     source_id, palette = DWARVES["char_ch5_sigrun"]
-    write(SPRITES / f"{source_id}_battle_sheet.png", OUTPUT / "char_ch5_sigrun_battle_sheet.png", palette, grid=(4, 3))
+    add(SPRITES / f"{source_id}_battle_sheet.png", OUTPUT / "char_ch5_sigrun_battle_sheet.png", palette, grid=(4, 3))
+    return [job for job in jobs if not ONLY or any(word in job[1].name for word in ONLY)]
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--only", nargs="*", default=[])
+    ONLY.extend(parser.parse_args().only)
+    with Pool(min(6, os.cpu_count() or 1)) as pool:
+        pool.starmap(write, list_jobs(), chunksize=1)
+
+
+if __name__ == "__main__":
+    main()

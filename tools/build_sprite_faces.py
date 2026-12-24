@@ -13,10 +13,17 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
+import sys
+from multiprocessing import Pool
 from pathlib import Path
 
 import numpy as np
 from PIL import Image
+
+# Tanpa ini Python meninggalkan folder __pycache__ di tools/.
+sys.dont_write_bytecode = True
+from build_sprite_normals import find_recolor_source  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SPRITES = ROOT / "assets" / "sprites"
@@ -37,16 +44,25 @@ EYE_ROWS: dict[str, int] = {
     "npc_ch3_ren": 34, "npc_ch3_valenport_innkeeper": 32, "npc_misstown_grocer": 37,
     "npc_misstown_innkeeper": 35, "npc_misstown_moneylender": 32, "npc_misstown_rune_seller": 37,
     "npc_vaelen_innkeeper": 41,
+    "char_07": 31, "char_ch2_talia": 40, "char_ch3_vespera": 29,
+    "char_ch4_amara": 31, "char_ch4_aurel": 32, "char_ch4_marlow": 31,
+    "char_ch4_skrit": 32, "char_ch4_ulva": 32, "char_ch4_wren": 32,
+    "npc_aethelgard_rune_seller": 33, "npc_ch3_council_clerk": 30, "npc_ch3_gildencross_dealer": 33,
+    "npc_ch3_pawnbroker": 30, "npc_ch3_valenport_grocer": 29, "npc_misstown_customs": 40,
+    "npc_misstown_mayor": 38, "npc_vaelen_rider": 37, "npc_zepharion_scout": 32,
+    "npc_ch4_kobold_citizen": 32, "npc_frostgate_grocer": 37,
+    "char_ch5_hesta": 37, "char_ch5_ines": 33, "char_ch5_jossa": 42, "char_ch5_odalys": 39, "char_ch5_oswin": 32,
 }
 # Kotak mata tiap frame diam arah depan, untuk yang warna rambutnya terlalu mirip kulit.
 MANUAL_EYES: dict[str, list] = {
     "char_ch2_lyra": [[[57, y, 4, 5], [67, y, 4, 5]] for y in (33, 32, 33, 35)],
+    "npc_misstown_moneylender": [[[58, 32, 5, 5], [67, 32, 5, 5]]] * 4,
 }
 # Mata kiri gambarnya tertutup rambut.
 ONE_EYED: set[str] = {"char_03", "npc_sylvanveil_rune_seller"}
 # Serong depannya meleset, jadi hanya berkedip saat menghadap lurus.
 FRONT_ONLY: set[str] = {
-    "char_ch2_lyra", "npc_aethelgard_grocer", "npc_ch3_ironhollow_innkeeper"}
+    "char_ch2_lyra", "char_ch2_talia", "char_ch5_jossa", "char_ch5_oswin", "npc_aethelgard_grocer", "npc_ch3_ironhollow_innkeeper"}
 
 
 def skin_mask(frame: np.ndarray) -> np.ndarray:
@@ -109,8 +125,57 @@ def skin_color(frame: np.ndarray, boxes: list) -> str:
     for x, y, width, tall in boxes:
         area = frame[y + tall:y + tall + 3, x:x + width, :3]
         samples.append(area[skin[y + tall:y + tall + 3, x:x + width]])
-    color = np.median(np.concatenate(samples), axis=0).astype(int)
+    pixels = np.concatenate(samples)
+    if not pixels.size:
+        return ""
+    color = np.median(pixels, axis=0).astype(int)
     return "#%02x%02x%02x" % tuple(color)
+
+
+def find_head_source(path: Path) -> Path | None:
+    """Sheet asal Dwarf: badannya dipendekkan, tetapi kepalanya sama persis (tools/recolor_ch5_npcs.py)."""
+    note = str(Image.open(path).info.get("aulantasia_recolor", ""))
+    name = note.split(",")[0]
+    for folder in (SPRITES, SPRITES / "ch4" / "npc"):
+        if name and (folder / name).exists():
+            return folder / name
+    return None
+
+
+def move_with_head(path: Path, source: Path, entry: dict) -> dict:
+    """Letak wajah sumbernya, digeser sejauh turunnya puncak kepala di tiap frame."""
+    own, original = (np.array(Image.open(file).convert("RGBA"))[..., 3] > 127 for file in (path, source))
+    size = own.shape[1] // COLUMNS
+
+    def drop(frame: int) -> int:
+        row, column = divmod(frame, COLUMNS)
+        area = np.s_[row * size:(row + 1) * size, column * size:(column + 1) * size]
+        return int(np.argmax(own[area].any(axis=1)) - np.argmax(original[area].any(axis=1)))
+
+    return {
+        **entry,
+        "chins": [
+            chin + drop(index * ROWS_PER_DIRECTION * COLUMNS) for index, chin in enumerate(entry["chins"])],
+        "eyes": {
+            frame: [[x, y + drop(int(frame)), width, tall] for x, y, width, tall in boxes]
+            for frame, boxes in entry["eyes"].items()},
+    }
+
+
+def recolored_skin(path: Path, source: Path, entry: dict) -> str:
+    """Warna kulit recolor di tempat yang sama dengan sumbernya (sisik Kobold ikut diwarnai ulang)."""
+    boxes = entry["eyes"].get("0", [])
+    if not boxes:
+        return entry.get("skin", "")
+    size = Image.open(source).width // COLUMNS
+    original, frame = (np.array(Image.open(file).convert("RGBA").crop((0, 0, size, size))) for file in (source, path))
+    skin = skin_mask(original)
+    lift = 3 * size // FRAME
+    samples = [
+        frame[y + tall:y + tall + lift, x:x + width, :3][skin[y + tall:y + tall + lift, x:x + width]]
+        for x, y, width, tall in boxes]
+    pixels = np.concatenate(samples)
+    return "#%02x%02x%02x" % tuple(np.median(pixels, axis=0).astype(int)) if pixels.size else entry.get("skin", "")
 
 
 def find_chin(frame: np.ndarray) -> int:
@@ -122,7 +187,18 @@ def find_chin(frame: np.ndarray) -> int:
 
 
 def read_sheet(path: Path) -> dict:
-    sheet = np.array(Image.open(path).convert("RGBA"))
+    """Letak mata dan dagu dalam piksel sheet itu sendiri; frame besar dicari di ukuran 128 px."""
+    image = Image.open(path).convert("RGBA")
+    ratio = image.width // (COLUMNS * FRAME)
+    entry = find_face(path, np.array(image.reduce(ratio) if ratio > 1 else image))
+    if ratio > 1:
+        entry["chins"] = [chin * ratio for chin in entry["chins"]]
+        entry["eyes"] = {
+            frame: [[value * ratio for value in box] for box in boxes] for frame, boxes in entry["eyes"].items()}
+    return entry
+
+
+def find_face(path: Path, sheet: np.ndarray) -> dict:
     name = path.stem.removesuffix(Path(SUFFIX).stem)
     entry: dict = {"chins": [], "eyes": {}}
     for direction in range(DIRECTIONS):
@@ -141,6 +217,10 @@ def read_sheet(path: Path) -> dict:
             frames.append([trim(frame, box) for box in boxes])
             if column == 0:
                 entry["skin"] = entry.get("skin") or skin_color(frame, boxes)
+                if not entry["skin"]:
+                    # Di bawah "mata"-nya tidak ada kulit, jadi yang ditemukan bukan wajah.
+                    del entry["skin"]
+                    break
             entry.setdefault("scores", []).append(round(score, 2))
         if len(frames) == COLUMNS:
             for column, boxes in enumerate(frames):
@@ -152,20 +232,23 @@ def read_sheet(path: Path) -> dict:
     return entry
 
 
-def preview(entries: dict, folder: Path) -> None:
+def preview(entries: dict, files: dict[str, Path], folder: Path) -> None:
     folder.mkdir(parents=True, exist_ok=True)
     cell = 64
     tiles = []
     for name, entry in entries.items():
-        sheet = Image.open(SPRITES / (name + ".png")).convert("RGBA")
+        sheet = Image.open(files[name]).convert("RGBA")
+        ratio = sheet.width // (COLUMNS * FRAME)
+        sheet = sheet.reduce(ratio) if ratio > 1 else sheet
         for index in (0, 2, 12):
             frame = sheet.crop((index % 4 * FRAME, index // 4 * FRAME,
                                 index % 4 * FRAME + FRAME, index // 4 * FRAME + FRAME))
             for closed in (False, True):
                 image = frame.copy()
                 if closed:
-                    for x, y, width, tall in entry["eyes"].get(str(index), []):
-                        image.paste(entry["skin"], (x, y, x + width, y + tall))
+                    for box in entry["eyes"].get(str(index), []):
+                        x, y, width, tall = (value // ratio for value in box)
+                        image.paste(entry.get("skin", "#fbd3a9"), (x, y, x + width, y + tall))
                         image.paste("#3a2418", (x, y + tall - 2, x + width, y + tall - 1))
                 tiles.append(image.crop((36, 4, 36 + 56, 60)).resize((112, 112), 0))
     per_row = 18
@@ -184,15 +267,29 @@ def main() -> None:
     parser.add_argument("--only", nargs="*", help="sheet yang digambar di --preview")
     arguments = parser.parse_args()
     entries = {}
-    # NPC general Chapter 4 hasil recolor (tools/recolor_ch4_npcs.py) ada di subfolder sendiri.
-    for path in [*sorted(SPRITES.glob("*" + SUFFIX)), *sorted((SPRITES / "ch4" / "npc").glob("*" + SUFFIX))]:
-        entry = read_sheet(path)
+    # NPC hasil recolor (tools/recolor_ch4_npcs.py dan recolor_ch5_npcs.py) ada di subfolder sendiri.
+    folders = [SPRITES, SPRITES / "ch4" / "npc", SPRITES / "ch5" / "npc"]
+    paths = [path for folder in folders for path in sorted(folder.glob("*" + SUFFIX))]
+    files = {path.stem: path for path in reversed(paths)}
+    paths = [path for path in paths if files[path.stem] == path]
+    with Pool(min(6, os.cpu_count() or 1)) as pool:
+        # Recolor yang siluetnya sama memakai letak milik sheet sumbernya.
+        found = pool.map(find_recolor_source, paths, chunksize=4)
+        sources = [source or find_head_source(path) or path for source, path in zip(found, paths)]
+        unique = sorted(set(sources))
+        faces = dict(zip(unique, pool.map(read_sheet, unique, chunksize=1)))
+    for path, source, same in zip(paths, sources, found):
+        entry = dict(faces[source])
+        if not same and source != path:
+            entry = move_with_head(path, source, entry)
+        elif source != path and "skin" in entry:
+            entry["skin"] = recolored_skin(path, source, entry)
         entries[path.stem] = entry
         print(path.stem, entry.pop("scores", []), len(entry["eyes"]))
     if arguments.preview:
         chosen = arguments.only or entries
         preview({name: entries[name] for name in entries
-                 if name.removesuffix(Path(SUFFIX).stem) in chosen or name in chosen}, arguments.preview)
+                 if name.removesuffix(Path(SUFFIX).stem) in chosen or name in chosen}, files, arguments.preview)
     lines = [f"  {json.dumps(name)}: {json.dumps(entry)}" for name, entry in entries.items()]
     OUTPUT.write_text("{\n" + ",\n".join(lines) + "\n}\n", encoding="utf-8", newline="\n")
 

@@ -12,6 +12,8 @@ extends Node3D
 ## Gerak secepat ini (unit/detik) hanya terjadi saat target dipindahkan, bukan berjalan.
 const TELEPORT_SPEED: float = 40.0
 ## Jarak kamera terdekat saat menghindari bangunan, dan langkah pencariannya.
+## Adegan cerita dan `follow_limits` ditata untuk pandangan selebar jarak ini.
+const STAGING_DISTANCE: float = 13.5
 const CLOSEST_SAFE_DISTANCE: float = 7.0
 const SAFE_STEP: float = 0.5
 const SAFE_SMOOTHING: float = 5.0
@@ -25,8 +27,8 @@ const WORLD_COLLISION_MASK: int = 1
 		tilt_degrees = value
 		if is_node_ready():
 			_apply_camera_pose()
-## 13.5 pada FOV 35 membuat sprite 128 px tampil mendekati 1:1 di viewport 1080p.
-@export_range(4.0, 60.0, 0.5) var distance: float = 13.5:
+## Jarak biasa semua peta. Pada FOV 35 dan viewport 1080p, tokoh tampil setinggi sekitar 170 piksel.
+@export_range(4.0, 60.0, 0.5) var distance: float = 10.0:
 	set(value):
 		distance = value
 		if is_node_ready():
@@ -40,7 +42,8 @@ const WORLD_COLLISION_MASK: int = 1
 @export_range(0.1, 10.0, 0.1) var look_ahead_smoothing: float = 2.5
 @export_range(0.5, 20.0, 0.1) var look_ahead_speed: float = 5.0
 ## Batas (X, Z) tempat kamera boleh mengikuti target, supaya bagian luar ruangan tidak memenuhi layar.
-## Ukuran nol = tanpa batas. Geseran adegan tetap berlaku di atasnya.
+## Ukuran nol = tanpa batas. Geseran adegan tetap berlaku di atasnya. Ditulis untuk `STAGING_DISTANCE`;
+## pada jarak yang lebih dekat batasnya melebar sendiri, sehingga tepi yang terlihat tetap sama.
 @export var follow_limits: Rect2 = Rect2()
 ## Kamera maju selama titiknya berada di dalam benda padat.
 @export var avoids_geometry: bool = false
@@ -64,9 +67,14 @@ const WORLD_COLLISION_MASK: int = 1
 
 ## `true` selama dialog: kamera kembali ke tengah target.
 var is_look_ahead_paused: bool = false
+## `true` selama CameraZone mengatur `distance`; DialogueFraming tidak ikut campur.
+var is_zone_active: bool = false
 
 var _shake_tween: Tween
 var _shot_tween: Tween
+var _stage_tween: Tween
+## Pengali jarak dari DialogueFraming; 1 = biasa.
+var _stage_zoom: float = 1.0
 var _shot_zoom: float = 1.0
 var _shot_tilt: float = 0.0
 var _shot_offset: Vector3 = Vector3.ZERO
@@ -104,9 +112,17 @@ func _physics_process(delta: float) -> void:
 func _limit(point: Vector3) -> Vector3:
 	if not follow_limits.has_area():
 		return point
+	var gap: float = maxf(0.0, STAGING_DISTANCE - get_current_distance())
+	var pitch: float = deg_to_rad(tilt_degrees + _shot_tilt)
+	var half_view: float = deg_to_rad(fov_degrees * 0.5)
+	var view: Vector2 = get_viewport().get_visible_rect().size
+	# Bagian tanah yang tidak terlihat lagi di samping, di atas, dan di bawah layar.
+	var side: float = gap * tan(half_view) * view.x / view.y
+	var up: float = gap * (sin(pitch) / tan(pitch - half_view) - cos(pitch))
+	var down: float = gap * (cos(pitch) - sin(pitch) / tan(pitch + half_view))
 	return Vector3(
-		clampf(point.x, follow_limits.position.x, follow_limits.end.x), point.y,
-		clampf(point.z, follow_limits.position.y, follow_limits.end.y))
+		clampf(point.x, follow_limits.position.x - side, follow_limits.end.x + side), point.y,
+		clampf(point.z, follow_limits.position.y - up, follow_limits.end.y + down))
 
 
 ## Memindahkan rig langsung ke target tanpa smoothing (dipakai saat spawn/teleport).
@@ -137,9 +153,22 @@ func blend_shot(
 		_apply_depth_of_field(), 0.0, 1.0, maxf(seconds, 0.01))
 
 
+## Melebarkan bingkai selama dialog; `blend_stage(1.0, detik)` mengembalikannya.
+func blend_stage(zoom: float, seconds: float) -> void:
+	if is_equal_approx(zoom, _stage_zoom) and _stage_tween == null:
+		return
+	if _stage_tween != null:
+		_stage_tween.kill()
+	_stage_tween = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_stage_tween.tween_method(func(value: float) -> void:
+		_stage_zoom = value
+		_apply_camera_pose()
+		_apply_depth_of_field(), _stage_zoom, zoom, maxf(seconds, 0.01))
+
+
 ## Jarak kamera yang benar-benar dipakai sekarang.
 func get_current_distance() -> float:
-	return distance * _shot_zoom * _safe_ratio
+	return distance * _stage_zoom * _shot_zoom * _safe_ratio
 
 
 ## Getaran yang mereda sendiri; `strength` dalam unit.
@@ -187,7 +216,7 @@ func _find_safe_ratio() -> float:
 		_probe.shape = sphere
 		_probe.collision_mask = WORLD_COLLISION_MASK
 	var space: PhysicsDirectSpaceState3D = get_world_3d().direct_space_state
-	var wanted: float = distance * _shot_zoom
+	var wanted: float = distance * _stage_zoom * _shot_zoom
 	var candidate: float = wanted
 	while candidate >= minf(CLOSEST_SAFE_DISTANCE, wanted):
 		_probe.transform.origin = global_position + _get_camera_offset(candidate)

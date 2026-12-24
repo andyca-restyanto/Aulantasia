@@ -26,6 +26,9 @@ uniform bool is_mirrored = false;
 
 /// Jumlah kolom dan baris frame di sheet; nol = sisi tebal dan anggukan tidak dipakai.
 uniform vec2 sheet_grid = vec2(0.0);
+/// Piksel sheet untuk tiap piksel frame standar (128 px); 2 untuk frame 256 px. Semua ukuran "piksel
+/// sprite" di file ini adalah piksel frame standar, jadi tampilannya sama di kedua ukuran.
+uniform float pixel_ratio = 1.0;
 /// Tebal sisi badan dalam piksel sprite (paling banyak 4).
 uniform float side_thickness = 2.0;
 /// Terangnya sisi tebal dibanding warna tepi yang disambungnya.
@@ -36,7 +39,7 @@ uniform float body_width = 9.0;
 /// Redupnya kaki dibanding kepala.
 uniform float foot_shade = 0.14;
 
-/// Kepala turun sekian piksel; `chin_row` = baris terbawah kepala di dalam frame.
+/// Kepala turun sekian piksel sheet; `chin_row` = baris terbawah kepala di dalam frame.
 uniform float head_drop = 0.0;
 uniform float chin_row = 0.0;
 /// Kotak kedua mata di sheet (x, y, lebar, tinggi dalam piksel); lebar 0 = tidak terpejam.
@@ -70,6 +73,36 @@ void vertex() {
 	MODELVIEW_NORMAL_MATRIX = mat3(VIEW_MATRIX * facing);
 }
 
+// Sheet beresolusi tinggi bisa tampil lebih kecil dari pikselnya. Satu titik contoh akan melompati
+// sebagian piksel dan berkedip saat bergerak, jadi seluas satu piksel layar dirata-rata.
+vec4 read_sheet(vec2 uv, vec2 footprint, vec4 bounds) {
+	if (pixel_ratio <= 1.0) {
+		return texture(albedo_texture, uv);
+	}
+	vec4 total = vec4(0.0);
+	for (int index = 0; index < 4; index++) {
+		vec2 corner = vec2(float(index & 1), float(index >> 1)) - 0.5;
+		vec2 spot = clamp(uv + corner * 0.5 * footprint, bounds.xy, bounds.zw);
+		vec4 texel = textureLod(albedo_texture, spot, 0.0);
+		total += vec4(texel.rgb * texel.a, texel.a);
+	}
+	// Alpha tetap keras: tepat di ambangnya pembulatan bisa melubangi garis luar.
+	return vec4(total.rgb / max(total.a, 0.001), step(1.9, total.a));
+}
+
+vec2 read_slope(vec2 uv, vec2 footprint, vec4 bounds) {
+	if (pixel_ratio <= 1.0) {
+		return texture(normal_texture, uv).rg * 2.0 - 1.0;
+	}
+	vec2 total = vec2(0.0);
+	for (int index = 0; index < 4; index++) {
+		vec2 corner = vec2(float(index & 1), float(index >> 1)) - 0.5;
+		vec2 spot = clamp(uv + corner * 0.5 * footprint, bounds.xy, bounds.zw);
+		total += textureLod(normal_texture, spot, 0.0).rg * 2.0 - 1.0;
+	}
+	return total / 4.0;
+}
+
 // Alpha di sheet tanpa melewati batas frame-nya, supaya frame di sebelahnya tidak ikut terbaca.
 float read_alpha(vec2 uv, vec4 bounds) {
 	if (any(lessThan(uv, bounds.xy)) || any(greaterThan(uv, bounds.zw))) {
@@ -85,7 +118,7 @@ bool is_inside(vec2 pixel, vec4 box) {
 // Arah keluar siluet di ruang UV; nol di tengah badan. Sampel yang lebih jauh berpengaruh lebih
 // kecil, sehingga lengkungnya memudar ke dalam.
 vec2 get_edge(vec2 uv) {
-	vec2 texel = 1.0 / vec2(textureSize(albedo_texture, 0));
+	vec2 texel = pixel_ratio / vec2(textureSize(albedo_texture, 0));
 	vec2 edge = vec2(0.0);
 	for (int index = 0; index < 8; index++) {
 		float angle = float(index) * TAU / 8.0;
@@ -112,7 +145,7 @@ void fragment() {
 			uv.y = UV.y - head_drop * texel_size.y;
 		}
 	}
-	vec4 texel = texture(albedo_texture, uv);
+	vec4 texel = read_sheet(uv, fwidth(UV), bounds);
 	if (uv.y < bounds.y) {
 		// Di atas frame-nya sendiri ada kaki frame sebelumnya.
 		texel.a = 0.0;
@@ -122,8 +155,8 @@ void fragment() {
 	if (texel.a < 0.5 && sheet_grid.x > 0.0) {
 		// Sisi tebal: lanjutan tepi badan ke kanan layar, tidak ikut berbalik saat dicerminkan.
 		float toward_body = is_mirrored ? 1.0 : -1.0;
-		for (int index = 1; index <= 4; index++) {
-			if (is_side || float(index) > side_thickness) {
+		for (int index = 1; index <= 8; index++) {
+			if (is_side || float(index) > side_thickness * pixel_ratio) {
 				break;
 			}
 			vec2 source = uv + vec2(toward_body * float(index) * texel_size.x, 0.0);
@@ -137,7 +170,7 @@ void fragment() {
 	vec2 pixel = uv * sheet_size;
 	vec4 eye = is_inside(pixel, closed_eye_a) ? closed_eye_a : closed_eye_b;
 	if (!is_side && is_inside(pixel, eye)) {
-		float from_bottom = eye.y + eye.w - pixel.y;
+		float from_bottom = (eye.y + eye.w - pixel.y) / pixel_ratio;
 		texel.rgb = from_bottom > 1.0 && from_bottom <= 2.0 ? lash_color : eyelid_color;
 	}
 	texel *= COLOR;
@@ -150,14 +183,14 @@ void fragment() {
 		// Badan melengkung: yang dekat tepi kiri atau kanan menghadap ke samping.
 		float bulge = 0.0;
 		for (int index = 1; index <= 3; index++) {
-			vec2 offset = vec2(body_width * texel_size.x * float(index) / 3.0, 0.0);
+			vec2 offset = vec2(body_width * pixel_ratio * texel_size.x * float(index) / 3.0, 0.0);
 			bulge += step(read_alpha(uv + offset, bounds), 0.5);
 			bulge -= step(read_alpha(uv - offset, bounds), 0.5);
 		}
 		edge.x += bulge * body_roundness;
 	}
 	// V tekstur ke bawah, sedangkan normal map ke atas.
-	vec2 slope = (texture(normal_texture, uv).rg * 2.0 - 1.0) * normal_strength + vec2(edge.x, -edge.y);
+	vec2 slope = read_slope(uv, fwidth(UV), bounds) * normal_strength + vec2(edge.x, -edge.y);
 	if (is_mirrored) {
 		slope.x = -slope.x;
 	}

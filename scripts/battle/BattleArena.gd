@@ -10,6 +10,9 @@ const BATTLE_UNIT_SCENE: PackedScene = preload("res://scenes/battle/BattleUnit.t
 ## Latar bila encounter tidak menyebut `backdrop`.
 const DEFAULT_BACKDROP: PackedScene = preload("res://scenes/battle/backdrops/ForestBackdrop.tscn")
 
+## Lama kamera menyusun ulang bingkainya setelah musuh baru dipanggil.
+const REFRAME_SECONDS: float = 0.6
+
 ## ID entri di data/json/encounters.json bila scene dijalankan sendirian (F6).
 @export var encounter_id: String = ""
 
@@ -25,6 +28,7 @@ var _enemy_units: Array[BattleUnit] = []
 @onready var _enemy_slots: Node3D = %EnemySlots
 @onready var _turn_manager: TurnManager = %TurnManager
 @onready var _hud: BattleHUD = %BattleHUD
+@onready var _camera_rig: FieldCameraRig = $CameraRig
 
 
 func _ready() -> void:
@@ -38,6 +42,8 @@ func _ready() -> void:
 	_spawn_enemies(
 		DataManager.read_array(encounter, "enemy_slots") if _request.enemy_slots.is_empty()
 		else _request.enemy_slots)
+	_frame_units()
+	get_viewport().size_changed.connect(_frame_units)
 	_hud.setup(_turn_manager, get_party_units(), _request)
 	EventBus.battle_finished.connect(_on_event_bus_battle_finished)
 	EventBus.battle_summon_requested.connect(_on_event_bus_battle_summon_requested)
@@ -163,6 +169,25 @@ func _get_survivor_ids() -> Array[String]:
 	return ids
 
 
+## Kamera sedekat mungkin selama semua petarung terlihat utuh di luar HUD, dan semuanya tajam.
+func _frame_units(seconds: float = 0.0) -> void:
+	var bodies: Dictionary[Vector3, Vector2] = {}
+	for unit: BattleUnit in _party_units + _enemy_units:
+		bodies[(unit.get_parent() as Node3D).global_position] = unit.get_body_scale()
+	var framing: BattleFraming = BattleFraming.fit(
+		bodies, get_viewport().get_visible_rect().size, _camera_rig.tilt_degrees,
+		_camera_rig.fov_degrees)
+	_camera_rig.dof_near_margin = framing.near_margin
+	_camera_rig.dof_far_margin = framing.far_margin
+	if seconds <= 0.0:
+		_camera_rig.global_position = framing.position
+		_camera_rig.distance = framing.distance
+		return
+	var tween: Tween = create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
+	tween.tween_property(_camera_rig, "global_position", framing.position, seconds)
+	tween.tween_property(_camera_rig, "distance", framing.distance, seconds)
+
+
 func _spawn_unit(slots: Node3D, slot: int) -> BattleUnit:
 	var unit: BattleUnit = BATTLE_UNIT_SCENE.instantiate()
 	slots.get_child(slot).add_child(unit)
@@ -217,6 +242,7 @@ func _on_event_bus_battle_summon_requested(enemy_id: String) -> void:
 		for index: int in twins.size():
 			twins[index].display_name = "%s %s" % [base_name, char("A".unicode_at(0) + index)]
 	_turn_manager.add_enemy(unit)
+	_frame_units(REFRAME_SECONDS)
 
 
 ## Setelah menang: menyalakan `victory_flag` encounter (opsional), lalu memberi

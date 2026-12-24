@@ -13,10 +13,10 @@ const END_SECONDS: float = 0.5
 ## Titik pandang kamera dinaikkan setinggi dada karakter.
 const FOCUS_HEIGHT: float = 0.5
 const TOTAL_TEXT_HEIGHT: float = 0.85
-const TOTAL_TEXT_SCALE: float = 2.6
-const HITS_TEXT_SCALE: float = 0.9
+const TOTAL_TEXT_SCALE: float = 2.0
+const HITS_TEXT_SCALE: float = 0.7
 ## Jarak teks jumlah pukulan di bawah angka total.
-const HITS_TEXT_DROP: float = 0.56
+const HITS_TEXT_DROP: float = 0.44
 const TEXT_HOLD_SECONDS: float = 0.5
 
 @export var camera_rig: FieldCameraRig
@@ -30,8 +30,8 @@ const TEXT_HOLD_SECONDS: float = 0.5
 @export_range(0.0, 1.0, 0.01) var dimmed_background: float = 0.15
 
 @export_group("Kamera")
-@export_range(3.0, 20.0, 0.1) var members_distance: float = 6.5
-@export_range(3.0, 20.0, 0.1) var target_distance: float = 7.0
+@export_range(3.0, 20.0, 0.1) var members_distance: float = 5.1
+@export_range(3.0, 20.0, 0.1) var target_distance: float = 5.5
 
 var _beams: Array[ResonanceBeam] = []
 var _stage_tween: Tween

@@ -2,7 +2,7 @@
 
 Jalankan dari folder proyek, sesudah tools/build_sprite_sheets.py:
 
-    python tools/build_placeholder_sprites.py
+    python tools/build_placeholder_sprites.py [--only char_ch5_ npc_vaelen_]
 
 Semua path dibaca dari `assets` di data/json/characters.json, npcs.json, dan monsters.json. Yang
 dibuat:
@@ -20,6 +20,7 @@ skrip ini dijalankan hanya file bertanda yang dibuat ulang. File asli yang ditar
 yang sama, atau dibuat build_sprite_sheets.py, langsung menggantikannya.
 """
 
+import argparse
 import colorsys
 import json
 import math
@@ -32,7 +33,7 @@ from PIL.PngImagePlugin import PngInfo
 # Tanpa ini Python meninggalkan folder __pycache__ di tools/.
 sys.dont_write_bytecode = True
 from build_sprite_sheets import (  # noqa: E402
-    ALIASES, COLUMNS, DIRECTIONS, FRAME, ROWS, SPRITES, build_sheet, find_source)
+    COLUMNS, DIRECTIONS, FRAME, ROWS, SPRITES, find_direction, join_sheets)
 
 DATA = Path("data/json")
 MARK = "aulantasia_placeholder"
@@ -44,6 +45,8 @@ LEFT_ROW = 2
 WALK_ROW = 1
 OUTLINE = (24, 20, 32, 255)
 SKIN = (255, 224, 189, 255)
+# Awalan ID dari `--only`; kosong = semua.
+PREFIXES: tuple[str, ...] = ("",)
 
 
 def is_placeholder(path: Path) -> bool:
@@ -52,13 +55,13 @@ def is_placeholder(path: Path) -> bool:
 
 
 def needs_build(path: Path) -> bool:
-    return not path.exists() or is_placeholder(path)
+    return path.name.startswith(PREFIXES) and (not path.exists() or is_placeholder(path))
 
 
 def save(sheet: Image.Image, path: Path, note: str) -> None:
     info = PngInfo()
     info.add_text(MARK, note)
-    sheet.save(path, pnginfo=info)
+    sheet.save(path, pnginfo=info, optimize=True)
     print(f"BUAT   {path.name}: {note}")
 
 
@@ -67,28 +70,36 @@ def build_partial_overworld(path: Path) -> bool:
     stem = path.stem.removesuffix("_overworld_sheet")
     sources = {}
     for index, direction in enumerate(DIRECTIONS):
-        source = find_source(
-            f"{stem}_overworld_{'sheet' if direction == 'front' else direction}")
-        if source is None and direction in ALIASES:
-            source = find_source(f"{stem}_overworld_{ALIASES[direction]}")
+        source = find_direction(stem, direction)
         if source is not None:
-            sources[index] = build_sheet(source)
+            sources[index] = source
     if not sources:
         return False
-    sheet = Image.new("RGBA", (FRAME * COLUMNS, FRAME * ROWS * len(DIRECTIONS)))
     borrowed = []
+    chosen = []
     for index, direction in enumerate(DIRECTIONS):
         nearest = min(sources, key=lambda drawn: abs(drawn - index))
         if nearest != index:
             borrowed.append(direction)
-        sheet.paste(sources[nearest], (0, index * FRAME * ROWS))
-    save(sheet, path, f"arah {', '.join(borrowed) or 'lengkap'} dipinjam")
+        chosen.append(sources[nearest])
+    save(join_sheets(chosen), path, f"arah {', '.join(borrowed) or 'lengkap'} dipinjam")
     return True
+
+
+def shrink(sheet: Image.Image) -> Image.Image:
+    """Sheet 256 px menjadi 128 px; sheet jalan ini hanya terlihat sekilas saat kabur dari arena."""
+    ratio = sheet.width // (FRAME * COLUMNS)
+    if ratio <= 1:
+        return sheet
+    small = sheet.convert("RGBa").reduce(ratio).convert("RGBA")
+    small.putalpha(small.getchannel("A").point(lambda alpha: 255 if alpha > 127 else 0))
+    return small
 
 
 def build_walk_from_overworld(overworld: Path, path: Path) -> None:
     sheet = Image.new("RGBA", (FRAME * COLUMNS, FRAME * len(FACING_ROWS)))
-    with Image.open(overworld) as source:
+    with Image.open(overworld) as original:
+        source = shrink(original)
         for row, (direction, mirrored) in enumerate(FACING_ROWS):
             for column in range(COLUMNS):
                 # Kolom 0 dipakai sebagai pose diam.
@@ -139,7 +150,8 @@ def build_doll(path: Path, name: str, hue: float) -> None:
 
 def build_battle(walk: Path, path: Path) -> None:
     sheet = Image.new("RGBA", (FRAME * COLUMNS, FRAME * ROWS))
-    with Image.open(walk) as source:
+    with Image.open(walk) as original:
+        source = shrink(original)
         top = LEFT_ROW * FRAME
         idle = source.crop((0, top, FRAME, top + FRAME))
         steps = source.crop((0, top, FRAME * COLUMNS, top + FRAME))
@@ -154,15 +166,16 @@ def build_battle(walk: Path, path: Path) -> None:
 
 def build_walk_from_battle(battle: Path, path: Path) -> None:
     """Baris pertama battle sheet untuk semua arah; arah kanan dicerminkan."""
-    sheet = Image.new("RGBA", (FRAME * COLUMNS, FRAME * len(FACING_ROWS)))
     with Image.open(battle) as source:
-        stance = source.crop((0, 0, FRAME * COLUMNS, FRAME))
+        size = source.width // COLUMNS
+        stance = source.crop((0, 0, size * COLUMNS, size))
+    sheet = Image.new("RGBA", (size * COLUMNS, size * len(FACING_ROWS)))
     for row, (_, mirrored) in enumerate(FACING_ROWS):
         for column in range(COLUMNS):
-            frame = stance.crop((column * FRAME, 0, (column + 1) * FRAME, FRAME))
+            frame = stance.crop((column * size, 0, (column + 1) * size, size))
             if mirrored:
                 frame = frame.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
-            sheet.paste(frame, (column * FRAME, row * FRAME))
+            sheet.paste(frame, (column * size, row * size))
     save(sheet, path, "disusun dari battle sheet")
 
 
@@ -194,6 +207,10 @@ def to_path(assets: dict, key: str) -> Path | None:
 
 
 def main() -> None:
+    global PREFIXES
+    parser = argparse.ArgumentParser(description="Membuat sprite sementara.")
+    parser.add_argument("--only", nargs="+", metavar="AWALAN", default=[""])
+    PREFIXES = tuple(parser.parse_args().only)
     if not SPRITES.is_dir():
         sys.exit("Jalankan dari folder proyek (assets/sprites tidak ditemukan).")
     dolls = []

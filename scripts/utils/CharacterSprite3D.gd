@@ -6,7 +6,8 @@ extends Sprite3D
 ## Bila berkas `assets.overworld_sprite` (tanpa senjata) sudah ada, sheet itu yang dipakai. Isinya
 ## lima arah dari depan, kiri, sampai belakang; arah kanan dicerminkan dengan `flip_h`. Tiap arah
 ## punya satu baris per State, masing-masing 4 frame. Susunan lain bisa ditulis di `field_sprite`:
-## `hframes`, `vframes`, dan `animations` (`idle`, `walk`, `run`: nomor frame arah depan).
+## `hframes`, `vframes`, dan `animations` (`idle`, `walk`, `run`: nomor frame arah depan). Ukuran
+## frame tiap sheet dibaca dari gambarnya, jadi tidak perlu ditulis.
 ##
 ## Bila di samping sheet ada normal map-nya (`{nama_sheet}_n.png`, susunan frame yang sama), badannya
 ## ikut berlekuk terkena cahaya. Tanpa file itu tampilannya seperti biasa.
@@ -54,7 +55,10 @@ const SEATED_REACH: int = 20
 const SEATED_THIGH_HEIGHT: int = 9
 const SEATED_SHIN_EXTRA: int = 12
 ## Skala dunia: 1 unit 3D = 128 px sprite (satu frame standar).
-const WORLD_PIXEL_SIZE: float = 1.0 / 128.0
+const WORLD_PIXEL_SIZE: float = 1.0 / STANDARD_FRAME
+## Ukuran frame yang dipakai semua angka piksel di file ini. Sheet yang framenya lebih besar tetap
+## setinggi ini di dunia; pikselnya saja yang lebih kecil.
+const STANDARD_FRAME: float = 128.0
 ## Lapisan render khusus karakter, agar sprite tidak terkena bayangannya sendiri.
 const RENDER_LAYER: int = 2
 ## Satu putaran animasi jalan = dua langkah (kaki kiri dan kanan).
@@ -93,6 +97,8 @@ var _stand_height: float = 0.0
 var _proportion: Vector2 = Vector2.ONE
 ## `null` selama memakai material bawaan (lihat `use_plain_material()`).
 var _lit_material: ShaderMaterial
+## Piksel sheet ini untuk tiap piksel frame standar; 2 untuk frame 256 px.
+var _pixel_ratio: float = 1.0
 ## Entri sheet ini di `sprite_faces.json`; kosong = tidak berkedip, dan mengangguk dengan badannya.
 var _face_data: Dictionary = {}
 
@@ -176,8 +182,13 @@ func setup(data: Dictionary) -> void:
 		DataManager.read_color(sprite_data, "placeholder_color", Color.MAGENTA))
 	hframes = _walk_frames
 	vframes = DIRECTION_ROWS
+	_pixel_ratio = TextureFallback.get_frame_size(texture, hframes) / STANDARD_FRAME
 	_apply_lit_material(path)
-	_apply_size(frame_size)
+	_apply_size()
+
+
+func get_proportion() -> Vector2:
+	return _proportion
 
 
 ## Material sprite tegak yang tepinya menangkap arah cahaya. `normal_map` boleh `null`. Pemakainya
@@ -235,6 +246,7 @@ func show_seated(facing: Facing) -> void:
 		reach = -SEATED_REACH
 	elif facing in [Facing.RIGHT, Facing.DOWN_RIGHT, Facing.UP_RIGHT]:
 		reach = SEATED_REACH
+	reach = reach * frame_size.y / 128
 	texture = ImageTexture.create_from_image(_bend_legs(standing, reach))
 	_has_overworld_sheet = false
 	_is_sheet_idle = false
@@ -392,7 +404,7 @@ func _animate_conversation(delta: float) -> void:
 		var chins: Array = DataManager.read_array(_face_data, "chins")
 		_lit_material.set_shader_parameter("chin_row", float(chins[direction]))
 		# Piksel utuh, supaya gambarnya tetap tajam.
-		_lit_material.set_shader_parameter("head_drop", roundf(_gesture_pose.z))
+		_lit_material.set_shader_parameter("head_drop", roundf(_gesture_pose.z * _pixel_ratio))
 	_next_blink -= delta
 	_blink_left -= delta
 	if _next_blink <= 0.0:
@@ -448,6 +460,7 @@ func _load_overworld_sheet(
 		path, Vector2i(frame_size, frame_size), grid.x, grid.y, Color.MAGENTA)
 	hframes = grid.x
 	vframes = grid.y
+	_pixel_ratio = TextureFallback.get_frame_size(texture, hframes) / STANDARD_FRAME
 	_frames_per_direction = maxi(1, grid.x * grid.y / OVERWORLD_DIRECTIONS)
 	var sheet_name: String = path.get_file().get_basename()
 	if DataManager.has_entry(FACE_TABLE, sheet_name):
@@ -455,7 +468,7 @@ func _load_overworld_sheet(
 	_read_state_frames(sprite_data)
 	_walk_frames = _state_frames[State.WALK].size()
 	_apply_lit_material(path)
-	_apply_size(frame_size)
+	_apply_size()
 	return true
 
 
@@ -529,6 +542,7 @@ func _apply_lit_material(sheet_path: String = "") -> void:
 	_lit_material = create_lit_material(texture, TextureFallback.load_normal_map(sheet_path))
 	_lit_material.set_shader_parameter("is_mirrored", flip_h)
 	_lit_material.set_shader_parameter("sheet_grid", Vector2(hframes, vframes))
+	_lit_material.set_shader_parameter("pixel_ratio", _pixel_ratio)
 	if _face_data.has("skin"):
 		_lit_material.set_shader_parameter(
 			"eyelid_color", DataManager.read_color(_face_data, "skin", Color.WHITE))
@@ -541,7 +555,7 @@ func _set_mirrored(is_mirrored: bool) -> void:
 		_lit_material.set_shader_parameter("is_mirrored", is_mirrored)
 
 
-func _apply_size(frame_size: int) -> void:
-	pixel_size = WORLD_PIXEL_SIZE * display_scale
-	_stand_height = frame_size * pixel_size * 0.5
+func _apply_size() -> void:
+	pixel_size = WORLD_PIXEL_SIZE * display_scale / _pixel_ratio
+	_stand_height = STANDARD_FRAME * WORLD_PIXEL_SIZE * display_scale * 0.5
 	reset_stride()

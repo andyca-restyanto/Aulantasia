@@ -10,6 +10,8 @@ extends RefCounted
 const DEFAULT_EMOTION: String = "neutral"
 ## Sama dengan akhiran normal map di `assets/textures/` (`tex_{nama}_n.png`).
 const NORMAL_MAP_SUFFIX: String = "_n"
+## Sheet recolor -> sheet yang normal map-nya dipinjam, hasil `tools/build_sprite_normals.py`.
+const NORMAL_MAP_TABLE: String = "sprite_normals"
 const PORTRAIT_SIZE: Vector2i = Vector2i(512, 512)
 
 ## Format gambar yang dicari untuk potret, urut prioritas.
@@ -47,25 +49,36 @@ static func load_texture(path: String) -> Texture2D:
 ## Baris ke-i placeholder menghadap arah `Vector2.DOWN` diputar `i * TAU / rows`
 ## (urutan: bawah, bawah-kiri, kiri, atas-kiri, atas, atas-kanan, kanan, bawah-kanan).
 ## Sheet yang masih berlatar hijau dibersihkan dulu; lihat `_remove_chroma()`.
+## `frame_size` hanya untuk placeholder dan sheet berlatar hijau: ukuran frame sheet yang sudah jadi
+## dibaca dari gambarnya (`get_frame_size()`), jadi sheet 128 dan 256 px bisa dipakai bersamaan.
 static func load_sprite_sheet(
 		path: String, frame_size: Vector2i, columns: int, rows: int, color: Color) -> Texture2D:
 	var expected_size: Vector2i = Vector2i(frame_size.x * columns, frame_size.y * rows)
 	var texture: Texture2D = load_texture(path)
 	if texture != null:
 		texture = _remove_chroma(path, texture, expected_size)
-		if Vector2i(texture.get_size()) != expected_size:
-			push_warning("TextureFallback: ukuran %s adalah %s, seharusnya %s." % [
-				path, Vector2i(texture.get_size()), expected_size])
+		if texture.get_width() * rows != texture.get_height() * columns:
+			push_warning("TextureFallback: %s berukuran %s, framenya tidak persegi untuk susunan %dx%d." % [
+				path, Vector2i(texture.get_size()), columns, rows])
 		return texture
 	push_warning("TextureFallback: '%s' belum ada, memakai placeholder." % path)
 	return create_placeholder_sheet(frame_size, columns, rows, color)
 
 
-## Normal map opsional sebuah sheet: file bernama sama dengan akhiran `NORMAL_MAP_SUFFIX`. `null` bila
-## normal map atau sheet-nya sendiri belum ada, tanpa peringatan karena keduanya boleh kosong.
+static func get_frame_size(sheet: Texture2D, columns: int) -> int:
+	return sheet.get_width() / columns
+
+
+## Normal map opsional sebuah sheet: file bernama sama dengan akhiran `NORMAL_MAP_SUFFIX`, atau milik
+## sheet lain yang siluetnya sama (recolor) menurut `NORMAL_MAP_TABLE`. `null` bila normal map atau
+## sheet-nya sendiri belum ada, tanpa peringatan karena keduanya boleh kosong.
 static func load_normal_map(sheet_path: String) -> Texture2D:
 	if sheet_path.is_empty() or not ResourceLoader.exists(sheet_path):
 		return null
+	var sheet_name: String = sheet_path.get_file().get_basename()
+	if DataManager.has_entry(NORMAL_MAP_TABLE, sheet_name):
+		sheet_path = DataManager.read_string(
+			DataManager.get_entry(NORMAL_MAP_TABLE, sheet_name), "sheet", sheet_path)
 	return load_texture("%s%s.%s" % [
 		sheet_path.get_basename(), NORMAL_MAP_SUFFIX, sheet_path.get_extension()])
 

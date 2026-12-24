@@ -4,12 +4,16 @@ Jalankan dari folder proyek (butuh Python dengan Pillow dan NumPy):
 
     python tools/build_sprite_sheets.py
 
-Masukan di assets/sprites/, assets/sprites/ch3/, assets/sprites/ch4/, atau assets/sprites/ch4/npc/ (hasil tools/nano_banana.py
+Masukan di assets/sprites/ atau subfolder ch3/, ch4/, ch4/npc/, dan ch5/ (hasil tools/nano_banana.py
 dan tools/openrouter_nanobanana3.py); hasilnya selalu ditulis ke assets/sprites/:
     {id}_battle_sheet.jpeg, {id}_battle_enemy_sheet.jpeg
-        -> {id}_battle_sheet.png (512x384)
+        -> {id}_battle_sheet.png (4x3 frame)
     {id}_overworld_sheet.jpeg (arah depan) dan {id}_overworld_{arah}.jpeg
-        -> {id}_overworld_sheet.png (512x1920), hanya bila semua arah sudah ada
+        -> {id}_overworld_sheet.png (4x15 frame), hanya bila semua arah sudah ada
+
+Framenya 256 px dengan warna asli per piksel, bila sel semua gambar mentahnya cukup besar. Bila ada
+yang lebih kecil, sheet itu tetap 128 px dan dirata-rata: gambarnya tidak pernah diperbesar. Game
+membaca ukuran frame dari lebar sheet, jadi tidak ada data yang perlu diubah.
 
 Gambar yang selnya tidak persegi (misalnya rasio 3:2) dipotong persegi mengikuti letak tokohnya,
 jadi badannya tidak menjadi gepeng.
@@ -23,7 +27,9 @@ perlu digambar: CharacterSprite3D mencerminkan arah kiri dengan flip_h.
 """
 
 import argparse
+import os
 import sys
+from multiprocessing import Pool
 from pathlib import Path
 
 import numpy as np
@@ -31,12 +37,16 @@ from PIL import Image, ImageFilter
 
 SPRITES = Path("assets/sprites")
 # Folder gambar mentah; yang lebih awal didahulukan bila nama berkasnya sama.
-SOURCES = [SPRITES / "ch4", SPRITES / "ch4" / "npc", SPRITES / "ch3", SPRITES]
+SOURCES = [SPRITES / "ch5", SPRITES / "ch4", SPRITES / "ch4" / "npc", SPRITES / "ch3", SPRITES]
+# Ukuran frame standar; semua angka piksel di alat dan kode memakai ukuran ini.
 FRAME = 128
+SHARP_FRAME = 256
+# Warna tiap sheet dibatasi supaya filenya jauh lebih kecil; bedanya tidak terlihat.
+MAX_COLORS = 255
 COLUMNS, ROWS = 4, 3
 # Urutan baris = CharacterSprite3D.Facing dari DOWN sampai UP.
 DIRECTIONS = ["front", "frontleft", "left", "backleft", "back"]
-ALIASES = {"frontleft": "front_left", "backleft": "back_left"}
+ALIASES = {"frontleft": "front_left", "backleft": "back_left", "back": "sheet back"}
 # Tepi sel yang dibuang karena AI sering menggambar garis kisi.
 CELL_INSET = 0.011
 # Beda lebar dan tinggi sel yang masih dianggap persegi.
@@ -47,6 +57,12 @@ SPECK_PIXELS = 16
 # Sheet yang bagian tembus pandangnya (sayap) digambar AI di atas latar hijau. Warnanya tidak punya
 # hijau sendiri, jadi rona hijaunya dihilangkan di seluruh badan, bukan hanya di tepi.
 TRANSLUCENT_STEMS = {"mon_ch3_gilded_locust_battle_sheet"}
+# Gambar 3:2 yang tokohnya selebar selnya. Selnya dipakai utuh, bukan dipotong persegi, jadi badannya
+# sedikit lebih kecil di frame; imbangi dengan `proportion` di characters.json atau monsters.json.
+WIDE_STEMS = {
+    f"{name}_battle_sheet" for name in (
+        "boss_ch5_drace", "boss_ch5_ember_warden", "boss_ch5_iron_reaper", "boss_ch5_morgrund",
+        "boss_ch5_rotroot", "char_ch5_hesta", "char_ch5_varek", "mon_ch5_war_raven")}
 # Batas hijau terhadap merah di sheet itu: emas paling kuning masih di bawahnya.
 GOLD_GREEN_RATIO = 0.9
 
@@ -68,6 +84,7 @@ def key_out_green(rgb: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
 def remove_specks(solid: np.ndarray) -> np.ndarray:
     """Membuang debu JPEG dan potongan senjata yang tumpah dari sel sebelah."""
     size = solid.shape[0]
+    smallest = SPECK_PIXELS * (size / FRAME) ** 2
     unvisited = {(int(row), int(column)) for row, column in np.argwhere(solid)}
     parts: list[list[tuple[int, int]]] = []
     while unvisited:
@@ -87,28 +104,58 @@ def remove_specks(solid: np.ndarray) -> np.ndarray:
     for part in parts:
         is_spill = any(
             row in (0, size - 1) or column in (0, size - 1) for row, column in part)
-        if part is body or (len(part) >= SPECK_PIXELS and not is_spill):
+        if part is body or (len(part) >= smallest and not is_spill):
             result[tuple(np.transpose(part))] = True
     return result
 
 
-def build_frame(cell: Image.Image) -> Image.Image:
+def pick_sharp_colors(color: np.ndarray, alpha: np.ndarray, size: int) -> np.ndarray:
+    """Warna tiap piksel hasil = warna asli yang paling mewakili daerahnya (medoid).
+
+    Kisi piksel gambar AI tidak rata, jadi tidak bisa disejajarkan dengan satu ukuran sel. Medoid
+    selalu memilih salah satu warna yang memang ada, sehingga garis luar dan isinya tidak tercampur.
+    """
+    steps = int(np.ceil(max(color.shape[:2]) / size))
+    points = (np.arange(size * steps) + 0.5) / (size * steps)
+    rows = (points * color.shape[0]).astype(int)
+    columns = (points * color.shape[1]).astype(int)
+
+    def gather(layer: np.ndarray) -> np.ndarray:
+        blocks = layer[np.ix_(rows, columns)].reshape(size, steps, size, steps, -1)
+        return blocks.transpose(0, 2, 1, 3, 4).reshape(size, size, steps ** 2, -1)
+
+    result = np.zeros((size, size, 3), np.float32)
+    weights = (gather(alpha)[..., 0] > 0.5).astype(np.float32)
+    body = weights.any(axis=-1)
+    samples, weights = gather(color)[body].astype(np.float32), weights[body]
+    gaps = np.abs(samples[:, :, None] - samples[:, None]).sum(axis=-1)
+    # Contoh yang jatuh di latar tidak ikut menilai dan tidak boleh terpilih.
+    distances = (gaps * weights[:, None]).sum(axis=-1) + (1.0 - weights) * 1e6
+    result[body] = samples[np.arange(len(samples)), np.argmin(distances, axis=1)]
+    return result
+
+
+def build_frame(cell: Image.Image, size: int = FRAME, is_sharp: bool = False) -> Image.Image:
+    if size > min(cell.size):
+        raise ValueError(f"Sel {cell.size} lebih kecil dari frame {size} px; jangan diperbesar.")
     color, alpha = key_out_green(np.asarray(cell.convert("RGB")))
     # Rata-rata per piksel dengan warna dikali alpha, supaya tepi tidak tercampur hijau.
     layers = [
         np.asarray(Image.fromarray(layer.astype(np.float32)).resize(
-            (FRAME, FRAME), Image.Resampling.BOX))
+            (size, size), Image.Resampling.BOX))
         for layer in [alpha * 255.0] + [color[..., index] * alpha for index in range(3)]]
     coverage = layers[0] / 255.0
     rgb = np.stack(layers[1:], axis=-1) / np.maximum(coverage, 1e-3)[..., None]
+    if is_sharp:
+        rgb = pick_sharp_colors(color, alpha, size)
     solid = remove_specks(coverage > 0.5)
-    frame = np.zeros((FRAME, FRAME, 4), np.uint8)
+    frame = np.zeros((size, size, 4), np.uint8)
     frame[..., :3] = np.clip(rgb, 0, 255) * solid[..., None]
     frame[..., 3] = solid * 255
     # Telapak kaki harus menyentuh tepi bawah frame.
     filled = np.nonzero(solid.any(axis=1))[0]
     if filled.size:
-        frame = np.roll(frame, FRAME - 1 - filled[-1], axis=0)
+        frame = np.roll(frame, size - 1 - filled[-1], axis=0)
     return Image.fromarray(frame)
 
 
@@ -136,10 +183,35 @@ def square_cells(source: Image.Image) -> Image.Image:
     # Tidak sampai ke kolom sebelah.
     reach = min(side, centers[1] - centers[0]) / 2
     result = Image.new("RGB", (side * COLUMNS, side * ROWS), CHROMA_GREEN)
-    for column, center in enumerate(centers):
-        left, right = max(0, round(center - reach)), min(source.width, round(center + reach))
-        strip = source.crop((left, 0, right, side * ROWS))
-        result.paste(strip, (round((column + 0.5) * side - (center - left)), 0))
+    _, alpha = key_out_green(np.asarray(source))
+    width = source.width / COLUMNS
+    for row in range(ROWS):
+        for column, center in enumerate(centers):
+            cell_left, cell_right = round((column + CELL_INSET) * width), round((column + 1 - CELL_INSET) * width)
+            band = alpha[round((row + CELL_INSET) * side):round((row + 1 - CELL_INSET) * side), cell_left:cell_right]
+            filled = np.nonzero((band > 0.5).sum(axis=0) > 2)[0] + cell_left
+            # Senjata yang keluar potongan di satu sisi: potongannya digeser secukupnya.
+            edge = reach - side * CELL_INSET * 2
+            if filled.size and filled[-1] - filled[0] < edge * 2:
+                center = min(max(center, filled[-1] - edge), filled[0] + edge)
+            left, right = max(0, round(center - reach)), min(source.width, round(center + reach))
+            strip = source.crop((left, row * side, right, (row + 1) * side))
+            result.paste(strip, (round((column + 0.5) * side - (center - left)), row * side))
+    return result
+
+
+def pad_cells(source: Image.Image) -> Image.Image:
+    """Menyusun ulang gambar dengan sel mendatar menjadi kisi persegi tanpa memotong sisinya."""
+    width, height = source.width / COLUMNS, source.height / ROWS
+    side = round(width)
+    result = Image.new("RGB", (side * COLUMNS, side * ROWS), CHROMA_GREEN)
+    for row in range(ROWS):
+        for column in range(COLUMNS):
+            cell = source.crop((
+                round((column + CELL_INSET) * width), round((row + CELL_INSET) * height),
+                round((column + 1 - CELL_INSET) * width), round((row + 1 - CELL_INSET) * height)))
+            left = column * side + (side - cell.width) // 2
+            result.paste(cell, (left, (row + 1) * side - cell.height - round(side * CELL_INSET)))
     return result
 
 
@@ -151,21 +223,50 @@ def remove_green_tint(frame: Image.Image) -> Image.Image:
     return Image.fromarray(pixels)
 
 
-def build_sheet(path: Path) -> Image.Image:
+def is_square(source: Image.Image, rows: int = ROWS) -> bool:
+    return abs(source.width / COLUMNS / (source.height / rows) - 1) <= SQUARE_TOLERANCE
+
+
+def get_cell_size(path: Path) -> int:
+    """Sisi sel gambar mentah setelah tepinya dibuang."""
+    with Image.open(path) as source:
+        side = min(source.width / COLUMNS, source.height / ROWS) if is_square(source) else source.height // ROWS
+    return int(side * (1 - 2 * CELL_INSET))
+
+
+def pick_frame_size(paths: list[Path]) -> int:
+    """Semua gambar satu sheet memakai ukuran yang sama, menurut yang selnya paling kecil."""
+    return SHARP_FRAME if min(map(get_cell_size, paths)) >= SHARP_FRAME else FRAME
+
+
+def limit_colors(sheet: Image.Image) -> Image.Image:
+    pixels = np.asarray(sheet.convert("RGBA")).copy()
+    solid = pixels[..., 3] > 0
+    if not solid.any():
+        return sheet
+    body = Image.fromarray(pixels[solid][None, :, :3])
+    body = body.quantize(MAX_COLORS, method=Image.Quantize.MEDIANCUT, kmeans=1, dither=Image.Dither.NONE)
+    pixels[solid, :3] = np.asarray(body.convert("RGB"))[0]
+    pixels[~solid] = 0
+    return Image.fromarray(pixels)
+
+
+def build_sheet(path: Path, size: int = FRAME) -> Image.Image:
     source = Image.open(path).convert("RGB")
-    if abs(source.width / COLUMNS / (source.height / ROWS) - 1) > SQUARE_TOLERANCE:
-        source = square_cells(source)
+    if not is_square(source):
+        source = pad_cells(source) if path.stem in WIDE_STEMS else square_cells(source)
     width, height = source.width / COLUMNS, source.height / ROWS
-    sheet = Image.new("RGBA", (FRAME * COLUMNS, FRAME * ROWS))
+    sheet = Image.new("RGBA", (size * COLUMNS, size * ROWS))
     for row in range(ROWS):
         for column in range(COLUMNS):
             box = [
                 (column + CELL_INSET) * width, (row + CELL_INSET) * height,
                 (column + 1 - CELL_INSET) * width, (row + 1 - CELL_INSET) * height]
-            frame = build_frame(source.crop([round(value) for value in box]))
+            frame = build_frame(
+                source.crop([round(value) for value in box]), size, size > FRAME)
             if path.stem in TRANSLUCENT_STEMS:
                 frame = remove_green_tint(frame)
-            sheet.paste(frame, (column * FRAME, row * FRAME))
+            sheet.paste(frame, (column * size, row * size))
     return sheet
 
 
@@ -178,22 +279,35 @@ def find_source(stem: str) -> Path | None:
     return None
 
 
-def build_overworld(character_id: str) -> None:
-    sources = {"front": find_source(f"{character_id}_overworld_sheet")}
-    for direction in DIRECTIONS[1:]:
-        sources[direction] = (
-            find_source(f"{character_id}_overworld_{direction}")
+def find_direction(character_id: str, direction: str) -> Path | None:
+    if direction == "front":
+        return find_source(f"{character_id}_overworld_sheet")
+    return (find_source(f"{character_id}_overworld_{direction}")
             or find_source(f"{character_id}_overworld_{ALIASES.get(direction, direction)}"))
-    missing = [direction for direction in DIRECTIONS if sources[direction] is None]
-    if missing:
-        print(f"TUNGGU {character_id}_overworld: belum ada {', '.join(missing)}")
-        return
-    result = Image.new("RGBA", (FRAME * COLUMNS, FRAME * ROWS * len(DIRECTIONS)))
-    for index, direction in enumerate(DIRECTIONS):
-        result.paste(build_sheet(sources[direction]), (0, index * FRAME * ROWS))
-    output = SPRITES / f"{character_id}_overworld_sheet.png"
-    result.save(output)
-    print(f"BUAT   {output}")
+
+
+def join_sheets(paths: list[Path]) -> Image.Image:
+    """Menyusun gambar mentah dari atas ke bawah menjadi satu sheet."""
+    size = pick_frame_size(paths)
+    result = Image.new("RGBA", (size * COLUMNS, size * ROWS * len(paths)))
+    built: dict[Path, Image.Image] = {}
+    for index, path in enumerate(paths):
+        if path not in built:
+            built[path] = build_sheet(path, size)
+        result.paste(built[path], (0, index * size * ROWS))
+    return limit_colors(result) if size > FRAME else result
+
+
+def build_output(job: tuple[str, list[Path]]) -> str:
+    stem, paths = job
+    output = SPRITES / f"{stem}.png"
+    sheet = join_sheets(paths)
+    if output.exists() and np.array_equal(np.asarray(Image.open(output).convert("RGBA")), np.asarray(sheet)):
+        return f"SAMA   {output}"
+    sheet.save(output, optimize=True)
+    note = "" if sheet.width > FRAME * COLUMNS else (
+        f" (tetap 128 px: sel terkecil {min(map(get_cell_size, paths))} px)")
+    return f"BUAT   {output}{note}"
 
 
 def find_stems(pattern: str) -> list[str]:
@@ -207,15 +321,21 @@ def main() -> None:
     prefixes = tuple(parser.parse_args().only)
     if not SPRITES.is_dir():
         sys.exit("Jalankan dari folder proyek (assets/sprites tidak ditemukan).")
-    for stem in find_stems("*_battle*_sheet.jp*g"):
+    jobs = [(stem, [find_source(stem)]) for stem in find_stems("*_battle*_sheet.jp*g")
+            if stem.startswith(prefixes)]
+    for stem in find_stems("*_overworld_sheet.jp*g"):
         if not stem.startswith(prefixes):
             continue
-        output = SPRITES / f"{stem}.png"
-        build_sheet(find_source(stem)).save(output)
-        print(f"BUAT   {output}")
-    for stem in find_stems("*_overworld_sheet.jp*g"):
-        if stem.startswith(prefixes):
-            build_overworld(stem.removesuffix("_overworld_sheet"))
+        character_id = stem.removesuffix("_overworld_sheet")
+        paths = {direction: find_direction(character_id, direction) for direction in DIRECTIONS}
+        missing = [direction for direction, path in paths.items() if path is None]
+        if missing:
+            print(f"TUNGGU {stem}: belum ada {', '.join(missing)}")
+        else:
+            jobs.append((stem, list(paths.values())))
+    with Pool(max(1, min(6, (os.cpu_count() or 2) - 2))) as pool:
+        for message in pool.imap_unordered(build_output, jobs):
+            print(message, flush=True)
 
 
 if __name__ == "__main__":

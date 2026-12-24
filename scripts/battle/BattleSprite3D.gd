@@ -171,9 +171,10 @@ func _load_battle_sheet() -> bool:
 		path, Vector2i(frame_size, frame_size), _grid.x, _grid.y, Color.MAGENTA)
 	hframes = _grid.x
 	vframes = _grid.y
+	_pixel_ratio = TextureFallback.get_frame_size(texture, hframes) / STANDARD_FRAME
 	_apply_lit_material(path)
 	_proportion = _read_proportion(frames)
-	_apply_size(frame_size)
+	_apply_size()
 	return true
 
 
