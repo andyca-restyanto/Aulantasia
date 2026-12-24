@@ -32,7 +32,19 @@ func _set_present(part: Node3D, is_present: bool) -> void:
 	part.visible = is_present
 	part.process_mode = PROCESS_MODE_INHERIT if is_present else PROCESS_MODE_DISABLED
 	for shape: Node in part.find_children("*", "CollisionShape3D", true, false):
-		shape.set_deferred(&"disabled", not is_present)
+		shape.set_deferred(&"disabled", not is_present or _is_hidden_inside(shape, part))
+
+
+## Benda di dalam `part` yang sedang disembunyikan syaratnya sendiri (mis. FlagBarrier) tidak boleh ikut
+## padat.
+func _is_hidden_inside(shape: Node, part: Node3D) -> bool:
+	var node: Node = shape.get_parent()
+	while node != part:
+		var body: Node3D = node as Node3D
+		if body != null and not body.visible:
+			return true
+		node = node.get_parent()
+	return false
 
 
 func _on_event_bus_flag_changed(_flag_name: String, _value: bool) -> void:

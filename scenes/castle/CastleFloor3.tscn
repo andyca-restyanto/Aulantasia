@@ -14,7 +14,7 @@
 [ext_resource type="PackedScene" path="res://scenes/world/props/ArmorStand.tscn" id="armorstand"]
 [ext_resource type="Material" path="res://assets/textures/mat_black_hull.tres" id="mat_black_hull"]
 [ext_resource type="PackedScene" path="res://scenes/world/DoorPortal3D.tscn" id="doorportal3d"]
-[ext_resource type="Script" path="res://scripts/world/FlagVisibility.gd" id="flagvisibility"]
+[ext_resource type="Script" path="res://scripts/world/FlagBarrier.gd" id="flagvisibility"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Barricade.tscn" id="barricade"]
 [ext_resource type="Script" path="res://scripts/world/CastleArea.gd" id="castlearea"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Rock.tscn" id="rock"]
@@ -22,6 +22,8 @@
 [ext_resource type="PackedScene" path="res://scenes/world/props/RuneStand.tscn" id="runestand"]
 [ext_resource type="Script" path="res://scripts/world/CastleResidentSpawner.gd" id="castleresidentspawner"]
 [ext_resource type="Script" path="res://scripts/world/DialogueFacing.gd" id="dialoguefacing"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/StairsUp.tscn" id="stairsup"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/StairsDown.tscn" id="stairsdown"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1"]
 size = Vector3(56, 1, 20)
@@ -332,6 +334,38 @@ size = Vector3(1.2, 3, 2.8)
 material = ExtResource("mat_black_hull")
 size = Vector3(0.1, 2.8, 2.8)
 
+[sub_resource type="BoxMesh" id="st_WallBack"]
+material = ExtResource("mat_stone_brick")
+size = Vector3(23.85, 2.8, 0.2)
+
+[sub_resource type="BoxMesh" id="st_Wainscot"]
+material = ExtResource("mat_rock")
+size = Vector3(23.85, 0.9, 0.06)
+
+[sub_resource type="BoxMesh" id="st_WallBack2"]
+material = ExtResource("mat_stone_brick")
+size = Vector3(0.65, 2.8, 0.2)
+
+[sub_resource type="BoxMesh" id="st_Wainscot2"]
+material = ExtResource("mat_rock")
+size = Vector3(0.65, 0.9, 0.06)
+
+[sub_resource type="BoxMesh" id="st_WallOverStairs1"]
+material = ExtResource("mat_stone_brick")
+size = Vector3(1.5, 0.95, 0.2)
+
+[sub_resource type="BoxMesh" id="st_Floor"]
+material = ExtResource("mat_cobble")
+size = Vector3(0.35, 0.2, 12)
+
+[sub_resource type="BoxMesh" id="st_Floor2"]
+material = ExtResource("mat_cobble")
+size = Vector3(23.55, 0.2, 12)
+
+[sub_resource type="BoxMesh" id="st_Floor3"]
+material = ExtResource("mat_cobble")
+size = Vector3(2.1, 0.2, 10.7)
+
 [node name="CastleFloor3" instance=ExtResource("fieldbase")]
 map_id = "castle_floor_3"
 
@@ -377,21 +411,9 @@ shape = SubResource("BoxShape3D_2")
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2, 6.5)
 shape = SubResource("BoxShape3D_3")
 
-[node name="Floor" type="MeshInstance3D" parent="Room"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, -0.1, 0)
-mesh = SubResource("BoxMesh_4")
-
-[node name="WallBack" type="MeshInstance3D" parent="Room"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1.4, -6.1)
-mesh = SubResource("BoxMesh_5")
-
 [node name="Beam" type="MeshInstance3D" parent="Room"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2.86, -6)
 mesh = SubResource("BoxMesh_6")
-
-[node name="Wainscot" type="MeshInstance3D" parent="Room"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.45, -5.97)
-mesh = SubResource("BoxMesh_7")
 
 [node name="Sill" type="MeshInstance3D" parent="Room"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.11, 6.1)
@@ -534,58 +556,18 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -8.6, 0, -4.8)
 [node name="ArmorStand2" parent="Props" instance=ExtResource("armorstand")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 8.6, 0, -4.8)
 
-[node name="StairsDownFrame" type="MeshInstance3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -11.6, 1.1, -5.94)
-mesh = SubResource("BoxMesh_30")
-
-[node name="StairsDownStep" type="MeshInstance3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -11.6, 0.09, -5.25)
-mesh = SubResource("BoxMesh_31")
-
-[node name="StairsDownStep2" type="MeshInstance3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -11.6, 0.09, -5.51)
-mesh = SubResource("BoxMesh_32")
-
-[node name="StairsDownStep3" type="MeshInstance3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -11.6, 0.09, -5.77)
-mesh = SubResource("BoxMesh_33")
-
 [node name="StairsDown" parent="Story" instance=ExtResource("doorportal3d")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -11.6, 0, -5.38)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -12.1, 0, -4.6)
 target_scene_path = "res://scenes/castle/CastleFloor2.tscn"
 spawn_id = "from_up"
 prompt_key = "stairs_down"
 
-[node name="CollisionShape3D6" type="CollisionShape3D" parent="Room"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -11.6, 0.5, -5.65)
-shape = SubResource("BoxShape3D_34")
-
-[node name="StairsUpFrame" type="MeshInstance3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 11.6, 1.1, -5.94)
-mesh = SubResource("BoxMesh_35")
-
-[node name="StairsUpStep" type="MeshInstance3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 11.6, 0.09, -5.25)
-mesh = SubResource("BoxMesh_36")
-
-[node name="StairsUpStep2" type="MeshInstance3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 11.6, 0.25, -5.51)
-mesh = SubResource("BoxMesh_37")
-
-[node name="StairsUpStep3" type="MeshInstance3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 11.6, 0.41, -5.77)
-mesh = SubResource("BoxMesh_38")
-
 [node name="StairsUp" parent="Story" instance=ExtResource("doorportal3d")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 11.6, 0, -5.38)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 11.6, 0, -5.96)
 target_scene_path = "res://scenes/castle/CastleFloor4.tscn"
 spawn_id = "from_down"
 prompt_key = "stairs_up"
 required_flag = "castle_level_4"
-
-[node name="CollisionShape3D7" type="CollisionShape3D" parent="Room"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 11.6, 0.5, -5.65)
-shape = SubResource("BoxShape3D_39")
 
 [node name="StairsUpBlocked" parent="Props" instance=ExtResource("barricade")]
 transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, -0, 0, 0.8, 11.6, 0, -5)
@@ -879,3 +861,41 @@ floor_number = 3
 [node name="DialogueFacing" type="Node" parent="Story" node_paths=PackedStringArray("player")]
 script = ExtResource("dialoguefacing")
 player = NodePath("../../Player")
+
+[node name="WallBack" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.075, 1.4, -6.1)
+mesh = SubResource("st_WallBack")
+
+[node name="Wainscot" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.075, 0.45, -5.97)
+mesh = SubResource("st_Wainscot")
+
+[node name="WallBack2" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.675, 1.4, -6.1)
+mesh = SubResource("st_WallBack2")
+
+[node name="Wainscot2" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.675, 0.45, -5.97)
+mesh = SubResource("st_Wainscot2")
+
+[node name="WallOverStairs1" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.6, 2.325, -6.1)
+mesh = SubResource("st_WallOverStairs1")
+
+[node name="Floor" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.825, -0.1, 0)
+mesh = SubResource("st_Floor")
+
+[node name="Floor2" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.225, -0.1, 0)
+mesh = SubResource("st_Floor2")
+
+[node name="Floor3" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.6, -0.1, 0.65)
+mesh = SubResource("st_Floor3")
+
+[node name="StairsUp" parent="Props" instance=ExtResource("stairsup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.6, 0, -6)
+
+[node name="StairsDown" parent="Props" instance=ExtResource("stairsdown")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.6, 0, -6)

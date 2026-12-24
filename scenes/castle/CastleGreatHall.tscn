@@ -18,7 +18,7 @@
 [ext_resource type="PackedScene" path="res://scenes/world/props/Barrel.tscn" id="barrel"]
 [ext_resource type="Material" path="res://assets/textures/mat_black_hull.tres" id="mat_black_hull"]
 [ext_resource type="PackedScene" path="res://scenes/world/DoorPortal3D.tscn" id="doorportal3d"]
-[ext_resource type="Script" path="res://scripts/world/FlagVisibility.gd" id="flagvisibility"]
+[ext_resource type="Script" path="res://scripts/world/FlagBarrier.gd" id="flagvisibility"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Barricade.tscn" id="barricade"]
 [ext_resource type="Material" path="res://assets/textures/mat_gold.tres" id="mat_gold"]
 [ext_resource type="Script" path="res://scripts/world/CastlePlaque.gd" id="castleplaque"]
@@ -30,6 +30,8 @@
 [ext_resource type="Script" path="res://scripts/world/CastleRoomSign.gd" id="castleroomsign"]
 [ext_resource type="Script" path="res://scripts/world/CastleRoamerSpawner.gd" id="castleroamerspawner"]
 [ext_resource type="Script" path="res://scripts/world/CastleEventHint.gd" id="castleeventhint"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/StairsUp.tscn" id="stairsup"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/StairsDownFront.tscn" id="stairsdownfront"]
 [sub_resource type="BoxShape3D" id="BoxShape3D_5"]
 size = Vector3(2, 4, 1)
 
@@ -146,7 +148,7 @@ size = Vector3(1.7, 2.2, 0.12)
 
 [sub_resource type="BoxMesh" id="BoxMesh_39"]
 material = ExtResource("mat_black_hull")
-size = Vector3(1.7, 2.2, 0.12)
+size = Vector3(1.2, 1.64, 0.12)
 
 [sub_resource type="BoxMesh" id="BoxMesh_45"]
 material = ExtResource("mat_gold")
@@ -199,7 +201,7 @@ size = Vector3(0.3, 0.2, 11.6)
 
 [sub_resource type="BoxMesh" id="hq_CassianDoorLeaf"]
 material = ExtResource("mat_planks")
-size = Vector3(1.3, 2.04, 0.08)
+size = Vector3(0.88, 1.5, 0.08)
 
 [sub_resource type="BoxMesh" id="hq_CassianDoorKnob"]
 material = ExtResource("mat_gold")
@@ -215,15 +217,43 @@ size = Vector3(2.8, 0.46, 0.08)
 
 [sub_resource type="BoxMesh" id="hq_EventDoorFrame"]
 material = ExtResource("mat_black_hull")
-size = Vector3(1.4, 2.2, 0.12)
+size = Vector3(1.2, 1.64, 0.12)
 
 [sub_resource type="BoxMesh" id="hq_EventDoorLeaf"]
 material = ExtResource("mat_planks")
-size = Vector3(1.1, 2.04, 0.08)
+size = Vector3(0.88, 1.5, 0.08)
 
 [sub_resource type="BoxMesh" id="hq_EventSignBoard"]
 material = ExtResource("mat_wood")
 size = Vector3(2, 0.46, 0.08)
+
+[sub_resource type="BoxMesh" id="st_WallBack"]
+material = ExtResource("mat_stone_brick")
+size = Vector3(0.85, 2.8, 0.2)
+
+[sub_resource type="BoxMesh" id="st_Wainscot"]
+material = ExtResource("mat_rock")
+size = Vector3(0.85, 0.9, 0.06)
+
+[sub_resource type="BoxMesh" id="st_WallBack2"]
+material = ExtResource("mat_stone_brick")
+size = Vector3(15.65, 2.8, 0.2)
+
+[sub_resource type="BoxMesh" id="st_Wainscot2"]
+material = ExtResource("mat_rock")
+size = Vector3(15.65, 0.9, 0.06)
+
+[sub_resource type="BoxMesh" id="st_WallOverStairs1"]
+material = ExtResource("mat_stone_brick")
+size = Vector3(1.5, 0.95, 0.2)
+
+[sub_resource type="BoxMesh" id="st_Sill"]
+material = ExtResource("mat_rock")
+size = Vector3(8.1, 0.22, 0.2)
+
+[sub_resource type="BoxMesh" id="st_Sill2"]
+material = ExtResource("mat_rock")
+size = Vector3(8.1, 0.22, 0.2)
 
 [node name="CastleGreatHall" instance=ExtResource("fieldbase")]
 map_id = "castle_great_hall"
@@ -262,29 +292,13 @@ directional_shadow_max_distance = 60.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2, 7.2)
 shape = SubResource("BoxShape3D_5")
 
-[node name="Threshold" type="MeshInstance3D" parent="Room"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, -0.1, 6.4)
-mesh = SubResource("BoxMesh_6")
-
 [node name="Floor" type="MeshInstance3D" parent="Room"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, -0.1, 0)
 mesh = SubResource("BoxMesh_7")
 
-[node name="WallBack" type="MeshInstance3D" parent="Room"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1.4, -6.1)
-mesh = SubResource("BoxMesh_8")
-
 [node name="Beam" type="MeshInstance3D" parent="Room"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2.86, -6)
 mesh = SubResource("BoxMesh_9")
-
-[node name="Wainscot" type="MeshInstance3D" parent="Room"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.45, -5.97)
-mesh = SubResource("BoxMesh_10")
-
-[node name="Sill" type="MeshInstance3D" parent="Room"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.11, 6.1)
-mesh = SubResource("BoxMesh_11")
 
 [node name="Post" type="MeshInstance3D" parent="Room"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -8.86, 1.36, -5.9)
@@ -418,12 +432,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 6.7, 0, 5.1)
 [node name="Barrel" parent="Props" instance=ExtResource("barrel")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -7.9, 0, 5)
 
-[node name="RoomsDoorFrame" type="MeshInstance3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -7.4, 1.1, -5.94)
-mesh = SubResource("BoxMesh_34")
-
 [node name="CassianDoorFrame" type="MeshInstance3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 7.4, 1.1, -5.94)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 7.4, 0.82, -5.94)
 mesh = SubResource("BoxMesh_39")
 
 [node name="PlaqueBoard" type="MeshInstance3D" parent="Props"]
@@ -500,10 +510,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.02, 2.87, 0.2)
 mesh = SubResource("hq_RightBeam")
 
 [node name="RoomsDoor" parent="Story" instance=ExtResource("doorportal3d")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.4, 0, -5.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.4, 0, -5.96)
 target_scene_path = "res://scenes/castle/CastleFloor2.tscn"
 spawn_id = "from_down"
 required_flag = "castle_level_2"
+prompt_key = "stairs_up"
 
 [node name="RoomsDoorBlocked" parent="Props" instance=ExtResource("barricade")]
 transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -7.4, 0, -5)
@@ -511,7 +522,7 @@ script = ExtResource("flagvisibility")
 blocked_by_flag = "castle_level_2"
 
 [node name="CassianDoor" parent="Story" instance=ExtResource("doorportal3d")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.4, 0, -5.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.4, 0, -5.8)
 target_scene_path = "res://scenes/castle/CastleCassianRoom.tscn"
 required_flag = "castle_level_2"
 
@@ -521,11 +532,11 @@ script = ExtResource("flagvisibility")
 blocked_by_flag = "castle_level_2"
 
 [node name="CassianDoorLeaf" type="MeshInstance3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.4, 1.02, -5.85)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.4, 0.75, -5.85)
 mesh = SubResource("hq_CassianDoorLeaf")
 
 [node name="CassianDoorKnob" type="MeshInstance3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.85, 1.0, -5.79)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.72, 0.75, -5.79)
 mesh = SubResource("hq_CassianDoorKnob")
 
 [node name="RoomsSignBoard" type="MeshInstance3D" parent="Room"]
@@ -565,19 +576,19 @@ script = ExtResource("castleresidentspawner")
 area_id = "main_hall"
 
 [node name="EventDoorFrame" type="MeshInstance3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 1.1, -5.94)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 0.82, -5.94)
 mesh = SubResource("hq_EventDoorFrame")
 
 [node name="EventDoorLeaf" type="MeshInstance3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 1.02, -5.85)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 0.75, -5.85)
 mesh = SubResource("hq_EventDoorLeaf")
 
 [node name="EventDoorKnob" type="MeshInstance3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.72, 1.0, -5.79)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.78, 0.75, -5.79)
 mesh = SubResource("hq_CassianDoorKnob")
 
 [node name="EventHallDoor" parent="Story" instance=ExtResource("doorportal3d")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 0, -5.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 0, -5.8)
 target_scene_path = "res://scenes/castle/CastleEventHall.tscn"
 spawn_id = "entry"
 
@@ -597,3 +608,37 @@ area_id = "event_hall"
 
 [node name="EventHallHint" type="Node" parent="."]
 script = ExtResource("castleeventhint")
+
+[node name="WallBack" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.575, 1.4, -6.1)
+mesh = SubResource("st_WallBack")
+
+[node name="Wainscot" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.575, 0.45, -5.97)
+mesh = SubResource("st_Wainscot")
+
+[node name="WallBack2" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.175, 1.4, -6.1)
+mesh = SubResource("st_WallBack2")
+
+[node name="Wainscot2" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.175, 0.45, -5.97)
+mesh = SubResource("st_Wainscot2")
+
+[node name="WallOverStairs1" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.4, 2.325, -6.1)
+mesh = SubResource("st_WallOverStairs1")
+
+[node name="StairsUp" parent="Props" instance=ExtResource("stairsup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.4, 0, -6)
+
+[node name="Sill" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.95, 0.11, 6.1)
+mesh = SubResource("st_Sill")
+
+[node name="Sill2" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.95, 0.11, 6.1)
+mesh = SubResource("st_Sill2")
+
+[node name="StairsDown" parent="Props" instance=ExtResource("stairsdownfront")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6)

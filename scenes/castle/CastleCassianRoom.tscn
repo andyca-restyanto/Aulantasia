@@ -4,16 +4,39 @@
 [ext_resource type="PackedScene" path="res://scenes/world/props/DocumentDesk.tscn" id="documentdesk"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Shelf.tscn" id="shelf"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Bed.tscn" id="bed"]
-[ext_resource type="PackedScene" path="res://scenes/world/props/Table.tscn" id="table"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Chair.tscn" id="chair"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Crate.tscn" id="crate"]
 [ext_resource type="Material" path="res://assets/textures/mat_plaster.tres" id="mat_plaster"]
 [ext_resource type="PackedScene" path="res://scenes/world/Inspectable.tscn" id="inspectable"]
 [ext_resource type="Script" path="res://scripts/world/CastleResidentSpawner.gd" id="castleresidentspawner"]
+[ext_resource type="Material" path="res://assets/textures/mat_wood.tres" id="mat_wood"]
 
-[sub_resource type="BoxMesh" id="hq_MapSheet"]
+[sub_resource type="BoxMesh" id="st_Top"]
+material = ExtResource("mat_wood")
+size = Vector3(1.6, 0.08, 0.9)
+
+[sub_resource type="BoxMesh" id="st_Leg1"]
+material = ExtResource("mat_wood")
+size = Vector3(0.1, 0.37, 0.1)
+
+[sub_resource type="BoxMesh" id="st_Leg2"]
+material = ExtResource("mat_wood")
+size = Vector3(0.1, 0.37, 0.1)
+
+[sub_resource type="BoxMesh" id="st_Leg3"]
+material = ExtResource("mat_wood")
+size = Vector3(0.1, 0.37, 0.1)
+
+[sub_resource type="BoxMesh" id="st_Leg4"]
+material = ExtResource("mat_wood")
+size = Vector3(0.1, 0.37, 0.1)
+
+[sub_resource type="BoxMesh" id="st_MapSheet"]
 material = ExtResource("mat_plaster")
 size = Vector3(1.2, 0.02, 0.7)
+
+[sub_resource type="BoxShape3D" id="st_MapTableShape"]
+size = Vector3(1.6, 0.8, 0.9)
 
 [node name="CastleCassianRoom" instance=ExtResource("houseinterior")]
 map_id = "castle_cassian_room"
@@ -22,26 +45,19 @@ map_id = "castle_cassian_room"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0, -2.35)
 
 [node name="Shelf" parent="Props" instance=ExtResource("shelf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 0, -2.7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 0, -2.6)
 
 [node name="Shelf2" parent="Props" instance=ExtResource("shelf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, -2.7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, -2.6)
 
 [node name="Bed" parent="Props" instance=ExtResource("bed")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8, 0, -1.8)
-
-[node name="MapTable" parent="Props" instance=ExtResource("table")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9, 0, 1.3)
 
 [node name="GuestChair" parent="Props" instance=ExtResource("chair")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 2.1, 0, -1.0)
 
 [node name="Crate" parent="Props" instance=ExtResource("crate")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 0, 1.9)
-
-[node name="MapSheet" type="MeshInstance3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9, 0.83, 1.3)
-mesh = SubResource("hq_MapSheet")
 
 [node name="InspectMap" parent="." instance=ExtResource("inspectable")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9, 0, 2.1)
@@ -57,3 +73,34 @@ spawn_id = "from_cassian"
 [node name="Residents" type="Node3D" parent="."]
 script = ExtResource("castleresidentspawner")
 area_id = "cassian_room"
+
+[node name="MapTable" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9, 0, 1.3)
+
+[node name="Top" type="MeshInstance3D" parent="Props/MapTable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41, 0)
+mesh = SubResource("st_Top")
+
+[node name="Leg1" type="MeshInstance3D" parent="Props/MapTable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 0.185, -0.35)
+mesh = SubResource("st_Leg1")
+
+[node name="Leg2" type="MeshInstance3D" parent="Props/MapTable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.185, -0.35)
+mesh = SubResource("st_Leg2")
+
+[node name="Leg3" type="MeshInstance3D" parent="Props/MapTable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 0.185, 0.35)
+mesh = SubResource("st_Leg3")
+
+[node name="Leg4" type="MeshInstance3D" parent="Props/MapTable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.185, 0.35)
+mesh = SubResource("st_Leg4")
+
+[node name="MapSheet" type="MeshInstance3D" parent="Props/MapTable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47, 0)
+mesh = SubResource("st_MapSheet")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/MapTable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = SubResource("st_MapTableShape")
