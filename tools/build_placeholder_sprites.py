@@ -7,7 +7,8 @@ Jalankan dari folder proyek, sesudah tools/build_sprite_sheets.py:
 Semua path dibaca dari `assets` di data/json/characters.json, npcs.json, dan monsters.json. Yang
 dibuat:
     - `overworld_sprite`: hanya bila gambar mentahnya baru sebagian arah. Arah yang belum ada
-      meminjam arah terdekat. Bila belum ada gambar sama sekali, file ini dibiarkan kosong supaya
+      meminjam arah terdekat; bila baru ada gambar depan, arah lainnya dihitung `turn_sprites.py`
+      dari gambar itu (butuh letak mata di sprite_faces.json). Bila belum ada gambar sama sekali, file ini dibiarkan kosong supaya
       game memakai `sprite_sheet`.
     - `sprite_sheet`: disusun dari sheet overworld bila ada, bila belum berupa boneka berwarna
       kontras dengan inisial namanya.
@@ -24,7 +25,9 @@ import argparse
 import colorsys
 import json
 import math
+import os
 import sys
+from multiprocessing import Pool
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
@@ -33,10 +36,13 @@ from PIL.PngImagePlugin import PngInfo
 # Tanpa ini Python meninggalkan folder __pycache__ di tools/.
 sys.dont_write_bytecode = True
 from build_sprite_sheets import (  # noqa: E402
-    COLUMNS, DIRECTIONS, FRAME, ROWS, SPRITES, find_direction, join_sheets)
+    COLUMNS, DIRECTIONS, FRAME, ROWS, SPRITES, find_direction, join_sheets, limit_colors)
+from turn_sprites import fill_directions  # noqa: E402
 
 DATA = Path("data/json")
 MARK = "aulantasia_placeholder"
+# Catatan sheet yang arah lainnya dihitung dari gambar depan (tools/turn_sprites.py).
+TURNED = "dihitung dari arah depan"
 # Urutan baris sprite_sheet: CharacterSprite3D.Facing dari DOWN searah jarum jam sampai DOWN_RIGHT.
 # Tiap baris: (indeks di DIRECTIONS, dicerminkan).
 FACING_ROWS = [(0, False), (1, False), (2, False), (3, False), (4, False),
@@ -82,7 +88,15 @@ def build_partial_overworld(path: Path) -> bool:
         if nearest != index:
             borrowed.append(direction)
         chosen.append(sources[nearest])
-    save(join_sheets(chosen), path, f"arah {', '.join(borrowed) or 'lengkap'} dipinjam")
+    sheet = join_sheets(chosen)
+    if list(sources) == [0]:
+        # Baru ada gambar depan: arah lainnya dihitung, supaya tokohnya tetap terlihat menoleh.
+        turned = fill_directions(sheet, path.stem)
+        if turned is not sheet:
+            save(limit_colors(turned) if turned.width > FRAME * COLUMNS else turned, path,
+                 f"arah {', '.join(borrowed)} {TURNED}")
+            return True
+    save(sheet, path, f"arah {', '.join(borrowed) or 'lengkap'} dipinjam")
     return True
 
 
@@ -214,25 +228,30 @@ def main() -> None:
     if not SPRITES.is_dir():
         sys.exit("Jalankan dari folder proyek (assets/sprites tidak ditemukan).")
     dolls = []
+    walks = []
     battles = []
-    for entry in load_entries():
+    entries = load_entries()
+    overworlds = {to_path(entry["assets"], "overworld_sprite") for entry in entries} - {None}
+    with Pool(max(1, min(6, (os.cpu_count() or 2) - 2))) as pool:
+        pool.map(build_partial_overworld, sorted(filter(needs_build, overworlds)), chunksize=1)
+    for entry in entries:
         assets = entry["assets"]
         overworld = to_path(assets, "overworld_sprite")
         walk = to_path(assets, "sprite_sheet")
         battle = to_path(assets, "battle_sheet")
-        if overworld and needs_build(overworld):
-            build_partial_overworld(overworld)
         if walk and needs_build(walk):
             # Sheet pinjaman (mis. NPC Chapter 3 yang memakai sheet NPC lain) milik pemiliknya.
             is_own_sheet = overworld and (
                 walk.stem.removesuffix("_sheet") == overworld.stem.removesuffix("_overworld_sheet"))
             if is_own_sheet and overworld.exists():
-                build_walk_from_overworld(overworld, walk)
+                walks.append((overworld, walk))
             elif walk.stem == f"{entry['id']}_sheet":
                 # Sheet pinjaman dibuat oleh pemiliknya, jadi tidak boleh ditimpa boneka.
                 dolls.append((walk, entry["name"]))
         if battle and walk and needs_build(battle):
             battles.append((walk, battle))
+    with Pool(max(1, min(6, (os.cpu_count() or 2) - 2))) as pool:
+        pool.starmap(build_walk_from_overworld, dict.fromkeys(walks), chunksize=1)
     for index, (path, name) in enumerate(dolls):
         build_doll(path, name, index / len(dolls))
     for walk, battle in battles:

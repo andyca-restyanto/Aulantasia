@@ -2,7 +2,8 @@ class_name DialogueFacing
 extends Node
 ## Membuat semua pemeran saling berhadapan selama dialog di peta ini: yang mendengarkan menoleh ke
 ## pembicara, dan pembicara menoleh ke lawan bicaranya (pembicara berikutnya, atau sebelumnya bila
-## tidak ada). Yang sedang berjalan diikuti sampai berhenti.
+## tidak ada). Yang sedang berjalan diikuti sampai berhenti. Warga (NPCInteractable) yang berbicara
+## dengan rombongan selalu menghadap pemain, bukan rekan di sampingnya.
 ##
 ## Baris dengan `party_facing` (mis. "up") membuat pemain dan anggota party melihat ke arah itu,
 ## misalnya ke kota. Pemeran yang tidak punya baris di dialog itu tidak diubah arahnya.
@@ -56,12 +57,24 @@ func _process(_delta: float) -> void:
 			target_position = party_center
 		else:
 			var target: Node3D = _cast.get(_listener_id if id == _speaker_id else _speaker_id)
+			if member is NPCInteractable and _is_beside_player(target, party):
+				# Warga menghadap Raiden, bukan rekan yang berdiri di sampingnya.
+				target = player
 			if target == null or not target.visible:
 				continue
 			target_position = target.global_position
 		var direction: Vector3 = target_position - member.global_position
 		if direction.length() > MIN_DISTANCE * player.miniature_scale:
 			_turn(member, CharacterSprite3D.get_facing(Vector2(direction.x, direction.z)))
+
+
+## `true` bila lawan bicaranya rekan yang dimunculkan PartyStage di sekitar pemain, atau belum ada.
+func _is_beside_player(target: Node3D, party: Array[String]) -> bool:
+	if target == null:
+		return true
+	return (
+		target is DialogueActor and target.get_parent() is PartyStage
+		and party.has((target as DialogueActor).npc_id))
 
 
 func _is_party_member(id: String, party: Array[String]) -> bool:

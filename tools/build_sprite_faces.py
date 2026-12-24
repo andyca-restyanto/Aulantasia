@@ -25,6 +25,7 @@ from PIL import Image
 sys.dont_write_bytecode = True
 from build_sprite_normals import find_recolor_source  # noqa: E402
 from build_sprite_sheets import get_figure_scale  # noqa: E402
+from turn_sprites import turn_eyes  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SPRITES = ROOT / "assets" / "sprites"
@@ -208,7 +209,26 @@ def read_sheet(path: Path) -> dict:
         entry["chins"] = [chin * ratio for chin in entry["chins"]]
         entry["eyes"] = {
             frame: [[value * ratio for value in box] for box in boxes] for frame, boxes in entry["eyes"].items()}
+    if "dihitung dari arah depan" in read_note(path):
+        add_turned_eyes(entry, np.asarray(image))
     return entry
+
+
+def read_note(path: Path) -> str:
+    with Image.open(path) as image:
+        return str(image.info.get("aulantasia_placeholder", ""))
+
+
+def add_turned_eyes(entry: dict, sheet: np.ndarray) -> None:
+    """Mata arah tiga perempat yang dihitung `turn_sprites.py`: digeser dari arah depannya."""
+    size = sheet.shape[1] // COLUMNS
+    for column in range(COLUMNS):
+        boxes = entry["eyes"].get(str(column))
+        entry["eyes"].pop(str(ROWS_PER_DIRECTION * COLUMNS + column), None)
+        if boxes:
+            entry["eyes"][str(ROWS_PER_DIRECTION * COLUMNS + column)] = turn_eyes(
+                sheet[:size, column * size:(column + 1) * size], boxes, entry["chins"][0])
+    entry["chins"] = [entry["chins"][0]] * DIRECTIONS
 
 
 def get_eye_row(path: Path, name: str) -> int | None:
