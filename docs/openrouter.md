@@ -80,7 +80,18 @@ python tools/openrouter_nanobanana3.py --batch --config tools/openrouter_ch4.jso
 
 Setelah gambar mentah lengkap: `python tools/build_sprite_sheets.py --only char_ch4_ boss_ch4_ mon_ch4_ npc_ch4_` (sheet lama tidak ditulis ulang), `python tools/recolor_ch4_npcs.py`, `python tools/build_placeholder_sprites.py`, `python tools/build_sprite_faces.py`, lalu buka Godot.
 
-## 5. Bila gagal
+## 5. NPC Chapter 5
+
+`tools/openrouter_ch5_npcs.py` membaca prompt langsung dari [chapter5_npcs_prompts.md](chapter5_npcs_prompts.md). Yang bertanda ★ dibuat lebih dulu, yang sudah ada dilewati, dan hasilnya di `assets/sprites/ch5/`.
+
+```powershell
+python tools/openrouter_ch5_npcs.py --dry-run
+python tools/openrouter_ch5_npcs.py --star                                                # arah depan 39 NPC cerita
+python tools/openrouter_ch5_npcs.py                                                       # arah depan semuanya
+python tools/openrouter_ch5_npcs.py --star --directions frontleft left backleft back      # arah lain
+```
+
+## 6. Bila gagal
 
 | Pesan | Penyebab |
 |---|---|

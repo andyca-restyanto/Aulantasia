@@ -24,6 +24,7 @@ from PIL import Image
 # Tanpa ini Python meninggalkan folder __pycache__ di tools/.
 sys.dont_write_bytecode = True
 from build_sprite_normals import find_recolor_source  # noqa: E402
+from build_sprite_sheets import get_figure_scale  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SPRITES = ROOT / "assets" / "sprites"
@@ -53,10 +54,22 @@ EYE_ROWS: dict[str, int] = {
     "npc_ch4_kobold_citizen": 32, "npc_frostgate_grocer": 37,
     "char_ch5_hesta": 37, "char_ch5_ines": 33, "char_ch5_jossa": 42, "char_ch5_odalys": 39, "char_ch5_oswin": 32,
 }
+# Gambar NPC Chapter 5 (tools/openrouter_ch5_npcs.py) semuanya meniru satu sheet, jadi matanya selalu
+# setinggi ini di atas telapak kaki (piksel frame standar, sebelum tokohnya dikecilkan).
+TEMPLATE_PREFIX = "npc_ch5_"
+NOT_TEMPLATE = {"npc_ch5_willow_maelis"}
+TEMPLATE_EYE_HEIGHT = 97
 # Kotak mata tiap frame diam arah depan, untuk yang warna rambutnya terlalu mirip kulit.
 MANUAL_EYES: dict[str, list] = {
     "char_ch2_lyra": [[[57, y, 4, 5], [67, y, 4, 5]] for y in (33, 32, 33, 35)],
     "npc_misstown_moneylender": [[[58, 32, 5, 5], [67, 32, 5, 5]]] * 4,
+    "npc_ch5_amber_pim": [[[57, 62, 4, 5], [66, 62, 4, 5]]] * 4,
+    "npc_ch5_cinder_stig": [[[57, 53, 5, 4], [66, 53, 5, 4]]] * 4,
+    "npc_ch5_dust_innkeeper": [[[55, 31, 6, 4], [67, 31, 6, 4]]] * 4,
+    "npc_ch5_gate_innkeeper": [[[55, 32, 6, 4], [67, 32, 6, 4]]] * 4,
+    "npc_ch5_willow_ida": [[[56, 59, 5, 4], [66, 59, 5, 4]]] * 4,
+    "npc_ch5_willow_nils": [[[57, 64, 5, 5], [66, 64, 5, 5]]] * 4,
+    "npc_ch5_willow_tove": [[[57, 60, 5, 5], [66, 60, 5, 5]]] * 4,
 }
 # Mata kiri gambarnya tertutup rambut.
 ONE_EYED: set[str] = {"char_03", "npc_sylvanveil_rune_seller"}
@@ -198,20 +211,29 @@ def read_sheet(path: Path) -> dict:
     return entry
 
 
+def get_eye_row(path: Path, name: str) -> int | None:
+    if name in EYE_ROWS or name in NOT_TEMPLATE or path.parent != SPRITES or not name.startswith(TEMPLATE_PREFIX):
+        return EYE_ROWS.get(name)
+    return round(FRAME - 1 - TEMPLATE_EYE_HEIGHT * get_figure_scale(name))
+
+
 def find_face(path: Path, sheet: np.ndarray) -> dict:
     name = path.stem.removesuffix(Path(SUFFIX).stem)
+    eye_row = get_eye_row(path, name)
     entry: dict = {"chins": [], "eyes": {}}
     for direction in range(DIRECTIONS):
         y = direction * ROWS_PER_DIRECTION * FRAME
         entry["chins"].append(find_chin(sheet[y:y + FRAME, :FRAME]))
     for direction in EYE_DIRECTIONS[:1] if name in FRONT_ONLY else EYE_DIRECTIONS:
         row = direction * ROWS_PER_DIRECTION
+        if direction and np.array_equal(sheet[row * FRAME:(row + 1) * FRAME], sheet[:FRAME]):
+            break  # Arah pinjaman; matanya disalin dari arah depan di bawah.
         near = None
         frames = []
         for column in range(COLUMNS):
             frame = sheet[row * FRAME:(row + 1) * FRAME, column * FRAME:(column + 1) * FRAME]
-            score, boxes = find_eyes(frame, direction == 0, near, EYE_ROWS.get(name))
-            if score < MIN_SCORE and name not in EYE_ROWS:
+            score, boxes = find_eyes(frame, direction == 0, near, eye_row)
+            if score < MIN_SCORE and eye_row is None:
                 break
             near = near or boxes[0][:2] + boxes[1][:2]
             frames.append([trim(frame, box) for box in boxes])
@@ -229,6 +251,11 @@ def find_face(path: Path, sheet: np.ndarray) -> dict:
                 entry["eyes"][str(row * COLUMNS + column)] = boxes
     for column, boxes in enumerate(MANUAL_EYES.get(name, [])):
         entry["eyes"][str(column)] = boxes
+    borrowed = ROWS_PER_DIRECTION * FRAME
+    if np.array_equal(sheet[borrowed:borrowed + FRAME], sheet[:FRAME]):
+        entry["eyes"].update({
+            str(ROWS_PER_DIRECTION * COLUMNS + column): entry["eyes"][str(column)]
+            for column in range(COLUMNS) if str(column) in entry["eyes"]})
     return entry
 
 
@@ -243,6 +270,7 @@ def preview(entries: dict, files: dict[str, Path], folder: Path) -> None:
         for index in (0, 2, 12):
             frame = sheet.crop((index % 4 * FRAME, index // 4 * FRAME,
                                 index % 4 * FRAME + FRAME, index // 4 * FRAME + FRAME))
+            top = min(68, max(4, (frame.getbbox() or (0, 4))[1] - 2))
             for closed in (False, True):
                 image = frame.copy()
                 if closed:
@@ -250,7 +278,7 @@ def preview(entries: dict, files: dict[str, Path], folder: Path) -> None:
                         x, y, width, tall = (value // ratio for value in box)
                         image.paste(entry.get("skin", "#fbd3a9"), (x, y, x + width, y + tall))
                         image.paste("#3a2418", (x, y + tall - 2, x + width, y + tall - 1))
-                tiles.append(image.crop((36, 4, 36 + 56, 60)).resize((112, 112), 0))
+                tiles.append(image.crop((36, top, 36 + 56, top + 56)).resize((112, 112), 0))
     per_row = 18
     page = 18 * 8
     for number in range(0, len(tiles), page):

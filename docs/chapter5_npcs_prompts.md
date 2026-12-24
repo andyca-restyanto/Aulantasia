@@ -2337,7 +2337,7 @@ Simpan → `assets/sprites/npc_ch5_palm_tilda_overworld_sheet.jpeg`
 ```text
 STYLE: 16-bit/32-bit HD-2D JRPG character sprite sheet, Suikoden 2 remaster pixel art style, clean hand-placed pixels, crisp pixel edges, dark outline, rich cel-shaded ramps, soft top-left key light, full body, top-down 35-degree isometric perspective, body upright, compact heroic proportions about 4 heads tall.
 Use the attached sheet ONLY as the reference for pixel art style, pixel size, outline, lighting, the 4 x 3 layout and the pose of every cell. Replace the person with a completely NEW character; nothing of the hair, face, body shape or clothes in the attached sheet remains.
-CHARACTER: a loud rope seller and former pirate of 38, muscular, dark braided hair with beads, gap-toothed grin. Wearing dark teal vest, bare arms with rope bracelets, thick rope coils over both shoulders. Regional style of the town: warm southern harbour: light cotton, bare arms, sashes, tanned skin, shell and rope jewellery, sea-worn colours. No bright or saturated green anywhere on the figure.
+CHARACTER: a loud woman of 38, rope seller and former pirate, muscular female build, feminine beardless face, dark braided hair with beads, gap-toothed grin. Wearing dark teal vest, bare arms with rope bracelets, thick rope coils over both shoulders. Regional style of the town: warm southern harbour: light cotton, bare arms, sashes, tanned skin, shell and rope jewellery, sea-worn colours. No bright or saturated green anywhere on the figure.
 HANDS: if the description says that an item is held in a hand or arm, it stays in the same place in all 12 cells; otherwise both hands are empty and relaxed. No weapon in the hands.
 PALETTE: #2E6470 dark teal, #B89A64 rope, #B83A2E red sash.
 DIRECTION: all 12 cells face straight toward the viewer (front view).
@@ -2702,7 +2702,7 @@ Simpan → `assets/sprites/npc_ch5_raven_gisela_overworld_sheet.jpeg`
 ```text
 STYLE: 16-bit/32-bit HD-2D JRPG character sprite sheet, Suikoden 2 remaster pixel art style, clean hand-placed pixels, crisp pixel edges, dark outline, rich cel-shaded ramps, soft top-left key light, full body, top-down 35-degree isometric perspective, body upright, compact heroic proportions about 4 heads tall.
 Use the attached sheet ONLY as the reference for pixel art style, pixel size, outline, lighting, the 4 x 3 layout and the pose of every cell. Replace the person with a completely NEW character; nothing of the hair, face, body shape or clothes in the attached sheet remains.
-CHARACTER: a tiny fearless old raven keeper of 80, white hair with one black feather in it, hawk nose, bright black eyes. Wearing dark blue-grey shawl dotted with bird crumbs, thick leather falconry glove on the left hand. Regional style of the town: occupied old capital under curfew: muted dark wool, long coats, lowered shoulders, small hidden touches of colour. No bright or saturated green anywhere on the figure.
+CHARACTER: a tiny fearless old woman of 80, a grandmother and raven keeper, soft wrinkled feminine face, white hair with one black feather in it, hawk nose, bright black eyes. Wearing dark blue-grey shawl dotted with bird crumbs, thick leather falconry glove on the left hand. Regional style of the town: occupied old capital under curfew: muted dark wool, long coats, lowered shoulders, small hidden touches of colour. No bright or saturated green anywhere on the figure.
 HANDS: if the description says that an item is held in a hand or arm, it stays in the same place in all 12 cells; otherwise both hands are empty and relaxed. No weapon in the hands.
 PALETTE: #3E4666 blue grey, #ECE8E4 white, #5A4030 glove.
 DIRECTION: all 12 cells face straight toward the viewer (front view).
@@ -2995,7 +2995,7 @@ text, letters, numbers, watermark, logo, grid lines, cell borders, frame, cast s
 
 ## Memasang ke game
 
-1. Simpan semua gambar mentah `.jpeg` langsung di `assets/sprites/`. Folder `assets/sprites/ch5/` tidak dibaca skripnya.
+1. Simpan semua gambar mentah `.jpeg` di `assets/sprites/ch5/`, atau buat lewat OpenRouter dengan `python tools/openrouter_ch5_npcs.py` (lihat [openrouter.md](openrouter.md)). Tinggi Dwarf, Kobold, dan anak disesuaikan sendiri saat dipotong.
 2. Potong dan bersihkan latarnya:
 
    ```
@@ -3009,7 +3009,7 @@ text, letters, numbers, watermark, logo, grid lines, cell borders, frame, cast s
 import json
 import re
 from pathlib import Path
-S = Path("assets/sprites")
+S = Path("assets/sprites/ch5")
 RES = "res://assets/sprites/"
 # ID data yang nama gambarnya berbeda.
 ART = {"char_ch5_maelis": "npc_ch5_willow_maelis"}

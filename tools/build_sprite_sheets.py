@@ -28,7 +28,9 @@ perlu digambar: CharacterSprite3D mencerminkan arah kiri dengan flip_h.
 
 import argparse
 import os
+import re
 import sys
+from functools import cache
 from multiprocessing import Pool
 from pathlib import Path
 
@@ -63,6 +65,11 @@ WIDE_STEMS = {
     f"{name}_battle_sheet" for name in (
         "boss_ch5_drace", "boss_ch5_ember_warden", "boss_ch5_iron_reaper", "boss_ch5_morgrund",
         "boss_ch5_rotroot", "char_ch5_hesta", "char_ch5_varek", "mon_ch5_war_raven")}
+# Tinggi tokoh di selnya menurut prompt-nya. AI sering menggambar Dwarf, Kobold, dan anak setinggi
+# orang dewasa; yang seperti itu dikecilkan ke tinggi ini, semua arahnya dengan angka yang sama.
+HEIGHT_PROMPTS = Path("docs/chapter5_npcs_prompts.md")
+HEIGHT_PATTERN = re.compile(r"\(`(\w+)`\)(?:(?!^### ).)*?figure height about (\d+)%", re.S | re.M)
+ADULT_HEIGHT = 0.85
 # Batas hijau terhadap merah di sheet itu: emas paling kuning masih di bawahnya.
 GOLD_GREEN_RATIO = 0.9
 
@@ -251,11 +258,44 @@ def limit_colors(sheet: Image.Image) -> Image.Image:
     return Image.fromarray(pixels)
 
 
+@cache
+def read_figure_heights() -> dict[str, float]:
+    if not HEIGHT_PROMPTS.exists():
+        return {}
+    found = HEIGHT_PATTERN.findall(HEIGHT_PROMPTS.read_text(encoding="utf-8"))
+    return {character_id: int(height) / 100 for character_id, height in found}
+
+
+@cache
+def get_figure_scale(character_id: str) -> float:
+    """Pengecil tokoh yang digambar lebih tinggi daripada prompt-nya; 1 bila tidak perlu."""
+    target = read_figure_heights().get(character_id, ADULT_HEIGHT)
+    front = find_source(f"{character_id}_overworld_sheet")
+    if target >= ADULT_HEIGHT or front is None:
+        return 1.0
+    source = Image.open(front).convert("RGB")
+    _, alpha = key_out_green(np.asarray(source))
+    cell = source.height / ROWS
+    # Baris pertama = pose diam; barisan tipis di tepi atas dan bawah bukan badan.
+    filled = np.nonzero((alpha[:round(cell)] > 0.5).sum(axis=1) > COLUMNS * 4)[0]
+    return min(1.0, target / ((filled[-1] - filled[0] + 1) / cell))
+
+
+def shrink_figure(cell: Image.Image, scale: float) -> Image.Image:
+    """Mengecilkan tokoh dengan memperlebar latar selnya, jadi ukuran pikselnya tetap seragam."""
+    if scale >= 1.0:
+        return cell
+    result = Image.new("RGB", [round(side / scale) for side in cell.size], CHROMA_GREEN)
+    result.paste(cell, ((result.width - cell.width) // 2, result.height - cell.height))
+    return result
+
+
 def build_sheet(path: Path, size: int = FRAME) -> Image.Image:
     source = Image.open(path).convert("RGB")
     if not is_square(source):
         source = pad_cells(source) if path.stem in WIDE_STEMS else square_cells(source)
     width, height = source.width / COLUMNS, source.height / ROWS
+    scale = get_figure_scale(path.stem.partition("_overworld_")[0]) if "_overworld_" in path.stem else 1.0
     sheet = Image.new("RGBA", (size * COLUMNS, size * ROWS))
     for row in range(ROWS):
         for column in range(COLUMNS):
@@ -263,7 +303,7 @@ def build_sheet(path: Path, size: int = FRAME) -> Image.Image:
                 (column + CELL_INSET) * width, (row + CELL_INSET) * height,
                 (column + 1 - CELL_INSET) * width, (row + 1 - CELL_INSET) * height]
             frame = build_frame(
-                source.crop([round(value) for value in box]), size, size > FRAME)
+                shrink_figure(source.crop([round(value) for value in box]), scale), size, size > FRAME)
             if path.stem in TRANSLUCENT_STEMS:
                 frame = remove_green_tint(frame)
             sheet.paste(frame, (column * size, row * size))
