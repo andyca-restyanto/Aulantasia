@@ -42,7 +42,7 @@ MARKS = ((0.2, -4.6), (26.4, 9.4), (-7.6, 15.2))
 VERSES = ((-17.4, -4.6), (9.4, -4.6), (-27.4, 11.4), (15.0, 15.2))
 # Palmreach: kendi minyak Ormond dan bahan kuali Jossa.
 OILS = ((9.6, 15.0), (16.8, -1.0), (21.0, 11.2))
-# Ravenholt: keranjang loteng murid Maelis, dan kurungan empat gagak pos Nenek Gisela.
+# Ravenholt: keranjang loteng murid Maelis, dan kurungan empat gagak pos Kakek Gohan.
 BASKETS = ((-8.6, 11.8), (7.4, 11.8), (14.9, 11.8))
 RAVENS = ((-18.4, -4.4), (9.6, -4.4), (-13.4, 15.8), (-27.4, -1.0))
 FOODS = ((-0.8, 15.0), (-27.2, 11.6), (26.4, 6.2))
@@ -999,7 +999,7 @@ def build_marshal_office():
 
 
 def build_prison():
-    """Penjara di bawah balai kota: Varek menjaga jeruji, Nenek Gisela di baliknya (5.8.4, saat masuk)."""
+    """Penjara di bawah balai kota: Varek menjaga jeruji, Kakek Gohan di baliknya (5.8.4, saat masuk)."""
     s = interior_scene("RavenholtPrison", "southern_ravenholt_prison", "from_prison", (3.9, 0, 1.7), "interiors/RavenholtHall")
     # Lapisan batu di atas lantai, dinding, dan jendela rumah kayunya: ruang bawah tanah tanpa cahaya luar.
     brick = s.res("Material", "res://assets/textures/mat_stone_brick.tres")

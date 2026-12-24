@@ -2570,7 +2570,7 @@ Ciri kota (sudah termasuk di prompt warganya): occupied old capital under curfew
 |  | Nona Edda-Lise | `npc_ch5_raven_rune_seller` | Penjual Rune | manusia |
 |  | Ruprecht | `npc_ch5_raven_smith` | Murid pandai besi | manusia |
 | ★ | Wendel | `npc_ch5_raven_wendel` | Tukang lampu | manusia |
-| ★ | Nenek Gisela | `npc_ch5_raven_gisela` | Penjaga gagak pos | manusia |
+| ★ | Kakek Gohan | `npc_ch5_raven_gisela` | Penjaga gagak pos | manusia |
 | ★ | Pak Albrecht | `npc_ch5_raven_bookbinder` | Penjilid buku | manusia |
 | ★ | Bu Rosamund | `npc_ch5_raven_tailor` | Penjahit | manusia |
 |  | Pak Ottokar | `npc_ch5_raven_clockmaker` | Tukang jam | manusia |
@@ -2695,14 +2695,14 @@ ANATOMY: natural clearly drawn eyes of equal size, symmetrical face, two arms, t
 BACKGROUND: perfectly flat solid chroma green background #00FF00 in every cell. No text, no numbers, no grid lines, no borders, no shadow, no ground, no scenery, no glow.
 ```
 
-### Nenek Gisela (`npc_ch5_raven_gisela`) ★
+### Kakek Gohan (`npc_ch5_raven_gisela`) ★
 
 Simpan → `assets/sprites/npc_ch5_raven_gisela_overworld_sheet.jpeg`
 
 ```text
 STYLE: 16-bit/32-bit HD-2D JRPG character sprite sheet, Suikoden 2 remaster pixel art style, clean hand-placed pixels, crisp pixel edges, dark outline, rich cel-shaded ramps, soft top-left key light, full body, top-down 35-degree isometric perspective, body upright, compact heroic proportions about 4 heads tall.
 Use the attached sheet ONLY as the reference for pixel art style, pixel size, outline, lighting, the 4 x 3 layout and the pose of every cell. Replace the person with a completely NEW character; nothing of the hair, face, body shape or clothes in the attached sheet remains.
-CHARACTER: a tiny fearless old woman of 80, a grandmother and raven keeper, soft wrinkled feminine face, white hair with one black feather in it, hawk nose, bright black eyes. Wearing dark blue-grey shawl dotted with bird crumbs, thick leather falconry glove on the left hand. Regional style of the town: occupied old capital under curfew: muted dark wool, long coats, lowered shoulders, small hidden touches of colour. No bright or saturated green anywhere on the figure.
+CHARACTER: a small fearless old man of 80, a grandfather and raven keeper, wrinkled face, white hair with one black feather in it, hawk nose, bright black eyes. Wearing dark blue-grey shawl dotted with bird crumbs, thick leather falconry glove on the left hand. Regional style of the town: occupied old capital under curfew: muted dark wool, long coats, lowered shoulders, small hidden touches of colour. No bright or saturated green anywhere on the figure.
 HANDS: if the description says that an item is held in a hand or arm, it stays in the same place in all 12 cells; otherwise both hands are empty and relaxed. No weapon in the hands.
 PALETTE: #3E4666 blue grey, #ECE8E4 white, #5A4030 glove.
 DIRECTION: all 12 cells face straight toward the viewer (front view).
