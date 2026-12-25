@@ -1,0 +1,241 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/tex_plaster.png" id="tex_plaster"]
+[ext_resource type="Texture2D" path="res://assets/textures/tex_sand.png" id="tex_sand"]
+
+[sub_resource type="StandardMaterial3D" id="NisanStone"]
+albedo_color = Color(0.6, 0.62, 0.7, 1)
+roughness = 0.95
+uv1_scale = Vector3(0.8, 0.8, 0.8)
+albedo_texture = ExtResource("tex_plaster")
+uv1_triplanar = true
+texture_filter = 2
+
+[sub_resource type="StandardMaterial3D" id="EdgeStone"]
+albedo_color = Color(0.52, 0.52, 0.58, 1)
+roughness = 0.95
+uv1_scale = Vector3(0.8, 0.8, 0.8)
+albedo_texture = ExtResource("tex_plaster")
+uv1_triplanar = true
+texture_filter = 2
+
+[sub_resource type="StandardMaterial3D" id="Carving"]
+albedo_color = Color(0.24, 0.2, 0.19, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="MoundSand"]
+albedo_color = Color(0.88, 0.84, 0.78, 1)
+roughness = 0.95
+uv1_scale = Vector3(0.4, 0.4, 0.4)
+albedo_texture = ExtResource("tex_sand")
+uv1_triplanar = true
+texture_filter = 2
+
+[sub_resource type="SphereMesh" id="MoundMesh"]
+material = SubResource("MoundSand")
+radius = 0.5
+height = 0.5
+is_hemisphere = true
+radial_segments = 20
+rings = 8
+
+[sub_resource type="SphereMesh" id="Edge1Mesh"]
+material = SubResource("EdgeStone")
+radius = 0.09
+height = 0.135
+radial_segments = 7
+rings = 4
+
+[sub_resource type="SphereMesh" id="Edge2Mesh"]
+material = SubResource("EdgeStone")
+radius = 0.093
+height = 0.14
+radial_segments = 7
+rings = 4
+
+[sub_resource type="SphereMesh" id="Edge3Mesh"]
+material = SubResource("EdgeStone")
+radius = 0.092
+height = 0.138
+radial_segments = 7
+rings = 4
+
+[sub_resource type="SphereMesh" id="Edge4Mesh"]
+material = SubResource("EdgeStone")
+radius = 0.097
+height = 0.146
+radial_segments = 7
+rings = 4
+
+[sub_resource type="SphereMesh" id="Edge5Mesh"]
+material = SubResource("EdgeStone")
+radius = 0.085
+height = 0.128
+radial_segments = 7
+rings = 4
+
+[sub_resource type="SphereMesh" id="Edge6Mesh"]
+material = SubResource("EdgeStone")
+radius = 0.093
+height = 0.14
+radial_segments = 7
+rings = 4
+
+[sub_resource type="SphereMesh" id="Edge7Mesh"]
+material = SubResource("EdgeStone")
+radius = 0.08
+height = 0.12
+radial_segments = 7
+rings = 4
+
+[sub_resource type="SphereMesh" id="Edge8Mesh"]
+material = SubResource("EdgeStone")
+radius = 0.093
+height = 0.14
+radial_segments = 7
+rings = 4
+
+[sub_resource type="SphereMesh" id="Edge9Mesh"]
+material = SubResource("EdgeStone")
+radius = 0.093
+height = 0.14
+radial_segments = 7
+rings = 4
+
+[sub_resource type="SphereMesh" id="Edge10Mesh"]
+material = SubResource("EdgeStone")
+radius = 0.079
+height = 0.118
+radial_segments = 7
+rings = 4
+
+[sub_resource type="BoxMesh" id="FootMesh"]
+material = SubResource("NisanStone")
+size = Vector3(0.46, 0.12, 0.2)
+
+[sub_resource type="BoxMesh" id="SlabMesh"]
+material = SubResource("NisanStone")
+size = Vector3(0.36, 0.5, 0.11)
+
+[sub_resource type="CylinderMesh" id="CapMesh"]
+material = SubResource("NisanStone")
+top_radius = 0.18
+bottom_radius = 0.18
+height = 0.1
+radial_segments = 20
+
+[sub_resource type="BoxMesh" id="RayMesh"]
+material = SubResource("Carving")
+size = Vector3(0.16, 0.022, 0.02)
+
+[sub_resource type="BoxMesh" id="RayMesh"]
+material = SubResource("Carving")
+size = Vector3(0.16, 0.022, 0.02)
+
+[sub_resource type="BoxMesh" id="RayMesh"]
+material = SubResource("Carving")
+size = Vector3(0.16, 0.022, 0.02)
+
+[sub_resource type="BoxMesh" id="RayMesh"]
+material = SubResource("Carving")
+size = Vector3(0.16, 0.022, 0.02)
+
+[sub_resource type="BoxMesh" id="Line1Mesh"]
+material = SubResource("Carving")
+size = Vector3(0.22, 0.024, 0.02)
+
+[sub_resource type="BoxMesh" id="Line2Mesh"]
+material = SubResource("Carving")
+size = Vector3(0.16, 0.024, 0.02)
+
+[sub_resource type="BoxShape3D" id="Collider"]
+size = Vector3(0.74, 0.6, 1.26)
+
+[node name="GraveA" type="StaticBody3D"]
+
+[node name="Mound" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.5, 0, 0, 0, 0.42, 0, 0, 0, 1.02, 0, 0, 0.1)
+mesh = SubResource("MoundMesh")
+
+[node name="Edge1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.7771, 0, 0.6293, 0, 1.0000, 0, -0.6293, 0, 0.7771, -0.276, 0.041, -0.267)
+mesh = SubResource("Edge1Mesh")
+
+[node name="Edge2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9903, 0, 0.1392, 0, 1.0000, 0, -0.1392, 0, 0.9903, -0.276, 0.042, -0.041)
+mesh = SubResource("Edge2Mesh")
+
+[node name="Edge3" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9613, 0, 0.2756, 0, 1.0000, 0, -0.2756, 0, 0.9613, -0.296, 0.041, 0.209)
+mesh = SubResource("Edge3Mesh")
+
+[node name="Edge4" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9703, 0, 0.2419, 0, 1.0000, 0, -0.2419, 0, 0.9703, -0.299, 0.044, 0.425)
+mesh = SubResource("Edge4Mesh")
+
+[node name="Edge5" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.5150, 0, 0.8572, 0, 1.0000, 0, -0.8572, 0, 0.5150, 0.289, 0.038, -0.228)
+mesh = SubResource("Edge5Mesh")
+
+[node name="Edge6" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9272, 0, 0.3746, 0, 1.0000, 0, -0.3746, 0, 0.9272, 0.277, 0.042, 0.009)
+mesh = SubResource("Edge6Mesh")
+
+[node name="Edge7" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9063, 0, 0.4226, 0, 1.0000, 0, -0.4226, 0, 0.9063, 0.276, 0.036, 0.219)
+mesh = SubResource("Edge7Mesh")
+
+[node name="Edge8" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.6018, 0, 0.7986, 0, 1.0000, 0, -0.7986, 0, 0.6018, 0.304, 0.042, 0.449)
+mesh = SubResource("Edge8Mesh")
+
+[node name="Edge9" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.8192, 0, 0.5736, 0, 1.0000, 0, -0.5736, 0, 0.8192, -0.130, 0.042, 0.636)
+mesh = SubResource("Edge9Mesh")
+
+[node name="Edge10" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.0175, 0, 0.9998, 0, 1.0000, 0, -0.9998, 0, 0.0175, 0.110, 0.036, 0.631)
+mesh = SubResource("Edge10Mesh")
+
+[node name="Nisan" type="Node3D" parent="."]
+transform = Transform3D(0.9986, -0.0523, 0, 0.0523, 0.9986, 0, 0, 0, 1, 0, 0, -0.44)
+
+[node name="Foot" type="MeshInstance3D" parent="Nisan"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.050, 0.000)
+mesh = SubResource("FootMesh")
+
+[node name="Slab" type="MeshInstance3D" parent="Nisan"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.250, 0.000)
+mesh = SubResource("SlabMesh")
+
+[node name="Cap" type="MeshInstance3D" parent="Nisan"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.5, 0)
+mesh = SubResource("CapMesh")
+
+[node name="Ray1" type="MeshInstance3D" parent="Nisan"]
+transform = Transform3D(1.0000, -0.0000, 0, 0.0000, 1.0000, 0, 0, 0, 1, 0, 0.48, 0.0565)
+mesh = SubResource("RayMesh")
+
+[node name="Ray2" type="MeshInstance3D" parent="Nisan"]
+transform = Transform3D(0.7071, -0.7071, 0, 0.7071, 0.7071, 0, 0, 0, 1, 0, 0.48, 0.0570)
+mesh = SubResource("RayMesh")
+
+[node name="Ray3" type="MeshInstance3D" parent="Nisan"]
+transform = Transform3D(0.0000, -1.0000, 0, 1.0000, 0.0000, 0, 0, 0, 1, 0, 0.48, 0.0575)
+mesh = SubResource("RayMesh")
+
+[node name="Ray4" type="MeshInstance3D" parent="Nisan"]
+transform = Transform3D(-0.7071, -0.7071, 0, 0.7071, -0.7071, 0, 0, 0, 1, 0, 0.48, 0.0580)
+mesh = SubResource("RayMesh")
+
+[node name="Line1" type="MeshInstance3D" parent="Nisan"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.340, 0.056)
+mesh = SubResource("Line1Mesh")
+
+[node name="Line2" type="MeshInstance3D" parent="Nisan"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.280, 0.056)
+mesh = SubResource("Line2Mesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.300, 0.080)
+shape = SubResource("Collider")

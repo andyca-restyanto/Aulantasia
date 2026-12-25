@@ -1,0 +1,99 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/textures/mat_stone_brick.tres" id="mat_stone_brick"]
+[ext_resource type="Material" path="res://assets/textures/mat_rock.tres" id="mat_rock"]
+[ext_resource type="Shader" path="res://assets/textures/tunnel.gdshader" id="shader"]
+[ext_resource type="Texture2D" path="res://assets/textures/tex_rock.png" id="rock"]
+
+[sub_resource type="ShaderMaterial" id="inside"]
+shader = ExtResource("shader")
+shader_parameter/rock_texture = ExtResource("rock")
+shader_parameter/half_depth = 1.6
+shader_parameter/mouth_light = 1.3
+
+[sub_resource type="BoxMesh" id="InsideMesh"]
+material = SubResource("inside")
+size = Vector3(2.2, 2.55, 3.2)
+
+[sub_resource type="BoxMesh" id="m0"]
+material = ExtResource("mat_stone_brick")
+size = Vector3(0.8, 2.9, 3.3)
+
+[sub_resource type="BoxShape3D" id="s0"]
+size = Vector3(0.8, 2.9, 3.3)
+
+[sub_resource type="BoxMesh" id="m1"]
+material = ExtResource("mat_stone_brick")
+size = Vector3(0.8, 2.9, 3.3)
+
+[sub_resource type="BoxShape3D" id="s1"]
+size = Vector3(0.8, 2.9, 3.3)
+
+[sub_resource type="BoxMesh" id="m2"]
+material = ExtResource("mat_stone_brick")
+size = Vector3(2.3, 0.35, 3.26)
+
+[sub_resource type="BoxMesh" id="m3"]
+material = ExtResource("mat_stone_brick")
+size = Vector3(0.6, 2.96, 0.7)
+
+[sub_resource type="BoxShape3D" id="s3"]
+size = Vector3(0.6, 2.96, 0.7)
+
+[sub_resource type="BoxMesh" id="m4"]
+material = ExtResource("mat_stone_brick")
+size = Vector3(0.6, 2.96, 0.7)
+
+[sub_resource type="BoxShape3D" id="s4"]
+size = Vector3(0.6, 2.96, 0.7)
+
+[sub_resource type="BoxMesh" id="m5"]
+material = ExtResource("mat_rock")
+size = Vector3(3.9, 0.5, 1.1)
+
+[node name="TunnelArch" type="StaticBody3D"]
+
+[node name="Inside" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.287, -1.5)
+cast_shadow = 0
+mesh = SubResource("InsideMesh")
+
+[node name="WallLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.51, 1.45, -1.5)
+mesh = SubResource("m0")
+
+[node name="WallLeftShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.51, 1.45, -1.5)
+shape = SubResource("s0")
+
+[node name="WallRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.51, 1.45, -1.5)
+mesh = SubResource("m1")
+
+[node name="WallRightShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.51, 1.45, -1.5)
+shape = SubResource("s1")
+
+[node name="Roof" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.74, -1.5)
+mesh = SubResource("m2")
+
+[node name="PillarLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.42, 1.48, 0.3)
+mesh = SubResource("m3")
+
+[node name="PillarLeftShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.42, 1.48, 0.3)
+shape = SubResource("s3")
+
+[node name="PillarRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.42, 1.48, 0.3)
+mesh = SubResource("m4")
+
+[node name="PillarRightShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.42, 1.48, 0.3)
+shape = SubResource("s4")
+
+[node name="Lintel" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.12, 0.16)
+mesh = SubResource("m5")

@@ -1,0 +1,120 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/textures/mat_charred.tres" id="mat_charred"]
+[ext_resource type="Texture2D" path="res://assets/textures/tex_charred.png" id="tex_charred"]
+[ext_resource type="Texture2D" path="res://assets/textures/tex_cloth_cream.png" id="tex_cloth_cream"]
+
+[sub_resource type="StandardMaterial3D" id="Soot"]
+albedo_color = Color(0.34, 0.3, 0.28, 1)
+roughness = 0.95
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+albedo_texture = ExtResource("tex_charred")
+uv1_triplanar = true
+texture_filter = 2
+
+[sub_resource type="StandardMaterial3D" id="Rag"]
+albedo_color = Color(0.5, 0.24, 0.18, 1)
+roughness = 0.95
+uv1_scale = Vector3(0.4, 0.4, 0.4)
+albedo_texture = ExtResource("tex_cloth_cream")
+uv1_triplanar = true
+texture_filter = 2
+
+[sub_resource type="CylinderMesh" id="AshMesh"]
+material = SubResource("Soot")
+top_radius = 1.25
+bottom_radius = 1.3
+height = 0.03
+radial_segments = 18
+
+[sub_resource type="CylinderMesh" id="Pole1Mesh"]
+material = ExtResource("mat_charred")
+top_radius = 0.035
+bottom_radius = 0.06
+height = 1.5
+radial_segments = 8
+
+[sub_resource type="CylinderMesh" id="Pole2Mesh"]
+material = ExtResource("mat_charred")
+top_radius = 0.035
+bottom_radius = 0.06
+height = 1.1
+radial_segments = 8
+
+[sub_resource type="CylinderMesh" id="Pole3Mesh"]
+material = ExtResource("mat_charred")
+top_radius = 0.035
+bottom_radius = 0.06
+height = 0.7
+radial_segments = 8
+
+[sub_resource type="CylinderMesh" id="Pole4Mesh"]
+material = ExtResource("mat_charred")
+top_radius = 0.035
+bottom_radius = 0.06
+height = 1.35
+radial_segments = 8
+
+[sub_resource type="CylinderMesh" id="FallenMesh"]
+material = ExtResource("mat_charred")
+top_radius = 0.05
+bottom_radius = 0.05
+height = 1.7
+radial_segments = 8
+
+[sub_resource type="BoxMesh" id="Rag1Mesh"]
+material = SubResource("Rag")
+size = Vector3(0.7, 0.05, 0.4)
+
+[sub_resource type="BoxMesh" id="Rag2Mesh"]
+material = SubResource("Rag")
+size = Vector3(0.5, 0.05, 0.34)
+
+[sub_resource type="BoxMesh" id="BoxMesh"]
+material = ExtResource("mat_charred")
+size = Vector3(0.5, 0.4, 0.4)
+
+[sub_resource type="BoxShape3D" id="Collider"]
+size = Vector3(2.1, 1.2, 1.3)
+
+[node name="BurntCamp" type="StaticBody3D"]
+
+[node name="Ash" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.008, 0.000)
+mesh = SubResource("AshMesh")
+
+[node name="Pole1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9613, 0.2756, 0, -0.2756, 0.9613, 0, 0, 0, 1, -0.95, 0.69, -0.5)
+mesh = SubResource("Pole1Mesh")
+
+[node name="Pole2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9135, -0.4067, 0, 0.4067, 0.9135, 0, 0, 0, 1, 0.95, 0.506, -0.5)
+mesh = SubResource("Pole2Mesh")
+
+[node name="Pole3" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9848, -0.1736, 0, 0.1736, 0.9848, 0, 0, 0, 1, -0.9, 0.322, 0.55)
+mesh = SubResource("Pole3Mesh")
+
+[node name="Pole4" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.8660, 0.5000, 0, -0.5000, 0.8660, 0, 0, 0, 1, 0.85, 0.621, 0.5)
+mesh = SubResource("Pole4Mesh")
+
+[node name="Fallen" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.0698, -0.9976, 0, 0.9976, 0.0698, 0, 0, 0, 1, 0.1, 0.12, 0.1)
+mesh = SubResource("FallenMesh")
+
+[node name="Rag1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9135, 0, 0.4067, 0, 1.0000, 0, -0.4067, 0, 0.9135, -0.450, 0.050, 0.420)
+mesh = SubResource("Rag1Mesh")
+
+[node name="Rag2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.7880, 0, -0.6157, 0, 1.0000, 0, 0.6157, 0, 0.7880, 0.500, 0.045, -0.300)
+mesh = SubResource("Rag2Mesh")
+
+[node name="Box" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9511, 0, 0.3090, 0, 1.0000, 0, -0.3090, 0, 0.9511, -0.300, 0.200, -0.450)
+mesh = SubResource("BoxMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.600, 0.000)
+shape = SubResource("Collider")
