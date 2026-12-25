@@ -12,8 +12,9 @@
 [ext_resource type="PackedScene" path="res://scenes/world/props/Fence.tscn" id="fence"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/CaveCliff.tscn" id="cavecliff"]
 [ext_resource type="Script" path="res://scripts/world/MapExit.gd" id="mapexit"]
-[ext_resource type="PackedScene" path="res://scenes/world/props/MineEntrance.tscn" id="mineentrance"]
-[ext_resource type="PackedScene" path="res://scenes/world/DoorPortal3D.tscn" id="doorportal3d"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/TunnelMouth.tscn" id="tunnelmouth"]
+[ext_resource type="Script" path="res://scripts/world/FlagBarrier.gd" id="flagbarrier"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Barricade.tscn" id="barricade"]
 [ext_resource type="PackedScene" path="res://scenes/world/Inspectable.tscn" id="inspectable"]
 [ext_resource type="Script" path="res://scripts/world/EncounterManager.gd" id="encountermanager"]
 [ext_resource type="Script" path="res://scripts/world/DialogueFacing.gd" id="dialoguefacing"]
@@ -84,6 +85,12 @@ size = Vector3(1, 2, 3.8)
 
 [sub_resource type="BoxShape3D" id="EastExitShape"]
 size = Vector3(1, 2, 3.8)
+
+[sub_resource type="BoxShape3D" id="TunnelExitShape"]
+size = Vector3(2.2, 2, 1)
+
+[sub_resource type="BoxShape3D" id="TunnelBarShape"]
+size = Vector3(2.4, 3, 0.4)
 
 [node name="CoralShipyardB1" instance=ExtResource("fieldbase")]
 map_id = "southern_coral_shipyard_b1"
@@ -206,9 +213,32 @@ shape = SubResource("Channel2SouthShape")
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.500, 9.600)
 shape = SubResource("RiverShape")
 
-[node name="North" type="Node3D" parent="Boundary"]
+[node name="North1" type="Node3D" parent="Boundary"]
 script = ExtResource("townboundary")
-points = PackedVector2Array(-17.0, -5.6, 17.0, -5.6)
+points = PackedVector2Array(-17.0, -5.6, -1.2999999999999998, -5.6)
+trees = Array[PackedScene]([ExtResource("cavecliff")])
+tree_rows = 2
+tree_distance = 5.8
+tree_spacing = 2.4
+piece = ExtResource("caverock")
+piece_length = 1.6
+piece_offset = 2.0
+
+[node name="NorthTunnel1" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(-1.2999999999999998, -5.6, 0.8, -5.6, 0.8, -7.3, 3.2, -7.3, 3.2, -5.6, 5.3, -5.6)
+
+[node name="NorthDoor1" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(-1.2999999999999998, -7.3, 5.3, -7.3)
+trees = Array[PackedScene]([ExtResource("cavecliff")])
+tree_rows = 2
+tree_distance = 5.699999999999999
+tree_spacing = 2.4
+
+[node name="North2" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(5.3, -5.6, 17.0, -5.6)
 trees = Array[PackedScene]([ExtResource("cavecliff")])
 tree_rows = 2
 tree_distance = 5.8
@@ -301,17 +331,36 @@ spawn_id = "from_west"
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.000, 0.000)
 shape = SubResource("EastExitShape")
 
-[node name="DoorA3Frame" parent="Props" instance=ExtResource("mineentrance")]
+[node name="TunnelA3Mouth" parent="Props" instance=ExtResource("tunnelmouth")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 2.000, 0.000, -5.600)
 
-[node name="DoorA3" parent="Story" instance=ExtResource("doorportal3d")]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 2.000, 0.000, -4.000)
+[node name="TunnelA3" type="Area3D" parent="Story"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 2.000, 0.000, -6.550)
+collision_layer = 0
+monitorable = false
+script = ExtResource("mapexit")
 target_scene_path = "res://scenes/world/chapter5/CoralShipyardA3.tscn"
 spawn_id = "from_b1"
 required_flag = "ch5_shipyard_winch"
 
-[node name="DoorA3Locked" parent="Story" instance=ExtResource("inspectable")]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 2.000, 0.000, -4.000)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/TunnelA3"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.000, 0.000)
+shape = SubResource("TunnelExitShape")
+
+[node name="TunnelA3Bar" type="StaticBody3D" parent="Story"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 2.000, 0.000, -5.500)
+script = ExtResource("flagbarrier")
+blocked_by_flag = "ch5_shipyard_winch"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/TunnelA3Bar"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.500, 0.000)
+shape = SubResource("TunnelBarShape")
+
+[node name="Bar" parent="Story/TunnelA3Bar" instance=ExtResource("barricade")]
+transform = Transform3D(0.7000, 0, 0.0000, 0, 0.7000, 0, -0.0000, 0, 0.7000, 0.000, 0.000, 0.000)
+
+[node name="TunnelA3Locked" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 2.000, 0.000, -4.500)
 dialogue_id = "inspect_ch5_shipyard_shortcut_locked"
 blocked_by_flag = "ch5_shipyard_winch"
 

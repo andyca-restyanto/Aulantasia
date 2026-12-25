@@ -11,8 +11,9 @@
 [ext_resource type="PackedScene" path="res://scenes/world/props/Fence.tscn" id="fence"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Pine.tscn" id="pine"]
 [ext_resource type="Script" path="res://scripts/world/MapExit.gd" id="mapexit"]
-[ext_resource type="PackedScene" path="res://scenes/world/props/StoneDoorway.tscn" id="stonedoorway"]
-[ext_resource type="PackedScene" path="res://scenes/world/DoorPortal3D.tscn" id="doorportal3d"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/TunnelArch.tscn" id="tunnelarch"]
+[ext_resource type="Script" path="res://scripts/world/FlagBarrier.gd" id="flagbarrier"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Barricade.tscn" id="barricade"]
 [ext_resource type="PackedScene" path="res://scenes/world/Inspectable.tscn" id="inspectable"]
 [ext_resource type="Script" path="res://scripts/world/EncounterManager.gd" id="encountermanager"]
 [ext_resource type="Script" path="res://scripts/world/DialogueFacing.gd" id="dialoguefacing"]
@@ -45,6 +46,12 @@ size = Vector3(60, 3, 8)
 
 [sub_resource type="BoxShape3D" id="EastExitShape"]
 size = Vector3(1, 2, 3.8)
+
+[sub_resource type="BoxShape3D" id="TunnelExitShape"]
+size = Vector3(2.2, 2, 1)
+
+[sub_resource type="BoxShape3D" id="TunnelBarShape"]
+size = Vector3(2.4, 3, 0.4)
 
 [node name="SunkenPoolB3" instance=ExtResource("fieldbase")]
 map_id = "eastern_sunken_pool_b3"
@@ -121,12 +128,16 @@ tree_spacing = 2.4
 piece = ExtResource("bush")
 piece_length = 1.6
 
+[node name="NorthTunnel1" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(-6.0, -7.6, -5.2, -7.6, -5.2, -9.3, -2.8, -9.3, -2.8, -7.6, -2.0, -7.6)
+
 [node name="NorthDoor1" type="Node3D" parent="Boundary"]
 script = ExtResource("townboundary")
-points = PackedVector2Array(-6.0, -7.6, -2.0, -7.6)
+points = PackedVector2Array(-6.0, -9.3, -2.0, -9.3)
 trees = Array[PackedScene]([ExtResource("pine")])
 tree_rows = 2
-tree_distance = 3.6
+tree_distance = 3.7
 tree_spacing = 2.4
 
 [node name="North2" type="Node3D" parent="Boundary"]
@@ -195,17 +206,36 @@ spawn_id = "from_b3"
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.000, 0.000)
 shape = SubResource("EastExitShape")
 
-[node name="DoorA2Frame" parent="Props" instance=ExtResource("stonedoorway")]
+[node name="TunnelA2Mouth" parent="Props" instance=ExtResource("tunnelarch")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -4.000, 0.000, -7.600)
 
-[node name="DoorA2" parent="Story" instance=ExtResource("doorportal3d")]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -4.000, 0.000, -6.400)
+[node name="TunnelA2" type="Area3D" parent="Story"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -4.000, 0.000, -8.550)
+collision_layer = 0
+monitorable = false
+script = ExtResource("mapexit")
 target_scene_path = "res://scenes/world/chapter4/SunkenPoolA2.tscn"
 spawn_id = "from_b3"
 required_flag = "ch4_pool_mirror_turned"
 
-[node name="DoorA2Locked" parent="Story" instance=ExtResource("inspectable")]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -4.000, 0.000, -6.400)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/TunnelA2"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.000, 0.000)
+shape = SubResource("TunnelExitShape")
+
+[node name="TunnelA2Bar" type="StaticBody3D" parent="Story"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -4.000, 0.000, -7.500)
+script = ExtResource("flagbarrier")
+blocked_by_flag = "ch4_pool_mirror_turned"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/TunnelA2Bar"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.500, 0.000)
+shape = SubResource("TunnelBarShape")
+
+[node name="Bar" parent="Story/TunnelA2Bar" instance=ExtResource("barricade")]
+transform = Transform3D(0.7000, 0, 0.0000, 0, 0.7000, 0, -0.0000, 0, 0.7000, 0.000, 0.000, 0.000)
+
+[node name="TunnelA2Locked" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -4.000, 0.000, -6.500)
 dialogue_id = "inspect_ch4_pool_shortcut_locked"
 blocked_by_flag = "ch4_pool_mirror_turned"
 
@@ -240,7 +270,7 @@ piece_length = 1.3
 tree_rows = 0
 
 [node name="Prop1" parent="Props" instance=ExtResource("ancienttree")]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -10.600, 0.000, -6.000)
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -12.200, 0.000, -6.000)
 
 [node name="Prop2" parent="Props" instance=ExtResource("stump")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 8.000, 0.000, -5.800)

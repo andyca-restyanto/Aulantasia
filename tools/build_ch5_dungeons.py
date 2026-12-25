@@ -847,18 +847,16 @@ def build_dunes():
     """Bukit pasir di balik gerbang barat: tiga unta (5.4.2) dan tiga batu bintang (5.4.3). Buntu, tanpa pertarungan."""
     s = cliff_path(1, None, (DUSTMARCH, "from_dunes"), False, "dunes", "DustmarchDunes", "southern_dustmarch_dunes")
     sand = s.sub("StandardMaterial3D", "MoundSand", albedo_color="Color(0.84, 0.68, 0.44, 1)", roughness=0.95)
-    white = s.sub("StandardMaterial3D", "GraveStone", albedo_color="Color(0.92, 0.9, 0.86, 1)", roughness=0.8)
     dune = s.sub("SphereMesh", "DuneMesh", material=sand, radius=2.4, height=1.1, is_hemisphere="true")
-    grave = s.sub("SphereMesh", "GraveMesh", material=sand, radius=0.34, height=0.2, is_hemisphere="true")
-    pebble = s.sub("SphereMesh", "PebbleMesh", material=white, radius=0.1, height=0.16)
     for n, (x, z) in enumerate(((-15.0, 7.4), (-6.0, 7.8), (3.6, 7.5), (12.0, 7.9)), start=1):
         s.node(f'[node name="Dune{n}" type="MeshInstance3D" parent="Props"]', transform=xf(x, 0, z), mesh=dune)
     for n in range(11):
-        x, z = tidy(3.0 + (n % 6) * 0.8), -3.6 if n < 6 else -2.7
-        s.node(f'[node name="Grave{n + 1}" type="MeshInstance3D" parent="Props"]', transform=xf(x, 0, z), mesh=grave)
-        s.node(f'[node name="White{n + 1}" type="MeshInstance3D" parent="Props"]', transform=xf(x, 0.22, z + 0.05), mesh=pebble)
+        # Sebelas makam: enam di belakang, lima di depannya mengisi sela-selanya.
+        x, z = (tidy(2.6 + n * 0.98), -4.1) if n < 6 else (tidy(3.09 + (n - 6) * 0.98), -2.5)
+        prop(s, f"Grave{n + 1}", P + f"Grave{'ABCBACACBAB'[n]}.tscn", x, z)
+    prop(s, "BurntCamp", P + "BurntCamp.tscn", 0.4, -3.6)
     inspect = s.res("PackedScene", "res://scenes/world/Inspectable.tscn")
-    s.node(f'[node name="BurntCamp" parent="Story" instance={inspect}]', transform=xf(5.0, 0, -1.7), dialogue_id='"inspect_ch5_dust_burnt_camp"')
+    s.node(f'[node name="BurntCamp" parent="Story" instance={inspect}]', transform=xf(1.9, 0, -1.6), dialogue_id='"inspect_ch5_dust_burnt_camp"')
     # Tiga unta: betina tua, muda (terjebak), dan si gemuk.
     for n, (x, z, scale) in enumerate(((11.0, 2.8, 1.0), (0.4, 2.9, 0.82), (-9.6, 2.9, 1.12)), start=1):
         s.node(f'[node name="Camel{n}" parent="Story" instance={inspect}]', transform=xf(x, 0, z - 0.7), prompt_key='"camel"',

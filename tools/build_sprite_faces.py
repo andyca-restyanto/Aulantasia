@@ -25,7 +25,7 @@ from PIL import Image
 sys.dont_write_bytecode = True
 from build_sprite_normals import find_recolor_source  # noqa: E402
 from build_sprite_sheets import get_figure_scale  # noqa: E402
-from turn_sprites import turn_eyes  # noqa: E402
+from turn_sprites import TURNS, turn_eyes  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SPRITES = ROOT / "assets" / "sprites"
@@ -63,14 +63,40 @@ TEMPLATE_EYE_HEIGHT = 97
 # Kotak mata tiap frame diam arah depan, untuk yang warna rambutnya terlalu mirip kulit.
 MANUAL_EYES: dict[str, list] = {
     "char_ch2_lyra": [[[57, y, 4, 5], [67, y, 4, 5]] for y in (33, 32, 33, 35)],
-    "npc_misstown_moneylender": [[[58, 32, 5, 5], [67, 32, 5, 5]]] * 4,
     "npc_ch5_amber_pim": [[[57, 62, 4, 5], [66, 62, 4, 5]]] * 4,
+    "npc_ch5_amber_tilman": [[[56, 32, 4, 3], [68, 32, 4, 3]]] * 4,
+    "npc_ch5_cinder_child": [[[59, 72, 4, 4], [66, 72, 4, 4]]] * 4,
+    "npc_ch5_cinder_embla": [[[57, 57, 4, 3], [67, 57, 4, 3]]] * 4,
+    "npc_ch5_cinder_hilda": [[[57, 54, 4, 4], [67, 54, 4, 4]]] * 4,
+    "npc_ch5_cinder_runa": [[[58, 54, 3, 4], [67, 54, 3, 4]]] * 4,
     "npc_ch5_cinder_stig": [[[57, 53, 5, 4], [66, 53, 5, 4]]] * 4,
     "npc_ch5_dust_innkeeper": [[[55, 31, 6, 4], [67, 31, 6, 4]]] * 4,
+    "npc_ch5_dust_safiya": [[[56, 32, 5, 4], [67, 32, 5, 4]]] * 4,
+    "npc_ch5_dust_yazid": [[[56, 32, 5, 3], [67, 32, 5, 3]]] * 4,
     "npc_ch5_gate_innkeeper": [[[55, 32, 6, 4], [67, 32, 6, 4]]] * 4,
     "npc_ch5_willow_ida": [[[56, 59, 5, 4], [66, 59, 5, 4]]] * 4,
     "npc_ch5_willow_nils": [[[57, 64, 5, 5], [66, 64, 5, 5]]] * 4,
     "npc_ch5_willow_tove": [[[57, 60, 5, 5], [66, 60, 5, 5]]] * 4,
+    "npc_misstown_moneylender": [[[58, 32, 5, 5], [67, 32, 5, 5]]] * 4,
+}
+# Sama, untuk frame diam arah serong depan.
+MANUAL_SIDE_EYES: dict[str, list] = {
+    "npc_ch5_amber_landowner": [[51, 31, 5, 4], [62, 31, 5, 4]],
+    "npc_ch5_amber_marga": [[50, 32, 5, 4], [61, 32, 5, 4]],
+    "npc_ch5_amber_pim": [[56, 63, 3, 5], [64, 63, 4, 5]],
+    "npc_ch5_amber_tilman": [[52, 32, 4, 3], [62, 32, 4, 3]],
+    "npc_ch5_cinder_child": [[56, 72, 3, 4], [63, 72, 4, 4]],
+    "npc_ch5_cinder_embla": [[54, 57, 4, 4], [62, 57, 4, 4]],
+    "npc_ch5_cinder_haldis": [[53, 54, 4, 4], [62, 54, 5, 4]],
+    "npc_ch5_cinder_hilda": [[54, 54, 3, 4], [63, 54, 4, 4]],
+    "npc_ch5_cinder_runa": [[54, 55, 4, 3], [62, 55, 4, 3]],
+    "npc_ch5_cinder_stig": [[53, 56, 4, 3], [62, 56, 5, 3]],
+    "npc_ch5_dust_yazid": [[52, 33, 4, 3], [62, 33, 5, 3]],
+    "npc_ch5_dust_yusra": [[54, 64, 4, 4], [62, 64, 4, 4]],
+    "npc_ch5_willow_alva": [[51, 34, 4, 4], [61, 34, 5, 4]],
+    "npc_ch5_willow_ida": [[55, 59, 3, 5], [63, 59, 4, 5]],
+    "npc_ch5_willow_nils": [[53, 64, 4, 5], [63, 64, 4, 5]],
+    "npc_ch5_willow_tove": [[56, 61, 3, 5], [64, 61, 4, 5]],
 }
 # Mata kiri gambarnya tertutup rambut.
 ONE_EYED: set[str] = {"char_03", "npc_sylvanveil_rune_seller"}
@@ -220,14 +246,16 @@ def read_note(path: Path) -> str:
 
 
 def add_turned_eyes(entry: dict, sheet: np.ndarray) -> None:
-    """Mata arah tiga perempat yang dihitung `turn_sprites.py`: digeser dari arah depannya."""
+    """Mata arah samping yang dihitung `turn_sprites.py`: digeser dari arah depannya."""
     size = sheet.shape[1] // COLUMNS
     for column in range(COLUMNS):
         boxes = entry["eyes"].get(str(column))
-        entry["eyes"].pop(str(ROWS_PER_DIRECTION * COLUMNS + column), None)
-        if boxes:
-            entry["eyes"][str(ROWS_PER_DIRECTION * COLUMNS + column)] = turn_eyes(
-                sheet[:size, column * size:(column + 1) * size], boxes, entry["chins"][0])
+        for index, direction in enumerate(TURNS, 1):
+            frame = str(index * ROWS_PER_DIRECTION * COLUMNS + column)
+            entry["eyes"].pop(frame, None)
+            if boxes:
+                entry["eyes"][frame] = turn_eyes(
+                    sheet[:size, column * size:(column + 1) * size], boxes, entry["chins"][0], direction)
     entry["chins"] = [entry["chins"][0]] * DIRECTIONS
 
 
@@ -271,6 +299,9 @@ def find_face(path: Path, sheet: np.ndarray) -> dict:
                 entry["eyes"][str(row * COLUMNS + column)] = boxes
     for column, boxes in enumerate(MANUAL_EYES.get(name, [])):
         entry["eyes"][str(column)] = boxes
+    if name in MANUAL_SIDE_EYES:
+        entry["eyes"].update({
+            str(ROWS_PER_DIRECTION * COLUMNS + column): MANUAL_SIDE_EYES[name] for column in range(COLUMNS)})
     borrowed = ROWS_PER_DIRECTION * FRAME
     if np.array_equal(sheet[borrowed:borrowed + FRAME], sheet[:FRAME]):
         entry["eyes"].update({

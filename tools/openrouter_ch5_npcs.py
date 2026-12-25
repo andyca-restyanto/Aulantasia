@@ -1,7 +1,7 @@
 """Membuat sheet peta NPC Chapter 5 lewat OpenRouter, langsung dari docs/chapter5_npcs_prompts.md.
 
 Tiap gambar memotong saldo OpenRouter (sekitar $0,042). Yang sudah ada dilewati, jadi perintah yang
-sama aman diulang. NPC bertanda ★ didahulukan. Hasil mentahnya di assets/sprites/ch5/.
+sama aman diulang. NPC bertanda ★ didahulukan, lalu ☆. Hasil mentahnya di assets/sprites/ch5/.
 
     python tools/openrouter_ch5_npcs.py --dry-run
     python tools/openrouter_ch5_npcs.py --only npc_ch5_gate_wil
@@ -22,8 +22,10 @@ OUTPUT = core.ROOT / "assets/sprites/ch5"
 STYLE_SHEET = core.ROOT / "assets/sprites/char_ch2_bramwell_overworld_sheet.jpeg"
 KOBOLD_SHEET = core.ROOT / "assets/references/ch4/race_kobold.jpeg"
 DIRECTIONS = ["frontleft", "left", "backleft", "back"]
-NPC = re.compile(r"^### .*?\(`(npc_ch5_\w+)`\)( ★)?\n(.*?)```text\n(.*?)\n```", re.S | re.M)
+NPC = re.compile(r"^### .*?\(`(npc_ch5_\w+)`\)( [★☆])?\n(.*?)```text\n(.*?)\n```", re.S | re.M)
 DIRECTION = re.compile(r"^\*\*(\w+)\*\* → simpan .*?\n\n```text\n(.*?)\n```", re.S | re.M)
+SECTION = re.compile(r"^### .*?\(`(npc_ch5_\w+)`\).*?\n(.*?)(?=^##|\Z)", re.S | re.M)
+GENERAL = "## Empat arah lain"
 UNIFORM = re.compile(r"Seragamnya .*?`(npc_ch5_\w+)`")
 # Hanya pengantar tiap lampiran; deskripsi tokohnya tetap persis seperti di berkas prompt.
 KOBOLD_NOTE = ("The SECOND attached image shows ONLY the KOBOLD body plan (short reptilian humanoid, "
@@ -33,18 +35,26 @@ UNIFORM_NOTE = ("The LAST attached image shows a colleague in the same UNIFORM: 
 
 
 def find_image(name: str):
-    return next((path for suffix in core.MIME_TYPES
-                 if (path := OUTPUT / f"{name}{suffix}").is_file()), None)
+    # PNG di npc/ adalah gambar pengganti hasil recolor, bukan gambar mentah.
+    return next((path for folder in (OUTPUT, OUTPUT / "npc") for suffix in core.MIME_TYPES
+                 if (folder == OUTPUT or suffix != ".png")
+                 and (path := folder / f"{name}{suffix}").is_file()), None)
 
 
 def read_npcs(text: str) -> list[dict]:
     npcs = []
     for who, star, notes, prompt in NPC.findall(text):
         uniform = UNIFORM.search(notes)
-        npcs.append({"id": who, "star": bool(star), "prompt": prompt,
+        npcs.append({"id": who, "star": star == " ★", "story": bool(star), "prompt": prompt,
                      "uniform": uniform.group(1) if uniform else None,
                      "kobold": "kobold" in prompt.lower()})
-    return sorted(npcs, key=lambda npc: not npc["star"])
+    return sorted(npcs, key=lambda npc: (not npc["star"], not npc["story"]))
+
+
+def read_directions(text: str) -> tuple[dict[str, str], dict[str, dict[str, str]]]:
+    """Prompt arah yang umum, lalu milik tiap NPC. NPC tanpa prompt sendiri memakai yang umum."""
+    general = dict(DIRECTION.findall(text[text.index(GENERAL):]))
+    return general, {who: dict(DIRECTION.findall(body)) for who, body in SECTION.findall(text)}
 
 
 def create_front(npc: dict) -> core.ImageTask:
@@ -69,8 +79,9 @@ def create_task(who: str, sheet: str, prompt: str, references: list) -> core.Ima
         model=openrouter.DEFAULT_MODEL, aspect_ratio="4:3", image_size="1K")
 
 
-def plan(npcs: list[dict], directions: dict[str, str], is_forced: bool = False) -> list:
+def plan(npcs: list[dict], directions: list[str], prompts: tuple, is_forced: bool = False) -> list:
     """Pembuat tugas, disusun baru saat gilirannya karena bisa meniru gambar yang baru jadi."""
+    general, own = prompts
     tasks = []
     for npc in npcs:
         for sheet in directions or ["sheet"]:
@@ -85,7 +96,7 @@ def plan(npcs: list[dict], directions: dict[str, str], is_forced: bool = False) 
                 print(f"LEWATI {name}: gambar depannya belum ada")
                 continue
             tasks.append((name, lambda npc=npc, sheet=sheet, front=front: create_task(
-                npc["id"], sheet, directions[sheet], [front])))
+                npc["id"], sheet, own.get(npc["id"], {}).get(sheet, general[sheet]), [front])))
     return tasks
 
 
@@ -93,6 +104,7 @@ def parse_arguments() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Membuat sheet peta NPC Chapter 5 lewat OpenRouter.")
     parser.add_argument("--only", nargs="+", metavar="ID", help="hanya ID ini")
     parser.add_argument("--star", action="store_true", help="hanya NPC bertanda ★")
+    parser.add_argument("--story", action="store_true", help="hanya NPC cerita, bertanda ★ atau ☆")
     parser.add_argument("--directions", nargs="+", choices=DIRECTIONS,
                         help="buat arah lain dari gambar depan yang sudah ada")
     parser.add_argument("--force", action="store_true", help="timpa gambar yang ada; wajib dengan --only")
@@ -111,10 +123,9 @@ def main() -> int:
     try:
         core.pick([npc["id"] for npc in npcs], options.only, "ID")
         npcs = [npc for npc in npcs if (not options.only or npc["id"] in options.only)
-                and (npc["star"] or not options.star)]
-        prompts = dict(DIRECTION.findall(text))
-        tasks = plan(npcs, {name: prompts[name] for name in options.directions or []},
-                     options.force)
+                and (npc["star"] or not options.star)
+                and (npc["story"] or not options.story)]
+        tasks = plan(npcs, options.directions or [], read_directions(text), options.force)
         tasks = tasks[:options.limit]
         for name, _ in tasks:
             print(f"AKAN   {name}")

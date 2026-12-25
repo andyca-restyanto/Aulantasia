@@ -17,6 +17,10 @@ const RUNE_SHOP: String = "rune_shop"
 const COMPACT_STYLE: StringName = &"CompactButton"
 const SELECTED_STYLE: StringName = &"SelectedCardButton"
 const FONT_SIZE: int = 24
+## Baris anggota lebih kecil supaya delapan orang (party dan cadangan) muat tanpa digulir.
+const MEMBER_FONT_SIZE: int = 21
+const MEMBER_NAME_WIDTH: float = 190.0
+const MEMBER_WORN_WIDTH: float = 240.0
 const BETTER_COLOR: Color = Color(0.6, 0.95, 0.65)
 const WORSE_COLOR: Color = Color(1.0, 0.55, 0.45)
 const LOCKED_COLOR: Color = Color(0.55, 0.55, 0.62)
@@ -302,12 +306,27 @@ func _clear_details() -> void:
 
 
 func _add_detail(text: String, color: Color) -> void:
+	_add_label(_member_list, text, color, FONT_SIZE)
+
+
+## Satu baris anggota: nama, perubahan statistik, lalu perlengkapan yang dipakainya sekarang.
+func _add_member(member_name: String, changes: String, worn: String, color: Color) -> void:
+	var row: HBoxContainer = HBoxContainer.new()
+	row.add_theme_constant_override("separation", 12)
+	_member_list.add_child(row)
+	_add_label(row, member_name, color, MEMBER_FONT_SIZE).custom_minimum_size.x = MEMBER_NAME_WIDTH
+	_add_label(row, changes, color, MEMBER_FONT_SIZE).size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_add_label(row, worn, LOCKED_COLOR, MEMBER_FONT_SIZE).custom_minimum_size.x = MEMBER_WORN_WIDTH
+
+
+func _add_label(parent: Container, text: String, color: Color, font_size: int) -> Label:
 	var label: Label = Label.new()
 	label.text = text
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	label.add_theme_font_size_override("font_size", FONT_SIZE)
+	label.add_theme_font_size_override("font_size", font_size)
 	label.add_theme_color_override("font_color", color)
-	_member_list.add_child(label)
+	parent.add_child(label)
+	return label
 
 
 func _show_spells(rune: Dictionary) -> void:
@@ -326,6 +345,7 @@ func _show_members(item_id: String, item: Dictionary) -> void:
 	for character_id: String in GameState.active_party + GameState.reserve_party:
 		var data: Dictionary = DataManager.get_character(character_id)
 		var changes: String = _get_text("member_locked")
+		var worn: String = ""
 		var color: Color = LOCKED_COLOR
 		if GearRules.can_equip(data, item, slot_name):
 			var level: int = GameState.get_character_state(character_id).level
@@ -338,10 +358,8 @@ func _show_members(item_id: String, item: Dictionary) -> void:
 			if changes.is_empty():
 				changes = _get_text("member_same")
 			if not gear[slot_name].is_empty():
-				changes = _get_text("member_worn").format(
-					{"changes": changes, "item": _get_item_name(gear[slot_name])})
-		_add_detail(_get_text("member").format({
-			"name": DataManager.read_string(data, "name", character_id), "changes": changes}), color)
+				worn = _get_text("member_worn").format({"item": _get_item_name(gear[slot_name])})
+		_add_member(DataManager.read_string(data, "name", character_id), changes, worn, color)
 
 
 ## Hijau bila jumlah statistiknya naik, merah bila turun.

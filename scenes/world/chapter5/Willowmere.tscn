@@ -38,6 +38,7 @@
 [ext_resource type="Script" path="res://scripts/world/DialogueFacing.gd" id="dialoguefacing"]
 [ext_resource type="Material" path="res://assets/textures/mat_bark.tres" id="mat_bark"]
 [ext_resource type="Script" path="res://scripts/world/FlagVisibility.gd" id="flagvisibility"]
+[ext_resource type="Texture2D" path="res://assets/textures/tex_dead_fish.png" id="tex_dead_fish"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/GreenSmoke.tscn" id="greensmoke"]
 [ext_resource type="Script" path="res://scripts/world/LightTransition.gd" id="lighttransition"]
 
@@ -526,20 +527,17 @@ size = Vector2(7.1000000000000005, 4.300000000000001)
 material = SubResource("MurkMaterial")
 size = Vector2(7.1000000000000005, 4.300000000000001)
 
-[sub_resource type="StandardMaterial3D" id="FishBelly"]
-albedo_color = Color(0.82, 0.84, 0.7, 1)
-roughness = 0.5
+[sub_resource type="StandardMaterial3D" id="FishSkin"]
+transparency = 2
+alpha_scissor_threshold = 0.5
+cull_mode = 2
+roughness = 0.45
+albedo_texture = ExtResource("tex_dead_fish")
+texture_filter = 0
 
-[sub_resource type="SphereMesh" id="FishBody"]
-material = SubResource("FishBelly")
-radius = 0.16
-height = 0.32
-radial_segments = 10
-rings = 5
-
-[sub_resource type="PrismMesh" id="FishTail"]
-material = SubResource("FishBelly")
-size = Vector3(0.2, 0.16, 0.04)
+[sub_resource type="PlaneMesh" id="FishMesh"]
+material = SubResource("FishSkin")
+size = Vector2(0.84, 0.42)
 
 [sub_resource type="StandardMaterial3D" id="RainMaterial"]
 albedo_color = Color(0.66, 0.84, 0.96, 0.6)
@@ -1675,291 +1673,135 @@ transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 24.
 cast_shadow = 0
 mesh = SubResource("Murk7Mesh")
 
-[node name="Fish1" type="Node3D" parent="Story/Murk"]
-transform = Transform3D(-0.6018, 0, -0.7986, 0, 1.0000, 0, 0.7986, 0, -0.6018, 5.940, -0.380, 22.950)
-
-[node name="Body" type="MeshInstance3D" parent="Story/Murk/Fish1"]
-transform = Transform3D(1.5, 0, 0, 0, 0.35, 0, 0, 0, 0.62, 0, 0, 0)
-mesh = SubResource("FishBody")
-
-[node name="Tail" type="MeshInstance3D" parent="Story/Murk/Fish1"]
-transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -0.3, 0, 0)
-mesh = SubResource("FishTail")
-
-[node name="Fish2" type="Node3D" parent="Story/Murk"]
-transform = Transform3D(-0.0698, 0, -0.9976, 0, 1.0000, 0, 0.9976, 0, -0.0698, -0.390, -0.380, 20.910)
-
-[node name="Body" type="MeshInstance3D" parent="Story/Murk/Fish2"]
-transform = Transform3D(1.5, 0, 0, 0, 0.35, 0, 0, 0, 0.62, 0, 0, 0)
-mesh = SubResource("FishBody")
-
-[node name="Tail" type="MeshInstance3D" parent="Story/Murk/Fish2"]
-transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -0.3, 0, 0)
-mesh = SubResource("FishTail")
-
-[node name="Fish3" type="Node3D" parent="Story/Murk"]
-transform = Transform3D(0.9659, 0, 0.2588, 0, 1.0000, 0, -0.2588, 0, 0.9659, -8.160, -0.380, 20.770)
-
-[node name="Body" type="MeshInstance3D" parent="Story/Murk/Fish3"]
-transform = Transform3D(1.5, 0, 0, 0, 0.35, 0, 0, 0, 0.62, 0, 0, 0)
-mesh = SubResource("FishBody")
-
-[node name="Tail" type="MeshInstance3D" parent="Story/Murk/Fish3"]
-transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -0.3, 0, 0)
-mesh = SubResource("FishTail")
-
-[node name="Fish4" type="Node3D" parent="Story/Murk"]
-transform = Transform3D(0.0698, 0, 0.9976, 0, 1.0000, 0, -0.9976, 0, 0.0698, 19.200, -0.380, 18.680)
-
-[node name="Body" type="MeshInstance3D" parent="Story/Murk/Fish4"]
-transform = Transform3D(1.5, 0, 0, 0, 0.35, 0, 0, 0, 0.62, 0, 0, 0)
-mesh = SubResource("FishBody")
-
-[node name="Tail" type="MeshInstance3D" parent="Story/Murk/Fish4"]
-transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -0.3, 0, 0)
-mesh = SubResource("FishTail")
-
-[node name="Fish5" type="Node3D" parent="Story/Murk"]
-transform = Transform3D(0.3907, 0, 0.9205, 0, 1.0000, 0, -0.9205, 0, 0.3907, 25.760, -0.380, 20.220)
-
-[node name="Body" type="MeshInstance3D" parent="Story/Murk/Fish5"]
-transform = Transform3D(1.5, 0, 0, 0, 0.35, 0, 0, 0, 0.62, 0, 0, 0)
-mesh = SubResource("FishBody")
-
-[node name="Tail" type="MeshInstance3D" parent="Story/Murk/Fish5"]
-transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -0.3, 0, 0)
-mesh = SubResource("FishTail")
-
-[node name="Fish6" type="Node3D" parent="Story/Murk"]
-transform = Transform3D(0.0698, 0, 0.9976, 0, 1.0000, 0, -0.9976, 0, 0.0698, -13.650, -0.380, 22.210)
-
-[node name="Body" type="MeshInstance3D" parent="Story/Murk/Fish6"]
-transform = Transform3D(1.5, 0, 0, 0, 0.35, 0, 0, 0, 0.62, 0, 0, 0)
-mesh = SubResource("FishBody")
-
-[node name="Tail" type="MeshInstance3D" parent="Story/Murk/Fish6"]
-transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -0.3, 0, 0)
-mesh = SubResource("FishTail")
-
-[node name="Fish7" type="Node3D" parent="Story/Murk"]
-transform = Transform3D(-0.1908, 0, 0.9816, 0, 1.0000, 0, -0.9816, 0, -0.1908, -25.420, -0.380, 19.650)
-
-[node name="Body" type="MeshInstance3D" parent="Story/Murk/Fish7"]
-transform = Transform3D(1.5, 0, 0, 0, 0.35, 0, 0, 0, 0.62, 0, 0, 0)
-mesh = SubResource("FishBody")
-
-[node name="Tail" type="MeshInstance3D" parent="Story/Murk/Fish7"]
-transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -0.3, 0, 0)
-mesh = SubResource("FishTail")
-
-[node name="Fish8" type="Node3D" parent="Story/Murk"]
-transform = Transform3D(-0.1908, 0, -0.9816, 0, 1.0000, 0, 0.9816, 0, -0.1908, -15.420, -0.380, 19.190)
-
-[node name="Body" type="MeshInstance3D" parent="Story/Murk/Fish8"]
-transform = Transform3D(1.5, 0, 0, 0, 0.35, 0, 0, 0, 0.62, 0, 0, 0)
-mesh = SubResource("FishBody")
-
-[node name="Tail" type="MeshInstance3D" parent="Story/Murk/Fish8"]
-transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -0.3, 0, 0)
-mesh = SubResource("FishTail")
-
-[node name="Fish9" type="Node3D" parent="Story/Murk"]
-transform = Transform3D(-0.1564, 0, -0.9877, 0, 1.0000, 0, 0.9877, 0, -0.1564, 14.090, -0.380, 22.760)
-
-[node name="Body" type="MeshInstance3D" parent="Story/Murk/Fish9"]
-transform = Transform3D(1.5, 0, 0, 0, 0.35, 0, 0, 0, 0.62, 0, 0, 0)
-mesh = SubResource("FishBody")
-
-[node name="Tail" type="MeshInstance3D" parent="Story/Murk/Fish9"]
-transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -0.3, 0, 0)
-mesh = SubResource("FishTail")
-
-[node name="Fish10" type="Node3D" parent="Story/Murk"]
-transform = Transform3D(0.8829, 0, 0.4695, 0, 1.0000, 0, -0.4695, 0, 0.8829, 8.310, -0.380, 23.410)
-
-[node name="Body" type="MeshInstance3D" parent="Story/Murk/Fish10"]
-transform = Transform3D(1.5, 0, 0, 0, 0.35, 0, 0, 0, 0.62, 0, 0, 0)
-mesh = SubResource("FishBody")
-
-[node name="Tail" type="MeshInstance3D" parent="Story/Murk/Fish10"]
-transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -0.3, 0, 0)
-mesh = SubResource("FishTail")
-
-[node name="Fish11" type="Node3D" parent="Story/Murk"]
-transform = Transform3D(0.9703, 0, -0.2419, 0, 1.0000, 0, 0.2419, 0, 0.9703, -9.720, -0.380, 19.270)
-
-[node name="Body" type="MeshInstance3D" parent="Story/Murk/Fish11"]
-transform = Transform3D(1.5, 0, 0, 0, 0.35, 0, 0, 0, 0.62, 0, 0, 0)
-mesh = SubResource("FishBody")
-
-[node name="Tail" type="MeshInstance3D" parent="Story/Murk/Fish11"]
-transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -0.3, 0, 0)
-mesh = SubResource("FishTail")
-
-[node name="Fish12" type="Node3D" parent="Story/Murk"]
-transform = Transform3D(-0.5878, 0, 0.8090, 0, 1.0000, 0, -0.8090, 0, -0.5878, 2.420, -0.380, 20.440)
-
-[node name="Body" type="MeshInstance3D" parent="Story/Murk/Fish12"]
-transform = Transform3D(1.5, 0, 0, 0, 0.35, 0, 0, 0, 0.62, 0, 0, 0)
-mesh = SubResource("FishBody")
-
-[node name="Tail" type="MeshInstance3D" parent="Story/Murk/Fish12"]
-transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -0.3, 0, 0)
-mesh = SubResource("FishTail")
-
-[node name="Fish13" type="Node3D" parent="Story/Murk"]
-transform = Transform3D(0.8988, 0, 0.4384, 0, 1.0000, 0, -0.4384, 0, 0.8988, 8.140, -0.380, 19.280)
-
-[node name="Body" type="MeshInstance3D" parent="Story/Murk/Fish13"]
-transform = Transform3D(1.5, 0, 0, 0, 0.35, 0, 0, 0, 0.62, 0, 0, 0)
-mesh = SubResource("FishBody")
-
-[node name="Tail" type="MeshInstance3D" parent="Story/Murk/Fish13"]
-transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -0.3, 0, 0)
-mesh = SubResource("FishTail")
-
-[node name="Fish14" type="Node3D" parent="Story/Murk"]
-transform = Transform3D(-0.4695, 0, 0.8829, 0, 1.0000, 0, -0.8829, 0, -0.4695, -3.390, -0.380, 22.620)
-
-[node name="Body" type="MeshInstance3D" parent="Story/Murk/Fish14"]
-transform = Transform3D(1.5, 0, 0, 0, 0.35, 0, 0, 0, 0.62, 0, 0, 0)
-mesh = SubResource("FishBody")
-
-[node name="Tail" type="MeshInstance3D" parent="Story/Murk/Fish14"]
-transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -0.3, 0, 0)
-mesh = SubResource("FishTail")
-
-[node name="Fish15" type="Node3D" parent="Story/Murk"]
-transform = Transform3D(-0.4384, 0, 0.8988, 0, 1.0000, 0, -0.8988, 0, -0.4384, 22.170, -0.380, 21.460)
-
-[node name="Body" type="MeshInstance3D" parent="Story/Murk/Fish15"]
-transform = Transform3D(1.5, 0, 0, 0, 0.35, 0, 0, 0, 0.62, 0, 0, 0)
-mesh = SubResource("FishBody")
-
-[node name="Tail" type="MeshInstance3D" parent="Story/Murk/Fish15"]
-transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -0.3, 0, 0)
-mesh = SubResource("FishTail")
-
-[node name="Fish16" type="Node3D" parent="Story/Murk"]
-transform = Transform3D(0.9613, 0, -0.2756, 0, 1.0000, 0, 0.2756, 0, 0.9613, 21.140, -0.380, 18.900)
-
-[node name="Body" type="MeshInstance3D" parent="Story/Murk/Fish16"]
-transform = Transform3D(1.5, 0, 0, 0, 0.35, 0, 0, 0, 0.62, 0, 0, 0)
-mesh = SubResource("FishBody")
-
-[node name="Tail" type="MeshInstance3D" parent="Story/Murk/Fish16"]
-transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -0.3, 0, 0)
-mesh = SubResource("FishTail")
-
-[node name="Fish17" type="Node3D" parent="Story/Murk"]
-transform = Transform3D(-0.4384, 0, -0.8988, 0, 1.0000, 0, 0.8988, 0, -0.4384, -22.750, -0.380, 23.140)
-
-[node name="Body" type="MeshInstance3D" parent="Story/Murk/Fish17"]
-transform = Transform3D(1.5, 0, 0, 0, 0.35, 0, 0, 0, 0.62, 0, 0, 0)
-mesh = SubResource("FishBody")
-
-[node name="Tail" type="MeshInstance3D" parent="Story/Murk/Fish17"]
-transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -0.3, 0, 0)
-mesh = SubResource("FishTail")
-
-[node name="Fish18" type="Node3D" parent="Story/Murk"]
-transform = Transform3D(-0.6561, 0, 0.7547, 0, 1.0000, 0, -0.7547, 0, -0.6561, 22.480, -0.380, 21.240)
-
-[node name="Body" type="MeshInstance3D" parent="Story/Murk/Fish18"]
-transform = Transform3D(1.5, 0, 0, 0, 0.35, 0, 0, 0, 0.62, 0, 0, 0)
-mesh = SubResource("FishBody")
-
-[node name="Tail" type="MeshInstance3D" parent="Story/Murk/Fish18"]
-transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -0.3, 0, 0)
-mesh = SubResource("FishTail")
-
-[node name="Fish19" type="Node3D" parent="Story/Murk"]
-transform = Transform3D(0.3090, 0, 0.9511, 0, 1.0000, 0, -0.9511, 0, 0.3090, -15.080, -0.380, 20.420)
-
-[node name="Body" type="MeshInstance3D" parent="Story/Murk/Fish19"]
-transform = Transform3D(1.5, 0, 0, 0, 0.35, 0, 0, 0, 0.62, 0, 0, 0)
-mesh = SubResource("FishBody")
-
-[node name="Tail" type="MeshInstance3D" parent="Story/Murk/Fish19"]
-transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -0.3, 0, 0)
-mesh = SubResource("FishTail")
-
-[node name="Fish20" type="Node3D" parent="Story/Murk"]
-transform = Transform3D(0.0698, 0, -0.9976, 0, 1.0000, 0, 0.9976, 0, 0.0698, 17.120, -0.380, 19.430)
-
-[node name="Body" type="MeshInstance3D" parent="Story/Murk/Fish20"]
-transform = Transform3D(1.5, 0, 0, 0, 0.35, 0, 0, 0, 0.62, 0, 0, 0)
-mesh = SubResource("FishBody")
-
-[node name="Tail" type="MeshInstance3D" parent="Story/Murk/Fish20"]
-transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -0.3, 0, 0)
-mesh = SubResource("FishTail")
-
-[node name="Fish21" type="Node3D" parent="Story/Murk"]
-transform = Transform3D(-0.0523, 0, -0.9986, 0, 1.0000, 0, 0.9986, 0, -0.0523, -14.150, -0.380, 8.450)
-
-[node name="Body" type="MeshInstance3D" parent="Story/Murk/Fish21"]
-transform = Transform3D(1.5, 0, 0, 0, 0.35, 0, 0, 0, 0.62, 0, 0, 0)
-mesh = SubResource("FishBody")
-
-[node name="Tail" type="MeshInstance3D" parent="Story/Murk/Fish21"]
-transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -0.3, 0, 0)
-mesh = SubResource("FishTail")
-
-[node name="Fish22" type="Node3D" parent="Story/Murk"]
-transform = Transform3D(-0.8988, 0, 0.4384, 0, 1.0000, 0, -0.4384, 0, -0.8988, 8.150, -0.380, 7.900)
-
-[node name="Body" type="MeshInstance3D" parent="Story/Murk/Fish22"]
-transform = Transform3D(1.5, 0, 0, 0, 0.35, 0, 0, 0, 0.62, 0, 0, 0)
-mesh = SubResource("FishBody")
-
-[node name="Tail" type="MeshInstance3D" parent="Story/Murk/Fish22"]
-transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -0.3, 0, 0)
-mesh = SubResource("FishTail")
-
-[node name="Fish23" type="Node3D" parent="Story/Murk"]
-transform = Transform3D(0.7771, 0, 0.6293, 0, 1.0000, 0, -0.6293, 0, 0.7771, 9.350, -0.380, 8.280)
-
-[node name="Body" type="MeshInstance3D" parent="Story/Murk/Fish23"]
-transform = Transform3D(1.5, 0, 0, 0, 0.35, 0, 0, 0, 0.62, 0, 0, 0)
-mesh = SubResource("FishBody")
-
-[node name="Tail" type="MeshInstance3D" parent="Story/Murk/Fish23"]
-transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -0.3, 0, 0)
-mesh = SubResource("FishTail")
-
-[node name="Fish24" type="Node3D" parent="Story/Murk"]
-transform = Transform3D(-0.5736, 0, -0.8192, 0, 1.0000, 0, 0.8192, 0, -0.5736, 27.150, -0.380, 7.960)
-
-[node name="Body" type="MeshInstance3D" parent="Story/Murk/Fish24"]
-transform = Transform3D(1.5, 0, 0, 0, 0.35, 0, 0, 0, 0.62, 0, 0, 0)
-mesh = SubResource("FishBody")
-
-[node name="Tail" type="MeshInstance3D" parent="Story/Murk/Fish24"]
-transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -0.3, 0, 0)
-mesh = SubResource("FishTail")
-
-[node name="Fish25" type="Node3D" parent="Story/Murk"]
-transform = Transform3D(0.7547, 0, -0.6561, 0, 1.0000, 0, 0.6561, 0, 0.7547, 18.950, -0.380, -10.820)
-
-[node name="Body" type="MeshInstance3D" parent="Story/Murk/Fish25"]
-transform = Transform3D(1.5, 0, 0, 0, 0.35, 0, 0, 0, 0.62, 0, 0, 0)
-mesh = SubResource("FishBody")
-
-[node name="Tail" type="MeshInstance3D" parent="Story/Murk/Fish25"]
-transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -0.3, 0, 0)
-mesh = SubResource("FishTail")
-
-[node name="Fish26" type="Node3D" parent="Story/Murk"]
-transform = Transform3D(0.2924, 0, -0.9563, 0, 1.0000, 0, 0.9563, 0, 0.2924, -22.150, -0.380, 9.170)
-
-[node name="Body" type="MeshInstance3D" parent="Story/Murk/Fish26"]
-transform = Transform3D(1.5, 0, 0, 0, 0.35, 0, 0, 0, 0.62, 0, 0, 0)
-mesh = SubResource("FishBody")
-
-[node name="Tail" type="MeshInstance3D" parent="Story/Murk/Fish26"]
-transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -0.3, 0, 0)
-mesh = SubResource("FishTail")
+[node name="Fish1" type="MeshInstance3D" parent="Story/Murk"]
+transform = Transform3D(-0.3751, 0, -0.8837, 0, 0.9600, 0, 0.8837, 0, -0.3751, 5.940, -0.370, 22.950)
+cast_shadow = 0
+mesh = SubResource("FishMesh")
+
+[node name="Fish2" type="MeshInstance3D" parent="Story/Murk"]
+transform = Transform3D(1.0239, 0, 0.2743, 0, 1.0600, 0, -0.2743, 0, 1.0239, 23.530, -0.370, 21.100)
+cast_shadow = 0
+mesh = SubResource("FishMesh")
+
+[node name="Fish3" type="MeshInstance3D" parent="Story/Murk"]
+transform = Transform3D(-0.8579, 0, 0.0600, 0, 0.8600, 0, -0.0600, 0, -0.8579, 19.200, -0.370, 18.680)
+cast_shadow = 0
+mesh = SubResource("FishMesh")
+
+[node name="Fish4" type="MeshInstance3D" parent="Story/Murk"]
+transform = Transform3D(0.0739, 0, 1.0574, 0, 1.0600, 0, -1.0574, 0, 0.0739, 13.070, -0.370, 19.800)
+cast_shadow = 0
+mesh = SubResource("FishMesh")
+
+[node name="Fish5" type="MeshInstance3D" parent="Story/Murk"]
+transform = Transform3D(0.3814, 0, 0.7820, 0, 0.8700, 0, -0.7820, 0, 0.3814, -25.420, -0.370, 19.650)
+cast_shadow = 0
+mesh = SubResource("FishMesh")
+
+[node name="Fish6" type="MeshInstance3D" parent="Story/Murk"]
+transform = Transform3D(-0.9796, 0, 0.3183, 0, 1.0300, 0, -0.3183, 0, -0.9796, -20.400, -0.370, 21.040)
+cast_shadow = 0
+mesh = SubResource("FishMesh")
+
+[node name="Fish7" type="MeshInstance3D" parent="Story/Murk"]
+transform = Transform3D(-1.1128, 0, 0.1962, 0, 1.1300, 0, -0.1962, 0, -1.1128, 0.140, -0.370, 20.520)
+cast_shadow = 0
+mesh = SubResource("FishMesh")
+
+[node name="Fish8" type="MeshInstance3D" parent="Story/Murk"]
+transform = Transform3D(-0.8915, 0, -0.5356, 0, 1.0400, 0, 0.5356, 0, -0.8915, -12.690, -0.370, 18.950)
+cast_shadow = 0
+mesh = SubResource("FishMesh")
+
+[node name="Fish9" type="MeshInstance3D" parent="Story/Murk"]
+transform = Transform3D(0.1965, 0, 1.0111, 0, 1.0300, 0, -1.0111, 0, 0.1965, -6.710, -0.370, 23.450)
+cast_shadow = 0
+mesh = SubResource("FishMesh")
+
+[node name="Fish10" type="MeshInstance3D" parent="Story/Murk"]
+transform = Transform3D(-0.5117, 0, 0.9624, 0, 1.0900, 0, -0.9624, 0, -0.5117, 13.740, -0.370, 20.740)
+cast_shadow = 0
+mesh = SubResource("FishMesh")
+
+[node name="Fish11" type="MeshInstance3D" parent="Story/Murk"]
+transform = Transform3D(0.3187, 0, 1.0424, 0, 1.0900, 0, -1.0424, 0, 0.3187, 22.170, -0.370, 21.460)
+cast_shadow = 0
+mesh = SubResource("FishMesh")
+
+[node name="Fish12" type="MeshInstance3D" parent="Story/Murk"]
+transform = Transform3D(0.7460, 0, 0.3638, 0, 0.8300, 0, -0.3638, 0, 0.7460, -23.630, -0.370, 22.260)
+cast_shadow = 0
+mesh = SubResource("FishMesh")
+
+[node name="Fish13" type="MeshInstance3D" parent="Story/Murk"]
+transform = Transform3D(-0.6495, 0, 0.7472, 0, 0.9900, 0, -0.7472, 0, -0.6495, 14.510, -0.370, 23.090)
+cast_shadow = 0
+mesh = SubResource("FishMesh")
+
+[node name="Fish14" type="MeshInstance3D" parent="Story/Murk"]
+transform = Transform3D(-0.0741, 0, 0.8468, 0, 0.8500, 0, -0.8468, 0, -0.0741, -15.080, -0.370, 20.420)
+cast_shadow = 0
+mesh = SubResource("FishMesh")
+
+[node name="Fish15" type="MeshInstance3D" parent="Story/Murk"]
+transform = Transform3D(0.9318, 0, -0.4149, 0, 1.0200, 0, 0.4149, 0, 0.9318, -17.050, -0.370, 21.180)
+cast_shadow = 0
+mesh = SubResource("FishMesh")
+
+[node name="Fish16" type="MeshInstance3D" parent="Story/Murk"]
+transform = Transform3D(-0.9699, 0, 0.0169, 0, 0.9700, 0, -0.0169, 0, -0.9699, -17.490, -0.370, 19.610)
+cast_shadow = 0
+mesh = SubResource("FishMesh")
+
+[node name="Fish17" type="MeshInstance3D" parent="Story/Murk"]
+transform = Transform3D(0.8179, 0, -0.3989, 0, 0.9100, 0, 0.3989, 0, 0.8179, -18.460, -0.370, 19.500)
+cast_shadow = 0
+mesh = SubResource("FishMesh")
+
+[node name="Fish18" type="MeshInstance3D" parent="Story/Murk"]
+transform = Transform3D(0.3638, 0, 0.7460, 0, 0.8300, 0, -0.7460, 0, 0.3638, -4.710, -0.370, 20.450)
+cast_shadow = 0
+mesh = SubResource("FishMesh")
+
+[node name="Fish19" type="MeshInstance3D" parent="Story/Murk"]
+transform = Transform3D(0.6407, 0, -0.8818, 0, 1.0900, 0, 0.8818, 0, 0.6407, 22.750, -0.370, 20.500)
+cast_shadow = 0
+mesh = SubResource("FishMesh")
+
+[node name="Fish20" type="MeshInstance3D" parent="Story/Murk"]
+transform = Transform3D(0.6566, 0, -0.5708, 0, 0.8700, 0, 0.5708, 0, 0.6566, -14.930, -0.370, 20.060)
+cast_shadow = 0
+mesh = SubResource("FishMesh")
+
+[node name="Fish21" type="MeshInstance3D" parent="Story/Murk"]
+transform = Transform3D(0.3746, 0, 0.9272, 0, 1.0000, 0, -0.9272, 0, 0.3746, -14.150, -0.370, 9.170)
+cast_shadow = 0
+mesh = SubResource("FishMesh")
+
+[node name="Fish22" type="MeshInstance3D" parent="Story/Murk"]
+transform = Transform3D(0.6167, 0, 0.7094, 0, 0.9400, 0, -0.7094, 0, 0.6167, 8.150, -0.370, 8.140)
+cast_shadow = 0
+mesh = SubResource("FishMesh")
+
+[node name="Fish23" type="MeshInstance3D" parent="Story/Murk"]
+transform = Transform3D(-0.9684, 0, -0.2058, 0, 0.9900, 0, 0.2058, 0, -0.9684, 9.350, -0.370, 8.950)
+cast_shadow = 0
+mesh = SubResource("FishMesh")
+
+[node name="Fish24" type="MeshInstance3D" parent="Story/Murk"]
+transform = Transform3D(0.9276, 0, -0.2836, 0, 0.9700, 0, 0.2836, 0, 0.9276, 27.150, -0.370, 8.640)
+cast_shadow = 0
+mesh = SubResource("FishMesh")
+
+[node name="Fish25" type="MeshInstance3D" parent="Story/Murk"]
+transform = Transform3D(-1.1185, 0, 0.0586, 0, 1.1200, 0, -0.0586, 0, -1.1185, 18.950, -0.370, -9.570)
+cast_shadow = 0
+mesh = SubResource("FishMesh")
+
+[node name="Fish26" type="MeshInstance3D" parent="Story/Murk"]
+transform = Transform3D(1.0337, 0, -0.3762, 0, 1.1000, 0, 0.3762, 0, 1.0337, -15.850, -0.370, 8.360)
+cast_shadow = 0
+mesh = SubResource("FishMesh")
 
 [node name="Fumes1" parent="Story/Murk" instance=ExtResource("greensmoke")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -26.000, 0.000, 18.600)
@@ -2187,47 +2029,47 @@ transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -18
 mesh = SubResource("DryingLine")
 
 [node name="Page1" type="MeshInstance3D" parent="Story/DryingPages"]
-transform = Transform3D(0.9976, 0, -0.0698, 0, 1.0000, 0, 0.0698, 0, 0.9976, -20.200, 1.230, 14.100)
+transform = Transform3D(0.9998, 0, -0.0175, 0, 1.0000, 0, 0.0175, 0, 0.9998, -20.200, 1.230, 14.100)
 mesh = SubResource("BookPage")
 
 [node name="Page2" type="MeshInstance3D" parent="Story/DryingPages"]
-transform = Transform3D(0.9848, 0, -0.1736, 0, 1.0000, 0, 0.1736, 0, 0.9848, -19.840, 1.230, 14.100)
+transform = Transform3D(0.9986, 0, 0.0523, 0, 1.0000, 0, -0.0523, 0, 0.9986, -19.840, 1.230, 14.100)
 mesh = SubResource("BookPage")
 
 [node name="Page3" type="MeshInstance3D" parent="Story/DryingPages"]
-transform = Transform3D(0.9848, 0, 0.1736, 0, 1.0000, 0, -0.1736, 0, 0.9848, -19.480, 1.230, 14.100)
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -19.480, 1.230, 14.100)
 mesh = SubResource("BookPage")
 
 [node name="Page4" type="MeshInstance3D" parent="Story/DryingPages"]
-transform = Transform3D(0.9877, 0, -0.1564, 0, 1.0000, 0, 0.1564, 0, 0.9877, -19.120, 1.230, 14.100)
+transform = Transform3D(0.9998, 0, 0.0175, 0, 1.0000, 0, -0.0175, 0, 0.9998, -19.120, 1.230, 14.100)
 mesh = SubResource("BookPage")
 
 [node name="Page5" type="MeshInstance3D" parent="Story/DryingPages"]
-transform = Transform3D(0.9945, 0, -0.1045, 0, 1.0000, 0, 0.1045, 0, 0.9945, -18.760, 1.230, 14.100)
+transform = Transform3D(0.9848, 0, -0.1736, 0, 1.0000, 0, 0.1736, 0, 0.9848, -18.760, 1.230, 14.100)
 mesh = SubResource("BookPage")
 
 [node name="Page6" type="MeshInstance3D" parent="Story/DryingPages"]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -18.400, 1.230, 14.100)
+transform = Transform3D(0.9925, 0, 0.1219, 0, 1.0000, 0, -0.1219, 0, 0.9925, -18.400, 1.230, 14.100)
 mesh = SubResource("BookPage")
 
 [node name="Page7" type="MeshInstance3D" parent="Story/DryingPages"]
-transform = Transform3D(0.9976, 0, -0.0698, 0, 1.0000, 0, 0.0698, 0, 0.9976, -18.040, 1.230, 14.100)
+transform = Transform3D(0.9925, 0, 0.1219, 0, 1.0000, 0, -0.1219, 0, 0.9925, -18.040, 1.230, 14.100)
 mesh = SubResource("BookPage")
 
 [node name="Page8" type="MeshInstance3D" parent="Story/DryingPages"]
-transform = Transform3D(0.9877, 0, 0.1564, 0, 1.0000, 0, -0.1564, 0, 0.9877, -17.680, 1.230, 14.100)
+transform = Transform3D(0.9945, 0, 0.1045, 0, 1.0000, 0, -0.1045, 0, 0.9945, -17.680, 1.230, 14.100)
 mesh = SubResource("BookPage")
 
 [node name="Page9" type="MeshInstance3D" parent="Story/DryingPages"]
-transform = Transform3D(0.9998, 0, -0.0175, 0, 1.0000, 0, 0.0175, 0, 0.9998, -17.320, 1.230, 14.100)
+transform = Transform3D(0.9994, 0, -0.0349, 0, 1.0000, 0, 0.0349, 0, 0.9994, -17.320, 1.230, 14.100)
 mesh = SubResource("BookPage")
 
 [node name="Page10" type="MeshInstance3D" parent="Story/DryingPages"]
-transform = Transform3D(0.9703, 0, 0.2419, 0, 1.0000, 0, -0.2419, 0, 0.9703, -16.960, 1.230, 14.100)
+transform = Transform3D(0.9925, 0, 0.1219, 0, 1.0000, 0, -0.1219, 0, 0.9925, -16.960, 1.230, 14.100)
 mesh = SubResource("BookPage")
 
 [node name="Page11" type="MeshInstance3D" parent="Story/DryingPages"]
-transform = Transform3D(0.9816, 0, -0.1908, 0, 1.0000, 0, 0.1908, 0, 0.9816, -16.600, 1.230, 14.100)
+transform = Transform3D(0.9744, 0, 0.2250, 0, 1.0000, 0, -0.2250, 0, 0.9744, -16.600, 1.230, 14.100)
 mesh = SubResource("BookPage")
 
 [node name="PaperBoats" type="Node3D" parent="Story"]

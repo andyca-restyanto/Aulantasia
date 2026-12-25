@@ -9,6 +9,7 @@ import math
 import random
 
 import build_ch4_towns as towns
+from build_ch4_dungeons import tidy
 from build_ch4_scenes import P, Scene, patch, prop, xf
 
 ROOT = towns.ROOT
@@ -626,9 +627,10 @@ def sick_lake(s, areas):
     for n, (x, z, w, d) in enumerate(areas, start=1):
         mesh = s.sub("PlaneMesh", f"Murk{n}Mesh", material=murk, size=f"Vector2({w}, {d})")
         s.node(f'[node name="Murk{n}" type="MeshInstance3D" parent="Story/Murk"]', transform=xf(x, -0.4, z), cast_shadow=0, mesh=mesh)
-    belly = solid(s, "FishBelly", "0.82, 0.84, 0.7, 1", 0.5)
-    body = s.sub("SphereMesh", "FishBody", material=belly, radius=0.16, height=0.32, radial_segments=10, rings=5)
-    tail = s.sub("PrismMesh", "FishTail", material=belly, size="Vector3(0.2, 0.16, 0.04)")
+    # Ikan mati mengapung miring: gambar tampak sampingnya rebah di permukaan air.
+    skin = s.sub("StandardMaterial3D", "FishSkin", transparency=2, alpha_scissor_threshold=0.5, cull_mode=2, roughness=0.45,
+                 albedo_texture=s.res("Texture2D", "res://assets/textures/tex_dead_fish.png"), texture_filter=0)
+    fish = s.sub("PlaneMesh", "FishMesh", material=skin, size="Vector2(0.84, 0.42)")
     for n in range(26):
         x, z = rng.uniform(-28, 27), rng.uniform(18.5, 23.5)
         if n >= 20:
@@ -636,11 +638,9 @@ def sick_lake(s, areas):
             x, z = pond[0] + rng.choice((-1, 1)) * (pond[2] / 2 - 0.4), pond[1] + rng.uniform(-1.0, 1.0)
         if -6 < x < -2 and z < 19.5:
             x += 5
-        s.node(f'[node name="Fish{n + 1}" type="Node3D" parent="Story/Murk"]', transform=xf(round(x, 2), -0.38, round(z, 2), rng.randrange(360)))
-        s.node(f'[node name="Body" type="MeshInstance3D" parent="Story/Murk/Fish{n + 1}"]',
-               transform="Transform3D(1.5, 0, 0, 0, 0.35, 0, 0, 0, 0.62, 0, 0, 0)", mesh=body)
-        s.node(f'[node name="Tail" type="MeshInstance3D" parent="Story/Murk/Fish{n + 1}"]',
-               transform="Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -0.3, 0, 0)", mesh=tail)
+        size = round(rng.uniform(0.8, 1.15), 2)
+        s.node(f'[node name="Fish{n + 1}" type="MeshInstance3D" parent="Story/Murk"]',
+               transform=xf(round(x, 2), -0.37, round(z, 2), rng.randrange(360), size), cast_shadow=0, mesh=fish)
     for n, (x, z) in enumerate(((-26.0, 18.6), (-22.6, -6.4), (12.0, 19.6), (24.0, 18.8)), start=1):
         prop(s, f"Fumes{n}", P + "GreenSmoke.tscn", x, z, parent="Story/Murk")
     # Hujan di depan Odalys: sejak tahap 2 kota sampai saringannya terpasang atau ia pergi.
@@ -720,10 +720,13 @@ def build_town(town):
         # Parit pengairan yang terisi sejak kincir jalan.
         s.node('[node name="Ditch" type="Node3D" parent="Story"]', transform=xf(-24.0, 0, -4.0),
                script=s.res("Script", "res://scripts/world/FlagVisibility.gd"), required_flag='"ch5_s2_mill_fixed"')
-        surface = s.sub("StandardMaterial3D", "DitchWater", albedo_color="Color(0.3, 0.52, 0.62, 1)", roughness=0.12,
-                        metallic_specular=0.7)
-        mesh = s.sub("BoxMesh", "DitchMesh", material=surface, size="Vector3(9.0, 0.03, 0.5)")
-        s.node('[node name="Water" type="MeshInstance3D" parent="Story/Ditch"]', transform=xf(0, 0.02, 0), mesh=mesh)
+        # Alur tanah, air yang mengalir di dalamnya, dan papan di jalan yang menyeberanginya (`Connector1`).
+        patch(s, "DitchBank", "res://assets/textures/mat_patch_dirt.tres", 0, 0, 9.4, 1.3, 0.021, parent="Story/Ditch")
+        mesh = s.sub("PlaneMesh", "DitchMesh", material=s.res("Material", "res://assets/textures/mat_water.tres"), size="Vector2(8.8, 0.6)")
+        s.node('[node name="Water" type="MeshInstance3D" parent="Story/Ditch"]', transform=xf(0, 0.028, 0), cast_shadow=0, mesh=mesh,
+               **{"instance_shader_parameters/half_size": "Vector2(4.4, 0.3)", "instance_shader_parameters/shore_sides": "Vector4(1, 1, 1, 1)"})
+        plank = s.sub("BoxMesh", "DitchPlank", material=s.res("Material", "res://assets/textures/mat_planks.tres"), size="Vector3(1.8, 0.03, 1.1)")
+        s.node('[node name="Plank" type="MeshInstance3D" parent="Story/Ditch"]', transform=xf(towns.CONNECTORS[0] + 24.0, 0.03, 0), mesh=plank)
         s.nodes.append('[editable path="Props/Mill"]')
     if town == "dustmarch":
         # Enam Batu Jalan mengelilingi Nahla; menyala sejak lambang Raiden mendekat.
@@ -1247,6 +1250,81 @@ def write_prop(name, s, folder="props/"):
 TENT_CLOTHS = {"Red": "0.78, 0.3, 0.2, 1", "Blue": "0.3, 0.46, 0.7, 1", "Ochre": "0.92, 0.66, 0.26, 1"}
 
 
+def textured(s, name, texture, tint, scale=0.5):
+    """Bahan bertekstur yang ikut bendanya (bukan triplanar dunia), jadi benda boleh diputar."""
+    return s.sub("StandardMaterial3D", name, albedo_color=f"Color({tint})", roughness=0.95, uv1_scale=f"Vector3({scale}, {scale}, {scale})",
+                 albedo_texture=s.res("Texture2D", f"res://assets/textures/{texture}.png"), uv1_triplanar="true", texture_filter=2)
+
+
+def tilted(x, y, z, lean):
+    """Benda yang miring ke samping sebesar `lean` derajat."""
+    c, d = math.cos(math.radians(lean)), math.sin(math.radians(lean))
+    return f"Transform3D({c:.4f}, {-d:.4f}, 0, {d:.4f}, {c:.4f}, 0, 0, 0, 1, {x}, {y}, {z})"
+
+
+GRAVE_STYLES = {"A": (0.5, 3.0, "round"), "B": (0.62, -4.0, "peak"), "C": (0.44, 6.0, "round")}
+
+
+def write_graves():
+    """Makam kafilah: gundukan pasir memanjang yang dipagari batu, dengan batu nisan berukir di kepalanya.
+    Tiga ragam nisan (tinggi, miring, bentuk puncak) supaya deretannya tidak seragam."""
+    for style, (height, lean, top) in GRAVE_STYLES.items():
+        s = prop_scene(f"Grave{style}")
+        stone = textured(s, "NisanStone", "tex_plaster", "0.6, 0.62, 0.7, 1", 0.8)
+        edge = textured(s, "EdgeStone", "tex_plaster", "0.52, 0.52, 0.58, 1", 0.8)
+        dark = solid(s, "Carving", "0.24, 0.2, 0.19, 1")
+        sand = textured(s, "MoundSand", "tex_sand", "0.88, 0.84, 0.78, 1", 0.4)
+        mound = s.sub("SphereMesh", "MoundMesh", material=sand, radius=0.5, height=0.5, is_hemisphere="true", radial_segments=20, rings=8)
+        s.node('[node name="Mound" type="MeshInstance3D" parent="."]', transform="Transform3D(0.5, 0, 0, 0, 0.42, 0, 0, 0, 1.02, 0, 0, 0.1)", mesh=mound)
+        # Batu tepi di kedua sisi dan kaki makam.
+        rng = random.Random(f"grave{style}")
+        spots = [(side * 0.29, z) for side in (-1, 1) for z in (-0.24, -0.02, 0.2, 0.42)] + [(-0.14, 0.62), (0.1, 0.63)]
+        for n, (x, z) in enumerate(spots, start=1):
+            r = tidy(rng.uniform(0.075, 0.1))
+            mesh = s.sub("SphereMesh", f"Edge{n}Mesh", material=edge, radius=r, height=tidy(r * 1.5), radial_segments=7, rings=4)
+            s.node(f'[node name="Edge{n}" type="MeshInstance3D" parent="."]',
+                   transform=xf(tidy(x + rng.uniform(-0.02, 0.02)), tidy(r * 0.45), tidy(z + rng.uniform(-0.03, 0.03)), rng.randint(0, 90)), mesh=mesh)
+        s.node('[node name="Nisan" type="Node3D" parent="."]', transform=tilted(0, 0, -0.44, lean))
+        part(s, "Foot", "BoxMesh", stone, (0, 0.05, 0), parent="Nisan", size="Vector3(0.46, 0.12, 0.2)")
+        part(s, "Slab", "BoxMesh", stone, (0, tidy(height / 2), 0), parent="Nisan", size=f"Vector3(0.36, {height}, 0.11)")
+        if top == "round":
+            cap = s.sub("CylinderMesh", "CapMesh", material=stone, top_radius=0.18, bottom_radius=0.18, height=0.1, radial_segments=20)
+            s.node('[node name="Cap" type="MeshInstance3D" parent="Nisan"]',
+                   transform=f"Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, {height}, 0)", mesh=cap)
+        else:
+            part(s, "Cap", "PrismMesh", stone, (0, tidy(height + 0.07), 0), parent="Nisan", size="Vector3(0.36, 0.14, 0.11)")
+        # Ukiran bintang kafilah dan dua baris nama.
+        for n, turn in enumerate((0, 45, 90, 135), start=1):
+            c, d = math.cos(math.radians(turn)), math.sin(math.radians(turn))
+            ray = s.sub("BoxMesh", "RayMesh", material=dark, size="Vector3(0.16, 0.022, 0.02)")
+            s.node(f'[node name="Ray{n}" type="MeshInstance3D" parent="Nisan"]',
+                   transform=f"Transform3D({c:.4f}, {-d:.4f}, 0, {d:.4f}, {c:.4f}, 0, 0, 0, 1, 0, {tidy(height - 0.02)}, {0.056 + n * 0.0005:.4f})", mesh=ray)
+        for n, (drop, width) in enumerate(((0.16, 0.22), (0.22, 0.16)), start=1):
+            part(s, f"Line{n}", "BoxMesh", dark, (0, tidy(height - drop), 0.056), parent="Nisan", size=f"Vector3({width}, 0.024, 0.02)")
+        s.node('[node name="CollisionShape3D" type="CollisionShape3D" parent="."]', transform=xf(0, 0.3, 0.08),
+               shape=s.sub("BoxShape3D", "Collider", size="Vector3(0.74, 0.6, 1.26)"))
+        write_prop(f"Grave{style}", s)
+
+
+def write_burnt_camp():
+    """Sisa kemah yang terbakar: abu, rangka tenda hangus, sobekan kain, dan peti gosong."""
+    s = prop_scene("BurntCamp")
+    char = s.res("Material", "res://assets/textures/mat_charred.tres")
+    soot = textured(s, "Soot", "tex_charred", "0.34, 0.3, 0.28, 1")
+    rag = textured(s, "Rag", "tex_cloth_cream", "0.5, 0.24, 0.18, 1", 0.4)
+    part(s, "Ash", "CylinderMesh", soot, (0, 0.008, 0), top_radius=1.25, bottom_radius=1.3, height=0.03, radial_segments=18)
+    for n, (x, z, length, lean) in enumerate(((-0.95, -0.5, 1.5, -16), (0.95, -0.5, 1.1, 24), (-0.9, 0.55, 0.7, 10), (0.85, 0.5, 1.35, -30)), start=1):
+        pole = s.sub("CylinderMesh", f"Pole{n}Mesh", material=char, top_radius=0.035, bottom_radius=0.06, height=length, radial_segments=8)
+        s.node(f'[node name="Pole{n}" type="MeshInstance3D" parent="."]', transform=tilted(x, tidy(length * 0.46), z, lean), mesh=pole)
+    fallen = s.sub("CylinderMesh", "FallenMesh", material=char, top_radius=0.05, bottom_radius=0.05, height=1.7, radial_segments=8)
+    s.node('[node name="Fallen" type="MeshInstance3D" parent="."]', transform=tilted(0.1, 0.12, 0.1, 86), mesh=fallen)
+    part(s, "Rag1", "BoxMesh", rag, (-0.45, 0.05, 0.42), 24, size="Vector3(0.7, 0.05, 0.4)")
+    part(s, "Rag2", "BoxMesh", rag, (0.5, 0.045, -0.3), -38, size="Vector3(0.5, 0.05, 0.34)")
+    part(s, "Box", "BoxMesh", char, (-0.3, 0.2, -0.45), 18, size="Vector3(0.5, 0.4, 0.4)")
+    collider(s, "BoxShape3D", 0.6, size="Vector3(2.1, 1.2, 1.3)")
+    write_prop("BurntCamp", s)
+
+
 def write_dustmarch_props():
     """Tenda berwarna, rumah tenda, tenda besar, unta, dan Batu Jalan beserta cahayanya."""
     for color, tint in TENT_CLOTHS.items():
@@ -1286,6 +1364,9 @@ def write_dustmarch_props():
     camel = (ROOT / "scenes/world/props/HorseBrineport.tscn").read_text(encoding="utf-8")
     camel = camel.replace("prop_horse_brineport", "prop_camel").replace("HorseBrineport", "Camel")
     (ROOT / "scenes/world/props/Camel.tscn").write_text(camel, encoding="utf-8", newline="\n")
+
+    write_graves()
+    write_burnt_camp()
 
     s = prop_scene("Waystone")
     stone = solid(s, "Stone", "0.5, 0.48, 0.52, 1")

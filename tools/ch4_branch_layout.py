@@ -4,9 +4,11 @@ Hanya data; dibaca `build_ch4_dungeons.py`, yang membuat scene-nya sekaligus men
 Satu baris `links` = satu sambungan dua arah, jadi pintu dan titik kembalinya selalu berpasangan.
 
 Ujung sambungan: (layar, sisi). Layar berupa nomor (jalan utama) atau ID cabang. Sisi `"W"`/`"E"` adalah
-`MapExit` di tepi layar, dan angka adalah letak X pintu di dinding utara (`DoorPortal3D`, ditekan, jadi
-tidak bisa memicu bolak-balik). `lock` = flag tuas yang membuka jalan pintas di kedua ujungnya sekaligus.
-Bentuk pintu utara: `mine` (mulut tambang) atau `stone` (pintu batu).
+`MapExit` di tepi layar, dan angka adalah letak X terowongan terbuka di dinding utara: `MapExit` di dalam
+mulutnya, jadi pemain pindah begitu melangkah masuk, dan titik kembalinya (`door_spawns()`) cukup jauh di
+depannya supaya tidak bolak-balik. `lock` = flag tuas yang membuka palang jalan pintas di kedua ujungnya
+sekaligus. Bentuknya: `mine` (mulut tambang) atau `stone` (lengkung batu). Pintu keluar kota (`town`) tetap
+pintu yang ditekan (`DoorPortal3D`).
 
 Cabang selalu menempel di jalan utama sebelum penghalang yang sama, supaya tidak ada teka-teki atau bos yang
 terlewati. `town` adalah pintu keluar kota: palangnya dibuka dari dalam (`flag`), lalu bisa dipakai dua arah.
@@ -127,7 +129,7 @@ BRANCHES = {
             "b2": {"half": 16, "channels": [3.0], "partitions": [(-5.0, -4.6, 1.4)], "chest": (-1.8, -3.0),
                    "props": [("Stump", 9.0, -3.2, 0), ("FallenLog", -10.0, 3.2, 20)]},
             "b3": {"half": 14, "north": 7.6, "west": None, "partitions": [(3.0, 4.6, -2.0)], "chest": (-10.4, 2.4),
-                   "props": [("AncientTree", -10.6, -6.0, 0), ("Stump", 8.0, -5.8, 0)]},
+                   "props": [("AncientTree", -12.2, -6.0, 0), ("Stump", 8.0, -5.8, 0)]},
             "b4": {"half": 11, "north": 5.4, "west": None, "encounter": False,
                    "note": (4.0, -3.6, "inspect_ch4_pool_clan_marks", "Stump"),
                    "props": [("FallenLog", -6.0, 3.2, 10)]},
@@ -221,6 +223,8 @@ DEFAULT_NORTH = 4.6
 # Jarak titik interaksi dan titik kembali dari dinding utara, serta lebar yang harus kosong di dinding.
 DOOR_KINDS = {"mine": {"point": 1.6, "gap": 3.3}, "stone": {"point": 1.2, "gap": 2.0}}
 SPAWN_STEP = 1.2
+# Lebar kosong di dinding untuk mulut terowongan. Batunya selebar 3 unit ke tiap sisi, sama dengan `mine`.
+TUNNEL_GAPS = {"mine": 3.3, "stone": 2.0}
 
 
 def room_half(theme, room):

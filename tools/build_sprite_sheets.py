@@ -4,7 +4,7 @@ Jalankan dari folder proyek (butuh Python dengan Pillow dan NumPy):
 
     python tools/build_sprite_sheets.py
 
-Masukan di assets/sprites/ atau subfolder ch3/, ch4/, ch4/npc/, dan ch5/ (hasil tools/nano_banana.py
+Masukan di assets/sprites/ atau subfolder ch3/, ch4/, ch4/npc/, ch5/, dan ch5/npc/ (hasil tools/nano_banana.py
 dan tools/openrouter_nanobanana3.py); hasilnya selalu ditulis ke assets/sprites/:
     {id}_battle_sheet.jpeg, {id}_battle_enemy_sheet.jpeg
         -> {id}_battle_sheet.png (4x3 frame)
@@ -39,7 +39,7 @@ from PIL import Image, ImageFilter
 
 SPRITES = Path("assets/sprites")
 # Folder gambar mentah; yang lebih awal didahulukan bila nama berkasnya sama.
-SOURCES = [SPRITES / "ch5", SPRITES / "ch4", SPRITES / "ch4" / "npc", SPRITES / "ch3", SPRITES]
+SOURCES = [SPRITES / "ch5", SPRITES / "ch5" / "npc", SPRITES / "ch4", SPRITES / "ch4" / "npc", SPRITES / "ch3", SPRITES]
 # Ukuran frame standar; semua angka piksel di alat dan kode memakai ukuran ini.
 FRAME = 128
 SHARP_FRAME = 256
@@ -59,6 +59,8 @@ SPECK_PIXELS = 16
 # Sheet yang bagian tembus pandangnya (sayap) digambar AI di atas latar hijau. Warnanya tidak punya
 # hijau sendiri, jadi rona hijaunya dihilangkan di seluruh badan, bukan hanya di tepi.
 TRANSLUCENT_STEMS = {"mon_ch3_gilded_locust_battle_sheet"}
+# Tokoh berkerudung tembus pandang: hanya piksel yang kehijauan (kerudungnya) yang dinetralkan, semua arah.
+VEILED_CHARACTERS = {"npc_ch5_amber_ottil"}
 # Gambar 3:2 yang tokohnya selebar selnya. Selnya dipakai utuh, bukan dipotong persegi, jadi badannya
 # sedikit lebih kecil di frame; imbangi dengan `proportion` di characters.json atau monsters.json.
 WIDE_STEMS = {
@@ -70,6 +72,30 @@ WIDE_STEMS = {
 HEIGHT_PROMPTS = Path("docs/chapter5_npcs_prompts.md")
 HEIGHT_PATTERN = re.compile(r"\(`(\w+)`\)(?:(?!^### ).)*?figure height about (\d+)%", re.S | re.M)
 ADULT_HEIGHT = 0.85
+# Yang gambarnya sudah lengkap: promptnya dihapus dari dokumen itu, jadi tingginya dicatat di sini.
+FINISHED_HEIGHTS = {
+    "npc_ch5_amber_pim": 0.62,
+    "npc_ch5_cinder_armor_seller": 0.68,
+    "npc_ch5_cinder_brokk": 0.68,
+    "npc_ch5_cinder_child": 0.52,
+    "npc_ch5_cinder_embla": 0.68,
+    "npc_ch5_cinder_gudrik": 0.68,
+    "npc_ch5_cinder_haldis": 0.68,
+    "npc_ch5_cinder_hilda": 0.68,
+    "npc_ch5_cinder_innkeeper": 0.68,
+    "npc_ch5_cinder_odd": 0.68,
+    "npc_ch5_cinder_runa": 0.68,
+    "npc_ch5_cinder_stig": 0.68,
+    "npc_ch5_cinder_striker": 0.68,
+    "npc_ch5_deep_armor_seller": 0.68,
+    "npc_ch5_deep_innkeeper": 0.68,
+    "npc_ch5_deep_item_seller": 0.68,
+    "npc_ch5_deep_rune_seller": 0.68,
+    "npc_ch5_dust_yusra": 0.62,
+    "npc_ch5_willow_ida": 0.62,
+    "npc_ch5_willow_nils": 0.62,
+    "npc_ch5_willow_tove": 0.62,
+}
 # Batas hijau terhadap merah di sheet itu: emas paling kuning masih di bawahnya.
 GOLD_GREEN_RATIO = 0.9
 
@@ -166,6 +192,40 @@ def build_frame(cell: Image.Image, size: int = FRAME, is_sharp: bool = False) ->
     return Image.fromarray(frame)
 
 
+def find_row_cut(filled: np.ndarray, boundary: int, reach: int) -> int | None:
+    """Tengah celah kosong yang paling dekat dengan batas baris; None bila tokohnya bersambung."""
+    empty = np.nonzero(~filled[boundary - reach:boundary + reach])[0] + boundary - reach
+    if not empty.size:
+        return None
+    gaps = np.split(empty, np.nonzero(np.diff(empty) > 1)[0] + 1)
+    gap = min(gaps, key=lambda part: min(abs(part - boundary)))
+    return int(gap[len(gap) // 2])
+
+
+def align_rows(source: Image.Image) -> Image.Image:
+    """Mengembalikan tiap baris ke selnya bila AI menggambar kaki atau kepala melewati batas baris."""
+    side = source.height / ROWS
+    _, alpha = key_out_green(np.asarray(source))
+    filled = (alpha > 0.5).sum(axis=1) > 2
+    inset = round(side * CELL_INSET) + 1
+    bounds = [round(row * side) for row in range(1, ROWS)]
+    if not any(filled[bound - inset:bound + inset].any() for bound in bounds):
+        return source
+    cuts = [find_row_cut(filled, bound, round(side * 0.2)) for bound in bounds]
+    if None in cuts:
+        return source
+    result = Image.new("RGB", source.size, CHROMA_GREEN)
+    edges = [0, *cuts, source.height]
+    for row in range(ROWS):
+        figure = np.nonzero(filled[edges[row]:edges[row + 1]])[0] + edges[row]
+        if not figure.size:
+            return source
+        top, bottom = int(figure[0]), int(figure[-1]) + 1
+        target = min(max(top, round(row * side) + inset), round((row + 1) * side) - inset - (bottom - top))
+        result.paste(source.crop((0, top, source.width, bottom)), (0, target))
+    return result
+
+
 def find_column_centers(source: Image.Image) -> list[float]:
     """Titik tengah tiap kolom tokoh; tokohnya bisa digambar lebih rapat daripada kisinya."""
     _, alpha = key_out_green(np.asarray(source))
@@ -222,6 +282,16 @@ def pad_cells(source: Image.Image) -> Image.Image:
     return result
 
 
+def neutralize_veil(frame: Image.Image) -> Image.Image:
+    """Piksel yang paling kuat hijaunya berasal dari latar di balik kerudung; dijadikan abu-abu krem."""
+    pixels = np.asarray(frame).copy()
+    color = pixels[..., :3].astype(int)
+    green = color[..., 1] > np.maximum(color[..., 0], color[..., 2])
+    light = np.maximum(color[..., 0], color[..., 2])[green]
+    pixels[green, 0], pixels[green, 1], pixels[green, 2] = light, light * 97 // 100, light * 90 // 100
+    return Image.fromarray(pixels)
+
+
 def remove_green_tint(frame: Image.Image) -> Image.Image:
     """Mengembalikan warna sayap yang tercampur hijau latar; warna lain tidak berubah."""
     pixels = np.asarray(frame).copy()
@@ -261,9 +331,9 @@ def limit_colors(sheet: Image.Image) -> Image.Image:
 @cache
 def read_figure_heights() -> dict[str, float]:
     if not HEIGHT_PROMPTS.exists():
-        return {}
+        return FINISHED_HEIGHTS
     found = HEIGHT_PATTERN.findall(HEIGHT_PROMPTS.read_text(encoding="utf-8"))
-    return {character_id: int(height) / 100 for character_id, height in found}
+    return FINISHED_HEIGHTS | {character_id: int(height) / 100 for character_id, height in found}
 
 
 @cache
@@ -273,12 +343,26 @@ def get_figure_scale(character_id: str) -> float:
     front = find_source(f"{character_id}_overworld_sheet")
     if target >= ADULT_HEIGHT or front is None:
         return 1.0
-    source = Image.open(front).convert("RGB")
+    return min(1.0, target / get_idle_height(front))
+
+
+@cache
+def get_idle_height(path: Path) -> float:
+    """Tinggi tokoh di baris diamnya, sebagai bagian dari tinggi sel."""
+    source = align_rows(Image.open(path).convert("RGB"))
     _, alpha = key_out_green(np.asarray(source))
     cell = source.height / ROWS
-    # Baris pertama = pose diam; barisan tipis di tepi atas dan bawah bukan badan.
+    # Barisan tipis di tepi atas dan bawah bukan badan.
     filled = np.nonzero((alpha[:round(cell)] > 0.5).sum(axis=1) > COLUMNS * 4)[0]
-    return min(1.0, target / ((filled[-1] - filled[0] + 1) / cell))
+    return (filled[-1] - filled[0] + 1) / cell
+
+
+def get_direction_scale(path: Path, character_id: str) -> float:
+    """Menyamakan tinggi arah lain warga Chapter 5 dengan arah depannya, supaya tidak membesar saat menoleh."""
+    front = find_source(f"{character_id}_overworld_sheet")
+    if not character_id.startswith("npc_ch5_") or front is None or front == path:
+        return 1.0
+    return min(1.0, get_idle_height(front) / get_idle_height(path))
 
 
 def shrink_figure(cell: Image.Image, scale: float) -> Image.Image:
@@ -292,10 +376,15 @@ def shrink_figure(cell: Image.Image, scale: float) -> Image.Image:
 
 def build_sheet(path: Path, size: int = FRAME) -> Image.Image:
     source = Image.open(path).convert("RGB")
+    if "_overworld_" in path.stem:
+        source = align_rows(source)
     if not is_square(source):
         source = pad_cells(source) if path.stem in WIDE_STEMS else square_cells(source)
     width, height = source.width / COLUMNS, source.height / ROWS
-    scale = get_figure_scale(path.stem.partition("_overworld_")[0]) if "_overworld_" in path.stem else 1.0
+    scale = 1.0
+    if "_overworld_" in path.stem:
+        character_id = path.stem.partition("_overworld_")[0]
+        scale = get_figure_scale(character_id) * get_direction_scale(path, character_id)
     sheet = Image.new("RGBA", (size * COLUMNS, size * ROWS))
     for row in range(ROWS):
         for column in range(COLUMNS):
@@ -306,6 +395,8 @@ def build_sheet(path: Path, size: int = FRAME) -> Image.Image:
                 shrink_figure(source.crop([round(value) for value in box]), scale), size, size > FRAME)
             if path.stem in TRANSLUCENT_STEMS:
                 frame = remove_green_tint(frame)
+            elif path.stem.partition("_overworld_")[0] in VEILED_CHARACTERS:
+                frame = neutralize_veil(frame)
             sheet.paste(frame, (column * size, row * size))
     return sheet
 

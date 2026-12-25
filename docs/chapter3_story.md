@@ -33,7 +33,7 @@ Kanselir Corvus, pemimpin Konsil Bangsawan Central, dibayar Zepharion untuk menu
 | Raiden | Dari buronan menjadi orang yang ditanya "kami harus berkumpul di mana" |
 | Lyra | Pembaca bukti: tanggal maklumat, nomor lemari besi, peta Aethel-Crown |
 | Mira | Menelusuri gerobak pengungsi sampai ke angkanya: 2.104 orang |
-| Yumi | Penyambung ke rumah: Ishwara, Tetua, dan Bu Sari |
+| Yumi | Penyambung ke rumah: Ishwara, Tetua, dan Pak Sardi |
 | Bramwell | Membuktikan Soul Cannon bisa dikalahkan |
 | Cassian | Menjelaskan rencana dan alasan tiap langkah kepada pemain |
 
@@ -121,7 +121,7 @@ Tiap dialog menyalakan flag yang menjadi syarat dialog berikutnya. Baris bertand
 | 16 | `ch3_ev15_war_council` | Meja peta di Balairung | Rencana merebut Northwatch, dan peringatan untuk menyelesaikan urusan | `ch3_war_council_done` |
 | 16b | `ch3_extra_03a`-`03e` | Meja peta, lalu `ValenportCouncilChamber.tscn` | Syarat `ch3_ev15b_northwatch_march` | `ch3_extra_03_done` |
 | 17 | `ch3_ev15b_northwatch_march` | Ruang Cassian atau meja peta | Pilihan berangkat atau menunda | `ch3_northwatch_march` |
-| 18 | `ch3_ev16_northwatch_assault` → War Battle → `ch3_ev16b_gate_warden` → boss → `ch3_ev17_gate_opens` | Northwatch | Gerbang terbuka ke Utara, Bu Sari kembali, Corvus ditangkap | `ch3_northwatch_opened` |
+| 18 | `ch3_ev16_northwatch_assault` → War Battle → `ch3_ev16b_gate_warden` → boss → `ch3_ev17_gate_opens` | Northwatch | Gerbang terbuka ke Utara, Pak Sardi kembali, Corvus ditangkap | `ch3_northwatch_opened` |
 | 19 | `ch3_ev18_eastern_call` | Balairung, lantai dua | Ren datang dari Timur: pengungsi masih hidup, Soul Cannon besar sudah dicoba | `ch3_eastern_call_heard` |
 | 20 | `ch3_ev19_preparations` | Meja peta, malam | Persiapan membantu Timur | `ch3_completed`, lalu langsung ke pelayaran konvoi Chapter 4 (tanpa layar akhir chapter) |
 
@@ -279,7 +279,7 @@ Aturannya di `CastleRules.gd`, datanya di `castle.json`.
 
 | Ruangan | Letak, level | Penghuni | Kegunaan |
 |---|---|---|---|
-| Aula Utama | Lantai dua, 1 | Tetua Desa, Bu Sari, Sersan Brann, Maren | Jalan lewat dan tempat berdiri |
+| Aula Utama | Lantai dua, 1 | Tetua Desa, Pak Sardi, Sersan Brann, Maren | Jalan lewat dan tempat berdiri |
 | Balairung dan meja peta | Lantai dua, 1 | Ren | Rapat dan semua adegan cerita markas |
 | Ruang Kerja Cassian | Lantai dua, 2 | Cassian | Undangan Konsil, berangkat ke Northwatch, dan bertanya soal rencana |
 | Gedung pelatihan, Latihan Ramuan | Halaman, 2 | Bramwell | Latihan memakai ramuan; tidak menjual |
@@ -391,7 +391,7 @@ Diuji dengan Auto Battle, lima anggota setingkat, perlengkapan toko Chapter 1, d
 
 ## 8. Katalog toko Chapter 3
 
-Toko item hanya menjual item, toko perlengkapan hanya perlengkapan, dan toko Rune hanya Rune. Di Valenport (Rak Seragam Balai Kota, Bu Ottilie), Solis-Acre (Gantungan Baju Ladang, Jory), dan Gildencross (Lemari Barang Lelang, Tuan Perrin) perlengkapannya dijual di dalam bengkel tempa, bersama beberapa perlengkapan lama.
+Toko item hanya menjual item, toko perlengkapan hanya perlengkapan, dan toko Rune hanya Rune. Di Valenport (Rak Seragam Balai Kota, Pak Otmar), Solis-Acre (Gantungan Baju Ladang, Jory), dan Gildencross (Lemari Barang Lelang, Tuan Perrin) perlengkapannya dijual di dalam bengkel tempa, bersama beberapa perlengkapan lama.
 
 Semua barang lama tetap dijual di tempatnya, dan markas menjual seluruh perlengkapan dan Rune lama. Barang baru hanya ada di Central dan markas, jadi tidak pernah muncul di toko Chapter 1 dan 2.
 
@@ -464,8 +464,8 @@ Rak Perlengkapan Dorian dan toko Talia tutup selama pemiliknya ikut party aktif,
 | `ch3_extra_03d_break_silence` | Berbicara dengan Severin setelah tiga petunjuk | Severin, sebelas bangsawan | Dua penjaga (pintu selatan) | `ch3_extra_03_envoy_beaten` |
 | `ch3_ev16_northwatch_assault` | Jalan masuk halaman | Corvus di ujung halaman | Halden (belakang rombongan) | `ch3_northwatch_war_won` |
 | `ch3_ev16b_gate_warden` | Setelah War Battle, di tengah halaman | Panglima Gerbang, Corvus di dekat tuas | - | `ch3_northwatch_boss_won` |
-| `ch3_ev17_gate_opens` | Setelah menang | Corvus | Bu Sari (gerbang utara) | `ch3_northwatch_opened` |
-| `ch3_ev18_eastern_call` | Langsung saat masuk Balairung | Tetua Desa, Bu Sari | Ren (pintu aula), lalu ia tinggal | `ch3_eastern_call_heard` |
+| `ch3_ev17_gate_opens` | Setelah menang | Corvus | Pak Sardi (gerbang utara) | `ch3_northwatch_opened` |
+| `ch3_ev18_eastern_call` | Langsung saat masuk Balairung | Tetua Desa, Pak Sardi | Ren (pintu aula), lalu ia tinggal | `ch3_eastern_call_heard` |
 | `ch3_side_horse_calm` | Memeriksa kuda di tepi ladang Solis-Acre | Perangko | Perwira Zepharion (dari kanan) | `ch3_side_horse_saved` |
 | `ch3_side_dock_oath` | Setelah menang di ujung dermaga | Toby | Perahu Harlan (dari tengah danau), lalu Harlan naik ke dermaga | `ch3_side_dock_done` |
 

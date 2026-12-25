@@ -10,6 +10,7 @@ extends RefCounted
 const DEFAULT_EMOTION: String = "neutral"
 ## Sama dengan akhiran normal map di `assets/textures/` (`tex_{nama}_n.png`).
 const NORMAL_MAP_SUFFIX: String = "_n"
+const CLOTHES_MASK_SUFFIX: String = "_clothes"
 ## Sheet recolor -> sheet yang normal map-nya dipinjam, hasil `tools/build_sprite_normals.py`.
 const NORMAL_MAP_TABLE: String = "sprite_normals"
 const PORTRAIT_SIZE: Vector2i = Vector2i(512, 512)
@@ -81,6 +82,12 @@ static func load_normal_map(sheet_path: String) -> Texture2D:
 			DataManager.get_entry(NORMAL_MAP_TABLE, sheet_name), "sheet", sheet_path)
 	return load_texture("%s%s.%s" % [
 		sheet_path.get_basename(), NORMAL_MAP_SUFFIX, sheet_path.get_extension()])
+
+
+## Peta kain sebuah sheet (`tools/build_clothes_masks.py`), atau `null` bila bajunya tidak berganti warna.
+static func load_clothes_mask(sheet_path: String) -> Texture2D:
+	return load_texture("%s%s.%s" % [
+		sheet_path.get_basename(), CLOTHES_MASK_SUFFIX, sheet_path.get_extension()])
 
 
 ## Memuat potret dari entri `characters.json`: `{portrait_prefix}_{emotion}` dengan salah satu

@@ -252,39 +252,77 @@ func _build_dummy() -> void:
 
 # --- Perlengkapan panen Solis-Acre: siluetnya tegas supaya terbaca dari kamera peta ---
 
-## Kulit ikatan kotak: sudutnya tajam, dengan lekuk di bawah tali dan alur tipis antarlapis.
+## Kulit ikatan kotak: sudutnya tajam, dengan lekuk di bawah tali.
 func _harvest_point(x: float, angle: float, extra: float = 0.0) -> Vector3:
 	var squeeze: float = 1.0
 	for twine: float in HARVEST_TWINES:
 		squeeze -= 0.1 * exp(-pow((x - twine) / 0.05, 2.0))
-	var groove: float = 0.008 * cos(x * TAU / 0.15)
+	# Alurnya memanjang searah batang, seperti lapisan jerami yang dipadatkan.
+	var groove: float = 0.007 * cos(angle * 22.0) + 0.005 * sin(angle * 9.0 + x * 5.0)
 	var edge: Vector2 = _rounded(
 		angle, Vector2(HARVEST_HALF.z, HARVEST_HALF.y) * squeeze + Vector2.ONE * (groove + extra), 6.5)
 	return Vector3(x, maxf(0.004, edge.y + HARVEST_HALF.y), edge.x)
 
 
+## Sudut pada bagian `ratio` keliling ikatan. Sudut yang berjarak sama tidak menghasilkan titik berjarak
+## sama pada penampang kotak, dan tekstur jeraminya jadi melar.
+func _harvest_angle(ratio: float) -> float:
+	var steps: int = 1440
+	var lengths: PackedFloat32Array = PackedFloat32Array([0.0])
+	var half: Vector2 = Vector2(HARVEST_HALF.z, HARVEST_HALF.y)
+	for step: int in steps:
+		lengths.append(lengths[step] + _rounded(TAU * step / steps - PI * 0.5, half, 6.5).distance_to(
+			_rounded(TAU * (step + 1) / steps - PI * 0.5, half, 6.5)))
+	return TAU * lengths.bsearch(lengths[steps] * ratio) / steps - PI * 0.5
+
+
 func _build_harvest_bale() -> void:
-	# UV satuan supaya seratnya lurus, tidak ikut bergelombang di tiap alur.
-	_add_grid(_get_tool("straw"), 40, 32, func(u: float, v: float) -> Vector3:
-		return _harvest_point(lerpf(-HARVEST_HALF.x, HARVEST_HALF.x, u), v * TAU - PI * 0.5), true, true)
+	var angles: PackedFloat32Array = PackedFloat32Array()
+	for index: int in 65:
+		angles.append(_harvest_angle(index / 64.0))
+	# UV satuan (skalanya di HarvestBale.tscn) supaya batangnya rebah lurus sepanjang ikatan.
+	_add_grid(_get_tool("straw"), 40, 64, func(u: float, v: float) -> Vector3:
+		return _harvest_point(lerpf(-HARVEST_HALF.x, HARVEST_HALF.x, u), angles[roundi(v * 64.0)]), true, true)
 	for side: float in [-1.0, 1.0]:
-		# Ujung potongnya rata dan lebih terang, dengan pangkal batang yang pendek dan rapat.
-		_add_grid(_get_tool("straw_end"), 32, 4, func(u: float, v: float) -> Vector3:
-			var point: Vector3 = _harvest_point(side * HARVEST_HALF.x, u * TAU - PI * 0.5)
-			var middle: Vector3 = Vector3(side * (HARVEST_HALF.x + 0.015), HARVEST_HALF.y, 0.0)
-			return point.lerp(middle, v * 0.998), side > 0.0)
-		for row: int in 8:
-			for column: int in 9:
-				var start: Vector3 = Vector3(
-					side * HARVEST_HALF.x, lerpf(0.06, HARVEST_HALF.y * 2.0 - 0.06, row / 7.0),
-					lerpf(-0.31, 0.31, column / 8.0)) + _jitter(0.02)
-				_add_strand(
-					start, Vector3(side, 0.0, 0.0) + _jitter(0.12), _random.randf_range(0.04, 0.07), 0.034)
+		# Ujung potongnya penuh pangkal batang; UV-nya dari letak titik supaya bulatannya tidak melar.
+		_add_harvest_end(side)
+		for index: int in 190:
+			var angle: float = _random.randf() * TAU
+			var rim: Vector3 = _harvest_point(side * HARVEST_HALF.x, angle)
+			var middle: Vector3 = Vector3(side * HARVEST_HALF.x, HARVEST_HALF.y, 0.0)
+			var start: Vector3 = middle.lerp(rim, sqrt(_random.randf()) * 0.98)
+			var outward: Vector3 = Vector3(side, 0.0, 0.0) + (start - middle) * 0.5 + _jitter(0.22)
+			outward.y = maxf(outward.y, -start.y * 2.0)
+			_add_strand(start, outward, _random.randf_range(0.04, 0.12), 0.018)
+	# Helai yang mencuat dari punggung dan sisi, supaya siluetnya berjerami, bukan kotak licin.
+	for index: int in 230:
+		var x: float = _random.randf_range(-HARVEST_HALF.x, HARVEST_HALF.x)
+		var start: Vector3 = _harvest_point(x, _random.randf_range(-0.6, PI + 0.6), -0.004)
+		var away: Vector3 = (start - Vector3(x, HARVEST_HALF.y, 0.0)).normalized()
+		_add_strand(
+			start, Vector3(signf(_random.randf() - 0.5), 0.0, 0.0) + away * _random.randf_range(0.1, 0.7)
+			+ _jitter(0.2), _random.randf_range(0.08, 0.2), 0.014)
 	for twine: float in HARVEST_TWINES:
-		_add_twine(func(angle: float) -> Vector3:
-			return _harvest_point(twine, angle, 0.012), 0.026, 32)
-		var knot: Vector3 = _harvest_point(twine, PI * 0.5, 0.03)
-		_add_box("rope", knot, Vector3(0.09, 0.06, 0.08), Basis(Vector3.UP, 0.5))
+		for offset: float in [-0.014, 0.014]:
+			_add_twine(func(angle: float) -> Vector3:
+				return _harvest_point(twine + offset, angle, 0.008), 0.013, 32)
+		var knot: Vector3 = _harvest_point(twine, PI * 0.5, 0.018)
+		_add_box("rope", knot, Vector3(0.07, 0.045, 0.06), Basis(Vector3.UP, 0.5))
+		_add_spar("rope", knot, knot + Vector3(0.06, 0.02, 0.12), 0.01, 0.007, 5)
+		_add_spar("rope", knot, knot + Vector3(-0.07, 0.02, 0.09), 0.01, 0.007, 5)
+
+
+func _add_harvest_end(side: float) -> void:
+	var tool: SurfaceTool = _get_tool("straw_end")
+	var middle: Vector3 = Vector3(side * (HARVEST_HALF.x + 0.02), HARVEST_HALF.y, 0.0)
+	var segments: int = 32
+	for index: int in segments:
+		var first: Vector3 = _harvest_point(side * HARVEST_HALF.x, TAU * index / segments)
+		var second: Vector3 = _harvest_point(side * HARVEST_HALF.x, TAU * (index + 1) / segments)
+		for point: Vector3 in ([middle, first, second] if side > 0.0 else [middle, second, first]):
+			tool.set_normal(Vector3(side, 0.0, 0.0))
+			tool.set_uv(Vector2(point.z, -point.y) / TEXTURE_UNITS)
+			tool.add_vertex(point)
 
 
 func _build_harvest_sheaf() -> void:
@@ -292,29 +330,50 @@ func _build_harvest_sheaf() -> void:
 	profile.max_value = 1.2
 	for point: Vector2 in [
 			Vector2(0.0, 0.33), Vector2(0.16, 0.27), Vector2(0.38, 0.18), Vector2(SHEAF_WAIST, 0.135),
-			Vector2(0.66, 0.18), Vector2(0.84, 0.27), Vector2(0.95, 0.25), Vector2(1.0, 0.002)]:
+			Vector2(0.66, 0.17), Vector2(0.8, 0.22), Vector2(0.88, 0.19), Vector2(0.92, 0.002)]:
 		profile.add_point(point, 0.0, 0.0, Curve.TANGENT_LINEAR, Curve.TANGENT_LINEAR)
-	# UV satuan menjaga batangnya tetap tegak, tidak melilit.
 	_add_grid(_get_tool("straw"), 18, 24, func(u: float, v: float) -> Vector3:
-		var radius: float = profile.sample(u) * (1.0 + 0.09 * absf(sin(v * TAU * 4.0)))
-		return Vector3(cos(v * TAU - PI) * radius, u, sin(v * TAU - PI) * radius), true, true)
-	for index: int in 44:
-		var angle: float = index * 2.399963
-		var reach: float = sqrt((index + 0.5) / 44.0)
-		var out: Vector3 = Vector3(cos(angle), 0.0, sin(angle))
-		var tip: Vector3 = out * 0.24 * reach + Vector3.UP * (1.0 - 0.1 * reach)
-		var direction: Vector3 = out * reach * 0.75 + Vector3.UP
-		# Tangkai pendek dengan bulir gandum yang gemuk di ujungnya.
-		_add_strand(tip - direction * 0.05, direction, 0.14, 0.022)
-		_add_strand(tip + direction.normalized() * 0.08, direction, 0.15, 0.05)
-	for index: int in 22:
-		var angle: float = TAU * index / 22.0
-		var out: Vector3 = Vector3(cos(angle), 0.0, sin(angle))
-		_add_strand(out * 0.24 + Vector3.UP * 0.2, out * 0.5 + Vector3.DOWN, 0.2, 0.034)
-	for y: float in [SHEAF_WAIST - 0.03, SHEAF_WAIST + 0.015, SHEAF_WAIST + 0.06]:
+		var radius: float = profile.sample(u) * (1.0 + 0.07 * absf(sin(v * TAU * 4.0)))
+		return Vector3(cos(v * TAU - PI) * radius, u, sin(v * TAU - PI) * radius), true)
+	# Kulitnya dilapisi batang satu per satu dari ikatan ke bawah, dengan ujung yang tidak sama panjang.
+	for index: int in 130:
+		var out: Vector3 = Vector3.RIGHT.rotated(Vector3.UP, index * 2.399963)
+		var waist: Vector3 = out * 0.14 + Vector3.UP * (SHEAF_WAIST - 0.03)
+		var foot: Vector3 = (
+			out.rotated(Vector3.UP, _random.randf_range(-0.12, 0.12)) * _random.randf_range(0.3, 0.38)
+			+ Vector3.UP * _random.randf_range(0.0, 0.07))
+		_add_strand(waist, foot - waist, waist.distance_to(foot), 0.02)
+	# Di atas ikatan batangnya mekar, dan bulir gandumnya merunduk ke luar.
+	for index: int in 120:
+		var reach: float = sqrt((index + 0.5) / 120.0)
+		var out: Vector3 = Vector3.RIGHT.rotated(Vector3.UP, index * 2.399963)
+		var waist: Vector3 = out * 0.12 * reach + Vector3.UP * (SHEAF_WAIST + 0.05)
+		var tip: Vector3 = (
+			out * (0.31 * reach) + Vector3.UP * (1.02 - 0.16 * reach * reach) + _jitter(0.025))
+		_add_strand(waist, tip - waist, waist.distance_to(tip), 0.016)
+		var droop: Vector3 = out * (0.35 + reach * 0.9) + Vector3.UP * (0.75 - reach * 0.55) + _jitter(0.15)
+		_add_ear(tip, droop.normalized())
+	for y: float in [SHEAF_WAIST - 0.03, SHEAF_WAIST, SHEAF_WAIST + 0.03]:
 		_add_twine(func(angle: float) -> Vector3:
-			return Vector3(cos(angle) * 0.155, y, sin(angle) * 0.155), 0.025, 16)
-	_add_box("rope", Vector3(0.02, SHEAF_WAIST + 0.015, 0.18), Vector3(0.1, 0.09, 0.06))
+			return Vector3(cos(angle) * 0.158, y, sin(angle) * 0.158), 0.018, 16)
+	_add_box("rope", Vector3(0.02, SHEAF_WAIST, 0.175), Vector3(0.08, 0.08, 0.05))
+	_add_spar(
+		"rope", Vector3(0.02, SHEAF_WAIST, 0.18), Vector3(0.09, SHEAF_WAIST - 0.17, 0.25), 0.013, 0.01, 5)
+	_add_spar(
+		"rope", Vector3(0.01, SHEAF_WAIST, 0.18), Vector3(-0.06, SHEAF_WAIST - 0.14, 0.25), 0.013, 0.01, 5)
+
+
+## Bulir gandum: tiga ruas yang mengecil, dengan dua helai rambut di ujungnya.
+func _add_ear(from: Vector3, direction: Vector3) -> void:
+	var sideways: Vector3 = direction.cross(Vector3.UP).normalized()
+	var turn: Basis = Basis(direction, sideways.cross(direction), sideways)
+	for part: int in 3:
+		var width: float = [0.034, 0.042, 0.026][part]
+		_add_box(
+			"ear", from + direction * (0.022 + part * 0.042), Vector3(0.05, width, width),
+			turn * Basis(Vector3.RIGHT, part * 0.8))
+	for lean: float in [-0.25, 0.25]:
+		_add_strand(from + direction * 0.12, direction + sideways * lean, 0.09, 0.007)
 
 
 ## Gerobak tangan: gagangnya menyambung dengan rangka, dan rodanya berjeruji.

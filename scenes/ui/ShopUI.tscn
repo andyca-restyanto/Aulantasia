@@ -118,7 +118,7 @@ size_flags_horizontal = 3
 theme_override_constants/separation = 10
 
 [node name="DetailPanel" type="PanelContainer" parent="Root/Margin/Page/Body"]
-custom_minimum_size = Vector2(960, 0)
+custom_minimum_size = Vector2(1310, 0)
 layout_mode = 2
 theme_type_variation = &"DialoguePanel"
 
@@ -152,15 +152,20 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.98, 0.83, 0.5, 1)
 theme_override_font_sizes/font_size = 26
 
-[node name="MemberList" type="VBoxContainer" parent="Root/Margin/Page/Body/DetailPanel/Detail"]
-unique_name_in_owner = true
+[node name="MemberScroll" type="ScrollContainer" parent="Root/Margin/Page/Body/DetailPanel/Detail"]
 layout_mode = 2
 size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="MemberList" type="VBoxContainer" parent="Root/Margin/Page/Body/DetailPanel/Detail/MemberScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
 theme_override_constants/separation = 4
 
 [node name="HintLabel" type="Label" parent="Root/Margin/Page/Body/DetailPanel/Detail"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(1, 70)
+custom_minimum_size = Vector2(1, 38)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.98, 0.83, 0.5, 1)
 theme_override_font_sizes/font_size = 26

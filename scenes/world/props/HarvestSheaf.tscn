@@ -4,15 +4,16 @@
 [ext_resource type="Texture2D" path="res://assets/textures/tex_straw_n.png" id="tex_straw_n"]
 [ext_resource type="ArrayMesh" path="res://assets/meshes/harvest_sheaf_straw.res" id="harvest_sheaf_straw"]
 [ext_resource type="ArrayMesh" path="res://assets/meshes/harvest_sheaf_straw_loose.res" id="harvest_sheaf_straw_loose"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/harvest_sheaf_ear.res" id="harvest_sheaf_ear"]
 [ext_resource type="ArrayMesh" path="res://assets/meshes/harvest_sheaf_rope.res" id="harvest_sheaf_rope"]
 [ext_resource type="Texture2D" path="res://assets/textures/fx_blob_shadow.png" id="shadow"]
 
 [sub_resource type="StandardMaterial3D" id="outline"]
 cull_mode = 1
 shading_mode = 0
-albedo_color = Color(0.24, 0.13, 0.06, 1)
+albedo_color = Color(0.36, 0.22, 0.08, 1)
 grow = true
-grow_amount = 0.018
+grow_amount = 0.012
 
 [sub_resource type="StandardMaterial3D" id="straw"]
 next_pass = SubResource("outline")
@@ -20,19 +21,22 @@ albedo_texture = ExtResource("tex_straw")
 roughness = 0.95
 normal_enabled = true
 normal_texture = ExtResource("tex_straw_n")
-uv1_scale = Vector3(0.28, 0.5, 1)
 texture_filter = 2
 
 [sub_resource type="StandardMaterial3D" id="loose"]
-albedo_color = Color(1, 0.94, 0.72, 1)
+albedo_color = Color(1.1, 1.04, 0.84, 1)
 albedo_texture = ExtResource("tex_straw")
 roughness = 0.95
 normal_enabled = true
 normal_texture = ExtResource("tex_straw_n")
 texture_filter = 2
 
+[sub_resource type="StandardMaterial3D" id="ear"]
+albedo_color = Color(0.93, 0.7, 0.28, 1)
+roughness = 0.9
+
 [sub_resource type="StandardMaterial3D" id="rope"]
-albedo_color = Color(0.42, 0.18, 0.1, 1)
+albedo_color = Color(0.5, 0.3, 0.15, 1)
 roughness = 0.95
 texture_filter = 2
 
@@ -45,9 +49,13 @@ size = Vector3(0.66, 1, 0.66)
 mesh = ExtResource("harvest_sheaf_straw")
 surface_material_override/0 = SubResource("straw")
 
-[node name="Grain" type="MeshInstance3D" parent="."]
+[node name="Stems" type="MeshInstance3D" parent="."]
 mesh = ExtResource("harvest_sheaf_straw_loose")
 surface_material_override/0 = SubResource("loose")
+
+[node name="Ears" type="MeshInstance3D" parent="."]
+mesh = ExtResource("harvest_sheaf_ear")
+surface_material_override/0 = SubResource("ear")
 
 [node name="Twine" type="MeshInstance3D" parent="."]
 mesh = ExtResource("harvest_sheaf_rope")

@@ -27,8 +27,13 @@ func _ready() -> void:
 	if npc_id.is_empty():
 		_sprite.hide()
 	else:
-		_sprite.setup(DataManager.get_actor(npc_id))
+		_sprite.setup(_get_sprite_data())
 		_sprite.show_idle(facing)
+
+
+## Entri yang menentukan gambarnya.
+func _get_sprite_data() -> Dictionary:
+	return DataManager.get_actor(npc_id)
 
 
 ## Panggil sebelum node masuk scene tree. `placement` = salah satu `placements` di `npcs.json`;

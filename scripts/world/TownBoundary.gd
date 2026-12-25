@@ -157,7 +157,7 @@ func _add_meshes(scene: PackedScene, places: Array[Transform3D]) -> void:
 		var offset: Transform3D = _get_local_transform(model, source)
 		var multimesh: MultiMesh = MultiMesh.new()
 		multimesh.transform_format = MultiMesh.TRANSFORM_3D
-		multimesh.mesh = model.mesh
+		multimesh.mesh = _get_dressed_mesh(model)
 		multimesh.instance_count = places.size()
 		for index: int in places.size():
 			multimesh.set_instance_transform(index, places[index] * offset)
@@ -167,6 +167,19 @@ func _add_meshes(scene: PackedScene, places: Array[Transform3D]) -> void:
 		instance.cast_shadow = model.cast_shadow
 		add_child(instance)
 	source.free()
+
+
+## MultiMesh tidak mengenal `surface_material_override`, jadi bahannya dipasang di salinan mesh-nya.
+func _get_dressed_mesh(model: MeshInstance3D) -> Mesh:
+	var mesh: Mesh = model.mesh
+	for surface: int in model.get_surface_override_material_count():
+		var material: Material = model.get_surface_override_material(surface)
+		if material == null:
+			continue
+		if mesh == model.mesh:
+			mesh = model.mesh.duplicate()
+		mesh.surface_set_material(surface, material)
+	return mesh
 
 
 func _get_local_transform(model: Node3D, root: Node) -> Transform3D:

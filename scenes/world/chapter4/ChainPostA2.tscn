@@ -12,8 +12,7 @@
 [ext_resource type="PackedScene" path="res://scenes/world/props/Fence.tscn" id="fence"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Pine.tscn" id="pine"]
 [ext_resource type="Script" path="res://scripts/world/MapExit.gd" id="mapexit"]
-[ext_resource type="PackedScene" path="res://scenes/world/props/MineEntrance.tscn" id="mineentrance"]
-[ext_resource type="PackedScene" path="res://scenes/world/DoorPortal3D.tscn" id="doorportal3d"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/TunnelMouth.tscn" id="tunnelmouth"]
 [ext_resource type="Script" path="res://scripts/world/EncounterManager.gd" id="encountermanager"]
 [ext_resource type="Script" path="res://scripts/world/DialogueFacing.gd" id="dialoguefacing"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Crate.tscn" id="crate"]
@@ -84,6 +83,9 @@ size = Vector3(1, 2, 3.8)
 
 [sub_resource type="BoxShape3D" id="EastExitShape"]
 size = Vector3(1, 2, 3.8)
+
+[sub_resource type="BoxShape3D" id="TunnelExitShape"]
+size = Vector3(2.2, 2, 1)
 
 [node name="ChainPostA2" instance=ExtResource("fieldbase")]
 map_id = "eastern_chain_post_a2"
@@ -208,7 +210,7 @@ shape = SubResource("RiverShape")
 
 [node name="North1" type="Node3D" parent="Boundary"]
 script = ExtResource("townboundary")
-points = PackedVector2Array(-18.0, -6.6, -3.3, -6.6)
+points = PackedVector2Array(-18.0, -6.6, -4.7, -6.6)
 trees = Array[PackedScene]([ExtResource("pine")])
 tree_rows = 2
 tree_distance = 4.800000000000001
@@ -217,17 +219,21 @@ piece = ExtResource("cliff")
 piece_length = 1.6
 piece_offset = 2.6
 
+[node name="NorthTunnel1" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(-4.7, -6.6, -1.2, -6.6, -1.2, -8.3, 1.2, -8.3, 1.2, -6.6, 4.7, -6.6)
+
 [node name="NorthDoor1" type="Node3D" parent="Boundary"]
 script = ExtResource("townboundary")
-points = PackedVector2Array(-3.3, -6.6, 3.3, -6.6)
+points = PackedVector2Array(-4.7, -8.3, 4.7, -8.3)
 trees = Array[PackedScene]([ExtResource("pine")])
 tree_rows = 2
-tree_distance = 4.800000000000001
+tree_distance = 3.7
 tree_spacing = 2.4
 
 [node name="North2" type="Node3D" parent="Boundary"]
 script = ExtResource("townboundary")
-points = PackedVector2Array(3.3, -6.6, 18.0, -6.6)
+points = PackedVector2Array(4.7, -6.6, 18.0, -6.6)
 trees = Array[PackedScene]([ExtResource("pine")])
 tree_rows = 2
 tree_distance = 4.800000000000001
@@ -320,13 +326,20 @@ spawn_id = "from_west"
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.000, 0.000)
 shape = SubResource("EastExitShape")
 
-[node name="DoorA4Frame" parent="Props" instance=ExtResource("mineentrance")]
+[node name="TunnelA4Mouth" parent="Props" instance=ExtResource("tunnelmouth")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.000, -6.600)
 
-[node name="DoorA4" parent="Story" instance=ExtResource("doorportal3d")]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.000, -5.000)
+[node name="TunnelA4" type="Area3D" parent="Story"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.000, -7.550)
+collision_layer = 0
+monitorable = false
+script = ExtResource("mapexit")
 target_scene_path = "res://scenes/world/chapter4/ChainPostA4.tscn"
 spawn_id = "from_west"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/TunnelA4"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.000, 0.000)
+shape = SubResource("TunnelExitShape")
 
 [node name="EncounterManager" type="Node" parent="."]
 script = ExtResource("encountermanager")

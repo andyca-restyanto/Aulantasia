@@ -134,14 +134,31 @@ def cliff_door_rocks(half):
     return {"EastNorth": f"{half}, -6.58, {half}, -4.98", "WestNorth": f"-{half}, -4.63, -{half}, -6.23"}
 
 
-def split_north(half, north, doors, gap_pieces):
-    """Dinding utara dibagi di tiap pintu: (nama, titik, pakai potongan). Tabrakannya tetap menyambung."""
-    if not doors or not gap_pieces:
+# Terowongan cabang (`tunnel()`): setengah lebar kantong tabrakannya, kedalamannya, dan jarak pohon di
+# belakangnya, yang harus melewati ujung belakang mulutnya (3,2 unit).
+TUNNEL_HALF, TUNNEL_DEPTH, TUNNEL_TREES = 1.2, 1.7, 5.4
+# Tebing `Cliff.tscn` melewati ujung garisnya sekitar 3,4 unit (lihat `CLIFF_OFFSET`), jadi dindingnya dibuka
+# lebih lebar supaya tebingnya tidak menonjol di dalam mulut terowongan.
+CLIFF_TUNNEL_GAP = 4.7
+
+
+def split_north(half, north, doors, tunnels, gap_pieces):
+    """Dinding utara dibagi di tiap pintu dan terowongan: (nama, titik, pakai potongan). Tabrakannya tetap
+    menyambung; di terowongan ia menjorok ke luar menjadi kantong yang bisa dimasuki."""
+    doors = [(x, gap, False) for x, gap in doors if gap_pieces] + [(x, gap, True) for x, gap in tunnels]
+    if not doors:
         return [("North", f"{-half}, {-north}, {half}, {-north}", True)]
     sides, x = [], -half
-    for n, (door_x, gap) in enumerate(sorted(doors), start=1):
+    for n, (door_x, gap, is_tunnel) in enumerate(sorted(doors), start=1):
+        assert door_x - gap > x, f"pintu utara di x {door_x} terlalu dekat dengan tepi atau pintu lain"
         sides.append((f"North{n}", f"{x}, {-north}, {door_x - gap}, {-north}", True))
-        sides.append((f"NorthDoor{n}", f"{door_x - gap}, {-north}, {door_x + gap}, {-north}", False))
+        if is_tunnel:
+            left, right, back = tidy(door_x - TUNNEL_HALF), tidy(door_x + TUNNEL_HALF), tidy(-north - TUNNEL_DEPTH)
+            sides.append((f"NorthTunnel{n}", f"{door_x - gap}, {-north}, {left}, {-north}, {left}, {back}, "
+                          f"{right}, {back}, {right}, {-north}, {door_x + gap}, {-north}", None))
+            sides.append((f"NorthDoor{n}", f"{door_x - gap}, {back}, {door_x + gap}, {back}", False))
+        else:
+            sides.append((f"NorthDoor{n}", f"{door_x - gap}, {-north}, {door_x + gap}, {-north}", False))
         x = door_x + gap
     sides.append((f"North{len(doors) + 1}", f"{x}, {-north}, {half}, {-north}", True))
     return sides
@@ -171,10 +188,13 @@ def cliff_path(n, west, east, encounters, theme="chain", name="", map_id="", spe
     links = [] if name else [link for link in branch.ends(theme, n) if isinstance(link[0], float)]
     town = {} if name else branch.BRANCHES.get(theme, {}).get("town", {})
     kinds = [(side, options.get("door", "mine")) for side, _, _, options in links]
-    if town.get("room") == n:
-        kinds.append((town["x"], town.get("door", "mine")))
     s = Scene()
-    s.door_gaps = [(x, branch.DOOR_KINDS[kind]["gap"]) for x, kind in kinds]
+    tunnels = [(x, branch.TUNNEL_GAPS[kind]) for x, kind in kinds]
+    doors = []
+    if town.get("room") == n:
+        kind = town.get("door", "mine")
+        doors.append((town["x"], branch.DOOR_KINDS[kind]["gap"]))
+    s.door_gaps = tunnels + doors
     s.node(f'[node name="{name or t["scene"] + str(n).upper()}" instance={s.res("PackedScene", "res://scenes/world/FieldBase.tscn")}]',
            map_id=f'"{map_id or t["map"] + "_" + str(n)}"')
     # Kamera berhenti sebelum tepi ruang, jadi bagian luar tembok tidak memenuhi layar.
@@ -228,8 +248,10 @@ def cliff_path(n, west, east, encounters, theme="chain", name="", map_id="", spe
     # Potongan tebal menutupi celah pintu bila berjajar sampai tepinya, jadi sisi pintunya ditata sendiri.
     is_thick = bool(offset or cliff_offset)
     rocks = cave_door_rocks(half, north) if offset else cliff_door_rocks(half)
-    # Batu gua sudah berada di belakang bingkai pintunya, jadi dindingnya tidak perlu dibuka.
-    north_sides = split_north(half, north, s.door_gaps, not offset)
+    # Batu gua sudah berada di belakang bingkai pintu kota, jadi dindingnya hanya dibuka di terowongan.
+    if cliff_offset:
+        tunnels = [(x, CLIFF_TUNNEL_GAP) for x, _ in tunnels]
+    north_sides = split_north(half, north, doors, tunnels, not offset)
     tree_rows = 0 if bridge else 2
     for side, points, piece, length, rows in (
             *((side, points, cliff if solid else None, 1.6, tree_rows) for side, points, solid in north_sides),
@@ -240,6 +262,10 @@ def cliff_path(n, west, east, encounters, theme="chain", name="", map_id="", spe
             *((("WestSouth", f"{-half}, {south}, {-half}, 2.6", cliff, 1.6, 0),
                ("WestNorth", f"{-half}, -1.6, {-half}, {-north}", cliff, 1.6, 0 if bridge else 1)) if west else
               (("West", f"{-half}, {south}, {-half}, {-north}", cliff, 1.6, 0 if bridge else 1),))):
+        if side.startswith("NorthTunnel"):
+            s.node(f'[node name="{side}" type="Node3D" parent="Boundary"]', script=boundary,
+                   points=f"PackedVector2Array({points})")
+            continue
         if is_thick and side in rocks:
             # Tabrakan saja di garis asli, lalu batunya sendiri tanpa tebing atau pohon di belakang.
             s.node(f'[node name="{side}" type="Node3D" parent="Boundary"]', script=boundary,
@@ -256,6 +282,8 @@ def cliff_path(n, west, east, encounters, theme="chain", name="", map_id="", spe
         if piece is None:
             # Celah di belakang pintu: tabrakan dan pohon saja; pohonnya di belakang bingkai pintu.
             distance = max(distance, 3.6)
+            if any(points.startswith(f"{x - gap}, {tidy(-north - TUNNEL_DEPTH)},") for x, gap in tunnels):
+                distance = max(distance, TUNNEL_TREES) - TUNNEL_DEPTH + (1.6 if offset else 0.0)
         else:
             extra = {"piece": piece, "piece_length": length, **extra}
         s.node(f'[node name="{side}" type="Node3D" parent="Boundary"]', script=boundary,
@@ -279,8 +307,8 @@ def cliff_path(n, west, east, encounters, theme="chain", name="", map_id="", spe
     if east:
         map_exit(s, "EastExit", half - EXIT_INSET, *east)
     for side, other, spawn, options in links:
-        north_door(s, f"Door{str(other).upper()}", side, north, options.get("door", "mine"), room_scene(theme, other),
-                   spawn, options.get("lock", ""), options.get("inspect", ""))
+        tunnel(s, f"Tunnel{str(other).upper()}", side, north, options.get("door", "mine"), room_scene(theme, other),
+               spawn, options.get("lock", ""), options.get("inspect", ""))
     if town.get("room") == n:
         north_door(s, "DoorTown", town["x"], north, town.get("door", "mine"),
                    f"res://scenes/world/chapter4/{town['scene']}.tscn", town["spawn"], town["flag"], town["bar"])
@@ -310,6 +338,27 @@ def north_door(s, name, x, north, kind, target, spawn, flag="", locked_dialogue=
     if flag:
         s.node(f'[node name="{name}Locked" parent="Story" instance={s.res("PackedScene", "res://scenes/world/Inspectable.tscn")}]',
                transform=xf(x, 0, z), dialogue_id=f'"{locked_dialogue}"', blocked_by_flag=f'"{flag}"')
+
+
+def tunnel(s, name, x, north, kind, target, spawn, flag="", locked_dialogue=""):
+    """Terowongan terbuka di dinding utara menuju cabang: melangkah masuk langsung pindah layar. Dengan `flag`
+    mulutnya dipalang sampai flag itu menyala, dan palangnya bisa diperiksa (`locked_dialogue`)."""
+    prop(s, f"{name}Mouth", P + ("TunnelMouth.tscn" if kind == "mine" else "TunnelArch.tscn"), x, -north)
+    shape = s.sub("BoxShape3D", "TunnelExitShape", size="Vector3(2.2, 2, 1)")
+    s.node(f'[node name="{name}" type="Area3D" parent="Story"]', transform=xf(x, 0, round(-north - 0.95, 2)),
+           collision_layer=0, monitorable="false", script=s.res("Script", "res://scripts/world/MapExit.gd"),
+           target_scene_path=f'"{target}"', spawn_id=f'"{spawn}"', **({"required_flag": f'"{flag}"'} if flag else {}))
+    s.node(f'[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/{name}"]', transform=xf(0, 1, 0),
+           shape=shape)
+    if flag:
+        bars = s.sub("BoxShape3D", "TunnelBarShape", size="Vector3(2.4, 3, 0.4)")
+        s.node(f'[node name="{name}Bar" type="StaticBody3D" parent="Story"]', transform=xf(x, 0, round(-north + 0.1, 2)),
+               script=s.res("Script", "res://scripts/world/FlagBarrier.gd"), blocked_by_flag=f'"{flag}"')
+        s.node(f'[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/{name}Bar"]', transform=xf(0, 1.5, 0),
+               shape=bars)
+        prop(s, "Bar", P + "Barricade.tscn", 0, 0, scale=0.7, parent=f"Story/{name}Bar")
+        s.node(f'[node name="{name}Locked" parent="Story" instance={s.res("PackedScene", "res://scenes/world/Inspectable.tscn")}]',
+               transform=xf(x, 0, round(-north + 1.1, 2)), dialogue_id=f'"{locked_dialogue}"', blocked_by_flag=f'"{flag}"')
 
 
 def flood(s, x, flag, inspect_dialogue, inspect_x):

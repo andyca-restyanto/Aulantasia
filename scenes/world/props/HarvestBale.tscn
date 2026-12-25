@@ -2,6 +2,8 @@
 
 [ext_resource type="Texture2D" path="res://assets/textures/tex_straw.png" id="tex_straw"]
 [ext_resource type="Texture2D" path="res://assets/textures/tex_straw_n.png" id="tex_straw_n"]
+[ext_resource type="Texture2D" path="res://assets/textures/tex_straw_end.png" id="tex_straw_end"]
+[ext_resource type="Texture2D" path="res://assets/textures/tex_straw_end_n.png" id="tex_straw_end_n"]
 [ext_resource type="ArrayMesh" path="res://assets/meshes/harvest_bale_straw.res" id="harvest_bale_straw"]
 [ext_resource type="ArrayMesh" path="res://assets/meshes/harvest_bale_straw_end.res" id="harvest_bale_straw_end"]
 [ext_resource type="ArrayMesh" path="res://assets/meshes/harvest_bale_straw_loose.res" id="harvest_bale_straw_loose"]
@@ -11,30 +13,29 @@
 [sub_resource type="StandardMaterial3D" id="outline"]
 cull_mode = 1
 shading_mode = 0
-albedo_color = Color(0.24, 0.13, 0.06, 1)
+albedo_color = Color(0.36, 0.22, 0.08, 1)
 grow = true
-grow_amount = 0.018
+grow_amount = 0.012
 
 [sub_resource type="StandardMaterial3D" id="straw"]
+albedo_color = Color(1.25, 1.16, 0.92, 1)
 next_pass = SubResource("outline")
 albedo_texture = ExtResource("tex_straw")
 roughness = 0.95
 normal_enabled = true
 normal_texture = ExtResource("tex_straw_n")
-uv1_scale = Vector3(0.36, 0.9, 1)
+uv1_scale = Vector3(0.3, 0.72, 1)
 texture_filter = 2
 
 [sub_resource type="StandardMaterial3D" id="end"]
-next_pass = SubResource("outline")
-albedo_color = Color(0.86, 0.76, 0.58, 1)
-albedo_texture = ExtResource("tex_straw")
+albedo_texture = ExtResource("tex_straw_end")
 roughness = 0.95
 normal_enabled = true
-normal_texture = ExtResource("tex_straw_n")
+normal_texture = ExtResource("tex_straw_end_n")
 texture_filter = 2
 
 [sub_resource type="StandardMaterial3D" id="loose"]
-albedo_color = Color(1, 0.95, 0.76, 1)
+albedo_color = Color(1.1, 1.04, 0.84, 1)
 albedo_texture = ExtResource("tex_straw")
 roughness = 0.95
 normal_enabled = true
@@ -42,7 +43,7 @@ normal_texture = ExtResource("tex_straw_n")
 texture_filter = 2
 
 [sub_resource type="StandardMaterial3D" id="rope"]
-albedo_color = Color(0.34, 0.17, 0.09, 1)
+albedo_color = Color(0.5, 0.32, 0.16, 1)
 roughness = 0.95
 texture_filter = 2
 

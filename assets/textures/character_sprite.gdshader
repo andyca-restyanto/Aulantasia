@@ -48,6 +48,13 @@ uniform vec4 closed_eye_b = vec4(0.0);
 uniform vec3 eyelid_color : source_color = vec3(0.9, 0.7, 0.55);
 uniform vec3 lash_color : source_color = vec3(0.2, 0.12, 0.08);
 
+/// Peta kain (`{sheet}_clothes.png`, putih = kain) untuk sprite yang bajunya berganti warna, warna rata-rata
+/// kain aslinya, dan warna barunya. Tidak dipakai selama `has_clothes` mati.
+uniform bool has_clothes = false;
+uniform sampler2D clothes_mask : hint_default_black, repeat_disable, filter_nearest;
+uniform vec3 clothes_base = vec3(0.5);
+uniform vec3 clothes_color = vec3(0.5);
+
 /// Arah keluar siluet di ruang kamera; panjangnya 0 di tengah badan sampai 1 di tepi.
 varying vec3 rim_direction;
 
@@ -71,6 +78,40 @@ void vertex() {
 		vec4(0.0, 0.0, 0.0, 1.0));
 	MODELVIEW_MATRIX = VIEW_MATRIX * facing * size;
 	MODELVIEW_NORMAL_MATRIX = mat3(VIEW_MATRIX * facing);
+}
+
+vec3 to_hsv(vec3 color) {
+	float high = max(color.r, max(color.g, color.b));
+	float span = high - min(color.r, min(color.g, color.b));
+	float hue = 0.0;
+	if (span > 0.0001) {
+		if (high == color.r) {
+			hue = (color.g - color.b) / span;
+		} else if (high == color.g) {
+			hue = 2.0 + (color.b - color.r) / span;
+		} else {
+			hue = 4.0 + (color.r - color.g) / span;
+		}
+	}
+	return vec3(fract(hue / 6.0), span / max(high, 0.0001), high);
+}
+
+vec3 to_rgb(vec3 hsv) {
+	vec3 ramp = clamp(abs(fract(hsv.x + vec3(0.0, 2.0, 1.0) / 3.0) * 6.0 - 3.0) - 1.0, 0.0, 1.0);
+	return hsv.z * mix(vec3(1.0), ramp, hsv.y);
+}
+
+// Rona, saturasi, dan terang digeser sejauh selisih warna baru dari warna aslinya, jadi lipatan dan
+// bayangan kainnya tetap ada. Dihitung di sRGB, sama seperti warnanya dipilih.
+vec3 dye(vec3 linear_color) {
+	vec3 cloth = to_hsv(pow(linear_color, vec3(1.0 / 2.2)));
+	vec3 base = to_hsv(clothes_base);
+	vec3 target = to_hsv(clothes_color);
+	float offset = fract(cloth.x - base.x + 0.5) - 0.5;
+	cloth.x = fract(target.x + clamp(offset * 0.25, -0.08, 0.08));
+	cloth.y = clamp(cloth.y * target.y / max(base.y, 0.05), 0.0, 1.0);
+	cloth.z = clamp(cloth.z * clamp(target.z / max(base.z, 0.05), 0.6, 1.5), 0.0, 1.0);
+	return pow(to_rgb(cloth), vec3(2.2));
 }
 
 // Sheet beresolusi tinggi bisa tampil lebih kecil dari pikselnya. Satu titik contoh akan melompati
@@ -152,6 +193,7 @@ void fragment() {
 	}
 	float shade = 1.0 - foot_shade * smoothstep(0.35, 1.0, height_in_frame);
 	bool is_side = false;
+	vec2 cloth_uv = uv;
 	if (texel.a < 0.5 && sheet_grid.x > 0.0) {
 		// Sisi tebal: lanjutan tepi badan ke kanan layar, tidak ikut berbalik saat dicerminkan.
 		float toward_body = is_mirrored ? 1.0 : -1.0;
@@ -162,10 +204,14 @@ void fragment() {
 			vec2 source = uv + vec2(toward_body * float(index) * texel_size.x, 0.0);
 			if (read_alpha(source, bounds) >= 0.5) {
 				texel = textureLod(albedo_texture, source, 0.0);
+				cloth_uv = source;
 				shade *= side_shade;
 				is_side = true;
 			}
 		}
+	}
+	if (has_clothes && texture(clothes_mask, cloth_uv).r > 0.5) {
+		texel.rgb = dye(texel.rgb);
 	}
 	vec2 pixel = uv * sheet_size;
 	vec4 eye = is_inside(pixel, closed_eye_a) ? closed_eye_a : closed_eye_b;

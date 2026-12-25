@@ -11,8 +11,9 @@
 [ext_resource type="PackedScene" path="res://scenes/world/props/Fence.tscn" id="fence"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Tree.tscn" id="tree"]
 [ext_resource type="Script" path="res://scripts/world/MapExit.gd" id="mapexit"]
-[ext_resource type="PackedScene" path="res://scenes/world/props/MineEntrance.tscn" id="mineentrance"]
-[ext_resource type="PackedScene" path="res://scenes/world/DoorPortal3D.tscn" id="doorportal3d"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/TunnelMouth.tscn" id="tunnelmouth"]
+[ext_resource type="Script" path="res://scripts/world/FlagBarrier.gd" id="flagbarrier"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Barricade.tscn" id="barricade"]
 [ext_resource type="PackedScene" path="res://scenes/world/Inspectable.tscn" id="inspectable"]
 [ext_resource type="Script" path="res://scripts/world/DialogueFacing.gd" id="dialoguefacing"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Lamp.tscn" id="lamp"]
@@ -44,6 +45,12 @@ size = Vector3(60, 3, 8)
 
 [sub_resource type="BoxShape3D" id="WestExitShape"]
 size = Vector3(1, 2, 3.8)
+
+[sub_resource type="BoxShape3D" id="TunnelExitShape"]
+size = Vector3(2.2, 2, 1)
+
+[sub_resource type="BoxShape3D" id="TunnelBarShape"]
+size = Vector3(2.4, 3, 0.4)
 
 [node name="DriftwoodDamA3" instance=ExtResource("fieldbase")]
 map_id = "southern_driftwood_dam_a3"
@@ -112,7 +119,7 @@ shape = SubResource("RiverShape")
 
 [node name="North1" type="Node3D" parent="Boundary"]
 script = ExtResource("townboundary")
-points = PackedVector2Array(-13.0, -6.6, 0.7000000000000002, -6.6)
+points = PackedVector2Array(-13.0, -6.6, -0.7000000000000002, -6.6)
 trees = Array[PackedScene]([ExtResource("tree")])
 tree_rows = 2
 tree_distance = 4.800000000000001
@@ -121,17 +128,21 @@ piece = ExtResource("cliff")
 piece_length = 1.6
 piece_offset = 2.6
 
+[node name="NorthTunnel1" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(-0.7000000000000002, -6.6, 2.8, -6.6, 2.8, -8.3, 5.2, -8.3, 5.2, -6.6, 8.7, -6.6)
+
 [node name="NorthDoor1" type="Node3D" parent="Boundary"]
 script = ExtResource("townboundary")
-points = PackedVector2Array(0.7000000000000002, -6.6, 7.3, -6.6)
+points = PackedVector2Array(-0.7000000000000002, -8.3, 8.7, -8.3)
 trees = Array[PackedScene]([ExtResource("tree")])
 tree_rows = 2
-tree_distance = 4.800000000000001
+tree_distance = 3.7
 tree_spacing = 2.4
 
 [node name="North2" type="Node3D" parent="Boundary"]
 script = ExtResource("townboundary")
-points = PackedVector2Array(7.3, -6.6, 13.0, -6.6)
+points = PackedVector2Array(8.7, -6.6, 13.0, -6.6)
 trees = Array[PackedScene]([ExtResource("tree")])
 tree_rows = 2
 tree_distance = 4.800000000000001
@@ -198,17 +209,36 @@ spawn_id = "from_east"
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.000, 0.000)
 shape = SubResource("WestExitShape")
 
-[node name="DoorB1Frame" parent="Props" instance=ExtResource("mineentrance")]
+[node name="TunnelB1Mouth" parent="Props" instance=ExtResource("tunnelmouth")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 4.000, 0.000, -6.600)
 
-[node name="DoorB1" parent="Story" instance=ExtResource("doorportal3d")]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 4.000, 0.000, -5.000)
+[node name="TunnelB1" type="Area3D" parent="Story"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 4.000, 0.000, -7.550)
+collision_layer = 0
+monitorable = false
+script = ExtResource("mapexit")
 target_scene_path = "res://scenes/world/chapter5/DriftwoodDamB1.tscn"
 spawn_id = "from_a3"
 required_flag = "ch5_dam_winch"
 
-[node name="DoorB1Locked" parent="Story" instance=ExtResource("inspectable")]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 4.000, 0.000, -5.000)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/TunnelB1"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.000, 0.000)
+shape = SubResource("TunnelExitShape")
+
+[node name="TunnelB1Bar" type="StaticBody3D" parent="Story"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 4.000, 0.000, -6.500)
+script = ExtResource("flagbarrier")
+blocked_by_flag = "ch5_dam_winch"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/TunnelB1Bar"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.500, 0.000)
+shape = SubResource("TunnelBarShape")
+
+[node name="Bar" parent="Story/TunnelB1Bar" instance=ExtResource("barricade")]
+transform = Transform3D(0.7000, 0, 0.0000, 0, 0.7000, 0, -0.0000, 0, 0.7000, 0.000, 0.000, 0.000)
+
+[node name="TunnelB1Locked" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 4.000, 0.000, -5.500)
 dialogue_id = "inspect_ch5_dam_shortcut_locked"
 blocked_by_flag = "ch5_dam_winch"
 

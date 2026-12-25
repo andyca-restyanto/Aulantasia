@@ -71,6 +71,13 @@ func setup_citizen(citizen: Dictionary, settings: Dictionary) -> void:
 		DataManager.read_float(citizen, "speed_scale", 1.0) if citizen.has("speed_scale") else 1.0)
 
 
+## Warga yang meminjam sprite penjaga toko tetap memakai gambar aslinya, bukan seragam penjaga.
+func _get_sprite_data() -> Dictionary:
+	if DataManager.has_entry("npcs", npc_id):
+		return DataManager.get_entry("npcs", npc_id)
+	return super()
+
+
 func _process(delta: float) -> void:
 	if not visible:
 		return

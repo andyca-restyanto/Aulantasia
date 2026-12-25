@@ -13,6 +13,9 @@ const ITEM_TABLE: String = "items_equip"
 const DATA_DIR: String = "res://data/json/"
 
 var _tables: Dictionary[String, Dictionary] = {}
+## Entri penjaga toko dan penginapan kota dengan sprite seragamnya, menurut `npc_id` (lihat
+## `_build_keepers()`).
+var _keepers: Dictionary[String, Dictionary] = {}
 
 
 func _ready() -> void:
@@ -25,6 +28,7 @@ func reload() -> void:
 	for file_name: String in DirAccess.get_files_at(DATA_DIR):
 		if file_name.get_extension() == "json":
 			_load_table(DATA_DIR.path_join(file_name))
+	_build_keepers()
 
 
 func has_table(table_name: String) -> bool:
@@ -66,7 +70,10 @@ func get_enemy(enemy_id: String) -> Dictionary:
 
 
 ## Entri apa pun yang punya sprite field: karakter, musuh, atau NPC.
+## Penjaga toko dan penginapan kota sudah memakai sprite seragamnya; entri aslinya di `npcs`.
 func get_actor(actor_id: String) -> Dictionary:
+	if _keepers.has(actor_id):
+		return _keepers[actor_id]
 	for table_name: String in ["characters", "monsters"]:
 		if has_entry(table_name, actor_id):
 			return get_entry(table_name, actor_id)
@@ -175,6 +182,32 @@ func read_vector3(data: Dictionary, key: String, fallback: Vector3) -> Vector3:
 		return Vector3(float(parts[0]), float(parts[1]), float(parts[2]))
 	_warn_invalid(key, "[x, y, z]")
 	return fallback
+
+
+## Semua penjaga fasilitas yang sama di kota mana pun memakai satu sprite (`looks` di
+## `keeper_looks.json`), dan hanya warna bajunya yang mengikuti kotanya (`clothes`). Kota yang tidak
+## ditulis di sana (markas) memakai sprite penjaganya sendiri.
+func _build_keepers() -> void:
+	_keepers.clear()
+	var rules: Dictionary = get_table("keeper_looks")
+	var looks: Dictionary = read_dict(rules, "looks")
+	var clothes: Dictionary = read_dict(rules, "clothes")
+	for town_id: String in clothes:
+		var town: Dictionary = get_entry("shops", town_id)
+		for facility_id: String in looks:
+			if not town.has(facility_id):
+				continue
+			var look: Dictionary = looks[facility_id]
+			var source: Dictionary = get_entry("npcs", read_string(look, "npc_id", ""))
+			var keeper_id: String = read_string(read_dict(town, facility_id), "npc_id", "")
+			var keeper: Dictionary = get_entry("npcs", keeper_id).duplicate()
+			var sprite: Dictionary = read_dict(source, "field_sprite").duplicate()
+			sprite["clothes_base"] = look.get("clothes_base")
+			sprite["clothes_color"] = clothes[town_id]
+			keeper["assets"] = source.get("assets")
+			keeper["field_sprite"] = sprite
+			_make_read_only_recursive(keeper)
+			_keepers[keeper_id] = keeper
 
 
 func _load_table(path: String) -> void:

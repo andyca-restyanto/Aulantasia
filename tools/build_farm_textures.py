@@ -3,6 +3,8 @@
 - `tex_straw.png` dan `tex_burlap.png` (beserta `_n`) untuk ikatan jerami dan orang-orangan latihan
 - `tex_grass_clump.png` dan `tex_wheat_clump.png`: empat bentuk rumpun berjajar, dipakai
   `grass_clump.gdshader`
+- `tex_straw_end.png` (beserta `_n`): ujung potong ikatan jerami, yaitu pangkal batang yang berjejal
+- `tex_dead_fish.png`: ikan mati mengapung miring di danau Willowmere
 
 Jalankan: `python tools/build_farm_textures.py`
 """
@@ -45,6 +47,86 @@ def build_straw(rng):
             image[(py + 1) % SIZE, px] = ramp[max(0, level - 1)]
             height[py, px], height[(py + 1) % SIZE, px] = level + 1, level
     save_with_normal("tex_straw", image, height, 0.16)
+
+
+def build_straw_end(rng):
+    """Pangkal batang yang berjejal: bulatan kecil terang dengan lubang di tengah, dari yang dalam ke luar."""
+    ramp = [to_rgb(c) for c in ("#a87f36", "#c79f4a", "#dbb860", "#ebd083", "#f5e3a6")]
+    image = np.zeros((SIZE, SIZE, 3)) + to_rgb("#8a6428")
+    height = np.zeros((SIZE, SIZE))
+    for step in range(5200):
+        level = min(4, int(step / 5200 * 4) + rng.integers(0, 2))
+        x, y = rng.integers(0, SIZE, 2)
+        for dy in range(-1, 3):
+            for dx in range(-1, 3):
+                if (dx in (-1, 2)) and (dy in (-1, 2)):
+                    continue
+                shade = level if dx + dy < 2 else max(0, level - 2)
+                image[(y + dy) % SIZE, (x + dx) % SIZE] = ramp[shade]
+                height[(y + dy) % SIZE, (x + dx) % SIZE] = level
+        image[(y + 1) % SIZE, (x + 1) % SIZE] = ramp[max(0, level - 2)]
+    save_with_normal("tex_straw_end", image, height, 0.12)
+
+
+def build_dead_fish():
+    """Ikan tampak samping, kepala di kanan, 64 x 32 px dengan latar tembus pandang."""
+    width, tall = 64, 32
+    image = np.zeros((tall, width, 4), np.uint8)
+    ramp = [to_rgb(c) for c in ("#4d6470", "#6f8a92", "#98adad", "#c3cdc2", "#e6e6d4")]
+    fin, dark = to_rgb("#7d8f86"), to_rgb("#25323a")
+    middle = 15.5
+    solid = np.zeros((tall, width), bool)
+
+    def put(x, y, color):
+        image[y, x] = (*color.astype(int), 255)
+        solid[y, x] = True
+
+    def half(x):
+        """Setengah tinggi badan: pangkal ekor ramping, terlebar sepertiga dari kepala, moncong lancip."""
+        points = ((14, 1.8), (20, 3.6), (28, 6.4), (38, 8.4), (46, 8.0), (52, 6.2), (57, 3.4), (60, 0.8))
+        return float(np.interp(x, *zip(*points)))
+
+    # Ekor bercabang.
+    for x in range(3, 16):
+        spread = np.interp(x, (3, 15), (10.5, 1.6))
+        notch = np.interp(x, (3, 9), (5.5, 0.0))
+        for y in range(tall):
+            if notch <= abs(y - middle) <= spread:
+                put(x, y, fin * (0.82 if (y + x // 3) % 3 == 0 else 1.0))
+    # Sirip punggung dan sirip perut.
+    for x in range(27, 44):
+        for y in range(int(middle - half(x) - np.interp(x, (27, 33, 44), (0.5, 4.5, 1.0))), int(middle)):
+            put(x, y, fin * (0.82 if x % 3 == 0 else 1.0))
+    for x in range(28, 37):
+        for y in range(int(middle), int(middle + half(x) + np.interp(x, (28, 31, 37), (3.5, 3.5, 0.0)))):
+            put(x, y, fin * (0.82 if x % 3 == 0 else 1.0))
+    # Badan: punggung kebiruan ke perut pucat, dengan sisik berselang.
+    for x in range(14, 61):
+        for y in range(tall):
+            if abs(y - middle) <= half(x):
+                place = (y - middle + half(x)) / max(2 * half(x), 0.1)
+                level = min(4, int(place * 4.6))
+                if x < 47 and level < 4 and (x + 2 * (y % 2)) % 4 == 0:
+                    level += 1
+                put(x, y, ramp[level])
+    # Tutup insang, sirip dada, mata yang memudar, dan mulut.
+    for y, x in ((11, 48), (12, 47), (13, 47), (14, 46), (15, 46), (16, 46), (17, 47), (18, 47), (19, 48)):
+        put(x, y, ramp[0])
+    for y in range(16, 21):
+        for x in range(39 + (y - 16) // 2, 45 - (y - 16) // 2):
+            put(x, y, fin)
+    for y in range(11, 15):
+        for x in range(51, 55):
+            put(x, y, ramp[4])
+    for x, y in ((51, 11), (54, 11), (52, 12), (53, 13), (52, 13), (53, 12), (51, 14), (54, 14)):
+        put(x, y, dark)
+    for x in (57, 58, 59):
+        put(x, 17, dark)
+    # Garis tepi satu piksel di luar siluetnya.
+    padded = np.pad(solid, 1)
+    near = padded[:-2, 1:-1] | padded[2:, 1:-1] | padded[1:-1, :-2] | padded[1:-1, 2:]
+    image[near & ~solid] = (*dark.astype(int), 255)
+    Image.fromarray(image).save(OUT / "tex_dead_fish.png")
 
 
 def build_burlap(rng):
@@ -142,6 +224,8 @@ def build_wheat(rng):
 
 if __name__ == "__main__":
     build_straw(np.random.default_rng(11))
+    build_straw_end(np.random.default_rng(12))
+    build_dead_fish()
     build_burlap(np.random.default_rng(12))
     build_grass(np.random.default_rng(21))
     build_wheat(np.random.default_rng(14))

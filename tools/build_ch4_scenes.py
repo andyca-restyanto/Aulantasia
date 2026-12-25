@@ -55,10 +55,10 @@ def prop(scene, name, scene_path, x, z, yaw=0.0, scale=1.0, parent="Props", y=0.
 P = "res://scenes/world/props/"
 
 
-def patch(scene, name, material, x, z, w, d, y=0.01):
+def patch(scene, name, material, x, z, w, d, y=0.01, parent="Ground"):
     mesh = scene.sub("PlaneMesh", f"Patch_{name}", material=scene.res("Material", material),
                      size=f"Vector2({w}, {d})")
-    scene.node(f'[node name="{name}" type="MeshInstance3D" parent="Ground"]', transform=xf(x, y, z),
+    scene.node(f'[node name="{name}" type="MeshInstance3D" parent="{parent}"]', transform=xf(x, y, z),
                cast_shadow=0, mesh=mesh,
                **{"instance_shader_parameters/half_size": f"Vector2({w / 2}, {d / 2})"})
 

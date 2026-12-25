@@ -102,6 +102,10 @@ var _pixel_ratio: float = 1.0
 ## Entri sheet ini di `sprite_faces.json`; kosong = tidak berkedip, dan mengangguk dengan badannya.
 var _face_data: Dictionary = {}
 
+## `mask`, `base`, dan `color` untuk baju yang berganti warna (`field_sprite.clothes_color`); kosong =
+## warna asli sheet-nya.
+var _clothes: Dictionary = {}
+
 var _is_conversing: bool = false
 ## Isi `gestures` di `field_text.json`.
 var _talk_settings: Dictionary = {}
@@ -166,6 +170,7 @@ func setup(data: Dictionary) -> void:
 	_anim_time = 0.0
 	_proportion = Vector2.ONE
 	_face_data = {}
+	_clothes = {}
 
 	frame = 0
 	_set_mirrored(false)
@@ -256,6 +261,7 @@ func show_seated(facing: Facing) -> void:
 	vframes = 1
 	# Letak wajah dan normal map mengikuti susunan sheet, jadi tidak berlaku untuk pose baru ini.
 	_face_data = {}
+	_clothes = {}
 	_apply_lit_material()
 	var seat_row: int = (SEATED_HIP_ROW + SEATED_THIGH_HEIGHT) * frame_size.y / 128
 	offset.y = seat_row - texture.get_height() * 0.5 - position.y / pixel_size
@@ -467,6 +473,12 @@ func _load_overworld_sheet(
 		_face_data = DataManager.get_entry(FACE_TABLE, sheet_name)
 	_read_state_frames(sprite_data)
 	_walk_frames = _state_frames[State.WALK].size()
+	if sprite_data.has("clothes_color"):
+		_clothes = {
+			"mask": TextureFallback.load_clothes_mask(path),
+			"base": DataManager.read_color(sprite_data, "clothes_base", Color.GRAY),
+			"color": DataManager.read_color(sprite_data, "clothes_color", Color.GRAY),
+		}
 	_apply_lit_material(path)
 	_apply_size()
 	return true
@@ -546,6 +558,13 @@ func _apply_lit_material(sheet_path: String = "") -> void:
 	if _face_data.has("skin"):
 		_lit_material.set_shader_parameter(
 			"eyelid_color", DataManager.read_color(_face_data, "skin", Color.WHITE))
+	if _clothes.get("mask") != null:
+		var base: Color = _clothes["base"]
+		var color: Color = _clothes["color"]
+		_lit_material.set_shader_parameter("has_clothes", true)
+		_lit_material.set_shader_parameter("clothes_mask", _clothes["mask"])
+		_lit_material.set_shader_parameter("clothes_base", Vector3(base.r, base.g, base.b))
+		_lit_material.set_shader_parameter("clothes_color", Vector3(color.r, color.g, color.b))
 	material_override = _lit_material
 
 

@@ -9,6 +9,10 @@
 [ext_resource type="PackedScene" path="res://scenes/world/props/Rock.tscn" id="rock"]
 [ext_resource type="Script" path="res://scripts/world/MapExit.gd" id="mapexit"]
 [ext_resource type="Script" path="res://scripts/world/DialogueFacing.gd" id="dialoguefacing"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/GraveA.tscn" id="gravea"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/GraveB.tscn" id="graveb"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/GraveC.tscn" id="gravec"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/BurntCamp.tscn" id="burntcamp"]
 [ext_resource type="PackedScene" path="res://scenes/world/Inspectable.tscn" id="inspectable"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Camel.tscn" id="camel"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/RedMarker.tscn" id="redmarker"]
@@ -48,26 +52,11 @@ size = Vector3(1, 2, 3.8)
 albedo_color = Color(0.84, 0.68, 0.44, 1)
 roughness = 0.95
 
-[sub_resource type="StandardMaterial3D" id="GraveStone"]
-albedo_color = Color(0.92, 0.9, 0.86, 1)
-roughness = 0.8
-
 [sub_resource type="SphereMesh" id="DuneMesh"]
 material = SubResource("MoundSand")
 radius = 2.4
 height = 1.1
 is_hemisphere = true
-
-[sub_resource type="SphereMesh" id="GraveMesh"]
-material = SubResource("MoundSand")
-radius = 0.34
-height = 0.2
-is_hemisphere = true
-
-[sub_resource type="SphereMesh" id="PebbleMesh"]
-material = SubResource("GraveStone")
-radius = 0.1
-height = 0.16
 
 [sub_resource type="CylinderShape3D" id="MoundShape"]
 radius = 1.5
@@ -224,96 +213,44 @@ mesh = SubResource("DuneMesh")
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 12.000, 0.000, 7.900)
 mesh = SubResource("DuneMesh")
 
-[node name="Grave1" type="MeshInstance3D" parent="Props"]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 3.000, 0.000, -3.600)
-mesh = SubResource("GraveMesh")
+[node name="Grave1" parent="Props" instance=ExtResource("gravea")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 2.600, 0.000, -4.100)
 
-[node name="White1" type="MeshInstance3D" parent="Props"]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 3.000, 0.220, -3.550)
-mesh = SubResource("PebbleMesh")
+[node name="Grave2" parent="Props" instance=ExtResource("graveb")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 3.580, 0.000, -4.100)
 
-[node name="Grave2" type="MeshInstance3D" parent="Props"]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 3.800, 0.000, -3.600)
-mesh = SubResource("GraveMesh")
+[node name="Grave3" parent="Props" instance=ExtResource("gravec")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 4.560, 0.000, -4.100)
 
-[node name="White2" type="MeshInstance3D" parent="Props"]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 3.800, 0.220, -3.550)
-mesh = SubResource("PebbleMesh")
+[node name="Grave4" parent="Props" instance=ExtResource("graveb")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 5.540, 0.000, -4.100)
 
-[node name="Grave3" type="MeshInstance3D" parent="Props"]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 4.600, 0.000, -3.600)
-mesh = SubResource("GraveMesh")
+[node name="Grave5" parent="Props" instance=ExtResource("gravea")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 6.520, 0.000, -4.100)
 
-[node name="White3" type="MeshInstance3D" parent="Props"]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 4.600, 0.220, -3.550)
-mesh = SubResource("PebbleMesh")
+[node name="Grave6" parent="Props" instance=ExtResource("gravec")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 7.500, 0.000, -4.100)
 
-[node name="Grave4" type="MeshInstance3D" parent="Props"]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 5.400, 0.000, -3.600)
-mesh = SubResource("GraveMesh")
+[node name="Grave7" parent="Props" instance=ExtResource("gravea")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 3.090, 0.000, -2.500)
 
-[node name="White4" type="MeshInstance3D" parent="Props"]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 5.400, 0.220, -3.550)
-mesh = SubResource("PebbleMesh")
+[node name="Grave8" parent="Props" instance=ExtResource("gravec")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 4.070, 0.000, -2.500)
 
-[node name="Grave5" type="MeshInstance3D" parent="Props"]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 6.200, 0.000, -3.600)
-mesh = SubResource("GraveMesh")
+[node name="Grave9" parent="Props" instance=ExtResource("graveb")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 5.050, 0.000, -2.500)
 
-[node name="White5" type="MeshInstance3D" parent="Props"]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 6.200, 0.220, -3.550)
-mesh = SubResource("PebbleMesh")
+[node name="Grave10" parent="Props" instance=ExtResource("gravea")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 6.030, 0.000, -2.500)
 
-[node name="Grave6" type="MeshInstance3D" parent="Props"]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 7.000, 0.000, -3.600)
-mesh = SubResource("GraveMesh")
+[node name="Grave11" parent="Props" instance=ExtResource("graveb")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 7.010, 0.000, -2.500)
 
-[node name="White6" type="MeshInstance3D" parent="Props"]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 7.000, 0.220, -3.550)
-mesh = SubResource("PebbleMesh")
-
-[node name="Grave7" type="MeshInstance3D" parent="Props"]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 3.000, 0.000, -2.700)
-mesh = SubResource("GraveMesh")
-
-[node name="White7" type="MeshInstance3D" parent="Props"]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 3.000, 0.220, -2.650)
-mesh = SubResource("PebbleMesh")
-
-[node name="Grave8" type="MeshInstance3D" parent="Props"]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 3.800, 0.000, -2.700)
-mesh = SubResource("GraveMesh")
-
-[node name="White8" type="MeshInstance3D" parent="Props"]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 3.800, 0.220, -2.650)
-mesh = SubResource("PebbleMesh")
-
-[node name="Grave9" type="MeshInstance3D" parent="Props"]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 4.600, 0.000, -2.700)
-mesh = SubResource("GraveMesh")
-
-[node name="White9" type="MeshInstance3D" parent="Props"]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 4.600, 0.220, -2.650)
-mesh = SubResource("PebbleMesh")
-
-[node name="Grave10" type="MeshInstance3D" parent="Props"]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 5.400, 0.000, -2.700)
-mesh = SubResource("GraveMesh")
-
-[node name="White10" type="MeshInstance3D" parent="Props"]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 5.400, 0.220, -2.650)
-mesh = SubResource("PebbleMesh")
-
-[node name="Grave11" type="MeshInstance3D" parent="Props"]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 6.200, 0.000, -2.700)
-mesh = SubResource("GraveMesh")
-
-[node name="White11" type="MeshInstance3D" parent="Props"]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 6.200, 0.220, -2.650)
-mesh = SubResource("PebbleMesh")
+[node name="BurntCamp" parent="Props" instance=ExtResource("burntcamp")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.400, 0.000, -3.600)
 
 [node name="BurntCamp" parent="Story" instance=ExtResource("inspectable")]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 5.000, 0.000, -1.700)
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 1.900, 0.000, -1.600)
 dialogue_id = "inspect_ch5_dust_burnt_camp"
 
 [node name="Camel1" parent="Story" instance=ExtResource("inspectable")]

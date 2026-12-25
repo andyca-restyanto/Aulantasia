@@ -96,7 +96,7 @@ Kedua pilihan terdengar masuk akal. Yang kedua bukan pilihan jahat: Raiden ingin
    > **Raiden:** Tolong jagain pintu rumahku. Suka macet.
 
 2. Cahayanya padam. Soul Cannon tidak pernah menyala lagi. Raiden tidak keluar.
-3. Setahun kemudian, pesta panen pertama di Ishwara. Orang-orang yang masih ada duduk melingkari api unggun. Bu Sari menghitung mangkuk, dan jumlahnya kelebihan satu. Tidak ada yang mengoreksinya.
+3. Setahun kemudian, pesta panen pertama di Ishwara. Orang-orang yang masih ada duduk melingkari api unggun. Pak Sardi menghitung mangkuk, dan jumlahnya kelebihan satu. Tidak ada yang mengoreksinya.
 4. Soren berjaga menghadap jalan ke desa. Yumi memperbaiki pintu rumah Raiden, lalu membiarkannya terbuka.
 5. Layar gelap. Terdengar satu suara dari dalam segel, dan kali ini suaranya Raiden: "Aku di sini."
 
