@@ -145,7 +145,7 @@ func _give_monster_rewards() -> void:
 	for unit: BattleUnit in defeated:
 		defeated_ids.append(unit.unit_id)
 		var monster: Dictionary = DataManager.get_enemy(unit.unit_id)
-		for drop: Dictionary in DataManager.read_array(monster, "drop_table"):
+		for drop: Dictionary in MonsterRules.get_available_drops(monster):
 			if randf() < DataManager.read_float(drop, "chance", 0.0):
 				var item_id: String = DataManager.read_string(drop, "item_id", "")
 				drops[item_id] = drops.get(item_id, 0) + 1

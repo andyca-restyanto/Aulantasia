@@ -170,14 +170,12 @@ func _preview(item_id: String) -> void:
 	for label: Node in _stats_list.get_children():
 		_stats_list.remove_child(label)
 		label.queue_free()
-	_description_label.text = "" if item_id.is_empty() else DataManager.read_string(
-		DataManager.get_item(item_id), "description", "")
-
 	var data: Dictionary = DataManager.get_character(_character_id)
 	var level: int = GameState.get_character_state(_character_id).level
 	var gear: Dictionary[String, String] = _get_gear()
 	var new_gear: Dictionary[String, String] = gear.duplicate()
 	new_gear[_slot_name] = item_id
+	_description_label.text = _describe_item(item_id, new_gear)
 	var old_stats: Dictionary[String, int] = GearRules.get_total_stats(data, level, gear)
 	var new_stats: Dictionary[String, int] = GearRules.get_total_stats(
 		data, level, new_gear)
@@ -193,6 +191,16 @@ func _preview(item_id: String) -> void:
 			GearText.get_block_name(),
 			GearText.format_percent(old_block), GearText.format_percent(new_block)),
 		new_block - old_block)
+
+
+## Keterangan item, ditambah bonus setnya (dihitung seolah item ini sudah terpasang).
+func _describe_item(item_id: String, gear: Dictionary[String, String]) -> String:
+	if item_id.is_empty():
+		return ""
+	var description: String = DataManager.read_string(
+		DataManager.get_item(item_id), "description", "")
+	var set_text: String = GearText.describe_set(item_id, gear)
+	return description if set_text.is_empty() else "%s\n%s" % [set_text, description]
 
 
 func _add_stat(text: String, difference: float) -> void:

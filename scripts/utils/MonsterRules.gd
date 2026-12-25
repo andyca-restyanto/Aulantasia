@@ -104,3 +104,15 @@ static func _scale(
 	var multiplier: float = 1.0 + (
 		DataManager.read_float(scaling, key, 0.0) * (level - get_base_level(monster)))
 	return roundi(DataManager.read_int(values, key, 1) * multiplier)
+
+
+## Baris `drop_table` yang bisa jatuh sekarang. `condition` opsional menahan barang chapter lanjut
+## pada monster yang sudah muncul sejak chapter sebelumnya.
+static func get_available_drops(monster: Dictionary) -> Array[Dictionary]:
+	var drops: Array[Dictionary] = []
+	if monster.has("drop_table"):
+		for drop: Dictionary in DataManager.read_array(monster, "drop_table"):
+			if not drop.has("condition") or GameState.is_condition_met(
+					DataManager.read_dict(drop, "condition")):
+				drops.append(drop)
+	return drops

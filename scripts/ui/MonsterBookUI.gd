@@ -161,13 +161,12 @@ func _get_notes(monster: Dictionary) -> PackedStringArray:
 
 func _get_drops(monster: Dictionary) -> String:
 	var names: PackedStringArray = []
-	if monster.has("drop_table"):
-		for drop: Dictionary in DataManager.read_array(monster, "drop_table"):
-			var item_id: String = DataManager.read_string(drop, "item_id", "")
-			names.append(_get_text("drop").format({
-				"name": DataManager.read_string(DataManager.get_item(item_id), "name", item_id),
-				"percent": roundi(DataManager.read_float(drop, "chance", 0.0) * 100.0),
-			}))
+	for drop: Dictionary in MonsterRules.get_available_drops(monster):
+		var item_id: String = DataManager.read_string(drop, "item_id", "")
+		names.append(_get_text("drop").format({
+			"name": DataManager.read_string(DataManager.get_item(item_id), "name", item_id),
+			"percent": roundi(DataManager.read_float(drop, "chance", 0.0) * 100.0),
+		}))
 	return _get_text("no_drops") if names.is_empty() else ", ".join(names)
 
 

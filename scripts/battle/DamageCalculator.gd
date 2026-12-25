@@ -75,14 +75,15 @@ static func calculate_unite(
 
 ## Sihir serangan: (MGC + sihir senjata) x `attack_factor` x `power_multiplier` spell + `spell_power`
 ## spell, lalu dikurangi MDF x `defense_factor` (`magic` di `battle_rules.json`). Tidak bisa meleset.
-## Kekuatan sihir musuh dikali `spell_power_factor`-nya sebelum dikurangi MDF.
+## Kekuatan sihir musuh dikali `spell_power_factor`-nya, dan sihir party dikali efek pasif Rune
+## `magic_power_bonus`, sebelum dikurangi MDF.
 static func calculate_magic_damage(
 		caster: BattleUnit, power_multiplier: float, spell_power: float,
 		target: BattleUnit, rng: RandomNumberGenerator) -> HitResult:
 	var rules: Dictionary = DataManager.get_entry("battle_rules", "magic")
 	var power: float = (
 		_get_magic_stat(caster) * DataManager.read_float(rules, "attack_factor", 1.0)
-		* power_multiplier + spell_power) * caster.spell_power_factor
+		* power_multiplier + spell_power) * caster.spell_power_factor * caster.get_magic_power_factor()
 	var result: HitResult = _apply_damage(power, target, "mdf", rng, rules)
 	if target.magic_absorb_ratio > 0.0:
 		return create_heal(target, roundi(result.amount * target.magic_absorb_ratio))
@@ -93,7 +94,8 @@ static func calculate_magic_damage(
 static func calculate_magic_heal(
 		caster: BattleUnit, power_multiplier: float, target: BattleUnit) -> HitResult:
 	return create_heal(target, roundi(
-		get_magic_heal_power(_get_magic_stat(caster), power_multiplier) * caster.spell_power_factor))
+		get_magic_heal_power(_get_magic_stat(caster), power_multiplier)
+		* caster.spell_power_factor * caster.get_magic_power_factor()))
 
 
 ## `magic` = MGC + sihir senjata. Dipakai juga oleh sihir penyembuh di luar pertarungan (GameState).
@@ -166,6 +168,8 @@ static func _apply_damage(
 	# Cangkang, baju uap, dan Rune `damage_reduction` hanya menahan serangan fisik, jadi sihir tetap masuk penuh.
 	if defense_stat == "def":
 		damage *= target.shell_multiplier * target.steam_multiplier * (1.0 - target.get_damage_reduction())
+	elif defense_stat == "mdf":
+		damage *= 1.0 - target.get_magic_damage_reduction()
 
 	var result: HitResult = HitResult.new()
 	result.target = target

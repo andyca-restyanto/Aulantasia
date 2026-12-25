@@ -3,7 +3,8 @@ extends Control
 ## Isi tas party di dalam PartyMenu, dibagi empat tab: Item, Rune, Equipment, dan Key Item.
 ##
 ## Item pemulih bisa dipakai di sini, dan Key Item yang punya `use_action` di `items_equip.json`
-## bisa digunakan. Rune dan Equipment hanya ditampilkan, termasuk yang sedang dipakai anggota.
+## bisa digunakan. Rune dan Equipment hanya ditampilkan, dan yang sedang dipakai
+## anggota tidak ada di daftarnya.
 ## Teksnya `inventory` di `menu_text.json`.
 
 signal closed
@@ -129,13 +130,11 @@ func _build_entries() -> void:
 					_format_entry(
 						RuneText.get_rune_name(rune_id), GameState.get_stashed_rune_count(rune_id)),
 					_show_rune.bind(rune_id))
-			_add_worn_runes()
 		TAB_EQUIPMENT:
 			for item_id: String in GameState.get_owned_item_ids(GameState.CATEGORY_EQUIPMENT):
 				_add_entry(
 					_format_entry(_get_item_name(item_id), GameState.get_item_count(item_id)),
 					_show_equipment.bind(item_id))
-			_add_worn_equipment()
 		TAB_KEY_ITEM:
 			for item_id: String in GameState.key_items:
 				_add_entry(
@@ -144,28 +143,6 @@ func _build_entries() -> void:
 	_empty_label.visible = _entry_buttons.is_empty()
 	_empty_label.text = DataManager.read_string(
 		DataManager.read_dict(_get_texts(), "empty"), _tab, "")
-
-
-func _add_worn_runes() -> void:
-	for character_id: String in GameState.get_recruited_ids():
-		var runes: Dictionary[String, String] = (
-			GameState.get_character_state(character_id).equipped_runes)
-		for rune_id: String in runes.values():
-			if not rune_id.is_empty():
-				_add_entry(
-					_format_worn(RuneText.get_rune_name(rune_id), character_id),
-					_show_rune.bind(rune_id))
-
-
-func _add_worn_equipment() -> void:
-	for character_id: String in GameState.get_recruited_ids():
-		var gear: Dictionary[String, String] = (
-			GameState.get_character_state(character_id).equipped_gear)
-		for item_id: String in gear.values():
-			if not item_id.is_empty():
-				_add_entry(
-					_format_worn(_get_item_name(item_id), character_id),
-					_show_equipment.bind(item_id))
 
 
 func _add_entry(
@@ -221,9 +198,14 @@ func _show_rune(rune_id: String) -> void:
 
 
 func _show_equipment(item_id: String) -> void:
+	# Bonus set ditulis tanpa jumlah terpasang karena tas tidak terikat satu karakter.
+	var description: String = _get_item_description(item_id)
+	var set_text: String = GearText.describe_set(item_id, {})
+	if not set_text.is_empty():
+		description = "%s\n\n%s" % [description, set_text]
 	_set_detail(
 		_get_item_name(item_id), GearText.describe_bonus(DataManager.get_item(item_id)),
-		_get_item_description(item_id), "hint_equipment")
+		description, "hint_equipment")
 
 
 func _show_key_item(item_id: String) -> void:
@@ -367,11 +349,6 @@ func _describe_target(character_id: String) -> String:
 
 func _format_entry(entry_name: String, count: int) -> String:
 	return _get_text("entry").format({"name": entry_name, "count": count})
-
-
-func _format_worn(entry_name: String, character_id: String) -> String:
-	return _get_text("worn_entry").format(
-		{"name": entry_name, "character": _get_character_name(character_id)})
 
 
 func _is_for_all(item_id: String) -> bool:

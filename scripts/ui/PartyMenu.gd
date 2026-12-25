@@ -289,9 +289,12 @@ func _show_detail(card: PartyMemberCard) -> void:
 	_detail_rune_label.text = _describe_runes(card.character_id)
 	_detail_spell_label.text = RuneText.describe_character_spells(state)
 	_detail_spell_label.visible = not _detail_spell_label.text.is_empty()
-	_detail_range_label.text = DataManager.read_string(
+	var notes: PackedStringArray = [DataManager.read_string(
 		DataManager.get_entry("menu_text", "ranges"),
-		DataManager.read_string(DataManager.read_dict(data, "weapon"), "range", ""), "")
+		DataManager.read_string(DataManager.read_dict(data, "weapon"), "range", ""), "")]
+	for set_id: String in GearRules.get_worn_set_ids(gear):
+		notes.append(GearText.describe_set_progress(set_id, gear))
+	_detail_range_label.text = "     ".join(notes)
 
 
 ## Spell charge dan isi slot Rune. Slot yang belum terbuka tidak disebut.

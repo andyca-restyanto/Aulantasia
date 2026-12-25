@@ -112,6 +112,8 @@ var max_spell_charges: Array[int] = []
 var _stats: Dictionary[String, int] = {}
 ## Rune yang terpasang, urut slot, tanpa slot kosong dan tanpa duplikat.
 var _rune_ids: Array[String] = []
+## Perlengkapan anggota party, untuk efek pasif bonus set. Kosong untuk musuh.
+var _gear: Dictionary[String, String] = {}
 var _weapon_style: WeaponStyle
 var _spells: Array[Dictionary] = []
 ## Arah menghadap formasi lawan.
@@ -137,6 +139,7 @@ func setup_party_member(character_id: String, formation_slot: int) -> void:
 		var data: Dictionary = DataManager.get_character(character_id)
 		_stats = GameState.get_total_stats(state)
 		level = state.level
+		_gear = state.equipped_gear.duplicate()
 		block_chance = GearRules.get_block_chance(state.equipped_gear)
 		weapon_attack = WeaponForge.get_attack(data, state.weapon_level)
 		current_hp = state.current_hp
@@ -200,9 +203,11 @@ func get_rune_ids() -> Array[String]:
 	return _rune_ids
 
 
-## Tambahan peluang kritikal serangan senjata dari efek pasif Rune.
+## Tambahan peluang kritikal serangan senjata dari efek pasif Rune dan bonus set.
 func get_critical_bonus() -> float:
-	return RuneRules.get_passive_total(_rune_ids, "critical_chance_bonus")
+	return (
+		RuneRules.get_passive_total(_rune_ids, "critical_chance_bonus")
+		+ GearRules.get_set_passive_total(_gear, "critical_chance_bonus"))
 
 
 ## Berapa kali satu perintah Serang memukul, menurut efek pasif Rune.
@@ -210,9 +215,31 @@ func get_attack_count() -> int:
 	return int(RuneRules.get_passive_maximum(_rune_ids, "attack_count", 1.0))
 
 
-## Bagian damage senjata yang ditahan efek pasif Rune (0-1).
+## Bagian damage senjata yang ditahan efek pasif Rune dan bonus set (0-1).
 func get_damage_reduction() -> float:
-	return clampf(RuneRules.get_passive_total(_rune_ids, "damage_reduction"), 0.0, 0.8)
+	return clampf(
+		RuneRules.get_passive_total(_rune_ids, "damage_reduction")
+		+ GearRules.get_set_passive_total(_gear, "damage_reduction"), 0.0, 0.8)
+
+
+## Bagian damage sihir yang ditahan efek pasif Rune (0-1).
+func get_magic_damage_reduction() -> float:
+	return clampf(RuneRules.get_passive_total(_rune_ids, "magic_damage_reduction"), 0.0, 0.8)
+
+
+## Pengali damage dan pemulihan sihirnya dari efek pasif Rune (1 = biasa).
+func get_magic_power_factor() -> float:
+	return 1.0 + RuneRules.get_passive_total(_rune_ids, "magic_power_bonus")
+
+
+## Bagian damage serangan senjata yang kembali menjadi HP-nya, menurut efek pasif Rune (0-1).
+func get_life_steal() -> float:
+	return RuneRules.get_passive_total(_rune_ids, "life_steal")
+
+
+## HP yang pulih di awal gilirannya dari efek pasif Rune; 0 bila tidak ada.
+func get_turn_regeneration() -> int:
+	return roundi(get_max_hp() * RuneRules.get_passive_total(_rune_ids, "turn_regeneration"))
 
 
 func get_spells() -> Array[Dictionary]:

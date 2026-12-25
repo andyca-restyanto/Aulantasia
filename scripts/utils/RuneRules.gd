@@ -72,6 +72,15 @@ static func get_passive_total(rune_ids: Array[String], type: String) -> float:
 	return total
 
 
+## Rune yang terpasang tanpa slot kosong; Rune yang sama di dua slot dihitung sekali.
+static func get_unique_ids(equipped_runes: Dictionary[String, String]) -> Array[String]:
+	var rune_ids: Array[String] = []
+	for rune_id: String in equipped_runes.values():
+		if not rune_id.is_empty() and not rune_ids.has(rune_id):
+			rune_ids.append(rune_id)
+	return rune_ids
+
+
 ## `amount` terbesar dari `passive_effect` bertipe `type`, atau `fallback` bila tidak ada.
 static func get_passive_maximum(rune_ids: Array[String], type: String, fallback: float) -> float:
 	var highest: float = fallback

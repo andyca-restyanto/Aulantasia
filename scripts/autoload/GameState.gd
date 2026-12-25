@@ -1074,8 +1074,10 @@ func get_field_heal_amount(character_id: String, spell: Dictionary) -> int:
 		DataManager.get_character(character_id), "weapon")
 	if weapon.has("base_magic_damage"):
 		magic += DataManager.read_int(weapon, "base_magic_damage", 0)
+	var power_factor: float = 1.0 + RuneRules.get_passive_total(
+		RuneRules.get_unique_ids(_roster[character_id].equipped_runes), "magic_power_bonus")
 	return roundi(DamageCalculator.get_magic_heal_power(
-		magic, DataManager.read_float(spell, "power_multiplier", 1.0)))
+		magic, DataManager.read_float(spell, "power_multiplier", 1.0)) * power_factor)
 
 
 ## `true` jika charge-nya cukup dan ada sasaran yang HP-nya belum penuh. `target_id` diabaikan

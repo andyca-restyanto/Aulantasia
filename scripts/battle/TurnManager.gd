@@ -183,6 +183,7 @@ func _run_battle() -> void:
 			await _regrow(_current_unit)
 			action = _choose_enemy_action(_current_unit)
 		else:
+			await _regenerate(_current_unit)
 			while action == null:
 				EventBus.battle_turn_started.emit(_current_unit)
 				var command: BattleAction = await EventBus.battle_command_selected
@@ -349,6 +350,7 @@ func _perform_action(action: BattleAction) -> void:
 				action.actor, result, DataManager.read_dict(action.data, "on_hit"))
 
 	if action.type == BattleAction.Type.ATTACK:
+		_steal_life(action.actor, results)
 		results = await _perform_extra_attacks(action, results)
 	await action.actor.play_recovery()
 	if action.type == BattleAction.Type.ATTACK:
@@ -381,9 +383,39 @@ func _perform_extra_attacks(
 		var results: Array[DamageCalculator.HitResult] = [result]
 		EventBus.battle_action_resolved.emit(action, results)
 		EventBus.battle_effect_triggered.emit("attack_again", {"count": index + 1})
+		_steal_life(action.actor, results)
 		if not result.is_miss:
 			answered = results
 	return answered
+
+
+## Rune ber-`life_steal`: sebagian damage serangan senjata kembali menjadi HP penyerangnya.
+func _steal_life(actor: BattleUnit, results: Array[DamageCalculator.HitResult]) -> void:
+	var ratio: float = actor.get_life_steal()
+	if ratio <= 0.0:
+		return
+	var damage: int = 0
+	for result: DamageCalculator.HitResult in results:
+		if not result.is_miss and not result.is_blocked and not result.is_heal:
+			damage += result.amount
+	_heal_from_rune(actor, roundi(damage * ratio), "life_steal")
+
+
+## Rune ber-`turn_regeneration`: pulih di awal giliran sebelum pemain memilih perintah.
+func _regenerate(unit: BattleUnit) -> void:
+	if _heal_from_rune(unit, unit.get_turn_regeneration(), "turn_regeneration"):
+		await get_tree().create_timer(action_delay_seconds).timeout
+
+
+## `false` bila tidak ada HP yang benar-benar pulih, supaya pesannya tidak muncul sia-sia.
+func _heal_from_rune(unit: BattleUnit, amount: int, message_key: String) -> bool:
+	var healing: DamageCalculator.HitResult = DamageCalculator.create_heal(unit, amount)
+	if healing.amount <= 0:
+		return false
+	unit.apply_result(healing)
+	EventBus.battle_effect_triggered.emit(message_key, {
+		"actor": unit.display_name, "target": unit.display_name, "amount": healing.amount})
+	return true
 
 
 ## Akibat tambahan skill yang kena, menurut `on_hit`-nya di `monsters.json`.

@@ -21,6 +21,51 @@ static func describe_bonus(item: Dictionary) -> String:
 	return SEPARATOR.join(parts)
 
 
+## Nama set milik `item_id`, jumlah bagiannya yang terpasang di `gear`, dan bonusnya per jumlah
+## bagian. Kosong bila item ini bukan bagian set.
+static func describe_set(item_id: String, gear: Dictionary[String, String]) -> String:
+	var set_id: String = "" if item_id.is_empty() else GearRules.get_set_id(item_id)
+	if set_id.is_empty():
+		return ""
+	var worn: int = GearRules.count_set_pieces(gear, set_id)
+	var lines: PackedStringArray = [describe_set_progress(set_id, gear)]
+	for bonus: Dictionary in DataManager.read_array(
+			DataManager.get_entry("gear_sets", set_id), "bonuses"):
+		var pieces: int = DataManager.read_int(bonus, "pieces", 1)
+		lines.append(_get_text("set_bonus_active" if worn >= pieces else "set_bonus").format({
+			"pieces": pieces, "bonus": _describe_set_bonus(bonus)}))
+	return "\n".join(lines)
+
+
+## Nama set dan jumlah bagiannya yang terpasang, mis. "Set Taring Bulan (2/3)"; hanya namanya bila
+## tidak ada yang terpasang.
+static func describe_set_progress(set_id: String, gear: Dictionary[String, String]) -> String:
+	var set_name: String = DataManager.read_string(
+		DataManager.get_entry("gear_sets", set_id), "name", set_id)
+	var worn: int = GearRules.count_set_pieces(gear, set_id)
+	if worn == 0:
+		return set_name
+	return _get_text("set_title").format({
+		"name": set_name,
+		"worn": worn,
+		"total": GearRules.get_set_size(set_id)})
+
+
+static func _describe_set_bonus(bonus: Dictionary) -> String:
+	var parts: PackedStringArray = []
+	var stats: String = describe_bonus(bonus)
+	if not stats.is_empty():
+		parts.append(stats)
+	if bonus.has("passive_effect"):
+		var effect: Dictionary = DataManager.read_dict(bonus, "passive_effect")
+		var texts: Dictionary = DataManager.read_dict(
+			DataManager.get_entry("menu_text", "gear"), "set_effects")
+		parts.append(DataManager.read_string(
+			texts, DataManager.read_string(effect, "type", ""), "").format({
+				"value": format_percent(DataManager.read_float(effect, "amount", 0.0))}))
+	return SEPARATOR.join(parts)
+
+
 ## Hanya statistik yang berubah dari `old_gear` ke `new_gear`; kosong jika sama.
 static func describe_changes(
 		character_data: Dictionary, level: int, old_gear: Dictionary[String, String],
