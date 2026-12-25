@@ -12,7 +12,7 @@ Cabang selalu menempel di jalan utama sebelum penghalang yang sama, supaya tidak
 terlewati. `town` adalah pintu keluar kota: palangnya dibuka dari dalam (`flag`), lalu bisa dipakai dua arah.
 """
 
-# x, z posisi; `channels` (x, z jembatan); `partitions` (x, z awal, z akhir); `props` (nama, x, z, yaw).
+# x, z posisi; `channels` (x; jembatannya selalu di jalan utama); `partitions` (x, z awal, z akhir); `props` (nama, x, z, yaw).
 BRANCHES = {
     "chain": {
         "level": (20, 21), "encounter": "random_ch4_chain_post", "table": "ch4_chain_post",
@@ -32,9 +32,9 @@ BRANCHES = {
                  "scene": "EastwatchFord", "map": "eastern_ford", "spawn": "from_pump_house",
                  "position": (17.6, -2.98)},
         "rooms": {
-            "a1": {"half": 16, "channels": [(-3.0, 2.6), (5.0, -1.6)],
+            "a1": {"half": 16, "channels": [-3.0, 5.0],
                    "props": [("Barrel", -10.0, -3.2, 0), ("LogPile", 10.5, -3.2, 0), ("FishingNet", 1.0, 3.4, 0)]},
-            "a2": {"half": 18, "north": 6.6, "channels": [(-8.0, -2.6), (9.0, 2.4)], "chest": (14.0, -4.8),
+            "a2": {"half": 18, "north": 6.6, "channels": [-8.0, 9.0], "chest": (14.0, -4.8),
                    "props": [("Crate", -13.0, -5.0, 0), ("Barrel", -4.5, 3.4, 0), ("Rock", 5.0, 3.2, 40)]},
             "a3": {"half": 13, "north": 7.6, "partitions": [(-2.5, -7.6, 1.2)], "chest": (0.6, -5.8), "east": None,
                    "props": [("LogPile", -8.0, -6.0, 0), ("Barrel", 10.5, 3.2, 0)]},
@@ -82,11 +82,11 @@ BRANCHES = {
             "a4": {"half": 11, "north": 6.0, "east": None, "encounter": False, "chest": (7.6, 2.4),
                    "lever": (3.0, -4.2, "field_ch4_vault_blast_lever", "Anvil"),
                    "props": [("Shelf", -4.0, -5.0, 0), ("Shelf", -1.6, -5.0, 0), ("Barrel", 7.6, -4.4, 0)]},
-            "b1": {"half": 17, "north": 6.0, "channels": [(-6.0, 2.4), (9.0, -2.4)],
+            "b1": {"half": 17, "north": 6.0, "channels": [-6.0, 9.0],
                    "props": [("Sack", -11.0, -4.4, 0), ("Crate", 0.0, 3.2, 0)]},
-            "b2": {"half": 18, "channels": [(-9.0, -1.6), (0.0, 2.6), (9.0, -1.6)], "chest": (4.6, -3.0),
+            "b2": {"half": 18, "channels": [-9.0, 0.0, 9.0], "chest": (4.6, -3.0),
                    "props": [("Barrel", -4.4, -3.2, 0), ("Sack", 13.0, 3.2, 0)]},
-            "b3": {"half": 13, "north": 7.6, "east": None, "channels": [(-2.5, 1.8)], "chest": (9.0, -5.8),
+            "b3": {"half": 13, "north": 7.6, "east": None, "channels": [-2.5], "chest": (9.0, -5.8),
                    "props": [("Crate", -8.0, -5.8, 0), ("Sack", 9.4, 3.0, 0)]},
             "b4": {"half": 11, "north": 5.4, "east": None, "encounter": False,
                    "note": (-4.0, -3.6, "inspect_ch4_vault_smuggler_marks", "Crate"),
@@ -112,19 +112,19 @@ BRANCHES = {
         "town": {"room": "b4", "x": -2.0, "flag": "ch4_sunken_pool_exit_open", "bar": "field_ch4_pool_exit_bar",
                  "scene": "Howlfen", "map": "eastern_howlfen", "spawn": "from_north_gate", "position": (14.0, -9.6)},
         "rooms": {
-            "a1": {"half": 16, "channels": [(4.0, 2.4), (-5.0, -1.6)],
+            "a1": {"half": 16, "channels": [4.0, -5.0],
                    "props": [("Stump", 10.0, -3.2, 0), ("Rock", 0.0, -3.2, 40)]},
             "a2": {"half": 18, "north": 7.6, "partitions": [(-5.0, -7.6, 0.8)], "chest": (-1.8, -5.8),
                    "note": (9.0, -5.6, "inspect_ch4_pool_mirror_pond", "RuneStand"),
                    "props": [("Rock", 13.0, -5.8, 0)]},
-            "a3": {"half": 14, "north": 6.0, "west": None, "channels": [(4.0, -2.4)], "chest": (-10.4, 2.4),
+            "a3": {"half": 14, "north": 6.0, "west": None, "channels": [4.0], "chest": (-10.4, 2.4),
                    "props": [("Rock", -8.0, -4.4, 20)]},
             "a4": {"half": 11, "north": 6.6, "west": None, "encounter": False, "chest": (-7.6, 2.4),
                    "lever": (-2.0, -4.8, "field_ch4_pool_mirror_lever", "RuneStand"),
                    "props": []},
             "b1": {"half": 17, "north": 6.0, "partitions": [(4.0, -6.0, 0.8), (-7.0, 4.6, -1.6)],
                    "props": [("FallenLog", 10.0, -4.2, 70), ("Stump", -11.0, -4.4, 0)]},
-            "b2": {"half": 16, "channels": [(3.0, 2.4)], "partitions": [(-5.0, -4.6, 1.4)], "chest": (-1.8, -3.0),
+            "b2": {"half": 16, "channels": [3.0], "partitions": [(-5.0, -4.6, 1.4)], "chest": (-1.8, -3.0),
                    "props": [("Stump", 9.0, -3.2, 0), ("FallenLog", -10.0, 3.2, 20)]},
             "b3": {"half": 14, "north": 7.6, "west": None, "partitions": [(3.0, 4.6, -2.0)], "chest": (-10.4, 2.4),
                    "props": [("AncientTree", -10.6, -6.0, 0), ("Stump", 8.0, -5.8, 0)]},
@@ -165,7 +165,7 @@ BRANCHES = {
                    "props": [("Minecart", 6.0, -4.8, 90), ("OrePile", -9.0, -4.8, 0)]},
             "b1": {"half": 15, "partitions": [(4.0, -4.6, 1.2), (-3.0, 4.6, -1.0)],
                    "props": [("Furnace", 9.0, -3.4, 0), ("Barrel", -8.0, -3.2, 0)]},
-            "b2": {"half": 18, "north": 6.6, "channels": [(-3.0, 2.2)], "chest": (-9.0, -4.8),
+            "b2": {"half": 18, "north": 6.6, "channels": [-3.0], "chest": (-9.0, -4.8),
                    "props": [("Crystal", 11.0, -5.0, 0), ("Furnace", -13.0, -4.8, 0)]},
             "b3": {"half": 14, "north": 7.6, "west": None, "partitions": [(6.0, -7.6, 0.8)], "chest": (-10.4, 2.4),
                    "note": (-6.0, -5.8, "inspect_ch4_mine_steam_gauge", "Furnace"),

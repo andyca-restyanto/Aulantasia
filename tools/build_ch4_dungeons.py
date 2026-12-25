@@ -40,15 +40,19 @@ def vault_scene(n):
     return f"res://scenes/world/chapter4/SaltVault{n}.tscn"
 
 
+# Ukuran `Cliff.tscn` (diukur dari mesh-nya): kakinya menjorok 2,53 ke dalam garis, dan sepanjang garis dari
+# -3,83 sampai +4,18 dari pusatnya. Geserannya harus melebihi 2,53: pemain bisa berdiri 0,35 unit dari garis
+# tabrakan, jadi tebing yang masih menjorok menutupinya sampai tampak menembus dinding.
+CLIFF_OFFSET = 2.6
 # Tampilan tiap dungeon: tanah, dinding utara, tepi selatan, dan air di selatan.
 THEMES = {
     "chain": {"scene": "ChainPost", "map": "eastern_chain_post", "land": "res://assets/textures/mat_grass_dark.tres",
               "base": "res://assets/textures/mat_cliff.tres", "road": "res://assets/textures/mat_patch_dirt.tres",
-              "north": "Cliff.tscn", "south": "Fence.tscn", "trees": "Pine.tscn", "cliff_offset": 2.0,
+              "north": "Cliff.tscn", "south": "Fence.tscn", "trees": "Pine.tscn", "cliff_offset": CLIFF_OFFSET,
               "env": ("Color(1, 0.88, 0.74, 1)", 1.4, "Color(0.7, 0.74, 0.82, 1)", "Color(0.72, 0.78, 0.86, 1)",
                       "Color(0.82, 0.86, 0.9, 1)")},
-    # `cliff_offset`: tebing menjorok sekitar 2 unit ke dalam garis tabrakannya, jadi digeser keluar supaya pintu,
-    # peti, dan pemain di dekat dinding tidak tertimbun.
+    # `cliff_offset`: tebing digeser ke luar garis tabrakannya supaya pintu, peti, dan pemain di dekat dinding
+    # tidak tertimbun; lihat `CLIFF_OFFSET`.
     # `rock_offset`: batu gua digeser ke luar garis tabrakannya; lihat `CAVE_*` di atas `cliff_path()`.
     # Gudang di bawah tanah: lantai papan, dinding batu, kanal garam di selatan, cahaya obor redup.
     "vault": {"scene": "SaltVault", "map": "eastern_salt_vault", "land": "res://assets/textures/mat_stone_brick.tres",
@@ -124,6 +128,12 @@ def cave_door_rocks(half, north):
             "WestNorth": f"-{half}, -3.16, -{half}, {round(-4.76 - extra, 2)}"}
 
 
+def cliff_door_rocks(half):
+    """Seperti `cave_door_rocks()` untuk `Cliff.tscn`: satu tebing di tiap sisi, ujungnya berhenti di z -1,6
+    supaya celah pintunya tidak tertutup. Panjangnya cukup sampai z -9,6, melewati ruang terdalam."""
+    return {"EastNorth": f"{half}, -6.58, {half}, -4.98", "WestNorth": f"-{half}, -4.63, -{half}, -6.23"}
+
+
 def split_north(half, north, doors, gap_pieces):
     """Dinding utara dibagi di tiap pintu: (nama, titik, pakai potongan). Tabrakannya tetap menyambung."""
     if not doors or not gap_pieces:
@@ -137,11 +147,13 @@ def split_north(half, north, doors, gap_pieces):
     return sides
 
 
-def channel(s, n, x, bridge_z, north):
+def channel(s, n, x, north):
     """Kanal selebar 3 unit yang memotong ruang; hanya jembatannya yang bisa dilewati."""
     water(s, f"Channel{n}", x, round((5 - north - 3.4) / 2, 3), 3, round(north + 8.4, 3), shores="Vector4(1, 1, 0, 0)")
-    prop(s, f"Bridge{n}", P + "CanalBridge.tscn", x, bridge_z, 90)
-    for side, z0, z1 in (("North", -north, bridge_z - 1.0), ("South", bridge_z + 1.0, 4.6)):
+    # Jembatannya di jalan utama, dilebarkan dari 2 ke 3 unit supaya menyambung selebar jalannya.
+    wide = "Transform3D(0, 0, 1, 0, 1, 0, -1.5, 0, 0, %s, 0, %s)" % (tidy(x), tidy(ROAD_Z))
+    s.node(f'[node name="Bridge{n}" parent="Props" instance={s.res("PackedScene", P + "CanalBridge.tscn")}]', transform=wide)
+    for side, z0, z1 in (("North", -north, ROAD_Z - 1.5), ("South", ROAD_Z + 1.5, 4.6)):
         shape = s.sub("BoxShape3D", f"Channel{n}{side}Shape", size=f"Vector3(2.6, 3, {round(z1 - z0, 3)})")
         s.node(f'[node name="Channel{n}{side}" type="CollisionShape3D" parent="Walls"]',
                transform=xf(x, 1.5, round((z0 + z1) / 2, 3)), shape=shape)
@@ -192,7 +204,7 @@ def cliff_path(n, west, east, encounters, theme="chain", name="", map_id="", spe
             prop(s, f"FarTower{i + 1}", P + "FortTower.tscn", x, -9.5 - i % 2, 0, 1.2, y=-1.2)
     else:
         top = -(north + 3.4)
-        edges = [-26.0] + [x + side for x, _ in channels for side in (-1.5, 1.5)] + [26.0]
+        edges = [-26.0] + [x + side for x in channels for side in (-1.5, 1.5)] + [26.0]
         for i, (x0, x1) in enumerate(zip(edges[::2], edges[1::2]), start=1):
             suffix = "" if not channels else str(i)
             land(s, f"LandMain{suffix}", tidy((x0 + x1) / 2), tidy((top + 5) / 2), tidy(x1 - x0), tidy(5 - top), t["land"])
@@ -204,16 +216,18 @@ def cliff_path(n, west, east, encounters, theme="chain", name="", map_id="", spe
             land(s, "FarBank", 0, 9, 52, 8, t["land"])
         else:
             water(s, "River", 0, 9, 52, 8)
-        for i, (x, bridge_z) in enumerate(channels, start=1):
-            channel(s, i, x, bridge_z, north)
+        for i, x in enumerate(channels, start=1):
+            channel(s, i, x, north)
     river = s.sub("BoxShape3D", "RiverShape", size="Vector3(60, 3, 8)")
     s.node('[node name="River" type="CollisionShape3D" parent="Walls"]', transform=xf(0, 1.5, 9.6), shape=river)
 
     boundary = s.res("Script", "res://scripts/world/TownBoundary.gd")
     cliff, fence = s.res("PackedScene", P + t["north"]), s.res("PackedScene", P + t["south"])
     pine = s.res("PackedScene", P + t["trees"])
-    offset = t.get("rock_offset", 0.0)
-    rocks = cave_door_rocks(half, north)
+    offset, cliff_offset = t.get("rock_offset", 0.0), t.get("cliff_offset", 0.0)
+    # Potongan tebal menutupi celah pintu bila berjajar sampai tepinya, jadi sisi pintunya ditata sendiri.
+    is_thick = bool(offset or cliff_offset)
+    rocks = cave_door_rocks(half, north) if offset else cliff_door_rocks(half)
     # Batu gua sudah berada di belakang bingkai pintunya, jadi dindingnya tidak perlu dibuka.
     north_sides = split_north(half, north, s.door_gaps, not offset)
     tree_rows = 0 if bridge else 2
@@ -226,17 +240,17 @@ def cliff_path(n, west, east, encounters, theme="chain", name="", map_id="", spe
             *((("WestSouth", f"{-half}, {south}, {-half}, 2.6", cliff, 1.6, 0),
                ("WestNorth", f"{-half}, -1.6, {-half}, {-north}", cliff, 1.6, 0 if bridge else 1)) if west else
               (("West", f"{-half}, {south}, {-half}, {-north}", cliff, 1.6, 0 if bridge else 1),))):
-        if offset and side in rocks:
-            # Tabrakan saja di garis asli, lalu batunya sendiri tanpa tebing di belakang.
+        if is_thick and side in rocks:
+            # Tabrakan saja di garis asli, lalu batunya sendiri tanpa tebing atau pohon di belakang.
             s.node(f'[node name="{side}" type="Node3D" parent="Boundary"]', script=boundary,
                    points=f"PackedVector2Array({points})")
             s.node(f'[node name="{side}Rocks" type="Node3D" parent="Boundary"]', script=boundary,
                    points=f"PackedVector2Array({rocks[side]})", piece=piece, piece_length=length,
-                   piece_offset=offset)
+                   piece_offset=offset or cliff_offset)
             continue
-        if offset and side in CAVE_DOOR_FENCES:
+        if is_thick and side in CAVE_DOOR_FENCES:
             piece, length, rows = fence, 2.0, 0
-        shift = offset or t.get("cliff_offset", 0.0)
+        shift = offset or cliff_offset
         extra = {"piece_offset": shift} if shift and piece == cliff else {}
         distance = CAVE_TREE_DISTANCE if offset else 2.2 + shift
         if piece is None:
@@ -312,6 +326,12 @@ def flood(s, x, flag, inspect_dialogue, inspect_x):
            transform=xf(inspect_x, 0, ROAD_Z), dialogue_id=f'"{inspect_dialogue}"', blocked_by_flag=f'"{flag}"')
 
 
+def gate_bars(s, parent):
+    """Palang yang menutup selebar ruang (9,2 unit) tanpa celah, selebar tabrakan gerbangnya."""
+    for i, z in enumerate((-3.1, 0.0, 3.1), start=1):
+        prop(s, f"Bar{i}", P + "Barricade.tscn", 0, z, 90, parent=parent)
+
+
 def boss_room(s, npc_id, x, facing, flag, dialogue_id, dialogue_ids=None):
     """Bos menghadang di jalan (`facing` CharacterSprite3D.Facing) dengan palang di belakangnya sampai `flag`;
     pemicu selebar jalan 3,6 unit di depannya."""
@@ -324,8 +344,7 @@ def boss_room(s, npc_id, x, facing, flag, dialogue_id, dialogue_ids=None):
            script=s.res("Script", "res://scripts/world/FlagBarrier.gd"), blocked_by_flag=f'"{flag}"')
     s.node('[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/BossGate"]',
            transform=xf(0, 1.5, 0), shape=gate)
-    prop(s, "Bar1", P + "Barricade.tscn", 0, -1.4, 90, parent="Story/BossGate")
-    prop(s, "Bar2", P + "Barricade.tscn", 0, 2.4, 90, parent="Story/BossGate")
+    gate_bars(s, "Story/BossGate")
     trigger = s.sub("BoxShape3D", "BossTriggerShape", size="Vector3(1.2, 2, 9.2)")
     s.node('[node name="BossTrigger" type="Area3D" parent="Story"]', transform=xf(x - 3.6 * side, 0, 0),
            collision_layer=0, monitorable="false", script=s.res("Script", "res://scripts/world/StoryTrigger.gd"),
@@ -398,8 +417,7 @@ def build_4():
            script=s.res("Script", "res://scripts/world/FlagBarrier.gd"), blocked_by_flag='"ch4_s1_boss_won"')
     s.node('[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/PostGate"]',
            transform=xf(0, 1.5, 0), shape=gate)
-    prop(s, "Bar1", P + "Barricade.tscn", 0, -1.4, 90, parent="Story/PostGate")
-    prop(s, "Bar2", P + "Barricade.tscn", 0, 2.4, 90, parent="Story/PostGate")
+    gate_bars(s, "Story/PostGate")
     # Selebar jalan, lebih dari 1,5 unit dari kedua spawn; syarat dan penjaga anti-ulang di `trigger_condition`.
     trigger = s.sub("BoxShape3D", "PostTriggerShape", size="Vector3(1.2, 2, 9.2)")
     s.node('[node name="PostTrigger" type="Area3D" parent="Story"]', transform=xf(4.4, 0, 0),
@@ -488,8 +506,7 @@ def build_vault_5():
            script=s.res("Script", "res://scripts/world/FlagBarrier.gd"), blocked_by_flag='"ch4_s2_boss_won"')
     s.node('[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/VaultGate"]',
            transform=xf(0, 1.5, 0), shape=gate)
-    prop(s, "Bar1", P + "Barricade.tscn", 0, -1.4, 90, parent="Story/VaultGate")
-    prop(s, "Bar2", P + "Barricade.tscn", 0, 2.4, 90, parent="Story/VaultGate")
+    gate_bars(s, "Story/VaultGate")
     trigger = s.sub("BoxShape3D", "VaultTriggerShape", size="Vector3(1.2, 2, 9.2)")
     s.node('[node name="VaultTrigger" type="Area3D" parent="Story"]', transform=xf(4.4, 0, 0),
            collision_layer=0, monitorable="false", script=s.res("Script", "res://scripts/world/StoryTrigger.gd"),
@@ -632,8 +649,9 @@ def build_mine_5():
     s.node('[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/Cart"]', transform=xf(0, 1.5, 0),
            shape=shape)
     prop(s, "Minecart", P + "Minecart.tscn", 0, 0.5, 90, parent="Story/Cart")
-    prop(s, "Ore1", P + "OrePile.tscn", 0, -2.6, 0, parent="Story/Cart")
-    prop(s, "Ore2", P + "OrePile.tscn", 0, 3.4, 60, parent="Story/Cart")
+    # Bijih yang tumpah menutup sisa lorong, supaya tidak ada celah yang tampak bisa dilewati.
+    for i, (z, yaw) in enumerate(((-3.8, 30), (-2.4, 0), (-1.0, 75), (2.1, 120), (3.6, 60)), start=1):
+        prop(s, f"Ore{i}", P + "OrePile.tscn", 0, z, yaw, parent="Story/Cart")
     inspect = s.res("PackedScene", "res://scenes/world/Inspectable.tscn")
     s.node(f'[node name="CartBlocked" parent="Story" instance={inspect}]', transform=xf(-3.8, 0, ROAD_Z),
            dialogue_id='"inspect_ch4_grey_mine_cart_blocked"', blocked_by_flag='"ch4_mine_cart_moved"')
@@ -704,8 +722,7 @@ def mirror_room(s, screen, positions, plaque_x, gate_x):
            script=s.res("Script", "res://scripts/world/FlagBarrier.gd"), blocked_by_flag=f'"{lit}"')
     s.node('[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/LightGate"]',
            transform=xf(0, 1.5, 0), shape=shape)
-    prop(s, "Bar1", P + "Barricade.tscn", 0, -1.4, 90, parent="Story/LightGate")
-    prop(s, "Bar2", P + "Barricade.tscn", 0, 2.4, 90, parent="Story/LightGate")
+    gate_bars(s, "Story/LightGate")
     s.node(f'[node name="LightGateInspect" parent="Story" instance={inspect}]', transform=xf(gate_x + 2.4, 0, ROAD_Z),
            dialogue_id='"inspect_ch4_tower_light_gate"', blocked_by_flag=f'"{lit}"')
 
@@ -766,6 +783,8 @@ def build_tower_6():
 
 PARTITIONS = {"chain": ("Fence", 2.0), "vault": ("StoneWall", 4.0), "mine": ("Fence", 2.0), "pool": ("Bush", 1.3),
               "tower": ("StoneWall", 4.0)}
+# Tebal tabrakan sekat yang potongannya tebal, selebar gambarnya; bawaannya 0,3.
+PARTITION_THICKNESS = {"vault": 0.7, "tower": 0.7}
 LAMPS = {"vault": "Torch.tscn", "mine": "Torch.tscn", "tower": "Lamp.tscn", "pool": "Lamp.tscn"}
 
 
@@ -786,7 +805,8 @@ def build_branch(theme, room):
         s.node(f'[node name="Partition{i}" type="Node3D" parent="Boundary"]',
                script=s.res("Script", "res://scripts/world/TownBoundary.gd"),
                points=f"PackedVector2Array({x}, {z0}, {x}, {z1})", piece=s.res("PackedScene", f"{P}{piece}.tscn"),
-               piece_length=length, tree_rows=0)
+               piece_length=length, tree_rows=0,
+               **({"wall_thickness": PARTITION_THICKNESS[theme]} if theme in PARTITION_THICKNESS else {}))
     if spec.get("rail"):
         # Dua batang rel di sepanjang jalan; tanpa tabrakan.
         bar = s.sub("BoxMesh", "RailMesh", material=s.res("Material", "res://assets/textures/mat_iron.tres"),

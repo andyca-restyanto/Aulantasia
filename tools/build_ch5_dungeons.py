@@ -42,7 +42,7 @@ LAYOUT = {
     "town": {"room": "b3", "x": 3.0, "flag": "ch5_dam_exit_open", "bar": "field_ch5_dam_exit_bar",
              "scene": "MeridianGate", "map": "southern_gate", "spawn": "from_dam_hatch", "position": (0.3, 12.2)},
     "rooms": {
-        "a1": {"half": 16, "channels": [(4.0, 2.4)],
+        "a1": {"half": 16, "channels": [4.0],
                "props": [("LogPile", -9.0, -3.2, 0), ("Stump", -3.0, 3.2, 0), ("LogPile", 10.0, -3.2, 0)]},
         "a2": {"half": 17, "north": 6.0, "partitions": [(-5.0, -6.0, 0.8)], "chest": (11.0, -4.4),
                "note": (3.0, -4.4, "inspect_ch5_dam_pay_ledger", "DocumentDesk"),
@@ -50,9 +50,9 @@ LAYOUT = {
         "a3": {"half": 13, "north": 6.6, "east": None, "encounter": False, "chest": (9.0, 2.4),
                "lever": (-3.0, -4.8, "field_ch5_dam_winch", "Barrel"),
                "props": [("LogPile", -8.0, -5.2, 0), ("Barrel", 9.0, -5.0, 0)]},
-        "b1": {"half": 16, "north": 6.0, "channels": [(-5.0, -1.8), (9.0, 2.4)],
+        "b1": {"half": 16, "north": 6.0, "channels": [-5.0, 9.0],
                "props": [("Barrel", -10.0, -4.4, 0), ("Rock", 0.0, 3.2, 30)]},
-        "b2": {"half": 17, "north": 6.0, "channels": [(2.0, 2.6)], "partitions": [(-7.0, 4.6, -1.4)], "chest": (12.0, -4.4),
+        "b2": {"half": 17, "north": 6.0, "channels": [2.0], "partitions": [(-7.0, 4.6, -1.4)], "chest": (12.0, -4.4),
                "note": (-2.6, -4.4, "inspect_ch5_dam_carving", ""),
                "props": [("Rock", 7.0, 3.2, 60), ("Crate", -11.0, 3.2, 0)]},
         "b3": {"half": 12, "north": 5.4, "east": None, "encounter": False, "chest": (8.4, 2.4),
@@ -62,10 +62,12 @@ LAYOUT = {
 dungeon.THEMES["dam"] = {
     "scene": "DriftwoodDam", "map": "southern_driftwood_dam", "land": "res://assets/textures/mat_grass_dark.tres",
     "base": "res://assets/textures/mat_cliff.tres", "road": "res://assets/textures/mat_planks.tres",
-    "north": "Cliff.tscn", "south": "Fence.tscn", "trees": "Tree.tscn", "cliff_offset": 2.0,
+    "north": "Cliff.tscn", "south": "Fence.tscn", "trees": "Tree.tscn", "cliff_offset": dungeon.CLIFF_OFFSET,
     "env": ("Color(1, 0.84, 0.62, 1)", 1.4, "Color(0.74, 0.7, 0.7, 1)", "Color(0.84, 0.74, 0.62, 1)",
             "Color(0.92, 0.82, 0.68, 1)")}
-dungeon.PARTITIONS["dam"] = ("LogPile", 2.0)
+# Tumpukan kayunya sedalam 1,1 dan sepanjang 1,6: dijajarkan rapat, dan tabrakannya selebar gambarnya.
+dungeon.PARTITIONS["dam"] = ("LogPile", 1.1)
+dungeon.PARTITION_THICKNESS["dam"] = 1.6
 dungeon.LAMPS["dam"] = "Lamp.tscn"
 branch.BRANCHES["dam"] = LAYOUT
 
@@ -94,9 +96,9 @@ GRANARY = {
         "a3": {"half": 12, "north": 6.0, "east": None, "encounter": False, "chest": (8.0, 2.4),
                "lever": (-4.0, -4.2, "field_ch5_granary_winch", "Barrel"),
                "props": [("Crate", 7.6, -4.4, 0), ("Crate", 8.6, -4.6, 15)]},
-        "b1": {"half": 17, "north": 5.4, "channels": [(-4.0, 2.4)],
+        "b1": {"half": 17, "north": 5.4, "channels": [-4.0],
                "props": [("Barrel", -11.0, 3.2, 0), ("Rock", 11.0, 3.2, 40)]},
-        "b2": {"half": 16, "north": 6.4, "channels": [(-6.0, -1.8), (6.0, 2.4)], "chest": (11.0, -4.8),
+        "b2": {"half": 16, "north": 6.4, "channels": [-6.0, 6.0], "chest": (11.0, -4.8),
                "note": (0.0, -4.8, "inspect_ch5_granary_wall", ""),
                "props": [("Sack", -11.0, -4.8, 0), ("Rock", 1.4, 3.2, 10)]},
         "b3": {"half": 11, "north": 5.4, "east": None, "encounter": False, "chest": (7.4, 2.4),
@@ -110,7 +112,8 @@ dungeon.THEMES["granary"] = {
     "north": "CaveRock.tscn", "south": "Fence.tscn", "trees": "CaveCliff.tscn", "rock_offset": 2.0,
     "env": ("Color(1, 0.82, 0.56, 1)", 0.8, "Color(0.6, 0.53, 0.46, 1)", "Color(0.07, 0.05, 0.04, 1)",
             "Color(0.24, 0.18, 0.13, 1)")}
-dungeon.PARTITIONS["granary"] = ("HarvestBale", 1.8)
+dungeon.PARTITIONS["granary"] = ("HarvestBale", 1.3)
+dungeon.PARTITION_THICKNESS["granary"] = 0.84
 dungeon.LAMPS["granary"] = "Torch.tscn"
 branch.BRANCHES["granary"] = GRANARY
 
@@ -132,7 +135,7 @@ ROOTS = {
     "town": {"room": "b3", "x": 2.4, "flag": "ch5_roots_exit_open", "bar": "field_ch5_roots_exit_bar",
              "scene": "Willowmere", "map": "southern_willowmere", "spawn": "from_roots_hatch", "position": (0.3, 12.2)},
     "rooms": {
-        "a1": {"half": 16, "north": 6.0, "channels": [(3.0, -1.8)],
+        "a1": {"half": 16, "north": 6.0, "channels": [3.0],
                "props": [("FishingNet", -9.0, -4.4, 0), ("Stump", -4.0, 3.2, 0), ("Barrel", 10.0, -4.4, 0)]},
         "a2": {"half": 15, "north": 6.4, "partitions": [(4.0, -6.4, 0.6)], "chest": (10.0, -4.8),
                "note": (-2.0, -4.8, "inspect_ch5_roots_nest", ""),
@@ -140,9 +143,9 @@ ROOTS = {
         "a3": {"half": 13, "north": 6.0, "east": None, "encounter": False, "chest": (9.0, 2.4),
                "lever": (-3.0, -4.2, "field_ch5_roots_winch", "Stump"),
                "props": [("Shelf", -8.6, -5.0, 0), ("Barrel", 9.0, -4.4, 0)]},
-        "b1": {"half": 17, "north": 5.6, "channels": [(-6.0, 2.4), (6.0, -1.8)],
+        "b1": {"half": 17, "north": 5.6, "channels": [-6.0, 6.0],
                "props": [("Rock", -1.4, 3.2, 40), ("Stump", 12.0, -4.0, 0)]},
-        "b2": {"half": 18, "north": 6.4, "channels": [(0.0, 2.6)], "partitions": [(-8.0, 4.6, -1.4), (8.0, -6.4, 0.6)],
+        "b2": {"half": 18, "north": 6.4, "channels": [0.0], "partitions": [(-8.0, 4.6, -1.4), (8.0, -6.4, 0.6)],
                "chest": (13.0, -4.8), "note": (-3.4, -4.8, "inspect_ch5_roots_carving", ""),
                "props": [("Rock", 4.6, 3.2, 70), ("Stump", -12.0, -4.6, 0)]},
         "b3": {"half": 11, "north": 5.4, "east": None, "encounter": False, "chest": (7.4, 2.4),
@@ -157,6 +160,7 @@ dungeon.THEMES["roots"] = {
     "env": ("Color(0.72, 0.94, 0.66, 1)", 0.85, "Color(0.46, 0.6, 0.5, 1)", "Color(0.04, 0.08, 0.06, 1)",
             "Color(0.16, 0.26, 0.18, 1)")}
 dungeon.PARTITIONS["roots"] = ("FallenLog", 3.2)
+dungeon.PARTITION_THICKNESS["roots"] = 0.8
 dungeon.LAMPS["roots"] = "Lamp.tscn"
 branch.BRANCHES["roots"] = ROOTS
 RUINS_TABLE = "ch5_waystone_ruins"
@@ -201,6 +205,7 @@ dungeon.THEMES["waystone"] = {
     "env": ("Color(0.94, 0.84, 0.7, 1)", 0.8, "Color(0.54, 0.54, 0.68, 1)", "Color(0.06, 0.06, 0.1, 1)",
             "Color(0.24, 0.22, 0.3, 1)")}
 dungeon.PARTITIONS["waystone"] = ("StoneWall", 4.0)
+dungeon.PARTITION_THICKNESS["waystone"] = 0.7
 dungeon.LAMPS["waystone"] = "Lamp.tscn"
 branch.BRANCHES["waystone"] = RUINS
 FURNACE_TABLE = "ch5_first_furnace"
@@ -220,7 +225,7 @@ FURNACE = {
     "town": {"room": "b3", "x": 2.4, "flag": "ch5_furnace_exit_open", "bar": "field_ch5_furnace_exit_bar",
              "scene": "Cinderhold", "map": "southern_cinderhold", "spawn": "from_furnace_hatch", "position": (0.3, 12.2)},
     "rooms": {
-        "a1": {"half": 16, "north": 6.0, "channels": [(4.0, 2.4)],
+        "a1": {"half": 16, "north": 6.0, "channels": [4.0],
                "props": [("OrePile", -9.0, -4.4, 0), ("Minecart", -3.4, 3.0, 90), ("Anvil", 10.0, -4.4, 0)]},
         "a2": {"half": 17, "north": 6.4, "partitions": [(-5.0, -6.4, 0.4), (6.0, -1.2, 4.6)], "chest": (12.0, -4.8),
                "note": (0.0, -4.8, "inspect_ch5_furnace_moulds", "Shelf"),
@@ -228,9 +233,9 @@ FURNACE = {
         "a3": {"half": 13, "north": 6.0, "east": None, "encounter": False, "chest": (9.0, 2.4),
                "lever": (-3.0, -4.2, "field_ch5_furnace_winch", "Minecart"),
                "props": [("Furnace", -8.4, -4.6, 0), ("OrePile", 9.0, -4.4, 0)]},
-        "b1": {"half": 16, "north": 5.6, "channels": [(-5.0, -1.8), (8.0, 2.4)],
+        "b1": {"half": 16, "north": 5.6, "channels": [-5.0, 8.0],
                "props": [("Barrel", -10.0, -4.0, 0), ("OrePile", 0.0, 3.0, 40)]},
-        "b2": {"half": 18, "north": 6.4, "channels": [(0.0, 2.6)], "partitions": [(-8.0, 4.6, -1.4)], "chest": (13.0, -4.8),
+        "b2": {"half": 18, "north": 6.4, "channels": [0.0], "partitions": [(-8.0, 4.6, -1.4)], "chest": (13.0, -4.8),
                "note": (-3.4, -4.8, "inspect_ch5_furnace_drawing", "DocumentDesk"),
                "props": [("Minecart", 5.0, 3.0, 90), ("Crate", -12.0, -4.6, 0)]},
         "b3": {"half": 11, "north": 5.4, "east": None, "encounter": False, "chest": (7.4, 2.4),
@@ -245,6 +250,7 @@ dungeon.THEMES["furnace"] = {
     "env": ("Color(1, 0.72, 0.5, 1)", 0.8, "Color(0.62, 0.46, 0.44, 1)", "Color(0.1, 0.04, 0.03, 1)",
             "Color(0.36, 0.17, 0.12, 1)")}
 dungeon.PARTITIONS["furnace"] = ("StoneWall", 4.0)
+dungeon.PARTITION_THICKNESS["furnace"] = 0.7
 dungeon.LAMPS["furnace"] = "Torch.tscn"
 branch.BRANCHES["furnace"] = FURNACE
 HALLS_TABLE = "ch5_thousand_hammers"
@@ -273,9 +279,9 @@ HALLS = {
         "a3": {"half": 13, "north": 6.0, "east": None, "encounter": False, "chest": (9.0, 2.4),
                "lever": (-3.0, -4.2, "field_ch5_halls_winch", "ChainLift"),
                "props": [("SongStone", -8.4, -4.8, 0), ("OrePile", 9.0, -4.4, 0)]},
-        "b1": {"half": 17, "north": 5.6, "channels": [(-6.0, 2.4), (9.0, -1.8)],
+        "b1": {"half": 17, "north": 5.6, "channels": [-6.0, 9.0],
                "props": [("Minecart", -11.0, 3.0, 90), ("OrePile", 0.0, 3.0, 40)]},
-        "b2": {"half": 16, "north": 6.4, "channels": [(3.0, -2.0)], "partitions": [(-6.0, -6.4, -0.2)], "chest": (11.6, 2.6),
+        "b2": {"half": 16, "north": 6.4, "channels": [3.0], "partitions": [(-6.0, -6.4, -0.2)], "chest": (11.6, 2.6),
                "note": (-1.6, -4.8, "inspect_ch5_halls_ledger", "DocumentDesk"),
                "props": [("Crate", 8.0, -4.8, 0), ("Barrel", -11.0, 3.2, 0)]},
         "b3": {"half": 11, "north": 5.4, "east": None, "encounter": False, "chest": (7.4, 2.4),
@@ -290,6 +296,7 @@ dungeon.THEMES["halls"] = {
     "env": ("Color(0.72, 0.8, 1, 1)", 0.75, "Color(0.52, 0.52, 0.7, 1)", "Color(0.04, 0.04, 0.08, 1)",
             "Color(0.16, 0.16, 0.27, 1)")}
 dungeon.PARTITIONS["halls"] = ("StoneWall", 4.0)
+dungeon.PARTITION_THICKNESS["halls"] = 0.7
 dungeon.LAMPS["halls"] = "Lamp.tscn"
 branch.BRANCHES["halls"] = HALLS
 SHIPYARD_TABLE = "ch5_coral_shipyard"
@@ -318,9 +325,9 @@ SHIPYARD = {
         "a3": {"half": 13, "north": 6.0, "east": None, "encounter": False, "chest": (9.0, 2.4),
                "lever": (-3.0, -4.2, "field_ch5_shipyard_winch", "ChainLift"),
                "props": [("Crate", -8.4, -4.6, 0), ("Sack", 9.0, -4.4, 0)]},
-        "b1": {"half": 17, "north": 5.6, "channels": [(-6.0, 2.4), (9.0, -1.8)],
+        "b1": {"half": 17, "north": 5.6, "channels": [-6.0, 9.0],
                "props": [("Coral", -11.4, 3.0, 40), ("Barrel", 0.0, 3.2, 0)]},
-        "b2": {"half": 16, "north": 6.4, "channels": [(3.0, -2.0)], "partitions": [(-6.0, -6.4, -0.2)], "chest": (11.6, 2.6),
+        "b2": {"half": 16, "north": 6.4, "channels": [3.0], "partitions": [(-6.0, -6.4, -0.2)], "chest": (11.6, 2.6),
                "note": (-1.6, -4.8, "inspect_ch5_shipyard_manifest", "DocumentDesk"),
                "props": [("Crate", 8.0, -4.8, 0), ("Coral", -11.0, 3.2, 80)]},
         "b3": {"half": 11, "north": 5.4, "east": None, "encounter": False, "chest": (7.4, 2.4),
@@ -334,7 +341,8 @@ dungeon.THEMES["shipyard"] = {
     "north": "CaveRock.tscn", "south": "Fence.tscn", "trees": "CaveCliff.tscn", "rock_offset": 2.0,
     "env": ("Color(0.72, 0.96, 0.98, 1)", 0.7, "Color(0.42, 0.62, 0.66, 1)", "Color(0.03, 0.08, 0.1, 1)",
             "Color(0.12, 0.3, 0.34, 1)")}
-dungeon.PARTITIONS["shipyard"] = ("Crate", 1.4)
+dungeon.PARTITIONS["shipyard"] = ("Crate", 0.8)
+dungeon.PARTITION_THICKNESS["shipyard"] = 0.8
 dungeon.LAMPS["shipyard"] = "Lamp.tscn"
 branch.BRANCHES["shipyard"] = SHIPYARD
 FORT_TABLE = "ch5_raven_fortress"
@@ -380,6 +388,7 @@ dungeon.THEMES["fortress"] = {
     "env": ("Color(0.72, 0.76, 0.98, 1)", 0.75, "Color(0.54, 0.54, 0.7, 1)", "Color(0.06, 0.06, 0.12, 1)",
             "Color(0.2, 0.2, 0.32, 1)")}
 dungeon.PARTITIONS["fortress"] = ("StoneWall", 4.0)
+dungeon.PARTITION_THICKNESS["fortress"] = 0.7
 dungeon.LAMPS["fortress"] = "Torch.tscn"
 branch.BRANCHES["fortress"] = FORTRESS
 # Dua layar di luar kota: jalan gandum dari peta benua, dan jalan naik ke benteng.
@@ -401,7 +410,7 @@ dungeon.THEMES["coast"] = {
 dungeon.THEMES["reef"] = {
     "scene": "PalmreachReef", "map": "southern_palmreach_reef", "land": "res://assets/textures/mat_sand.tres",
     "base": "res://assets/textures/mat_cliff.tres", "road": "res://assets/textures/mat_patch_dirt.tres",
-    "north": "Cliff.tscn", "south": "Rock.tscn", "trees": "Cliff.tscn", "cliff_offset": 2.0,
+    "north": "Cliff.tscn", "south": "Rock.tscn", "trees": "Cliff.tscn", "cliff_offset": dungeon.CLIFF_OFFSET,
     "env": ("Color(1, 0.94, 0.8, 1)", 1.35, "Color(0.72, 0.8, 0.86, 1)", "Color(0.58, 0.8, 0.9, 1)",
             "Color(0.7, 0.86, 0.92, 1)")}
 dungeon.THEMES["bridge"] = {
@@ -413,13 +422,13 @@ dungeon.THEMES["bridge"] = {
 dungeon.THEMES["dunes"] = {
     "scene": "DustmarchDunes", "map": "southern_dustmarch_dunes", "land": "res://assets/textures/mat_sand.tres",
     "base": "res://assets/textures/mat_sand.tres", "road": "res://assets/textures/mat_patch_dirt.tres",
-    "north": "Cliff.tscn", "south": "Rock.tscn", "trees": "Rock.tscn", "cliff_offset": 2.0, "dry": True,
+    "north": "Cliff.tscn", "south": "Rock.tscn", "trees": "Rock.tscn", "cliff_offset": dungeon.CLIFF_OFFSET, "dry": True,
     "env": ("Color(1, 0.88, 0.66, 1)", 1.5, "Color(0.78, 0.7, 0.66, 1)", "Color(0.9, 0.78, 0.58, 1)",
             "Color(0.94, 0.8, 0.58, 1)")}
 dungeon.THEMES["upstream"] = {
     "scene": "WillowmereUpstream", "map": "southern_willowmere_upstream", "land": "res://assets/textures/mat_grass_dark.tres",
     "base": "res://assets/textures/mat_cliff.tres", "road": "res://assets/textures/mat_patch_dirt.tres",
-    "north": "Cliff.tscn", "south": "Fence.tscn", "trees": "Tree.tscn", "cliff_offset": 2.0,
+    "north": "Cliff.tscn", "south": "Fence.tscn", "trees": "Tree.tscn", "cliff_offset": dungeon.CLIFF_OFFSET,
     "env": ("Color(0.86, 0.94, 0.7, 1)", 1.15, "Color(0.6, 0.7, 0.6, 1)", "Color(0.5, 0.6, 0.48, 1)",
             "Color(0.56, 0.68, 0.5, 1)")}
 
@@ -482,7 +491,7 @@ def build_5():
            script=s.res("Script", "res://scripts/world/FlagBarrier.gd"), blocked_by_flag=f'"{opened}"')
     s.node('[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/LogGate"]',
            transform=xf(0, 1.5, 0), shape=shape)
-    for n, (z, yaw) in enumerate(((-2.8, 90), (-0.6, 84), (1.6, 96), (3.6, 90)), start=1):
+    for n, (z, yaw) in enumerate(((-3.9, 90), (-2.6, 87), (-1.3, 93), (0.0, 88), (1.3, 92), (2.6, 88), (3.9, 90)), start=1):
         prop(s, f"Log{n}", P + "LogPile.tscn", 0, z, yaw, 1.15, parent="Story/LogGate")
     s.node(f'[node name="LogGateInspect" parent="Story" instance={inspect}]', transform=xf(8.6, 0, ROAD_Z),
            dialogue_id='"inspect_ch5_dam_gate"', blocked_by_flag=f'"{opened}"')
@@ -578,8 +587,8 @@ def build_granary_5():
     s.node(f'[node name="Load" parent="Props/Scale" instance={sack}]', transform=xf(-1.0, 0.43, 0.1, 0, 0.7), collision_layer=0)
     s.node(f'[node name="ScaleLever" parent="Story" instance={inspect}]', transform=xf(8.2, 0, -2.2),
            dialogue_id='"field_ch5_granary_scale"', blocked_by_flag=f'"{opened}"')
-    gate = s.sub("BoxShape3D", "ScaleGateShape", size="Vector3(1.0, 3, 9.2)")
-    door = s.sub("BoxMesh", "ScaleGateMesh", material=s.res("Material", "res://assets/textures/mat_iron.tres"), size="Vector3(0.3, 2.2, 8.6)")
+    gate = s.sub("BoxShape3D", "ScaleGateShape", size="Vector3(0.4, 3, 9.2)")
+    door = s.sub("BoxMesh", "ScaleGateMesh", material=s.res("Material", "res://assets/textures/mat_iron.tres"), size="Vector3(0.3, 2.2, 9.2)")
     s.node('[node name="ScaleGate" type="StaticBody3D" parent="Story"]', transform=xf(12.6, 0, 0),
            script=s.res("Script", "res://scripts/world/FlagBarrier.gd"), blocked_by_flag=f'"{opened}"')
     s.node('[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/ScaleGate"]', transform=xf(0, 1.5, 0), shape=gate)
@@ -687,7 +696,7 @@ def build_roots_5():
                dialogue_id=f'"field_ch5_roots_valve_{k}"', blocked_by_flag=f'"{opened}"')
     s.node(f'[node name="Note" parent="Story" instance={inspect}]', transform=xf(-13.6, 0, -2.6), dialogue_id='"field_ch5_roots_note"')
     prop(s, "NoteBoard", P + "RedMarker.tscn", -13.6, -3.5)
-    gate = s.sub("BoxShape3D", "RootGateShape", size="Vector3(1.6, 3, 9.2)")
+    gate = s.sub("BoxShape3D", "RootGateShape", size="Vector3(1.1, 3, 9.2)")
     s.node('[node name="RootGate" type="StaticBody3D" parent="Story"]', transform=xf(11.0, 0, 0),
            script=s.res("Script", "res://scripts/world/FlagBarrier.gd"), blocked_by_flag=f'"{opened}"')
     s.node('[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/RootGate"]', transform=xf(0, 1.5, 0), shape=gate)

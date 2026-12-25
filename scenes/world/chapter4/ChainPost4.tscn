@@ -127,40 +127,39 @@ script = ExtResource("townboundary")
 points = PackedVector2Array(-20.0, -4.6, 20.0, -4.6)
 trees = Array[PackedScene]([ExtResource("pine")])
 tree_rows = 2
-tree_distance = 4.2
+tree_distance = 4.800000000000001
 tree_spacing = 2.4
 piece = ExtResource("cliff")
 piece_length = 1.6
-piece_offset = 2.0
+piece_offset = 2.6
 
 [node name="EastNorth" type="Node3D" parent="Boundary"]
 script = ExtResource("townboundary")
 points = PackedVector2Array(20.0, -4.6, 20.0, -1.6)
-trees = Array[PackedScene]([ExtResource("pine")])
-tree_rows = 1
-tree_distance = 4.2
-tree_spacing = 2.4
+
+[node name="EastNorthRocks" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(20.0, -6.58, 20.0, -4.98)
 piece = ExtResource("cliff")
 piece_length = 1.6
-piece_offset = 2.0
+piece_offset = 2.6
 
 [node name="EastSouth" type="Node3D" parent="Boundary"]
 script = ExtResource("townboundary")
 points = PackedVector2Array(20.0, 2.6, 20.0, 4.6)
 trees = Array[PackedScene]([ExtResource("pine")])
 tree_rows = 0
-tree_distance = 4.2
+tree_distance = 4.800000000000001
 tree_spacing = 2.4
-piece = ExtResource("cliff")
-piece_length = 1.6
-piece_offset = 2.0
+piece = ExtResource("fence")
+piece_length = 2.0
 
 [node name="South" type="Node3D" parent="Boundary"]
 script = ExtResource("townboundary")
 points = PackedVector2Array(20.0, 4.6, -20.0, 4.6)
 trees = Array[PackedScene]([ExtResource("pine")])
 tree_rows = 0
-tree_distance = 4.2
+tree_distance = 4.800000000000001
 tree_spacing = 2.4
 piece = ExtResource("fence")
 piece_length = 2.0
@@ -170,22 +169,21 @@ script = ExtResource("townboundary")
 points = PackedVector2Array(-20.0, 4.6, -20.0, 2.6)
 trees = Array[PackedScene]([ExtResource("pine")])
 tree_rows = 0
-tree_distance = 4.2
+tree_distance = 4.800000000000001
 tree_spacing = 2.4
-piece = ExtResource("cliff")
-piece_length = 1.6
-piece_offset = 2.0
+piece = ExtResource("fence")
+piece_length = 2.0
 
 [node name="WestNorth" type="Node3D" parent="Boundary"]
 script = ExtResource("townboundary")
 points = PackedVector2Array(-20.0, -1.6, -20.0, -4.6)
-trees = Array[PackedScene]([ExtResource("pine")])
-tree_rows = 1
-tree_distance = 4.2
-tree_spacing = 2.4
+
+[node name="WestNorthRocks" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(-20.0, -4.63, -20.0, -6.23)
 piece = ExtResource("cliff")
 piece_length = 1.6
-piece_offset = 2.0
+piece_offset = 2.6
 
 [node name="EastCap" type="Node3D" parent="Boundary"]
 script = ExtResource("townboundary")
@@ -270,10 +268,13 @@ transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.0
 shape = SubResource("PostGateShape")
 
 [node name="Bar1" parent="Story/PostGate" instance=ExtResource("barricade")]
-transform = Transform3D(0.0000, 0, 1.0000, 0, 1.0000, 0, -1.0000, 0, 0.0000, 0.000, 0.000, -1.400)
+transform = Transform3D(0.0000, 0, 1.0000, 0, 1.0000, 0, -1.0000, 0, 0.0000, 0.000, 0.000, -3.100)
 
 [node name="Bar2" parent="Story/PostGate" instance=ExtResource("barricade")]
-transform = Transform3D(0.0000, 0, 1.0000, 0, 1.0000, 0, -1.0000, 0, 0.0000, 0.000, 0.000, 2.400)
+transform = Transform3D(0.0000, 0, 1.0000, 0, 1.0000, 0, -1.0000, 0, 0.0000, 0.000, 0.000, 0.000)
+
+[node name="Bar3" parent="Story/PostGate" instance=ExtResource("barricade")]
+transform = Transform3D(0.0000, 0, 1.0000, 0, 1.0000, 0, -1.0000, 0, 0.0000, 0.000, 0.000, 3.100)
 
 [node name="PostTrigger" type="Area3D" parent="Story"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 4.400, 0.000, 0.000)

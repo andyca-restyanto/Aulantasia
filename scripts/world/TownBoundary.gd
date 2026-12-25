@@ -31,6 +31,12 @@ const WALL_HEIGHT: float = 3.0
 	set(value):
 		piece_offset = value
 		_request_rebuild()
+## Tebal tabrakan. Isi selebar potongannya untuk sekat tebal yang berdiri di tengah ruang (mis.
+## tumpukan kayu), supaya pemain tidak masuk ke dalam gambarnya.
+@export_range(0.1, 5.0, 0.05) var wall_thickness: float = WALL_THICKNESS:
+	set(value):
+		wall_thickness = value
+		_request_rebuild()
 @export_group("Pohon di Luar")
 @export var trees: Array[PackedScene] = []:
 	set(value):
@@ -101,7 +107,10 @@ func _get_basis(from: Vector2, to: Vector2) -> Basis:
 
 func _add_wall(body: StaticBody3D, from: Vector2, to: Vector2) -> void:
 	var box: BoxShape3D = BoxShape3D.new()
-	box.size = Vector3(from.distance_to(to) + WALL_THICKNESS, WALL_HEIGHT, WALL_THICKNESS)
+	# Dinding tipis dilebihkan sedikit supaya sudutnya menyambung; sekat tebal berakhir tepat di
+	# ujung potongannya.
+	var overlap: float = WALL_THICKNESS if is_equal_approx(wall_thickness, WALL_THICKNESS) else 0.0
+	box.size = Vector3(from.distance_to(to) + overlap, WALL_HEIGHT, wall_thickness)
 	var shape: CollisionShape3D = CollisionShape3D.new()
 	shape.shape = box
 	var middle: Vector2 = (from + to) * 0.5

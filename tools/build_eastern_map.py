@@ -39,6 +39,8 @@ SCENE = LOOK["scene"]
 TEXELS = 4
 HEIGHT_RANGE, HEIGHT_ZERO, SHORE_RANGE, SHORE_ZERO = 10.2, 1.0, 12.0, 6.0
 WALKABLE_LEVEL = 0.42
+# Lereng di atas batas itu naik ke tinggi aslinya dalam selisih sebesar ini.
+SLOPE_START = 0.15
 ROAD_HALF_WIDTH = 0.75
 TILE = 32
 
@@ -148,6 +150,11 @@ def build_maps():
     level = np.where(roads < 2.5, np.minimum(level, 0.1 + roads * 0.05), level)
     level = np.where(water, np.minimum(-0.15, shore * 0.35), np.minimum(level, np.maximum(0.1 + shore * 0.9, sea_rim)))
 
+    # Lantai fisiknya datar di y 0, jadi daratan yang bisa diinjak juga harus digambar di y 0; kalau lebih
+    # tinggi, kaki pemain terbenam di tanah. Lerengnya baru naik di luar batas itu.
+    raw_level = level
+    level = np.where(raw_level > 0, raw_level * np.clip((raw_level - WALKABLE_LEVEL) / SLOPE_START, 0, 1), raw_level)
+
     height = np.zeros(shape + (3,))
     height[..., 0] = np.round((level + HEIGHT_ZERO) / HEIGHT_RANGE * 255)
     height[..., 1] = np.round((shore + SHORE_ZERO) / SHORE_RANGE * 255)
@@ -159,7 +166,7 @@ def build_maps():
         forest |= ellipse(x, z, area["center"], area["radius"]) < 1 + noise(shape, 5, 6) * 0.5
     ground[..., 2] = np.where(forest & (roads > 1.2) & ~water, 200, 0)
     sand = np.clip(1.3 - shore / 0.6, 0, 1) * 255 * ~water
-    ground[..., 1] = np.where(level < 0.6, sand, 0)
+    ground[..., 1] = np.where(raw_level < 0.6, sand, 0)
     for number, area in enumerate(LAYOUT.get("deserts", [])):
         # Gurun: pasir penuh di tengah, menipis tidak rata di tepinya.
         e = ellipse(x, z, area["center"], area["radius"]) + noise(shape, 6, 20 + number) * 0.5
@@ -169,7 +176,7 @@ def build_maps():
 
     Image.fromarray(height.clip(0, 255).astype(np.uint8)).save(TEXTURES + f"{REGION}_height.png")
     Image.fromarray(ground.clip(0, 255).astype(np.uint8)).save(TEXTURES + f"{REGION}_ground.png")
-    walkable = (level < WALKABLE_LEVEL) & (shore > 0.35) & (x < LAYOUT["coast"]["walkable_max_x"])
+    walkable = (raw_level < WALKABLE_LEVEL) & (shore > 0.35) & (x < LAYOUT["coast"]["walkable_max_x"])
     walkable &= (x > ORIGIN[0] + 1) & (x < ORIGIN[0] + SIZE[0] - 1)
     walkable &= (z > ORIGIN[1] + 1) & (z < ORIGIN[1] + SIZE[1] - 1)
     return level, forest & ~water, walkable, roads
