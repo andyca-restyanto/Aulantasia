@@ -13,6 +13,14 @@ const DEFAULT_BACKDROP: PackedScene = preload("res://scenes/battle/backdrops/For
 ## Lama kamera menyusun ulang bingkainya setelah musuh baru dipanggil.
 const REFRAME_SECONDS: float = 0.6
 
+## Kamera arena jauh lebih dekat daripada di peta, jadi cahayanya diturunkan supaya kulit tidak
+## memutih dan garis mata serta mulut tetap terbaca. Warna suasana tetap milik latarnya.
+@export_range(0.1, 2.0, 0.01) var exposure_scale: float = 0.88
+## Tambahan untuk Web, yang di arena masih lebih terang daripada desktop.
+@export_range(0.1, 2.0, 0.01) var web_exposure_scale: float = 0.82
+## Pengali cahaya tepi sprite selama pertarungan; tepi yang terlalu terang memakan wajah.
+@export_range(0.0, 2.0, 0.05) var rim_scale: float = 0.6
+
 ## ID entri di data/json/encounters.json bila scene dijalankan sendirian (F6).
 @export var encounter_id: String = ""
 
@@ -38,6 +46,7 @@ func _ready() -> void:
 	var encounter: Dictionary = DataManager.get_encounter(encounter_id)
 	_apply_floor_texture(DataManager.read_optional_string(encounter, "floor_texture"))
 	_add_backdrop(DataManager.read_optional_string(encounter, "backdrop"))
+	_soften_light()
 	_spawn_party()
 	_spawn_enemies(
 		DataManager.read_array(encounter, "enemy_slots") if _request.enemy_slots.is_empty()
@@ -55,6 +64,20 @@ func _ready() -> void:
 func setup(request: BattleRequest) -> void:
 	_request = request
 	encounter_id = request.encounter_id
+
+
+func _exit_tree() -> void:
+	RenderingServer.global_shader_parameter_set(ExplorationDirector.RIM_PARAMETER, 1.0)
+
+
+## Setelah `apply_mood()`, karena mengganti warna suasana menyusun ulang Environment-nya.
+func _soften_light() -> void:
+	RenderingServer.global_shader_parameter_set(ExplorationDirector.RIM_PARAMETER, rim_scale)
+	_world_environment.environment.tonemap_exposure *= exposure_scale
+	if RenderingServer.get_current_rendering_method() == "gl_compatibility":
+		# Cahaya renderer Web jauh lebih terang, sama seperti di peta ber-preset.
+		_world_environment.environment.tonemap_exposure *= ExplorationRules.get_setting(
+			"web_exposure", 1.0) * web_exposure_scale
 
 
 func get_party_units() -> Array[BattleUnit]:
