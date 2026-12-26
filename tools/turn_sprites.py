@@ -31,6 +31,15 @@ HEAD_REACH = 1.15
 FACE_MARGIN = 5
 FAR_HAIR = 5
 FOREHEAD = 24
+# Warna rambut dan baju belakang untuk yang warnanya tertukar dengan helm, tusuk konde, atau tas di gambar depannya.
+BACK_COLORS = {
+    "npc_ch5_deep_arnora_overworld_sheet": ("#6a4e38", "#3a6072"),
+    "npc_ch5_deep_miner_overworld_sheet": ("#d9ad5d", "#96682c"),
+}
+
+
+def parse_color(code: str) -> tuple[int, ...]:
+    return tuple(bytes.fromhex(code.lstrip("#")))
 
 
 def find_head_row(solid: np.ndarray) -> int:
@@ -61,7 +70,8 @@ def erode(solid: np.ndarray, steps: int) -> np.ndarray:
     return out
 
 
-def build_back(frame: np.ndarray, eye_y: int, chin_y: int, skin: tuple[int, int, int]) -> np.ndarray:
+def build_back(frame: np.ndarray, eye_y: int, chin_y: int, skin: tuple[int, int, int],
+               colors: tuple[str, str] | None = None) -> np.ndarray:
     out = frame.copy()
     solid = frame[..., 3] > 127
     rgb = frame[..., :3]
@@ -90,7 +100,7 @@ def build_back(frame: np.ndarray, eye_y: int, chin_y: int, skin: tuple[int, int,
         temple = inner & (ys < eye_y)
     # Garis gelap antar helai tidak ikut dihitung.
     bright = temple & (luma >= np.percentile(luma[temple], 45))
-    tone = np.median(rgb[bright], axis=0)
+    tone = np.array(parse_color(colors[0])) if colors else np.median(rgb[bright], axis=0)
     # Belakang kepala: bulat, turun sedikit melewati dagu.
     first = hairline - 3 * scale
     middle = (first + chin_y) / 2
@@ -124,8 +134,10 @@ def build_back(frame: np.ndarray, eye_y: int, chin_y: int, skin: tuple[int, int,
     upper = [y for y in rows if y < chin_y + (waist - chin_y) * 0.7] or rows
     main = max(upper, key=lambda y: sum(np.abs(tones[y] - tones[r]).sum() < 45 for r in upper))
     cloth = np.median([tones[r] for r in upper if np.abs(tones[main] - tones[r]).sum() < 45], axis=0)
+    if colors:
+        cloth = np.array(parse_color(colors[1]))
     for y in rows:
-        if np.abs(tones[y] - cloth).sum() > 110 and y > chin_y + (waist - chin_y) * 0.35:
+        if not colors and np.abs(tones[y] - cloth).sum() > 110 and y > chin_y + (waist - chin_y) * 0.35:
             continue
         near = cloth
         cover = (np.abs(xs[y] - cx) < widths[y] * 0.47) & solid[y] & ~area[y]
@@ -223,8 +235,8 @@ def turn(frame: np.ndarray, eye_y: int, chin_y: int, settings: tuple,
 
 
 def build_directions(frame: np.ndarray, eye_y: int, chin_y: int, skin: tuple[int, int, int],
-                     face: tuple[float, float]) -> dict[str, np.ndarray]:
-    back = build_back(frame, eye_y, chin_y, skin)
+                     face: tuple[float, float], colors: tuple[str, str] | None = None) -> dict[str, np.ndarray]:
+    back = build_back(frame, eye_y, chin_y, skin, colors)
     return {
         "frontleft": turn(frame, eye_y, chin_y, TURNS["frontleft"], face),
         "left": turn(frame, eye_y, chin_y, TURNS["left"], face),
@@ -255,7 +267,7 @@ def fill_directions(sheet: Image.Image, name: str) -> Image.Image:
         return sheet
     pixels = np.array(sheet.convert("RGBA"))
     size = sheet.width // COLUMNS
-    skin = tuple(bytes.fromhex(entry["skin"].lstrip("#")))
+    skin = parse_color(entry["skin"])
     face = get_face(eyes, size / 256)
     eye_y, chin_y = eyes[0][1] + eyes[0][3] // 2, entry["chins"][0]
     stand_top = find_head_row(pixels[:size, :size, 3] > 127)
@@ -265,7 +277,7 @@ def fill_directions(sheet: Image.Image, name: str) -> Image.Image:
             frame = pixels[box].copy()
             # Kepala naik turun saat melangkah.
             drop = find_head_row(frame[..., 3] > 127) - stand_top
-            turned = build_directions(frame, eye_y + drop, chin_y + drop, skin, face)
+            turned = build_directions(frame, eye_y + drop, chin_y + drop, skin, face, BACK_COLORS.get(name))
             for index, direction in enumerate(("frontleft", "left", "backleft", "back"), 1):
                 top = (index * ROWS_PER_DIRECTION + row) * size
                 pixels[top:top + size, column * size:(column + 1) * size] = turned[direction]

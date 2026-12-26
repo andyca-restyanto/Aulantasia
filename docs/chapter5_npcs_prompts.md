@@ -1,6 +1,6 @@
 # Master Prompt Visual: NPC Chapter 5
 
-Prompt sprite peta untuk NPC di delapan kota Selatan: 114 NPC, 59 di antaranya sudah selesai (✔) dan promptnya sudah dihapus. Karakter ada di [chapter5_characters_prompts.md](chapter5_characters_prompts.md), bos di [chapter5_bosses_prompts.md](chapter5_bosses_prompts.md).
+Prompt sprite peta untuk NPC di delapan kota Selatan: 114 NPC, 69 di antaranya sudah selesai (✔) dan promptnya sudah dihapus. Karakter ada di [chapter5_characters_prompts.md](chapter5_characters_prompts.md), bos di [chapter5_bosses_prompts.md](chapter5_bosses_prompts.md).
 
 Semua NPC ini sekarang memakai sprite lama yang diwarnai ulang dan sudah tampil normal, jadi gambarnya bisa dibuat bertahap. Maelis ada di berkas karakter karena ia juga anggota party.
 
@@ -118,18 +118,18 @@ Tanda ✔ (kolom Gambar: **lengkap**) berarti gambar kelima arahnya sudah jadi d
 | ★ | Thane Kettil | `npc_ch5_deep_kettil` | Thane klan penggali | 5.6.6 | **lengkap** |
 | ★ | Thane Borek | `npc_ch5_deep_borek` | Thane klan lumbung | 5.6.2, 5.6.6, 5.6.9 | **lengkap** |
 | ★ | Thane Torvald | `npc_ch5_deep_torvald` | Thane klan penjaga batu | 5.6.2, 5.6.6 | **lengkap** |
-| ★ | Tikk | `npc_ch5_deep_tikk` | Utusan Kobold penagih sewa | 5.6.3 | depan saja |
-| ☆ | Arnora | `npc_ch5_deep_arnora` | Juru tulis lorong | 5.6.3 | **belum** |
-| ☆ | Nenek Solveig | `npc_ch5_deep_solveig` | Penyanyi tertua | 5.6.5 | depan saja |
-| ☆ | Runa | `npc_ch5_deep_runolf` | Pemahat batu janji | 5.6.8 | depan saja |
+| ★ | Tikk | `npc_ch5_deep_tikk` | Utusan Kobold penagih sewa | 5.6.3 | **lengkap** |
+| ☆ | Arnora | `npc_ch5_deep_arnora` | Juru tulis lorong | 5.6.3 | depan saja |
+| ☆ | Nenek Solveig | `npc_ch5_deep_solveig` | Penyanyi tertua | 5.6.5 | **lengkap** |
+| ☆ | Runa | `npc_ch5_deep_runolf` | Pemahat batu janji | 5.6.8 | **lengkap** |
 
 **Palmreach**
 
 | | NPC | ID | Peran | Story | Gambar |
 |---|---|---|---|---|---|
-| ★ | Syahbandar Lucan | `npc_ch5_palm_lucan` | Syahbandar Palmreach | 5.7.1, 5.7.2, 5.7.9, 5.8.8 | depan saja |
-| ★ | Kakek Ormond | `npc_ch5_palm_ormond` | Penjaga mercusuar | 5.7.3 | depan saja |
-| ★ | Emil | `npc_ch5_palm_emil` | Prajurit yang meletakkan senjata | 5.7.5 | depan saja |
+| ★ | Syahbandar Lucan | `npc_ch5_palm_lucan` | Syahbandar Palmreach | 5.7.1, 5.7.2, 5.7.9, 5.8.8 | **lengkap** |
+| ★ | Kakek Ormond | `npc_ch5_palm_ormond` | Penjaga mercusuar | 5.7.3 | **lengkap** |
+| ★ | Emil | `npc_ch5_palm_emil` | Prajurit yang meletakkan senjata | 5.7.5 | **lengkap** |
 | ★ | Tilda | `npc_ch5_palm_tilda` | Penjual tali | 5.7.8 | depan saja |
 | ★ | Bosco | `npc_ch5_palm_bosco` | Petani tomat | 5.7.8 | depan saja |
 | ★ | Pak Mako | `npc_ch5_palm_mako` | Pelaut tua | 5.7.8 | depan saja |
@@ -150,7 +150,7 @@ Tanda ✔ (kolom Gambar: **lengkap**) berarti gambar kelima arahnya sudah jadi d
 1. Lampirkan `assets/sprites/char_ch2_bramwell_overworld_sheet.jpeg` sebagai acuan gaya dan kisi, lalu pakai prompt NPC-nya. Rasio 4:3, mis. 2304x1728, simpan `.jpeg`.
 2. Untuk empat arah lain, lampirkan hasil langkah 1 dan pakai prompt **Arah lain** di bawah prompt depan NPC itu (satu prompt = satu gambar). Arah kanan dicerminkan oleh game.
 
-40 NPC baru punya gambar depan, dan masing-masing punya empat prompt arah yang ditulis menurut gambar depannya, termasuk letak barang di sisi dekat, sisi jauh, dan punggung. NPC lain dibuatkan gambar depannya dulu, lalu memakai prompt umum di [Empat arah lain](#empat-arah-lain).
+33 NPC baru punya gambar depan, dan masing-masing punya empat prompt arah yang ditulis menurut gambar depannya, termasuk letak barang di sisi dekat, sisi jauh, dan punggung. NPC lain dibuatkan gambar depannya dulu, lalu memakai prompt umum di [Empat arah lain](#empat-arah-lain).
 
 Lewat OpenRouter: `python tools/openrouter_ch5_npcs.py --star --directions frontleft left backleft back` (★ saja; ganti `--star` dengan `--story` untuk ★ dan ☆, dan tambahkan `--dry-run` untuk melihat daftarnya tanpa biaya).
 
@@ -1426,83 +1426,16 @@ Ciri kota (sudah termasuk di prompt warganya): Dwarf capital inside a mountain: 
 | ★ ✔ | Thane Kettil | `npc_ch5_deep_kettil` | Thane klan penggali | Dwarf |
 | ★ ✔ | Thane Borek | `npc_ch5_deep_borek` | Thane klan lumbung | Dwarf |
 | ★ ✔ | Thane Torvald | `npc_ch5_deep_torvald` | Thane klan penjaga batu | Dwarf |
-| ★ | Tikk | `npc_ch5_deep_tikk` | Utusan Kobold penagih sewa | Kobold |
+| ★ ✔ | Tikk | `npc_ch5_deep_tikk` | Utusan Kobold penagih sewa | Kobold |
 | ☆ | Arnora | `npc_ch5_deep_arnora` | Juru tulis lorong | Dwarf |
-| ☆ | Nenek Solveig | `npc_ch5_deep_solveig` | Penyanyi tertua | Dwarf |
-| ☆ | Runa | `npc_ch5_deep_runolf` | Pemahat batu janji | Dwarf |
-|  | Ingvar | `npc_ch5_deep_lampwright` | Pembuat lampu | Dwarf |
-|  | Jorund | `npc_ch5_deep_ropemaker` | Pembuat rantai | Dwarf |
-|  | Hedda | `npc_ch5_deep_widow` | Ibu seorang penggali | Dwarf |
-|  | Orm | `npc_ch5_deep_clerk` | Juru tulis kiriman | Dwarf |
+| ☆ ✔ | Nenek Solveig | `npc_ch5_deep_solveig` | Penyanyi tertua | Dwarf |
+| ☆ ✔ | Runa | `npc_ch5_deep_runolf` | Pemahat batu janji | Dwarf |
+| ✔ | Ingvar | `npc_ch5_deep_lampwright` | Pembuat lampu | Dwarf |
+| ✔ | Jorund | `npc_ch5_deep_ropemaker` | Pembuat rantai | Dwarf |
+| ✔ | Hedda | `npc_ch5_deep_widow` | Ibu seorang penggali | Dwarf |
+| ✔ | Orm | `npc_ch5_deep_clerk` | Juru tulis kiriman | Dwarf |
 |  | Bersi | `npc_ch5_deep_miner` | Penggali | Dwarf |
 |  | Anak Deepanvil | `npc_ch5_deep_child` | Anak penggali | anak Dwarf |
-
-### Tikk (`npc_ch5_deep_tikk`) ★
-
-Simpan → `assets/sprites/npc_ch5_deep_tikk_overworld_sheet.jpeg`
-
-```text
-STYLE: 16-bit/32-bit HD-2D JRPG character sprite sheet, Suikoden 2 remaster pixel art style, clean hand-placed pixels, crisp pixel edges, dark outline, rich cel-shaded ramps, soft top-left key light, full body, top-down 35-degree isometric perspective, body upright, KOBOLD proportions about 2.5 heads tall: small upright reptile-like body, long snout, small horns, a thick tail, clawed hands and feet.
-Use the attached sheet ONLY as the reference for pixel art style, pixel size, outline, lighting, the 4 x 3 layout and the pose of every cell. Replace the person with a completely NEW character; nothing of the hair, face, body shape or clothes in the attached sheet remains.
-CHARACTER: a proud young Kobold rent collector, sandy scales, big round amber eyes, long snout, small horns. Wearing a much too large blue courier vest with many pockets, a bundle of unreadable receipts, a tiny abacus on a cord. No bright or saturated green anywhere on the figure.
-HANDS: if the description says that an item is held in a hand or arm, it stays in the same place in all 12 cells; otherwise both hands are empty and relaxed. No weapon in the hands.
-PALETTE: #C8A46A sand scales, #3E5E8E blue vest, #E8DCC0 paper.
-DIRECTION: all 12 cells face straight toward the viewer (front view).
-Row 1, IDLE, 4 frames, seamless loop: standing still and breathing, feet never move.
-Row 2, WALK, 4 frames: 1 left foot forward, 2 passing pose, 3 right foot forward, 4 passing pose; the arms swing opposite to the legs.
-Row 3, RUN, 4 frames: 1 left foot driving forward in a long stride, 2 passing pose, 3 right foot driving forward, 4 passing pose; the torso leans forward while the chest keeps facing the viewer.
-LAYOUT: one image, 4:3 landscape, exactly 4 columns x 3 rows = 12 equal square cells. One full-body figure centred in each cell, feet on the same baseline near the bottom of every cell, identical scale in all 12 cells, figure height about 58% of the cell, empty margin on every side. Nothing may touch or cross into a neighbouring cell.
-ANATOMY: large clearly drawn eyes of equal size, two arms, two legs, one tail.
-BACKGROUND: perfectly flat solid chroma green background #00FF00 in every cell. No text, no numbers, no grid lines, no borders, no shadow, no ground, no scenery, no glow.
-```
-
-**Arah lain** (lampirkan `npc_ch5_deep_tikk_overworld_sheet`)
-
-**frontleft** → simpan `npc_ch5_deep_tikk_overworld_frontleft.jpeg`
-
-```text
-Use the attached sprite sheet as the exact reference. Redraw the SAME character, cell by cell, in the same 4 x 3 layout and the same poses (row 1 idle, row 2 walk, row 3 run). Same hair, outfit, colors, body proportions, pixel size, outline and lighting; change ONLY the facing direction.
-CHARACTER: young KOBOLD, sandy scales, small horns, long snout, big amber eyes, much too large blue vest with pockets, brown shorts, bare clawed feet.
-DIRECTION, all 12 cells: three-quarter front view turned 45 degrees: nose, chest and toes point to the LOWER-LEFT of the image. Both eyes are visible, the farther eye slightly narrower. Never turn toward the right.
-SIDES: on the side nearest to the viewer, clearly visible: satchel with receipts and a tiny abacus at the hip.
-Same figure height, foot baseline and empty margins as the attached sheet. HD-2D JRPG pixel art, crisp pixel edges, dark outline.
-BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scenery. No bright green on the character.
-```
-
-**left** → simpan `npc_ch5_deep_tikk_overworld_left.jpeg`
-
-```text
-Use the attached sprite sheet as the exact reference. Redraw the SAME character, cell by cell, in the same 4 x 3 layout and the same poses (row 1 idle, row 2 walk, row 3 run). Same hair, outfit, colors, body proportions, pixel size, outline and lighting; change ONLY the facing direction.
-CHARACTER: young KOBOLD, sandy scales, small horns, long snout, big amber eyes, much too large blue vest with pockets, brown shorts, bare clawed feet.
-DIRECTION, all 12 cells: exact side profile: nose, chest and toes point to the LEFT edge of the image. Only one eye is visible. Never turn toward the right.
-SIDES: on the side nearest to the viewer, clearly visible: satchel with receipts and a tiny abacus at the hip.
-Same figure height, foot baseline and empty margins as the attached sheet. HD-2D JRPG pixel art, crisp pixel edges, dark outline.
-BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scenery. No bright green on the character.
-```
-
-**backleft** → simpan `npc_ch5_deep_tikk_overworld_backleft.jpeg`
-
-```text
-Use the attached sprite sheet as the exact reference. Redraw the SAME character, cell by cell, in the same 4 x 3 layout and the same poses (row 1 idle, row 2 walk, row 3 run). Same hair, outfit, colors, body proportions, pixel size, outline and lighting; change ONLY the facing direction.
-CHARACTER: young KOBOLD, sandy scales, small horns, long snout, big amber eyes, much too large blue vest with pockets, brown shorts, bare clawed feet.
-DIRECTION, all 12 cells: three-quarter back view turned 45 degrees: the character walks away toward the UPPER-LEFT of the image. Mostly the back is visible, with only the edge of one cheek at the left; no eyes and no mouth. Never turn toward the right.
-SIDES: on the side nearest to the viewer, clearly visible: satchel with receipts and a tiny abacus at the hip.
-BACK: horns and small head spikes, blue vest back, the full scaly tail coming out below the vest.
-Same figure height, foot baseline and empty margins as the attached sheet. HD-2D JRPG pixel art, crisp pixel edges, dark outline.
-BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scenery. No bright green on the character.
-```
-
-**back** → simpan `npc_ch5_deep_tikk_overworld_back.jpeg`
-
-```text
-Use the attached sprite sheet as the exact reference. Redraw the SAME character, cell by cell, in the same 4 x 3 layout and the same poses (row 1 idle, row 2 walk, row 3 run). Same hair, outfit, colors, body proportions, pixel size, outline and lighting; change ONLY the facing direction.
-CHARACTER: young KOBOLD, sandy scales, small horns, long snout, big amber eyes, much too large blue vest with pockets, brown shorts, bare clawed feet.
-DIRECTION, all 12 cells: straight back view: the character walks away from the viewer. The face is not visible at all. Never turn toward the right.
-SIDES: at the LEFT of the image: satchel with receipts and a tiny abacus at the hip.
-BACK: horns and small head spikes, blue vest back, the full scaly tail coming out below the vest.
-Same figure height, foot baseline and empty margins as the attached sheet. HD-2D JRPG pixel art, crisp pixel edges, dark outline.
-BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scenery. No bright green on the character.
-```
 
 ### Arnora (`npc_ch5_deep_arnora`) ☆
 
@@ -1523,400 +1456,50 @@ ANATOMY: natural clearly drawn eyes of equal size, symmetrical face, two arms, t
 BACKGROUND: perfectly flat solid chroma green background #00FF00 in every cell. No text, no numbers, no grid lines, no borders, no shadow, no ground, no scenery, no glow.
 ```
 
-### Nenek Solveig (`npc_ch5_deep_solveig`) ☆
+**Arah lain** (lampirkan `npc_ch5_deep_arnora_overworld_sheet`)
 
-Simpan → `assets/sprites/npc_ch5_deep_solveig_overworld_sheet.jpeg`
-
-```text
-STYLE: 16-bit/32-bit HD-2D JRPG character sprite sheet, Suikoden 2 remaster pixel art style, clean hand-placed pixels, crisp pixel edges, dark outline, rich cel-shaded ramps, soft top-left key light, full body, top-down 35-degree isometric perspective, body upright, DWARF proportions about 3 heads tall: a full-size head, a short and very broad body, thick arms, short sturdy legs, never a scaled-down human.
-Use the attached sheet ONLY as the reference for pixel art style, pixel size, outline, lighting, the 4 x 3 layout and the pose of every cell. Replace the person with a completely NEW character; nothing of the hair, face, body shape or clothes in the attached sheet remains.
-CHARACTER: a very old singer dwarf woman of 97, snow-white hair to the knees in one braid, closed smiling eyes. Wearing soft blue robe with stone-bead fringe, hands folded on the chest. Regional style of the town: Dwarf capital inside a mountain: carved stone jewellery, heavy wool, clan sashes, lamp-lit gold on cool grey. No bright or saturated green anywhere on the figure.
-HANDS: if the description says that an item is held in a hand or arm, it stays in the same place in all 12 cells; otherwise both hands are empty and relaxed. No weapon in the hands.
-PALETTE: #4C5C8E blue, #F0ECE8 white, #8A8C94 stone.
-DIRECTION: all 12 cells face straight toward the viewer (front view).
-Row 1, IDLE, 4 frames, seamless loop: standing still and breathing, feet never move.
-Row 2, WALK, 4 frames: 1 left foot forward, 2 passing pose, 3 right foot forward, 4 passing pose; the arms swing opposite to the legs.
-Row 3, RUN, 4 frames: 1 left foot driving forward in a long stride, 2 passing pose, 3 right foot driving forward, 4 passing pose; the torso leans forward while the chest keeps facing the viewer.
-LAYOUT: one image, 4:3 landscape, exactly 4 columns x 3 rows = 12 equal square cells. One full-body figure centred in each cell, feet on the same baseline near the bottom of every cell, identical scale in all 12 cells, figure height about 68% of the cell, empty margin on every side. Nothing may touch or cross into a neighbouring cell.
-ANATOMY: natural clearly drawn eyes of equal size, symmetrical face, two arms, two legs, five-fingered hands.
-BACKGROUND: perfectly flat solid chroma green background #00FF00 in every cell. No text, no numbers, no grid lines, no borders, no shadow, no ground, no scenery, no glow.
-```
-
-**Arah lain** (lampirkan `npc_ch5_deep_solveig_overworld_sheet`)
-
-**frontleft** → simpan `npc_ch5_deep_solveig_overworld_frontleft.jpeg`
+**frontleft** → simpan `npc_ch5_deep_arnora_overworld_frontleft.jpeg`
 
 ```text
 Use the attached sprite sheet as the exact reference. Redraw the SAME character, cell by cell, in the same 4 x 3 layout and the same poses (row 1 idle, row 2 walk, row 3 run). Same hair, outfit, colors, body proportions, pixel size, outline and lighting; change ONLY the facing direction.
-CHARACTER: very old dwarf woman, snow-white hair, closed smiling eyes, blue robe with stone-bead fringe, hands folded in front.
+CHARACTER: dwarf woman of 40, dark brown hair in a tight bun with two pale chisels stuck through it, blue-teal coat with turned-up cuffs, bone-and-stone necklace, brown belt with two pouches, brown boots, rolled parchment map carried sideways across the upper back.
 DIRECTION, all 12 cells: three-quarter front view turned 45 degrees: nose, chest and toes point to the LOWER-LEFT of the image. Both eyes are visible, the farther eye slightly narrower. Never turn toward the right.
-SIDES: on the far side, partly hidden by the body: the long white braid.
+SIDES: on the side nearest to the viewer, clearly visible: belt pouch and a short leather strap hanging from the belt; on the far side, partly hidden by the body: second belt pouch.
 Same figure height, foot baseline and empty margins as the attached sheet. HD-2D JRPG pixel art, crisp pixel edges, dark outline.
 BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scenery. No bright green on the character.
 ```
 
-**left** → simpan `npc_ch5_deep_solveig_overworld_left.jpeg`
+**left** → simpan `npc_ch5_deep_arnora_overworld_left.jpeg`
 
 ```text
 Use the attached sprite sheet as the exact reference. Redraw the SAME character, cell by cell, in the same 4 x 3 layout and the same poses (row 1 idle, row 2 walk, row 3 run). Same hair, outfit, colors, body proportions, pixel size, outline and lighting; change ONLY the facing direction.
-CHARACTER: very old dwarf woman, snow-white hair, closed smiling eyes, blue robe with stone-bead fringe, hands folded in front.
+CHARACTER: dwarf woman of 40, dark brown hair in a tight bun with two pale chisels stuck through it, blue-teal coat with turned-up cuffs, bone-and-stone necklace, brown belt with two pouches, brown boots, rolled parchment map carried sideways across the upper back.
 DIRECTION, all 12 cells: exact side profile: nose, chest and toes point to the LEFT edge of the image. Only one eye is visible. Never turn toward the right.
-SIDES: on the far side, mostly hidden by the body: the long white braid.
+SIDES: on the side nearest to the viewer, clearly visible: belt pouch and a short leather strap hanging from the belt; on the far side, mostly hidden by the body: second belt pouch.
 Same figure height, foot baseline and empty margins as the attached sheet. HD-2D JRPG pixel art, crisp pixel edges, dark outline.
 BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scenery. No bright green on the character.
 ```
 
-**backleft** → simpan `npc_ch5_deep_solveig_overworld_backleft.jpeg`
+**backleft** → simpan `npc_ch5_deep_arnora_overworld_backleft.jpeg`
 
 ```text
 Use the attached sprite sheet as the exact reference. Redraw the SAME character, cell by cell, in the same 4 x 3 layout and the same poses (row 1 idle, row 2 walk, row 3 run). Same hair, outfit, colors, body proportions, pixel size, outline and lighting; change ONLY the facing direction.
-CHARACTER: very old dwarf woman, snow-white hair, closed smiling eyes, blue robe with stone-bead fringe, hands folded in front.
+CHARACTER: dwarf woman of 40, dark brown hair in a tight bun with two pale chisels stuck through it, blue-teal coat with turned-up cuffs, bone-and-stone necklace, brown belt with two pouches, brown boots, rolled parchment map carried sideways across the upper back.
 DIRECTION, all 12 cells: three-quarter back view turned 45 degrees: the character walks away toward the UPPER-LEFT of the image. Mostly the back is visible, with only the edge of one cheek at the left; no eyes and no mouth. Never turn toward the right.
-SIDES: on the far side, mostly hidden by the body: the long white braid.
-BACK: snow-white hair in one very long braid down to the knees, bead fringe on the shoulders of the blue robe.
+SIDES: on the side nearest to the viewer, clearly visible: belt pouch and a short leather strap hanging from the belt; on the far side, mostly hidden by the body: second belt pouch.
+BACK: brown bun with the two chisels crossing it, the rolled parchment map lying horizontally across the shoulder blades and held by two brown leather straps, plain blue-teal coat back.
 Same figure height, foot baseline and empty margins as the attached sheet. HD-2D JRPG pixel art, crisp pixel edges, dark outline.
 BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scenery. No bright green on the character.
 ```
 
-**back** → simpan `npc_ch5_deep_solveig_overworld_back.jpeg`
+**back** → simpan `npc_ch5_deep_arnora_overworld_back.jpeg`
 
 ```text
 Use the attached sprite sheet as the exact reference. Redraw the SAME character, cell by cell, in the same 4 x 3 layout and the same poses (row 1 idle, row 2 walk, row 3 run). Same hair, outfit, colors, body proportions, pixel size, outline and lighting; change ONLY the facing direction.
-CHARACTER: very old dwarf woman, snow-white hair, closed smiling eyes, blue robe with stone-bead fringe, hands folded in front.
+CHARACTER: dwarf woman of 40, dark brown hair in a tight bun with two pale chisels stuck through it, blue-teal coat with turned-up cuffs, bone-and-stone necklace, brown belt with two pouches, brown boots, rolled parchment map carried sideways across the upper back.
 DIRECTION, all 12 cells: straight back view: the character walks away from the viewer. The face is not visible at all. Never turn toward the right.
-SIDES: at the RIGHT of the image: the long white braid.
-BACK: snow-white hair in one very long braid down to the knees, bead fringe on the shoulders of the blue robe.
-Same figure height, foot baseline and empty margins as the attached sheet. HD-2D JRPG pixel art, crisp pixel edges, dark outline.
-BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scenery. No bright green on the character.
-```
-
-### Runa (`npc_ch5_deep_runolf`) ☆
-
-Simpan → `assets/sprites/npc_ch5_deep_runolf_overworld_sheet.jpeg`
-
-```text
-STYLE: 16-bit/32-bit HD-2D JRPG character sprite sheet, Suikoden 2 remaster pixel art style, clean hand-placed pixels, crisp pixel edges, dark outline, rich cel-shaded ramps, soft top-left key light, full body, top-down 35-degree isometric perspective, body upright, DWARF proportions about 3 heads tall: a full-size head, a short and very broad body, thick arms, short sturdy legs, never a scaled-down human.
-Use the attached sheet ONLY as the reference for pixel art style, pixel size, outline, lighting, the 4 x 3 layout and the pose of every cell. Replace the person with a completely NEW character; nothing of the hair, face, body shape or clothes in the attached sheet remains.
-CHARACTER: a patient stone carver dwarf woman of 52, dusty light-brown hair in a cloth, strong hands. Wearing grey-brown leather smock covered in pale stone dust, chisel and mallet in the belt. Regional style of the town: Dwarf capital inside a mountain: carved stone jewellery, heavy wool, clan sashes, lamp-lit gold on cool grey. No bright or saturated green anywhere on the figure.
-HANDS: if the description says that an item is held in a hand or arm, it stays in the same place in all 12 cells; otherwise both hands are empty and relaxed. No weapon in the hands.
-PALETTE: #8E7A5C grey brown, #C8C4BC stone dust, #5A4030 leather.
-DIRECTION: all 12 cells face straight toward the viewer (front view).
-Row 1, IDLE, 4 frames, seamless loop: standing still and breathing, feet never move.
-Row 2, WALK, 4 frames: 1 left foot forward, 2 passing pose, 3 right foot forward, 4 passing pose; the arms swing opposite to the legs.
-Row 3, RUN, 4 frames: 1 left foot driving forward in a long stride, 2 passing pose, 3 right foot driving forward, 4 passing pose; the torso leans forward while the chest keeps facing the viewer.
-LAYOUT: one image, 4:3 landscape, exactly 4 columns x 3 rows = 12 equal square cells. One full-body figure centred in each cell, feet on the same baseline near the bottom of every cell, identical scale in all 12 cells, figure height about 68% of the cell, empty margin on every side. Nothing may touch or cross into a neighbouring cell.
-ANATOMY: natural clearly drawn eyes of equal size, symmetrical face, two arms, two legs, five-fingered hands.
-BACKGROUND: perfectly flat solid chroma green background #00FF00 in every cell. No text, no numbers, no grid lines, no borders, no shadow, no ground, no scenery, no glow.
-```
-
-**Arah lain** (lampirkan `npc_ch5_deep_runolf_overworld_sheet`)
-
-**frontleft** → simpan `npc_ch5_deep_runolf_overworld_frontleft.jpeg`
-
-```text
-Use the attached sprite sheet as the exact reference. Redraw the SAME character, cell by cell, in the same 4 x 3 layout and the same poses (row 1 idle, row 2 walk, row 3 run). Same hair, outfit, colors, body proportions, pixel size, outline and lighting; change ONLY the facing direction.
-CHARACTER: old dwarf woman, light brown hair wrapped in a cloth with a small bun, grey-brown leather smock.
-DIRECTION, all 12 cells: three-quarter front view turned 45 degrees: nose, chest and toes point to the LOWER-LEFT of the image. Both eyes are visible, the farther eye slightly narrower. Never turn toward the right.
-SIDES: on the side nearest to the viewer, clearly visible: chisel and mallet in the belt.
-Same figure height, foot baseline and empty margins as the attached sheet. HD-2D JRPG pixel art, crisp pixel edges, dark outline.
-BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scenery. No bright green on the character.
-```
-
-**left** → simpan `npc_ch5_deep_runolf_overworld_left.jpeg`
-
-```text
-Use the attached sprite sheet as the exact reference. Redraw the SAME character, cell by cell, in the same 4 x 3 layout and the same poses (row 1 idle, row 2 walk, row 3 run). Same hair, outfit, colors, body proportions, pixel size, outline and lighting; change ONLY the facing direction.
-CHARACTER: old dwarf woman, light brown hair wrapped in a cloth with a small bun, grey-brown leather smock.
-DIRECTION, all 12 cells: exact side profile: nose, chest and toes point to the LEFT edge of the image. Only one eye is visible. Never turn toward the right.
-SIDES: on the side nearest to the viewer, clearly visible: chisel and mallet in the belt.
-Same figure height, foot baseline and empty margins as the attached sheet. HD-2D JRPG pixel art, crisp pixel edges, dark outline.
-BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scenery. No bright green on the character.
-```
-
-**backleft** → simpan `npc_ch5_deep_runolf_overworld_backleft.jpeg`
-
-```text
-Use the attached sprite sheet as the exact reference. Redraw the SAME character, cell by cell, in the same 4 x 3 layout and the same poses (row 1 idle, row 2 walk, row 3 run). Same hair, outfit, colors, body proportions, pixel size, outline and lighting; change ONLY the facing direction.
-CHARACTER: old dwarf woman, light brown hair wrapped in a cloth with a small bun, grey-brown leather smock.
-DIRECTION, all 12 cells: three-quarter back view turned 45 degrees: the character walks away toward the UPPER-LEFT of the image. Mostly the back is visible, with only the edge of one cheek at the left; no eyes and no mouth. Never turn toward the right.
-SIDES: on the side nearest to the viewer, clearly visible: chisel and mallet in the belt.
-BACK: the cloth wrap with the bun on top, dusty smock back with tied apron strings.
-Same figure height, foot baseline and empty margins as the attached sheet. HD-2D JRPG pixel art, crisp pixel edges, dark outline.
-BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scenery. No bright green on the character.
-```
-
-**back** → simpan `npc_ch5_deep_runolf_overworld_back.jpeg`
-
-```text
-Use the attached sprite sheet as the exact reference. Redraw the SAME character, cell by cell, in the same 4 x 3 layout and the same poses (row 1 idle, row 2 walk, row 3 run). Same hair, outfit, colors, body proportions, pixel size, outline and lighting; change ONLY the facing direction.
-CHARACTER: old dwarf woman, light brown hair wrapped in a cloth with a small bun, grey-brown leather smock.
-DIRECTION, all 12 cells: straight back view: the character walks away from the viewer. The face is not visible at all. Never turn toward the right.
-SIDES: at the LEFT of the image: chisel and mallet in the belt.
-BACK: the cloth wrap with the bun on top, dusty smock back with tied apron strings.
-Same figure height, foot baseline and empty margins as the attached sheet. HD-2D JRPG pixel art, crisp pixel edges, dark outline.
-BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scenery. No bright green on the character.
-```
-
-### Ingvar (`npc_ch5_deep_lampwright`)
-
-Simpan → `assets/sprites/npc_ch5_deep_lampwright_overworld_sheet.jpeg`
-
-```text
-STYLE: 16-bit/32-bit HD-2D JRPG character sprite sheet, Suikoden 2 remaster pixel art style, clean hand-placed pixels, crisp pixel edges, dark outline, rich cel-shaded ramps, soft top-left key light, full body, top-down 35-degree isometric perspective, body upright, DWARF proportions about 3 heads tall: a full-size head, a short and very broad body, thick arms, short sturdy legs, never a scaled-down human.
-Use the attached sheet ONLY as the reference for pixel art style, pixel size, outline, lighting, the 4 x 3 layout and the pose of every cell. Replace the person with a completely NEW character; nothing of the hair, face, body shape or clothes in the attached sheet remains.
-CHARACTER: a bright-eyed lamp maker dwarf man of 39, short golden beard, magnifying lens on a headband. Wearing golden-yellow vest, three tiny lamps hanging from the belt. Regional style of the town: Dwarf capital inside a mountain: carved stone jewellery, heavy wool, clan sashes, lamp-lit gold on cool grey. No bright or saturated green anywhere on the figure.
-HANDS: if the description says that an item is held in a hand or arm, it stays in the same place in all 12 cells; otherwise both hands are empty and relaxed. No weapon in the hands.
-PALETTE: #A8882E gold, #F0C860 lamp light, #4A3830 leather.
-DIRECTION: all 12 cells face straight toward the viewer (front view).
-Row 1, IDLE, 4 frames, seamless loop: standing still and breathing, feet never move.
-Row 2, WALK, 4 frames: 1 left foot forward, 2 passing pose, 3 right foot forward, 4 passing pose; the arms swing opposite to the legs.
-Row 3, RUN, 4 frames: 1 left foot driving forward in a long stride, 2 passing pose, 3 right foot driving forward, 4 passing pose; the torso leans forward while the chest keeps facing the viewer.
-LAYOUT: one image, 4:3 landscape, exactly 4 columns x 3 rows = 12 equal square cells. One full-body figure centred in each cell, feet on the same baseline near the bottom of every cell, identical scale in all 12 cells, figure height about 68% of the cell, empty margin on every side. Nothing may touch or cross into a neighbouring cell.
-ANATOMY: natural clearly drawn eyes of equal size, symmetrical face, two arms, two legs, five-fingered hands.
-BACKGROUND: perfectly flat solid chroma green background #00FF00 in every cell. No text, no numbers, no grid lines, no borders, no shadow, no ground, no scenery, no glow.
-```
-
-**Arah lain** (lampirkan `npc_ch5_deep_lampwright_overworld_sheet`)
-
-**frontleft** → simpan `npc_ch5_deep_lampwright_overworld_frontleft.jpeg`
-
-```text
-Use the attached sprite sheet as the exact reference. Redraw the SAME character, cell by cell, in the same 4 x 3 layout and the same poses (row 1 idle, row 2 walk, row 3 run). Same hair, outfit, colors, body proportions, pixel size, outline and lighting; change ONLY the facing direction.
-CHARACTER: dwarf man, golden hair and beard, lens on a headband, golden-yellow vest, brown gloves.
-DIRECTION, all 12 cells: three-quarter front view turned 45 degrees: nose, chest and toes point to the LOWER-LEFT of the image. Both eyes are visible, the farther eye slightly narrower. Never turn toward the right.
-SIDES: on the far side, partly hidden by the body: tiny lamps hanging from the belt.
-Same figure height, foot baseline and empty margins as the attached sheet. HD-2D JRPG pixel art, crisp pixel edges, dark outline.
-BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scenery. No bright green on the character.
-```
-
-**left** → simpan `npc_ch5_deep_lampwright_overworld_left.jpeg`
-
-```text
-Use the attached sprite sheet as the exact reference. Redraw the SAME character, cell by cell, in the same 4 x 3 layout and the same poses (row 1 idle, row 2 walk, row 3 run). Same hair, outfit, colors, body proportions, pixel size, outline and lighting; change ONLY the facing direction.
-CHARACTER: dwarf man, golden hair and beard, lens on a headband, golden-yellow vest, brown gloves.
-DIRECTION, all 12 cells: exact side profile: nose, chest and toes point to the LEFT edge of the image. Only one eye is visible. Never turn toward the right.
-SIDES: on the far side, mostly hidden by the body: tiny lamps hanging from the belt.
-Same figure height, foot baseline and empty margins as the attached sheet. HD-2D JRPG pixel art, crisp pixel edges, dark outline.
-BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scenery. No bright green on the character.
-```
-
-**backleft** → simpan `npc_ch5_deep_lampwright_overworld_backleft.jpeg`
-
-```text
-Use the attached sprite sheet as the exact reference. Redraw the SAME character, cell by cell, in the same 4 x 3 layout and the same poses (row 1 idle, row 2 walk, row 3 run). Same hair, outfit, colors, body proportions, pixel size, outline and lighting; change ONLY the facing direction.
-CHARACTER: dwarf man, golden hair and beard, lens on a headband, golden-yellow vest, brown gloves.
-DIRECTION, all 12 cells: three-quarter back view turned 45 degrees: the character walks away toward the UPPER-LEFT of the image. Mostly the back is visible, with only the edge of one cheek at the left; no eyes and no mouth. Never turn toward the right.
-SIDES: on the far side, mostly hidden by the body: tiny lamps hanging from the belt.
-BACK: headband strap across the golden hair, plain golden-yellow vest back.
-Same figure height, foot baseline and empty margins as the attached sheet. HD-2D JRPG pixel art, crisp pixel edges, dark outline.
-BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scenery. No bright green on the character.
-```
-
-**back** → simpan `npc_ch5_deep_lampwright_overworld_back.jpeg`
-
-```text
-Use the attached sprite sheet as the exact reference. Redraw the SAME character, cell by cell, in the same 4 x 3 layout and the same poses (row 1 idle, row 2 walk, row 3 run). Same hair, outfit, colors, body proportions, pixel size, outline and lighting; change ONLY the facing direction.
-CHARACTER: dwarf man, golden hair and beard, lens on a headband, golden-yellow vest, brown gloves.
-DIRECTION, all 12 cells: straight back view: the character walks away from the viewer. The face is not visible at all. Never turn toward the right.
-SIDES: at the RIGHT of the image: tiny lamps hanging from the belt.
-BACK: headband strap across the golden hair, plain golden-yellow vest back.
-Same figure height, foot baseline and empty margins as the attached sheet. HD-2D JRPG pixel art, crisp pixel edges, dark outline.
-BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scenery. No bright green on the character.
-```
-
-### Jorund (`npc_ch5_deep_ropemaker`)
-
-Simpan → `assets/sprites/npc_ch5_deep_ropemaker_overworld_sheet.jpeg`
-
-```text
-STYLE: 16-bit/32-bit HD-2D JRPG character sprite sheet, Suikoden 2 remaster pixel art style, clean hand-placed pixels, crisp pixel edges, dark outline, rich cel-shaded ramps, soft top-left key light, full body, top-down 35-degree isometric perspective, body upright, DWARF proportions about 3 heads tall: a full-size head, a short and very broad body, thick arms, short sturdy legs, never a scaled-down human.
-Use the attached sheet ONLY as the reference for pixel art style, pixel size, outline, lighting, the 4 x 3 layout and the pose of every cell. Replace the person with a completely NEW character; nothing of the hair, face, body shape or clothes in the attached sheet remains.
-CHARACTER: a barrel-chested chain maker dwarf man of 47, bald, brown beard tied with a chain link. Wearing olive-brown shirt, iron chain worn across the chest like a sash. Regional style of the town: Dwarf capital inside a mountain: carved stone jewellery, heavy wool, clan sashes, lamp-lit gold on cool grey. No bright or saturated green anywhere on the figure.
-HANDS: if the description says that an item is held in a hand or arm, it stays in the same place in all 12 cells; otherwise both hands are empty and relaxed. No weapon in the hands.
-PALETTE: #6A6238 olive brown, #7A7E88 iron, #4A3830 leather.
-DIRECTION: all 12 cells face straight toward the viewer (front view).
-Row 1, IDLE, 4 frames, seamless loop: standing still and breathing, feet never move.
-Row 2, WALK, 4 frames: 1 left foot forward, 2 passing pose, 3 right foot forward, 4 passing pose; the arms swing opposite to the legs.
-Row 3, RUN, 4 frames: 1 left foot driving forward in a long stride, 2 passing pose, 3 right foot driving forward, 4 passing pose; the torso leans forward while the chest keeps facing the viewer.
-LAYOUT: one image, 4:3 landscape, exactly 4 columns x 3 rows = 12 equal square cells. One full-body figure centred in each cell, feet on the same baseline near the bottom of every cell, identical scale in all 12 cells, figure height about 68% of the cell, empty margin on every side. Nothing may touch or cross into a neighbouring cell.
-ANATOMY: natural clearly drawn eyes of equal size, symmetrical face, two arms, two legs, five-fingered hands.
-BACKGROUND: perfectly flat solid chroma green background #00FF00 in every cell. No text, no numbers, no grid lines, no borders, no shadow, no ground, no scenery, no glow.
-```
-
-**Arah lain** (lampirkan `npc_ch5_deep_ropemaker_overworld_sheet`)
-
-**frontleft** → simpan `npc_ch5_deep_ropemaker_overworld_frontleft.jpeg`
-
-```text
-Use the attached sprite sheet as the exact reference. Redraw the SAME character, cell by cell, in the same 4 x 3 layout and the same poses (row 1 idle, row 2 walk, row 3 run). Same hair, outfit, colors, body proportions, pixel size, outline and lighting; change ONLY the facing direction.
-CHARACTER: bald barrel-chested dwarf man, glasses, brown beard, olive-brown shirt, dark apron.
-DIRECTION, all 12 cells: three-quarter front view turned 45 degrees: nose, chest and toes point to the LOWER-LEFT of the image. Both eyes are visible, the farther eye slightly narrower. Never turn toward the right.
-Same figure height, foot baseline and empty margins as the attached sheet. HD-2D JRPG pixel art, crisp pixel edges, dark outline.
-BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scenery. No bright green on the character.
-```
-
-**left** → simpan `npc_ch5_deep_ropemaker_overworld_left.jpeg`
-
-```text
-Use the attached sprite sheet as the exact reference. Redraw the SAME character, cell by cell, in the same 4 x 3 layout and the same poses (row 1 idle, row 2 walk, row 3 run). Same hair, outfit, colors, body proportions, pixel size, outline and lighting; change ONLY the facing direction.
-CHARACTER: bald barrel-chested dwarf man, glasses, brown beard, olive-brown shirt, dark apron.
-DIRECTION, all 12 cells: exact side profile: nose, chest and toes point to the LEFT edge of the image. Only one eye is visible. Never turn toward the right.
-Same figure height, foot baseline and empty margins as the attached sheet. HD-2D JRPG pixel art, crisp pixel edges, dark outline.
-BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scenery. No bright green on the character.
-```
-
-**backleft** → simpan `npc_ch5_deep_ropemaker_overworld_backleft.jpeg`
-
-```text
-Use the attached sprite sheet as the exact reference. Redraw the SAME character, cell by cell, in the same 4 x 3 layout and the same poses (row 1 idle, row 2 walk, row 3 run). Same hair, outfit, colors, body proportions, pixel size, outline and lighting; change ONLY the facing direction.
-CHARACTER: bald barrel-chested dwarf man, glasses, brown beard, olive-brown shirt, dark apron.
-DIRECTION, all 12 cells: three-quarter back view turned 45 degrees: the character walks away toward the UPPER-LEFT of the image. Mostly the back is visible, with only the edge of one cheek at the left; no eyes and no mouth. Never turn toward the right.
-BACK: smooth bald head, the iron chain running diagonally across the back of the olive-brown shirt.
-Same figure height, foot baseline and empty margins as the attached sheet. HD-2D JRPG pixel art, crisp pixel edges, dark outline.
-BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scenery. No bright green on the character.
-```
-
-**back** → simpan `npc_ch5_deep_ropemaker_overworld_back.jpeg`
-
-```text
-Use the attached sprite sheet as the exact reference. Redraw the SAME character, cell by cell, in the same 4 x 3 layout and the same poses (row 1 idle, row 2 walk, row 3 run). Same hair, outfit, colors, body proportions, pixel size, outline and lighting; change ONLY the facing direction.
-CHARACTER: bald barrel-chested dwarf man, glasses, brown beard, olive-brown shirt, dark apron.
-DIRECTION, all 12 cells: straight back view: the character walks away from the viewer. The face is not visible at all. Never turn toward the right.
-BACK: smooth bald head, the iron chain running diagonally across the back of the olive-brown shirt.
-Same figure height, foot baseline and empty margins as the attached sheet. HD-2D JRPG pixel art, crisp pixel edges, dark outline.
-BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scenery. No bright green on the character.
-```
-
-### Hedda (`npc_ch5_deep_widow`)
-
-Simpan → `assets/sprites/npc_ch5_deep_widow_overworld_sheet.jpeg`
-
-```text
-STYLE: 16-bit/32-bit HD-2D JRPG character sprite sheet, Suikoden 2 remaster pixel art style, clean hand-placed pixels, crisp pixel edges, dark outline, rich cel-shaded ramps, soft top-left key light, full body, top-down 35-degree isometric perspective, body upright, DWARF proportions about 3 heads tall: a full-size head, a short and very broad body, thick arms, short sturdy legs, never a scaled-down human.
-Use the attached sheet ONLY as the reference for pixel art style, pixel size, outline, lighting, the 4 x 3 layout and the pose of every cell. Replace the person with a completely NEW character; nothing of the hair, face, body shape or clothes in the attached sheet remains.
-CHARACTER: a grieving dwarf mother of 57, grey-black hair covered by a dark veil, red-rimmed eyes. Wearing plain dark blue-violet mourning dress, a small child-sized coat folded over one arm. Regional style of the town: Dwarf capital inside a mountain: carved stone jewellery, heavy wool, clan sashes, lamp-lit gold on cool grey. No bright or saturated green anywhere on the figure.
-HANDS: if the description says that an item is held in a hand or arm, it stays in the same place in all 12 cells; otherwise both hands are empty and relaxed. No weapon in the hands.
-PALETTE: #4A4C74 blue violet, #2E2A34 black, #8A6A50 brown coat.
-DIRECTION: all 12 cells face straight toward the viewer (front view).
-Row 1, IDLE, 4 frames, seamless loop: standing still and breathing, feet never move.
-Row 2, WALK, 4 frames: 1 left foot forward, 2 passing pose, 3 right foot forward, 4 passing pose; the arms swing opposite to the legs.
-Row 3, RUN, 4 frames: 1 left foot driving forward in a long stride, 2 passing pose, 3 right foot driving forward, 4 passing pose; the torso leans forward while the chest keeps facing the viewer.
-LAYOUT: one image, 4:3 landscape, exactly 4 columns x 3 rows = 12 equal square cells. One full-body figure centred in each cell, feet on the same baseline near the bottom of every cell, identical scale in all 12 cells, figure height about 68% of the cell, empty margin on every side. Nothing may touch or cross into a neighbouring cell.
-ANATOMY: natural clearly drawn eyes of equal size, symmetrical face, two arms, two legs, five-fingered hands.
-BACKGROUND: perfectly flat solid chroma green background #00FF00 in every cell. No text, no numbers, no grid lines, no borders, no shadow, no ground, no scenery, no glow.
-```
-
-**Arah lain** (lampirkan `npc_ch5_deep_widow_overworld_sheet`)
-
-**frontleft** → simpan `npc_ch5_deep_widow_overworld_frontleft.jpeg`
-
-```text
-Use the attached sprite sheet as the exact reference. Redraw the SAME character, cell by cell, in the same 4 x 3 layout and the same poses (row 1 idle, row 2 walk, row 3 run). Same hair, outfit, colors, body proportions, pixel size, outline and lighting; change ONLY the facing direction.
-CHARACTER: grieving dwarf woman, grey-black hair, dark veil over the head and shoulders, dark blue-violet dress.
-DIRECTION, all 12 cells: three-quarter front view turned 45 degrees: nose, chest and toes point to the LOWER-LEFT of the image. Both eyes are visible, the farther eye slightly narrower. Never turn toward the right.
-SIDES: on the side nearest to the viewer, clearly visible: small child-sized brown coat folded over the arm.
-Same figure height, foot baseline and empty margins as the attached sheet. HD-2D JRPG pixel art, crisp pixel edges, dark outline.
-BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scenery. No bright green on the character.
-```
-
-**left** → simpan `npc_ch5_deep_widow_overworld_left.jpeg`
-
-```text
-Use the attached sprite sheet as the exact reference. Redraw the SAME character, cell by cell, in the same 4 x 3 layout and the same poses (row 1 idle, row 2 walk, row 3 run). Same hair, outfit, colors, body proportions, pixel size, outline and lighting; change ONLY the facing direction.
-CHARACTER: grieving dwarf woman, grey-black hair, dark veil over the head and shoulders, dark blue-violet dress.
-DIRECTION, all 12 cells: exact side profile: nose, chest and toes point to the LEFT edge of the image. Only one eye is visible. Never turn toward the right.
-SIDES: on the side nearest to the viewer, clearly visible: small child-sized brown coat folded over the arm.
-Same figure height, foot baseline and empty margins as the attached sheet. HD-2D JRPG pixel art, crisp pixel edges, dark outline.
-BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scenery. No bright green on the character.
-```
-
-**backleft** → simpan `npc_ch5_deep_widow_overworld_backleft.jpeg`
-
-```text
-Use the attached sprite sheet as the exact reference. Redraw the SAME character, cell by cell, in the same 4 x 3 layout and the same poses (row 1 idle, row 2 walk, row 3 run). Same hair, outfit, colors, body proportions, pixel size, outline and lighting; change ONLY the facing direction.
-CHARACTER: grieving dwarf woman, grey-black hair, dark veil over the head and shoulders, dark blue-violet dress.
-DIRECTION, all 12 cells: three-quarter back view turned 45 degrees: the character walks away toward the UPPER-LEFT of the image. Mostly the back is visible, with only the edge of one cheek at the left; no eyes and no mouth. Never turn toward the right.
-SIDES: on the side nearest to the viewer, clearly visible: small child-sized brown coat folded over the arm.
-BACK: the dark veil covering the whole head and shoulders, plain dark dress.
-Same figure height, foot baseline and empty margins as the attached sheet. HD-2D JRPG pixel art, crisp pixel edges, dark outline.
-BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scenery. No bright green on the character.
-```
-
-**back** → simpan `npc_ch5_deep_widow_overworld_back.jpeg`
-
-```text
-Use the attached sprite sheet as the exact reference. Redraw the SAME character, cell by cell, in the same 4 x 3 layout and the same poses (row 1 idle, row 2 walk, row 3 run). Same hair, outfit, colors, body proportions, pixel size, outline and lighting; change ONLY the facing direction.
-CHARACTER: grieving dwarf woman, grey-black hair, dark veil over the head and shoulders, dark blue-violet dress.
-DIRECTION, all 12 cells: straight back view: the character walks away from the viewer. The face is not visible at all. Never turn toward the right.
-SIDES: at the LEFT of the image: small child-sized brown coat folded over the arm.
-BACK: the dark veil covering the whole head and shoulders, plain dark dress.
-Same figure height, foot baseline and empty margins as the attached sheet. HD-2D JRPG pixel art, crisp pixel edges, dark outline.
-BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scenery. No bright green on the character.
-```
-
-### Orm (`npc_ch5_deep_clerk`)
-
-Simpan → `assets/sprites/npc_ch5_deep_clerk_overworld_sheet.jpeg`
-
-```text
-STYLE: 16-bit/32-bit HD-2D JRPG character sprite sheet, Suikoden 2 remaster pixel art style, clean hand-placed pixels, crisp pixel edges, dark outline, rich cel-shaded ramps, soft top-left key light, full body, top-down 35-degree isometric perspective, body upright, DWARF proportions about 3 heads tall: a full-size head, a short and very broad body, thick arms, short sturdy legs, never a scaled-down human.
-Use the attached sheet ONLY as the reference for pixel art style, pixel size, outline, lighting, the 4 x 3 layout and the pose of every cell. Replace the person with a completely NEW character; nothing of the hair, face, body shape or clothes in the attached sheet remains.
-CHARACTER: a nervous shipping clerk dwarf man of 35, thin beard, big ears, quill behind one ear. Wearing brown waistcoat, ink-stained cuffs, a stack of clay tags on a string. Regional style of the town: Dwarf capital inside a mountain: carved stone jewellery, heavy wool, clan sashes, lamp-lit gold on cool grey. No bright or saturated green anywhere on the figure.
-HANDS: if the description says that an item is held in a hand or arm, it stays in the same place in all 12 cells; otherwise both hands are empty and relaxed. No weapon in the hands.
-PALETTE: #8A5A34 brown, #E4DCC8 cream, #B07A54 clay.
-DIRECTION: all 12 cells face straight toward the viewer (front view).
-Row 1, IDLE, 4 frames, seamless loop: standing still and breathing, feet never move.
-Row 2, WALK, 4 frames: 1 left foot forward, 2 passing pose, 3 right foot forward, 4 passing pose; the arms swing opposite to the legs.
-Row 3, RUN, 4 frames: 1 left foot driving forward in a long stride, 2 passing pose, 3 right foot driving forward, 4 passing pose; the torso leans forward while the chest keeps facing the viewer.
-LAYOUT: one image, 4:3 landscape, exactly 4 columns x 3 rows = 12 equal square cells. One full-body figure centred in each cell, feet on the same baseline near the bottom of every cell, identical scale in all 12 cells, figure height about 68% of the cell, empty margin on every side. Nothing may touch or cross into a neighbouring cell.
-ANATOMY: natural clearly drawn eyes of equal size, symmetrical face, two arms, two legs, five-fingered hands.
-BACKGROUND: perfectly flat solid chroma green background #00FF00 in every cell. No text, no numbers, no grid lines, no borders, no shadow, no ground, no scenery, no glow.
-```
-
-**Arah lain** (lampirkan `npc_ch5_deep_clerk_overworld_sheet`)
-
-**frontleft** → simpan `npc_ch5_deep_clerk_overworld_frontleft.jpeg`
-
-```text
-Use the attached sprite sheet as the exact reference. Redraw the SAME character, cell by cell, in the same 4 x 3 layout and the same poses (row 1 idle, row 2 walk, row 3 run). Same hair, outfit, colors, body proportions, pixel size, outline and lighting; change ONLY the facing direction.
-CHARACTER: dwarf man, brown hair and thin beard, big ears, cream shirt, brown waistcoat.
-DIRECTION, all 12 cells: three-quarter front view turned 45 degrees: nose, chest and toes point to the LOWER-LEFT of the image. Both eyes are visible, the farther eye slightly narrower. Never turn toward the right.
-SIDES: on the side nearest to the viewer, clearly visible: string of clay tags across the chest; on the far side, partly hidden by the body: white quill behind the ear.
-Same figure height, foot baseline and empty margins as the attached sheet. HD-2D JRPG pixel art, crisp pixel edges, dark outline.
-BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scenery. No bright green on the character.
-```
-
-**left** → simpan `npc_ch5_deep_clerk_overworld_left.jpeg`
-
-```text
-Use the attached sprite sheet as the exact reference. Redraw the SAME character, cell by cell, in the same 4 x 3 layout and the same poses (row 1 idle, row 2 walk, row 3 run). Same hair, outfit, colors, body proportions, pixel size, outline and lighting; change ONLY the facing direction.
-CHARACTER: dwarf man, brown hair and thin beard, big ears, cream shirt, brown waistcoat.
-DIRECTION, all 12 cells: exact side profile: nose, chest and toes point to the LEFT edge of the image. Only one eye is visible. Never turn toward the right.
-SIDES: on the side nearest to the viewer, clearly visible: string of clay tags across the chest; on the far side, mostly hidden by the body: white quill behind the ear.
-Same figure height, foot baseline and empty margins as the attached sheet. HD-2D JRPG pixel art, crisp pixel edges, dark outline.
-BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scenery. No bright green on the character.
-```
-
-**backleft** → simpan `npc_ch5_deep_clerk_overworld_backleft.jpeg`
-
-```text
-Use the attached sprite sheet as the exact reference. Redraw the SAME character, cell by cell, in the same 4 x 3 layout and the same poses (row 1 idle, row 2 walk, row 3 run). Same hair, outfit, colors, body proportions, pixel size, outline and lighting; change ONLY the facing direction.
-CHARACTER: dwarf man, brown hair and thin beard, big ears, cream shirt, brown waistcoat.
-DIRECTION, all 12 cells: three-quarter back view turned 45 degrees: the character walks away toward the UPPER-LEFT of the image. Mostly the back is visible, with only the edge of one cheek at the left; no eyes and no mouth. Never turn toward the right.
-SIDES: on the side nearest to the viewer, clearly visible: string of clay tags across the chest; on the far side, mostly hidden by the body: white quill behind the ear.
-BACK: brown hair with the quill sticking out, plain brown waistcoat back.
-Same figure height, foot baseline and empty margins as the attached sheet. HD-2D JRPG pixel art, crisp pixel edges, dark outline.
-BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scenery. No bright green on the character.
-```
-
-**back** → simpan `npc_ch5_deep_clerk_overworld_back.jpeg`
-
-```text
-Use the attached sprite sheet as the exact reference. Redraw the SAME character, cell by cell, in the same 4 x 3 layout and the same poses (row 1 idle, row 2 walk, row 3 run). Same hair, outfit, colors, body proportions, pixel size, outline and lighting; change ONLY the facing direction.
-CHARACTER: dwarf man, brown hair and thin beard, big ears, cream shirt, brown waistcoat.
-DIRECTION, all 12 cells: straight back view: the character walks away from the viewer. The face is not visible at all. Never turn toward the right.
-SIDES: at the LEFT of the image: string of clay tags across the chest; at the RIGHT of the image: white quill behind the ear.
-BACK: brown hair with the quill sticking out, plain brown waistcoat back.
+SIDES: at the LEFT of the image: belt pouch and a short leather strap hanging from the belt; at the RIGHT of the image: second belt pouch.
+BACK: brown bun with the two chisels crossing it, the rolled parchment map lying horizontally across the shoulder blades and held by two brown leather straps, plain blue-teal coat back.
 Same figure height, foot baseline and empty margins as the attached sheet. HD-2D JRPG pixel art, crisp pixel edges, dark outline.
 BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scenery. No bright green on the character.
 ```
@@ -1940,6 +1523,54 @@ ANATOMY: natural clearly drawn eyes of equal size, symmetrical face, two arms, t
 BACKGROUND: perfectly flat solid chroma green background #00FF00 in every cell. No text, no numbers, no grid lines, no borders, no shadow, no ground, no scenery, no glow.
 ```
 
+**Arah lain** (lampirkan `npc_ch5_deep_miner_overworld_sheet`)
+
+**frontleft** → simpan `npc_ch5_deep_miner_overworld_frontleft.jpeg`
+
+```text
+Use the attached sprite sheet as the exact reference. Redraw the SAME character, cell by cell, in the same 4 x 3 layout and the same poses (row 1 idle, row 2 walk, row 3 run). Same hair, outfit, colors, body proportions, pixel size, outline and lighting; change ONLY the facing direction.
+CHARACTER: dwarf man of 31, short blond beard and moustache, iron helmet with a lit candle lamp on its front, yellow-brown quilted jacket, brown gloves, brown leather strap across the chest, brown trousers, boots with iron toe caps.
+DIRECTION, all 12 cells: three-quarter front view turned 45 degrees: nose, chest and toes point to the LOWER-LEFT of the image. Both eyes are visible, the farther eye slightly narrower. Never turn toward the right.
+SIDES: on the side nearest to the viewer, clearly visible: coil of pale rope hanging from the shoulder; on the far side, partly hidden by the body: the lower end of the chest strap at the hip.
+Same figure height, foot baseline and empty margins as the attached sheet. HD-2D JRPG pixel art, crisp pixel edges, dark outline.
+BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scenery. No bright green on the character.
+```
+
+**left** → simpan `npc_ch5_deep_miner_overworld_left.jpeg`
+
+```text
+Use the attached sprite sheet as the exact reference. Redraw the SAME character, cell by cell, in the same 4 x 3 layout and the same poses (row 1 idle, row 2 walk, row 3 run). Same hair, outfit, colors, body proportions, pixel size, outline and lighting; change ONLY the facing direction.
+CHARACTER: dwarf man of 31, short blond beard and moustache, iron helmet with a lit candle lamp on its front, yellow-brown quilted jacket, brown gloves, brown leather strap across the chest, brown trousers, boots with iron toe caps.
+DIRECTION, all 12 cells: exact side profile: nose, chest and toes point to the LEFT edge of the image. Only one eye is visible. Never turn toward the right.
+SIDES: on the side nearest to the viewer, clearly visible: coil of pale rope hanging from the shoulder; on the far side, mostly hidden by the body: the lower end of the chest strap at the hip.
+Same figure height, foot baseline and empty margins as the attached sheet. HD-2D JRPG pixel art, crisp pixel edges, dark outline.
+BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scenery. No bright green on the character.
+```
+
+**backleft** → simpan `npc_ch5_deep_miner_overworld_backleft.jpeg`
+
+```text
+Use the attached sprite sheet as the exact reference. Redraw the SAME character, cell by cell, in the same 4 x 3 layout and the same poses (row 1 idle, row 2 walk, row 3 run). Same hair, outfit, colors, body proportions, pixel size, outline and lighting; change ONLY the facing direction.
+CHARACTER: dwarf man of 31, short blond beard and moustache, iron helmet with a lit candle lamp on its front, yellow-brown quilted jacket, brown gloves, brown leather strap across the chest, brown trousers, boots with iron toe caps.
+DIRECTION, all 12 cells: three-quarter back view turned 45 degrees: the character walks away toward the UPPER-LEFT of the image. Mostly the back is visible, with only the edge of one cheek at the left; no eyes and no mouth. Never turn toward the right.
+SIDES: on the side nearest to the viewer, clearly visible: coil of pale rope hanging from the shoulder; on the far side, mostly hidden by the body: the lower end of the chest strap at the hip.
+BACK: plain iron helmet back without the lamp, only the tip of the candle flame above the helmet, coil of pale rope hanging over the shoulder, quilted jacket back with the leather strap crossing it.
+Same figure height, foot baseline and empty margins as the attached sheet. HD-2D JRPG pixel art, crisp pixel edges, dark outline.
+BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scenery. No bright green on the character.
+```
+
+**back** → simpan `npc_ch5_deep_miner_overworld_back.jpeg`
+
+```text
+Use the attached sprite sheet as the exact reference. Redraw the SAME character, cell by cell, in the same 4 x 3 layout and the same poses (row 1 idle, row 2 walk, row 3 run). Same hair, outfit, colors, body proportions, pixel size, outline and lighting; change ONLY the facing direction.
+CHARACTER: dwarf man of 31, short blond beard and moustache, iron helmet with a lit candle lamp on its front, yellow-brown quilted jacket, brown gloves, brown leather strap across the chest, brown trousers, boots with iron toe caps.
+DIRECTION, all 12 cells: straight back view: the character walks away from the viewer. The face is not visible at all. Never turn toward the right.
+SIDES: at the LEFT of the image: coil of pale rope hanging from the shoulder; at the RIGHT of the image: the lower end of the chest strap at the hip.
+BACK: plain iron helmet back without the lamp, only the tip of the candle flame above the helmet, coil of pale rope hanging over the shoulder, quilted jacket back with the leather strap crossing it.
+Same figure height, foot baseline and empty margins as the attached sheet. HD-2D JRPG pixel art, crisp pixel edges, dark outline.
+BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scenery. No bright green on the character.
+```
+
 ### Anak Deepanvil (`npc_ch5_deep_child`)
 
 Simpan → `assets/sprites/npc_ch5_deep_child_overworld_sheet.jpeg`
@@ -1959,15 +1590,63 @@ ANATOMY: natural clearly drawn eyes of equal size, symmetrical face, two arms, t
 BACKGROUND: perfectly flat solid chroma green background #00FF00 in every cell. No text, no numbers, no grid lines, no borders, no shadow, no ground, no scenery, no glow.
 ```
 
+**Arah lain** (lampirkan `npc_ch5_deep_child_overworld_sheet`)
+
+**frontleft** → simpan `npc_ch5_deep_child_overworld_frontleft.jpeg`
+
+```text
+Use the attached sprite sheet as the exact reference. Redraw the SAME character, cell by cell, in the same 4 x 3 layout and the same poses (row 1 idle, row 2 walk, row 3 run). Same hair, outfit, colors, body proportions, pixel size, outline and lighting; change ONLY the facing direction.
+CHARACTER: dwarf CHILD of 7, no beard, black bowl-cut hair, round cheeks, thick teal-grey cable-knit sweater with a rolled collar, tiny glowing brass lamp hanging on the chest, brown trousers and boots.
+DIRECTION, all 12 cells: three-quarter front view turned 45 degrees: nose, chest and toes point to the LOWER-LEFT of the image. Both eyes are visible, the farther eye slightly narrower. Never turn toward the right.
+SIDES: on the side nearest to the viewer, clearly visible: small round pouches at the end of the brown shoulder strap, at the hip.
+Same figure height, foot baseline and empty margins as the attached sheet. HD-2D JRPG pixel art, crisp pixel edges, dark outline.
+BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scenery. No bright green on the character.
+```
+
+**left** → simpan `npc_ch5_deep_child_overworld_left.jpeg`
+
+```text
+Use the attached sprite sheet as the exact reference. Redraw the SAME character, cell by cell, in the same 4 x 3 layout and the same poses (row 1 idle, row 2 walk, row 3 run). Same hair, outfit, colors, body proportions, pixel size, outline and lighting; change ONLY the facing direction.
+CHARACTER: dwarf CHILD of 7, no beard, black bowl-cut hair, round cheeks, thick teal-grey cable-knit sweater with a rolled collar, tiny glowing brass lamp hanging on the chest, brown trousers and boots.
+DIRECTION, all 12 cells: exact side profile: nose, chest and toes point to the LEFT edge of the image. Only one eye is visible. Never turn toward the right.
+SIDES: on the side nearest to the viewer, clearly visible: small round pouches at the end of the brown shoulder strap, at the hip.
+Same figure height, foot baseline and empty margins as the attached sheet. HD-2D JRPG pixel art, crisp pixel edges, dark outline.
+BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scenery. No bright green on the character.
+```
+
+**backleft** → simpan `npc_ch5_deep_child_overworld_backleft.jpeg`
+
+```text
+Use the attached sprite sheet as the exact reference. Redraw the SAME character, cell by cell, in the same 4 x 3 layout and the same poses (row 1 idle, row 2 walk, row 3 run). Same hair, outfit, colors, body proportions, pixel size, outline and lighting; change ONLY the facing direction.
+CHARACTER: dwarf CHILD of 7, no beard, black bowl-cut hair, round cheeks, thick teal-grey cable-knit sweater with a rolled collar, tiny glowing brass lamp hanging on the chest, brown trousers and boots.
+DIRECTION, all 12 cells: three-quarter back view turned 45 degrees: the character walks away toward the UPPER-LEFT of the image. Mostly the back is visible, with only the edge of one cheek at the left; no eyes and no mouth. Never turn toward the right.
+SIDES: on the side nearest to the viewer, clearly visible: small round pouches at the end of the brown shoulder strap, at the hip.
+BACK: smooth black bowl-cut hair, rolled collar, plain cable-knit sweater back with the brown strap crossing it diagonally; the lamp is hidden in front of the body.
+Same figure height, foot baseline and empty margins as the attached sheet. HD-2D JRPG pixel art, crisp pixel edges, dark outline.
+BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scenery. No bright green on the character.
+```
+
+**back** → simpan `npc_ch5_deep_child_overworld_back.jpeg`
+
+```text
+Use the attached sprite sheet as the exact reference. Redraw the SAME character, cell by cell, in the same 4 x 3 layout and the same poses (row 1 idle, row 2 walk, row 3 run). Same hair, outfit, colors, body proportions, pixel size, outline and lighting; change ONLY the facing direction.
+CHARACTER: dwarf CHILD of 7, no beard, black bowl-cut hair, round cheeks, thick teal-grey cable-knit sweater with a rolled collar, tiny glowing brass lamp hanging on the chest, brown trousers and boots.
+DIRECTION, all 12 cells: straight back view: the character walks away from the viewer. The face is not visible at all. Never turn toward the right.
+SIDES: at the LEFT of the image: small round pouches at the end of the brown shoulder strap, at the hip.
+BACK: smooth black bowl-cut hair, rolled collar, plain cable-knit sweater back with the brown strap crossing it diagonally; the lamp is hidden in front of the body.
+Same figure height, foot baseline and empty margins as the attached sheet. HD-2D JRPG pixel art, crisp pixel edges, dark outline.
+BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scenery. No bright green on the character.
+```
+
 ## Palmreach
 
 Ciri kota (sudah termasuk di prompt warganya): warm southern harbour: light cotton, bare arms, sashes, tanned skin, shell and rope jewellery, sea-worn colours.
 
 | | NPC | ID | Peran | Bangsa |
 |---|---|---|---|---|
-| ★ | Syahbandar Lucan | `npc_ch5_palm_lucan` | Syahbandar Palmreach | manusia |
-| ★ | Kakek Ormond | `npc_ch5_palm_ormond` | Penjaga mercusuar | manusia |
-| ★ | Emil | `npc_ch5_palm_emil` | Prajurit yang meletakkan senjata | manusia |
+| ★ ✔ | Syahbandar Lucan | `npc_ch5_palm_lucan` | Syahbandar Palmreach | manusia |
+| ★ ✔ | Kakek Ormond | `npc_ch5_palm_ormond` | Penjaga mercusuar | manusia |
+| ★ ✔ | Emil | `npc_ch5_palm_emil` | Prajurit yang meletakkan senjata | manusia |
 | ★ | Tilda | `npc_ch5_palm_tilda` | Penjual tali | manusia |
 | ★ | Bosco | `npc_ch5_palm_bosco` | Petani tomat | manusia |
 | ★ | Pak Mako | `npc_ch5_palm_mako` | Pelaut tua | manusia |
@@ -1980,207 +1659,6 @@ Ciri kota (sudah termasuk di prompt warganya): warm southern harbour: light cott
 |  | Kuli Pelabuhan | `npc_ch5_palm_porter` | Kuli | manusia |
 |  | Juru Tulis Pelabuhan | `npc_ch5_palm_clerk` | Juru tulis | manusia |
 |  | Anak Palmreach | `npc_ch5_palm_child` | Anak nelayan | anak |
-
-### Syahbandar Lucan (`npc_ch5_palm_lucan`) ★
-
-Simpan → `assets/sprites/npc_ch5_palm_lucan_overworld_sheet.jpeg`
-
-```text
-STYLE: 16-bit/32-bit HD-2D JRPG character sprite sheet, Suikoden 2 remaster pixel art style, clean hand-placed pixels, crisp pixel edges, dark outline, rich cel-shaded ramps, soft top-left key light, full body, top-down 35-degree isometric perspective, body upright, compact heroic proportions about 4 heads tall.
-Use the attached sheet ONLY as the reference for pixel art style, pixel size, outline, lighting, the 4 x 3 layout and the pose of every cell. Replace the person with a completely NEW character; nothing of the hair, face, body shape or clothes in the attached sheet remains.
-CHARACTER: a thoughtful harbour master of 58, trimmed silver beard, dark tanned skin, tired eyes. Wearing deep turquoise-blue long coat with brass buttons, white harbour sash, a spyglass at the belt. Regional style of the town: warm southern harbour: light cotton, bare arms, sashes, tanned skin, shell and rope jewellery, sea-worn colours. No bright or saturated green anywhere on the figure.
-HANDS: if the description says that an item is held in a hand or arm, it stays in the same place in all 12 cells; otherwise both hands are empty and relaxed. No weapon in the hands.
-PALETTE: #2A6A80 deep turquoise, #C8963C brass, #F0ECE4 white.
-DIRECTION: all 12 cells face straight toward the viewer (front view).
-Row 1, IDLE, 4 frames, seamless loop: standing still and breathing, feet never move.
-Row 2, WALK, 4 frames: 1 left foot forward, 2 passing pose, 3 right foot forward, 4 passing pose; the arms swing opposite to the legs.
-Row 3, RUN, 4 frames: 1 left foot driving forward in a long stride, 2 passing pose, 3 right foot driving forward, 4 passing pose; the torso leans forward while the chest keeps facing the viewer.
-LAYOUT: one image, 4:3 landscape, exactly 4 columns x 3 rows = 12 equal square cells. One full-body figure centred in each cell, feet on the same baseline near the bottom of every cell, identical scale in all 12 cells, figure height about 85% of the cell, empty margin on every side. Nothing may touch or cross into a neighbouring cell.
-ANATOMY: natural clearly drawn eyes of equal size, symmetrical face, two arms, two legs, five-fingered hands.
-BACKGROUND: perfectly flat solid chroma green background #00FF00 in every cell. No text, no numbers, no grid lines, no borders, no shadow, no ground, no scenery, no glow.
-```
-
-**Arah lain** (lampirkan `npc_ch5_palm_lucan_overworld_sheet`)
-
-**frontleft** → simpan `npc_ch5_palm_lucan_overworld_frontleft.jpeg`
-
-```text
-Use the attached sprite sheet as the exact reference. Redraw the SAME character, cell by cell, in the same 4 x 3 layout and the same poses (row 1 idle, row 2 walk, row 3 run). Same hair, outfit, colors, body proportions, pixel size, outline and lighting; change ONLY the facing direction.
-CHARACTER: man with glasses, silver hair and trimmed beard, deep turquoise-blue long coat, white sash.
-DIRECTION, all 12 cells: three-quarter front view turned 45 degrees: nose, chest and toes point to the LOWER-LEFT of the image. Both eyes are visible, the farther eye slightly narrower. Never turn toward the right.
-SIDES: on the side nearest to the viewer, clearly visible: spyglass at the belt.
-Same figure height, foot baseline and empty margins as the attached sheet. HD-2D JRPG pixel art, crisp pixel edges, dark outline.
-BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scenery. No bright green on the character.
-```
-
-**left** → simpan `npc_ch5_palm_lucan_overworld_left.jpeg`
-
-```text
-Use the attached sprite sheet as the exact reference. Redraw the SAME character, cell by cell, in the same 4 x 3 layout and the same poses (row 1 idle, row 2 walk, row 3 run). Same hair, outfit, colors, body proportions, pixel size, outline and lighting; change ONLY the facing direction.
-CHARACTER: man with glasses, silver hair and trimmed beard, deep turquoise-blue long coat, white sash.
-DIRECTION, all 12 cells: exact side profile: nose, chest and toes point to the LEFT edge of the image. Only one eye is visible. Never turn toward the right.
-SIDES: on the side nearest to the viewer, clearly visible: spyglass at the belt.
-Same figure height, foot baseline and empty margins as the attached sheet. HD-2D JRPG pixel art, crisp pixel edges, dark outline.
-BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scenery. No bright green on the character.
-```
-
-**backleft** → simpan `npc_ch5_palm_lucan_overworld_backleft.jpeg`
-
-```text
-Use the attached sprite sheet as the exact reference. Redraw the SAME character, cell by cell, in the same 4 x 3 layout and the same poses (row 1 idle, row 2 walk, row 3 run). Same hair, outfit, colors, body proportions, pixel size, outline and lighting; change ONLY the facing direction.
-CHARACTER: man with glasses, silver hair and trimmed beard, deep turquoise-blue long coat, white sash.
-DIRECTION, all 12 cells: three-quarter back view turned 45 degrees: the character walks away toward the UPPER-LEFT of the image. Mostly the back is visible, with only the edge of one cheek at the left; no eyes and no mouth. Never turn toward the right.
-SIDES: on the side nearest to the viewer, clearly visible: spyglass at the belt.
-BACK: silver hair, long turquoise-blue coat back with a centre vent and brass buttons.
-Same figure height, foot baseline and empty margins as the attached sheet. HD-2D JRPG pixel art, crisp pixel edges, dark outline.
-BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scenery. No bright green on the character.
-```
-
-**back** → simpan `npc_ch5_palm_lucan_overworld_back.jpeg`
-
-```text
-Use the attached sprite sheet as the exact reference. Redraw the SAME character, cell by cell, in the same 4 x 3 layout and the same poses (row 1 idle, row 2 walk, row 3 run). Same hair, outfit, colors, body proportions, pixel size, outline and lighting; change ONLY the facing direction.
-CHARACTER: man with glasses, silver hair and trimmed beard, deep turquoise-blue long coat, white sash.
-DIRECTION, all 12 cells: straight back view: the character walks away from the viewer. The face is not visible at all. Never turn toward the right.
-SIDES: at the LEFT of the image: spyglass at the belt.
-BACK: silver hair, long turquoise-blue coat back with a centre vent and brass buttons.
-Same figure height, foot baseline and empty margins as the attached sheet. HD-2D JRPG pixel art, crisp pixel edges, dark outline.
-BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scenery. No bright green on the character.
-```
-
-### Kakek Ormond (`npc_ch5_palm_ormond`) ★
-
-Simpan → `assets/sprites/npc_ch5_palm_ormond_overworld_sheet.jpeg`
-
-```text
-STYLE: 16-bit/32-bit HD-2D JRPG character sprite sheet, Suikoden 2 remaster pixel art style, clean hand-placed pixels, crisp pixel edges, dark outline, rich cel-shaded ramps, soft top-left key light, full body, top-down 35-degree isometric perspective, body upright, compact heroic proportions about 4 heads tall.
-Use the attached sheet ONLY as the reference for pixel art style, pixel size, outline, lighting, the 4 x 3 layout and the pose of every cell. Replace the person with a completely NEW character; nothing of the hair, face, body shape or clothes in the attached sheet remains.
-CHARACTER: an old lighthouse keeper of 78, white beard, smoke-stained cheeks, watery blue eyes. Wearing heavy navy watch coat too warm for the weather, a small oil can in one hand. Regional style of the town: warm southern harbour: light cotton, bare arms, sashes, tanned skin, shell and rope jewellery, sea-worn colours. No bright or saturated green anywhere on the figure.
-HANDS: if the description says that an item is held in a hand or arm, it stays in the same place in all 12 cells; otherwise both hands are empty and relaxed. No weapon in the hands.
-PALETTE: #3E5E94 navy, #ECE8E0 white, #C8963C oil can.
-DIRECTION: all 12 cells face straight toward the viewer (front view).
-Row 1, IDLE, 4 frames, seamless loop: standing still and breathing, feet never move.
-Row 2, WALK, 4 frames: 1 left foot forward, 2 passing pose, 3 right foot forward, 4 passing pose; the arms swing opposite to the legs.
-Row 3, RUN, 4 frames: 1 left foot driving forward in a long stride, 2 passing pose, 3 right foot driving forward, 4 passing pose; the torso leans forward while the chest keeps facing the viewer.
-LAYOUT: one image, 4:3 landscape, exactly 4 columns x 3 rows = 12 equal square cells. One full-body figure centred in each cell, feet on the same baseline near the bottom of every cell, identical scale in all 12 cells, figure height about 85% of the cell, empty margin on every side. Nothing may touch or cross into a neighbouring cell.
-ANATOMY: natural clearly drawn eyes of equal size, symmetrical face, two arms, two legs, five-fingered hands.
-BACKGROUND: perfectly flat solid chroma green background #00FF00 in every cell. No text, no numbers, no grid lines, no borders, no shadow, no ground, no scenery, no glow.
-```
-
-**Arah lain** (lampirkan `npc_ch5_palm_ormond_overworld_sheet`)
-
-**frontleft** → simpan `npc_ch5_palm_ormond_overworld_frontleft.jpeg`
-
-```text
-Use the attached sprite sheet as the exact reference. Redraw the SAME character, cell by cell, in the same 4 x 3 layout and the same poses (row 1 idle, row 2 walk, row 3 run). Same hair, outfit, colors, body proportions, pixel size, outline and lighting; change ONLY the facing direction.
-CHARACTER: old man, white hair and beard, heavy navy watch coat, brown trousers.
-DIRECTION, all 12 cells: three-quarter front view turned 45 degrees: nose, chest and toes point to the LOWER-LEFT of the image. Both eyes are visible, the farther eye slightly narrower. Never turn toward the right.
-SIDES: on the side nearest to the viewer, clearly visible: small oil can in the hand.
-Same figure height, foot baseline and empty margins as the attached sheet. HD-2D JRPG pixel art, crisp pixel edges, dark outline.
-BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scenery. No bright green on the character.
-```
-
-**left** → simpan `npc_ch5_palm_ormond_overworld_left.jpeg`
-
-```text
-Use the attached sprite sheet as the exact reference. Redraw the SAME character, cell by cell, in the same 4 x 3 layout and the same poses (row 1 idle, row 2 walk, row 3 run). Same hair, outfit, colors, body proportions, pixel size, outline and lighting; change ONLY the facing direction.
-CHARACTER: old man, white hair and beard, heavy navy watch coat, brown trousers.
-DIRECTION, all 12 cells: exact side profile: nose, chest and toes point to the LEFT edge of the image. Only one eye is visible. Never turn toward the right.
-SIDES: on the side nearest to the viewer, clearly visible: small oil can in the hand.
-Same figure height, foot baseline and empty margins as the attached sheet. HD-2D JRPG pixel art, crisp pixel edges, dark outline.
-BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scenery. No bright green on the character.
-```
-
-**backleft** → simpan `npc_ch5_palm_ormond_overworld_backleft.jpeg`
-
-```text
-Use the attached sprite sheet as the exact reference. Redraw the SAME character, cell by cell, in the same 4 x 3 layout and the same poses (row 1 idle, row 2 walk, row 3 run). Same hair, outfit, colors, body proportions, pixel size, outline and lighting; change ONLY the facing direction.
-CHARACTER: old man, white hair and beard, heavy navy watch coat, brown trousers.
-DIRECTION, all 12 cells: three-quarter back view turned 45 degrees: the character walks away toward the UPPER-LEFT of the image. Mostly the back is visible, with only the edge of one cheek at the left; no eyes and no mouth. Never turn toward the right.
-SIDES: on the side nearest to the viewer, clearly visible: small oil can in the hand.
-BACK: white hair, plain long navy coat back with rolled white cuffs.
-Same figure height, foot baseline and empty margins as the attached sheet. HD-2D JRPG pixel art, crisp pixel edges, dark outline.
-BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scenery. No bright green on the character.
-```
-
-**back** → simpan `npc_ch5_palm_ormond_overworld_back.jpeg`
-
-```text
-Use the attached sprite sheet as the exact reference. Redraw the SAME character, cell by cell, in the same 4 x 3 layout and the same poses (row 1 idle, row 2 walk, row 3 run). Same hair, outfit, colors, body proportions, pixel size, outline and lighting; change ONLY the facing direction.
-CHARACTER: old man, white hair and beard, heavy navy watch coat, brown trousers.
-DIRECTION, all 12 cells: straight back view: the character walks away from the viewer. The face is not visible at all. Never turn toward the right.
-SIDES: at the LEFT of the image: small oil can in the hand.
-BACK: white hair, plain long navy coat back with rolled white cuffs.
-Same figure height, foot baseline and empty margins as the attached sheet. HD-2D JRPG pixel art, crisp pixel edges, dark outline.
-BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scenery. No bright green on the character.
-```
-
-### Emil (`npc_ch5_palm_emil`) ★
-
-Simpan → `assets/sprites/npc_ch5_palm_emil_overworld_sheet.jpeg`
-
-```text
-STYLE: 16-bit/32-bit HD-2D JRPG character sprite sheet, Suikoden 2 remaster pixel art style, clean hand-placed pixels, crisp pixel edges, dark outline, rich cel-shaded ramps, soft top-left key light, full body, top-down 35-degree isometric perspective, body upright, compact heroic proportions about 4 heads tall.
-Use the attached sheet ONLY as the reference for pixel art style, pixel size, outline, lighting, the 4 x 3 layout and the pose of every cell. Replace the person with a completely NEW character; nothing of the hair, face, body shape or clothes in the attached sheet remains.
-CHARACTER: a nervous young deserter of 21, short brown hair, clean face, slumped shoulders. Wearing undone dark grey-blue Zepharion uniform jacket with the badge torn off, plain shirt, no weapon. Regional style of the town: warm southern harbour: light cotton, bare arms, sashes, tanned skin, shell and rope jewellery, sea-worn colours. No bright or saturated green anywhere on the figure.
-HANDS: if the description says that an item is held in a hand or arm, it stays in the same place in all 12 cells; otherwise both hands are empty and relaxed. No weapon in the hands.
-PALETTE: #4A5678 grey blue, #ECE4D8 white, #2E2E38 black.
-DIRECTION: all 12 cells face straight toward the viewer (front view).
-Row 1, IDLE, 4 frames, seamless loop: standing still and breathing, feet never move.
-Row 2, WALK, 4 frames: 1 left foot forward, 2 passing pose, 3 right foot forward, 4 passing pose; the arms swing opposite to the legs.
-Row 3, RUN, 4 frames: 1 left foot driving forward in a long stride, 2 passing pose, 3 right foot driving forward, 4 passing pose; the torso leans forward while the chest keeps facing the viewer.
-LAYOUT: one image, 4:3 landscape, exactly 4 columns x 3 rows = 12 equal square cells. One full-body figure centred in each cell, feet on the same baseline near the bottom of every cell, identical scale in all 12 cells, figure height about 85% of the cell, empty margin on every side. Nothing may touch or cross into a neighbouring cell.
-ANATOMY: natural clearly drawn eyes of equal size, symmetrical face, two arms, two legs, five-fingered hands.
-BACKGROUND: perfectly flat solid chroma green background #00FF00 in every cell. No text, no numbers, no grid lines, no borders, no shadow, no ground, no scenery, no glow.
-```
-
-**Arah lain** (lampirkan `npc_ch5_palm_emil_overworld_sheet`)
-
-**frontleft** → simpan `npc_ch5_palm_emil_overworld_frontleft.jpeg`
-
-```text
-Use the attached sprite sheet as the exact reference. Redraw the SAME character, cell by cell, in the same 4 x 3 layout and the same poses (row 1 idle, row 2 walk, row 3 run). Same hair, outfit, colors, body proportions, pixel size, outline and lighting; change ONLY the facing direction.
-CHARACTER: young man, short messy brown hair, undone dark grey-blue uniform jacket, plain cream shirt.
-DIRECTION, all 12 cells: three-quarter front view turned 45 degrees: nose, chest and toes point to the LOWER-LEFT of the image. Both eyes are visible, the farther eye slightly narrower. Never turn toward the right.
-SIDES: on the side nearest to the viewer, clearly visible: loose thread patch on the sleeve where the badge was torn off.
-Same figure height, foot baseline and empty margins as the attached sheet. HD-2D JRPG pixel art, crisp pixel edges, dark outline.
-BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scenery. No bright green on the character.
-```
-
-**left** → simpan `npc_ch5_palm_emil_overworld_left.jpeg`
-
-```text
-Use the attached sprite sheet as the exact reference. Redraw the SAME character, cell by cell, in the same 4 x 3 layout and the same poses (row 1 idle, row 2 walk, row 3 run). Same hair, outfit, colors, body proportions, pixel size, outline and lighting; change ONLY the facing direction.
-CHARACTER: young man, short messy brown hair, undone dark grey-blue uniform jacket, plain cream shirt.
-DIRECTION, all 12 cells: exact side profile: nose, chest and toes point to the LEFT edge of the image. Only one eye is visible. Never turn toward the right.
-SIDES: on the side nearest to the viewer, clearly visible: loose thread patch on the sleeve where the badge was torn off.
-Same figure height, foot baseline and empty margins as the attached sheet. HD-2D JRPG pixel art, crisp pixel edges, dark outline.
-BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scenery. No bright green on the character.
-```
-
-**backleft** → simpan `npc_ch5_palm_emil_overworld_backleft.jpeg`
-
-```text
-Use the attached sprite sheet as the exact reference. Redraw the SAME character, cell by cell, in the same 4 x 3 layout and the same poses (row 1 idle, row 2 walk, row 3 run). Same hair, outfit, colors, body proportions, pixel size, outline and lighting; change ONLY the facing direction.
-CHARACTER: young man, short messy brown hair, undone dark grey-blue uniform jacket, plain cream shirt.
-DIRECTION, all 12 cells: three-quarter back view turned 45 degrees: the character walks away toward the UPPER-LEFT of the image. Mostly the back is visible, with only the edge of one cheek at the left; no eyes and no mouth. Never turn toward the right.
-SIDES: on the side nearest to the viewer, clearly visible: loose thread patch on the sleeve where the badge was torn off.
-BACK: messy brown hair, plain dark grey-blue jacket back, slumped shoulders.
-Same figure height, foot baseline and empty margins as the attached sheet. HD-2D JRPG pixel art, crisp pixel edges, dark outline.
-BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scenery. No bright green on the character.
-```
-
-**back** → simpan `npc_ch5_palm_emil_overworld_back.jpeg`
-
-```text
-Use the attached sprite sheet as the exact reference. Redraw the SAME character, cell by cell, in the same 4 x 3 layout and the same poses (row 1 idle, row 2 walk, row 3 run). Same hair, outfit, colors, body proportions, pixel size, outline and lighting; change ONLY the facing direction.
-CHARACTER: young man, short messy brown hair, undone dark grey-blue uniform jacket, plain cream shirt.
-DIRECTION, all 12 cells: straight back view: the character walks away from the viewer. The face is not visible at all. Never turn toward the right.
-SIDES: at the LEFT of the image: loose thread patch on the sleeve where the badge was torn off.
-BACK: messy brown hair, plain dark grey-blue jacket back, slumped shoulders.
-Same figure height, foot baseline and empty margins as the attached sheet. HD-2D JRPG pixel art, crisp pixel edges, dark outline.
-BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scenery. No bright green on the character.
-```
 
 ### Tilda (`npc_ch5_palm_tilda`) ★
 

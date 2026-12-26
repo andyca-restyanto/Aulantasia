@@ -70,6 +70,12 @@ MANUAL_EYES: dict[str, list] = {
     "npc_ch5_cinder_hilda": [[[57, 54, 4, 4], [67, 54, 4, 4]]] * 4,
     "npc_ch5_cinder_runa": [[[58, 54, 3, 4], [67, 54, 3, 4]]] * 4,
     "npc_ch5_cinder_stig": [[[57, 53, 5, 4], [66, 53, 5, 4]]] * 4,
+    "npc_ch5_deep_arnora": [[[56, 60, 5, 4], [66, 60, 5, 4]]] * 4,
+    "npc_ch5_deep_child": [[[57, 77, 5, 4], [67, 77, 5, 4]]] * 4,
+    "npc_ch5_deep_miner": [[[56, 62, 6, 4], [67, 62, 6, 4]]] * 4,
+    "npc_ch5_deep_runolf": [[[58, 57, 4, 4], [66, 57, 5, 4]]] * 4,
+    "npc_ch5_deep_solveig": [[[57, 54, 4, 4], [66, 54, 4, 4]]] * 4,
+    "npc_ch5_deep_widow": [[[56, 53, 5, 4], [68, 53, 5, 4]]] * 4,
     "npc_ch5_dust_innkeeper": [[[55, 31, 6, 4], [67, 31, 6, 4]]] * 4,
     "npc_ch5_dust_safiya": [[[56, 32, 5, 4], [67, 32, 5, 4]]] * 4,
     "npc_ch5_dust_yazid": [[[56, 32, 5, 3], [67, 32, 5, 3]]] * 4,
@@ -91,6 +97,9 @@ MANUAL_SIDE_EYES: dict[str, list] = {
     "npc_ch5_cinder_hilda": [[54, 54, 3, 4], [63, 54, 4, 4]],
     "npc_ch5_cinder_runa": [[54, 55, 4, 3], [62, 55, 4, 3]],
     "npc_ch5_cinder_stig": [[53, 56, 4, 3], [62, 56, 5, 3]],
+    "npc_ch5_deep_runolf": [[54, 57, 3, 4], [63, 57, 4, 4]],
+    "npc_ch5_deep_solveig": [[54, 54, 3, 4], [62, 54, 4, 4]],
+    "npc_ch5_deep_widow": [[54, 53, 4, 4], [63, 53, 4, 4]],
     "npc_ch5_dust_yazid": [[52, 33, 4, 3], [62, 33, 5, 3]],
     "npc_ch5_dust_yusra": [[54, 64, 4, 4], [62, 64, 4, 4]],
     "npc_ch5_willow_alva": [[51, 34, 4, 4], [61, 34, 5, 4]],
@@ -98,6 +107,9 @@ MANUAL_SIDE_EYES: dict[str, list] = {
     "npc_ch5_willow_nils": [[53, 64, 4, 5], [63, 64, 4, 5]],
     "npc_ch5_willow_tove": [[56, 61, 3, 5], [64, 61, 4, 5]],
 }
+# Baris dagu (piksel frame standar) dan warna kulit untuk yang tebakannya meleset.
+MANUAL_CHINS: dict[str, int] = {"npc_ch5_deep_child": 88}
+MANUAL_SKINS: dict[str, str] = {"npc_ch5_deep_miner": "#e0a070"}
 # Mata kiri gambarnya tertutup rambut.
 ONE_EYED: set[str] = {"char_03", "npc_sylvanveil_rune_seller"}
 # Serong depannya meleset, jadi hanya berkedip saat menghadap lurus.
@@ -302,6 +314,10 @@ def find_face(path: Path, sheet: np.ndarray) -> dict:
     if name in MANUAL_SIDE_EYES:
         entry["eyes"].update({
             str(ROWS_PER_DIRECTION * COLUMNS + column): MANUAL_SIDE_EYES[name] for column in range(COLUMNS)})
+    if name in MANUAL_CHINS:
+        entry["chins"] = [MANUAL_CHINS[name]] * DIRECTIONS
+    if name in MANUAL_SKINS:
+        entry["skin"] = MANUAL_SKINS[name]
     borrowed = ROWS_PER_DIRECTION * FRAME
     if np.array_equal(sheet[borrowed:borrowed + FRAME], sheet[:FRAME]):
         entry["eyes"].update({
