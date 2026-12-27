@@ -69,6 +69,7 @@ MANUAL_EYES: dict[str, list] = {
     "npc_ch5_cinder_embla": [[[57, 57, 4, 3], [67, 57, 4, 3]]] * 4,
     "npc_ch5_cinder_hilda": [[[57, 54, 4, 4], [67, 54, 4, 4]]] * 4,
     "npc_ch5_cinder_runa": [[[58, 54, 3, 4], [67, 54, 3, 4]]] * 4,
+    "npc_ch5_cinder_soldier": [[[57, 35, 4, 5], [66, 35, 5, 5]], [[57, 35, 4, 5], [66, 35, 5, 5]], [[58, 34, 4, 5], [67, 34, 4, 5]], [[57, 35, 4, 5], [66, 35, 5, 5]]],
     "npc_ch5_cinder_stig": [[[57, 53, 5, 4], [66, 53, 5, 4]]] * 4,
     "npc_ch5_deep_arnora": [[[56, 60, 5, 4], [66, 60, 5, 4]]] * 4,
     "npc_ch5_deep_child": [[[57, 77, 5, 4], [67, 77, 5, 4]]] * 4,
@@ -79,7 +80,16 @@ MANUAL_EYES: dict[str, list] = {
     "npc_ch5_dust_innkeeper": [[[55, 31, 6, 4], [67, 31, 6, 4]]] * 4,
     "npc_ch5_dust_safiya": [[[56, 32, 5, 4], [67, 32, 5, 4]]] * 4,
     "npc_ch5_dust_yazid": [[[56, 32, 5, 3], [67, 32, 5, 3]]] * 4,
+    "npc_ch5_gate_dirk": [[[55, 32, 6, 4], [66, 32, 5, 4]]] * 4,
+    "npc_ch5_gate_jailer": [[[55, 32, 6, 4], [67, 32, 6, 4]]] * 4,
+    "npc_ch5_gate_smith": [[[55, 31, 6, 5], [67, 31, 6, 5]]] * 4,
     "npc_ch5_gate_innkeeper": [[[55, 32, 6, 4], [67, 32, 6, 4]]] * 4,
+    "npc_ch5_palm_diver": [[[57, 41, 5, 5], [66, 41, 5, 5]]] * 4,
+    "npc_ch5_palm_fisherwife": [[[53, 42, 5, 6], [64, 42, 5, 6]]] * 4,
+    "npc_ch5_palm_shipwright": [[[58, 40, 5, 4], [66, 40, 5, 4]]] * 4,
+    "npc_ch5_raven_clockmaker": [[[57, 32, 5, 4]]] * 4,
+    "npc_ch5_raven_soldier": [[[57, 43, 5, 5], [67, 43, 5, 5]]] * 4,
+    "npc_ch5_raven_steward": [[[56, 42, 5, 4], [67, 42, 5, 4]]] * 4,
     "npc_ch5_willow_ida": [[[56, 59, 5, 4], [66, 59, 5, 4]]] * 4,
     "npc_ch5_willow_nils": [[[57, 64, 5, 5], [66, 64, 5, 5]]] * 4,
     "npc_ch5_willow_tove": [[[57, 60, 5, 5], [66, 60, 5, 5]]] * 4,
@@ -97,11 +107,23 @@ MANUAL_SIDE_EYES: dict[str, list] = {
     "npc_ch5_cinder_hilda": [[54, 54, 3, 4], [63, 54, 4, 4]],
     "npc_ch5_cinder_runa": [[54, 55, 4, 3], [62, 55, 4, 3]],
     "npc_ch5_cinder_stig": [[53, 56, 4, 3], [62, 56, 5, 3]],
+    "npc_ch5_cinder_stoker": [[54, 53, 4, 4], [62, 53, 5, 4]],
+    "npc_ch5_deep_arnora": [[52, 60, 5, 4], [62, 60, 5, 4]],
     "npc_ch5_deep_runolf": [[54, 57, 3, 4], [63, 57, 4, 4]],
     "npc_ch5_deep_solveig": [[54, 54, 3, 4], [62, 54, 4, 4]],
     "npc_ch5_deep_widow": [[54, 53, 4, 4], [63, 53, 4, 4]],
     "npc_ch5_dust_yazid": [[52, 33, 4, 3], [62, 33, 5, 3]],
     "npc_ch5_dust_yusra": [[54, 64, 4, 4], [62, 64, 4, 4]],
+    "npc_ch5_gate_anselm": [[52, 33, 5, 4], [62, 33, 7, 4]],
+    "npc_ch5_gate_dirk": [[51, 32, 5, 5], [62, 32, 6, 5]],
+    "npc_ch5_gate_jailer": [[51, 32, 5, 5], [62, 32, 6, 5]],
+    "npc_ch5_gate_smith": [[51, 31, 5, 5], [62, 31, 6, 5]],
+    "npc_ch5_palm_sailmaker": [[52, 32, 4, 4], [61, 32, 5, 4]],
+    "npc_ch5_raven_chandler": [[52, 31, 4, 4], [62, 31, 4, 4]],
+    "npc_ch5_raven_clockmaker": [[51, 32, 4, 5]],
+    "npc_ch5_raven_mason": [[51, 32, 4, 4], [61, 32, 4, 4]],
+    "npc_ch5_raven_soldier": [[50, 43, 5, 5], [60, 43, 5, 5]],
+    "npc_ch5_raven_steward": [[51, 42, 4, 4], [61, 42, 5, 4]],
     "npc_ch5_willow_alva": [[51, 34, 4, 4], [61, 34, 5, 4]],
     "npc_ch5_willow_ida": [[55, 59, 3, 5], [63, 59, 4, 5]],
     "npc_ch5_willow_nils": [[53, 64, 4, 5], [63, 64, 4, 5]],
@@ -109,7 +131,13 @@ MANUAL_SIDE_EYES: dict[str, list] = {
 }
 # Baris dagu (piksel frame standar) dan warna kulit untuk yang tebakannya meleset.
 MANUAL_CHINS: dict[str, int] = {"npc_ch5_deep_child": 88}
-MANUAL_SKINS: dict[str, str] = {"npc_ch5_deep_miner": "#e0a070"}
+MANUAL_SKINS: dict[str, str] = {
+    "npc_ch5_deep_miner": "#e0a070",
+    "npc_ch5_palm_diver": "#da9e60",
+    "npc_ch5_palm_fisherwife": "#e59f60",
+    "npc_ch5_palm_shipwright": "#dda26c",
+    "npc_ch5_raven_soldier": "#efc393",
+}
 # Mata kiri gambarnya tertutup rambut.
 ONE_EYED: set[str] = {"char_03", "npc_sylvanveil_rune_seller"}
 # Serong depannya meleset, jadi hanya berkedip saat menghadap lurus.

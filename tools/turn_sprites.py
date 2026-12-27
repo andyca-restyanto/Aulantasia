@@ -33,8 +33,9 @@ FAR_HAIR = 5
 FOREHEAD = 24
 # Warna rambut dan baju belakang untuk yang warnanya tertukar dengan helm, tusuk konde, atau tas di gambar depannya.
 BACK_COLORS = {
-    "npc_ch5_deep_arnora_overworld_sheet": ("#6a4e38", "#3a6072"),
     "npc_ch5_deep_miner_overworld_sheet": ("#d9ad5d", "#96682c"),
+    "npc_ch5_palm_diver_overworld_sheet": ("#24222a", "#333a44"),
+    "npc_ch5_palm_shipwright_overworld_sheet": ("#c4934a", "#8f5f26"),
 }
 
 
