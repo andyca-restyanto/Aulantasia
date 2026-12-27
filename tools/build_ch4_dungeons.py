@@ -19,6 +19,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_ch4_scenes import Scene, xf, prop, patch, water, land, environment, P  # noqa: E402
 import ch4_branch_layout as branch  # noqa: E402
+import dungeon_bends  # noqa: E402
 
 ROOT = Path(sys.argv[1] if len(sys.argv) > 1 else ".")
 OUT = ROOT / "scenes/world/chapter4"
@@ -183,7 +184,10 @@ def cliff_path(n, west, east, encounters, theme="chain", name="", map_id="", spe
     tema. `n` boleh ID layar cabang, dengan ukuran, kanal, dan sekatnya di `spec` (`ch4_branch_layout.py`)."""
     t, spec = THEMES[theme], spec or {}
     half, bridge = float(spec.get("half", EAST_X)), spec.get("bridge", False)
-    north = branch.DEFAULT_NORTH if name else branch.room_north(theme, n)
+    if name:
+        north = branch.BRIDGE_NORTH if bridge else branch.DEFAULT_NORTH
+    else:
+        north = branch.room_north(theme, n)
     south = 3.0 if bridge else 4.6
     links = [] if name else [link for link in branch.ends(theme, n) if isinstance(link[0], float)]
     town = {} if name else branch.BRANCHES.get(theme, {}).get("town", {})
@@ -195,6 +199,15 @@ def cliff_path(n, west, east, encounters, theme="chain", name="", map_id="", spe
         kind = town.get("door", "mine")
         doors.append((town["x"], branch.DOOR_KINDS[kind]["gap"]))
     s.door_gaps = tunnels + doors
+    # Dibaca `bend_screen()` untuk membuat ulang tanah dan dindingnya mengikuti jalur yang berbelok.
+    s.frame = {
+        "name": name or f"{t['scene']}{str(n).upper()}", "map": map_id or f"{t['map']}_{n}", "theme": theme, "room": n,
+        "half": half, "north": north, "south": south, "bridge": bridge, "channels": sorted(spec.get("channels", [])),
+        "west": bool(west), "east": bool(east), "encounters": encounters, "rail": spec.get("rail", False), "dry": t.get("dry", False),
+        "doors": [(x, kind, True) for x, kind in kinds] + ([(town["x"], town.get("door", "mine"), False)] if doors else []),
+        "land": t["land"], "base": t["base"], "road": t["road"], "wall": t["north"], "fence": t["south"], "fence_length": 2.0,
+        "backdrop": t["trees"], "offset": t.get("rock_offset", 0.0), "thick": bool(t.get("rock_offset") or t.get("cliff_offset")),
+        "lamp": LAMPS.get(theme), "fill": ("Color(0.75, 0.8, 1, 1)", 0.8, 16.0) if t.get("fill") else None}
     s.node(f'[node name="{name or t["scene"] + str(n).upper()}" instance={s.res("PackedScene", "res://scenes/world/FieldBase.tscn")}]',
            map_id=f'"{map_id or t["map"] + "_" + str(n)}"')
     # Kamera berhenti sebelum tepi ruang, jadi bagian luar tembok tidak memenuhi layar.
@@ -321,6 +334,46 @@ def cliff_path(n, west, east, encounters, theme="chain", name="", map_id="", spe
     s.node('[node name="DialogueFacing" type="Node" parent="Story" node_paths=PackedStringArray("player")]',
            script=s.res("Script", "res://scripts/world/DialogueFacing.gd"), player='NodePath("../../Player")')
     return s
+
+
+# Jarak langkah antarpertarungan acak di jalan utama; di layar yang berbelok diperpanjang menurut panjang jalurnya.
+MAIN_STEPS, BRANCH_STEPS = (22, 38), (26, 44)
+PLANS = {}
+
+
+def bend_screen(s):
+    """Membelokkan satu layar dungeon. Bentuknya dicatat supaya `write_spawns()` memakai posisi yang sama."""
+    frame = s.frame
+    if s.nodes and '"ActorFill1"' in "".join(s.nodes):
+        frame["fill"] = ("Color(0.8, 0.84, 1, 1)", 0.7, 14.0)
+    plan = dungeon_bends.bend(s, land, patch, water, xf)
+    if plan is None:
+        print("LURUS", frame["name"])
+    else:
+        PLANS[frame["map"]] = (frame, plan)
+    return s
+
+
+def write_spawns(maps):
+    """Titik masuk dan jarak pertarungan acak semua layar yang dibelokkan, dihitung dari letak lurusnya."""
+    for map_id, (frame, plan) in PLANS.items():
+        theme, room, edge = frame["theme"], frame["room"], tidy(frame["half"] - 4)
+        is_named = map_id == "eastern_burrowdeep_tunnel_nine"
+        spawns = {name: [x, 0, ROAD_Z] for name, x, used in (("from_west", -edge, frame["west"]), ("from_east", edge, frame["east"]))
+                  if used or (isinstance(room, int) and not is_named)}
+        if not is_named:
+            spawns.update(branch.door_spawns(theme, room))
+        entry = maps[map_id]
+        assert set(spawns) == set(entry["spawns"]), (map_id, set(spawns) ^ set(entry["spawns"]))
+        first = next(iter(entry["spawns"])) if not isinstance(room, int) else (
+            "from_east" if theme in ("pool", "mine", "tower") else "from_west")
+        moved = dungeon_bends.map_spawns(plan, spawns)
+        entry["spawns"] = {name: moved[name] for name in entry["spawns"]}
+        entry["player_spawn"] = moved[first]
+        if "random_encounters" in entry:
+            low, high = MAIN_STEPS if isinstance(room, int) else BRANCH_STEPS
+            ratio = plan.length_ratio()
+            entry["random_encounters"].update(min_distance=round(low * ratio), max_distance=round(high * ratio))
 
 
 def room_scene(theme, room):
@@ -903,6 +956,7 @@ def write_maps():
             maps[f"{prefix}_{room}"] = entry
         town = data["town"]
         maps[town["map"]]["spawns"][town["spawn"]] = [town["position"][0], 0, town["position"][1]]
+    write_spawns(maps)
     path.write_text(json.dumps(table, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
 
 
@@ -918,11 +972,11 @@ if __name__ == "__main__":
                         ("SevenTowers1", build_tower_1), ("SevenTowers2", build_tower_2), ("SevenTowers3", build_tower_3),
                         ("SevenTowers4", build_tower_4), ("SevenTowers5", build_tower_5), ("SevenTowers6", build_tower_6)):
         path = OUT / f"{name}.tscn"
-        path.write_text(build().text(), encoding="utf-8", newline="\n")
+        path.write_text(bend_screen(build()).text(), encoding="utf-8", newline="\n")
         print("TULIS", path)
     for theme, data in branch.BRANCHES.items():
         for room in data["rooms"]:
             path = OUT / f"{THEMES[theme]['scene']}{room.upper()}.tscn"
-            path.write_text(build_branch(theme, room).text(), encoding="utf-8", newline="\n")
+            path.write_text(bend_screen(build_branch(theme, room)).text(), encoding="utf-8", newline="\n")
             print("TULIS", path)
     write_maps()

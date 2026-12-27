@@ -55,6 +55,11 @@ const WALL_HEIGHT: float = 3.0
 	set(value):
 		tree_spacing = value
 		_request_rebuild()
+## Pohon di titik yang ditentukan sendiri (X, Z), di luar baris di atas. Dipakai lorong dungeon yang berbelok.
+@export var tree_spots: PackedVector2Array = PackedVector2Array():
+	set(value):
+		tree_spots = value
+		_request_rebuild()
 
 var _is_rebuild_queued: bool = false
 
@@ -75,24 +80,27 @@ func _rebuild() -> void:
 	_is_rebuild_queued = false
 	for child: Node in get_children():
 		child.queue_free()
-	if points.size() < 2:
+	if points.size() < 2 and tree_spots.is_empty():
 		return
 	# Hasilnya harus sama setiap kali peta dimuat.
 	var random: RandomNumberGenerator = RandomNumberGenerator.new()
-	random.seed = hash(points)
+	random.seed = hash(points if tree_spots.is_empty() else tree_spots)
 	var body: StaticBody3D = StaticBody3D.new()
 	add_child(body)
 	var pieces: Array[Transform3D] = []
 	var tree_places: Array[Array] = []
 	for _kind: PackedScene in trees:
 		tree_places.append([])
-	for index: int in points.size() - 1:
+	for index: int in maxi(points.size() - 1, 0):
 		var from: Vector2 = points[index]
 		var to: Vector2 = points[index + 1]
 		_add_wall(body, from, to)
 		_place_pieces(pieces, from, to)
 		if not trees.is_empty():
 			_place_trees(tree_places, from, to, random)
+	if not trees.is_empty():
+		for spot: Vector2 in tree_spots:
+			tree_places[random.randi_range(0, trees.size() - 1)].append(_get_tree_place(spot, random))
 	if piece != null:
 		_add_meshes(piece, pieces)
 	for index: int in trees.size():
@@ -141,10 +149,14 @@ func _place_trees(
 			var place: Vector2 = from.lerp(to, along) + outward * (
 				tree_distance + row * tree_spacing * 0.8)
 			place += Vector2(random.randf_range(-0.3, 0.3), random.randf_range(-0.3, 0.3))
-			var turn: Basis = Basis(Vector3.UP, random.randf_range(0.0, TAU)).scaled(
-				Vector3.ONE * random.randf_range(0.85, 1.2))
-			places[random.randi_range(0, places.size() - 1)].append(
-				Transform3D(turn, Vector3(place.x, 0.0, place.y)))
+			var tree: Transform3D = _get_tree_place(place, random)
+			places[random.randi_range(0, places.size() - 1)].append(tree)
+
+
+func _get_tree_place(place: Vector2, random: RandomNumberGenerator) -> Transform3D:
+	var turn: Basis = Basis(Vector3.UP, random.randf_range(0.0, TAU)).scaled(
+		Vector3.ONE * random.randf_range(0.85, 1.2))
+	return Transform3D(turn, Vector3(place.x, 0.0, place.y))
 
 
 ## Satu MultiMesh untuk tiap bagian benda, mis. batang dan daun.

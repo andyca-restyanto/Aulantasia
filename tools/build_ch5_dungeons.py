@@ -676,10 +676,6 @@ def build_roots_5():
     sick = s.sub("CylinderMesh", "PoolMurk", top_radius=1.3, bottom_radius=1.3, height=0.05, radial_segments=20,
                  material=s.sub("StandardMaterial3D", "PoolSick", albedo_color="Color(0.34, 0.5, 0.08, 1)", roughness=0.4))
     shape = s.sub("CylinderShape3D", "PoolShape", radius=1.6, height=1.2)
-    wheel = s.sub("TorusMesh", "ValveWheel", inner_radius=0.2, outer_radius=0.3, rings=16, ring_segments=8,
-                  material=s.sub("StandardMaterial3D", "ValveIron", albedo_color="Color(0.55, 0.3, 0.2, 1)", metallic=0.4, roughness=0.6))
-    post = s.sub("CylinderMesh", "ValvePost", top_radius=0.09, bottom_radius=0.14, height=0.8,
-                 material=s.sub("StandardMaterial3D", "ValveStone", albedo_color="Color(0.42, 0.44, 0.42, 1)"))
     for k, x, flags in ((1, -9.0, {"blocked_by_flag": '"ch5_roots_pool_a"'}), (2, -2.6, {"required_flag": '"ch5_roots_pool_b_murky"'}),
                         (3, 3.8, {"blocked_by_flag": '"ch5_roots_pool_c"'})):
         s.node(f'[node name="Pool{k}" type="StaticBody3D" parent="Props"]', transform=xf(x, 0, -3.5))
@@ -689,9 +685,7 @@ def build_roots_5():
         s.node(f'[node name="PoolMurk{k}" type="Node3D" parent="Story"]', transform=xf(x, 0.44, -3.5),
                script=s.res("Script", "res://scripts/world/FlagVisibility.gd"), **flags)
         s.node(f'[node name="Surface" type="MeshInstance3D" parent="Story/PoolMurk{k}"]', mesh=sick)
-        s.node(f'[node name="ValvePost{k}" type="MeshInstance3D" parent="Props"]', transform=xf(x, 0.4, -1.72), mesh=post)
-        s.node(f'[node name="Wheel" type="MeshInstance3D" parent="Props/ValvePost{k}"]',
-               transform="Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.42, 0.1)", mesh=wheel)
+        wheel(s, f"ValvePost{k}", x, -1.72)
         s.node(f'[node name="Valve{k}" parent="Story" instance={inspect}]', transform=xf(x, 0, -0.9),
                dialogue_id=f'"field_ch5_roots_valve_{k}"', blocked_by_flag=f'"{opened}"')
     s.node(f'[node name="Note" parent="Story" instance={inspect}]', transform=xf(-13.6, 0, -2.6), dialogue_id='"field_ch5_roots_note"')
@@ -904,14 +898,17 @@ def lava_glow(s, spots, reach=7.0):
 
 
 def wheel(s, name, x, z):
-    """Roda besi di tiang batu."""
+    """Roda besi di tiang batu, beserta tabrakannya. Letakkan `Inspectable`-nya minimal 0,8 unit di depannya."""
     post = s.sub("CylinderMesh", f"{name}PostMesh", top_radius=0.09, bottom_radius=0.14, height=0.8,
                  material=s.sub("StandardMaterial3D", f"{name}Stone", albedo_color="Color(0.42, 0.4, 0.42, 1)"))
     ring = s.sub("TorusMesh", f"{name}RingMesh", inner_radius=0.2, outer_radius=0.3, rings=16, ring_segments=8,
                  material=s.sub("StandardMaterial3D", f"{name}Iron", albedo_color="Color(0.6, 0.34, 0.2, 1)", metallic=0.4, roughness=0.6))
-    s.node(f'[node name="{name}" type="MeshInstance3D" parent="Props"]', transform=xf(x, 0.4, z), mesh=post)
+    s.node(f'[node name="{name}" type="StaticBody3D" parent="Props"]', transform=xf(x, 0, z))
+    s.node(f'[node name="Post" type="MeshInstance3D" parent="Props/{name}"]', transform=xf(0, 0.4, 0), mesh=post)
     s.node(f'[node name="Ring" type="MeshInstance3D" parent="Props/{name}"]',
-           transform="Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.42, 0.1)", mesh=ring)
+           transform="Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.82, 0.1)", mesh=ring)
+    s.node(f'[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/{name}"]', transform=xf(0, 0.6, 0.02),
+           shape=s.sub("BoxShape3D", f"{name}Shape", size="Vector3(0.64, 1.2, 0.36)"))
 
 
 def rest_fire(s, x, dialogue):
@@ -1093,6 +1090,7 @@ def build_halls_5():
     side_shape = s.sub("BoxShape3D", "PitSide", size="Vector3(2.4, 3, 3.6)")
     gate_shape = s.sub("BoxShape3D", "PitGate", size="Vector3(2.4, 3, 3.0)")
     basket_shape = s.sub("CylinderShape3D", "BasketShape", radius=0.55, height=2.0)
+    lift_post_shape = s.sub("BoxShape3D", "LiftPostShape", size="Vector3(0.3, 2, 0.3)")
     s.node('[node name="Lifts" type="Node3D" parent="Story"]', script=s.res("Script", "res://scripts/world/CounterweightLifts.gd"),
            solved_flag=f'"{solved}"', rack_weights=9)
     for n, x in enumerate(LIFTS, start=1):
@@ -1114,6 +1112,7 @@ def build_halls_5():
         # Keranjang penyeimbang di tiang, di sisi barat jurangnya.
         bx, bz = tidy(x - 2.8), -2.9
         s.node(f'[node name="Post{n}" type="MeshInstance3D" parent="Props"]', transform=xf(tidy(bx - 0.9), 1.3, bz), mesh=post_mesh)
+        s.node(f'[node name="PostShape{n}" type="CollisionShape3D" parent="Walls"]', transform=xf(tidy(bx - 0.9), 1, bz), shape=lift_post_shape)
         s.node(f'[node name="Arm{n}" type="MeshInstance3D" parent="Props"]', transform=xf(tidy(bx - 0.4), 2.54, bz), mesh=arm_mesh)
         s.node(f'[node name="Rope{n}" type="MeshInstance3D" parent="Props"]', transform=xf(bx, 1.8, bz), mesh=rope_mesh)
         s.node(f'[node name="Basket{n}" type="MeshInstance3D" parent="Props"]', transform=xf(bx, 0.8, bz), mesh=basket_mesh)
@@ -1511,7 +1510,12 @@ def build_bridge():
     inspect = s.res("PackedScene", "res://scenes/world/Inspectable.tscn")
     for n, x in ((1, -8.0), (2, 0.0), (3, 8.0)):
         wheel(s, f"GatePost{n}", x, -1.95)
-        s.node(f'[node name="LavaGate{n}" parent="Story" instance={inspect}]', transform=xf(x, 0, -1.1), dialogue_id=f'"field_ch5_cinder_gate_{n}"')
+        s.node(f'[node name="LavaGate{n}" parent="Story" instance={inspect}]', transform=xf(x, 0, -1.1), dialogue_id=f'"field_ch5_cinder_gate_{n}"',
+               required_flag='"ch5_s5_08_started"', blocked_by_flag='"ch5_s5_08_done"')
+        # Sebelum Hilda meminta tolong dan setelah loncengnya berbunyi, rodanya tetap menjelaskan dirinya.
+        for name, dialogue, flags in (("Idle", "before", {"blocked_by_flag": '"ch5_s5_08_started"'}), ("Set", "done", {"required_flag": '"ch5_s5_08_done"'})):
+            s.node(f'[node name="LavaGate{n}{name}" parent="Story" instance={inspect}]', transform=xf(x, 0, -1.1),
+                   dialogue_id=f'"inspect_ch5_cinder_gate_{dialogue}"', **flags)
     for n, z in enumerate((-1.0, 0.6, 2.0), start=1):
         prop(s, f"WestBar{n}", P + "Barricade.tscn", -15.4, z, 90)
     trigger = s.sub("BoxShape3D", "SiegeShape", size="Vector3(1.2, 2, 9.2)")
@@ -1554,6 +1558,7 @@ def write_maps():
                 entry["random_encounters"] = {"encounter_id": data["encounter"], "min_distance": 26, "max_distance": 44,
                                               "level_range": {"min": low, "max": high}}
             maps[f"{prefix}_{room}"] = entry
+    dungeon.write_spawns(maps)
     path.write_text(json.dumps(table, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
 
 
@@ -1575,9 +1580,9 @@ if __name__ == "__main__":
                                              build_fortress_5, build_fortress_6))):
         prefix_name = dungeon.THEMES[theme_id]["scene"]
         for number, build in enumerate(builders, start=1):
-            write(f"{prefix_name}{number}", build())
+            write(f"{prefix_name}{number}", dungeon.bend_screen(build()))
         for room_id in branch.BRANCHES[theme_id]["rooms"]:
-            write(f"{prefix_name}{room_id.upper()}", dungeon.build_branch(theme_id, room_id))
+            write(f"{prefix_name}{room_id.upper()}", dungeon.bend_screen(dungeon.build_branch(theme_id, room_id)))
     write("WillowmereUpstream", build_upstream())
     write("DustmarchDunes", build_dunes())
     write("CinderholdBridge", build_bridge())

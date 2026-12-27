@@ -220,6 +220,8 @@ BRANCHES = {
 }
 
 DEFAULT_NORTH = 4.6
+# Jembatan: papannya sampai z -2,5, dan di baliknya air atau lava. Pagarnya harus berdiri di atas papan.
+BRIDGE_NORTH = 2.2
 # Jarak titik interaksi dan titik kembali dari dinding utara, serta lebar yang harus kosong di dinding.
 DOOR_KINDS = {"mine": {"point": 1.6, "gap": 3.3}, "stone": {"point": 1.2, "gap": 2.0}}
 SPAWN_STEP = 1.2
@@ -235,7 +237,7 @@ def room_north(theme, room):
     if isinstance(room, int):
         return DEFAULT_NORTH
     spec = BRANCHES[theme]["rooms"][room]
-    return 2.2 if spec.get("bridge") else spec.get("north", DEFAULT_NORTH)
+    return BRIDGE_NORTH if spec.get("bridge") else spec.get("north", DEFAULT_NORTH)
 
 
 def spawn_name(side, other):

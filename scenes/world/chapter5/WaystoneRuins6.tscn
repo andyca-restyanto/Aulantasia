@@ -4,7 +4,6 @@
 [ext_resource type="Script" path="res://scripts/world/HD2DWorldEnvironment.gd" id="hd2dworldenvironment"]
 [ext_resource type="Material" path="res://assets/textures/mat_sand.tres" id="mat_sand"]
 [ext_resource type="Material" path="res://assets/textures/mat_patch_cobble.tres" id="mat_patch_cobble"]
-[ext_resource type="Material" path="res://assets/textures/mat_cave_rock.tres" id="mat_cave_rock"]
 [ext_resource type="Script" path="res://scripts/world/TownBoundary.gd" id="townboundary"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/CaveRock.tscn" id="caverock"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Fence.tscn" id="fence"]
@@ -25,26 +24,7 @@
 [ext_resource type="PackedScene" path="res://scenes/world/RandomLootChest.tscn" id="randomlootchest"]
 
 [sub_resource type="BoxShape3D" id="FloorShape"]
-size = Vector3(110, 1, 110)
-
-[sub_resource type="BoxMesh" id="Land_LandMain"]
-material = ExtResource("mat_sand")
-size = Vector3(52, 1.2, 13)
-
-[sub_resource type="PlaneMesh" id="Patch_Road"]
-material = ExtResource("mat_patch_cobble")
-size = Vector2(42, 3.0)
-
-[sub_resource type="BoxMesh" id="Land_CliffBase"]
-material = ExtResource("mat_cave_rock")
-size = Vector3(52, 1.2, 6)
-
-[sub_resource type="BoxMesh" id="Land_FarBank"]
-material = ExtResource("mat_sand")
-size = Vector3(52, 1.2, 8)
-
-[sub_resource type="BoxShape3D" id="RiverShape"]
-size = Vector3(60, 3, 8)
+size = Vector3(180, 1, 180)
 
 [sub_resource type="BoxShape3D" id="WestExitShape"]
 size = Vector3(1, 2, 3.8)
@@ -67,11 +47,43 @@ size = Vector3(0.8, 3, 9.2)
 [sub_resource type="BoxShape3D" id="BossTriggerShape"]
 size = Vector3(1.2, 2, 9.2)
 
+[sub_resource type="BoxMesh" id="Land_LandMain"]
+material = ExtResource("mat_sand")
+size = Vector3(112, 1.2, 86.4)
+
+[sub_resource type="PlaneMesh" id="Patch_Road1a"]
+material = ExtResource("mat_patch_cobble")
+size = Vector2(15.5, 3.0)
+
+[sub_resource type="PlaneMesh" id="Patch_Road2a"]
+material = ExtResource("mat_patch_cobble")
+size = Vector2(15.2, 3.0)
+
+[sub_resource type="PlaneMesh" id="Patch_Road3a"]
+material = ExtResource("mat_patch_cobble")
+size = Vector2(18.6, 3.0)
+
+[sub_resource type="PlaneMesh" id="Patch_Road4a"]
+material = ExtResource("mat_patch_cobble")
+size = Vector2(13.7, 3.0)
+
+[sub_resource type="PlaneMesh" id="Patch_RoadTurn1"]
+material = ExtResource("mat_patch_cobble")
+size = Vector2(3.0, 16.9)
+
+[sub_resource type="PlaneMesh" id="Patch_RoadTurn2"]
+material = ExtResource("mat_patch_cobble")
+size = Vector2(3.0, 13)
+
+[sub_resource type="PlaneMesh" id="Patch_RoadTurn3"]
+material = ExtResource("mat_patch_cobble")
+size = Vector2(3.0, 12.6)
+
 [node name="WaystoneRuins6" instance=ExtResource("fieldbase")]
 map_id = "southern_waystone_ruins_6"
 
 [node name="CameraRig" parent="."]
-follow_limits = Rect2(-15, -2.0, 30, 4.0)
+follow_limits = Rect2(-21, -11, 42, 21.2)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 script = ExtResource("hd2dworldenvironment")
@@ -107,87 +119,8 @@ directional_shadow_max_distance = 60.0
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, -0.500, 0.000)
 shape = SubResource("FloorShape")
 
-[node name="LandMain" type="MeshInstance3D" parent="Ground"]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, -0.600, -1.500)
-mesh = SubResource("Land_LandMain")
-
-[node name="Road" type="MeshInstance3D" parent="Ground"]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.010, 0.500)
-cast_shadow = 0
-mesh = SubResource("Patch_Road")
-instance_shader_parameters/half_size = Vector2(21.0, 1.5)
-
-[node name="CliffBase" type="MeshInstance3D" parent="Ground"]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, -0.600, -11.000)
-mesh = SubResource("Land_CliffBase")
-
-[node name="FarBank" type="MeshInstance3D" parent="Ground"]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, -0.600, 9.000)
-mesh = SubResource("Land_FarBank")
-
-[node name="River" type="CollisionShape3D" parent="Walls"]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.500, 9.600)
-shape = SubResource("RiverShape")
-
-[node name="North" type="Node3D" parent="Boundary"]
-script = ExtResource("townboundary")
-points = PackedVector2Array(-20.0, -4.6, 20.0, -4.6)
-trees = Array[PackedScene]([ExtResource("cavecliff")])
-tree_rows = 2
-tree_distance = 5.8
-tree_spacing = 2.4
-piece = ExtResource("caverock")
-piece_length = 1.6
-piece_offset = 2.0
-
-[node name="East" type="Node3D" parent="Boundary"]
-script = ExtResource("townboundary")
-points = PackedVector2Array(20.0, -4.6, 20.0, 4.6)
-trees = Array[PackedScene]([ExtResource("cavecliff")])
-tree_rows = 1
-tree_distance = 5.8
-tree_spacing = 2.4
-piece = ExtResource("caverock")
-piece_length = 1.6
-piece_offset = 2.0
-
-[node name="South" type="Node3D" parent="Boundary"]
-script = ExtResource("townboundary")
-points = PackedVector2Array(20.0, 4.6, -20.0, 4.6)
-trees = Array[PackedScene]([ExtResource("cavecliff")])
-tree_rows = 0
-tree_distance = 5.8
-tree_spacing = 2.4
-piece = ExtResource("fence")
-piece_length = 2.0
-
-[node name="WestSouth" type="Node3D" parent="Boundary"]
-script = ExtResource("townboundary")
-points = PackedVector2Array(-20.0, 4.6, -20.0, 2.6)
-trees = Array[PackedScene]([ExtResource("cavecliff")])
-tree_rows = 0
-tree_distance = 5.8
-tree_spacing = 2.4
-piece = ExtResource("fence")
-piece_length = 2.0
-
-[node name="WestNorth" type="Node3D" parent="Boundary"]
-script = ExtResource("townboundary")
-points = PackedVector2Array(-20.0, -1.6, -20.0, -4.6)
-
-[node name="WestNorthRocks" type="Node3D" parent="Boundary"]
-script = ExtResource("townboundary")
-points = PackedVector2Array(-20.0, -3.16, -20.0, -4.76)
-piece = ExtResource("caverock")
-piece_length = 1.6
-piece_offset = 2.0
-
-[node name="WestCap" type="Node3D" parent="Boundary"]
-script = ExtResource("townboundary")
-points = PackedVector2Array(-20.0, 2.6, -21.4, 2.6, -21.4, -1.6, -20.0, -1.6)
-
 [node name="WestExit" type="Area3D" parent="Story"]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -19.400, 0.000, 0.500)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -25.4, 0, 0.5)
 collision_layer = 0
 monitorable = false
 script = ExtResource("mapexit")
@@ -203,46 +136,34 @@ script = ExtResource("dialoguefacing")
 player = NodePath("../../Player")
 
 [node name="Light1" parent="Props" instance=ExtResource("lamp")]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -12.000, 0.000, -3.900)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -18, 0, -1.7)
 
 [node name="Light2" parent="Props" instance=ExtResource("lamp")]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.000, -3.900)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 2, 0, -5.5)
 
 [node name="Light3" parent="Props" instance=ExtResource("lamp")]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 12.000, 0.000, -3.900)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 18, 0, -12.9)
 
 [node name="Prop1" parent="Props" instance=ExtResource("rock")]
-transform = Transform3D(0.8660, 0, 0.5000, 0, 1.0000, 0, -0.5000, 0, 0.8660, -6.000, 0.000, 3.400)
+transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, -8, 0, 11.8)
 
 [node name="Prop2" parent="Props" instance=ExtResource("crate")]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 1.000, 0.000, 3.400)
-
-[node name="Pebble1" parent="Props" instance=ExtResource("rock")]
-transform = Transform3D(-0.6005, 0, -0.2214, 0, 0.6400, 0, 0.2214, 0, -0.6005, -15.280, 0.000, -3.480)
-
-[node name="Pebble2" parent="Props" instance=ExtResource("rock")]
-transform = Transform3D(0.4250, 0, -0.5308, 0, 0.6800, 0, 0.5308, 0, 0.4250, -2.720, 0.000, -3.710)
-
-[node name="Pebble3" parent="Props" instance=ExtResource("rock")]
-transform = Transform3D(0.2768, 0, -0.6538, 0, 0.7100, 0, 0.6538, 0, 0.2768, -3.700, 0.000, -3.930)
-
-[node name="Pebble4" parent="Props" instance=ExtResource("rock")]
-transform = Transform3D(-0.2838, 0, 0.6508, 0, 0.7100, 0, -0.6508, 0, -0.2838, -1.040, 0.000, -3.610)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3, 0, 1.8)
 
 [node name="Pebble5" parent="Props" instance=ExtResource("rock")]
-transform = Transform3D(-0.1231, 0, -0.7905, 0, 0.8000, 0, 0.7905, 0, -0.1231, 3.400, 0.000, -3.440)
+transform = Transform3D(-0.1231, 0, -0.7905, 0, 0.8, 0, 0.7905, 0, -0.1231, 5.4, 0, -5.04)
 
 [node name="Pebble6" parent="Props" instance=ExtResource("rock")]
-transform = Transform3D(0.6173, 0, 0.6272, 0, 0.8800, 0, -0.6272, 0, 0.6173, 8.780, 0.000, -3.200)
+transform = Transform3D(0.6173, 0, 0.6272, 0, 0.88, 0, -0.6272, 0, 0.6173, 10.78, 0, -4.8)
 
 [node name="GreatStone" parent="Props" instance=ExtResource("waystone")]
-transform = Transform3D(1.8000, 0, 0.0000, 0, 1.8000, 0, -0.0000, 0, 1.8000, 5.800, 0.000, -4.000)
+transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, -0, 0, 1.8, 7.8, 0, -5.6)
 
 [node name="GreatGlow" parent="Props" instance=ExtResource("waystoneglow")]
-transform = Transform3D(1.8000, 0, 0.0000, 0, 1.8000, 0, -0.0000, 0, 1.8000, 5.800, 0.000, -4.000)
+transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, -0, 0, 1.8, 7.8, 0, -5.6)
 
 [node name="Chains" type="Node3D" parent="Story"]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 5.800, 2.600, -4.000)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 7.8, 2.6, -5.6)
 script = ExtResource("flagvisibility")
 blocked_by_flag = "ch5_s4_boss_won"
 
@@ -263,14 +184,14 @@ transform = Transform3D(0.5, -0.866, 0, 0.866, 0.5, 0, 0, 0, 1, -2.5, 0.6, 1.2)
 mesh = SubResource("ChainMesh")
 
 [node name="Boss" parent="Actors" instance=ExtResource("npc")]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 8.000, 0.000, 0.500)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 10, 0, -1.1)
 npc_id = "boss_ch5_malakor"
 facing = 2
 blocked_by_flag = "ch5_s4_boss_won"
 dialogue_ids = Array[String](["ch5_s4_07_waystone_ruins"])
 
 [node name="BossGate" type="StaticBody3D" parent="Story"]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 9.600, 0.000, 0.000)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 11.6, 0, -1.6)
 script = ExtResource("flagbarrier")
 blocked_by_flag = "ch5_s4_boss_won"
 
@@ -288,7 +209,7 @@ transform = Transform3D(0.0000, 0, 1.0000, 0, 1.0000, 0, -1.0000, 0, 0.0000, 0.0
 transform = Transform3D(0.0000, 0, 1.0000, 0, 1.0000, 0, -1.0000, 0, 0.0000, 0.000, 0.000, 3.100)
 
 [node name="BossTrigger" type="Area3D" parent="Story"]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 4.400, 0.000, 0.000)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 6.4, 0, -1.6)
 collision_layer = 0
 monitorable = false
 script = ExtResource("storytrigger")
@@ -299,13 +220,279 @@ transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.0
 shape = SubResource("BossTriggerShape")
 
 [node name="MalakorBeaten" parent="Actors" instance=ExtResource("dialogueactor")]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 8.000, 0.000, 0.500)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 10, 0, -1.1)
 npc_id = "boss_ch5_malakor"
 dialogue_id = "ch5_s4_07b_count_stops"
 enter_node_id = "start"
 facing = 2
 
 [node name="Chest" parent="Actors" instance=ExtResource("randomlootchest")]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -11.000, 0.000, -3.000)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -13, 0, -5.5)
 chest_id = "ch5_waystone_ruins_6"
 loot_table_id = "ch5_waystone_ruins_6"
+
+[node name="CornerLight1" parent="Props" instance=ExtResource("lamp")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -11.600, 0.000, -6.300)
+
+[node name="CornerLight2" parent="Props" instance=ExtResource("lamp")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.600, 0.000, -2.400)
+
+[node name="CornerLight3" parent="Props" instance=ExtResource("lamp")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 16.200, 0.000, -12.000)
+
+[node name="LandMain" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, -0.600, -0.400)
+mesh = SubResource("Land_LandMain")
+
+[node name="Road1a" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -19.250, 0.010, 0.500)
+cast_shadow = 0
+mesh = SubResource("Patch_Road1a")
+instance_shader_parameters/half_size = Vector2(7.75, 1.5)
+
+[node name="Road2a" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -6.900, 0.010, 8.900)
+cast_shadow = 0
+mesh = SubResource("Patch_Road2a")
+instance_shader_parameters/half_size = Vector2(7.6, 1.5)
+
+[node name="Road3a" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 7.000, 0.010, -1.100)
+cast_shadow = 0
+mesh = SubResource("Patch_Road3a")
+instance_shader_parameters/half_size = Vector2(9.3, 1.5)
+
+[node name="Road4a" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 20.150, 0.010, -10.700)
+cast_shadow = 0
+mesh = SubResource("Patch_Road4a")
+instance_shader_parameters/half_size = Vector2(6.85, 1.5)
+
+[node name="RoadTurn1" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -13.000, 0.014, 1.950)
+cast_shadow = 0
+mesh = SubResource("Patch_RoadTurn1")
+instance_shader_parameters/half_size = Vector2(1.5, 8.45)
+
+[node name="RoadTurn2" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -0.800, 0.014, 3.900)
+cast_shadow = 0
+mesh = SubResource("Patch_RoadTurn2")
+instance_shader_parameters/half_size = Vector2(1.5, 6.5)
+
+[node name="RoadTurn3" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 14.800, 0.014, -5.900)
+cast_shadow = 0
+mesh = SubResource("Patch_RoadTurn3")
+instance_shader_parameters/half_size = Vector2(1.5, 6.3)
+
+[node name="Outline" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(-27.4, -1.6, -26, -1.6, -26, -2.4, -15, -2.4, -15, -7, -11, -7, -11, 6, -2.8, 6, -2.8, -3.1, 1.2, -3.1, 1.2, -6.2, 12.8, -6.2, 12.8, -12.7, 16.8, -12.7, 16.8, -13.6, 26, -13.6, 26, -8.2, 16.8, -8.2, 16.8, 0.9, 12.8, 0.9, 12.8, 3, 1.2, 3, 1.2, 10.9, -2.8, 10.9, -2.8, 12.8, -11, 12.8, -11, 10.9, -15, 10.9, -15, 3, -26, 3, -26, 2.6, -27.4, 2.6, -27.4, -1.6)
+
+[node name="Fence1" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(-26, -1.6, -26, -2.4)
+piece = ExtResource("fence")
+piece_length = 2
+
+[node name="Rock2" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(-27.333, -2.4, -17.067, -2.4)
+piece = ExtResource("caverock")
+piece_length = 1.467
+piece_offset = 2.0
+
+[node name="Rock3" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(-15, -4.15, -15, -8.05)
+piece = ExtResource("caverock")
+piece_length = 1.3
+piece_offset = 2.0
+
+[node name="Rock4" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(-16.25, -7, -9.75, -7)
+piece = ExtResource("caverock")
+piece_length = 1.3
+piece_offset = 2.0
+
+[node name="Rock5" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(-11, -8.371, -11, 3.971)
+piece = ExtResource("caverock")
+piece_length = 1.543
+piece_offset = 2.0
+
+[node name="Rock6" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(-9.35, 6, -4.85, 6)
+piece = ExtResource("caverock")
+piece_length = 1.5
+piece_offset = 2.0
+
+[node name="Rock7" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(-2.8, 4.32, -2.8, -4.32)
+piece = ExtResource("caverock")
+piece_length = 1.44
+piece_offset = 2.0
+
+[node name="Rock8" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(-3.85, -3.1, -1.15, -3.1)
+piece = ExtResource("caverock")
+piece_length = 0.9
+piece_offset = 2.0
+
+[node name="Rock9" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(1.2, -4.9, 1.2, -7.3)
+piece = ExtResource("caverock")
+piece_length = 1.2
+piece_offset = 2.0
+
+[node name="Rock10" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(-0.183, -6.2, 10.783, -6.2)
+piece = ExtResource("caverock")
+piece_length = 1.567
+piece_offset = 2.0
+
+[node name="Rock11" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(12.8, -7.833, 12.8, -13.967)
+piece = ExtResource("caverock")
+piece_length = 1.533
+piece_offset = 2.0
+
+[node name="Rock12" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(11.75, -12.7, 14.45, -12.7)
+piece = ExtResource("caverock")
+piece_length = 0.9
+piece_offset = 2.0
+
+[node name="Fence13" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(16.8, -12.7, 16.8, -13.6)
+piece = ExtResource("fence")
+piece_length = 2
+
+[node name="Rock14" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(15.471, -13.6, 27.129, -13.6)
+piece = ExtResource("caverock")
+piece_length = 1.457
+piece_offset = 2.0
+
+[node name="Rock15" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(26, -14.86, 26, -6.94)
+piece = ExtResource("caverock")
+piece_length = 1.32
+piece_offset = 2.0
+
+[node name="Fence16" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(26, -8.2, 16.8, -8.2)
+piece = ExtResource("fence")
+piece_length = 2
+
+[node name="Rock17" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(16.8, -1.6, 16.8, 2.0)
+piece = ExtResource("caverock")
+piece_length = 1.2
+piece_offset = 2.0
+
+[node name="Fence18" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(16.8, -8.2, 16.8, -3.06)
+piece = ExtResource("fence")
+piece_length = 2
+
+[node name="Fence19" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(16.8, 0.9, 12.8, 0.9)
+piece = ExtResource("fence")
+piece_length = 2
+
+[node name="Fence20" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(12.8, 0.9, 12.8, 3)
+piece = ExtResource("fence")
+piece_length = 2
+
+[node name="Fence21" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(12.8, 3, 1.2, 3)
+piece = ExtResource("fence")
+piece_length = 2
+
+[node name="Rock22" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(1.2, 9.6, 1.2, 12)
+piece = ExtResource("caverock")
+piece_length = 1.2
+piece_offset = 2.0
+
+[node name="Fence23" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(1.2, 3, 1.2, 8.14)
+piece = ExtResource("fence")
+piece_length = 2
+
+[node name="Fence24" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(1.2, 10.9, -2.8, 10.9)
+piece = ExtResource("fence")
+piece_length = 2
+
+[node name="Fence25" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(-2.8, 10.9, -2.8, 12.8)
+piece = ExtResource("fence")
+piece_length = 2
+
+[node name="Fence26" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(-2.8, 12.8, -11, 12.8)
+piece = ExtResource("fence")
+piece_length = 2
+
+[node name="Fence27" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(-11, 12.8, -11, 10.9)
+piece = ExtResource("fence")
+piece_length = 2
+
+[node name="Fence28" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(-11, 10.9, -15, 10.9)
+piece = ExtResource("fence")
+piece_length = 2
+
+[node name="Rock29" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(-15, 12, -15, 10)
+piece = ExtResource("caverock")
+piece_length = 1
+piece_offset = 2.0
+
+[node name="Fence30" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(-15, 7.96, -15, 3)
+piece = ExtResource("fence")
+piece_length = 2
+
+[node name="Fence31" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+points = PackedVector2Array(-15, 3, -26, 3)
+piece = ExtResource("fence")
+piece_length = 2
+
+[node name="Backdrop" type="Node3D" parent="Boundary"]
+script = ExtResource("townboundary")
+trees = Array[PackedScene]([ExtResource("cavecliff")])
+tree_spots = PackedVector2Array(-31.73, -8.3, -31.58, -11.9, -27.84, -8.3, -27.98, -11.9, -24.45, -8.3, -23.93, -11.9, -20.11, -11.9, -13.07, -12.9, -13.01, -16.5, -0.51, -12.6, 2.77, -12.1, 3.58, -15.7, 7.14, -15.7, 14.92, -22.2, 18.25, -19.5, 17.97, -23.1, 20.95, -19.5, 21.49, -23.1, 24.9, -19.5, 24.72, -23.1, 28.34, -23.1, 31.68, -19.5, 32, -23.1)

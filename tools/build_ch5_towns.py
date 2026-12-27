@@ -7,6 +7,7 @@ Kota Selatan berikutnya cukup ditambahkan di `TOWNS`.
 """
 import math
 import random
+import re
 
 import build_ch4_towns as towns
 from build_ch4_dungeons import tidy
@@ -904,15 +905,153 @@ def build_forge_hall():
     return f"{MAPS}chapter4/interiors/CinderholdHall.tscn", s
 
 
+def pitched(x, y, z, pitch):
+    """Transform yang diputar `pitch` derajat pada sumbu X (tepi yang jauh dari kamera turun bila negatif)."""
+    c, k = math.cos(math.radians(pitch)), math.sin(math.radians(pitch))
+    return f"Transform3D(1, 0, 0, 0, {c:.4f}, {-k:.4f}, 0, {k:.4f}, {c:.4f}, {x:.3f}, {y:.3f}, {z:.3f})"
+
+
+# Tinggi pelataran di atas kota, dan letak `WatchTower` di Cinderhold: sudut timur laut, menempel tembok utara.
+TOWER_HEIGHT = 7.0
+TOWER_SPOT = (23.0, -9.6)
+
+
+def town_view(s, town, spot, height, west):
+    """Salinan kota sebenarnya di node `View`, digeser supaya `spot` tepat di bawah titik nol peta ini.
+
+    Isinya tanah, jalan, tembok, dan bangunan dari `build_town()`, jadi selalu sama dengan kotanya. Benda di sebelah
+    barat `west`, yang tidak pernah masuk layar, dilewati."""
+    source = build_town(town)
+    s.node('[node name="View" type="Node3D" parent="."]', transform=xf(-spot[0], -height, -spot[1]))
+    used = []
+    for node in source.nodes:
+        header = node.split("\n")[0]
+        name, parent = re.search(r'name="([^"]+)"', header)[1], re.search(r'parent="([^"]+)"', header)
+        parent = parent[1] if parent else ""
+        if parent == "." and name in ("Ground", "Props", "Boundary"):
+            used.append(node.replace('parent="."', 'parent="View"', 1))
+        elif parent.split("/")[0] in ("Ground", "Props", "Boundary"):
+            place = re.search(r"transform = Transform3D\(([^)]*)\)", node)
+            x = float(place[1].split(",")[9]) if place else 0.0
+            if name.startswith("Ladder") or "props/WatchTower.tscn" in header or 'ExtResource("watchtower")' in header:
+                continue
+            if parent == "Props" and x < west:
+                continue
+            used.append(node.replace(f'parent="{parent}"', f'parent="View/{parent}"', 1))
+    body = "\n".join(used)
+    subs = {re.search(r'id="([^"]+)"', sub)[1]: sub for sub in source.subs}
+    wanted = [key for key in subs if f'SubResource("{key}")' in body]
+    body += "\n".join(subs[key] for key in wanted)
+    for path, key in source.ext_ids.items():
+        if f'ExtResource("{key}")' in body and path not in s.ext_ids:
+            s.ext_ids[path] = key
+            s.ext.append(next(line for line in source.ext if f'path="{path}"' in line))
+    s.subs += [subs[key] for key in wanted]
+    s.nodes += used
+
+
 def build_tower():
-    """Ruang jaga di menara: Sigrun membidik kakaknya dari jendela (5.5.5, bisa terlewat)."""
-    s = interior_scene("CinderholdTower", "southern_cinderhold_tower", "from_tower", (-3.9, 0, 0.4), "Cinderhold")
-    for n, (name, x, z) in enumerate((("Crate", 3.8, -2.4), ("Barrel", 2.7, -2.6), ("Sack", -3.9, -2.4), ("Stool", -1.0, -2.2)), start=1):
-        prop(s, f"Store{n}", f"{P}{name}.tscn", x, z)
+    """Pelataran atas menara jaga, terbuka: Sigrun membidik kakaknya di kota dari celah pagar barat (5.5.5, bisa terlewat).
+
+    Bentuknya mengikuti `WatchTower.tscn`: tiang dan papan kayu dengan atap merah. Atapnya hanya tampak di sisi belakang.
+    Di utara ada tembok kota dan lereng gunung; kotanya sendiri di barat dan selatan."""
+    s = Scene()
+    town = TOWNS["cinderhold"]
+    s.node(f'[node name="CinderholdTower" instance={s.res("PackedScene", "res://scenes/world/FieldBase.tscn")}]',
+           map_id='"southern_cinderhold_tower"')
+    s.node('[node name="Player" parent="."]', transform=xf(0, 0, 1.9), facing=4)
+    # Tajam sampai ke kota di bawah, supaya terbaca sebagai pemandangan dari ketinggian.
+    s.node('[node name="CameraRig" parent="."]', distance=12.0, dof_far_margin=16.0, dof_far_transition=22.0)
+    s.node('[node name="WorldEnvironment" type="WorldEnvironment" parent="."]',
+           script=s.res("Script", "res://scripts/world/HD2DWorldEnvironment.gd"), background_color=town["background"],
+           ambient_color=town["ambient"], ambient_energy=0.5, fog_color=town["fog"], fog_density=0.014, glow_intensity=0.6)
+    s.node('[node name="Sun" type="DirectionalLight3D" parent="."]',
+           transform="Transform3D(0.6428, 0.5693, -0.5126, 0, 0.6691, 0.7431, 0.766, -0.4777, 0.4301, 0, 12, 0)",
+           light_color=town["sun"][0], light_energy=town["sun"][1], shadow_enabled="true", shadow_blur=1.5,
+           directional_shadow_mode=2, directional_shadow_max_distance=60.0)
+    for name in ("Deck", "Props"):
+        s.node(f'[node name="{name}" type="Node3D" parent="."]')
+    town_view(s, "cinderhold", TOWER_SPOT, TOWER_HEIGHT, -8.0)
+
+    planks, wood, roof = (s.res("Material", f"res://assets/textures/mat_{m}.tres") for m in ("planks", "wood", "roof_red"))
+
+    def box(name, material, position, size):
+        part(s, name, "BoxMesh", material, position, parent="Deck", size="Vector3({}, {}, {})".format(*size))
+
+    box("Floor", planks, (0, -0.1, 0), (8.6, 0.2, 5.8))
+    box("Rim", wood, (0, -0.36, 0), (8.4, 0.3, 5.6))
+    # Pagar papan setinggi dada; celah bidik Sigrun lebih rendah.
+    for name, x, z, w, d, h in (("RailBack", 0, -2.82, 8.24, 0.1, 0.86), ("RailRight", 4.24, 0, 0.1, 5.36, 0.86),
+                                ("RailLeftBack", -4.24, -2.04, 0.1, 1.28, 0.86), ("RailLeftGap", -4.24, -0.6, 0.1, 1.6, 0.4),
+                                ("RailLeftFront", -4.24, 1.44, 0.1, 2.48, 0.86)):
+        box(name, planks, (x, h / 2, z), (w, h, d))
+        box(f"{name}Cap", wood, (x, h + 0.04, z), (max(w, 0.2), 0.08, max(d, 0.2)))
+    # Sisi kamera hanya balok rendah, dengan celah tangga turun di tengah.
+    for name, x in (("SillLeft", -2.5), ("SillRight", 2.5)):
+        box(name, wood, (x, 0.12, 2.8), (3.2, 0.24, 0.16))
+    for n, (x, z) in enumerate(((-4.24, -2.82), (4.24, -2.82), (-4.24, 2.8), (4.24, 2.8)), start=1):
+        box(f"Post{n}", wood, (x, 1.38, z), (0.24, 2.76, 0.24))
+    box("BeamBack", wood, (0, 2.87, -2.82), (8.9, 0.22, 0.26))
+    for name, x in (("BeamLeft", -4.24), ("BeamRight", 4.24)):
+        box(name, wood, (x, 2.87, 0.13), (0.26, 0.22, 5.58))
+    eave = s.sub("BoxMesh", "EaveMesh", material=roof, size="Vector3(9.9, 0.1, 1.5)")
+    s.node('[node name="Eave" type="MeshInstance3D" parent="Deck"]', transform=pitched(0, 3.1, -3.1, -32), mesh=eave)
+    # Tangga: dua tiang yang menyembul di celah dan berdiri di tanah, dengan anak tangga sampai ke bawah.
+    for name, x in (("LadderLeft", -0.62), ("LadderRight", 0.62)):
+        box(name, wood, (x, (0.7 - TOWER_HEIGHT) / 2, 3.06), (0.12, TOWER_HEIGHT + 0.7, 0.12))
+    for n in range(int((TOWER_HEIGHT - 0.3) / 0.32)):
+        box(f"Rung{n + 1}", wood, (0, -0.12 - n * 0.32, 3.06), (1.12, 0.09, 0.09))
+    # Kaki menara sampai ke tanah, dengan balok pengikat di tengahnya.
+    for n, (x, z) in enumerate(((-3.9, -2.5), (3.9, -2.5), (-3.9, 2.5), (3.9, 2.5)), start=1):
+        box(f"Leg{n}", wood, (x, -0.51 - (TOWER_HEIGHT - 0.51) / 2, z), (0.36, TOWER_HEIGHT - 0.51, 0.36))
+        box(f"Foot{n}", s.res("Material", "res://assets/textures/mat_stone_brick.tres"), (x, 0.15 - TOWER_HEIGHT, z), (0.8, 0.3, 0.8))
+    for n, y in enumerate((-2.4, -4.8), start=1):
+        for name, z in (("Front", 2.5), ("Back", -2.5)):
+            box(f"Tie{name}{n}", wood, (0, y, z), (7.44, 0.22, 0.2))
+        for name, x in (("Left", -3.9), ("Right", 3.9)):
+            box(f"Tie{name}{n}", wood, (x, y, 0), (0.2, 0.22, 4.64))
+
+    # Lantai di balik dan di bawah tepi tetap rata supaya pemain tidak jatuh sebelum pindah peta.
+    s.node('[node name="Bounds" type="StaticBody3D" parent="."]')
+    for n, (position, size) in enumerate((((0, -0.5, 0), (11, 1, 10)), ((-4.69, 2, 0), (1, 4, 8)), ((4.69, 2, 0), (1, 4, 8)), ((0, 2, -3.27), (9, 4, 1)),
+                                          ((-2.7, 2, 3.22), (3.8, 4, 1)), ((2.7, 2, 3.22), (3.8, 4, 1)), ((0, 2, 4.1), (1.6, 4, 1))), start=1):
+        s.node(f'[node name="Shape{n}" type="CollisionShape3D" parent="Bounds"]', transform=xf(*position),
+               shape=s.sub("BoxShape3D", f"Bound{n}", size="Vector3({}, {}, {})".format(*size)))
+
+    # Lereng gunung di luar tembok utara dan timur kota.
+    slope = [(-34.0 + n * 4.6, -22.0 - n % 3) for n in range(13)] + [(21.0 + n % 2, -16.0 + n * 5.0) for n in range(4)]
+    for n, (x, z) in enumerate(slope):
+        prop(s, f"Slope{n + 1}", P + "Cliff.tscn", x + TOWER_SPOT[0], z + TOWER_SPOT[1], n * 47, 1.5, parent="View")
+    for n in range(14):
+        prop(s, f"SlopeTop{n + 1}", P + "Cliff.tscn", -36.0 + n * 4.8 + TOWER_SPOT[0], -27.5 - n % 2 + TOWER_SPOT[1], n * 71, 2.4, parent="View")
+
+    # Perlengkapan jaga, dan tempat Sigrun bermalam tiga hari.
+    prop(s, "Bell", P + "FogBell.tscn", 3.2, -2.2, 0, 0.8)
+    prop(s, "Torch", P + "Torch.tscn", -3.85, -2.35)
+    prop(s, "Bolts", P + "Crate.tscn", -3.6, 0.8, 0, 0.7)
+    prop(s, "Barrel", P + "Barrel.tscn", -0.6, -2.3, 0, 0.9)
+    prop(s, "Seat", P + "Stool.tscn", -2.5, -2.1)
+    red, cream, shaft, clay = (solid(s, n, c) for n, c in (("BedRed", "0.5, 0.2, 0.17, 1"), ("BedCream", "0.8, 0.72, 0.58, 1"),
+                                                           ("BoltShaft", "0.5, 0.33, 0.18, 1"), ("BowlClay", "0.6, 0.36, 0.24, 1")))
+    part(s, "Bedroll", "BoxMesh", red, (3.5, 0.06, 0.5), parent="Props", size="Vector3(0.85, 0.12, 1.7)")
+    part(s, "Blanket", "BoxMesh", cream, (3.5, 0.09, 0.0), parent="Props", size="Vector3(0.89, 0.12, 0.3)")
+    part(s, "Pillow", "BoxMesh", cream, (3.5, 0.17, -0.36), parent="Props", size="Vector3(0.6, 0.12, 0.3)")
+    part(s, "Bowl", "CylinderMesh", clay, (2.8, 0.06, 0.1), parent="Props", top_radius=0.15, bottom_radius=0.08, height=0.12, radial_segments=12)
+    head = solid(s, "BoltHead", "0.7, 0.72, 0.76, 1", 0.4)
+    for n in range(3):
+        part(s, f"Bolt{n + 1}", "BoxMesh", shaft, (-3.6, 0.61, 0.68 + n * 0.12), parent="Props", size="Vector3(0.46, 0.03, 0.03)")
+        part(s, f"BoltHead{n + 1}", "BoxMesh", head, (-3.34, 0.61, 0.68 + n * 0.12), parent="Props", size="Vector3(0.08, 0.05, 0.05)")
+
+    s.node(f'[node name="LootChest" parent="." instance={s.res("PackedScene", "res://scenes/world/RandomLootChest.tscn")}]',
+           transform=xf(1.0, 0, -2.2), chest_id='"southern_cinderhold_tower"', loot_table_id='"southern_cinderhold_tower"')
+    s.node('[node name="ExitDoor" type="Area3D" parent="."]', transform=xf(0, 0, 3.2), collision_layer=0, monitorable="false",
+           script=s.res("Script", "res://scripts/world/MapExit.gd"), target_scene_path=f'"{MAPS}chapter4/Cinderhold.tscn"', spawn_id='"from_tower"')
+    s.node('[node name="CollisionShape3D" type="CollisionShape3D" parent="ExitDoor"]', transform=xf(0, 1, 0),
+           shape=s.sub("BoxShape3D", "ExitShape", size="Vector3(1.4, 2, 0.5)"))
     dialogue = "ch5_s5_05_sigrun_shot"
     towns.story_nodes(s, [
-        flagged("recruit", "Sigrun", (0.4, -1.7), until="ch5_sub_sigrun_locked", npc_id="char_ch5_sigrun", facing="up", dialogue_ids=[dialogue]),
-        actor("BrokkTower", "npc_ch5_cinder_brokk", dialogue, (1.9, 0.0), "brokk", (0.2, 2.0), facing="left", leaves=False),
+        flagged("recruit", "Sigrun", (-3.2, -0.6), until="ch5_sub_sigrun_locked", npc_id="char_ch5_sigrun", facing="left", dialogue_ids=[dialogue]),
+        actor("BrokkTower", "npc_ch5_cinder_brokk", dialogue, (-0.9, -0.6), "brokk", (0.9, 3.2), facing="left", leaves=False),
         {"kind": "trigger", "name": "ShotTrigger", "dialogue_id": dialogue, "position": (0.0, -20.0)}], ".", ".")
     return f"{MAPS}chapter4/interiors/CinderholdTower.tscn", s
 
@@ -1422,7 +1561,7 @@ def write(path, scene):
         text = text.replace("props/Bush.tscn", "props/Rock.tscn")
     if path.endswith("/Palmreach.tscn"):
         text = text.replace("props/Bush.tscn", "props/Coral.tscn")
-    if path.endswith("/Cinderhold.tscn"):
+    if path.endswith(("/Cinderhold.tscn", "/CinderholdTower.tscn")):
         # Kota di lereng gunung api: lava menggantikan air, batu menggantikan semak.
         text = text.replace("mat_water.tres", "mat_lava.tres").replace("props/Bush.tscn", "props/Rock.tscn")
     target = ROOT / path.replace("res://", "").replace("chapter4", "chapter5")

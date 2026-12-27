@@ -63,6 +63,9 @@ rings = 16
 ring_segments = 8
 material = SubResource("GatePost1Iron")
 
+[sub_resource type="BoxShape3D" id="GatePost1Shape"]
+size = Vector3(0.64, 1.2, 0.36)
+
 [sub_resource type="StandardMaterial3D" id="GatePost2Stone"]
 albedo_color = Color(0.42, 0.4, 0.42, 1)
 
@@ -83,6 +86,9 @@ outer_radius = 0.3
 rings = 16
 ring_segments = 8
 material = SubResource("GatePost2Iron")
+
+[sub_resource type="BoxShape3D" id="GatePost2Shape"]
+size = Vector3(0.64, 1.2, 0.36)
 
 [sub_resource type="StandardMaterial3D" id="GatePost3Stone"]
 albedo_color = Color(0.42, 0.4, 0.42, 1)
@@ -105,6 +111,9 @@ rings = 16
 ring_segments = 8
 material = SubResource("GatePost3Iron")
 
+[sub_resource type="BoxShape3D" id="GatePost3Shape"]
+size = Vector3(0.64, 1.2, 0.36)
+
 [sub_resource type="BoxShape3D" id="SiegeShape"]
 size = Vector3(1.2, 2, 9.2)
 
@@ -112,7 +121,7 @@ size = Vector3(1.2, 2, 9.2)
 map_id = "southern_cinderhold_bridge"
 
 [node name="CameraRig" parent="."]
-follow_limits = Rect2(-15, -2.0, 30, 4.0)
+follow_limits = Rect2(-15, 0.4, 30, 1.6)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 script = ExtResource("hd2dworldenvironment")
@@ -178,7 +187,7 @@ shape = SubResource("RiverShape")
 
 [node name="North" type="Node3D" parent="Boundary"]
 script = ExtResource("townboundary")
-points = PackedVector2Array(-20.0, -4.6, 20.0, -4.6)
+points = PackedVector2Array(-20.0, -2.2, 20.0, -2.2)
 trees = Array[PackedScene]([ExtResource("rock")])
 tree_rows = 0
 tree_distance = 2.2
@@ -188,7 +197,7 @@ piece_length = 1.6
 
 [node name="EastNorth" type="Node3D" parent="Boundary"]
 script = ExtResource("townboundary")
-points = PackedVector2Array(20.0, -4.6, 20.0, -1.6)
+points = PackedVector2Array(20.0, -2.2, 20.0, -1.6)
 trees = Array[PackedScene]([ExtResource("rock")])
 tree_rows = 0
 tree_distance = 2.2
@@ -218,7 +227,7 @@ piece_length = 2.0
 
 [node name="West" type="Node3D" parent="Boundary"]
 script = ExtResource("townboundary")
-points = PackedVector2Array(-20.0, 3.0, -20.0, -4.6)
+points = PackedVector2Array(-20.0, 3.0, -20.0, -2.2)
 trees = Array[PackedScene]([ExtResource("rock")])
 tree_rows = 0
 tree_distance = 2.2
@@ -303,41 +312,98 @@ transform = Transform3D(-0.2084, 0, 1.1818, 0, 1.2000, 0, -1.1818, 0, -0.2084, -
 [node name="Crag3" parent="Props" instance=ExtResource("cliff")]
 transform = Transform3D(-1.0392, 0, 0.6000, 0, 1.2000, 0, -0.6000, 0, -1.0392, 10.000, -0.800, -11.600)
 
-[node name="GatePost1" type="MeshInstance3D" parent="Props"]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -8.000, 0.400, -1.950)
+[node name="GatePost1" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -8.000, 0.000, -1.950)
+
+[node name="Post" type="MeshInstance3D" parent="Props/GatePost1"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.400, 0.000)
 mesh = SubResource("GatePost1PostMesh")
 
 [node name="Ring" type="MeshInstance3D" parent="Props/GatePost1"]
-transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.42, 0.1)
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.82, 0.1)
 mesh = SubResource("GatePost1RingMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/GatePost1"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.600, 0.020)
+shape = SubResource("GatePost1Shape")
 
 [node name="LavaGate1" parent="Story" instance=ExtResource("inspectable")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -8.000, 0.000, -1.100)
 dialogue_id = "field_ch5_cinder_gate_1"
+required_flag = "ch5_s5_08_started"
+blocked_by_flag = "ch5_s5_08_done"
 
-[node name="GatePost2" type="MeshInstance3D" parent="Props"]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.400, -1.950)
+[node name="LavaGate1Idle" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -8.000, 0.000, -1.100)
+dialogue_id = "inspect_ch5_cinder_gate_before"
+blocked_by_flag = "ch5_s5_08_started"
+
+[node name="LavaGate1Set" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -8.000, 0.000, -1.100)
+dialogue_id = "inspect_ch5_cinder_gate_done"
+required_flag = "ch5_s5_08_done"
+
+[node name="GatePost2" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.000, -1.950)
+
+[node name="Post" type="MeshInstance3D" parent="Props/GatePost2"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.400, 0.000)
 mesh = SubResource("GatePost2PostMesh")
 
 [node name="Ring" type="MeshInstance3D" parent="Props/GatePost2"]
-transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.42, 0.1)
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.82, 0.1)
 mesh = SubResource("GatePost2RingMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/GatePost2"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.600, 0.020)
+shape = SubResource("GatePost2Shape")
 
 [node name="LavaGate2" parent="Story" instance=ExtResource("inspectable")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.000, -1.100)
 dialogue_id = "field_ch5_cinder_gate_2"
+required_flag = "ch5_s5_08_started"
+blocked_by_flag = "ch5_s5_08_done"
 
-[node name="GatePost3" type="MeshInstance3D" parent="Props"]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 8.000, 0.400, -1.950)
+[node name="LavaGate2Idle" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.000, -1.100)
+dialogue_id = "inspect_ch5_cinder_gate_before"
+blocked_by_flag = "ch5_s5_08_started"
+
+[node name="LavaGate2Set" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.000, -1.100)
+dialogue_id = "inspect_ch5_cinder_gate_done"
+required_flag = "ch5_s5_08_done"
+
+[node name="GatePost3" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 8.000, 0.000, -1.950)
+
+[node name="Post" type="MeshInstance3D" parent="Props/GatePost3"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.400, 0.000)
 mesh = SubResource("GatePost3PostMesh")
 
 [node name="Ring" type="MeshInstance3D" parent="Props/GatePost3"]
-transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.42, 0.1)
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.82, 0.1)
 mesh = SubResource("GatePost3RingMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/GatePost3"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.600, 0.020)
+shape = SubResource("GatePost3Shape")
 
 [node name="LavaGate3" parent="Story" instance=ExtResource("inspectable")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 8.000, 0.000, -1.100)
 dialogue_id = "field_ch5_cinder_gate_3"
+required_flag = "ch5_s5_08_started"
+blocked_by_flag = "ch5_s5_08_done"
+
+[node name="LavaGate3Idle" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 8.000, 0.000, -1.100)
+dialogue_id = "inspect_ch5_cinder_gate_before"
+blocked_by_flag = "ch5_s5_08_started"
+
+[node name="LavaGate3Set" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 8.000, 0.000, -1.100)
+dialogue_id = "inspect_ch5_cinder_gate_done"
+required_flag = "ch5_s5_08_done"
 
 [node name="WestBar1" parent="Props" instance=ExtResource("barricade")]
 transform = Transform3D(0.0000, 0, 1.0000, 0, 1.0000, 0, -1.0000, 0, 0.0000, -15.400, 0.000, -1.000)
