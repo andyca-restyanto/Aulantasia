@@ -1,7 +1,8 @@
 class_name LiftRideCutscene
 extends FieldCutscene
 ## Rombongan naik lift rantai: Raiden dan rekan-rekannya berjalan masuk satu per satu, operatornya
-## menyusul terakhir, lalu lift turun ke lubangnya bersama semua yang berdiri di lantainya.
+## menyusul terakhir, lalu lift turun (atau naik, bila `depth` negatif) bersama semua yang berdiri di lantainya.
+## Tanpa operator yang tampil, hanya Raiden dan rekan yang sedang tampil yang naik.
 ##
 ## Tiap babak satu node dengan `cutscene_id` sendiri; `lift`, `operator`, dan titiknya sama. Letak node ini
 ## adalah pusat lantai lift di permukaan tanah, dan menjadi titik pandang kamera selama adegannya.
@@ -9,7 +10,7 @@ extends FieldCutscene
 enum Act {
 	## Semua berjalan masuk ke lift.
 	BOARD,
-	## Lift turun bersama penumpangnya.
+	## Lift bergerak sejauh `depth` bersama penumpangnya.
 	DESCEND,
 }
 
@@ -26,7 +27,7 @@ const JOLT_SECONDS: float = 0.16
 
 @export_group("Naik")
 @export var dialogue_id: String = ""
-## NPC yang menjalankan lift; ia masuk paling akhir.
+## NPC yang menjalankan lift; ia masuk paling akhir. Kosong atau tersembunyi = lift dijalankan sendiri.
 @export var operator: NPCInteractable
 ## Titik di depan pintu lift, relatif terhadap node ini.
 @export var door_offset: Vector3 = Vector3(2.2, 0.0, 0.0)
@@ -41,7 +42,8 @@ const JOLT_SECONDS: float = 0.16
 @export_range(0.0, 3.0, 0.05, "suffix:s") var interval: float = 0.45
 
 @export_group("Turun")
-@export_range(0.5, 20.0, 0.1, "suffix:m") var depth: float = 6.0
+## Negatif = lift naik.
+@export_range(-20.0, 20.0, 0.1, "suffix:m") var depth: float = 6.0
 @export_range(0.5, 12.0, 0.1, "suffix:s") var descend_seconds: float = 4.6
 ## Rantai lift; ujung atasnya tetap di `chain_top` selama lift turun.
 @export var chains: Array[MeshInstance3D] = []
@@ -68,7 +70,8 @@ func _play() -> void:
 
 func _board() -> void:
 	camera_rig.target = self
-	var guide: DialogueActor = _replace_operator()
+	var guide: DialogueActor = (
+		_replace_operator() if operator != null and operator.visible else null)
 	var party: Array[DialogueActor] = _get_party(guide)
 	_walking_count = party.size() + 1
 	_walk_player()
@@ -76,10 +79,11 @@ func _board() -> void:
 		_walk_actor(party[index], party_spots[index], (index + 1) * interval)
 	while _walking_count > 0:
 		await get_tree().process_frame
-	_walking_count = 1
-	_walk_actor(guide, operator_spot, 0.25)
-	while _walking_count > 0:
-		await get_tree().process_frame
+	if guide != null:
+		_walking_count = 1
+		_walk_actor(guide, operator_spot, 0.25)
+		while _walking_count > 0:
+			await get_tree().process_frame
 	await _wait(0.4)
 
 

@@ -18,6 +18,7 @@
 [ext_resource type="PackedScene" path="res://scenes/world/props/Minecart.tscn" id="minecart"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Rock.tscn" id="rock"]
 [ext_resource type="PackedScene" path="res://scenes/world/NPC.tscn" id="npc"]
+[ext_resource type="PackedScene" path="res://scenes/world/Inspectable.tscn" id="inspectable"]
 [ext_resource type="Script" path="res://scripts/world/StoryTrigger.gd" id="storytrigger"]
 [ext_resource type="Material" path="res://assets/textures/mat_prop_wood.tres" id="mat_prop_wood"]
 [ext_resource type="Material" path="res://assets/textures/mat_prop_iron.tres" id="mat_prop_iron"]
@@ -297,6 +298,11 @@ transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -7.
 npc_id = "char_ch5_gimble"
 facing = 6
 dialogue_ids = Array[String](["ch5_s6_01_under_mountain"])
+blocked_by_flag = "ch5_s6_lift_ridden"
+
+[node name="LiftDown" parent="Story" instance=ExtResource("inspectable")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -8.000, 0.000, 0.500)
+dialogue_id = "field_ch5_deep_lift_down"
 
 [node name="LiftTrigger" type="Area3D" parent="Story"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -4.600, 0.000, 0.000)

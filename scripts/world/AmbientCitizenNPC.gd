@@ -37,10 +37,10 @@ var _stand_height: float = 0.0
 func _ready() -> void:
 	super()
 	_sprite.modulate = _tint
-	_stand_height = _sprite.position.y
 	_rest_facing = facing
 	if _is_seated:
 		_sprite.show_seated(facing)
+	_stand_height = _sprite.position.y
 	if _is_walking():
 		# Pemain bisa menembus warga yang berjalan, jadi jalannya tidak pernah terhalang.
 		_body.collision_layer = 0

@@ -49948,6 +49948,13 @@
           "emotion": "angry",
           "portrait_side": "right",
           "text": "...Kalau kalian menginginkan tabungnya, rebutlah dariku!",
+          "actions": [
+            {
+              "type": "play_cutscene",
+              "cutscene_id": "morgrund_steam_escape",
+              "pause_dialogue": true
+            }
+          ],
           "next_node": "l11"
         },
         {
@@ -49956,7 +49963,7 @@
           "speaker_name": "",
           "emotion": "neutral",
           "portrait_side": "left",
-          "text": "Uap memenuhi ruangan. Saat uapnya hilang, Morgrund sudah tidak ada.",
+          "text": "Uapnya mulai menipis. Morgrund sudah lari keluar dari balai.",
           "next_node": "l12"
         },
         {
@@ -49979,6 +49986,64 @@
             {
               "type": "set_flag",
               "flag_name": "ch5_s6_06_done",
+              "value": true
+            }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "ch5_s6_06b_tunnel_chase": {
+      "trigger_condition": {
+        "required_flag": "ch5_s6_06_done",
+        "blocked_by_flag": "ch5_s6_chase_seen"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "char_ch5_hargrim",
+          "speaker_name": "Hargrim",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Itu dia! Morgrund, berhenti!",
+          "next_node": "l01"
+        },
+        {
+          "node_id": "l01",
+          "speaker_id": "npc_ch5_deep_morgrund",
+          "speaker_name": "Thane Morgrund",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Tidak akan! Dengan zirah uap leluhur, kalian semua tidak bisa menghentikanku!",
+          "actions": [
+            {
+              "type": "play_cutscene",
+              "cutscene_id": "morgrund_door_escape",
+              "pause_dialogue": true
+            }
+          ],
+          "next_node": "l02"
+        },
+        {
+          "node_id": "l02",
+          "speaker_id": "char_ch5_hargrim",
+          "speaker_name": "Hargrim",
+          "emotion": "angry",
+          "portrait_side": "right",
+          "text": "Dia masuk ke Lorong Seribu Palu. Pintu itu tidak bisa dikunci dari dalam.",
+          "next_node": "l03"
+        },
+        {
+          "node_id": "l03",
+          "speaker_id": "hero_01",
+          "speaker_name": "Raiden",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Kita kejar sekarang, lewat pintu batu di dinding utara itu!",
+          "actions": [
+            {
+              "type": "set_flag",
+              "flag_name": "ch5_s6_chase_seen",
               "value": true
             }
           ],
@@ -50532,6 +50597,120 @@
           "emotion": "neutral",
           "portrait_side": "right",
           "text": "Aku sedang memeriksa rem lift ini. Tenang, liftnya aman!",
+          "next_node": null
+        }
+      ]
+    },
+    "field_ch5_deep_lift_down": {
+      "trigger_condition": {
+        "required_flag": "ch5_s6_lift_ridden"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Lift rantai ini turun ke kota Deepanvil. Turun sekarang?",
+          "choices": [
+            {
+              "label": "Turun ke kota.",
+              "actions": [
+                {
+                  "type": "play_cutscene",
+                  "cutscene_id": "deepanvil_lift_board",
+                  "pause_dialogue": true
+                }
+              ],
+              "next_node": "go"
+            },
+            {
+              "label": "Nanti saja.",
+              "next_node": null
+            }
+          ],
+          "next_node": null
+        },
+        {
+          "node_id": "go",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Rantai mulai bergerak, dan lift turun ke dalam gunung.",
+          "enter_actions": [
+            {
+              "type": "play_cutscene",
+              "cutscene_id": "deepanvil_lift_descend",
+              "pause_dialogue": true
+            }
+          ],
+          "actions": [
+            {
+              "type": "change_scene",
+              "scene_path": "res://scenes/world/chapter5/Deepanvil.tscn",
+              "spawn_id": "from_world",
+              "fade_seconds": 0.8
+            }
+          ],
+          "next_node": null
+        }
+      ]
+    },
+    "field_ch5_deep_lift_up": {
+      "trigger_condition": {
+        "required_flag": "ch5_s6_lift_ridden"
+      },
+      "nodes": [
+        {
+          "node_id": "start",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Lift rantai ini satu-satunya jalan keluar dari Deepanvil. Naik ke mulut gunung?",
+          "choices": [
+            {
+              "label": "Naik ke luar.",
+              "actions": [
+                {
+                  "type": "play_cutscene",
+                  "cutscene_id": "deepanvil_lift_board",
+                  "pause_dialogue": true
+                }
+              ],
+              "next_node": "go"
+            },
+            {
+              "label": "Nanti saja.",
+              "next_node": null
+            }
+          ],
+          "next_node": null
+        },
+        {
+          "node_id": "go",
+          "speaker_id": "narrator",
+          "speaker_name": "",
+          "emotion": "neutral",
+          "portrait_side": "left",
+          "text": "Rantai mulai bergerak, dan lift naik ke mulut gunung.",
+          "enter_actions": [
+            {
+              "type": "play_cutscene",
+              "cutscene_id": "deepanvil_lift_ascend",
+              "pause_dialogue": true
+            }
+          ],
+          "actions": [
+            {
+              "type": "change_scene",
+              "scene_path": "res://scenes/world/chapter5/DeepanvilLift.tscn",
+              "spawn_id": "from_lift",
+              "fade_seconds": 0.8
+            }
+          ],
           "next_node": null
         }
       ]

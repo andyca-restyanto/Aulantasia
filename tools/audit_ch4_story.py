@@ -220,7 +220,31 @@ for fn in glob.glob(os.path.join(ROOT, f'scenes/world/chapter{CHAPTER}/**/*.tscn
                  if abs(float(m.split(',')[0])) > abs(float(m.split(',')[2])) * 0.5]
         if npc and moves and not has_side_art(npc.group(1)):
             crabs.append(f"{os.path.basename(fn)}: {block.split(chr(34))[1]} ({npc.group(1)})")
-print('\n== Berjalan tanpa gambar menyamping ==')
+
+
+def walker_problem(npc_id):
+    """Warga berjalan wajib punya gambar asli untuk semua arah, dan tidak meminjam sprite tokoh Gema."""
+    assets = actors.get(npc_id, {}).get('assets', {})
+    paths = [(assets.get(key) or '').replace('res://', '') for key in ('overworld_sprite', 'sprite_sheet')]
+    path = next((p for p in paths if p and os.path.exists(os.path.join(ROOT, p))), '')
+    if not path:
+        return 'tidak punya sheet'
+    if npc_id.startswith('char_') or os.path.basename(path).startswith(('char_', 'hero_')):
+        return 'sprite tokoh Gema'
+    with Image.open(os.path.join(ROOT, path)) as image:
+        notes = dict(image.info)
+    if notes.get('aulantasia_recolor', '').startswith(('char_', 'hero_')):
+        return 'recolor tokoh Gema'
+    # Sheet peta yang sebagian arahnya dipinjam atau dihitung dari gambar depan ditandai pembuatnya.
+    return notes.get('aulantasia_placeholder', '')
+
+
+for town, citizens in J('ambient_npcs.json')['towns'].items():
+    for citizen in citizens:
+        problem = walker_problem(citizen['sprite_id']) if 'waypoints' in citizen else ''
+        if problem:
+            crabs.append(f"{town}: warga {citizen['sprite_id']} ({problem})")
+print('\n== Berjalan tanpa gambar lengkap semua arah ==')
 print('\n'.join('  ' + c for c in crabs) or '  tidak ada')
 if crabs:
     sys.exit(1)

@@ -1,0 +1,63 @@
+[gd_scene format=3]
+
+[sub_resource type="Gradient" id="Gradient_1"]
+offsets = PackedFloat32Array(0, 0.45, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.5, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_2"]
+gradient = SubResource("Gradient_1")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("GradientTexture2D_2")
+billboard_mode = 3
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_4"]
+material = SubResource("StandardMaterial3D_3")
+size = Vector2(1.0, 1.0)
+
+[sub_resource type="Gradient" id="Gradient_5"]
+offsets = PackedFloat32Array(0, 0.15, 0.5, 1)
+colors = PackedColorArray(0.8, 0.82, 0.86, 0, 0.8, 0.82, 0.86, 0.36, 0.74, 0.76, 0.82, 0.24, 0.7, 0.72, 0.8, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_6"]
+gradient = SubResource("Gradient_5")
+
+[sub_resource type="Curve" id="Curve_7"]
+_data = [Vector2(0, 0.25), 0.0, 1.6, 0, 0, Vector2(1, 1), 0.3, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_8"]
+curve = SubResource("Curve_7")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_9"]
+emission_shape = 3
+emission_box_extents = Vector3(0.05, 0.05, 0.05)
+direction = Vector3(0, 0.25, 1)
+spread = 16.0
+initial_velocity_min = 2.4
+initial_velocity_max = 4.4
+gravity = Vector3(0, 0.3, 0)
+damping_min = 1.6
+damping_max = 2.2
+scale_min = 0.5
+scale_max = 1.1
+scale_curve = SubResource("CurveTexture_8")
+color_ramp = SubResource("GradientTexture1D_6")
+
+[node name="SteamJet" type="GPUParticles3D"]
+cast_shadow = 0
+emitting = false
+amount = 80
+lifetime = 1.3
+visibility_aabb = AABB(-6, -1, -4, 12, 5, 9)
+process_material = SubResource("ParticleProcessMaterial_9")
+draw_pass_1 = SubResource("QuadMesh_4")

@@ -8,7 +8,7 @@
 radius = 0.8
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_2"]
-size = Vector3(0.9, 0.8, 0.6)
+size = Vector3(0.558, 0.496, 0.372)
 
 [node name="RandomLootChest" type="Area3D"]
 collision_layer = 2
@@ -18,21 +18,23 @@ script = ExtResource("1_randomlootchest")
 prompt_key = "open"
 
 [node name="Model" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.62, 0, 0, 0, 0.62, 0, 0, 0, 0.62, 0, 0, 0)
 mesh = ExtResource("prop_chest_body")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.248, 0)
 shape = SubResource("SphereShape3D_1")
 
 [node name="Body" type="StaticBody3D" parent="."]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Body"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.248, 0)
 shape = SubResource("BoxShape3D_2")
 
 [node name="Lid" type="Node3D" parent="."]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46, -0.3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2852, -0.186)
 
 [node name="Cover" type="MeshInstance3D" parent="Lid"]
+transform = Transform3D(0.62, 0, 0, 0, 0.62, 0, 0, 0, 0.62, 0, 0, 0)
 mesh = ExtResource("prop_chest_lid")

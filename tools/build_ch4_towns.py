@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from build_ch4_scenes import Scene, lower_counter, xf, prop, patch, land, water, P  # noqa: E402
+from build_ch4_scenes import Scene, xf, prop, patch, land, water, P  # noqa: E402
 
 ROOT = Path(".")
 OUT = ROOT / "scenes/world/chapter4"
@@ -370,12 +370,12 @@ INTERIOR_FURNITURE = {
     "rune_shop": [("RuneStand", -3.0, -2.3, 0), ("RuneStand", 2.8, -2.3, 0), ("Shelf", -1.3, -2.7, 0),
                   ("Crystal", -4.0, 1.6, 0)],
     "smithy": [("Furnace", -2.4, -2.2, 0), ("Anvil", 1.6, -1.4, 0), ("OrePile", 3.6, 1.9, 40), ("Barrel", -4.0, -2.4, 0)],
-    "home": [("Hearth", -2.1, -2.6, 0), ("Bed", -3.8, -1.7, 0), ("Table", -2.8, 1.2, 0), ("Stool", -1.6, 1.2, 0),
+    "home": [("Hearth", -2.1, -2.6, 0), ("Bed", -3.8, -1.7, 0), ("Table", -2.8, 1.2, 0), ("Stool", -1.892, 1.2, 0),
              ("Barrel", 4.0, 0.9, 0)],
 }
 # Inn dengan meja tamu: pengunjung duduk di kursi menghadap kamera (lihat towns.{map_id}_inn di ambient_npcs.json).
 INN_TABLE = (-2.6, 1.7)
-INN_CHAIRS = [(-3.2, 0.96), (-2.0, 0.96)]
+INN_CHAIRS = [(-3.2, 1.101), (-2.0, 1.101)]
 
 
 def land_with_holes(s, x, z, w, d, holes, material):
@@ -668,6 +668,8 @@ def build_town(town):
     hedge = s.res("PackedScene", P + "Bush.tscn")
     gate_low, gate_high = MAIN_STREET_Z - 2.0, MAIN_STREET_Z + 2.0
     south = SOUTH if not data.get("harbor") else 17.6
+    # `"exit": None`: kota tanpa gerbang timur, jalan keluarnya dipasang sendiri (lift Deepanvil).
+    closed = data.get("exit", ()) is None
     if data.get("west_exit"):
         west_sides = [("WestSouth", f"{WEST}, {south}, {WEST}, {gate_high}", piece, piece_length, 2.4),
                       ("WestNorth", f"{WEST}, {gate_low}, {WEST}, {NORTH}", piece, piece_length, 2.4)]
@@ -675,8 +677,9 @@ def build_town(town):
         west_sides = [("West", f"{WEST}, {south}, {WEST}, {NORTH}", piece, piece_length, 2.4)]
     sides = west_sides + [
              ("North", f"{WEST}, {NORTH}, {EAST}, {NORTH}", piece, piece_length, 2.4),
-             ("EastNorth", f"{EAST}, {NORTH}, {EAST}, {gate_low}", piece, piece_length, 2.4),
-             ("EastSouth", f"{EAST}, {gate_high}, {EAST}, {south}", piece, piece_length, 2.4)]
+             *([("East", f"{EAST}, {NORTH}, {EAST}, {south}", piece, piece_length, 2.4)] if closed else
+               [("EastNorth", f"{EAST}, {NORTH}, {EAST}, {gate_low}", piece, piece_length, 2.4),
+                ("EastSouth", f"{EAST}, {gate_high}, {EAST}, {south}", piece, piece_length, 2.4)])]
     if data.get("harbor"):
         # Pagar dermaga dengan celah di ujung jembatan kapal (x -4).
         fence = s.res("PackedScene", P + "Fence.tscn")
@@ -760,13 +763,14 @@ def build_town(town):
         s.node('[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/WestExit"]',
                transform=xf(0, 1, 0), shape=west_shape)
     # Gerbang timur ke Peta Benua Timur.
-    exit_shape = s.sub("BoxShape3D", "ExitShape", size="Vector3(1, 2, 4)")
-    s.node('[node name="WorldExit" type="Area3D" parent="Story"]', transform=xf(EAST + 1.6, 0, MAIN_STREET_Z),
-           collision_layer=0, monitorable="false", script=s.res("Script", "res://scripts/world/MapExit.gd"),
-           target_scene_path=f'"{data.get("exit", ("res://scenes/world/chapter4/EasternMap.tscn", ""))[0]}"',
-           spawn_id=f'"{data.get("exit", ("", data["location"]))[1]}"')
-    s.node('[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/WorldExit"]',
-           transform=xf(0, 1, 0), shape=exit_shape)
+    if not closed:
+        exit_shape = s.sub("BoxShape3D", "ExitShape", size="Vector3(1, 2, 4)")
+        s.node('[node name="WorldExit" type="Area3D" parent="Story"]', transform=xf(EAST + 1.6, 0, MAIN_STREET_Z),
+               collision_layer=0, monitorable="false", script=s.res("Script", "res://scripts/world/MapExit.gd"),
+               target_scene_path=f'"{data.get("exit", ("res://scenes/world/chapter4/EasternMap.tscn", ""))[0]}"',
+               spawn_id=f'"{data.get("exit", ("", data["location"]))[1]}"')
+        s.node('[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/WorldExit"]',
+               transform=xf(0, 1, 0), shape=exit_shape)
     if data.get("harbor"):
         inspect = s.res("PackedScene", "res://scenes/world/Inspectable.tscn")
         s.node(f'[node name="Ferry" parent="Story" instance={inspect}]', transform=xf(-4.0, 0, 18.0),
@@ -808,8 +812,6 @@ def build_interior(town, kind, home=""):
            map_id=f'"{interior_map_id(town, kind, home)}"')
     for n, (furniture, x, z, yaw) in enumerate(INTERIOR_FURNITURE[kind if kind != "home" else "home"]):
         prop(s, f"Furniture{n + 1}", P + furniture + ".tscn", x, z, yaw)
-    if kind in ("inn", "item_shop", "armor_shop", "rune_shop"):
-        lower_counter(s, kind == "inn")
     if kind == "inn":
         s.node('[node name="Innkeeper" parent="."]', town_id=f'"{data["map_id"]}"')
         prop(s, "GuestTable", P + "TavernTable.tscn", *INN_TABLE)
@@ -902,8 +904,8 @@ def build_extra_interior(town, kind):
     else:
         prop(s, "Desk", P + "DocumentDesk.tscn", 1.6, -2.5)
         prop(s, "Archive", P + "Shelf.tscn", -0.8, -2.7)
-        # Kertasnya berketinggian meja (0,77), jadi selalu di atas DocumentDesk (permukaan 0,76).
-        prop(s, "Papers", P + "ManifestPapers.tscn", 1.6, -2.4)
+        # Kertasnya berketinggian meja (0,557), jadi selalu di atas DocumentDesk (permukaan 0,547).
+        prop(s, "Papers", P + "ManifestPapers.tscn", 1.6, -2.45)
         hatch = s.sub("BoxMesh", "HatchMesh", material=s.res("Material", "res://assets/textures/mat_wood.tres"),
                       size="Vector3(1.1, 0.04, 1.1)")
         s.node('[node name="Hatch" type="MeshInstance3D" parent="."]', transform=xf(-3.0, 0.02, -2.2), mesh=hatch)

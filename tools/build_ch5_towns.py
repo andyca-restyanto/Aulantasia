@@ -375,26 +375,28 @@ TOWNS = {
         # Kota di dalam gunung: cahaya redup kebiruan dari celah atas, selebihnya lampu.
         "sun": ("Color(0.72, 0.8, 1, 1)", 0.85), "ambient": "Color(0.62, 0.6, 0.76, 1)",
         "background": "Color(0.05, 0.05, 0.09, 1)", "fog": "Color(0.16, 0.16, 0.26, 1)", "fog_density": 0.008,
-        "exit": (SOUTH_MAP, "southern_deepanvil"),
+        # Tidak ada gerbang: keluar masuknya hanya lewat lift rantai (`town_lift()`).
+        "exit": None,
         "west_exit": {"target": MAPS + "chapter4/DeepanvilTunnel.tscn", "spawn": "from_east", "flag": "ch5_s6_02_done",
                       "inspect": "inspect_ch5_deep_tunnel_barred", "barricade": True},
         # Danau bawah tanah.
         "ponds": [(-1.0, 19.8, 46.0, 4.0)],
-        "decor": [("ChainLift", 25.6, -1.6, 0, 1.0), ("CellarHatch", 0.3, 9.6, 0, 1.0), ("Anvil", -25.4, -4.4, 0, 1.0),
+        "decor": [("CellarHatch", 0.3, 9.6, 0, 1.0), ("Anvil", -25.4, -4.4, 0, 1.0),
                   ("OrePile", -27.0, -4.6, 0, 1.0), ("Crystal", -28.2, 8.0, 0, 1.0), ("Crystal", 26.6, 15.6, 40, 1.1),
                   ("Crystal", -14.2, 16.4, 80, 0.9), ("Crystal", 7.4, 16.6, 10, 0.9),
                   ("Minecart", -20.6, 6.0, 90, 1.0), ("Barrel", 9.0, 6.2, 0, 1.0), ("Crate", 10.2, 6.0, 12, 1.0),
                   ("Stall", 14.6, -1.2, 0, 1.0), ("Stall", -8.4, -1.2, 0, 1.0), ("Barrel", -26.4, 15.4, 0, 1.0),
                   ("Crate", 21.0, 16.2, 15, 1.0)],
-        "extra_spawns": {"from_tunnel": [-27.0, 0, 2.6], "from_hall": [5.0, 0, -5.7], "from_halls_hatch": [0.3, 0, 12.2]},
+        "extra_spawns": {"from_world": [25.6, 0, 1.1], "from_tunnel": [-27.0, 0, 2.6], "from_hall": [5.0, 0, -5.7], "from_halls_hatch": [0.3, 0, 12.2]},
         "extra_interiors": ["hall"],
         "story": [
             # 5.6.1 Morgrund menyambut di dekat lift, dan sudah berdiri di sana sejak peta dimuat.
             {"kind": "area", "name": "WelcomeTrigger", "dialogue_id": "ch5_s6_01b_thane_welcome", "position": (21.4, 2.6), "size": (1.2, 5.0)},
             actor("MorgrundWelcome", "npc_ch5_deep_morgrund", "ch5_s6_01b_thane_welcome", (18.4, 2.4), "", (-9.0, 0.0), facing="right",
                   on_stage=True),
-            flagged("npc", "Gimble", (24.0, -0.6), until="ch5_s6_09_done", npc_id="char_ch5_gimble", facing="down",
+            flagged("npc", "Gimble", (23.2, 0.3), until="ch5_s6_09_done", npc_id="char_ch5_gimble", facing="down",
                     dialogue_ids=["field_ch5_gimble_town"]),
+            {"kind": "inspect", "name": "LiftUp", "dialogue_id": "field_ch5_deep_lift_up", "position": (25.6, 0.1)},
             # 5.6.2, 5.6.6, dan 5.6.9 di Balai Meja Palu.
             {"kind": "door", "name": "DoorHall", "position": (5.0, -6.9), "required_flag": "ch5_s6_01_done",
              "target": MAPS + "chapter4/interiors/DeepanvilHall.tscn"},
@@ -475,7 +477,7 @@ TOWNS = {
             flagged("inspect", "DoorBranchLocked", (0.3, 11.0), until="ch5_shipyard_exit_open", dialogue_id="inspect_ch5_palm_hatch_locked"),
         ],
         "interior_story": {"inn": [
-            flagged("npc", "Rafe", (1.8, 0.0), "ch5_s7_01_done", "ch5_s7_dock_won", npc_id="char_ch5_rafe", facing="down",
+            flagged("npc", "Rafe", (1.2, 0.4), "ch5_s7_01_done", "ch5_s7_dock_won", npc_id="char_ch5_rafe", facing="down",
                     dialogue_ids=["ch5_s7_02_rafe_wager", "field_ch5_rafe_inn"])]},
     },
     # Bekas ibu kota Selatan di atas bukit, diduduki dan diberi jam malam sampai pertempuran terakhir dimenangkan.
@@ -821,7 +823,7 @@ def build_barn():
     """Gudang Liga: dua penjaga menanyai Oswin. Adegan 5.2.4 saat masuk, lalu pertarungan dan buku panen."""
     s = interior_scene("AmberfieldBarn", "southern_amberfield_barn", "from_barn", (3.9, 0, -2.2))
     prop(s, "Desk", P + "DocumentDesk.tscn", -0.4, -2.6)
-    prop(s, "Papers", P + "ManifestPapers.tscn", -0.4, -2.5)
+    prop(s, "Papers", P + "ManifestPapers.tscn", -0.4, -2.55)
     for n, (name, x, z, yaw) in enumerate((("Sack", -4.0, -2.4, 0), ("Sack", -3.9, 0.8, 30), ("Crate", 2.4, -2.5, 10),
                                            ("HarvestSheaf", -4.0, -0.8, 0), ("Barrel", 4.0, 0.9, 0)), start=1):
         prop(s, f"Store{n}", f"{P}{name}.tscn", x, z, yaw)
@@ -893,7 +895,7 @@ def build_forge_hall():
     s.node('[node name="PactWall" type="StaticBody3D" parent="."]', transform=xf(0, 1, -2.5))
     s.node('[node name="CollisionShape3D" type="CollisionShape3D" parent="PactWall"]', shape=shape)
     prop(s, "Desk", P + "DocumentDesk.tscn", 2.7, -1.9)
-    prop(s, "Papers", P + "ManifestPapers.tscn", 2.7, -1.8)
+    prop(s, "Papers", P + "ManifestPapers.tscn", 2.7, -1.85)
     prop(s, "RuneStand", P + "RuneStand.tscn", -3.8, -2.3)
     prop(s, "Anvil", P + "Anvil.tscn", -3.6, 0.6)
     towns.story_nodes(s, [
@@ -1056,16 +1058,72 @@ def build_tower():
     return f"{MAPS}chapter4/interiors/CinderholdTower.tscn", s
 
 
+def town_lift(s):
+    """Lift rantai di ujung timur jalan utama Deepanvil, satu-satunya jalan ke mulut gunung (`DeepanvilLift.tscn`)."""
+    x, z, scale = 25.6, -1.6, 1.5
+    s.node('[node name="Ride" type="Node3D" parent="."]')
+    prop(s, "Lift", P + "ChainLift.tscn", x, z, 0, scale, parent="Ride", y=0.02 - 0.18 * scale)
+    s.node('[node name="ActorFill" type="OmniLight3D" parent="Ride/Lift"]', transform=xf(0, 1.3, 1.4), light_color="Color(1, 0.86, 0.66, 1)",
+           light_energy=0.9, light_cull_mask=2, omni_range=2.6)
+    shared = {"transform": xf(x, 0, z), "script": s.res("Script", "res://scripts/world/LiftRideCutscene.gd"), "lift": 'NodePath("../Lift")',
+              "player": 'NodePath("../../Player")', "camera_rig": 'NodePath("../../CameraRig")'}
+    s.node('[node name="Board" type="Node3D" parent="Ride" node_paths=PackedStringArray("lift", "player", "camera_rig")]', **shared,
+           cutscene_id='"deepanvil_lift_board"', dialogue_id='"field_ch5_deep_lift_up"', door_offset="Vector3(0, 0, 1.9)", player_spot="Vector3(0, 0, 0.4)")
+    chains = ", ".join(f'NodePath("../Lift/Chain{n}")' for n in range(1, 5))
+    s.node('[node name="Ascend" type="Node3D" parent="Ride" node_paths=PackedStringArray("lift", "player", "camera_rig", "chains")]', **shared,
+           cutscene_id='"deepanvil_lift_ascend"', act=1, chains=f"[{chains}]", chain_top=14.0, depth=-6.0, descend_seconds=4.0,
+           sound_id='"sfx_chain_lift"', dust_scene=s.res("PackedScene", P + "StepDust.tscn"))
+
+
+def steam_escape(s):
+    """Pipa uap di dinding belakang, dan pelarian Morgrund di akhir 5.6.6: katupnya dibuka, lalu ia lari ke pintu."""
+    iron, brass = solid(s, "PipeIron", "0.3, 0.29, 0.33, 1", 0.45), solid(s, "PipeBrass", "0.72, 0.5, 0.24, 1", 0.4)
+    pipe_y, pipe_z = 0.98, -2.78
+    # `xf()` hanya memutar di sumbu Y, sedangkan pipanya berbaring.
+    lying = f"Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, {pipe_y}, {pipe_z})"
+    s.node('[node name="SteamPipe" type="MeshInstance3D" parent="."]', transform=lying,
+           mesh=s.sub("CylinderMesh", "SteamPipeMesh", material=iron, top_radius=0.07, bottom_radius=0.07, height=8.6, radial_segments=10))
+    for n, x in enumerate((-2.4, -0.75, 0.75, 2.4), start=1):
+        s.node(f'[node name="PipeJoint{n}" type="MeshInstance3D" parent="."]', transform=lying.replace(f"1, 0, {pipe_y}", f"1, {x}, {pipe_y}"),
+               mesh=s.sub("CylinderMesh", "PipeJointMesh", material=brass, top_radius=0.1, bottom_radius=0.1, height=0.16, radial_segments=10))
+    part(s, "ValveStem", "BoxMesh", iron, (0.75, 0.76, pipe_z), size="Vector3(0.09, 0.4, 0.09)")
+    s.node('[node name="Valve" type="Node3D" parent="."]', transform=xf(0.75, 0.6, -2.66))
+    s.node('[node name="Rim" type="MeshInstance3D" parent="Valve"]', transform="Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)",
+           mesh=s.sub("TorusMesh", "ValveRim", material=brass, inner_radius=0.12, outer_radius=0.17, rings=14, ring_segments=6))
+    for name, size in (("SpokeA", "Vector3(0.28, 0.035, 0.03)"), ("SpokeB", "Vector3(0.035, 0.28, 0.034)")):
+        part(s, name, "BoxMesh", brass, (0, 0, 0), parent="Valve", size=size)
+    jet, cloud = s.res("PackedScene", P + "SteamJet.tscn"), s.res("PackedScene", P + "SteamCloud.tscn")
+    s.node('[node name="Steam" type="Node3D" parent="."]')
+    names = []
+    for n, x in enumerate((-2.4, -0.75, 0.75, 2.4), start=1):
+        names.append(f"Jet{n}")
+        s.node(f'[node name="Jet{n}" parent="Steam" instance={jet}]', transform=xf(x, pipe_y, pipe_z + 0.12))
+    names.append("Cloud")
+    s.node(f'[node name="Cloud" parent="Steam" instance={cloud}]', transform=xf(0, 0.5, -0.6))
+    s.node('[node name="EscapeRoute" type="Node3D" parent="."]')
+    # Di antara meja dan Ulfa serta Sunniva, lalu di kanan rombongan ke pintu.
+    for n, (x, z) in enumerate(((0.95, -1.95), (1.35, -0.7), (1.3, 0.7), (0.95, 2.3), (0.1, 3.2), (0.0, 4.3)), start=1):
+        s.node(f'[node name="P{n}" type="Marker3D" parent="EscapeRoute"]', transform=xf(x, 0, z))
+    paths = ", ".join(f'NodePath("../Steam/{name}")' for name in names)
+    s.node('[node name="SteamEscape" type="Node3D" parent="." node_paths=PackedStringArray("runner", "route", "camera_rig", "valve", "steam")]',
+           script=s.res("Script", "res://scripts/world/EscapeCutscene.gd"), cutscene_id='"morgrund_steam_escape"',
+           dialogue_id='"ch5_s6_06_weight_of_word"', runner='NodePath("../Morgrund")', route='NodePath("../EscapeRoute")',
+           camera_rig='NodePath("../CameraRig")', camera_shift="Vector3(0.3, 0, -1.1)", camera_zoom=0.72,
+           dust_scene=s.res("PackedScene", P + "StepDust.tscn"), chaser_id='"char_ch5_hargrim"',
+           chaser_stop="Vector3(-0.3, 0, 2.75)", chaser_delay=1.0, valve='NodePath("../Valve")', valve_spot="Vector3(0.72, 0, -2.42)",
+           steam=f"[{paths}]")
+
+
 def build_table_hall():
     """Balai Meja Palu: tujuh kursi mengelilingi meja batu (5.6.2, 5.6.6, dan 5.6.9, semuanya saat masuk)."""
     s = interior_scene("DeepanvilHall", "southern_deepanvil_hall", "from_hall", (-3.9, 0, 1.7), "Deepanvil")
     stone, gold = solid(s, "TableStone", "0.42, 0.4, 0.46, 1"), solid(s, "TableGold", "0.86, 0.66, 0.32, 1", 0.45)
-    part(s, "TableTop", "CylinderMesh", stone, (0, 0.6, -0.7), top_radius=1.25, bottom_radius=1.2, height=0.16, radial_segments=14)
-    part(s, "TableRim", "CylinderMesh", gold, (0, 0.61, -0.7), top_radius=1.28, bottom_radius=1.28, height=0.05, radial_segments=14)
-    part(s, "TableFoot", "CylinderMesh", stone, (0, 0.27, -0.7), top_radius=0.5, bottom_radius=0.7, height=0.54, radial_segments=10)
+    part(s, "TableTop", "CylinderMesh", stone, (0, 0.42, -0.7), top_radius=0.95, bottom_radius=0.91, height=0.12, radial_segments=14)
+    part(s, "TableRim", "CylinderMesh", gold, (0, 0.43, -0.7), top_radius=0.98, bottom_radius=0.98, height=0.04, radial_segments=14)
+    part(s, "TableFoot", "CylinderMesh", stone, (0, 0.185, -0.7), top_radius=0.38, bottom_radius=0.53, height=0.37, radial_segments=10)
     s.node('[node name="TableWall" type="StaticBody3D" parent="."]', transform=xf(0, 1, -0.7))
     s.node('[node name="CollisionShape3D" type="CollisionShape3D" parent="TableWall"]',
-           shape=s.sub("CylinderShape3D", "TableShape", radius=1.25, height=2.0))
+           shape=s.sub("CylinderShape3D", "TableShape", radius=0.98, height=2.0))
     # Tujuh palu tergantung di dinding belakang.
     haft = solid(s, "HammerHaft", "0.4, 0.27, 0.17, 1")
     for n in range(7):
@@ -1073,6 +1131,7 @@ def build_table_hall():
         part(s, f"Haft{n + 1}", "BoxMesh", haft, (x, 2.05, -2.86), size="Vector3(0.07, 0.6, 0.05)")
         part(s, f"Head{n + 1}", "BoxMesh", gold if n == 5 else stone, (x, 2.36, -2.84), size="Vector3(0.36, 0.2, 0.12)")
     prop(s, "EmptyChair", P + "Stool.tscn", 2.7, 0.9)
+    steam_escape(s)
     towns.story_nodes(s, [
         flagged("npc", "Morgrund", (0.0, -2.35), until="ch5_s6_06_done", npc_id="npc_ch5_deep_morgrund", facing="down",
                 dialogue_ids=["field_ch5_morgrund_hall"]),
@@ -1089,14 +1148,14 @@ def build_harbor_hall():
     """Balai Syahbandar Palmreach: meja peta teluk, empat wakil wilayah (5.7.4 dan 5.7.9)."""
     s = interior_scene("PalmreachHall", "southern_palmreach_hall", "from_hall", (-3.9, 0, 1.7), "Palmreach")
     wood, sea = solid(s, "TableWood", "0.44, 0.3, 0.2, 1"), solid(s, "TableSea", "0.34, 0.56, 0.68, 1", 0.6)
-    part(s, "TableTop", "BoxMesh", wood, (0, 0.6, -0.8), size="Vector3(2.6, 0.12, 1.3)")
-    part(s, "TableMap", "BoxMesh", sea, (0, 0.67, -0.8), size="Vector3(2.2, 0.03, 1.0)")
-    part(s, "TableBase", "BoxMesh", wood, (0, 0.27, -0.8), size="Vector3(1.9, 0.54, 0.8)")
+    part(s, "TableTop", "BoxMesh", wood, (0, 0.43, -0.8), size="Vector3(2.0, 0.1, 1.0)")
+    part(s, "TableMap", "BoxMesh", sea, (0, 0.49, -0.8), size="Vector3(1.7, 0.03, 0.78)")
+    part(s, "TableBase", "BoxMesh", wood, (0, 0.195, -0.8), size="Vector3(1.46, 0.39, 0.62)")
     black = solid(s, "MapShip", "0.12, 0.12, 0.15, 1")
-    for n, (x, z) in enumerate(((-0.8, -1.05), (-0.45, -0.95), (-0.1, -1.05), (0.25, -0.95), (0.6, -1.05), (0.9, -0.95)), start=1):
-        part(s, f"MapShip{n}", "BoxMesh", black, (x, 0.72, z), size="Vector3(0.16, 0.08, 0.08)")
+    for n, (x, z) in enumerate(((-0.62, -1.0), (-0.35, -0.92), (-0.08, -1.0), (0.19, -0.92), (0.46, -1.0), (0.69, -0.92)), start=1):
+        part(s, f"MapShip{n}", "BoxMesh", black, (x, 0.535, z), size="Vector3(0.13, 0.06, 0.06)")
     s.node('[node name="TableWall" type="StaticBody3D" parent="."]', transform=xf(0, 1, -0.8))
-    s.node('[node name="CollisionShape3D" type="CollisionShape3D" parent="TableWall"]', shape=s.sub("BoxShape3D", "TableShape", size="Vector3(2.6, 2, 1.3)"))
+    s.node('[node name="CollisionShape3D" type="CollisionShape3D" parent="TableWall"]', shape=s.sub("BoxShape3D", "TableShape", size="Vector3(2.0, 2, 1.0)"))
     towns.story_nodes(s, [
         flagged("npc", name, position, npc_id=npc_id, facing=facing, dialogue_ids=[dialogue])
         for name, npc_id, position, facing, dialogue in (
@@ -1128,7 +1187,7 @@ def build_marshal_office():
     """Kantor Drace di balai kota: buku catatan Vane (5.8.6, saat masuk) dan tangga ke penjara di bawahnya."""
     s = interior_scene("RavenholtHall", "southern_ravenholt_hall", "from_hall", (-3.9, 0, 1.7), "Ravenholt")
     prop(s, "Desk", P + "DocumentDesk.tscn", -0.6, -2.3)
-    prop(s, "Papers", P + "ManifestPapers.tscn", -0.6, -2.2)
+    prop(s, "Papers", P + "ManifestPapers.tscn", -0.6, -2.25)
     prop(s, "Ledgers1", P + "Shelf.tscn", -3.4, -2.8)
     prop(s, "Ledgers2", P + "Shelf.tscn", 1.7, -2.8)
     prop(s, "Armor", P + "ArmorStand.tscn", -3.9, 0.2)
@@ -1247,6 +1306,9 @@ def write_palmreach_props():
     for n, y in enumerate((3.4, 5.8), start=1):
         part(s, f"Window{n}", "BoxMesh", iron, (0, y, 1.42 if n == 1 else 1.16), size="Vector3(0.4, 0.6, 0.2)")
     collider(s, "CylinderShape3D", 1.6, radius=2.3, height=3.2)
+    # Undakan di depan pintunya menjorok keluar dari pondasi bundarnya.
+    s.node('[node name="StepShape" type="CollisionShape3D" parent="."]', transform=xf(0, 1.6, 2.3),
+           shape=s.sub("BoxShape3D", "StepCollider", size="Vector3(1.4, 3.2, 0.7)"))
     write_prop("Lighthouse", s)
 
     s = prop_scene("LighthouseGlow", "Node3D")
@@ -1519,7 +1581,10 @@ def write(path, scene):
 
 if __name__ == "__main__":
     for town_id, data in TOWNS.items():
-        write(f"{MAPS}chapter4/{data['scene']}.tscn", build_town(town_id))
+        town = build_town(town_id)
+        if town_id == "deepanvil":
+            town_lift(town)
+        write(f"{MAPS}chapter4/{data['scene']}.tscn", town)
         for kind, home in towns.all_interiors(town_id):
             write(*towns.build_interior(town_id, kind, home))
     write(*build_guardhouse())

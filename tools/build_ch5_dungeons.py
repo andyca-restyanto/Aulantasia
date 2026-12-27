@@ -1383,7 +1383,7 @@ def build_fortress_6():
     boss_room(s, "boss_ch5_drace", 8.0, 2, "ch5_s8_boss_won", "ch5_s8_07_raven_fortress", "ch5_s8_07_raven_fortress")
     npc = s.res("PackedScene", "res://scenes/world/NPC.tscn")
     for n, z in enumerate((-1.6, 2.4), start=1):
-        s.node(f'[node name="Guard{n}" parent="Actors" instance={npc}]', transform=xf(9.4, 0, z), npc_id='"mon_ch5_keep_guard"', facing=2,
+        s.node(f'[node name="Guard{n}" parent="Actors" instance={npc}]', transform=xf(8.7, 0, z), npc_id='"mon_ch5_keep_guard"', facing=2,
                blocked_by_flag='"ch5_s8_boss_won"')
     s.node(f'[node name="DraceBeaten" parent="Actors" instance={s.res("PackedScene", "res://scenes/world/DialogueActor.tscn")}]',
            transform=xf(8.0, 0, ROAD_Z), npc_id='"boss_ch5_drace"', dialogue_id='"ch5_s8_07b_hollow_iron"', enter_node_id='"start"', facing=2)
@@ -1463,14 +1463,17 @@ LIFT_FRAME = 5.2
 
 
 def build_lift():
-    """Mulut gunung Deepanvil (5.6.1): Gimble dan lift rantainya. Hanya dimasuki sekali, sebelum kotanya dikenal."""
+    """Mulut gunung Deepanvil (5.6.1): Gimble dan lift rantainya. Selalu dilewati untuk masuk dan keluar kota.
+    Setelah 5.6.1 liftnya dijalankan sendiri lewat `field_ch5_deep_lift_down`."""
     s = cliff_path(1, None, (dungeon_map(), "southern_deepanvil"), False, "halls", "DeepanvilLift", "southern_deepanvil_lift", {"half": 15})
     dungeon.lamps(s, "Light", "Lamp.tscn", half=14.0)
     decorate(s, random.Random(601), [("Crate.tscn", -5.0, -3.2, 10), ("Barrel.tscn", -3.8, -3.3, 0), ("Minecart.tscn", 4.0, 3.0, 90)])
     npc = s.res("PackedScene", "res://scenes/world/NPC.tscn")
     # Di samping pintu lift, supaya rombongan lewat di depannya.
     s.node(f'[node name="Gimble" parent="Actors" instance={npc}]', transform=xf(-7.6, 0, -1.3), npc_id='"char_ch5_gimble"', facing=6,
-           dialogue_ids='Array[String](["ch5_s6_01_under_mountain"])')
+           dialogue_ids='Array[String](["ch5_s6_01_under_mountain"])', blocked_by_flag='"ch5_s6_lift_ridden"')
+    s.node(f'[node name="LiftDown" parent="Story" instance={s.res("PackedScene", "res://scenes/world/Inspectable.tscn")}]', transform=xf(LIFT_X + 2.4, 0, 0.5),
+           dialogue_id='"field_ch5_deep_lift_down"')
     story_area(s, "LiftTrigger", -4.6, "ch5_s6_01_under_mountain")
     lift_shaft(s)
     # Di luar `Props`, supaya OcclusionFader tidak membuatnya tembus pandang selama Raiden di dalamnya.
@@ -1561,7 +1564,37 @@ def build_tunnel():
                                   ("Names", "inspect_ch5_deep_rubble", {"required_flag": '"ch5_s6_04_done"'})):
         s.node(f'[node name="{name}" parent="Story" instance={inspect}]', transform=xf(-10.6, 0, -0.8), dialogue_id=f'"{dialogue}"', **flags)
     story_area(s, "ExileTrigger", -4.6, "ch5_s6_04_hargrim_exile")
+    # Kerikil acak tidak boleh menghalangi pintu tempat Morgrund masuk.
+    s.nodes = [node for node in s.nodes if not node.startswith(('[node name="Pebble4"', '[node name="Pebble6"'))]
+    tunnel_escape(s)
     return s
+
+
+def tunnel_escape(s):
+    """Sesudah sidang (5.6.6): Morgrund terkejar di depan pintu Lorong Seribu Palu, lalu membanting pintunya."""
+    dialogue = '"ch5_s6_06b_tunnel_chase"'
+    s.node('[node name="Escape" type="Node3D" parent="."]')
+    s.node(f'[node name="Fugitive" parent="Escape" instance={s.res("PackedScene", "res://scenes/world/DialogueActor.tscn")}]',
+           transform=xf(9.0, 0, -0.5), npc_id='"npc_ch5_deep_morgrund"', dialogue_id=dialogue, enter_node_id='"start"',
+           enter_offset="Vector3(2.4, 0, 0.7)", move_speed=4.6, facing=2)
+    s.node('[node name="Route" type="Node3D" parent="Escape"]')
+    # Titik terakhir di balik daun pintu yang tertutup.
+    for n, (x, z) in enumerate(((7.6, -1.4), (7.0, -2.9), (7.0, -4.7)), start=1):
+        s.node(f'[node name="P{n}" type="Marker3D" parent="Escape/Route"]', transform=xf(x, 0, z))
+    black = s.sub("StandardMaterial3D", "DoorBlack", shading_mode=0, albedo_color="Color(0.015, 0.015, 0.025, 1)")
+    s.node('[node name="Shade" type="MeshInstance3D" parent="Escape"]', transform=xf(7.0, 1.21, -4.73), visible="false",
+           mesh=s.sub("QuadMesh", "DoorShade", material=black, size="Vector2(1.6, 2.42)"))
+    parts = ", ".join(f'NodePath("../../Props/DoorHallsFrame/{name}")' for name in ("Leaf", "BandLow", "BandHigh"))
+    s.node('[node name="Slam" type="Node3D" parent="Escape" node_paths=PackedStringArray("runner", "route", "camera_rig", "door_parts", "door_shade")]',
+           script=s.res("Script", "res://scripts/world/EscapeCutscene.gd"), act=1, cutscene_id='"morgrund_door_escape"', dialogue_id=dialogue,
+           runner='NodePath("../Fugitive")', route='NodePath("../Route")', camera_rig='NodePath("../../CameraRig")',
+           camera_shift="Vector3(-2.2, 0, -0.6)", dust_scene=s.res("PackedScene", P + "StepDust.tscn"), chaser_id='"char_ch5_hargrim"',
+           chaser_stop="Vector3(8.1, 0, -2.2)", chaser_delay=0.35, door_parts=f"[{parts}]", door_shade='NodePath("../Shade")')
+    # Mengelilingi titik masuk dari kota: adegannya bersambung begitu peta dimuat.
+    s.node('[node name="ChaseTrigger" type="Area3D" parent="Story"]', transform=xf(12.6, 0, 0), collision_layer=0, monitorable="false",
+           script=s.res("Script", "res://scripts/world/StoryTrigger.gd"), dialogue_id=dialogue, blocked_by_flag='"ch5_s6_07_done"')
+    s.node('[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/ChaseTrigger"]', transform=xf(0, 1, 0),
+           shape=s.sub("BoxShape3D", "ChaseTriggerShape", size="Vector3(2, 2, 9.2)"))
 
 
 def build_bridge():

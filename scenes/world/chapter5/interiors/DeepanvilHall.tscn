@@ -2,6 +2,10 @@
 
 [ext_resource type="PackedScene" path="res://scenes/world/HouseInterior.tscn" id="houseinterior"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Stool.tscn" id="stool"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/SteamJet.tscn" id="steamjet"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/SteamCloud.tscn" id="steamcloud"]
+[ext_resource type="Script" path="res://scripts/world/EscapeCutscene.gd" id="escapecutscene"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/StepDust.tscn" id="stepdust"]
 [ext_resource type="PackedScene" path="res://scenes/world/NPC.tscn" id="npc"]
 [ext_resource type="PackedScene" path="res://scenes/world/DialogueActor.tscn" id="dialogueactor"]
 [ext_resource type="Script" path="res://scripts/world/StoryTrigger.gd" id="storytrigger"]
@@ -17,27 +21,27 @@ roughness = 0.45
 
 [sub_resource type="CylinderMesh" id="TableTopMesh"]
 material = SubResource("TableStone")
-top_radius = 1.25
-bottom_radius = 1.2
-height = 0.16
+top_radius = 0.95
+bottom_radius = 0.91
+height = 0.12
 radial_segments = 14
 
 [sub_resource type="CylinderMesh" id="TableRimMesh"]
 material = SubResource("TableGold")
-top_radius = 1.28
-bottom_radius = 1.28
-height = 0.05
+top_radius = 0.98
+bottom_radius = 0.98
+height = 0.04
 radial_segments = 14
 
 [sub_resource type="CylinderMesh" id="TableFootMesh"]
 material = SubResource("TableStone")
-top_radius = 0.5
-bottom_radius = 0.7
-height = 0.54
+top_radius = 0.38
+bottom_radius = 0.53
+height = 0.37
 radial_segments = 10
 
 [sub_resource type="CylinderShape3D" id="TableShape"]
-radius = 1.25
+radius = 0.98
 height = 2.0
 
 [sub_resource type="StandardMaterial3D" id="HammerHaft"]
@@ -100,6 +104,68 @@ size = Vector3(0.07, 0.6, 0.05)
 material = SubResource("TableStone")
 size = Vector3(0.36, 0.2, 0.12)
 
+[sub_resource type="StandardMaterial3D" id="PipeIron"]
+albedo_color = Color(0.3, 0.29, 0.33, 1)
+roughness = 0.45
+
+[sub_resource type="StandardMaterial3D" id="PipeBrass"]
+albedo_color = Color(0.72, 0.5, 0.24, 1)
+roughness = 0.4
+
+[sub_resource type="CylinderMesh" id="SteamPipeMesh"]
+material = SubResource("PipeIron")
+top_radius = 0.07
+bottom_radius = 0.07
+height = 8.6
+radial_segments = 10
+
+[sub_resource type="CylinderMesh" id="PipeJointMesh"]
+material = SubResource("PipeBrass")
+top_radius = 0.1
+bottom_radius = 0.1
+height = 0.16
+radial_segments = 10
+
+[sub_resource type="CylinderMesh" id="PipeJointMesh"]
+material = SubResource("PipeBrass")
+top_radius = 0.1
+bottom_radius = 0.1
+height = 0.16
+radial_segments = 10
+
+[sub_resource type="CylinderMesh" id="PipeJointMesh"]
+material = SubResource("PipeBrass")
+top_radius = 0.1
+bottom_radius = 0.1
+height = 0.16
+radial_segments = 10
+
+[sub_resource type="CylinderMesh" id="PipeJointMesh"]
+material = SubResource("PipeBrass")
+top_radius = 0.1
+bottom_radius = 0.1
+height = 0.16
+radial_segments = 10
+
+[sub_resource type="BoxMesh" id="ValveStemMesh"]
+material = SubResource("PipeIron")
+size = Vector3(0.09, 0.4, 0.09)
+
+[sub_resource type="TorusMesh" id="ValveRim"]
+material = SubResource("PipeBrass")
+inner_radius = 0.12
+outer_radius = 0.17
+rings = 14
+ring_segments = 6
+
+[sub_resource type="BoxMesh" id="SpokeAMesh"]
+material = SubResource("PipeBrass")
+size = Vector3(0.28, 0.035, 0.03)
+
+[sub_resource type="BoxMesh" id="SpokeBMesh"]
+material = SubResource("PipeBrass")
+size = Vector3(0.035, 0.28, 0.034)
+
 [sub_resource type="BoxShape3D" id="TableTriggerShape"]
 size = Vector3(0.2, 2, 0.2)
 
@@ -122,15 +188,15 @@ target_scene_path = "res://scenes/world/chapter5/Deepanvil.tscn"
 spawn_id = "from_hall"
 
 [node name="TableTop" type="MeshInstance3D" parent="."]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.600, -0.700)
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.420, -0.700)
 mesh = SubResource("TableTopMesh")
 
 [node name="TableRim" type="MeshInstance3D" parent="."]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.610, -0.700)
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.430, -0.700)
 mesh = SubResource("TableRimMesh")
 
 [node name="TableFoot" type="MeshInstance3D" parent="."]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.270, -0.700)
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.185, -0.700)
 mesh = SubResource("TableFootMesh")
 
 [node name="TableWall" type="StaticBody3D" parent="."]
@@ -197,6 +263,99 @@ mesh = SubResource("Head7Mesh")
 
 [node name="EmptyChair" parent="Props" instance=ExtResource("stool")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 2.700, 0.000, 0.900)
+
+[node name="SteamPipe" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0.98, -2.78)
+mesh = SubResource("SteamPipeMesh")
+
+[node name="PipeJoint1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -2.4, 0.98, -2.78)
+mesh = SubResource("PipeJointMesh")
+
+[node name="PipeJoint2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -0.75, 0.98, -2.78)
+mesh = SubResource("PipeJointMesh")
+
+[node name="PipeJoint3" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0.75, 0.98, -2.78)
+mesh = SubResource("PipeJointMesh")
+
+[node name="PipeJoint4" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 2.4, 0.98, -2.78)
+mesh = SubResource("PipeJointMesh")
+
+[node name="ValveStem" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.750, 0.760, -2.780)
+mesh = SubResource("ValveStemMesh")
+
+[node name="Valve" type="Node3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.750, 0.600, -2.660)
+
+[node name="Rim" type="MeshInstance3D" parent="Valve"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
+mesh = SubResource("ValveRim")
+
+[node name="SpokeA" type="MeshInstance3D" parent="Valve"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.000, 0.000)
+mesh = SubResource("SpokeAMesh")
+
+[node name="SpokeB" type="MeshInstance3D" parent="Valve"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.000, 0.000)
+mesh = SubResource("SpokeBMesh")
+
+[node name="Steam" type="Node3D" parent="."]
+
+[node name="Jet1" parent="Steam" instance=ExtResource("steamjet")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -2.400, 0.980, -2.660)
+
+[node name="Jet2" parent="Steam" instance=ExtResource("steamjet")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -0.750, 0.980, -2.660)
+
+[node name="Jet3" parent="Steam" instance=ExtResource("steamjet")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.750, 0.980, -2.660)
+
+[node name="Jet4" parent="Steam" instance=ExtResource("steamjet")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 2.400, 0.980, -2.660)
+
+[node name="Cloud" parent="Steam" instance=ExtResource("steamcloud")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.500, -0.600)
+
+[node name="EscapeRoute" type="Node3D" parent="."]
+
+[node name="P1" type="Marker3D" parent="EscapeRoute"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.950, 0.000, -1.950)
+
+[node name="P2" type="Marker3D" parent="EscapeRoute"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 1.350, 0.000, -0.700)
+
+[node name="P3" type="Marker3D" parent="EscapeRoute"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 1.300, 0.000, 0.700)
+
+[node name="P4" type="Marker3D" parent="EscapeRoute"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.950, 0.000, 2.300)
+
+[node name="P5" type="Marker3D" parent="EscapeRoute"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.100, 0.000, 3.200)
+
+[node name="P6" type="Marker3D" parent="EscapeRoute"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.000, 4.300)
+
+[node name="SteamEscape" type="Node3D" parent="." node_paths=PackedStringArray("runner", "route", "camera_rig", "valve", "steam")]
+script = ExtResource("escapecutscene")
+cutscene_id = "morgrund_steam_escape"
+dialogue_id = "ch5_s6_06_weight_of_word"
+runner = NodePath("../Morgrund")
+route = NodePath("../EscapeRoute")
+camera_rig = NodePath("../CameraRig")
+camera_shift = Vector3(0.3, 0, -1.1)
+camera_zoom = 0.72
+dust_scene = ExtResource("stepdust")
+chaser_id = "char_ch5_hargrim"
+chaser_stop = Vector3(-0.3, 0, 2.75)
+chaser_delay = 1.0
+valve = NodePath("../Valve")
+valve_spot = Vector3(0.72, 0, -2.42)
+steam = [NodePath("../Steam/Jet1"), NodePath("../Steam/Jet2"), NodePath("../Steam/Jet3"), NodePath("../Steam/Jet4"), NodePath("../Steam/Cloud")]
 
 [node name="Morgrund" parent="." instance=ExtResource("npc")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.000, -2.350)

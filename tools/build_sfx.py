@@ -125,3 +125,8 @@ def chain_lift(seconds):
 
 
 save('chain_lift', chain_lift(5.2))
+
+# Pipa uap pecah: letupan, lalu desis tinggi yang mereda.
+hiss = np.diff(noise(3.0, 2), prepend=0) * np.minimum(1, time(3.0) / .05) * np.exp(-time(3.0) * .9)
+hiss[:int(.5 * RATE)] += 1.1 * (noise(.5, 12) + sweep(.5, 140, 45)) * np.exp(-time(.5) * 9)
+save('steam', hiss)

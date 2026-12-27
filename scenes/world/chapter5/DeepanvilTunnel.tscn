@@ -24,6 +24,9 @@
 [ext_resource type="PackedScene" path="res://scenes/world/NPC.tscn" id="npc"]
 [ext_resource type="Script" path="res://scripts/world/RecruitableNPC.gd" id="recruitablenpc"]
 [ext_resource type="Script" path="res://scripts/world/StoryTrigger.gd" id="storytrigger"]
+[ext_resource type="PackedScene" path="res://scenes/world/DialogueActor.tscn" id="dialogueactor"]
+[ext_resource type="Script" path="res://scripts/world/EscapeCutscene.gd" id="escapecutscene"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/StepDust.tscn" id="stepdust"]
 
 [sub_resource type="BoxShape3D" id="FloorShape"]
 size = Vector3(110, 1, 110)
@@ -52,6 +55,17 @@ size = Vector3(1, 2, 3.8)
 
 [sub_resource type="BoxShape3D" id="ExileTriggerShape"]
 size = Vector3(1.2, 2, 9.2)
+
+[sub_resource type="StandardMaterial3D" id="DoorBlack"]
+shading_mode = 0
+albedo_color = Color(0.015, 0.015, 0.025, 1)
+
+[sub_resource type="QuadMesh" id="DoorShade"]
+material = SubResource("DoorBlack")
+size = Vector2(1.6, 2.42)
+
+[sub_resource type="BoxShape3D" id="ChaseTriggerShape"]
+size = Vector3(2, 2, 9.2)
 
 [node name="DeepanvilTunnel" instance=ExtResource("fieldbase")]
 map_id = "southern_deepanvil_tunnel"
@@ -247,14 +261,8 @@ transform = Transform3D(0.1724, 0, -0.7402, 0, 0.7600, 0, 0.7402, 0, 0.1724, 3.4
 [node name="Pebble3" parent="Props" instance=ExtResource("rock")]
 transform = Transform3D(-0.6983, 0, 0.2127, 0, 0.7300, 0, -0.2127, 0, -0.6983, 16.360, 0.000, -3.720)
 
-[node name="Pebble4" parent="Props" instance=ExtResource("rock")]
-transform = Transform3D(0.0599, 0, 0.6372, 0, 0.6400, 0, -0.6372, 0, 0.0599, 8.150, 0.000, -3.750)
-
 [node name="Pebble5" parent="Props" instance=ExtResource("rock")]
 transform = Transform3D(0.0122, 0, 0.6499, 0, 0.6500, 0, -0.6499, 0, 0.0122, -12.460, 0.000, -3.950)
-
-[node name="Pebble6" parent="Props" instance=ExtResource("rock")]
-transform = Transform3D(0.0385, 0, -0.6388, 0, 0.6400, 0, 0.6388, 0, 0.0385, 7.020, 0.000, -3.930)
 
 [node name="Hargrim" parent="Actors" instance=ExtResource("npc")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -8.400, 0.000, 0.400)
@@ -290,3 +298,58 @@ dialogue_id = "ch5_s6_04_hargrim_exile"
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Story/ExileTrigger"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.000, 0.000)
 shape = SubResource("ExileTriggerShape")
+
+[node name="Escape" type="Node3D" parent="."]
+
+[node name="Fugitive" parent="Escape" instance=ExtResource("dialogueactor")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 9.000, 0.000, -0.500)
+npc_id = "npc_ch5_deep_morgrund"
+dialogue_id = "ch5_s6_06b_tunnel_chase"
+enter_node_id = "start"
+enter_offset = Vector3(2.4, 0, 0.7)
+move_speed = 4.6
+facing = 2
+
+[node name="Route" type="Node3D" parent="Escape"]
+
+[node name="P1" type="Marker3D" parent="Escape/Route"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 7.600, 0.000, -1.400)
+
+[node name="P2" type="Marker3D" parent="Escape/Route"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 7.000, 0.000, -2.900)
+
+[node name="P3" type="Marker3D" parent="Escape/Route"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 7.000, 0.000, -4.700)
+
+[node name="Shade" type="MeshInstance3D" parent="Escape"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 7.000, 1.210, -4.730)
+visible = false
+mesh = SubResource("DoorShade")
+
+[node name="Slam" type="Node3D" parent="Escape" node_paths=PackedStringArray("runner", "route", "camera_rig", "door_parts", "door_shade")]
+script = ExtResource("escapecutscene")
+act = 1
+cutscene_id = "morgrund_door_escape"
+dialogue_id = "ch5_s6_06b_tunnel_chase"
+runner = NodePath("../Fugitive")
+route = NodePath("../Route")
+camera_rig = NodePath("../../CameraRig")
+camera_shift = Vector3(-2.2, 0, -0.6)
+dust_scene = ExtResource("stepdust")
+chaser_id = "char_ch5_hargrim"
+chaser_stop = Vector3(8.1, 0, -2.2)
+chaser_delay = 0.35
+door_parts = [NodePath("../../Props/DoorHallsFrame/Leaf"), NodePath("../../Props/DoorHallsFrame/BandLow"), NodePath("../../Props/DoorHallsFrame/BandHigh")]
+door_shade = NodePath("../Shade")
+
+[node name="ChaseTrigger" type="Area3D" parent="Story"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 12.600, 0.000, 0.000)
+collision_layer = 0
+monitorable = false
+script = ExtResource("storytrigger")
+dialogue_id = "ch5_s6_06b_tunnel_chase"
+blocked_by_flag = "ch5_s6_07_done"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/ChaseTrigger"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.000, 0.000)
+shape = SubResource("ChaseTriggerShape")

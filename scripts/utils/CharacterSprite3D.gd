@@ -50,10 +50,12 @@ const OCTANT_TO_FACING: Array[Facing] = [
 ## Pose duduk disusun dari frame diam: mulai baris ini (piksel dari atas) badan diganti kaki yang
 ## ditekuk maju sejauh SEATED_REACH piksel ke arah hadapnya. Bawah pahanya yang menempel di dudukan,
 ## dan betisnya dipanjangkan SEATED_SHIN_EXTRA piksel agar kakinya mendekati lantai.
-const SEATED_HIP_ROW: int = 98
-const SEATED_REACH: int = 20
-const SEATED_THIGH_HEIGHT: int = 9
-const SEATED_SHIN_EXTRA: int = 12
+const SEATED_LEG_SHARE: float = 0.245
+const SEATED_THIGH_SHARE: float = 0.08
+const SEATED_REACH_SHARE: float = 0.175
+const SEATED_SHIN_SHADE: float = 0.72
+## Yang menghadap kamera duduk di tepi depan kursi, supaya lutut dan betisnya tidak tertutup dudukannya.
+const SEATED_FRONT_SHIFT: Vector3 = Vector3(0.0, 0.05, 0.02)
 ## Skala dunia: 1 unit 3D = 128 px sprite (satu frame standar).
 const WORLD_PIXEL_SIZE: float = 1.0 / STANDARD_FRAME
 ## Ukuran frame yang dipakai semua angka piksel di file ini. Sheet yang framenya lebih besar tetap
@@ -248,11 +250,22 @@ func show_seated(facing: Facing) -> void:
 		standing.flip_x()
 	var reach: int = 0
 	if facing in [Facing.LEFT, Facing.DOWN_LEFT, Facing.UP_LEFT]:
-		reach = -SEATED_REACH
+		reach = -1
 	elif facing in [Facing.RIGHT, Facing.DOWN_RIGHT, Facing.UP_RIGHT]:
-		reach = SEATED_REACH
-	reach = reach * frame_size.y / 128
-	texture = ImageTexture.create_from_image(_bend_legs(standing, reach))
+		reach = 1
+	# Diukur dari badannya sendiri, karena kaki Dwarf dan anak-anak lebih pendek.
+	var figure: Rect2i = standing.get_used_rect()
+	var hip: int = figure.end.y - roundi(figure.size.y * SEATED_LEG_SHARE)
+	var thigh: int = roundi(figure.size.y * SEATED_THIGH_SHARE)
+	var seated: Image
+	if reach != 0:
+		seated = _bend_legs(standing, hip, thigh, reach * roundi(figure.size.y * SEATED_REACH_SHARE))
+	elif facing == Facing.DOWN:
+		seated = _fold_legs(standing, hip, thigh)
+	else:
+		# Dari belakang kakinya tertutup sandaran kursi.
+		seated = standing.get_region(Rect2i(0, 0, frame_size.x, hip + thigh))
+	texture = ImageTexture.create_from_image(seated)
 	_has_overworld_sheet = false
 	_is_sheet_idle = false
 	_set_mirrored(false)
@@ -263,29 +276,39 @@ func show_seated(facing: Facing) -> void:
 	_face_data = {}
 	_clothes = {}
 	_apply_lit_material()
-	var seat_row: int = (SEATED_HIP_ROW + SEATED_THIGH_HEIGHT) * frame_size.y / 128
-	offset.y = seat_row - texture.get_height() * 0.5 - position.y / pixel_size
+	# Bantalannya sedikit tertekan, jadi pahanya terbenam separuh.
+	offset.y = hip + thigh / 2 - texture.get_height() * 0.5 - position.y / pixel_size
+	if facing == Facing.DOWN:
+		position += SEATED_FRONT_SHIFT
 
 
-## Kaki dimajukan sejauh `reach` piksel, dan pahanya mengisi celah ke badan. Yang menghadap lurus
-## tidak digambar kakinya: dari depan tertutup dudukan dan meja.
-static func _bend_legs(standing: Image, reach: int) -> Image:
+## Dari samping: kaki dimajukan sejauh `reach` piksel, dan pahanya mengisi celah ke badan.
+static func _bend_legs(standing: Image, hip: int, thigh: int, reach: int) -> Image:
 	var width: int = standing.get_width()
-	var height: int = standing.get_height()
-	var hip: int = SEATED_HIP_ROW * height / 128
-	var knee: int = hip + SEATED_THIGH_HEIGHT * height / 128
-	if reach == 0:
-		return standing.get_region(Rect2i(0, 0, width, knee))
-	var extra: int = SEATED_SHIN_EXTRA * height / 128
-	var seated: Image = Image.create(width, height + extra, false, standing.get_format())
+	var knee: int = hip + thigh
+	var seated: Image = Image.create(width, standing.get_height(), false, standing.get_format())
 	seated.blend_rect(
-		standing, Rect2i(0, knee, width, height - knee), Vector2i(reach, knee + extra))
-	for row: int in extra:
-		seated.blend_rect(standing, Rect2i(0, knee, width, 1), Vector2i(reach, knee + row))
-	var thigh: Rect2i = Rect2i(0, hip, width, knee - hip)
+		standing, Rect2i(0, knee, width, standing.get_height() - knee), Vector2i(reach, knee))
 	for step: int in absi(reach) + 1:
-		seated.blend_rect(standing, thigh, Vector2i(signi(reach) * step, hip))
+		seated.blend_rect(standing, Rect2i(0, hip, width, thigh), Vector2i(signi(reach) * step, hip))
 	seated.blend_rect(standing, Rect2i(0, 0, width, hip), Vector2i.ZERO)
+	return seated
+
+
+## Dari depan: pahanya mengarah ke kamera, jadi kakinya tampak lebih pendek, dan betis di bawah lututnya teduh.
+static func _fold_legs(standing: Image, hip: int, thigh: int) -> Image:
+	var width: int = standing.get_width()
+	var knee: int = hip + thigh
+	var hidden: int = thigh * 2 / 3
+	var shin: int = standing.get_height() - knee - hidden
+	var seated: Image = Image.create(width, knee + shin, false, standing.get_format())
+	seated.blit_rect(standing, Rect2i(0, 0, width, knee), Vector2i.ZERO)
+	seated.blit_rect(standing, Rect2i(0, knee + hidden, width, shin), Vector2i(0, knee))
+	for y: int in range(knee, knee + shin):
+		for x: int in width:
+			var color: Color = seated.get_pixel(x, y)
+			if color.a > 0.0:
+				seated.set_pixel(x, y, Color(color * SEATED_SHIN_SHADE, color.a))
 	return seated
 
 

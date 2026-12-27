@@ -419,28 +419,16 @@ def hidden_archer(s):
                script=script, cutscene_id=f'"{cutscene}"', stage=stage, **common, **extra)
 
 
-# Meja konter templat (0,9 unit) hampir setinggi sprite dan menutupi siapa pun di belakangnya, jadi di interior
-# Chapter 4 meja dan buku tamunya diturunkan setinggi pinggang; sisanya terbenam di lantai.
-COUNTER_DROP = 0.35
-
-
-def lower_counter(s, has_ledger):
-    s.node('[node name="Counter" parent="Props"]', transform=xf(-1.6, -COUNTER_DROP, -1.2))
-    if has_ledger:
-        s.node('[node name="GuestLedger" parent="."]', transform=xf(-1.9, -COUNTER_DROP, -1.1))
-
-
 def build_interior(kind, name, town_facility):
     s = Scene()
     template = "res://scenes/world/InnInterior.tscn" if kind == "inn" else "res://scenes/world/ShopInterior.tscn"
     map_id = "eastern_ford_inn" if kind == "inn" else "eastern_ford_item_shop"
     s.node(f'[node name="{name}" instance={s.res("PackedScene", template)}]', map_id=f'"{map_id}"')
-    lower_counter(s, kind == "inn")
     if kind == "inn":
         s.node('[node name="Innkeeper" parent="."]', town_id='"eastern_ford"')
         for i, (path, x, z) in enumerate((("Shelf.tscn", -2.4, -2.7), ("Hearth.tscn", 0.4, -2.6),
                                           ("Bed.tscn", 3.8, 0.5), ("Bed.tscn", 2.4, 0.5),
-                                          ("Table.tscn", -2.6, 1.2), ("Stool.tscn", -1.5, 1.2),
+                                          ("Table.tscn", -2.6, 1.2), ("Stool.tscn", -1.792, 1.2),
                                           ("FishingNet.tscn", -4, -2.4))):
             prop(s, f"Furniture{i + 1}", P + path, x, z)
     else:

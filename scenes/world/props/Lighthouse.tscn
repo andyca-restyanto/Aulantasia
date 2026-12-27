@@ -152,6 +152,9 @@ size = Vector3(0.4, 0.6, 0.2)
 radius = 2.3
 height = 3.2
 
+[sub_resource type="BoxShape3D" id="StepCollider"]
+size = Vector3(1.4, 3.2, 0.7)
+
 [node name="Lighthouse" type="StaticBody3D"]
 
 [node name="Base" type="MeshInstance3D" parent="."]
@@ -249,3 +252,7 @@ mesh = SubResource("Window2Mesh")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.600, 0.000)
 shape = SubResource("Collider")
+
+[node name="StepShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.600, 2.300)
+shape = SubResource("StepCollider")
