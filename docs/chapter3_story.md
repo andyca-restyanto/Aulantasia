@@ -69,7 +69,7 @@ Central punya petanya sendiri. Frostgate ada di ujung kanannya dan menjadi satu-
 | Ironhollow | Tukang sepatu | Bu Pella | Sol sepatu pekerja yang gosong |
 | Ironhollow | Juru gambar | Pak Corben | Tahu bahwa "pipa air" itu senjata |
 | Caelum-Spire | Peniup kaca | Pak Renz | Kaca yang retak selama pengepungan |
-| Caelum-Spire | Pengamat bintang | Nenek Oriel | Seratus delapan bintang |
+| Caelum-Spire | Pengamat bintang | Nenek Oriel | Sembilan puluh sembilan bintang |
 | Caelum-Spire | Kamar kos | Ivo dan Petra | Murid yang terkurung di kamar |
 | Gildencross | Juru hitung | Bu Odette | Catatan uang "untuk K" |
 | Gildencross | Pelayan hotel | Lise dan Pim | Pintu kecil di seberang kanal |
@@ -252,10 +252,10 @@ Datanya di `castle.json`. Yang dihitung adalah `GameState.recruited_echoes` (ter
 | Level | Rekrutan aktif | Yang terbuka | Adegan |
 |---|---|---|---|
 | 1 | 1-10 | Aula Utama di lantai dua dengan meja peta taktis, penginapan dan toko barang di halaman, dermaga | `ch3_ev13b_castle_claimed` |
-| 2 | 11-25 | Ruangan lantai dua, ruang Cassian, sayap kiri, toko Rune, toko perlengkapan, bengkel, dan gedung pelatihan di halaman | `hq_castle_level_2` |
+| 2 | 11-25 | Ruangan lantai dua, ruang Cassian, sayap kiri, toko Rune, toko perlengkapan, bengkel, dan tiga gedung latihan di halaman | `hq_castle_level_2` |
 | 3 | 26-50 | Lantai tiga, ruang bawah tanah, sayap kanan | `hq_castle_level_3` |
 | 4 | 51-80 | Lantai empat, area tambahan di lantai 1-3 | `hq_castle_level_4` |
-| 5 | 81-108 | Area tambahan di lantai 1-4 | `hq_castle_level_5` |
+| 5 | 81-99 | Area tambahan di lantai 1-4 | `hq_castle_level_5` |
 
 Saat kastil direbut pemain sudah punya 14 sampai 21 Gema, jadi syarat Level 2 sudah terpenuhi. Supaya Level 1 tetap terasa, kastil **selalu mulai di Level 1** dan naik paling banyak satu level tiap pemain bermalam (`CastleProgress.gd`). Level 2 karena itu terbuka setelah malam pertama. Chapter 3 berakhir dengan 15 sampai 22 Gema, masih di Level 2, jadi semua ruangan rekrutan Chapter 3 ada di Level 1 dan 2. Toby dan Vesper ada di dermaga luar sejak Level 1; dermaga bawah tanah baru terbuka di Level 3 dan tidak punya penghuni.
 
@@ -282,12 +282,12 @@ Aturannya di `CastleRules.gd`, datanya di `castle.json`.
 | Aula Utama | Lantai dua, 1 | Tetua Desa, Pak Sardi, Sersan Brann, Maren | Jalan lewat dan tempat berdiri |
 | Balairung dan meja peta | Lantai dua, 1 | Ren | Rapat dan semua adegan cerita markas |
 | Ruang Kerja Cassian | Lantai dua, 2 | Cassian | Undangan Konsil, berangkat ke Northwatch, dan bertanya soal rencana |
-| Gedung pelatihan, Latihan Ramuan | Halaman, 2 | Bramwell | Latihan memakai ramuan; tidak menjual |
+| Gedung Latihan Ramuan | Halaman, 2 | Bramwell | Latihan memakai ramuan; tidak menjual |
 | Kantor Dagang | Sayap kiri, 2 | Talia | Menaksir barang dan mengatur pasokan; tidak menjual |
 | Gudang dan Dapur | Sayap kiri, 2 | Dorian | Bekal pasukan; tidak menjual |
 | Kandang Kuda | Sayap kiri, 2 | Garrick dari Vaelen | Kuda dan pasukan berkuda |
 | Bengkel Perahu | Dermaga, 1 | Toby | Perahu dan jembatan |
-| Gedung pelatihan, Latihan Tanding | Halaman, 2 | Kael | Latihan tanding |
+| Gedung Latihan Tanding | Halaman, 2 | Kael | Latihan tanding |
 | Balai Pengobatan | Sayap kiri, 2 | Mira | Merawat yang terluka; tidak menjual obat |
 | Ruang Rune | Lantai dua, 2 | Yumi | Saran memakai Rune; tidak menjual |
 | Sanctuary Rune | Lantai dua, 2 | Vespera | Penelitian Rune |
@@ -295,12 +295,12 @@ Aturannya di `CastleRules.gd`, datanya di `castle.json`.
 | Ruang Perbendaharaan | Lantai dua, 2 | Evelyn | Kas kastil |
 | Kapel Pemulihan | Lantai dua, 2 | Helena | Doa pemulihan |
 | Pos Kurir | Lantai dua, 2 | Sera | Kabar dan surat |
-| Gedung pelatihan, Latihan Panah | Halaman, 2 | Kaelen, Thalion | Melatih pemanah |
+| Gedung Latihan Panah | Halaman, 2 | Kaelen, Thalion | Melatih pemanah |
 | Pos Pengintai | Lantai dua, 2 | Soren | Pengintaian |
 | Balkon Kabut | Lantai dua, 2 | Elara | Kabut pelindung |
 | Dermaga Tua | Dermaga, 1 | Vesper | Perjalanan lewat air |
 
-Bramwell selalu ikut party sebagai tokoh kunci dari `castle_hq_obtained` sampai `ch3_completed` (`story_party.json`), jadi ia baru terlihat di gedung pelatihan setelah itu, bila dititipkan ke bar.
+Bramwell selalu ikut party sebagai tokoh kunci dari `castle_hq_obtained` sampai `ch3_completed` (`story_party.json`), jadi ia baru terlihat di Gedung Latihan Ramuan setelah itu, bila dititipkan ke bar.
 
 **Tanpa ruang khusus:** Darian dan Garrick pengawal Brindle (`char_08`), karena bengkel tertutup untuk petarung, serta rekrutan baru yang `castle_facility`-nya kosong dan rekrutan yang ruangannya belum terbuka (mis. Kael sebelum Level 2).
 
@@ -328,7 +328,9 @@ Halamannya di depan gerbang kastil (`AethelCrownGate.tscn`). Penginapan dan toko
 | Toko Item | Pak Wessel (`npc_ch3_hq_item_seller`) | Petugas baru | `item_shop` `aethel_crown` |
 | Toko Equipment | Marta (`npc_ch3_hq_gear_seller`) | Petugas baru | `armor_shop` `aethel_crown` |
 | Penginapan dan bar | Penjaga Bar (`npc_hq_bartender`) | Petugas lama | Tidur gratis, simpan, ganti anggota party (sejak Marlow direkrut hanya ganti anggota party) |
-| Gedung pelatihan | - | - | Bramwell, Kael, Kaelen, Thalion |
+| Gedung Latihan Ramuan | - | - | Bramwell |
+| Gedung Latihan Tanding | - | - | Kael |
+| Gedung Latihan Panah | - | - | Kaelen, Thalion |
 | Bengkel tempa | Stonehand | Spesialis markas | Tempa senjata, biaya Potch saja |
 
 Bengkel Darian di Brindle (Chapter 1) tidak berubah.

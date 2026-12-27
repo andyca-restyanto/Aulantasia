@@ -9,8 +9,8 @@ Chapter 5 (sama untuk semua)
         |
 5.8.9: "Kita antar kamu pulang" atau "Kita kejar Vane dulu"?
         |
-        +-- Antar Maelis --> Jalur Mahkota --+-- 108 Gema --> Ending Baik: Panen di Ishwara
-        |                                   +-- di bawah 108 --> Ending Biasa: Kursi yang Ditinggalkan
+        +-- Antar Maelis --> Jalur Mahkota --+-- 99 Gema --> Ending Baik: Panen di Ishwara
+        |                                   +-- di bawah 99 --> Ending Biasa: Kursi yang Ditinggalkan
         |
         +-- Kejar Vane ----> Jalur Kursi Kosong ------------> Sad Ending: Satu Mangkuk Lebih
 ```
@@ -72,8 +72,8 @@ Kedua pilihan terdengar masuk akal. Yang kedua bukan pilihan jahat: Raiden ingin
 
 | Ending | Syarat | Isi |
 |---|---|---|
-| **Biasa: Kursi yang Ditinggalkan** | Di bawah 108 Gema | Raja sempat menyerahkan mahkota kepada Maelis, lalu meninggal. Vane tewas menahan meriam. Raiden menolak takhta. Perang selesai, tetapi beberapa kursi di Aethel-Crown tetap kosong |
-| **Baik: Panen di Ishwara** | 108 Gema | Semua orang memikul segel bersama saat memadamkan meriam. Raja selamat. Vane diadili dan mendengar nama orang-orang Ishwara dibacakan. Raiden pulang, dan cerita ditutup dengan pesta panen seperti di awal permainan |
+| **Biasa: Kursi yang Ditinggalkan** | Di bawah 99 Gema | Raja sempat menyerahkan mahkota kepada Maelis, lalu meninggal. Vane tewas menahan meriam. Raiden menolak takhta. Perang selesai, tetapi beberapa kursi di Aethel-Crown tetap kosong |
+| **Baik: Panen di Ishwara** | 99 Gema | Semua orang memikul segel bersama saat memadamkan meriam. Raja selamat. Vane diadili dan mendengar nama orang-orang Ishwara dibacakan. Raiden pulang, dan cerita ditutup dengan pesta panen seperti di awal permainan |
 
 ## 4. Jalur Kursi Kosong
 
@@ -102,7 +102,7 @@ Kedua pilihan terdengar masuk akal. Yang kedua bukan pilihan jahat: Raiden ingin
 
 Tidak ada yang menyalahkan pemain. Akhirnya sedih karena Raiden melindungi semua orang kecuali dirinya, persis seperti yang selalu dilarang teman-temannya.
 
-**Tidak ada ending 108 di jalur ini.** Maelis memegang salah satu dari 108 Gema dan tidak bisa direkrut di sini, jadi jumlahnya paling banyak 107. Alasannya tidak dijelaskan ke pemain, cukup terlihat dari satu tempat kosong di Prasasti Cakrawala.
+**Tidak ada ending 99 di jalur ini.** Maelis memegang salah satu dari 99 Gema dan tidak bisa direkrut di sini, jadi jumlahnya paling banyak 98. Alasannya tidak dijelaskan ke pemain, cukup terlihat dari satu tempat kosong di Prasasti Cakrawala.
 
 ## 5. Aturan teknis
 

@@ -69,7 +69,7 @@ Standar tiap kota mengikuti kota Timur: sekitar 58 x 36,5 unit, tiga jalan sejaj
 
 ## 4. Rekrutan: 15 karakter
 
-Nomor Gema melanjutkan yang sudah ada (Langit 15, Bumi 55). Setelah Chapter 5 lengkap: 20 Gema Langit dan 29 Gema Bumi, **49 dari 108**.
+Nomor Gema melanjutkan yang sudah ada (Langit 15, Bumi 55). Setelah Chapter 5 lengkap: 20 Gema Langit dan 29 Gema Bumi, **49 dari 99**.
 
 > **Akibatnya:** markas tetap Level 3 sampai akhir chapter (Level 4 butuh 51), dan sihir Level 3 Sovereign Crest Rune (60 Gema) baru terbuka di Chapter 6. Jangan menulis adegan yang mengandaikan keduanya.
 

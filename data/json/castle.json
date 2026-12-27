@@ -27,7 +27,7 @@
       "max_echoes": 25,
       "flag": "castle_level_2",
       "dialogue_id": "hq_castle_level_2",
-      "summary": "Lantai dua, sayap kiri, dan ruang kerja Cassian terbuka. Di halaman berdiri toko Rune, toko perlengkapan, bengkel, dan gedung pelatihan.",
+      "summary": "Lantai dua, sayap kiri, dan ruang kerja Cassian terbuka. Di halaman berdiri toko Rune, toko perlengkapan, bengkel, dan tiga gedung latihan.",
       "opens": [
         "second_floor",
         "left_wing",
@@ -35,7 +35,9 @@
         "courtyard_armor_shop",
         "courtyard_smithy",
         "cassian_room",
-        "courtyard_training"
+        "courtyard_alchemy",
+        "courtyard_training",
+        "courtyard_archery"
       ],
       "expands": []
     },
@@ -69,7 +71,7 @@
     },
     "5": {
       "min_echoes": 81,
-      "max_echoes": 108,
+      "max_echoes": 99,
       "flag": "castle_level_5",
       "dialogue_id": "hq_castle_level_5",
       "summary": "Semua lantai selesai, termasuk area tambahan di lantai satu sampai empat.",
@@ -143,8 +145,16 @@
       "name": "Ruang Cassian",
       "floor": 2
     },
+    "courtyard_alchemy": {
+      "name": "Gedung Latihan Ramuan",
+      "floor": 0
+    },
     "courtyard_training": {
-      "name": "Gedung Pelatihan",
+      "name": "Gedung Latihan Tanding",
+      "floor": 0
+    },
+    "courtyard_archery": {
+      "name": "Gedung Latihan Panah",
       "floor": 0
     },
     "castle_dock": {
@@ -253,16 +263,16 @@
     },
     "Alchemy Lab": {
       "name": "Latihan Ramuan",
-      "area": "courtyard_training",
+      "area": "courtyard_alchemy",
       "unlock_level": 2,
       "specialists": {
         "char_ch2_bramwell": "Melatih pasukan memakai ramuan di pertarungan dan meracik Penjinak, cairan yang mematikan Soul Cannon.",
         "char_ch4_aurel": "Meracik ramuan kaca Sunscar untuk pasukan."
       },
       "position": [
-        -4.3,
+        -1.8,
         0,
-        -0.9
+        -0.7
       ],
       "facing": "down",
       "dialogues": {
@@ -287,9 +297,9 @@
       },
       "positions": {
         "char_ch4_aurel": [
-          -2.2,
+          1.8,
           0,
-          -0.6
+          -0.7
         ]
       }
     },
@@ -455,7 +465,7 @@
       "position": [
         0,
         0,
-        -0.6
+        -0.8
       ],
       "facing": "down",
       "dialogues": {
@@ -504,34 +514,34 @@
       },
       "positions": {
         "char_ch4_fenrik": [
-          1.0,
+          2.6,
           0,
-          0.4
+          -0.3
         ],
         "char_ch4_aldric": [
-          -1.2,
+          -2.6,
           0,
-          -0.6
+          -0.3
         ],
         "char_ch5_hesta": [
-          2.0,
+          4.6,
           0,
-          1.2
+          0.9
         ],
         "char_ch5_zahra": [
-          3.0,
+          2.8,
           0,
-          2.0
+          2.2
         ],
         "char_ch5_hargrim": [
-          -3.0,
+          -4.6,
           0,
-          1.6
+          0.9
         ],
         "char_ch5_varek": [
-          -2.1,
+          -2.8,
           0,
-          0.7
+          2.2
         ]
       }
     },
@@ -747,15 +757,15 @@
     },
     "Archery Field": {
       "name": "Latihan Panah",
-      "area": "courtyard_training",
+      "area": "courtyard_archery",
       "unlock_level": 2,
       "specialists": {
         "char_ch3_kaelen": "Melatih pemanah bayangan: tembakan cepat dan penyergapan."
       },
       "position": [
-        3.4,
+        -2.4,
         0,
-        0.6
+        2.9
       ],
       "facing": "down",
       "dialogues": {
@@ -791,7 +801,7 @@
     },
     "Archery Range": {
       "name": "Sasaran Jauh",
-      "area": "courtyard_training",
+      "area": "courtyard_archery",
       "unlock_level": 2,
       "specialists": {
         "char_ch2_thalion": "Melatih pasukan pemanah.",
@@ -799,11 +809,11 @@
         "char_ch5_sigrun": "Mengajari cara menahan napas, dan kapan sebaiknya tidak menembak."
       },
       "position": [
-        5.4,
+        2.4,
         0,
-        1.2
+        2.9
       ],
-      "facing": "left",
+      "facing": "down",
       "dialogues": {
         "char_ch2_thalion": [
           {
@@ -826,14 +836,14 @@
       },
       "positions": {
         "char_ch4_wren": [
-          5.4,
+          4.5,
           0,
-          2.4
+          4.1
         ],
         "char_ch5_sigrun": [
-          5.4,
+          -4.5,
           0,
-          3.6
+          4.1
         ]
       }
     },

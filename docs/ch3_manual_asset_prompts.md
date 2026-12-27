@@ -1066,7 +1066,7 @@ MATERIALS: the same grey flagstones, rough stone walls with a wooden top beam an
 FRAME: 16:9 landscape, the whole place visible, full painted environment edge to edge. No green screen, no characters in close-up (tiny people are allowed only where stated), no text, no letters on signs, no user interface, no border.
 ```
 
-### Level 5 (81-108 rekrutan)
+### Level 5 (81-99 rekrutan)
 
 Terbuka: Perluasan terakhir lantai 1-4, kastil selesai.
 

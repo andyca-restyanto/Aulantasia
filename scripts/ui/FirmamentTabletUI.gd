@@ -1,6 +1,6 @@
 class_name FirmamentTabletUI
 extends CanvasLayer
-## Prasasti 108 Gema Cakrawala: menampilkan semua nomor Gema dan siapa yang sudah direkrut.
+## Prasasti 99 Gema Cakrawala: menampilkan semua nomor Gema dan siapa yang sudah direkrut.
 ##
 ## Dibuka lewat `EventBus.firmament_tablet_requested` (Key Item di InventoryUI); permainan dijeda selama terbuka.
 ## Pembagian tingkat Gema berasal dari `data/json/echoes.json`, teks dari `menu_text.json`.

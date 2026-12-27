@@ -1,6 +1,6 @@
 class_name TitleDiorama
 extends Node3D
-## Latar 2.5D layar judul: para tokoh memandangi desa di malam hari dari atas bukit, dengan 108
+## Latar 2.5D layar judul: para tokoh memandangi desa di malam hari dari atas bukit, dengan 99
 ## titik cahaya Gema Cakrawala yang melayang naik. Kameranya bergeser pelan bolak-balik.
 
 ## ID karakter untuk tiap sprite di `%Heroes`, sesuai urutan anaknya.

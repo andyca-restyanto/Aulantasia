@@ -1,0 +1,68 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/HouseInterior.tscn" id="houseinterior"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/AlchemyStill.tscn" id="alchemystill"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Barrel.tscn" id="barrel"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Crate.tscn" id="crate"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Sack.tscn" id="sack"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Shelf.tscn" id="shelf"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/TrainingDummy.tscn" id="trainingdummy"]
+[ext_resource type="Material" path="res://assets/textures/mat_wood.tres" id="mat_wood"]
+[ext_resource type="Script" path="res://scripts/world/CastleRoomSign.gd" id="castleroomsign"]
+[ext_resource type="Script" path="res://scripts/world/CastleResidentSpawner.gd" id="castleresidentspawner"]
+
+[sub_resource type="BoxMesh" id="SignBoard"]
+material = ExtResource("mat_wood")
+size = Vector3(2.4, 0.46, 0.08)
+
+[node name="CastleAlchemy" instance=ExtResource("houseinterior")]
+map_id = "castle_alchemy"
+
+[node name="Still" parent="Props" instance=ExtResource("alchemystill")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9, 0, -2.3)
+
+[node name="Still2" parent="Props" instance=ExtResource("alchemystill")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9, 0, -2.3)
+
+[node name="Shelf" parent="Props" instance=ExtResource("shelf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.7)
+
+[node name="Dummy" parent="Props" instance=ExtResource("trainingdummy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7, 0, 1.5)
+
+[node name="Barrel" parent="Props" instance=ExtResource("barrel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0.2)
+
+[node name="Barrel2" parent="Props" instance=ExtResource("barrel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 1.05)
+
+[node name="Crate" parent="Props" instance=ExtResource("crate")]
+transform = Transform3D(0.9781, 0, 0.2079, 0, 1, 0, -0.2079, 0, 0.9781, 3.85, 0, 2.2)
+
+[node name="Sack" parent="Props" instance=ExtResource("sack")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.9, 0, 2.5)
+
+[node name="SignBoard" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.42, -2.8)
+mesh = SubResource("SignBoard")
+
+[node name="Sign" type="Label3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.42, -2.75)
+pixel_size = 0.0055
+modulate = Color(1, 0.94, 0.8, 1)
+outline_modulate = Color(0.12, 0.08, 0.06, 1)
+font_size = 48
+outline_size = 12
+script = ExtResource("castleroomsign")
+facility_id = "Alchemy Lab"
+
+[node name="LootChest" parent="."]
+chest_id = ""
+
+[node name="ExitDoor" parent="."]
+target_scene_path = "res://scenes/world/chapter3/AethelCrownGate.tscn"
+spawn_id = "from_alchemy"
+
+[node name="Residents" type="Node3D" parent="."]
+script = ExtResource("castleresidentspawner")
+area_id = "courtyard_alchemy"

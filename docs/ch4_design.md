@@ -354,8 +354,8 @@ Chapter 4 menaikkan batas tempa tanpa bahan atau bijih. Sudah dimasukkan ke `upg
   | Rekrutan | Fasilitas | Scene |
   |---|---|---|
   | Fenrik, Aldric | Training Ground | `CastleTraining.tscn` |
-  | Aurel | Alchemy Lab | `CastleTraining.tscn` |
-  | Wren | Archery Range | `CastleTraining.tscn` |
+  | Aurel | Alchemy Lab | `CastleAlchemy.tscn` |
+  | Wren | Archery Range | `CastleArchery.tscn` |
   | Amara | Chapel | `CastleFloor2.tscn` |
   | Percival | Courier Post | `CastleFloor2.tscn` |
   | Skrit | Supply Depot | `CastleFloor1.tscn` (sayap kiri) |

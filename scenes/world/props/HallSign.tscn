@@ -1,0 +1,55 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/CastleRoomSign.gd" id="castleroomsign"]
+[ext_resource type="Material" path="res://assets/textures/mat_wood.tres" id="mat_wood"]
+[ext_resource type="Material" path="res://assets/textures/mat_planks.tres" id="mat_planks"]
+
+[sub_resource type="BoxMesh" id="Post"]
+material = ExtResource("mat_wood")
+size = Vector3(0.1, 1.5, 0.1)
+
+[sub_resource type="BoxMesh" id="Board"]
+material = ExtResource("mat_planks")
+size = Vector3(1.9, 0.46, 0.07)
+
+[sub_resource type="BoxMesh" id="Trim"]
+material = ExtResource("mat_wood")
+size = Vector3(2, 0.07, 0.11)
+
+[sub_resource type="BoxShape3D" id="Shape"]
+size = Vector3(2, 2, 0.3)
+
+[node name="HallSign" type="StaticBody3D"]
+
+[node name="PostLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 0.75, 0)
+mesh = SubResource("Post")
+
+[node name="PostRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0.75, 0)
+mesh = SubResource("Post")
+
+[node name="Board" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.12, 0.09)
+mesh = SubResource("Board")
+
+[node name="TrimTop" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.38, 0.09)
+mesh = SubResource("Trim")
+
+[node name="TrimBottom" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.86, 0.09)
+mesh = SubResource("Trim")
+
+[node name="Label" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.12, 0.135)
+pixel_size = 0.005
+modulate = Color(1, 0.94, 0.8, 1)
+outline_modulate = Color(0.12, 0.08, 0.06, 1)
+font_size = 48
+outline_size = 12
+script = ExtResource("castleroomsign")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("Shape")

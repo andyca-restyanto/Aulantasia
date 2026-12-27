@@ -1,0 +1,329 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/HouseInterior.tscn" id="houseinterior"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/ArcheryTarget.tscn" id="archerytarget"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Barrel.tscn" id="barrel"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Crate.tscn" id="crate"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/HayBale.tscn" id="haybale"]
+[ext_resource type="Material" path="res://assets/textures/mat_cloth_red.tres" id="mat_cloth_red"]
+[ext_resource type="Material" path="res://assets/textures/mat_planks.tres" id="mat_planks"]
+[ext_resource type="Material" path="res://assets/textures/mat_plaster.tres" id="mat_plaster"]
+[ext_resource type="Material" path="res://assets/textures/mat_wood.tres" id="mat_wood"]
+[ext_resource type="Script" path="res://scripts/world/CastleRoomSign.gd" id="castleroomsign"]
+[ext_resource type="Script" path="res://scripts/world/CastleResidentSpawner.gd" id="castleresidentspawner"]
+
+[sub_resource type="BoxMesh" id="room_Floor"]
+material = ExtResource("mat_planks")
+size = Vector3(13.0, 0.2, 10.0)
+
+[sub_resource type="BoxMesh" id="room_WallBack"]
+material = ExtResource("mat_plaster")
+size = Vector3(13.4, 2.8, 0.2)
+
+[sub_resource type="BoxMesh" id="room_WallLeft"]
+material = ExtResource("mat_plaster")
+size = Vector3(0.2, 2.8, 10.0)
+
+[sub_resource type="BoxMesh" id="room_WainscotLeft"]
+material = ExtResource("mat_wood")
+size = Vector3(0.06, 0.9, 10.0)
+
+[sub_resource type="BoxMesh" id="room_BeamLeft"]
+material = ExtResource("mat_wood")
+size = Vector3(0.26, 0.2, 10.0)
+
+[sub_resource type="BoxMesh" id="room_SillLeft"]
+material = ExtResource("mat_wood")
+size = Vector3(5.9, 0.22, 0.2)
+
+[sub_resource type="BoxMesh" id="room_WallRight"]
+material = ExtResource("mat_plaster")
+size = Vector3(0.2, 2.8, 10.0)
+
+[sub_resource type="BoxMesh" id="room_WainscotRight"]
+material = ExtResource("mat_wood")
+size = Vector3(0.06, 0.9, 10.0)
+
+[sub_resource type="BoxMesh" id="room_BeamRight"]
+material = ExtResource("mat_wood")
+size = Vector3(0.26, 0.2, 10.0)
+
+[sub_resource type="BoxMesh" id="room_SillRight"]
+material = ExtResource("mat_wood")
+size = Vector3(5.9, 0.22, 0.2)
+
+[sub_resource type="BoxMesh" id="room_Wainscot"]
+material = ExtResource("mat_wood")
+size = Vector3(13.0, 0.9, 0.06)
+
+[sub_resource type="BoxMesh" id="room_Beam"]
+material = ExtResource("mat_wood")
+size = Vector3(13.4, 0.2, 0.26)
+
+[sub_resource type="BoxShape3D" id="shape_CollisionShape3D"]
+size = Vector3(15.0, 1, 14.0)
+
+[sub_resource type="BoxShape3D" id="shape_CollisionShape3D2"]
+size = Vector3(1, 4, 12.0)
+
+[sub_resource type="BoxShape3D" id="shape_CollisionShape3D3"]
+size = Vector3(1, 4, 12.0)
+
+[sub_resource type="BoxShape3D" id="shape_CollisionShape3D4"]
+size = Vector3(13.0, 4, 1)
+
+[sub_resource type="BoxShape3D" id="shape_CollisionShape3D5"]
+size = Vector3(5.7, 4, 1)
+
+[sub_resource type="BoxShape3D" id="shape_CollisionShape3D6"]
+size = Vector3(5.7, 4, 1)
+
+[sub_resource type="BoxMesh" id="Line"]
+material = ExtResource("mat_cloth_red")
+size = Vector3(11.6, 0.02, 0.12)
+
+[sub_resource type="BoxMesh" id="LaneRail"]
+material = ExtResource("mat_wood")
+size = Vector3(0.1, 0.5, 2.6)
+
+[sub_resource type="BoxShape3D" id="LaneShape"]
+size = Vector3(0.1, 2, 2.6)
+
+[sub_resource type="BoxMesh" id="SignBoard"]
+material = ExtResource("mat_wood")
+size = Vector3(2.4, 0.46, 0.08)
+
+[node name="CastleArchery" instance=ExtResource("houseinterior")]
+map_id = "castle_archery"
+
+[node name="Player" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5.9)
+
+[node name="Floor" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 2)
+mesh = SubResource("room_Floor")
+
+[node name="Threshold" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 7.3)
+
+[node name="WallBack" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, -3.1)
+mesh = SubResource("room_WallBack")
+
+[node name="WallLeft" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 1.4, 2)
+mesh = SubResource("room_WallLeft")
+
+[node name="WainscotLeft" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.47, 0.45, 2)
+mesh = SubResource("room_WainscotLeft")
+
+[node name="BeamLeft" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 2.8, 2)
+mesh = SubResource("room_BeamLeft")
+
+[node name="SillLeft" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.75, 0.11, 7.1)
+mesh = SubResource("room_SillLeft")
+
+[node name="WallRight" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 1.4, 2)
+mesh = SubResource("room_WallRight")
+
+[node name="WainscotRight" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.47, 0.45, 2)
+mesh = SubResource("room_WainscotRight")
+
+[node name="BeamRight" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 2.8, 2)
+mesh = SubResource("room_BeamRight")
+
+[node name="SillRight" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.75, 0.11, 7.1)
+mesh = SubResource("room_SillRight")
+
+[node name="Wainscot" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, -2.97)
+mesh = SubResource("room_Wainscot")
+
+[node name="Beam" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8, -3)
+mesh = SubResource("room_Beam")
+
+[node name="Post" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4, 1.4, -2.94)
+
+[node name="Post2" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 1.4, -2.94)
+
+[node name="Post3" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 1.4, -2.94)
+
+[node name="Post4" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.4, 1.4, -2.94)
+
+[node name="Window" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 1.75, -2.99)
+
+[node name="WindowBar" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 1.75, -2.97)
+
+[node name="WindowSill" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 1.32, -2.92)
+
+[node name="Window2" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 1.75, -2.99)
+
+[node name="WindowBar2" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 1.75, -2.97)
+
+[node name="WindowSill2" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 1.32, -2.92)
+
+[node name="RugTrim" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.008, 4.6)
+
+[node name="Rug" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 4.6)
+
+[node name="RugInner" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.011, 4.6)
+
+[node name="RugCenter" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.012, 4.6)
+
+[node name="DoorMat" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.012, 6.7)
+
+[node name="CollisionShape3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 2)
+shape = SubResource("shape_CollisionShape3D")
+
+[node name="CollisionShape3D2" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 2, 2)
+shape = SubResource("shape_CollisionShape3D2")
+
+[node name="CollisionShape3D3" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 2, 2)
+shape = SubResource("shape_CollisionShape3D3")
+
+[node name="CollisionShape3D4" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -3.5)
+shape = SubResource("shape_CollisionShape3D4")
+
+[node name="CollisionShape3D5" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.65, 2, 7.5)
+shape = SubResource("shape_CollisionShape3D5")
+
+[node name="CollisionShape3D6" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.65, 2, 7.5)
+shape = SubResource("shape_CollisionShape3D6")
+
+[node name="CollisionShape3D7" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 8.1)
+
+[node name="ShootingLine" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.012, 1.9)
+mesh = SubResource("Line")
+
+[node name="LaneRail0" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3, 0.25, -1.4)
+mesh = SubResource("LaneRail")
+
+[node name="LaneShape0" type="CollisionShape3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3, 1, -1.4)
+shape = SubResource("LaneShape")
+
+[node name="LaneRail1" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, -1.4)
+mesh = SubResource("LaneRail")
+
+[node name="LaneShape1" type="CollisionShape3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -1.4)
+shape = SubResource("LaneShape")
+
+[node name="LaneRail2" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3, 0.25, -1.4)
+mesh = SubResource("LaneRail")
+
+[node name="LaneShape2" type="CollisionShape3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3, 1, -1.4)
+shape = SubResource("LaneShape")
+
+
+[node name="Target" parent="Props" instance=ExtResource("archerytarget")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9, 0, -2.3)
+
+[node name="Target2" parent="Props" instance=ExtResource("archerytarget")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.65, 0, -2.3)
+
+[node name="Target3" parent="Props" instance=ExtResource("archerytarget")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.65, 0, -2.3)
+
+[node name="Target4" parent="Props" instance=ExtResource("archerytarget")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9, 0, -2.3)
+
+[node name="Hay" parent="Props" instance=ExtResource("haybale")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0, 6.2)
+
+[node name="Hay2" parent="Props" instance=ExtResource("haybale")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, 6.2)
+
+[node name="Barrel" parent="Props" instance=ExtResource("barrel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.05, 0, 2.6)
+
+[node name="Crate" parent="Props" instance=ExtResource("crate")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.95, 0, 2.6)
+
+[node name="SignBoard" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3, 2.42, -2.8)
+mesh = SubResource("SignBoard")
+
+[node name="Sign" type="Label3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3, 2.42, -2.75)
+pixel_size = 0.0055
+modulate = Color(1, 0.94, 0.8, 1)
+outline_modulate = Color(0.12, 0.08, 0.06, 1)
+font_size = 48
+outline_size = 12
+script = ExtResource("castleroomsign")
+facility_id = "Archery Field"
+
+[node name="SignFarBoard" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3, 2.42, -2.8)
+mesh = SubResource("SignBoard")
+
+[node name="SignFar" type="Label3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3, 2.42, -2.75)
+pixel_size = 0.0055
+modulate = Color(1, 0.94, 0.8, 1)
+outline_modulate = Color(0.12, 0.08, 0.06, 1)
+font_size = 48
+outline_size = 12
+script = ExtResource("castleroomsign")
+facility_id = "Archery Range"
+
+[node name="Lamp3" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 2.4, 4.6)
+light_color = Color(1, 0.7843, 0.5412, 1)
+light_energy = 0.9
+omni_range = 7
+
+[node name="Lamp4" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 2.4, 4.6)
+light_color = Color(1, 0.7843, 0.5412, 1)
+light_energy = 0.9
+omni_range = 7
+
+
+[node name="LootChest" parent="."]
+chest_id = ""
+
+[node name="ExitDoor" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 7.2)
+target_scene_path = "res://scenes/world/chapter3/AethelCrownGate.tscn"
+spawn_id = "from_archery"
+
+[node name="Residents" type="Node3D" parent="."]
+script = ExtResource("castleresidentspawner")
+area_id = "courtyard_archery"

@@ -1,0 +1,108 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/textures/mat_wood.tres" id="mat_wood"]
+[ext_resource type="Material" path="res://assets/textures/mat_hay.tres" id="mat_hay"]
+[ext_resource type="Material" path="res://assets/textures/mat_cloth_red.tres" id="mat_cloth_red"]
+[ext_resource type="Material" path="res://assets/textures/mat_cloth_cream.tres" id="mat_cloth_cream"]
+[ext_resource type="Material" path="res://assets/textures/mat_gold.tres" id="mat_gold"]
+
+[sub_resource type="BoxMesh" id="Leg"]
+material = ExtResource("mat_wood")
+size = Vector3(0.1, 1.75, 0.1)
+
+[sub_resource type="BoxMesh" id="Bar"]
+material = ExtResource("mat_wood")
+size = Vector3(0.9, 0.08, 0.08)
+
+[sub_resource type="CylinderMesh" id="Face"]
+material = ExtResource("mat_hay")
+top_radius = 0.56
+bottom_radius = 0.56
+height = 0.2
+radial_segments = 20
+
+[sub_resource type="CylinderMesh" id="Outer"]
+material = ExtResource("mat_cloth_cream")
+top_radius = 0.47
+bottom_radius = 0.47
+height = 0.03
+radial_segments = 20
+
+[sub_resource type="CylinderMesh" id="Ring"]
+material = ExtResource("mat_cloth_red")
+top_radius = 0.32
+bottom_radius = 0.32
+height = 0.03
+radial_segments = 20
+
+[sub_resource type="CylinderMesh" id="Eye"]
+material = ExtResource("mat_gold")
+top_radius = 0.13
+bottom_radius = 0.13
+height = 0.03
+radial_segments = 20
+
+[sub_resource type="BoxMesh" id="Shaft"]
+material = ExtResource("mat_wood")
+size = Vector3(0.03, 0.03, 0.42)
+
+[sub_resource type="BoxMesh" id="Feather"]
+material = ExtResource("mat_cloth_cream")
+size = Vector3(0.1, 0.1, 0.1)
+
+[sub_resource type="BoxShape3D" id="Shape"]
+size = Vector3(1.12, 2, 0.8)
+
+[node name="ArcheryTarget" type="StaticBody3D"]
+
+[node name="LegLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.34, 0.84, 0)
+mesh = SubResource("Leg")
+
+[node name="LegRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.34, 0.84, 0)
+mesh = SubResource("Leg")
+
+[node name="LegBack" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9397, 0.342, 0, -0.342, 0.9397, 0, 0.8, -0.3)
+mesh = SubResource("Leg")
+
+[node name="Bar" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("Bar")
+
+[node name="Face" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 1.15, 0.16)
+mesh = SubResource("Face")
+
+[node name="Outer" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 1.15, 0.27)
+mesh = SubResource("Outer")
+
+[node name="Ring" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 1.15, 0.3)
+mesh = SubResource("Ring")
+
+[node name="Eye" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 1.15, 0.33)
+mesh = SubResource("Eye")
+
+[node name="Arrow" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 1.22, 0.5)
+mesh = SubResource("Shaft")
+
+[node name="ArrowFeather" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 1.22, 0.68)
+mesh = SubResource("Feather")
+
+[node name="Arrow2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.24, 1, 0.5)
+mesh = SubResource("Shaft")
+
+[node name="Arrow2Feather" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.24, 1, 0.68)
+mesh = SubResource("Feather")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("Shape")
