@@ -114,16 +114,24 @@ vec3 dye(vec3 linear_color) {
 	return pow(to_rgb(cloth), vec3(2.2));
 }
 
+// Batas frame yang dimajukan setengah piksel: titik tepat di garis batas bisa terbaca sebagai telapak
+// kaki frame di atasnya, yang tampil sebagai garis hitam di atas kepala.
+vec4 get_inner(vec4 bounds) {
+	vec2 half_texel = 0.5 / vec2(textureSize(albedo_texture, 0));
+	return bounds + vec4(half_texel, -half_texel);
+}
+
 // Sheet beresolusi tinggi bisa tampil lebih kecil dari pikselnya. Satu titik contoh akan melompati
 // sebagian piksel dan berkedip saat bergerak, jadi seluas satu piksel layar dirata-rata.
 vec4 read_sheet(vec2 uv, vec2 footprint, vec4 bounds) {
 	if (pixel_ratio <= 1.0) {
 		return texture(albedo_texture, uv);
 	}
+	vec4 inner = get_inner(bounds);
 	vec4 total = vec4(0.0);
 	for (int index = 0; index < 4; index++) {
 		vec2 corner = vec2(float(index & 1), float(index >> 1)) - 0.5;
-		vec2 spot = clamp(uv + corner * 0.5 * footprint, bounds.xy, bounds.zw);
+		vec2 spot = clamp(uv + corner * 0.5 * footprint, inner.xy, inner.zw);
 		vec4 texel = textureLod(albedo_texture, spot, 0.0);
 		total += vec4(texel.rgb * texel.a, texel.a);
 	}
@@ -135,10 +143,11 @@ vec2 read_slope(vec2 uv, vec2 footprint, vec4 bounds) {
 	if (pixel_ratio <= 1.0) {
 		return texture(normal_texture, uv).rg * 2.0 - 1.0;
 	}
+	vec4 inner = get_inner(bounds);
 	vec2 total = vec2(0.0);
 	for (int index = 0; index < 4; index++) {
 		vec2 corner = vec2(float(index & 1), float(index >> 1)) - 0.5;
-		vec2 spot = clamp(uv + corner * 0.5 * footprint, bounds.xy, bounds.zw);
+		vec2 spot = clamp(uv + corner * 0.5 * footprint, inner.xy, inner.zw);
 		total += textureLod(normal_texture, spot, 0.0).rg * 2.0 - 1.0;
 	}
 	return total / 4.0;
@@ -181,6 +190,10 @@ void fragment() {
 		vec2 cell = floor(UV * sheet_grid);
 		bounds = vec4(cell, cell + 1.0) / sheet_grid.xyxy;
 		height_in_frame = (UV.y - bounds.y) * sheet_grid.y;
+		if (height_in_frame > 0.999) {
+			// Pembulatan di tepi atas sprite bisa jatuh ke baris terakhir frame di atasnya.
+			discard;
+		}
 		float row = (UV.y - bounds.y) * sheet_size.y;
 		if (row < chin_row) {
 			uv.y = UV.y - head_drop * texel_size.y;

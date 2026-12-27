@@ -1192,42 +1192,20 @@ def write_ravenholt_props():
     write_prop("FlagPole", s)
 
     s = prop_scene("FlagBlack", "Node3D")
-    part(s, "Cloth", "BoxMesh", solid(s, "BlackCloth", "0.09, 0.09, 0.12, 1"), (1.12, 3.1, 0), size="Vector3(2.0, 1.3, 0.05)")
-    red = solid(s, "RedMark", "0.66, 0.12, 0.14, 1")
-    for n, yaw in enumerate((45, -45), start=1):
-        s.node(f'[node name="Mark{n}" type="MeshInstance3D" parent="."]',
-               transform=f"Transform3D(0.7071, {-0.7071 if yaw > 0 else 0.7071}, 0, {0.7071 if yaw > 0 else -0.7071}, 0.7071, 0, 0, 0, 1, 1.12, 3.1, 0)",
-               mesh=s.sub("BoxMesh", f"MarkMesh{n}", material=red, size=f"Vector3(0.9, 0.14, {0.09 + n * 0.02:.2f})"))
+    built(s, "flag_black")
     write_prop("FlagBlack", s)
 
     s = prop_scene("FlagPatchwork", "Node3D")
-    # Tujuh kain: spanduk gerbang, celemek, layar, tenda, sarung tangan, lap palu, dan bendera Drusk.
-    for n, (dx, dy, w, h, color) in enumerate(((0.42, 3.42, 0.7, 0.66, "0.93, 0.88, 0.72"), (1.12, 3.4, 0.72, 0.7, "0.86, 0.6, 0.22"), (1.82, 3.43, 0.7, 0.64, "0.52, 0.74, 0.82"),
-                                               (0.36, 2.76, 0.58, 0.68, "0.4, 0.34, 0.66"), (0.92, 2.75, 0.56, 0.64, "0.62, 0.32, 0.2"), (1.5, 2.76, 0.62, 0.7, "0.56, 0.58, 0.62"),
-                                               (2.06, 2.77, 0.52, 0.66, "0.95, 0.95, 0.96")), start=1):
-        part(s, f"Patch{n}", "BoxMesh", solid(s, f"Patch{n}", color + ", 1"), (dx, dy, 0.012 * (n % 3)), size=f"Vector3({w}, {h}, 0.05)")
+    built(s, "flag_patchwork")
     write_prop("FlagPatchwork", s)
 
     s = prop_scene("RavenCage")
-    iron, plank = solid(s, "CageIron", "0.3, 0.31, 0.36, 1", 0.5), solid(s, "CageWood", "0.42, 0.29, 0.19, 1")
-    part(s, "Stand", "BoxMesh", plank, (0, 0.3, 0), size="Vector3(0.9, 0.6, 0.7)")
-    part(s, "Floor", "CylinderMesh", iron, (0, 0.63, 0), top_radius=0.42, bottom_radius=0.42, height=0.06, radial_segments=16)
-    part(s, "Top", "CylinderMesh", iron, (0, 1.5, 0), top_radius=0.06, bottom_radius=0.43, height=0.22, radial_segments=16)
-    for n in range(12):
-        a = math.radians(n * 30)
-        part(s, f"Bar{n + 1}", "CylinderMesh", iron, (towns_round(0.4 * math.cos(a)), 1.02, towns_round(0.4 * math.sin(a))), top_radius=0.015, bottom_radius=0.015,
-             height=0.76, radial_segments=5)
+    built(s, "raven_cage")
     collider(s, "BoxShape3D", 0.7, size="Vector3(0.95, 1.4, 0.8)")
     write_prop("RavenCage", s)
 
     s = prop_scene("CagedRaven", "Node3D")
-    black, beak = solid(s, "RavenBlack", "0.08, 0.08, 0.12, 1", 0.5), solid(s, "RavenBeak", "0.3, 0.28, 0.26, 1", 0.5)
-    s.node('[node name="Body" type="MeshInstance3D" parent="."]', transform="Transform3D(0.9063, 0.4226, 0, -0.4226, 0.9063, 0, 0, 0, 1, 0, 0.88, 0)",
-           mesh=s.sub("SphereMesh", "RavenBody", material=black, radius=0.15, height=0.4, radial_segments=12, rings=8))
-    part(s, "Head", "SphereMesh", black, (-0.1, 1.1, 0.02), radius=0.1, height=0.2, radial_segments=12, rings=8)
-    part(s, "Beak", "BoxMesh", beak, (-0.22, 1.09, 0.02), size="Vector3(0.12, 0.045, 0.05)")
-    part(s, "Tail", "BoxMesh", black, (0.17, 0.75, 0), size="Vector3(0.2, 0.05, 0.12)")
-    part(s, "Eye", "SphereMesh", solid(s, "RavenEye", "0.95, 0.85, 0.5, 1", 0.3), (-0.13, 1.13, 0.11), radius=0.02, height=0.04, radial_segments=6, rings=4)
+    built(s, "raven")
     write_prop("CagedRaven", s)
 
     # Satu petak tembok (1,6 unit) untuk medan `T`, rendah di selatan supaya pasukan di belakangnya tetap terlihat.
@@ -1243,34 +1221,7 @@ def write_ravenholt_props():
 def write_palmreach_props():
     """Pohon palem, mercusuar dan cahayanya, karang, dan rangka kapal."""
     s = prop_scene("Palm")
-    bark, ring = solid(s, "Bark", "0.56, 0.42, 0.28, 1"), solid(s, "BarkRing", "0.44, 0.32, 0.21, 1")
-    leaf, tip = solid(s, "Leaf", "0.17, 0.36, 0.15, 1"), solid(s, "LeafTip", "0.27, 0.46, 0.18, 1")
-    # Batang melengkung dari potongan yang bergeser sedikit demi sedikit.
-    x = 0.0
-    for n in range(8):
-        part(s, f"Trunk{n + 1}", "CylinderMesh", bark, (towns_round(x), towns_round(0.24 + n * 0.46), 0), top_radius=0.17 - n * 0.006,
-             bottom_radius=0.21 - n * 0.008, height=0.5, radial_segments=9)
-        part(s, f"Ring{n + 1}", "CylinderMesh", ring, (towns_round(x), towns_round(0.47 + n * 0.46), 0), top_radius=0.2 - n * 0.007,
-             bottom_radius=0.18 - n * 0.007, height=0.07, radial_segments=9)
-        x += 0.02 + n * 0.018
-    top = 3.95
-    for n in range(13):
-        yaw = n * 27.7 + (n % 2) * 8
-        lift = -22 if n % 3 else -34
-        a = math.radians(yaw)
-        reach = 0.62 * math.cos(math.radians(lift))
-        cx, cy, cz = x + reach * math.cos(a), top - 0.62 * math.sin(math.radians(lift)), -reach * math.sin(a)
-        s.node(f'[node name="Frond{n + 1}" type="MeshInstance3D" parent="."]', transform=tilted(cx, cy, cz, yaw, lift),
-               mesh=s.sub("BoxMesh", f"FrondMesh{n + 1}", material=leaf, size="Vector3(1.3, 0.05, 0.3)"))
-        ex, ey, ez = x + 2 * reach * math.cos(a), top - 1.24 * math.sin(math.radians(lift)), -2 * reach * math.sin(a)
-        droop = 38 if n % 2 else 30
-        out = 0.6 * math.cos(math.radians(droop))
-        s.node(f'[node name="FrondTip{n + 1}" type="MeshInstance3D" parent="."]',
-               transform=tilted(ex + out * math.cos(a), ey - 0.6 * math.sin(math.radians(droop)), ez - out * math.sin(a), yaw, droop),
-               mesh=s.sub("BoxMesh", f"TipMesh{n + 1}", material=tip if n % 2 else leaf, size="Vector3(1.24, 0.045, 0.19)"))
-    nut = solid(s, "Coconut", "0.4, 0.26, 0.15, 1")
-    for n, (dx, dz) in enumerate(((0.2, 0.18), (-0.16, 0.2), (0.02, -0.22)), start=1):
-        part(s, f"Coconut{n}", "SphereMesh", nut, (towns_round(x + dx), 3.74, dz), radius=0.15, height=0.3, radial_segments=10, rings=6)
+    built(s, "palm")
     collider(s, "CylinderShape3D", 1.2, radius=0.32, height=2.4)
     write_prop("Palm", s)
 
@@ -1306,16 +1257,7 @@ def write_palmreach_props():
     write_prop("LighthouseGlow", s)
 
     s = prop_scene("Coral")
-    pink, orange = solid(s, "Pink", "0.86, 0.42, 0.46, 1"), solid(s, "Orange", "0.9, 0.58, 0.34, 1")
-    part(s, "Rock", "SphereMesh", solid(s, "Rock", "0.42, 0.44, 0.48, 1"), (0, 0.1, 0), radius=0.7, height=0.7, radial_segments=9, rings=5)
-    for n, (dx, dz, height, radius, yaw, pitch, paint) in enumerate((
-            (0.0, 0.0, 1.3, 0.13, 0, -86, pink), (0.24, 0.1, 1.0, 0.1, 20, -62, pink), (-0.26, 0.06, 1.1, 0.1, 160, -64, pink),
-            (0.1, 0.26, 0.8, 0.09, 300, -58, orange), (-0.12, -0.2, 0.9, 0.09, 110, -60, orange), (0.42, -0.1, 0.6, 0.08, 350, -40, orange)), start=1):
-        s.node(f'[node name="Branch{n}" type="MeshInstance3D" parent="."]', transform=tilted(dx, 0.3 + height * 0.36, dz, yaw, pitch),
-               mesh=s.sub("BoxMesh", f"BranchMesh{n}", material=paint, size=f"Vector3({height}, {radius * 2:.2f}, {radius * 2:.2f})"))
-        part(s, f"Bud{n}", "SphereMesh", paint, (towns_round(dx + math.cos(math.radians(yaw)) * height * 0.5 * math.cos(math.radians(pitch))),
-             towns_round(0.3 + height * 0.36 - math.sin(math.radians(pitch)) * height * 0.5), towns_round(dz - math.sin(math.radians(yaw)) * height * 0.5 * math.cos(math.radians(pitch)))),
-             radius=radius * 1.5, height=radius * 3, radial_segments=8, rings=5)
+    built(s, "coral")
     collider(s, "CylinderShape3D", 0.6, radius=0.72, height=1.2)
     write_prop("Coral", s)
 
@@ -1379,6 +1321,11 @@ def part(s, name, kind, material, position, yaw=0.0, parent=".", **shape):
 
 def collider(s, kind, y, **shape):
     s.node('[node name="CollisionShape3D" type="CollisionShape3D" parent="."]', transform=xf(0, y, 0), shape=s.sub(kind, "Collider", **shape))
+
+
+def built(s, file):
+    """Memasang mesh buatan `tools/build_common_props.gd`."""
+    s.node('[node name="Model" type="MeshInstance3D" parent="."]', mesh=s.res("ArrayMesh", f"res://assets/meshes/prop_{file}.res"))
 
 
 def write_prop(name, s, folder="props/"):

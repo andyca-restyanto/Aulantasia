@@ -4,6 +4,7 @@
 - `tex_grass_clump.png` dan `tex_wheat_clump.png`: empat bentuk rumpun berjajar, dipakai
   `grass_clump.gdshader`
 - `tex_straw_end.png` (beserta `_n`): ujung potong ikatan jerami, yaitu pangkal batang yang berjejal
+- `tex_log_end.png` (beserta `_n`): lingkar tahun di ujung potong kayu, dipakai benda `build_common_props.gd`
 - `tex_dead_fish.png`: ikan mati mengapung miring di danau Willowmere
 
 Jalankan: `python tools/build_farm_textures.py`
@@ -66,6 +67,28 @@ def build_straw_end(rng):
                 height[(y + dy) % SIZE, (x + dx) % SIZE] = level
         image[(y + 1) % SIZE, (x + 1) % SIZE] = ramp[max(0, level - 2)]
     save_with_normal("tex_straw_end", image, height, 0.12)
+
+
+def build_log_end():
+    """Lingkar tahun sepusat yang sedikit penyok, dengan retakan dari tengah. Satu gambar = satu ujung kayu."""
+    rng = np.random.default_rng(23)
+    grid = 64
+    y, x = np.mgrid[0:grid, 0:grid] - (grid - 1) / 2
+    angle = np.arctan2(y, x)
+    radius = np.hypot(x + 1.5, y - 1) * (1 + 0.05 * np.sin(angle * 3 + 1) + 0.03 * np.sin(angle * 5))
+    ramp = [to_rgb(c) for c in ("#7d5632", "#a87a49", "#c4965c", "#d8ae72", "#e4c088")]
+    ring = (radius / 3.6 + 0.12 * rng.normal(size=grid)[radius.astype(int) % grid]) % 1.0
+    level = np.where(ring < 0.3, 1, np.where(ring < 0.55, 2, 3)) + (rng.random((grid, grid)) < 0.07)
+    level[radius < 2.2] = 1
+    level[radius > 28.5] = 1
+    height = level.astype(float)
+    for turn, reach in ((0.5, 19), (2.5, 14), (4.4, 23)):
+        for step in range(2, reach):
+            bend = turn + 0.12 * np.sin(step * 0.6)
+            px, py = (int(round(grid / 2 + step * f(bend))) for f in (np.cos, np.sin))
+            level[py, px], height[py, px] = 0, -1
+    big = lambda a: np.repeat(np.repeat(a, SIZE // grid, 0), SIZE // grid, 1)
+    save_with_normal("tex_log_end", big(np.array(ramp)[level.clip(0, 4)]), big(height), 0.2)
 
 
 def build_dead_fish():
@@ -226,6 +249,7 @@ if __name__ == "__main__":
     build_straw(np.random.default_rng(11))
     build_straw_end(np.random.default_rng(12))
     build_dead_fish()
+    build_log_end()
     build_burlap(np.random.default_rng(12))
     build_grass(np.random.default_rng(21))
     build_wheat(np.random.default_rng(14))

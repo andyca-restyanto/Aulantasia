@@ -103,3 +103,25 @@ def neigh(seconds):
 # Satu putaran pacuan: tiga ketukan, lalu melayang.
 save('hooves', hooves(.42, [(0, .8), (.1, .7), (.19, 1)]))
 save('neigh', neigh(1.15))
+
+
+def chain_lift(seconds):
+    """Rem lepas, lalu rantai berderak makin cepat di atas gemuruh roda; menjauh di akhir."""
+    t = time(seconds)
+    result = noise(seconds, 60) * .35 + .12 * np.sin(2 * np.pi * 46 * t)
+    beat, gap = .5, .2
+    while beat < seconds - .15:
+        offset = int(beat * RATE)
+        local = time(.12)
+        pitch = rng.uniform(.92, 1.08)
+        link = (np.sin(2 * np.pi * 820 * pitch * local) + .6 * np.sin(2 * np.pi * 2130 * pitch * local)
+                + .5 * rng.normal(size=len(local))) * np.exp(-local * 48)
+        result[offset:offset + len(local)] += link * rng.uniform(.35, .6)
+        beat += gap
+        gap = max(.1, gap * .97)
+    clunk = (noise(.3, 8) + sweep(.3, 170, 50)) * np.exp(-time(.3) * 13)
+    result[:len(clunk)] += clunk
+    return result * np.minimum(1, (seconds - t) / 1.6)
+
+
+save('chain_lift', chain_lift(5.2))

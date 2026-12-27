@@ -7,7 +7,7 @@ extends Sprite3D
 ## lima arah dari depan, kiri, sampai belakang; arah kanan dicerminkan dengan `flip_h`. Tiap arah
 ## punya satu baris per State, masing-masing 4 frame. Susunan lain bisa ditulis di `field_sprite`:
 ## `hframes`, `vframes`, dan `animations` (`idle`, `walk`, `run`: nomor frame arah depan). Ukuran
-## frame tiap sheet dibaca dari gambarnya, jadi tidak perlu ditulis.
+## frame tiap sheet dibaca dari gambarnya, jadi tidak perlu ditulis. `walk` dan `run` boleh lebih dari 4 frame.
 ##
 ## Bila di samping sheet ada normal map-nya (`{nama_sheet}_n.png`, susunan frame yang sama), badannya
 ## ikut berlekuk terkena cahaya. Tanpa file itu tampilannya seperti biasa.
@@ -313,6 +313,9 @@ func advance_walk(facing: Facing, delta: float, is_running: bool = false) -> voi
 ## Ayunan langkah mengikuti animasi jalan: badan terangkat `bob_height` di tengah langkah, lalu
 ## memendek dan melebar sebesar `squash` (0-1) saat kaki menapak. Kaki tetap di tanah.
 func apply_stride(bob_height: float, squash: float) -> void:
+	if _has_overworld_sheet and _has_full_run():
+		reset_stride()
+		return
 	var step_phase: float = _anim_time / _walk_frames * STEPS_PER_CYCLE
 	var lift: float = absf(sin(step_phase * PI))
 	# 1 saat menapak, -1 di puncak langkah.
@@ -472,7 +475,8 @@ func _load_overworld_sheet(
 	if DataManager.has_entry(FACE_TABLE, sheet_name):
 		_face_data = DataManager.get_entry(FACE_TABLE, sheet_name)
 	_read_state_frames(sprite_data)
-	_walk_frames = _state_frames[State.WALK].size()
+	# Satu putaran langkah selalu empat hitungan, juga bila gambarnya lebih banyak.
+	_walk_frames = mini(_state_frames[State.WALK].size(), OVERWORLD_COLUMNS)
 	if sprite_data.has("clothes_color"):
 		_clothes = {
 			"mask": TextureFallback.load_clothes_mask(path),
@@ -522,6 +526,10 @@ func _show_overworld_frame() -> void:
 	var frames: PackedInt32Array = _state_frames[_state]
 	var step: int = int(_anim_time) % frames.size()
 	var is_straight: bool = _facing == Facing.DOWN or _facing == Facing.UP
+	if _state != State.IDLE and frames.size() > OVERWORLD_COLUMNS:
+		# Satu putarannya tetap selama empat hitungan, hanya gambarnya lebih rapat.
+		step = int(_anim_time * frames.size() / _walk_frames) % frames.size()
+		is_straight = false
 	if _state == State.RUN and is_straight and _mirrors_straight_run:
 		var stride: int = int(_anim_time) % MIRRORED_RUN_COLUMNS.size()
 		_set_mirrored(stride >= MIRRORED_RUN_START)
@@ -529,6 +537,12 @@ func _show_overworld_frame() -> void:
 	elif _state == State.RUN and is_straight:
 		step = mini(STRAIGHT_RUN_COLUMNS[step % STRAIGHT_RUN_COLUMNS.size()], frames.size() - 1)
 	frame = direction * _frames_per_direction + frames[step]
+
+
+## `true` selama memutar siklus lari yang gambarnya lebih dari empat (`tools/build_run_cycle.py`): kedua
+## kakinya bergantian di semua arah, dan naik turunnya badan sudah ada di gambarnya.
+func _has_full_run() -> bool:
+	return _state == State.RUN and _state_frames[State.RUN].size() > OVERWORLD_COLUMNS
 
 
 ## Setelan sprite HD-2D yang sama di semua peta dan arena, apa pun yang tertulis di scene. Latar

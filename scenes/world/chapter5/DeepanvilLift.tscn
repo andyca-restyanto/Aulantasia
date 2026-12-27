@@ -13,24 +13,20 @@
 [ext_resource type="Script" path="res://scripts/world/MapExit.gd" id="mapexit"]
 [ext_resource type="Script" path="res://scripts/world/DialogueFacing.gd" id="dialoguefacing"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Lamp.tscn" id="lamp"]
-[ext_resource type="PackedScene" path="res://scenes/world/props/ChainLift.tscn" id="chainlift"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Crate.tscn" id="crate"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Barrel.tscn" id="barrel"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Minecart.tscn" id="minecart"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Rock.tscn" id="rock"]
 [ext_resource type="PackedScene" path="res://scenes/world/NPC.tscn" id="npc"]
 [ext_resource type="Script" path="res://scripts/world/StoryTrigger.gd" id="storytrigger"]
+[ext_resource type="Material" path="res://assets/textures/mat_prop_wood.tres" id="mat_prop_wood"]
+[ext_resource type="Material" path="res://assets/textures/mat_prop_iron.tres" id="mat_prop_iron"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/ChainLift.tscn" id="chainlift"]
+[ext_resource type="Script" path="res://scripts/world/LiftRideCutscene.gd" id="liftridecutscene"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/StepDust.tscn" id="stepdust"]
 
 [sub_resource type="BoxShape3D" id="FloorShape"]
 size = Vector3(110, 1, 110)
-
-[sub_resource type="BoxMesh" id="Land_LandMain"]
-material = ExtResource("mat_cave")
-size = Vector3(52, 1.2, 13)
-
-[sub_resource type="PlaneMesh" id="Patch_Road"]
-material = ExtResource("mat_patch_cobble")
-size = Vector2(32, 3.0)
 
 [sub_resource type="BoxMesh" id="Land_CliffBase"]
 material = ExtResource("mat_cave_rock")
@@ -48,6 +44,89 @@ size = Vector3(1, 2, 3.8)
 
 [sub_resource type="BoxShape3D" id="LiftTriggerShape"]
 size = Vector3(1.2, 2, 9.2)
+
+[sub_resource type="BoxMesh" id="Land_LandMain1"]
+material = ExtResource("mat_cave")
+size = Vector3(14, 1.2, 13)
+
+[sub_resource type="BoxMesh" id="Land_LandMain2"]
+material = ExtResource("mat_cave")
+size = Vector3(34.8, 1.2, 13)
+
+[sub_resource type="BoxMesh" id="Land_LandMain3"]
+material = ExtResource("mat_cave")
+size = Vector3(3.2, 1.2, 7)
+
+[sub_resource type="BoxMesh" id="Land_LandMain4"]
+material = ExtResource("mat_cave")
+size = Vector3(3.2, 1.2, 3.2)
+
+[sub_resource type="PlaneMesh" id="Patch_Road"]
+material = ExtResource("mat_patch_cobble")
+size = Vector2(24.8, 3.0)
+
+[sub_resource type="BoxMesh" id="Shaft_WallN"]
+material = ExtResource("mat_cave_rock")
+size = Vector3(4, 7, 0.4)
+
+[sub_resource type="BoxMesh" id="Shaft_WallS"]
+material = ExtResource("mat_cave_rock")
+size = Vector3(4, 7, 0.4)
+
+[sub_resource type="BoxMesh" id="Shaft_WallW"]
+material = ExtResource("mat_cave_rock")
+size = Vector3(0.4, 7, 2.7)
+
+[sub_resource type="BoxMesh" id="Shaft_WallE"]
+material = ExtResource("mat_cave_rock")
+size = Vector3(0.4, 7, 2.7)
+
+[sub_resource type="BoxMesh" id="Shaft_Bottom"]
+material = ExtResource("mat_cave_rock")
+size = Vector3(4, 0.4, 3.6)
+
+[sub_resource type="BoxMesh" id="Shaft_CurbN"]
+material = ExtResource("mat_prop_wood")
+size = Vector3(3.7, 0.14, 0.24)
+
+[sub_resource type="BoxMesh" id="Shaft_CurbS"]
+material = ExtResource("mat_prop_wood")
+size = Vector3(3.7, 0.14, 0.24)
+
+[sub_resource type="BoxMesh" id="Shaft_CurbW"]
+material = ExtResource("mat_prop_wood")
+size = Vector3(0.24, 0.12, 2.68)
+
+[sub_resource type="BoxMesh" id="Shaft_CurbE"]
+material = ExtResource("mat_prop_wood")
+size = Vector3(0.24, 0.12, 2.68)
+
+[sub_resource type="BoxShape3D" id="ShaftPostShape"]
+size = Vector3(0.3, 3, 0.3)
+
+[sub_resource type="BoxMesh" id="Shaft_PostW"]
+material = ExtResource("mat_prop_wood")
+size = Vector3(0.24, 5.2, 0.24)
+
+[sub_resource type="BoxMesh" id="Shaft_ArmW"]
+material = ExtResource("mat_prop_wood")
+size = Vector3(0.22, 0.24, 3.6)
+
+[sub_resource type="BoxMesh" id="Shaft_PostE"]
+material = ExtResource("mat_prop_wood")
+size = Vector3(0.24, 5.2, 0.24)
+
+[sub_resource type="BoxMesh" id="Shaft_ArmE"]
+material = ExtResource("mat_prop_wood")
+size = Vector3(0.22, 0.24, 3.6)
+
+[sub_resource type="BoxMesh" id="Shaft_BeamN"]
+material = ExtResource("mat_prop_iron")
+size = Vector3(4.1, 0.16, 0.16)
+
+[sub_resource type="BoxMesh" id="Shaft_BeamS"]
+material = ExtResource("mat_prop_iron")
+size = Vector3(4.1, 0.16, 0.16)
 
 [node name="DeepanvilLift" instance=ExtResource("fieldbase")]
 map_id = "southern_deepanvil_lift"
@@ -88,16 +167,6 @@ directional_shadow_max_distance = 60.0
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, -0.500, 0.000)
 shape = SubResource("FloorShape")
-
-[node name="LandMain" type="MeshInstance3D" parent="Ground"]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, -0.600, -1.500)
-mesh = SubResource("Land_LandMain")
-
-[node name="Road" type="MeshInstance3D" parent="Ground"]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.010, 0.500)
-cast_shadow = 0
-mesh = SubResource("Patch_Road")
-instance_shader_parameters/half_size = Vector2(16.0, 1.5)
 
 [node name="CliffBase" type="MeshInstance3D" parent="Ground"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, -0.600, -11.000)
@@ -196,9 +265,6 @@ transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.0
 [node name="Light3" parent="Props" instance=ExtResource("lamp")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 8.400, 0.000, -3.900)
 
-[node name="Lift" parent="Props" instance=ExtResource("chainlift")]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -10.400, 0.000, 0.400)
-
 [node name="Prop1" parent="Props" instance=ExtResource("crate")]
 transform = Transform3D(0.9848, 0, 0.1736, 0, 1.0000, 0, -0.1736, 0, 0.9848, -5.000, 0.000, -3.200)
 
@@ -227,7 +293,7 @@ transform = Transform3D(-0.1652, 0, -0.6493, 0, 0.6700, 0, 0.6493, 0, -0.1652, 1
 transform = Transform3D(0.7857, 0, 0.2347, 0, 0.8200, 0, -0.2347, 0, 0.7857, -8.850, 0.000, -3.640)
 
 [node name="Gimble" parent="Actors" instance=ExtResource("npc")]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -7.800, 0.000, 0.500)
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -7.600, 0.000, -1.300)
 npc_id = "char_ch5_gimble"
 facing = 6
 dialogue_ids = Array[String](["ch5_s6_01_under_mountain"])
@@ -242,3 +308,136 @@ dialogue_id = "ch5_s6_01_under_mountain"
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Story/LiftTrigger"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.000, 0.000)
 shape = SubResource("LiftTriggerShape")
+
+[node name="LandMain1" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -19.000, -0.600, -1.500)
+mesh = SubResource("Land_LandMain1")
+
+[node name="LandMain2" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 8.600, -0.600, -1.500)
+mesh = SubResource("Land_LandMain2")
+
+[node name="LandMain3" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -10.400, -0.600, -4.500)
+mesh = SubResource("Land_LandMain3")
+
+[node name="LandMain4" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -10.400, -0.600, 3.400)
+mesh = SubResource("Land_LandMain4")
+
+[node name="Road" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 3.600, 0.010, 0.500)
+cast_shadow = 0
+mesh = SubResource("Patch_Road")
+instance_shader_parameters/half_size = Vector2(12.4, 1.5)
+
+[node name="Shaft" type="Node3D" parent="Ground"]
+
+[node name="WallN" type="MeshInstance3D" parent="Ground/Shaft"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -10.400, -3.550, -1.150)
+mesh = SubResource("Shaft_WallN")
+
+[node name="WallS" type="MeshInstance3D" parent="Ground/Shaft"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -10.400, -3.550, 1.950)
+mesh = SubResource("Shaft_WallS")
+
+[node name="WallW" type="MeshInstance3D" parent="Ground/Shaft"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -12.150, -3.550, 0.400)
+mesh = SubResource("Shaft_WallW")
+
+[node name="WallE" type="MeshInstance3D" parent="Ground/Shaft"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -8.650, -3.550, 0.400)
+mesh = SubResource("Shaft_WallE")
+
+[node name="Bottom" type="MeshInstance3D" parent="Ground/Shaft"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -10.400, -7.200, 0.400)
+mesh = SubResource("Shaft_Bottom")
+
+[node name="CurbN" type="MeshInstance3D" parent="Ground/Shaft"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -10.400, -0.030, -1.060)
+mesh = SubResource("Shaft_CurbN")
+
+[node name="CurbS" type="MeshInstance3D" parent="Ground/Shaft"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -10.400, -0.030, 1.860)
+mesh = SubResource("Shaft_CurbS")
+
+[node name="CurbW" type="MeshInstance3D" parent="Ground/Shaft"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -12.060, -0.030, 0.400)
+mesh = SubResource("Shaft_CurbW")
+
+[node name="CurbE" type="MeshInstance3D" parent="Ground/Shaft"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -8.740, -0.030, 0.400)
+mesh = SubResource("Shaft_CurbE")
+
+[node name="PostW" type="CollisionShape3D" parent="Walls"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -12.280, 1.500, -1.400)
+shape = SubResource("ShaftPostShape")
+
+[node name="PostW" type="MeshInstance3D" parent="Ground/Shaft"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -12.280, 2.600, -1.400)
+mesh = SubResource("Shaft_PostW")
+
+[node name="ArmW" type="MeshInstance3D" parent="Ground/Shaft"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -12.280, 5.320, 0.200)
+mesh = SubResource("Shaft_ArmW")
+
+[node name="PostE" type="CollisionShape3D" parent="Walls"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -8.520, 1.500, -1.400)
+shape = SubResource("ShaftPostShape")
+
+[node name="PostE" type="MeshInstance3D" parent="Ground/Shaft"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -8.520, 2.600, -1.400)
+mesh = SubResource("Shaft_PostE")
+
+[node name="ArmE" type="MeshInstance3D" parent="Ground/Shaft"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -8.520, 5.320, 0.200)
+mesh = SubResource("Shaft_ArmE")
+
+[node name="BeamN" type="MeshInstance3D" parent="Ground/Shaft"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -10.400, 5.250, -0.490)
+mesh = SubResource("Shaft_BeamN")
+
+[node name="BeamS" type="MeshInstance3D" parent="Ground/Shaft"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -10.400, 5.250, 1.290)
+mesh = SubResource("Shaft_BeamS")
+
+[node name="Glow" type="OmniLight3D" parent="Ground/Shaft"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -10.400, -3.600, 0.400)
+light_color = Color(1, 0.72, 0.38, 1)
+light_energy = 2.4
+omni_range = 5.0
+
+[node name="Ride" type="Node3D" parent="."]
+
+[node name="Lift" parent="Ride" instance=ExtResource("chainlift")]
+transform = Transform3D(1.5000, 0, 0.0000, 0, 1.5000, 0, -0.0000, 0, 1.5000, -10.400, -0.250, 0.400)
+
+[node name="ActorFill" type="OmniLight3D" parent="Ride/Lift"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.300, 1.400)
+light_color = Color(1, 0.86, 0.66, 1)
+light_energy = 0.9
+light_cull_mask = 2
+omni_range = 2.6
+
+[node name="Board" type="Node3D" parent="Ride" node_paths=PackedStringArray("lift", "player", "camera_rig", "operator")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -10.400, 0.000, 0.400)
+script = ExtResource("liftridecutscene")
+lift = NodePath("../Lift")
+player = NodePath("../../Player")
+camera_rig = NodePath("../../CameraRig")
+cutscene_id = "deepanvil_lift_board"
+dialogue_id = "ch5_s6_01_under_mountain"
+operator = NodePath("../../Actors/Gimble")
+
+[node name="Descend" type="Node3D" parent="Ride" node_paths=PackedStringArray("lift", "player", "camera_rig", "chains")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -10.400, 0.000, 0.400)
+script = ExtResource("liftridecutscene")
+lift = NodePath("../Lift")
+player = NodePath("../../Player")
+camera_rig = NodePath("../../CameraRig")
+cutscene_id = "deepanvil_lift_descend"
+act = 1
+chains = [NodePath("../Lift/Chain1"), NodePath("../Lift/Chain2"), NodePath("../Lift/Chain3"), NodePath("../Lift/Chain4")]
+chain_top = 5.2
+sound_id = "sfx_chain_lift"
+dust_scene = ExtResource("stepdust")

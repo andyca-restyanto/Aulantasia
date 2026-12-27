@@ -1328,7 +1328,6 @@ def build_fortress_5():
     s = fortress_screen(5, False)
     inspect = s.res("PackedScene", "res://scenes/world/Inspectable.tscn")
     sprite, shadow = s.res("Script", "res://scripts/utils/CharacterSprite3D.gd"), s.res("PackedScene", "res://scenes/world/BlobShadow.tscn")
-    bronze = s.sub("StandardMaterial3D", "BellBronze", albedo_color="Color(0.72, 0.52, 0.26, 1)", roughness=0.4, metallic=0.5)
     wood = s.sub("StandardMaterial3D", "BellWood", albedo_color="Color(0.38, 0.27, 0.18, 1)", roughness=0.9)
     cloth = s.sub("StandardMaterial3D", "PostCloth", albedo_color="Color(0.44, 0.12, 0.16, 1)", roughness=0.95)
     orders = ", ".join(f'"ch5_fort_bell_{key}": PackedInt32Array({", ".join(map(str, order))})' for key, _, _, order in WATCH_BELLS)
@@ -1354,9 +1353,8 @@ def build_fortress_5():
                    mesh=s.sub("BoxMesh", "BellPostMesh", material=wood, size="Vector3(0.12, 1.7, 0.12)"))
         s.node(f'[node name="BellBeam{key}" type="MeshInstance3D" parent="Props"]', transform=xf(x, 1.74, -3.4),
                mesh=s.sub("BoxMesh", "BellBeamMesh", material=wood, size="Vector3(1.4, 0.14, 0.16)"))
-        s.node(f'[node name="Bell{key}" type="MeshInstance3D" parent="Props"]', transform=xf(x, tidy(1.64 - size * 0.5), -3.4),
-               mesh=s.sub("CylinderMesh", f"BellMesh{key}", material=bronze, top_radius=tidy(size * 0.24), bottom_radius=tidy(size * 0.55), height=size,
-                          radial_segments=16))
+        s.node(f'[node name="Bell{key}" type="MeshInstance3D" parent="Props"]', transform=xf(x, 1.7, -3.4, 0, tidy(size * 1.12)),
+               mesh=s.res("ArrayMesh", "res://assets/meshes/prop_bell.res"))
         s.node(f'[node name="BellShape{key}" type="CollisionShape3D" parent="Walls"]', transform=xf(x, 1, -3.4),
                shape=s.sub("BoxShape3D", "BellShape", size="Vector3(1.3, 2, 0.4)"))
         s.node(f'[node name="Ring{key}" parent="Story" instance={inspect}]', transform=xf(x, 0, -2.4), dialogue_id=f'"field_ch5_fort_bell_{key}"',
@@ -1457,17 +1455,85 @@ def build_reef():
     return s
 
 
+# Lubang lift di mulut gunung: pusat lantainya (X, Z), ukuran liftnya, dan ukuran lubangnya.
+LIFT_X, LIFT_Z, LIFT_SCALE = -10.4, 0.4, 1.5
+SHAFT_WIDTH, SHAFT_LENGTH = 3.2, 2.8
+# Tinggi rangka tempat rantainya bergantung.
+LIFT_FRAME = 5.2
+
+
 def build_lift():
     """Mulut gunung Deepanvil (5.6.1): Gimble dan lift rantainya. Hanya dimasuki sekali, sebelum kotanya dikenal."""
     s = cliff_path(1, None, (dungeon_map(), "southern_deepanvil"), False, "halls", "DeepanvilLift", "southern_deepanvil_lift", {"half": 15})
     dungeon.lamps(s, "Light", "Lamp.tscn", half=14.0)
-    prop(s, "Lift", P + "ChainLift.tscn", -10.4, 0.4)
     decorate(s, random.Random(601), [("Crate.tscn", -5.0, -3.2, 10), ("Barrel.tscn", -3.8, -3.3, 0), ("Minecart.tscn", 4.0, 3.0, 90)])
     npc = s.res("PackedScene", "res://scenes/world/NPC.tscn")
-    s.node(f'[node name="Gimble" parent="Actors" instance={npc}]', transform=xf(-7.8, 0, 0.5), npc_id='"char_ch5_gimble"', facing=6,
+    # Di samping pintu lift, supaya rombongan lewat di depannya.
+    s.node(f'[node name="Gimble" parent="Actors" instance={npc}]', transform=xf(-7.6, 0, -1.3), npc_id='"char_ch5_gimble"', facing=6,
            dialogue_ids='Array[String](["ch5_s6_01_under_mountain"])')
     story_area(s, "LiftTrigger", -4.6, "ch5_s6_01_under_mountain")
+    lift_shaft(s)
+    # Di luar `Props`, supaya OcclusionFader tidak membuatnya tembus pandang selama Raiden di dalamnya.
+    s.node('[node name="Ride" type="Node3D" parent="."]')
+    # Lantainya hampir rata dengan tanah, jadi rombongan tidak perlu melangkah naik.
+    prop(s, "Lift", P + "ChainLift.tscn", LIFT_X, LIFT_Z, 0, LIFT_SCALE, parent="Ride", y=0.02 - 0.18 * LIFT_SCALE)
+    # Lampu lift hanya mengenai sprite, supaya wajah penumpangnya terlihat; ikut turun bersama liftnya.
+    s.node('[node name="ActorFill" type="OmniLight3D" parent="Ride/Lift"]', transform=xf(0, 1.3, 1.4), light_color="Color(1, 0.86, 0.66, 1)",
+           light_energy=0.9, light_cull_mask=2, omni_range=2.6)
+    script = s.res("Script", "res://scripts/world/LiftRideCutscene.gd")
+    shared = {"transform": xf(LIFT_X, 0, LIFT_Z), "script": script, "lift": 'NodePath("../Lift")',
+              "player": 'NodePath("../../Player")', "camera_rig": 'NodePath("../../CameraRig")'}
+    s.node('[node name="Board" type="Node3D" parent="Ride" node_paths=PackedStringArray("lift", "player", "camera_rig", "operator")]',
+           **shared, cutscene_id='"deepanvil_lift_board"', dialogue_id='"ch5_s6_01_under_mountain"', operator='NodePath("../../Actors/Gimble")')
+    chains = ", ".join(f'NodePath("../Lift/Chain{n}")' for n in range(1, 5))
+    s.node('[node name="Descend" type="Node3D" parent="Ride" node_paths=PackedStringArray("lift", "player", "camera_rig", "chains")]',
+           **shared, cutscene_id='"deepanvil_lift_descend"', act=1, chains=f"[{chains}]", chain_top=LIFT_FRAME,
+           sound_id='"sfx_chain_lift"', dust_scene=s.res("PackedScene", P + "StepDust.tscn"))
     return s
+
+
+def lift_shaft(s):
+    """Melubangi tanah untuk lift, lalu memasang dinding lubang, bingkai kayu, dan rangka gantungannya."""
+    x0, x1 = tidy(LIFT_X - SHAFT_WIDTH / 2), tidy(LIFT_X + SHAFT_WIDTH / 2)
+    z0, z1 = tidy(LIFT_Z - SHAFT_LENGTH / 2), tidy(LIFT_Z + SHAFT_LENGTH / 2)
+    # Tanah dan jalan dari `cliff_path()` diganti potongan di sekeliling lubangnya.
+    s.nodes = [n for n in s.nodes if not n.startswith(('[node name="LandMain"', '[node name="Road"'))]
+    s.subs = [sub for sub in s.subs if 'id="Land_LandMain"' not in sub and 'id="Patch_Road"' not in sub]
+    land, road = dungeon.THEMES["halls"]["land"], dungeon.THEMES["halls"]["road"]
+    for n, (a, b, c, d) in enumerate(((-26, x0, -8, 5), (x1, 26, -8, 5), (x0, x1, -8, z0), (x0, x1, z1, 5)), start=1):
+        dungeon.land(s, f"LandMain{n}", tidy((a + b) / 2), tidy((c + d) / 2), tidy(b - a), tidy(d - c), land)
+    dungeon.patch(s, "Road", road, tidy((x1 + 16) / 2), ROAD_Z, tidy(16 - x1), 3.0)
+
+    s.node('[node name="Shaft" type="Node3D" parent="Ground"]')
+    rock = s.res("Material", "res://assets/textures/mat_cave_rock.tres")
+    wood = s.res("Material", "res://assets/textures/mat_prop_wood.tres")
+    iron = s.res("Material", "res://assets/textures/mat_prop_iron.tres")
+
+    def box(name, material, x, y, z, w, h, d):
+        mesh = s.sub("BoxMesh", f"Shaft_{name}", material=material, size=f"Vector3({tidy(w)}, {tidy(h)}, {tidy(d)})")
+        s.node(f'[node name="{name}" type="MeshInstance3D" parent="Ground/Shaft"]', transform=xf(x, y, z), mesh=mesh)
+
+    middle, wide, deep = LIFT_Z, SHAFT_WIDTH, SHAFT_LENGTH
+    # Dindingnya menjorok 0,05 ke dalam lubang, supaya tidak sebidang dengan sisi potongan tanah.
+    for name, x, z, w, d in (("WallN", LIFT_X, z0 - 0.15, wide + 0.8, 0.4), ("WallS", LIFT_X, z1 + 0.15, wide + 0.8, 0.4),
+                             ("WallW", x0 - 0.15, middle, 0.4, deep - 0.1), ("WallE", x1 + 0.15, middle, 0.4, deep - 0.1)):
+        box(name, rock, x, -3.55, z, w, 7.0, d)
+    box("Bottom", rock, LIFT_X, -7.2, middle, wide + 0.8, 0.4, deep + 0.8)
+    for name, x, z, w, d in (("CurbN", LIFT_X, z0 - 0.06, wide + 0.5, 0.24), ("CurbS", LIFT_X, z1 + 0.06, wide + 0.5, 0.24),
+                             ("CurbW", x0 - 0.06, middle, 0.24, deep - 0.12), ("CurbE", x1 + 0.06, middle, 0.24, deep - 0.12)):
+        box(name, wood, x, -0.03, z, w, 0.14 if name in ("CurbN", "CurbS") else 0.12, d)
+    # Rangka gantungan: dua tiang di belakang lubang, dua lengan, dan satu palang.
+    post = s.sub("BoxShape3D", "ShaftPostShape", size="Vector3(0.3, 3, 0.3)")
+    for side in (-1, 1):
+        x = LIFT_X + side * (wide / 2 + 0.28)
+        s.node(f'[node name="Post{"W" if side < 0 else "E"}" type="CollisionShape3D" parent="Walls"]', transform=xf(x, 1.5, z0 - 0.4), shape=post)
+        box("PostW" if side < 0 else "PostE", wood, x, LIFT_FRAME / 2, z0 - 0.4, 0.24, LIFT_FRAME, 0.24)
+        box("ArmW" if side < 0 else "ArmE", wood, x, LIFT_FRAME + 0.12, middle - 0.2, 0.22, 0.24, deep + 0.8)
+    for name, z in (("BeamN", middle - 0.89), ("BeamS", middle + 0.89)):
+        box(name, iron, LIFT_X, LIFT_FRAME + 0.05, z, wide + 0.9, 0.16, 0.16)
+    # Cahaya kota di dasar lubang.
+    s.node('[node name="Glow" type="OmniLight3D" parent="Ground/Shaft"]', transform=xf(LIFT_X, -3.6, middle),
+           light_color="Color(1, 0.72, 0.38, 1)", light_energy=2.4, omni_range=5.0)
 
 
 def dungeon_map():

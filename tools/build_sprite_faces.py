@@ -34,6 +34,8 @@ SUFFIX = "_overworld_sheet.png"
 FRAME = 128
 COLUMNS = 4
 ROWS_PER_DIRECTION = 3
+# Sheet dengan siklus jalan dan lari penuh (tools/build_run_cycle.py) punya lima baris tiap arah.
+FULL_RUN_ROWS = 5
 # Arah yang matanya terlihat: depan dan serong depan.
 EYE_DIRECTIONS = (0, 1)
 DIRECTIONS = 5
@@ -266,10 +268,24 @@ def find_chin(frame: np.ndarray) -> int:
     return int(top + height * 0.33)
 
 
+def drop_extra_rows(sheet: Image.Image) -> Image.Image:
+    """Susunan tiga baris tiap arah, tanpa baris tambahannya; matanya hanya dicari di baris diam."""
+    tall = sheet.width // COLUMNS
+    result = Image.new("RGBA", (sheet.width, DIRECTIONS * ROWS_PER_DIRECTION * tall))
+    for direction in range(DIRECTIONS):
+        top = direction * FULL_RUN_ROWS * tall
+        result.paste(sheet.crop((0, top, sheet.width, top + ROWS_PER_DIRECTION * tall)),
+                     (0, direction * ROWS_PER_DIRECTION * tall))
+    return result
+
+
 def read_sheet(path: Path) -> dict:
     """Letak mata dan dagu dalam piksel sheet itu sendiri; frame besar dicari di ukuran 128 px."""
     image = Image.open(path).convert("RGBA")
     ratio = image.width // (COLUMNS * FRAME)
+    has_full_run = image.height // (image.width // COLUMNS) == FULL_RUN_ROWS * DIRECTIONS
+    if has_full_run:
+        image = drop_extra_rows(image)
     entry = find_face(path, np.array(image.reduce(ratio) if ratio > 1 else image))
     if ratio > 1:
         entry["chins"] = [chin * ratio for chin in entry["chins"]]
@@ -277,6 +293,11 @@ def read_sheet(path: Path) -> dict:
             frame: [[value * ratio for value in box] for box in boxes] for frame, boxes in entry["eyes"].items()}
     if "dihitung dari arah depan" in read_note(path):
         add_turned_eyes(entry, np.asarray(image))
+    if has_full_run:
+        # Nomor framenya mengikuti baris tambahan itu.
+        entry["eyes"] = {
+            str(int(frame) + int(frame) // (ROWS_PER_DIRECTION * COLUMNS) * COLUMNS * (FULL_RUN_ROWS - ROWS_PER_DIRECTION)): boxes
+            for frame, boxes in entry["eyes"].items()}
     return entry
 
 

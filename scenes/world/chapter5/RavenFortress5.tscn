@@ -15,6 +15,7 @@
 [ext_resource type="Script" path="res://scripts/utils/CharacterSprite3D.gd" id="charactersprite3d"]
 [ext_resource type="PackedScene" path="res://scenes/world/BlobShadow.tscn" id="blobshadow"]
 [ext_resource type="Script" path="res://scripts/world/WatchBells.gd" id="watchbells"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/prop_bell.res" id="prop_bell"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/RedMarker.tscn" id="redmarker"]
 [ext_resource type="Script" path="res://scripts/world/StoryTrigger.gd" id="storytrigger"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/FogBell.tscn" id="fogbell"]
@@ -28,11 +29,6 @@ size = Vector3(1, 2, 3.8)
 
 [sub_resource type="BoxShape3D" id="EastExitShape"]
 size = Vector3(1, 2, 3.8)
-
-[sub_resource type="StandardMaterial3D" id="BellBronze"]
-albedo_color = Color(0.72, 0.52, 0.26, 1)
-roughness = 0.4
-metallic = 0.5
 
 [sub_resource type="StandardMaterial3D" id="BellWood"]
 albedo_color = Color(0.38, 0.27, 0.18, 1)
@@ -61,13 +57,6 @@ size = Vector3(0.12, 1.7, 0.12)
 material = SubResource("BellWood")
 size = Vector3(1.4, 0.14, 0.16)
 
-[sub_resource type="CylinderMesh" id="BellMeshsmall"]
-material = SubResource("BellBronze")
-top_radius = 0.096
-bottom_radius = 0.22
-height = 0.4
-radial_segments = 16
-
 [sub_resource type="BoxShape3D" id="BellShape"]
 size = Vector3(1.3, 2, 0.4)
 
@@ -83,13 +72,6 @@ size = Vector3(0.12, 1.7, 0.12)
 material = SubResource("BellWood")
 size = Vector3(1.4, 0.14, 0.16)
 
-[sub_resource type="CylinderMesh" id="BellMeshmedium"]
-material = SubResource("BellBronze")
-top_radius = 0.132
-bottom_radius = 0.303
-height = 0.55
-radial_segments = 16
-
 [sub_resource type="BoxShape3D" id="BellShape"]
 size = Vector3(1.3, 2, 0.4)
 
@@ -104,13 +86,6 @@ size = Vector3(0.12, 1.7, 0.12)
 [sub_resource type="BoxMesh" id="BellBeamMesh"]
 material = SubResource("BellWood")
 size = Vector3(1.4, 0.14, 0.16)
-
-[sub_resource type="CylinderMesh" id="BellMeshlarge"]
-material = SubResource("BellBronze")
-top_radius = 0.173
-bottom_radius = 0.396
-height = 0.72
-radial_segments = 16
 
 [sub_resource type="BoxShape3D" id="BellShape"]
 size = Vector3(1.3, 2, 0.4)
@@ -382,8 +357,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -15, 1.74, -3.4)
 mesh = SubResource("BellBeamMesh")
 
 [node name="Bellsmall" type="MeshInstance3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -15, 1.44, -3.4)
-mesh = SubResource("BellMeshsmall")
+transform = Transform3D(0.448, 0, 0, 0, 0.448, 0, -0, 0, 0.448, -15, 1.7, -3.4)
+mesh = ExtResource("prop_bell")
 
 [node name="BellShapesmall" type="CollisionShape3D" parent="Walls"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -15, 1, -3.4)
@@ -407,8 +382,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -13, 1.74, -3.4)
 mesh = SubResource("BellBeamMesh")
 
 [node name="Bellmedium" type="MeshInstance3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -13, 1.365, -3.4)
-mesh = SubResource("BellMeshmedium")
+transform = Transform3D(0.616, 0, 0, 0, 0.616, 0, -0, 0, 0.616, -13, 1.7, -3.4)
+mesh = ExtResource("prop_bell")
 
 [node name="BellShapemedium" type="CollisionShape3D" parent="Walls"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -13, 1, -3.4)
@@ -432,8 +407,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -11, 1.74, -3.4)
 mesh = SubResource("BellBeamMesh")
 
 [node name="Belllarge" type="MeshInstance3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -11, 1.28, -3.4)
-mesh = SubResource("BellMeshlarge")
+transform = Transform3D(0.806, 0, 0, 0, 0.806, 0, -0, 0, 0.806, -11, 1.7, -3.4)
+mesh = ExtResource("prop_bell")
 
 [node name="BellShapelarge" type="CollisionShape3D" parent="Walls"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -11, 1, -3.4)

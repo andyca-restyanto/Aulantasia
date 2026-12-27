@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="ArrayMesh" path="res://assets/meshes/prop_bell.res" id="prop_bell"]
 [ext_resource type="Material" path="res://assets/textures/mat_plaster.tres" id="1_mat_plaster"]
 [ext_resource type="Material" path="res://assets/textures/mat_stone_brick.tres" id="2_mat_stone_brick"]
 [ext_resource type="Material" path="res://assets/textures/mat_roof_slate.tres" id="3_mat_roof_slate"]
@@ -71,12 +72,20 @@ bottom_radius = 1.2
 height = 1.2
 radial_segments = 12
 
-[sub_resource type="SphereMesh" id="SphereMesh_9"]
-material = ExtResource("5_mat_gold")
-radius = 0.32
-height = 0.6
-radial_segments = 10
-rings = 5
+[sub_resource type="StandardMaterial3D" id="belfry_dark"]
+albedo_color = Color(0.09, 0.07, 0.07, 1)
+
+[sub_resource type="BoxMesh" id="belfry_opening"]
+material = SubResource("belfry_dark")
+size = Vector3(0.9, 1.15, 0.06)
+
+[sub_resource type="BoxMesh" id="belfry_arm"]
+material = ExtResource("4_mat_wood")
+size = Vector3(0.14, 0.14, 0.9)
+
+[sub_resource type="BoxMesh" id="belfry_sill"]
+material = ExtResource("4_mat_wood")
+size = Vector3(1.1, 0.12, 0.2)
 
 [sub_resource type="BoxMesh" id="BoxMesh_10"]
 material = ExtResource("6_mat_planks")
@@ -215,8 +224,20 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.2, 0)
 mesh = SubResource("CylinderMesh_8")
 
 [node name="Bell" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.6, 0.75)
-mesh = SubResource("SphereMesh_9")
+transform = Transform3D(0.66, 0, 0, 0, 0.66, 0, 0, 0, 0.66, 0, 6.08, 1.08)
+mesh = ExtResource("prop_bell")
+
+[node name="BellOpening" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.72, 0.7)
+mesh = SubResource("belfry_opening")
+
+[node name="BellArm" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.12, 1.02)
+mesh = SubResource("belfry_arm")
+
+[node name="BellSill" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.1, 0.76)
+mesh = SubResource("belfry_sill")
 
 [node name="DoorHinge" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 0, 2.08)
