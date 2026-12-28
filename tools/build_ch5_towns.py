@@ -140,7 +140,7 @@ TOWNS = {
         "decor": [("Warehouse", 14.0, -9.6, 0, 1.0), ("CellarHatch", 18.9, -8.2, 0, 1.0), ("CellarHatch", 0.3, 9.6, 0, 1.0),
                   ("HouseBurnt", -20.6, -9.2, 0, 1.0), ("HouseBurnt", 5.0, -9.2, 0, 1.0),
                   # Benda tinggi tidak boleh berdiri tepat di depan jalan utama: kamera rendahnya melihat dari sana.
-                  ("Well", 2.0, -1.8, 0, 0.85), ("FarmCart", -6.8, 9.3, 100, 0.9), ("FarmCart", 8.7, 7.7, 75, 0.85),
+                  ("Well", 2.0, -1.4, 0, 0.85), ("FarmCart", -6.8, 9.3, 100, 0.9), ("FarmCart", 8.7, 7.7, 75, 0.85),
                   ("HarvestBale", 24.0, 16.0, 0, 1.0), ("HarvestBale", 25.7, 16.6, 80, 1.0), ("HarvestSheaf", 22.6, 16.6, 0, 1.0),
                   ("HarvestSheaf", -12.6, -0.6, 0, 1.0), ("HarvestSheaf", -11.6, -1.0, 40, 1.0), ("HarvestBale", -26.6, 5.8, 10, 1.0),
                   ("Fence", 21.6, 0.2, 0, 1.0), ("Fence", 23.6, 0.2, 0, 1.0), ("Fence", 25.6, 0.2, 0, 1.0),
@@ -155,15 +155,17 @@ TOWNS = {
                   ("Stump", 7.8, 10.7, 0, 1.0), ("LogPile", 7.9, 9.4, 0, 0.9), ("Barrel", 15.2, 10.6, 0, 0.9), ("Sack", 15.3, 9.8, 40, 1.0),
                   ("HarvestBale", 21.2, 9.3, 90, 0.9), ("HarvestBale", -22.2, 9.3, 90, 0.9), ("Bush", -13.8, 10.4, 0, 0.9), ("Bush", 2.3, 9.9, 90, 0.9),
                   ("Bush", 26.9, 10.0, 0, 1.0), ("HarvestSheaf", 25.6, 6.2, 0, 1.0), ("HarvestSheaf", 24.8, 6.6, 50, 0.9), ("HarvestBale", 26.6, 7.0, 80, 0.9),
-                  ("Fence", -8.0, -0.5, 0, 1.0), ("Fence", -6.0, -0.5, 0, 1.0), ("Fence", 21.6, -4.0, 0, 1.0)],
+                  ("Fence", -8.0, -0.5, 0, 1.0), ("Fence", -6.0, -0.5, 0, 1.0)],
         # Pemandangan di luar batas kota: lereng di utara dengan pohon berlapis dan atap lumbung desa tetangga.
         "backdrop": {"slope": (-19.0, -44.0, 7.0), "width": 170.0, "rows": (-22.0, -26.0, -31.0, -37.0), "spacing": 3.6,
                      "sides": (-36.0, -39.5, 34.0, 37.5), "side_depth": (-18.0, 12.0), "road": (-1.0, 6.0),
                      "barns": [("Warehouse", -31.0, -23.6, 12), ("House", -9.0, -24.0, -8), ("Warehouse", 11.0, -24.4, 6), ("House", 33.0, -23.8, 10)]},
+        # Parit pengairan (z tengah, lebar) dari tepi barat sampai tepi timur; jembatannya di tiap jalan tegak.
+        "ditch": (-3.3, 1.7),
         # Petak gandum utuh (x, z, lebar, dalam) dan petak yang sudah hangus.
-        "wheat": [(24.0, -1.7, 7.4, 3.0), (-10.2, -1.7, 9.6, 1.8), (-21.0, 19.2, 14.0, 3.6), (-6.0, 19.2, 13.0, 3.6),
+        "wheat": [(24.0, -1.1, 7.4, 2.0), (-10.2, -1.3, 9.6, 1.6), (-21.0, 19.2, 14.0, 3.6), (-6.0, 19.2, 13.0, 3.6),
                   (6.6, 19.2, 8.6, 3.6), (-14.6, 6.5, 9.0, 2.2), (-27.7, 8.8, 2.8, 3.0)],
-        "ash": [(9.4, -2.0, 7.6, 3.2), (12.6, 6.1, 9.0, 2.4), (18.0, 18.6, 8.0, 5.0), (-19.6, -1.9, 7.0, 2.6)],
+        "ash": [(9.4, -1.2, 7.6, 2.0), (12.6, 6.1, 9.0, 2.4), (18.0, 18.6, 8.0, 5.0), (-19.6, -1.2, 7.0, 2.0)],
         "extra_spawns": {"from_barn": [14.0, 0, -6.4], "from_hall": [23.0, 0, -5.9], "from_granary": [18.9, 0, -5.7],
                          "from_granary_hatch": [0.3, 0, 12.2], "from_stand": [-19.4, 0, 2.6]},
         "extra_interiors": ["barn", "hall"],
@@ -784,6 +786,59 @@ def build_school():
     return f"{MAPS}chapter4/interiors/WillowmereSchool.tscn", s
 
 
+def ditch(s, data, filled_flag):
+    """Parit cekung selebar kota yang hanya bisa diseberangi lewat jembatannya; airnya mengalir sejak `filled_flag`."""
+    z, width = data["ditch"]
+    west, east = -58.0, 58.0
+    # Kotak tanah bawaan diganti dua kotak yang menyisakan alur paritnya.
+    first = next(n for n, node in enumerate(s.nodes) if node.startswith('[node name="Land1" type="MeshInstance3D" parent="Ground"]'))
+    del s.nodes[first]
+    north, south = 4 - 45.0, 4 + 45.0
+    towns.land(s, "DitchNorth", -1, (north + z - width / 2) / 2, 120, z - width / 2 - north, material=data["land"])
+    towns.land(s, "DitchSouth", -1, (south + z + width / 2) / 2, 120, south - z - width / 2, material=data["land"])
+    s.node('[node name="Ditch" type="Node3D" parent="Ground"]', transform=xf(0, 0, z))
+    length = 4.0
+    bed = s.res("ArrayMesh", f"res://assets/meshes/detail/canal_{length * 1000:.0f}_600_{width * 1000:.0f}.res")
+    for n in range(round((east - west) / length)):
+        s.node(f'[node name="Bed{n + 1}" type="MeshInstance3D" parent="Ground/Ditch"]',
+               transform=xf(west + (n + 0.5) * length, 0, 0, 180 * (n % 2)), mesh=bed)
+    visibility(s, "DitchWater", required=filled_flag)
+    mesh = s.sub("PlaneMesh", "DitchMesh", material=s.res("Material", "res://assets/textures/mat_water.tres"), size=f"Vector2({east - west}, {width - 0.3})")
+    s.node('[node name="Water" type="MeshInstance3D" parent="Story/DitchWater"]', transform=xf(0, -0.24, z), cast_shadow=0, mesh=mesh,
+           **{"instance_shader_parameters/half_size": f"Vector2({(east - west) / 2}, {width / 2 - 0.15})", "instance_shader_parameters/shore_sides": "Vector4(1, 1, 0, 0)"})
+    # Tabrakan di antara jembatan; di mulut jembatan pagarnya sendiri yang menahan.
+    edges = [west, *[x + side * BRIDGE_WIDTH / 2 for x in towns.CONNECTORS for side in (-1, 1)], east]
+    for n, (left, right) in enumerate(zip(edges[::2], edges[1::2]), start=1):
+        shape = s.sub("BoxShape3D", f"DitchShape{n}", size=f"Vector3({right - left}, 3, {width - 0.1})")
+        s.node(f'[node name="Ditch{n}" type="CollisionShape3D" parent="Walls"]', transform=xf((left + right) / 2, 1.5, z), shape=shape)
+    # Tanah jalan tegak berhenti di mulut jembatan supaya papannya terlihat.
+    top, bottom = towns.NORTH_STREET_Z, towns.SOUTH_STREET_Z
+    for n, x in enumerate(towns.CONNECTORS, start=1):
+        del s.nodes[next(i for i, node in enumerate(s.nodes) if node.startswith(f'[node name="Connector{n}" '))]
+        for name, z0, z1 in ((f"Connector{n}North", top, z - width / 2), (f"Connector{n}", z + width / 2, bottom)):
+            patch(s, f"{name}Street", data["street"], x, round((z0 + z1) / 2, 3), 2.0, round(z1 - z0, 3), 0.018)
+        prop(s, f"DitchBridge{n}", P + "DitchBridge.tscn", x, z)
+
+
+BRIDGE_WIDTH = 2.3
+
+
+def write_ditch_bridge():
+    """Jembatan kayu pendek berpagar di atas parit; geladaknya rata dengan jalan."""
+    s = Scene()
+    s.node('[node name="DitchBridge" type="StaticBody3D"]')
+    wood, planks = (s.res("Material", f"res://assets/textures/mat_{name}.tres") for name in ("wood", "planks"))
+    part(s, "Deck", "BoxMesh", planks, (0, -0.012, 0), size=f"Vector3({BRIDGE_WIDTH}, 0.09, 2.3)")
+    for side, x in (("L", -BRIDGE_WIDTH / 2 + 0.06), ("R", BRIDGE_WIDTH / 2 - 0.06)):
+        part(s, f"Girder{side}", "BoxMesh", wood, (x, -0.13, 0), size="Vector3(0.16, 0.16, 2.2)")
+        for n, z in enumerate((-1.0, 0.0, 1.0), start=1):
+            part(s, f"Post{side}{n}", "BoxMesh", wood, (x, 0.24, z), size="Vector3(0.12, 0.56, 0.12)")
+        part(s, f"Rail{side}", "BoxMesh", wood, (x, 0.46, 0), size="Vector3(0.08, 0.08, 2.2)")
+        shape = s.sub("BoxShape3D", f"RailShape{side}", size="Vector3(0.16, 3, 2.2)")
+        s.node(f'[node name="RailBody{side}" type="CollisionShape3D" parent="."]', transform=xf(x, 1.5, 0), shape=shape)
+    write_prop("DitchBridge", s)
+
+
 def build_town(town):
     s = towns.build_town(town)
     s.res_names = set()
@@ -809,17 +864,9 @@ def build_town(town):
     if town == "amberfield":
         # Kincir berhenti: hanya node `Rotor` di dalam scene kincir yang diberi syarat flag.
         s.node('[node name="Rotor" parent="Props/Mill"]', required_flag='"ch5_s2_mill_fixed"')
-        # Parit pengairan yang terisi sejak kincir jalan.
-        s.node('[node name="Ditch" type="Node3D" parent="Story"]', transform=xf(-24.0, 0, -4.0),
-               script=s.res("Script", "res://scripts/world/FlagVisibility.gd"), required_flag='"ch5_s2_mill_fixed"')
-        # Alur tanah, air yang mengalir di dalamnya, dan papan di jalan yang menyeberanginya (`Connector1`).
-        patch(s, "DitchBank", "res://assets/textures/mat_patch_dirt.tres", 0, 0, 9.4, 1.3, 0.021, parent="Story/Ditch")
-        mesh = s.sub("PlaneMesh", "DitchMesh", material=s.res("Material", "res://assets/textures/mat_water.tres"), size="Vector2(8.8, 0.6)")
-        s.node('[node name="Water" type="MeshInstance3D" parent="Story/Ditch"]', transform=xf(0, 0.028, 0), cast_shadow=0, mesh=mesh,
-               **{"instance_shader_parameters/half_size": "Vector2(4.4, 0.3)", "instance_shader_parameters/shore_sides": "Vector4(1, 1, 1, 1)"})
-        plank = s.sub("BoxMesh", "DitchPlank", material=s.res("Material", "res://assets/textures/mat_planks.tres"), size="Vector3(1.8, 0.03, 1.1)")
-        s.node('[node name="Plank" type="MeshInstance3D" parent="Story/Ditch"]', transform=xf(towns.CONNECTORS[0] + 24.0, 0.03, 0), mesh=plank)
         s.nodes.append('[editable path="Props/Mill"]')
+    if "ditch" in data:
+        ditch(s, data, "ch5_s2_mill_fixed")
     if town == "dustmarch":
         # Enam Batu Jalan mengelilingi Nahla; menyala sejak lambang Raiden mendekat.
         visibility(s, "StoneLight", required="ch5_s4_stones_lit")
@@ -1505,7 +1552,7 @@ def write_balustrade():
 
 
 def write_prop(name, s, folder="props/"):
-    (ROOT / f"scenes/world/{folder}{name}.tscn").write_text(s.text(), encoding="utf-8", newline="\n")
+    (ROOT / f"scenes/world/{folder}{name}.tscn").write_text(s.text(name), encoding="utf-8", newline="\n")
     print("TULIS", name)
 
 
@@ -1710,6 +1757,7 @@ if __name__ == "__main__":
     if only:
         write_low_fence()
         write_balustrade()
+        write_ditch_bridge()
         write_town(only)
         if only == "cinderhold":
             # Pemandangan dari menara adalah salinan kota ini.
@@ -1718,6 +1766,7 @@ if __name__ == "__main__":
         sys.exit()
     write_low_fence()
     write_balustrade()
+    write_ditch_bridge()
     terrain.sync_heights(TOWNS, TOWNS)
     for town_id in TOWNS:
         write_town(town_id)

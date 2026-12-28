@@ -314,6 +314,8 @@ def is_built(data, x, z):
     rows.append((towns.FACILITY_SLOTS[data["landmark"][0]], towns.NORTH_ROW_Z, 3.5, 2.5))
     rows += [(slot, towns.HOME_ROW_Z, 2.45, 1.95) for slot in towns.HOME_SLOTS]
     rows += [(px, pz, w / 2 + 0.3, d / 2 + 0.3) for px, pz, w, d in data.get("ponds", [])]
+    if "ditch" in data:
+        rows.append((0.0, data["ditch"][0], 90.0, data["ditch"][1] / 2 + 0.35))
     if any(abs(x - bx) < half_w and abs(z - bz) < half_d for bx, bz, half_w, half_d in rows):
         return True
     if any(abs(x - c) < 1.7 for c in towns.CONNECTORS):

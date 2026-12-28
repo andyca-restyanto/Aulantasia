@@ -1,0 +1,65 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/boards_2300_90_2300.res" id="detail_1"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/beam_160_160_2200.res" id="detail_2"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/beam_120_560_120.res" id="detail_3"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/beam_80_80_2200.res" id="detail_4"]
+[sub_resource type="BoxShape3D" id="RailShapeL"]
+size = Vector3(0.16, 3, 2.2)
+
+[sub_resource type="BoxShape3D" id="RailShapeR"]
+size = Vector3(0.16, 3, 2.2)
+
+[node name="DitchBridge" type="StaticBody3D"]
+
+[node name="Deck" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, -0.012, 0.000)
+mesh = ExtResource("detail_1")
+
+[node name="GirderL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -1.090, -0.130, 0.000)
+mesh = ExtResource("detail_2")
+
+[node name="PostL1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -1.090, 0.240, -1.000)
+mesh = ExtResource("detail_3")
+
+[node name="PostL2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -1.090, 0.240, 0.000)
+mesh = ExtResource("detail_3")
+
+[node name="PostL3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -1.090, 0.240, 1.000)
+mesh = ExtResource("detail_3")
+
+[node name="RailL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -1.090, 0.460, 0.000)
+mesh = ExtResource("detail_4")
+
+[node name="RailBodyL" type="CollisionShape3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -1.090, 1.500, 0.000)
+shape = SubResource("RailShapeL")
+
+[node name="GirderR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 1.090, -0.130, 0.000)
+mesh = ExtResource("detail_2")
+
+[node name="PostR1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 1.090, 0.240, -1.000)
+mesh = ExtResource("detail_3")
+
+[node name="PostR2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 1.090, 0.240, 0.000)
+mesh = ExtResource("detail_3")
+
+[node name="PostR3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 1.090, 0.240, 1.000)
+mesh = ExtResource("detail_3")
+
+[node name="RailR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 1.090, 0.460, 0.000)
+mesh = ExtResource("detail_4")
+
+[node name="RailBodyR" type="CollisionShape3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 1.090, 1.500, 0.000)
+shape = SubResource("RailShapeR")
