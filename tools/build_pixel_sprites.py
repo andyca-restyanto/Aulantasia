@@ -1,4 +1,5 @@
-"""Membuat versi 64 piksel per frame dari sheet peta, supaya piksel tokoh sebesar piksel tekstur bangunan (64 per unit).
+"""Membuat versi 128 piksel per frame dari sheet peta 256 px: pikselnya terlihat, tetapi mata dan mulutnya tetap terbaca.
+Versi 64 px yang dipakai sebelumnya terlalu kasar untuk wajah. Sheet yang aslinya sudah 128 px dipakai apa adanya.
 
 Jalankan dari root proyek: python tools/build_pixel_sprites.py
 Beberapa sheet saja (awalan nama file): python tools/build_pixel_sprites.py --only hero_01 npc_ch5_amber
@@ -6,8 +7,8 @@ Gambar perbandingan sebelum dan sesudah: tambahkan --preview {folder}
 
 Tokohnya dikumpulkan sendiri dari data tiap peta di `maps` pada data/json/pixel_sprites.json: party, Guest, penghuni
 (npcs.json), warga (ambient_npcs.json), dan semua pembicara serta pemeran di scene peta itu. Hasilnya ditulis ke
-assets/sprites/px64/ dengan susunan folder yang sama. Ukuran sheet, susunan frame, dan letak telapak kakinya tidak
-berubah: gambarnya dikecilkan ke 64 px per frame lalu dibesarkan lagi tanpa penghalusan. Sheet asli tidak disentuh.
+assets/sprites/px128/ dengan susunan folder yang sama. Ukuran sheet, susunan frame, dan letak telapak kakinya tidak
+berubah: gambarnya dikecilkan ke 128 px per frame lalu dibesarkan lagi tanpa penghalusan. Sheet asli tidak disentuh.
 Sesudahnya jalankan Godot dengan --import."""
 import argparse
 import json
@@ -22,11 +23,11 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data/json"
 SPRITES = ROOT / "assets/sprites"
 ALPHA_CUT = 0.5
-MAX_COLORS = 40
+MAX_COLORS = 96
 # Terangnya piksel tepi siluet dibanding warna aslinya.
-OUTLINE = 0.55
+OUTLINE = 0.72
 # Penajaman setelah dikecilkan, supaya mata dan garis wajah tidak larut ke warna kulit.
-SHARPEN = 0.6
+SHARPEN = 0.35
 OVERWORLD_GRID = (4, 15)
 SHEET_ROWS = 8
 
@@ -141,6 +142,8 @@ def convert(job):
     frame = image.width // columns
     factor = frame // frame_pixels
     name = source.relative_to(SPRITES).as_posix()
+    if frame == frame_pixels:
+        return f"ASLI {name}: sudah {frame} px"
     if frame * rows != image.height or factor * frame_pixels != frame or factor < 2:
         return f"LEWATI {name}: frame {frame} px tidak bisa dijadikan {frame_pixels} px"
     color, alpha = shrink(np.asarray(image, np.float64) / 255, factor)
@@ -149,13 +152,13 @@ def convert(job):
     color[near_edge(solid, frame_pixels)] *= OUTLINE
     small = np.dstack([limit_colors(color, solid), solid * np.uint8(255)])
     large = Image.fromarray(small).resize(image.size, Image.Resampling.NEAREST)
-    target = SPRITES / "px64" / name
+    target = SPRITES / "px128" / name
     target.parent.mkdir(parents=True, exist_ok=True)
     large.save(target, optimize=True)
     write_import(source, target)
     if preview:
         write_preview(image, large, frame, Path(preview) / f"{source.stem}.png")
-    return f"TULIS px64/{name} ({frame} -> {frame_pixels} px, {len(np.unique(small[solid][:, :3], axis=0))} warna)"
+    return f"TULIS px128/{name} ({frame} -> {frame_pixels} px, {len(np.unique(small[solid][:, :3], axis=0))} warna)"
 
 
 def write_import(source, target):
@@ -168,7 +171,7 @@ def write_import(source, target):
 
 
 def write_preview(before, after, frame, path):
-    """Frame diam tiap arah: atas sheet asli, bawah versi 64 px."""
+    """Frame diam tiap arah: atas sheet asli, bawah versi 128 px."""
     rows = [0, 3, 6, 9, 12] if before.height // frame == OVERWORLD_GRID[1] else [n * before.height // frame // 5 for n in range(5)]
     sheet = Image.new("RGBA", (256 * len(rows), 512), (108, 128, 74, 255))
     for column, row in enumerate(rows):

@@ -12,7 +12,7 @@ extends Sprite3D
 ## Bila di samping sheet ada normal map-nya (`{nama_sheet}_n.png`, susunan frame yang sama), badannya
 ## ikut berlekuk terkena cahaya. Tanpa file itu tampilannya seperti biasa.
 ##
-## Di peta yang terdaftar di `pixel_sprites.json`, gambarnya diganti versi 64 px (PixelSpriteRules).
+## Di peta yang terdaftar di `pixel_sprites.json`, gambarnya diganti versi 128 px (PixelSpriteRules).
 ## Letak wajah, normal map, dan peta kainnya tetap milik sheet asli.
 ##
 ## Selama dialog (`begin_conversation()` sampai `end_conversation()`) yang sedang diam bernapas,
@@ -106,7 +106,7 @@ var _proportion: Vector2 = Vector2.ONE
 var _lit_material: ShaderMaterial
 ## Piksel sheet ini untuk tiap piksel frame standar; 2 untuk frame 256 px.
 var _pixel_ratio: float = 1.0
-## Piksel sheet untuk satu piksel gambarnya; lebih dari 1 hanya untuk versi 64 px.
+## Piksel sheet untuk satu piksel gambarnya; lebih dari 1 hanya untuk versi 128 px.
 var _pixel_block: int = 1
 ## Entri sheet ini di `sprite_faces.json`; kosong = tidak berkedip, dan mengangguk dengan badannya.
 var _face_data: Dictionary = {}
@@ -473,7 +473,7 @@ func _set_eyes_closed(is_closed: bool) -> void:
 			"closed_eye_a" if index == 0 else "closed_eye_b", box)
 
 
-## Kotak mata di sheet; pada versi 64 px melebar sampai batas piksel gambarnya.
+## Kotak mata di sheet; pada versi 128 px melebar sampai batas piksel gambarnya.
 func _get_eye_box(values: Array, corner: Vector2) -> Vector4:
 	var place: Vector2 = Vector2(float(values[0]), float(values[1]))
 	var end: Vector2 = place + Vector2(float(values[2]), float(values[3]))

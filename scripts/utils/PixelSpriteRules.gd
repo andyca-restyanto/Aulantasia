@@ -1,7 +1,7 @@
 class_name PixelSpriteRules
 extends RefCounted
-## Sheet 64 piksel per frame untuk peta yang terdaftar di `pixel_sprites.json` (dibuat
-## `tools/build_pixel_sprites.py`), supaya piksel tokoh sebesar piksel tekstur bangunannya.
+## Sheet 128 piksel per frame untuk peta yang terdaftar di `pixel_sprites.json` (dibuat
+## `tools/build_pixel_sprites.py`), supaya pikselnya terlihat tanpa merusak wajahnya.
 ##
 ## Ukuran sheet dan susunan frame-nya sama dengan yang asli; hanya pikselnya yang berkelompok.
 
@@ -10,7 +10,7 @@ const SETTINGS: String = "settings"
 const SPRITES_FOLDER: String = "res://assets/sprites"
 
 
-## Versi 64 px dari `sheet_path` untuk peta itu, atau `sheet_path` sendiri bila petanya tidak
+## Versi 128 px dari `sheet_path` untuk peta itu, atau `sheet_path` sendiri bila petanya tidak
 ## terdaftar atau berkasnya belum dibuat.
 static func get_sheet_path(sheet_path: String, map_id: String) -> String:
 	if not DataManager.has_entry(TABLE, SETTINGS) or not sheet_path.begins_with(SPRITES_FOLDER):
@@ -33,7 +33,7 @@ static func get_character_scale(map_id: String) -> float:
 	return DataManager.read_float(scales, map_id, 1.0)
 
 
-## Banyaknya piksel sheet untuk satu piksel gambar versi 64 px.
+## Banyaknya piksel sheet untuk satu piksel gambar versi 128 px.
 static func get_block_size(frame_size: int) -> int:
 	var settings: Dictionary = DataManager.get_entry(TABLE, SETTINGS)
 	return maxi(1, frame_size / DataManager.read_int(settings, "frame_pixels", frame_size))
