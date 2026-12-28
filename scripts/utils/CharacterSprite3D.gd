@@ -81,6 +81,8 @@ var uses_overworld_sheet: bool = true
 ## `setup()`.
 var faces_camera: bool = true
 
+## Pengali tinggi milik petanya (`character_scale` di `pixel_sprites.json`).
+var _map_scale: float = 1.0
 var _has_overworld_sheet: bool = false
 ## Nomor frame tiap State untuk arah depan; arah berikutnya digeser `_frames_per_direction`.
 var _state_frames: Array[PackedInt32Array] = []
@@ -434,7 +436,7 @@ func _animate_conversation(delta: float) -> void:
 	_breath_time += delta * TAU / DataManager.read_float(_talk_settings, "breath_seconds", 3.0)
 	var breath: float = sin(_breath_time) * DataManager.read_float(
 		_talk_settings, "breath_depth", 0.0)
-	apply_weight(_gesture_pose.x * display_scale, _gesture_pose.y + breath)
+	apply_weight(_gesture_pose.x * display_scale * _map_scale, _gesture_pose.y + breath)
 	_talk_height = position.y
 	if _face_data.has("chins"):
 		var direction: int = DIRECTION_ROWS - int(_facing) if flip_h else int(_facing)
@@ -499,6 +501,7 @@ func _pick_sheet(path: String) -> String:
 func _measure_pixels(path: String) -> void:
 	var frame_size: int = TextureFallback.get_frame_size(texture, hframes)
 	_pixel_ratio = frame_size / STANDARD_FRAME
+	_map_scale = PixelSpriteRules.get_character_scale(WorldMap.find_map_id(self))
 	_pixel_block = 1 if _pick_sheet(path) == path else PixelSpriteRules.get_block_size(frame_size)
 
 
@@ -642,6 +645,7 @@ func _set_mirrored(is_mirrored: bool) -> void:
 
 
 func _apply_size() -> void:
-	pixel_size = WORLD_PIXEL_SIZE * display_scale / _pixel_ratio
-	_stand_height = STANDARD_FRAME * WORLD_PIXEL_SIZE * display_scale * 0.5
+	var body_scale: float = display_scale * _map_scale
+	pixel_size = WORLD_PIXEL_SIZE * body_scale / _pixel_ratio
+	_stand_height = STANDARD_FRAME * WORLD_PIXEL_SIZE * body_scale * 0.5
 	reset_stride()

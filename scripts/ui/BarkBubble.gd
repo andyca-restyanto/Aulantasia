@@ -10,6 +10,7 @@ const SCREEN_MARGIN: float = 16.0
 const TAIL_HEIGHT: float = 14.0
 const TAIL_MARGIN: float = 20.0
 
+var _head_height: float = HEAD_HEIGHT
 var _speaker: Node3D
 var _seconds_left: float = 0.0
 
@@ -22,6 +23,7 @@ var _has_tail: bool = false
 
 
 func _ready() -> void:
+	_head_height = HEAD_HEIGHT * PixelSpriteRules.get_character_scale(WorldMap.find_map_id(self))
 	_has_tail = not ExplorationRules.get_preset_id(WorldMap.find_map_id(self)).is_empty()
 	_close()
 	EventBus.bark_requested.connect(_on_event_bus_bark_requested)
@@ -41,7 +43,7 @@ func _follow_speaker() -> void:
 	if camera == null:
 		return
 	var head: Vector2 = camera.unproject_position(
-		_speaker.global_position + Vector3.UP * HEAD_HEIGHT)
+		_speaker.global_position + Vector3.UP * _head_height)
 	var limit: Vector2 = get_viewport().get_visible_rect().size - _panel.size
 	var margin: Vector2 = Vector2(SCREEN_MARGIN, SCREEN_MARGIN)
 	var tail_height: float = TAIL_HEIGHT if _has_tail else 0.0

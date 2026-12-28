@@ -23,6 +23,16 @@ static func get_sheet_path(sheet_path: String, map_id: String) -> String:
 	return pixel_path if ResourceLoader.exists(pixel_path, "Texture2D") else sheet_path
 
 
+## Pengali tinggi semua tokoh di peta itu (`character_scale`), supaya sepadan dengan pagar dan
+## bangunannya; 1 untuk peta yang tidak terdaftar.
+static func get_character_scale(map_id: String) -> float:
+	if not DataManager.has_entry(TABLE, SETTINGS):
+		return 1.0
+	var scales: Dictionary = DataManager.read_dict(
+		DataManager.get_entry(TABLE, SETTINGS), "character_scale")
+	return DataManager.read_float(scales, map_id, 1.0)
+
+
 ## Banyaknya piksel sheet untuk satu piksel gambar versi 64 px.
 static func get_block_size(frame_size: int) -> int:
 	var settings: Dictionary = DataManager.get_entry(TABLE, SETTINGS)

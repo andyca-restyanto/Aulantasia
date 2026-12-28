@@ -7,7 +7,8 @@ const FLOAT_SECONDS: float = 0.45
 
 var _tween: Tween
 
-@onready var _base_y: float = position.y
+@onready var _base_y: float = position.y * PixelSpriteRules.get_character_scale(
+	WorldMap.find_map_id(self))
 
 
 func _ready() -> void:

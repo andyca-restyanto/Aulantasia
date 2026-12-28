@@ -58,6 +58,14 @@ VARIANTS = {
     "npc_ch5_amber_tilman": ("npc_forge_assistant", tone(200, "#4C6E7E")),
     "npc_ch5_amber_ottil": ("npc_ishwara_innkeeper", tone(46, "#C89A2E")),
     "npc_ch5_amber_hanno": ("npc_wounded_villager", tone(88, "#74803C")),
+    # Warga acak ladang: tubuhnya dari NPC lain yang kelima arahnya digambar, bukan dari tokoh Gema.
+    "npc_ch5_amber_field_watch": ("npc_ch5_amber_tilman", tone(96, "#6E7C34", strength=0.45)),
+    "npc_ch5_amber_field_mother": ("npc_ch5_gate_doria", tone(34, "#B8862E", strength=0.45)),
+    "npc_ch5_amber_field_smith": ("npc_ch5_raven_mason", tone(14, "#96482E", strength=0.45)),
+    "npc_ch5_amber_field_widow": ("npc_ch5_willow_ragna", tone(18, "#A4582E", strength=0.5)),
+    "npc_ch5_amber_field_hand": ("npc_ch5_willow_halvar", tone(42, "#B08A34", strength=0.5)),
+    "npc_ch5_amber_field_visitor": ("npc_ch5_gate_perla", tone(110, "#6A7E3A", strength=0.45)),
+    "npc_ch5_amber_field_seller": ("npc_ch5_gate_jonas", tone(38, "#B0762E", strength=0.45)),
     "npc_ch5_amber_innkeeper": ("npc_brindle_innkeeper", tone(20, "#A85E30")),
     "npc_ch5_amber_item_seller": ("npc_misstown_rune_seller", tone(50, "#B8963A")),
     "npc_ch5_amber_guard": ("npc_misstown_dock_guard", tone(150, "#2E5A46", val=0.85)),
@@ -212,7 +220,10 @@ STAINS = {"boss_ch5_rotroot": "#6E5A34", "mon_ch5_war_raven": "#2A2C3C"}
 
 # Bagian kepala yang tidak diwarnai (bawaan 0,4 tinggi badan); lebih kecil bila kerah bajunya ikut tertinggal.
 HEAD_SHARES = {"mon_ch5_war_raven": 0.0, "npc_ch5_raven_armor_seller": 0.3, "npc_ch5_raven_clockmaker": 0.36,
-               "npc_ch5_raven_soldier": 0.32, "npc_ch5_raven_steward": 0.34, "boss_ch5_drace": 0.3}
+               "npc_ch5_raven_soldier": 0.32, "npc_ch5_raven_steward": 0.34, "boss_ch5_drace": 0.3,
+               "npc_ch5_amber_field_watch": 0.3, "npc_ch5_amber_field_mother": 0.36, "npc_ch5_amber_field_smith": 0.31,
+               "npc_ch5_amber_field_widow": 0.31, "npc_ch5_amber_field_hand": 0.3, "npc_ch5_amber_field_visitor": 0.34,
+               "npc_ch5_amber_field_seller": 0.34}
 # Rambut digelapkan supaya tidak kembar dengan tokoh sumbernya.
 DARK_HAIRED = {"char_ch5_varek"}
 

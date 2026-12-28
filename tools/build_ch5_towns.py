@@ -139,7 +139,7 @@ TOWNS = {
         "decor": [("Warehouse", 14.0, -9.6, 0, 1.0), ("CellarHatch", 18.9, -8.2, 0, 1.0), ("CellarHatch", 0.3, 9.6, 0, 1.0),
                   ("HouseBurnt", -20.6, -9.2, 0, 1.0), ("HouseBurnt", 5.0, -9.2, 0, 1.0),
                   # Benda tinggi tidak boleh berdiri tepat di depan jalan utama: kamera rendahnya melihat dari sana.
-                  ("Well", 2.0, -1.8, 0, 1.0), ("FarmCart", -6.8, 9.3, 100, 1.0), ("FarmCart", 8.7, 7.7, 75, 0.9),
+                  ("Well", 2.0, -1.8, 0, 0.85), ("FarmCart", -6.8, 9.3, 100, 0.9), ("FarmCart", 8.7, 7.7, 75, 0.85),
                   ("HarvestBale", 24.0, 16.0, 0, 1.0), ("HarvestBale", 25.7, 16.6, 80, 1.0), ("HarvestSheaf", 22.6, 16.6, 0, 1.0),
                   ("HarvestSheaf", -12.6, -0.6, 0, 1.0), ("HarvestSheaf", -11.6, -1.0, 40, 1.0), ("HarvestBale", -26.6, 5.8, 10, 1.0),
                   ("Fence", 21.6, 0.2, 0, 1.0), ("Fence", 23.6, 0.2, 0, 1.0), ("Fence", 25.6, 0.2, 0, 1.0),
@@ -1457,6 +1457,18 @@ def built(s, file):
     s.node('[node name="Model" type="MeshInstance3D" parent="."]', mesh=s.res("ArrayMesh", f"res://assets/meshes/prop_{file}.res"))
 
 
+def write_low_fence():
+    """`Fence.tscn` yang lebih rendah, dengan tabrakan yang sama."""
+    s = prop_scene("FenceLow")
+    wood = s.res("Material", "res://assets/textures/mat_wood.tres")
+    for name, height in (("RailTop", 0.52), ("RailBottom", 0.26)):
+        part(s, name, "BoxMesh", wood, (0, height, 0), size="Vector3(1.74, 0.08, 0.07)")
+    for name, x in (("PostLeft", -0.93), ("PostRight", 0.93)):
+        part(s, name, "BoxMesh", wood, (x, 0.35, 0), size="Vector3(0.12, 0.7, 0.12)")
+    collider(s, "BoxShape3D", 0.5, size="Vector3(2, 1, 0.2)")
+    write_prop("FenceLow", s)
+
+
 def write_prop(name, s, folder="props/"):
     (ROOT / f"scenes/world/{folder}{name}.tscn").write_text(s.text(), encoding="utf-8", newline="\n")
     print("TULIS", name)
@@ -1633,6 +1645,9 @@ def write(path, scene):
     text = scene.text().replace("scenes/world/chapter4/", "scenes/world/chapter5/").replace('"field_ch4_', '"field_ch5_')
     if path.endswith("/Dustmarch.tscn"):
         text = text.replace("props/House.tscn", "props/TentHouseRed.tscn").replace("props/HouseSlate.tscn", "props/TentHouseBlue.tscn")
+    if path.endswith("/Amberfield.tscn"):
+        # Pagar setinggi pinggang; tokoh di peta ini lebih tinggi (`character_scale` di pixel_sprites.json).
+        text = text.replace("props/Fence.tscn", "props/FenceLow.tscn")
     if path.endswith("/Deepanvil.tscn"):
         text = text.replace("props/Bush.tscn", "props/Rock.tscn")
     if path.endswith("/Palmreach.tscn"):
@@ -1658,8 +1673,11 @@ if __name__ == "__main__":
     parser.add_argument("--only", choices=sorted(TOWNS), help="tulis scene satu kota saja, tanpa interior dan propnya")
     only = parser.parse_args().only
     if only:
+        if only == "amberfield":
+            write_low_fence()
         write_town(only)
         sys.exit()
+    write_low_fence()
     for town_id in TOWNS:
         write_town(town_id)
         for kind, home in towns.all_interiors(town_id):
