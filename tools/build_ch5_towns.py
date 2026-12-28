@@ -1358,8 +1358,14 @@ def build_prison():
     for n in range(5):
         part(s, f"DoorBar{n + 1}", "CylinderMesh", iron, (towns_round(-0.58 + n * 0.29), 0.95, -1.25), parent="CellClosed", top_radius=0.035, bottom_radius=0.035,
              height=1.9, radial_segments=6)
+    # Jeruji di kedua sisi tetap padat; bagian tengahnya terbuka bersama pintunya.
     s.node('[node name="CellWall" type="StaticBody3D" parent="."]', transform=xf(0, 1, -1.25))
-    s.node('[node name="CollisionShape3D" type="CollisionShape3D" parent="CellWall"]', shape=s.sub("BoxShape3D", "CellShape", size="Vector3(9, 2, 0.3)"))
+    side_shape = s.sub("BoxShape3D", "CellShape", size="Vector3(3.8, 2, 0.3)")
+    for side, x in (("L", -2.6), ("R", 2.6)):
+        s.node(f'[node name="Side{side}" type="CollisionShape3D" parent="CellWall"]', transform=xf(x, 0, 0), shape=side_shape)
+    s.node('[node name="CellDoor" type="StaticBody3D" parent="."]', transform=xf(0, 1, -1.25),
+           script=s.res("Script", "res://scripts/world/FlagBarrier.gd"), blocked_by_flag='"ch5_s8_prison_won"')
+    s.node('[node name="CollisionShape3D" type="CollisionShape3D" parent="CellDoor"]', shape=s.sub("BoxShape3D", "CellDoorShape", size="Vector3(1.6, 2, 0.3)"))
     for n, (name, x, z) in enumerate((("Sack", 3.8, -2.4), ("Sack", -3.9, -2.5), ("Barrel", -3.9, 0.6), ("Stool", 1.8, 0.0)), start=1):
         prop(s, f"Store{n}", f"{P}{name}.tscn", x, z)
     towns.story_nodes(s, [

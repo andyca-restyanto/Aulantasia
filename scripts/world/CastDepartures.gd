@@ -37,9 +37,13 @@ const JOIN_SECONDS: float = 1.4
 ## Ukuran petak pencarian jalan dan badan yang melewatinya.
 const CELL: float = 0.45
 const BODY_RADIUS: float = 0.22
-const BODY_HEIGHT: float = 0.5
+const BODY_HEIGHT: float = 0.42
+## Inti badan: tidak pernah boleh masuk ke benda, juga selagi ia melepaskan diri dari tempat sempit.
+const CORE_RADIUS: float = 0.1
+## Jarak antar titik yang diperiksa sepanjang garis lurus.
+const SAMPLE: float = 0.2
 const MAX_STEP: float = 0.3
-## Pemeran bisa mulai di balik meja atau menempel dinding; sejauh ini halangannya diabaikan.
+## Pemeran bisa mulai menempel meja atau dinding; sejauh ini ia boleh menyerempetnya sampai lepas.
 const START_FREEDOM: float = 0.9
 const MAX_CELLS: int = 5000
 const CELLS_PER_FRAME: int = 200
@@ -248,6 +252,15 @@ func _join_party(leaver: DialogueActor) -> void:
 	var scale_factor: float = leaver.miniature_scale
 	var seconds: float = 0.0
 	var goal: Vector3 = Vector3.INF
+	var skipped: Array[RID] = [player.get_rid()]
+	if not _is_clear(
+			leaver.global_position, player.global_position, scale_factor, skipped, BODY_RADIUS):
+		var ways: Array[WayOut] = [WayOut.new(player.global_position, Vector3.ZERO, 0.0)]
+		var route: Array[Vector3] = await _search(leaver, ways, skipped)
+		if not is_instance_valid(leaver) or not _leavers.has(leaver):
+			return
+		if not route.is_empty() and not await _follow(leaver, route, false):
+			return
 	while (
 			seconds < JOIN_SECONDS
 			and leaver.global_position.distance_to(player.global_position) > JOIN_DISTANCE * scale_factor):
@@ -391,6 +404,11 @@ func _search(leaver: DialogueActor, ways: Array[WayOut], ignored: Array[RID]) ->
 	var costs: Dictionary[Vector2i, float] = {Vector2i.ZERO: 0.0}
 	var parents: Dictionary[Vector2i, Vector2i] = {}
 	var closed: Dictionary[Vector2i, bool] = {}
+	# Petak yang menyerempet benda; hanya bisa dicapai dari petak awal yang juga menyerempet.
+	var tight: Dictionary[Vector2i, bool] = {}
+	if not _is_free(origin, scale_factor, ignored):
+		tight[Vector2i.ZERO] = true
+	var core: float = CORE_RADIUS if _is_free(origin, scale_factor, ignored, CORE_RADIUS) else 0.0
 	# (-perkiraan total, x, y), terurut naik, jadi yang terbaik selalu paling belakang.
 	var open: Array[Vector3] = [Vector3.ZERO]
 	while not open.is_empty() and closed.size() < MAX_CELLS:
@@ -414,11 +432,23 @@ func _search(leaver: DialogueActor, ways: Array[WayOut], ignored: Array[RID]) ->
 			if not places.has(next):
 				var flat: Vector3 = Vector3(origin.x + next.x * cell, places[here].y, origin.z + next.y * cell)
 				var ground: Vector3 = _find_ground(flat, scale_factor)
-				var is_near_start: bool = flat.distance_to(origin) < START_FREEDOM * scale_factor
-				if ground == Vector3.INF or not (is_near_start or _is_free(ground, scale_factor, ignored)):
+				if ground == Vector3.INF:
 					closed[next] = true
 					continue
+				if not _is_free(ground, scale_factor, ignored):
+					tight[next] = true
 				places[next] = ground
+			var is_squeezing: bool = tight.has(next)
+			if is_squeezing and not (
+					tight.has(here)
+					and places[next].distance_to(origin) < START_FREEDOM * scale_factor):
+				continue
+			if not _is_clear(
+					places[here], places[next], scale_factor, ignored,
+					core if tight.has(here) else BODY_RADIUS):
+				continue
+			if is_squeezing:
+				cost += cell
 			costs[next] = cost
 			parents[next] = here
 			var entry: Vector3 = Vector3(-(cost + _estimate(places[next], ways)), next.x, next.y)
@@ -467,9 +497,19 @@ func _is_straight(
 	for index: int in range(from, to + 1):
 		if absf(points[index].y - points[from].y) > 0.05:
 			return false
-	var query: PhysicsShapeQueryParameters3D = _make_query(points[from], scale_factor, ignored)
-	query.motion = points[to] - points[from]
-	return is_equal_approx(get_world_3d().direct_space_state.cast_motion(query)[1], 1.0)
+	return _is_clear(points[from], points[to], scale_factor, ignored, BODY_RADIUS)
+
+
+## Garis lurusnya tidak menyentuh benda. `radius` 0 = tidak diperiksa.
+func _is_clear(
+		from: Vector3, to: Vector3, scale_factor: float, ignored: Array[RID], radius: float) -> bool:
+	if radius <= 0.0:
+		return true
+	var count: int = ceili(from.distance_to(to) / (SAMPLE * scale_factor))
+	for index: int in range(1, count + 1):
+		if not _is_free(from.lerp(to, float(index) / count), scale_factor, ignored, radius):
+			return false
+	return true
 
 
 func _find_ground(place: Vector3, scale_factor: float) -> Vector3:
@@ -480,20 +520,16 @@ func _find_ground(place: Vector3, scale_factor: float) -> Vector3:
 	return Vector3.INF if hit.is_empty() else hit["position"]
 
 
-func _is_free(place: Vector3, scale_factor: float, ignored: Array[RID]) -> bool:
-	return get_world_3d().direct_space_state.intersect_shape(
-		_make_query(place, scale_factor, ignored), 1).is_empty()
-
-
-func _make_query(place: Vector3, scale_factor: float, ignored: Array[RID]) -> PhysicsShapeQueryParameters3D:
+func _is_free(
+		place: Vector3, scale_factor: float, ignored: Array[RID], radius: float = BODY_RADIUS) -> bool:
 	var body: SphereShape3D = SphereShape3D.new()
-	body.radius = BODY_RADIUS * scale_factor
+	body.radius = radius * scale_factor
 	var query: PhysicsShapeQueryParameters3D = PhysicsShapeQueryParameters3D.new()
 	query.shape = body
 	query.transform.origin = place + Vector3.UP * BODY_HEIGHT * scale_factor
 	query.collision_mask = PartyStage.SOLID_MASK
 	query.exclude = ignored
-	return query
+	return get_world_3d().direct_space_state.intersect_shape(query, 1).is_empty()
 
 
 # --- Sinyal ---

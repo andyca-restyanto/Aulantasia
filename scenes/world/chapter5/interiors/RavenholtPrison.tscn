@@ -6,6 +6,7 @@
 [ext_resource type="Material" path="res://assets/textures/mat_stone_brick.tres" id="mat_stone_brick"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Torch.tscn" id="torch"]
 [ext_resource type="Script" path="res://scripts/world/FlagVisibility.gd" id="flagvisibility"]
+[ext_resource type="Script" path="res://scripts/world/FlagBarrier.gd" id="flagbarrier"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Sack.tscn" id="sack"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Barrel.tscn" id="barrel"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Stool.tscn" id="stool"]
@@ -264,7 +265,10 @@ height = 1.9
 radial_segments = 6
 
 [sub_resource type="BoxShape3D" id="CellShape"]
-size = Vector3(9, 2, 0.3)
+size = Vector3(3.8, 2, 0.3)
+
+[sub_resource type="BoxShape3D" id="CellDoorShape"]
+size = Vector3(1.6, 2, 0.3)
 
 [sub_resource type="BoxShape3D" id="PrisonTriggerShape"]
 size = Vector3(0.2, 2, 0.2)
@@ -458,8 +462,21 @@ mesh = SubResource("DoorBar5Mesh")
 [node name="CellWall" type="StaticBody3D" parent="."]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.000, -1.250)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="CellWall"]
+[node name="SideL" type="CollisionShape3D" parent="CellWall"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -2.600, 0.000, 0.000)
 shape = SubResource("CellShape")
+
+[node name="SideR" type="CollisionShape3D" parent="CellWall"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 2.600, 0.000, 0.000)
+shape = SubResource("CellShape")
+
+[node name="CellDoor" type="StaticBody3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.000, -1.250)
+script = ExtResource("flagbarrier")
+blocked_by_flag = "ch5_s8_prison_won"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CellDoor"]
+shape = SubResource("CellDoorShape")
 
 [node name="Store1" parent="Props" instance=ExtResource("sack")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 3.800, 0.000, -2.400)
