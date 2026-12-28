@@ -214,5 +214,7 @@ func _on_event_bus_dialogue_started(dialogue_id: String) -> void:
 
 func _on_event_bus_dialogue_finished(_dialogue_id: String) -> void:
 	for actor: DialogueActor in _actors:
+		if actor.visible:
+			EventBus.cast_departure_requested.emit(actor, false)
 		actor.queue_free()
 	_actors.clear()

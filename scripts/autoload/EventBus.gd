@@ -71,6 +71,11 @@ signal dialogue_node_shown(dialogue_id: String, node_id: String)
 @warning_ignore("unused_signal")
 signal dialogue_finished(dialogue_id: String)
 
+## Dipancarkan NPC atau pemeran tepat sebelum ia menghilang dari peta, supaya CastDepartures bisa
+## mengantarnya pergi. `is_walking` = ia sudah berjalan ke `exit_offset`-nya.
+@warning_ignore("unused_signal")
+signal cast_departure_requested(member: Node3D, is_walking: bool)
+
 ## Minta pindah ke scene lain; ditangani SceneFlow setelah dialog yang berjalan selesai.
 ## `spawn_id` = kunci `spawns` map tujuan di `maps.json`, atau `""` untuk `player_spawn`.
 @warning_ignore("unused_signal")

@@ -30,7 +30,7 @@ static func get_character_scale(map_id: String) -> float:
 		return 1.0
 	var scales: Dictionary = DataManager.read_dict(
 		DataManager.get_entry(TABLE, SETTINGS), "character_scale")
-	return DataManager.read_float(scales, map_id, 1.0)
+	return DataManager.read_float(scales, map_id, 1.0) if scales.has(map_id) else 1.0
 
 
 ## Banyaknya piksel sheet untuk satu piksel gambar versi 128 px.

@@ -12,6 +12,14 @@ extends Interactable
 @export var dialogue_ids: Array[String] = []
 @export var facing: CharacterSprite3D.Facing = CharacterSprite3D.Facing.DOWN
 
+## Titik tujuan saat ia pergi karena cerita, relatif terhadap posisi node ini; ditempuh lurus tanpa
+## memeriksa jalannya (mis. menaiki titian kapal). Nol = CastDepartures mencari pintu keluar terdekat.
+@export var leave_offset: Vector3 = Vector3.ZERO
+## Baris dialog yang membuatnya pergi lebih awal, "dialogue_id/node_id"; kosong = hanya menurut flag.
+@export var leave_node: String = ""
+
+## Sudah pergi pada `leave_node`.
+var _has_left: bool = false
 ## Syarat kemunculan dari `placements`; kosong = selalu.
 var _placement_condition: Dictionary = {}
 ## Isi `dialogues` warga di `npcs.json`: entri pertama yang syaratnya terpenuhi dipakai.
@@ -24,15 +32,17 @@ var _npc_dialogues: Array = []
 func _ready() -> void:
 	super()
 	add_to_group(PartyStage.CAST_GROUP)
+	if not leave_node.is_empty():
+		EventBus.dialogue_node_shown.connect(_on_event_bus_dialogue_node_shown)
 	if npc_id.is_empty():
 		_sprite.hide()
 	else:
-		_sprite.setup(_get_sprite_data())
+		_sprite.setup(get_sprite_data())
 		_sprite.show_idle(facing)
 
 
 ## Entri yang menentukan gambarnya.
-func _get_sprite_data() -> Dictionary:
+func get_sprite_data() -> Dictionary:
 	return DataManager.get_actor(npc_id)
 
 
@@ -91,8 +101,15 @@ func _face_player(player_position: Vector3) -> void:
 	_sprite.show_idle(CharacterSprite3D.get_facing(Vector2(direction.x, direction.z)))
 
 
+## Yang menghilang karena cerita berjalan pergi dulu (CastDepartures).
+func _refresh_presence() -> void:
+	if is_node_ready() and is_visible_in_tree() and not npc_id.is_empty() and not _is_present():
+		EventBus.cast_departure_requested.emit(self, false)
+	super()
+
+
 func _is_present() -> bool:
-	return super() and GameState.is_condition_met(_placement_condition)
+	return super() and not _has_left and GameState.is_condition_met(_placement_condition)
 
 
 func _get_next_dialogue() -> String:
@@ -116,3 +133,9 @@ func _get_npc_entry() -> Dictionary:
 				and (dialogue_id.is_empty() or GameState.can_trigger_dialogue(dialogue_id))):
 			return data
 	return {}
+
+
+func _on_event_bus_dialogue_node_shown(dialogue_id: String, node_id: String) -> void:
+	if "%s/%s" % [dialogue_id, node_id] == leave_node:
+		_has_left = true
+		_refresh_presence()

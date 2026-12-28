@@ -24,6 +24,7 @@
 
 [ext_resource type="Script" path="res://scripts/world/DialogueGestures.gd" id="20_dialoguegestures"]
 [ext_resource type="Script" path="res://scripts/world/ExplorationDirector.gd" id="21_explorationdirector"]
+[ext_resource type="Script" path="res://scripts/world/CastDepartures.gd" id="23_castdepartures"]
 [ext_resource type="Script" path="res://scripts/world/DialogueFraming.gd" id="22_dialogueframing"]
 
 [sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_1"]
@@ -97,6 +98,10 @@ script = ExtResource("17_patrolspawner")
 [node name="PartyStage" type="Node3D" parent="." node_paths=PackedStringArray("player")]
 unique_name_in_owner = true
 script = ExtResource("18_partystage")
+player = NodePath("../Player")
+
+[node name="CastDepartures" type="Node3D" parent="." node_paths=PackedStringArray("player")]
+script = ExtResource("23_castdepartures")
 player = NodePath("../Player")
 
 [node name="DialogueGestures" type="Node" parent="." node_paths=PackedStringArray("player")]

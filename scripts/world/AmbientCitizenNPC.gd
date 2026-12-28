@@ -72,7 +72,7 @@ func setup_citizen(citizen: Dictionary, settings: Dictionary) -> void:
 
 
 ## Warga yang meminjam sprite penjaga toko tetap memakai gambar aslinya, bukan seragam penjaga.
-func _get_sprite_data() -> Dictionary:
+func get_sprite_data() -> Dictionary:
 	if DataManager.has_entry("npcs", npc_id):
 		return DataManager.get_entry("npcs", npc_id)
 	return super()

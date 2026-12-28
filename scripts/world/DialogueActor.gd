@@ -1,7 +1,8 @@
 class_name DialogueActor
 extends Node3D
 ## Pemeran yang hanya tampil selama satu dialog: masuk pada `enter_node_id`,
-## pergi pada `exit_node_id` (opsional), dan hilang saat dialog selesai.
+## pergi pada `exit_node_id` (opsional) atau saat dialog selesai. CastDepartures mengantarnya ke pintu
+## keluar, jadi ia tidak hilang di depan pemain.
 ##
 ## FieldCutscene bisa menggerakkannya langsung lewat `enter()`, `run_to()`, `sit()`, dan `collapse()`.
 
@@ -34,7 +35,7 @@ const KNOCKBACK: float = 0.45
 @export var leaves_after_dialogue: bool = false
 ## Titik awal masuk, relatif terhadap posisi node ini. Nol = langsung muncul.
 @export var enter_offset: Vector3 = Vector3.ZERO
-## Titik tujuan pergi, relatif terhadap posisi node ini. Nol = langsung hilang.
+## Titik tujuan pergi, relatif terhadap posisi node ini. Nol = langsung menuju pintu keluar terdekat.
 @export var exit_offset: Vector3 = Vector3.ZERO
 @export_range(0.1, 20.0, 0.1) var move_speed: float = 3.5
 ## Mulai melambat pada jarak ini sebelum tujuan, dan berganti ke langkah jalan. 0 = berhenti seketika.
@@ -43,6 +44,9 @@ const KNOCKBACK: float = 0.45
 @export var facing: CharacterSprite3D.Facing = CharacterSprite3D.Facing.DOWN
 ## Skala tampilan dan kecepatan; di bawah 1 untuk World Map.
 @export_range(0.2, 1.0, 0.05) var miniature_scale: float = 1.0
+
+## Mengganti data gambar `npc_id`. Atur sebelum node masuk scene tree.
+var sprite_data: Dictionary = {}
 
 var _destination: Vector3 = Vector3.ZERO
 var _is_leaving: bool = false
@@ -62,7 +66,7 @@ func _ready() -> void:
 	set_process(false)
 	add_to_group(PartyStage.CAST_GROUP)
 	_sprite.display_scale = miniature_scale
-	_sprite.setup(DataManager.get_actor(npc_id))
+	_sprite.setup(DataManager.get_actor(npc_id) if sprite_data.is_empty() else sprite_data)
 	if starts_on_stage:
 		EventBus.flag_changed.connect(_on_event_bus_flag_changed)
 		_refresh_waiting()
@@ -187,11 +191,18 @@ func _leave() -> void:
 	_move_to(_stage_position + exit_offset, move_speed)
 
 
+func _disappear(is_walking: bool) -> void:
+	set_process(false)
+	if is_visible_in_tree():
+		EventBus.cast_departure_requested.emit(self, is_walking)
+	hide()
+
+
 func _stop() -> void:
 	set_process(false)
 	_sprite.show_idle(facing)
 	if _is_leaving:
-		hide()
+		_disappear(true)
 	arrived.emit()
 
 
@@ -212,11 +223,17 @@ func _on_event_bus_dialogue_finished(finished_dialogue_id: String) -> void:
 	if finished_dialogue_id != dialogue_id:
 		return
 	_is_performing = false
+	# Yang sudah pergi di tengah dialog menyelesaikan jalannya.
+	if _is_leaving and is_moving():
+		return
+	# Dialognya ditunda pemain ("Nanti dulu"): ia tetap menunggu.
+	if starts_on_stage and GameState.can_trigger_dialogue(dialogue_id):
+		_refresh_waiting()
+		return
 	if leaves_after_dialogue and visible:
 		_leave()
 		return
-	set_process(false)
-	hide()
+	_disappear(false)
 
 
 func _on_event_bus_map_entered(_map_id: String, _display_name: String) -> void:

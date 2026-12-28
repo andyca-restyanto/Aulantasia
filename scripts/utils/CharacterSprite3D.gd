@@ -242,6 +242,11 @@ func show_idle(facing: Facing) -> void:
 	frame = int(facing) * _walk_frames
 
 
+## Arah hadap yang sedang tampil.
+func get_shown_facing() -> Facing:
+	return _facing
+
+
 ## Duduk menghadap `facing` seterusnya; posenya disusun dari frame diam, jadi sheet-nya tidak perlu
 ## baris duduk. Setelah ini animasi lain tidak bisa dipakai lagi.
 func show_seated(facing: Facing) -> void:
