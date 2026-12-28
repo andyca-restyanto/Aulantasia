@@ -20,6 +20,8 @@ FOLDER = "res://assets/meshes/detail/"
 NATURAL = ("Cliff", "CaveCliff", "CaveRock", "MineEntrance", "TunnelMouth", "CollapsedTunnel")
 SHUTTERED = ("House", "HouseSlate", "Tavern", "VillageHall")
 FRAMED = ("Tavern", "ShopArmor", "ShopItem", "ShopRune", "VillageHall")
+# Papan nama di dinding: lambangnya menurut isi bangunannya.
+SIGNS = {"Tavern": "signmug", "ShopItem": "signbag", "ShopRune": "signrune", "ShopArmor": "signshield", "Forge": "signanvil"}
 # Bahan tulisan scene sendiri yang boleh dibentuk; sisanya (gelap, ukiran, cahaya) dibiarkan.
 SOLID_COLORS = ("Wood", "FrameKeel", "Pole", "PoleWood", "PoleStone", "Tread", "Riser", "Stone", "BaseStone", "NisanStone",
                 "Iron", "Material_iron", "Silver")
@@ -82,6 +84,18 @@ def style(prop, name, material, kind, size, node):
     down = "s" if slopes_down(node) else "n"
     if prop == "Windmill" and name.startswith(("Blade", "Spar")):
         return ("sail" if name.startswith("Blade") else "beam"), size, False
+    if (prop, name) == ("Furnace", "Hood"):
+        return "hood", size, False
+    if prop == "ArcheryTarget" and name.endswith("Feather"):
+        return "fletch", size, False
+    if name == "SignBoard" and prop in SIGNS:
+        return SIGNS[prop], size, False
+    if (prop, name.rstrip("0123456789")) in (("SongStone", "Line"), ("Waystone", "Rune")):
+        return "glyphs", size, True
+    if prop == "SongStone" and name == "Slab":
+        return "stele", size, False
+    if prop == "Waystone" and name in ("Obelisk", "Tip"):
+        return "obelisk", size, False
     if kind == "BoxMesh":
         middle = sorted(size)[1]
         if material in ("roof_red", "roof_slate") or (material == "cloth_purple" and "Roof" in name):
@@ -165,7 +179,7 @@ def style(prop, name, material, kind, size, node):
             return "post", size, True
     if kind == "SphereMesh":
         if material in ("rock", "cave", "EdgeStone"):
-            return "boulder", size, True
+            return "boulder", size, material == "cave"
         if material == "hay":
             return ("pumpkin" if name.startswith("Pumpkin") else "loaf"), size, False
         if prop == "Stall" and material == "gold":

@@ -142,7 +142,7 @@ TOWNS = {
                   # Benda tinggi tidak boleh berdiri tepat di depan jalan utama: kamera rendahnya melihat dari sana.
                   ("Well", 2.0, -1.4, 0, 0.85), ("FarmCart", -6.8, 9.3, 100, 0.9), ("FarmCart", 8.7, 7.7, 75, 0.85),
                   ("HarvestBale", 24.0, 16.0, 0, 1.0), ("HarvestBale", 25.7, 16.6, 80, 1.0), ("HarvestSheaf", 22.6, 16.6, 0, 1.0),
-                  ("HarvestSheaf", -12.6, -0.6, 0, 1.0), ("HarvestSheaf", -11.6, -1.0, 40, 1.0), ("HarvestBale", -26.6, 5.8, 10, 1.0),
+                  ("HarvestSheaf", -13.2, 0.25, 0, 0.8), ("HarvestSheaf", -12.4, 0.1, 40, 0.75), ("HarvestBale", -26.6, 5.8, 10, 1.0),
                   ("Fence", 21.6, 0.2, 0, 1.0), ("Fence", 23.6, 0.2, 0, 1.0), ("Fence", 25.6, 0.2, 0, 1.0),
                   ("RedMarker", 21.0, 0.3, 0, 0.9), ("Barrel", -9.6, -8.0, 0, 1.0), ("Barrel", -8.9, -8.3, 0, 1.0),
                   *[("TrainingDummy", x, 15.8, 0, 1.0) for x in (-20.0, -9.6, 3.6)],
@@ -212,7 +212,7 @@ TOWNS = {
              "spawn": "from_town", "required_flag": "ch5_granary_exit_open"},
             flagged("inspect", "DoorBranchLocked", (0.3, 11.0), until="ch5_granary_exit_open", dialogue_id="inspect_ch5_amber_hatch_locked"),
             flagged("inspect", "LeagueList", (-15.6, -6.4), "ch5_s2_07_done", dialogue_id="inspect_ch5_amber_list",
-                    prop=("RedMarker", 0.0, -0.8, 0, 0.9)),
+                    prop=("RedMarker", 0.5, -0.35, 0, 0.9)),
             # 5.2.8 lima karung di depan lima rumah, sesuai urutan `homes`.
             *[flagged("inspect", f"Sack{key.title()}", (slot + 1.2, 12.0), "ch5_s2_08_started", f"ch5_s2_08_sack_{key}",
                       dialogue_id=f"ch5_s2_08_sack_{key}", prop=("Sack", 0.4, -0.7, 0, 1.0))
@@ -907,11 +907,7 @@ def build_town(town):
     if town == "palmreach":
         # Kuali Jossa di atas api, dan lampu mercusuar yang menyala setelah 5.7.3.
         prop(s, "KitchenFire", P + "Campfire.tscn", -6.0, 5.0)
-        iron = solid(s, "PotIron", "0.2, 0.2, 0.23, 1", 0.5)
-        part(s, "KitchenPot", "CylinderMesh", iron, (-6.0, 0.78, 5.0), parent="Props", top_radius=0.62, bottom_radius=0.42, height=0.62, radial_segments=16)
-        part(s, "KitchenSoup", "CylinderMesh", solid(s, "PotSoup", "0.86, 0.56, 0.24, 1"), (-6.0, 1.08, 5.0), parent="Props", top_radius=0.55, bottom_radius=0.55, height=0.04, radial_segments=16)
-        for n, dx in enumerate((-0.72, 0.72), start=1):
-            part(s, f"PotLeg{n}", "BoxMesh", iron, (-6.0 + dx, 0.5, 5.0), parent="Props", size="Vector3(0.08, 1.0, 0.08)")
+        prop(s, "KitchenPot", P + "CookPot.tscn", -6.0, 5.0)
         visibility(s, "LighthouseLamp", required="ch5_s7_03_done")
         prop(s, "Beam", P + "LighthouseGlow.tscn", 23.0, -9.2, parent="Story/LighthouseLamp")
     if town == "ravenholt":
@@ -1379,9 +1375,9 @@ def build_prison():
 def write_ravenholt_props():
     """Tiang dan bendera, kurungan gagak pos, dan tembok War Battle."""
     s = prop_scene("FlagPole")
-    stone, wood = solid(s, "PoleStone", "0.46, 0.46, 0.5, 1"), solid(s, "PoleWood", "0.38, 0.27, 0.18, 1")
-    part(s, "Step1", "CylinderMesh", stone, (0, 0.14, 0), top_radius=0.95, bottom_radius=1.05, height=0.28, radial_segments=8)
-    part(s, "Step2", "CylinderMesh", stone, (0, 0.42, 0), top_radius=0.55, bottom_radius=0.65, height=0.3, radial_segments=8)
+    stone, wood = s.res("Material", "res://assets/textures/mat_stone_brick.tres"), solid(s, "PoleWood", "0.38, 0.27, 0.18, 1")
+    part(s, "Step1", "CylinderMesh", stone, (0, 0.14, 0), top_radius=0.95, bottom_radius=1.05, height=0.28)
+    part(s, "Step2", "CylinderMesh", stone, (0, 0.42, 0), top_radius=0.55, bottom_radius=0.65, height=0.3)
     part(s, "Pole", "CylinderMesh", wood, (0, 2.05, 0), top_radius=0.07, bottom_radius=0.11, height=3.6, radial_segments=10)
     part(s, "Knob", "SphereMesh", solid(s, "PoleGold", "0.86, 0.66, 0.3, 1", 0.4), (0, 3.95, 0), radius=0.15, height=0.3, radial_segments=12, rings=8)
     collider(s, "CylinderShape3D", 1.0, radius=1.05, height=2.0)
@@ -1417,31 +1413,52 @@ def write_ravenholt_props():
 def write_palmreach_props():
     """Pohon palem, mercusuar dan cahayanya, karang, dan rangka kapal."""
     s = prop_scene("Palm")
-    built(s, "palm")
+    # Batangnya terlalu ramping untuk menutupi pemain, jadi hanya tajuknya yang bisa membuat pohonnya memudar.
+    built(s, "palm_trunk", "Trunk", **{"metadata/is_slim": "true"})
+    built(s, "palm_crown", "Crown")
     collider(s, "CylinderShape3D", 1.2, radius=0.32, height=2.4)
     write_prop("Palm", s)
 
+    s = prop_scene("CookPot", "Node3D")
+    built(s, "cook_pot")
+    write_prop("CookPot", s)
+
     s = prop_scene("Lighthouse")
-    white, red = solid(s, "White", "0.92, 0.9, 0.84, 1"), solid(s, "Red", "0.72, 0.24, 0.2, 1")
-    stone, iron = solid(s, "Stone", "0.5, 0.48, 0.46, 1"), solid(s, "Iron", "0.24, 0.25, 0.3, 1", 0.5)
-    wood = solid(s, "Wood", "0.4, 0.27, 0.18, 1")
-    part(s, "Base", "CylinderMesh", stone, (0, 0.3, 0), top_radius=2.1, bottom_radius=2.3, height=0.6, radial_segments=20)
+    white, red = solid(s, "White", "0.84, 0.81, 0.74, 1"), solid(s, "Red", "0.58, 0.25, 0.2, 1")
+    iron, glow = solid(s, "Iron", "0.24, 0.25, 0.3, 1", 0.5), s.res("Material", "res://assets/textures/mat_window_glow.tres")
+    brick, rock, planks, beam = (s.res("Material", f"res://assets/textures/mat_{name}.tres") for name in ("stone_brick", "rock", "planks", "wood"))
+    part(s, "Base", "CylinderMesh", brick, (0, 0.3, 0), top_radius=2.1, bottom_radius=2.3, height=0.6)
     for n in range(5):
         r0, r1 = 1.75 - n * 0.16, 1.75 - (n + 1) * 0.16
         part(s, f"Drum{n + 1}", "CylinderMesh", red if n % 2 else white, (0, towns_round(1.3 + n * 1.4), 0), top_radius=r1, bottom_radius=r0,
-             height=1.4, radial_segments=20)
-    part(s, "Gallery", "CylinderMesh", iron, (0, 7.66, 0), top_radius=1.45, bottom_radius=1.2, height=0.18, radial_segments=20)
-    part(s, "GalleryRail", "TorusMesh", iron, (0, 8.2, 0), inner_radius=1.34, outer_radius=1.42, rings=24, ring_segments=6)
-    for n in range(8):
-        a = math.radians(n * 45)
-        part(s, f"RailPost{n + 1}", "BoxMesh", iron, (towns_round(1.38 * math.cos(a)), 7.96, towns_round(1.38 * math.sin(a))), size="Vector3(0.06, 0.5, 0.06)")
+             height=1.4)
+    part(s, "Gallery", "CylinderMesh", iron, (0, 7.66, 0), top_radius=1.45, bottom_radius=1.2, height=0.18, radial_segments=24)
+    for n, y in enumerate((8.2, 7.98), start=1):
+        part(s, f"GalleryRail{n}", "TorusMesh", iron, (0, y, 0), inner_radius=1.36, outer_radius=1.41, rings=28, ring_segments=6)
+    for n in range(12):
+        a = math.radians(n * 30)
+        part(s, f"RailPost{n + 1}", "BoxMesh", iron, (towns_round(1.38 * math.cos(a)), 7.96, towns_round(1.38 * math.sin(a))), size="Vector3(0.05, 0.5, 0.05)")
     part(s, "LampRoom", "CylinderMesh", solid(s, "Glass", "0.44, 0.6, 0.66, 1", 0.25), (0, 8.35, 0), top_radius=0.78, bottom_radius=0.78, height=1.2, radial_segments=12)
-    part(s, "Roof", "CylinderMesh", red, (0, 9.35, 0), top_radius=0.06, bottom_radius=1.05, height=0.8, radial_segments=16)
-    part(s, "Door", "BoxMesh", wood, (0, 1.36, 1.72), size="Vector3(0.9, 1.6, 0.16)")
-    part(s, "DoorFrame", "BoxMesh", stone, (0, 1.42, 1.64), size="Vector3(1.14, 1.8, 0.16)")
-    part(s, "Step", "BoxMesh", stone, (0, 0.24, 2.3), size="Vector3(1.4, 0.48, 0.7)")
-    for n, y in enumerate((3.4, 5.8), start=1):
-        part(s, f"Window{n}", "BoxMesh", iron, (0, y, 1.42 if n == 1 else 1.16), size="Vector3(0.4, 0.6, 0.2)")
+    for n in range(12):
+        a = math.radians(n * 30)
+        part(s, f"Mullion{n + 1}", "BoxMesh", iron, (towns_round(0.84 * math.cos(a)), 8.35, towns_round(0.84 * math.sin(a))), -n * 30, size="Vector3(0.05, 1.2, 0.05)")
+    for n, y in enumerate((7.82, 8.35, 8.9), start=1):
+        part(s, f"LampRing{n}", "TorusMesh", iron, (0, y, 0), inner_radius=0.8, outer_radius=0.88, rings=24, ring_segments=6)
+    part(s, "Roof", "CylinderMesh", s.res("Material", "res://assets/textures/mat_roof_red.tres"), (0, 9.35, 0), top_radius=0.06, bottom_radius=1.05, height=0.8)
+    # Pintu papan di dalam kusen batu, dicapai lewat tiga undakan.
+    part(s, "Door", "BoxMesh", planks, (0, 1.36, 1.84), size="Vector3(0.9, 1.56, 0.1)")
+    for side, x in (("L", -0.57), ("R", 0.57)):
+        part(s, f"DoorPost{side}", "BoxMesh", brick, (x, 1.4, 1.72), size="Vector3(0.24, 1.64, 0.4)")
+    part(s, "DoorLintel", "BoxMesh", rock, (0, 2.3, 1.72), size="Vector3(1.5, 0.22, 0.5)")
+    part(s, "DoorKnob", "SphereMesh", s.res("Material", "res://assets/textures/mat_gold.tres"), (0.3, 1.3, 1.92), radius=0.045, height=0.09, radial_segments=8, rings=4)
+    for n, (y, reach) in enumerate(((0.1, 2.64), (0.29, 2.44), (0.48, 2.24)), start=1):
+        part(s, f"Step{n}", "BoxMesh", rock, (0, y, towns_round((reach + 1.9) / 2)), size=f"Vector3(1.36, 0.19, {towns_round(reach - 1.9)})")
+    for n, (y, z) in enumerate(((3.5, 1.46), (5.8, 1.2)), start=1):
+        part(s, f"Window{n}", "BoxMesh", glow, (0, y, z), size="Vector3(0.44, 0.7, 0.1)")
+        part(s, f"WindowTop{n}", "BoxMesh", rock, (0, y + 0.42, z - 0.03), size="Vector3(0.7, 0.14, 0.26)")
+        part(s, f"WindowSill{n}", "BoxMesh", rock, (0, y - 0.4, z), size="Vector3(0.66, 0.1, 0.3)")
+        for side, x in (("L", -0.26), ("R", 0.26)):
+            part(s, f"WindowSide{side}{n}", "BoxMesh", beam, (x, y, z), size="Vector3(0.08, 0.7, 0.14)")
     collider(s, "CylinderShape3D", 1.6, radius=2.3, height=3.2)
     # Undakan di depan pintunya menjorok keluar dari pondasi bundarnya.
     s.node('[node name="StepShape" type="CollisionShape3D" parent="."]', transform=xf(0, 1.6, 2.3),
@@ -1456,7 +1473,7 @@ def write_palmreach_props():
     write_prop("LighthouseGlow", s)
 
     s = prop_scene("Coral")
-    built(s, "coral")
+    built(s, "coral", **{"metadata/is_slim": "true"})
     collider(s, "CylinderShape3D", 0.6, radius=0.72, height=1.2)
     write_prop("Coral", s)
 
@@ -1476,13 +1493,13 @@ def write_palmreach_props():
 def write_deepanvil_props():
     """Lift rantai milik Gimble (dipakai juga di markas) dan batu lagu."""
     s = prop_scene("ChainLift")
-    wood, iron = solid(s, "Wood", "0.42, 0.29, 0.19, 1"), solid(s, "Iron", "0.34, 0.35, 0.4, 1", 0.5)
+    wood, iron = s.res("Material", "res://assets/textures/mat_planks.tres"), solid(s, "Iron", "0.34, 0.35, 0.4, 1", 0.5)
     brass = solid(s, "Brass", "0.8, 0.6, 0.28, 1", 0.4)
     part(s, "Deck", "BoxMesh", wood, (0, 0.09, 0), size="Vector3(1.9, 0.18, 1.6)")
     part(s, "DeckRim", "BoxMesh", iron, (0, 0.08, 0), size="Vector3(2.0, 0.1, 1.7)")
     for n, (x, z) in enumerate(((-0.92, -0.74), (0.92, -0.74), (-0.92, 0.74), (0.92, 0.74)), start=1):
         part(s, f"Post{n}", "BoxMesh", iron, (x, 1.25, z), size="Vector3(0.1, 2.3, 0.1)")
-        part(s, f"Chain{n}", "CylinderMesh", brass, (x * 0.8, 3.3, z * 0.8), top_radius=0.035, bottom_radius=0.035, height=2.0, radial_segments=6)
+        part(s, f"Chain{n}", "CylinderMesh", iron, (x * 0.8, 3.3, z * 0.8), top_radius=0.035, bottom_radius=0.035, height=2.0, radial_segments=6)
     part(s, "Top", "BoxMesh", wood, (0, 2.44, 0), size="Vector3(2.1, 0.14, 1.8)")
     part(s, "Rail", "BoxMesh", iron, (0, 0.95, -0.74), size="Vector3(1.8, 0.08, 0.06)")
     part(s, "Wheel", "TorusMesh", brass, (0, 2.78, 0), inner_radius=0.2, outer_radius=0.32, rings=16, ring_segments=8)
@@ -1490,8 +1507,8 @@ def write_deepanvil_props():
     write_prop("ChainLift", s)
 
     s = prop_scene("SongStone")
-    stone, gold = solid(s, "Stone", "0.44, 0.43, 0.5, 1"), solid(s, "Gold", "0.9, 0.74, 0.4, 1", 0.4)
-    part(s, "Base", "BoxMesh", solid(s, "BaseStone", "0.34, 0.33, 0.38, 1"), (0, 0.1, 0), size="Vector3(1.2, 0.2, 0.6)")
+    stone, gold = solid(s, "Stone", "0.42, 0.42, 0.44, 1"), solid(s, "Gold", "0.9, 0.74, 0.4, 1", 0.4)
+    part(s, "Base", "BoxMesh", solid(s, "BaseStone", "0.34, 0.34, 0.36, 1"), (0, 0.1, 0), size="Vector3(1.2, 0.2, 0.6)")
     part(s, "Slab", "BoxMesh", stone, (0, 0.85, 0), size="Vector3(0.94, 1.34, 0.26)")
     part(s, "Crown", "PrismMesh", stone, (0, 1.68, 0), size="Vector3(0.94, 0.32, 0.26)")
     for n, (y, width) in enumerate(((1.3, 0.5), (1.08, 0.66), (0.86, 0.58), (0.64, 0.66)), start=1):
@@ -1522,9 +1539,10 @@ def collider(s, kind, y, **shape):
     s.node('[node name="CollisionShape3D" type="CollisionShape3D" parent="."]', transform=xf(0, y, 0), shape=s.sub(kind, "Collider", **shape))
 
 
-def built(s, file):
+def built(s, file, name="Model", **properties):
     """Memasang mesh buatan `tools/build_common_props.gd`."""
-    s.node('[node name="Model" type="MeshInstance3D" parent="."]', mesh=s.res("ArrayMesh", f"res://assets/meshes/prop_{file}.res"))
+    s.node(f'[node name="{name}" type="MeshInstance3D" parent="."]', mesh=s.res("ArrayMesh", f"res://assets/meshes/prop_{file}.res"),
+           **properties)
 
 
 def write_low_fence():
@@ -1679,7 +1697,7 @@ def write_dustmarch_props():
 
     s = prop_scene("Waystone")
     stone = solid(s, "Stone", "0.5, 0.48, 0.52, 1")
-    part(s, "Base", "CylinderMesh", solid(s, "BaseStone", "0.4, 0.38, 0.4, 1"), (0, 0.08, 0), top_radius=0.62, bottom_radius=0.7, height=0.16, radial_segments=12)
+    part(s, "Base", "CylinderMesh", s.res("Material", "res://assets/textures/mat_stone_brick.tres"), (0, 0.08, 0), top_radius=0.62, bottom_radius=0.7, height=0.16, radial_segments=12)
     part(s, "Obelisk", "CylinderMesh", stone, (0, 1.1, 0), 45, top_radius=0.32, bottom_radius=0.52, height=1.9, radial_segments=4)
     part(s, "Tip", "CylinderMesh", stone, (0, 2.2, 0), 45, top_radius=0.0, bottom_radius=0.32, height=0.3, radial_segments=4)
     for n, (y, z, w) in enumerate(RUNE_LINES, start=1):

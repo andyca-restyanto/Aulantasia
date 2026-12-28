@@ -17,6 +17,8 @@ var _tint: Color = Color.WHITE
 
 
 func _initialize() -> void:
+	# Nama setelah `--` membatasi mesh yang ditulis.
+	var only: PackedStringArray = OS.get_cmdline_user_args()
 	_random.seed = 11
 	for entry: Array in [
 			["bell", _build_bell], ["bell_frame", _build_bell_frame], ["barrel", _build_barrel],
@@ -25,10 +27,13 @@ func _initialize() -> void:
 			["stump", _build_stump], ["anvil", _build_anvil], ["armor_stand", _build_armor_stand],
 			["mug_pair", _build_mug_pair], ["tableware", _build_tableware],
 			["raven_cage", _build_raven_cage], ["raven", _build_raven],
-			["palm", _build_palm], ["coral", _build_coral], ["flag_black", _build_flag_black],
-			["flag_patchwork", _build_flag_patchwork]]:
+			["coral", _build_coral], ["flag_black", _build_flag_black],
+			["flag_patchwork", _build_flag_patchwork],
+			["palm_trunk", _build_palm_trunk], ["palm_crown", _build_palm_crown], ["cook_pot", _build_cook_pot]]:
 		entry[1].call()
-		_save_prop(entry[0])
+		if only.is_empty() or only.has(entry[0]):
+			_save_prop(entry[0])
+		_tools.clear()
 	quit()
 
 
@@ -764,18 +769,28 @@ func _leaf(from: Vector3, to: Vector3, width: Vector3, normal: Vector3) -> void:
 		tool.add_vertex(point)
 
 
-func _build_palm() -> void:
-	# Batang melengkung dengan bekas pelepah berundak.
-	var profile_steps: int = 32
-	_tint = Color(1.25, 1.08, 0.86)
-	var spine: Callable = func(ratio: float) -> Vector3:
-		return Vector3(0.62 * ratio * ratio, ratio * 3.86, 0.0)
-	_add_grid(_get_tool("bark"), 12, profile_steps, func(u: float, v: float) -> Vector3:
-		var step: int = roundi(v * profile_steps)
-		var angle: float = u * TAU
-		var flare: float = 0.1 * exp(-v * 14.0)
-		var radius: float = lerpf(0.185, 0.115, v) + flare + (0.028 if step % 2 == 1 else 0.0)
-		return spine.call(v - (0.012 if step % 2 == 1 else 0.0)) + Vector3(cos(angle), 0.0, sin(angle)) * radius, false)
+func _palm_spine(ratio: float) -> Vector3:
+	return Vector3(0.62 * ratio * ratio, ratio * 3.86, 0.0)
+
+
+## Batang melengkung beruas: tiap ruas sedikit melebar ke atas dan berakhir di cincin bekas pelepah.
+func _build_palm_trunk() -> void:
+	var rings: int = 24
+	for index: int in rings:
+		var low: float = float(index) / rings
+		var high: float = float(index + 1) / rings
+		var radius: float = lerpf(0.18, 0.105, low) + 0.11 * exp(-low * 13.0)
+		_tint = _shade(Color(1.45, 1.35, 1.2), 0.07)
+		_add_grid(_get_tool("wood"), 3, 14, func(v: float, u: float) -> Vector3:
+			var angle: float = u * TAU
+			var step: int = roundi(v * 3.0)
+			var reach: float = radius * [0.95, 0.99, 1.05, 0.93][step]
+			var notch: float = 0.012 * sin(angle * 3.0 + index * 1.9) * float(step == 2)
+			return _palm_spine(lerpf(low, high, [0.0, 0.5, 0.94, 1.02][step])) + Vector3(cos(angle) * reach, notch, sin(angle) * reach), true)
+
+
+func _build_palm_crown() -> void:
+	var spine: Callable = _palm_spine
 	var crown: Vector3 = spine.call(1.0) + Vector3.UP * 0.04
 	_tint = Color(0.5, 0.42, 0.24)
 	_ball("plain", _at(crown.x, crown.y - 0.02, 0.0, Basis.from_scale(Vector3(0.15, 0.2, 0.15))), 10, 6)
@@ -809,6 +824,56 @@ func _build_palm() -> void:
 	for offset: Vector3 in [Vector3(0.17, -0.2, 0.13), Vector3(-0.15, -0.2, 0.15), Vector3(0.02, -0.22, -0.19), Vector3(0.02, -0.25, 0.2)]:
 		_tint = _shade(Color(0.42, 0.27, 0.15), 0.12)
 		_ball("plain", Transform3D(Basis.from_scale(Vector3(0.11, 0.13, 0.11)), crown + offset), 12, 7)
+
+
+## Kuali bubur di atas api: dua tiang bercabang, palang, rantai, panci besi berperut, dan sendok kayu.
+func _build_cook_pot() -> void:
+	for side: float in [-1.0, 1.0]:
+		_tint = _shade(Color(0.72, 0.6, 0.5), 0.05)
+		var foot: Vector3 = Vector3(side * 0.56, 0.0, 0.0)
+		var fork: Vector3 = Vector3(side * 0.5, 0.9, 0.0)
+		_tube("wood", [foot, foot.lerp(fork, 0.5) + Vector3(0, 0, 0.012), fork], [0.036, 0.031, 0.028], 8)
+		for prong: float in [-1.0, 1.0]:
+			_rod("wood", fork - Vector3(0, 0.02, 0), fork + Vector3(0, 0.13, prong * 0.075), 0.026, 0.017, 7)
+		# Batu penahan di kaki tiangnya.
+		for index: int in 3:
+			_tint = _shade(Color(0.52, 0.52, 0.56), 0.1)
+			var angle: float = TAU * index / 3.0 + side
+			_ball("tile", Transform3D(Basis.from_scale(Vector3(0.07, 0.05, 0.06)), foot + Vector3(cos(angle) * 0.08, 0.02, sin(angle) * 0.08)), 7, 4)
+	_tint = Color(0.66, 0.54, 0.45)
+	_rod("wood", Vector3(-0.66, 0.945, 0.0), Vector3(0.66, 0.955, 0.0), 0.028, 0.024, 8)
+	# Rantai penggantung.
+	_tint = IRON
+	for index: int in 4:
+		var turn: Basis = Basis(Vector3.UP, PI * 0.5 * (index % 2)) * Basis(Vector3.RIGHT, PI * 0.5)
+		_ring("iron", _at(0.0, 0.9 - index * 0.036, 0.0, turn), 0.022, 0.006, 10)
+	var bail: Array = []
+	for step: int in 11:
+		var angle: float = PI * step / 10.0
+		bail.append(Vector3(cos(angle) * 0.265, 0.6 + sin(angle) * 0.175, 0.0))
+	_tube("iron", bail, [0.011, 0.011, 0.011, 0.011, 0.011, 0.011, 0.011, 0.011, 0.011, 0.011, 0.011], 6)
+	# Panci: perut membulat, leher menyempit, bibir tebal, dan bagian dalam yang terlihat.
+	_tint = Color(0.23, 0.23, 0.26)
+	_turned("plain", Transform3D.IDENTITY, [
+		Vector2(0.002, 0.3), Vector2(0.12, 0.305), Vector2(0.21, 0.35), Vector2(0.262, 0.42), Vector2(0.27, 0.49), Vector2(0.245, 0.565),
+		Vector2(0.238, 0.59), Vector2(0.272, 0.605), Vector2(0.274, 0.628), Vector2(0.25, 0.632), Vector2(0.222, 0.6), Vector2(0.22, 0.56)], 28)
+	_tint = Color(0.32, 0.32, 0.36)
+	_ring("iron", _at(0.0, 0.5, 0.0), 0.268, 0.008, 28)
+	for side: float in [-1.0, 1.0]:
+		_ring("iron", _at(side * 0.268, 0.595, 0.0, Basis(Vector3.RIGHT, PI * 0.5)), 0.026, 0.009, 10)
+	for index: int in 3:
+		var angle: float = TAU * index / 3.0 + 0.5
+		var out: Vector3 = Vector3(cos(angle), 0.0, sin(angle))
+		_rod("iron", out * 0.15 + Vector3.UP * 0.33, out * 0.18 + Vector3.UP * 0.25, 0.024, 0.014, 6)
+	_tint = Color(0.82, 0.5, 0.2)
+	_disc("plain", _at(0.0, 0.595, 0.0), 0.225, 24)
+	for index: int in 9:
+		var angle: float = index * 2.4
+		var place: Vector3 = Vector3(cos(angle), 0.0, sin(angle)) * (0.05 + 0.016 * index) + Vector3.UP * 0.596
+		_tint = [Color(0.9, 0.36, 0.14), Color(0.42, 0.6, 0.2), Color(0.95, 0.85, 0.58)][index % 3]
+		_ball("plain", Transform3D(Basis.from_scale(Vector3(0.026, 0.013, 0.022)), place), 7, 4)
+	_tint = Color(0.86, 0.68, 0.5)
+	_rod("wood", Vector3(0.06, 0.58, 0.08), Vector3(0.24, 0.8, 0.14), 0.012, 0.014, 7)
 
 
 ## Cabang karang yang bercabang lagi, ujungnya membulat lebih terang.

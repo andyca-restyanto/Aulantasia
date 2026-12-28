@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/signanvil_1000_440_80.res" id="sign_board"]
 [ext_resource type="ArrayMesh" path="res://assets/meshes/detail/masonry_6000_3000_3600.res" id="detail_1"]
 [ext_resource type="ArrayMesh" path="res://assets/meshes/detail/gable_stone_4300_1440_6100.res" id="detail_2"]
 [ext_resource type="ArrayMesh" path="res://assets/meshes/detail/tiles_slate_s_6800_160_2966.res" id="detail_3"]
@@ -16,9 +17,6 @@
 [ext_resource type="ArrayMesh" path="res://assets/meshes/detail/beam_90_700_120.res" id="detail_14"]
 [ext_resource type="ArrayMesh" path="res://assets/meshes/detail/beam_45_700_60.res" id="detail_15"]
 [ext_resource type="ArrayMesh" path="res://assets/meshes/detail/beam_1000_45_60.res" id="detail_16"]
-[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/chamfer_80_80_800.res" id="detail_17"]
-[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/chamfer_600_200_100.res" id="detail_18"]
-[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/chamfer_240_240_160.res" id="detail_19"]
 [ext_resource type="Material" path="res://assets/textures/mat_ember.tres" id="5_mat_ember"]
 [ext_resource type="Material" path="res://assets/textures/mat_gold.tres" id="7_mat_gold"]
 [ext_resource type="Material" path="res://assets/textures/mat_iron.tres" id="8_mat_iron"]
@@ -168,20 +166,9 @@ mesh = ExtResource("detail_15")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 1.5, 1.86)
 mesh = ExtResource("detail_16")
 
-[node name="SignArm" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 2.5, 2.15)
-mesh = ExtResource("detail_17")
-surface_material_override/0 = ExtResource("8_mat_iron")
-
-[node name="SignAnvil" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 2.2, 2.45)
-mesh = ExtResource("detail_18")
-surface_material_override/0 = ExtResource("8_mat_iron")
-
-[node name="SignBase" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 2, 2.45)
-mesh = ExtResource("detail_19")
-surface_material_override/0 = ExtResource("8_mat_iron")
+[node name="SignBoard" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.36, 1.88)
+mesh = ExtResource("sign_board")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)

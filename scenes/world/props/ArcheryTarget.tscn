@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/fletch_100_100_100.res" id="detail_4"]
 [ext_resource type="ArrayMesh" path="res://assets/meshes/detail/beam_100_1750_100.res" id="detail_1"]
 [ext_resource type="ArrayMesh" path="res://assets/meshes/detail/beam_900_80_80.res" id="detail_2"]
 [ext_resource type="ArrayMesh" path="res://assets/meshes/detail/beam_30_30_420.res" id="detail_3"]
@@ -35,10 +36,6 @@ top_radius = 0.13
 bottom_radius = 0.13
 height = 0.03
 radial_segments = 20
-
-[sub_resource type="BoxMesh" id="Feather"]
-material = ExtResource("mat_cloth_cream")
-size = Vector3(0.1, 0.1, 0.1)
 
 [sub_resource type="BoxShape3D" id="Shape"]
 size = Vector3(1.12, 2, 0.8)
@@ -83,7 +80,7 @@ mesh = ExtResource("detail_3")
 
 [node name="ArrowFeather" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 1.22, 0.68)
-mesh = SubResource("Feather")
+mesh = ExtResource("detail_4")
 
 [node name="Arrow2" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.24, 1, 0.5)
@@ -91,7 +88,7 @@ mesh = ExtResource("detail_3")
 
 [node name="Arrow2Feather" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.24, 1, 0.68)
-mesh = SubResource("Feather")
+mesh = ExtResource("detail_4")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)

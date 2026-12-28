@@ -1,9 +1,12 @@
 [gd_scene format=3]
 
 [ext_resource type="ArrayMesh" path="res://assets/meshes/detail/chamfer_1200_200_600.res" id="detail_1"]
-[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/chamfer_940_1340_260.res" id="detail_2"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/stele_940_1340_260.res" id="detail_2"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/glyphs_500_60_30.res" id="detail_3"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/glyphs_660_60_30.res" id="detail_4"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/glyphs_580_60_30.res" id="detail_5"]
 [sub_resource type="StandardMaterial3D" id="Stone"]
-albedo_color = Color(0.44, 0.43, 0.5, 1)
+albedo_color = Color(0.42, 0.42, 0.44, 1)
 roughness = 0.9
 
 [sub_resource type="StandardMaterial3D" id="Gold"]
@@ -11,28 +14,12 @@ albedo_color = Color(0.9, 0.74, 0.4, 1)
 roughness = 0.4
 
 [sub_resource type="StandardMaterial3D" id="BaseStone"]
-albedo_color = Color(0.34, 0.33, 0.38, 1)
+albedo_color = Color(0.34, 0.34, 0.36, 1)
 roughness = 0.9
 
 [sub_resource type="PrismMesh" id="CrownMesh"]
 material = SubResource("Stone")
 size = Vector3(0.94, 0.32, 0.26)
-
-[sub_resource type="BoxMesh" id="Line1Mesh"]
-material = SubResource("Gold")
-size = Vector3(0.5, 0.06, 0.03)
-
-[sub_resource type="BoxMesh" id="Line2Mesh"]
-material = SubResource("Gold")
-size = Vector3(0.66, 0.06, 0.03)
-
-[sub_resource type="BoxMesh" id="Line3Mesh"]
-material = SubResource("Gold")
-size = Vector3(0.58, 0.06, 0.03)
-
-[sub_resource type="BoxMesh" id="Line4Mesh"]
-material = SubResource("Gold")
-size = Vector3(0.66, 0.06, 0.03)
 
 [sub_resource type="BoxShape3D" id="Collider"]
 size = Vector3(1.2, 1.8, 0.6)
@@ -47,7 +34,6 @@ surface_material_override/0 = SubResource("BaseStone")
 [node name="Slab" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.850, 0.000)
 mesh = ExtResource("detail_2")
-surface_material_override/0 = SubResource("Stone")
 
 [node name="Crown" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.680, 0.000)
@@ -55,19 +41,23 @@ mesh = SubResource("CrownMesh")
 
 [node name="Line1" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.300, 0.140)
-mesh = SubResource("Line1Mesh")
+mesh = ExtResource("detail_3")
+surface_material_override/0 = SubResource("Gold")
 
 [node name="Line2" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.080, 0.140)
-mesh = SubResource("Line2Mesh")
+mesh = ExtResource("detail_4")
+surface_material_override/0 = SubResource("Gold")
 
 [node name="Line3" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.860, 0.140)
-mesh = SubResource("Line3Mesh")
+mesh = ExtResource("detail_5")
+surface_material_override/0 = SubResource("Gold")
 
 [node name="Line4" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.640, 0.140)
-mesh = SubResource("Line4Mesh")
+mesh = ExtResource("detail_4")
+surface_material_override/0 = SubResource("Gold")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.900, 0.000)

@@ -1,14 +1,10 @@
 [gd_scene format=3]
 
-[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/chamfer_1900_180_1600.res" id="detail_1"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/beam_1900_180_1600.res" id="detail_1"]
 [ext_resource type="ArrayMesh" path="res://assets/meshes/detail/chamfer_2000_100_1700.res" id="detail_2"]
 [ext_resource type="ArrayMesh" path="res://assets/meshes/detail/chamfer_100_2300_100.res" id="detail_3"]
-[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/chamfer_2100_140_1800.res" id="detail_4"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/boards_2100_140_1800.res" id="detail_4"]
 [ext_resource type="ArrayMesh" path="res://assets/meshes/detail/chamfer_1800_80_60.res" id="detail_5"]
-[sub_resource type="StandardMaterial3D" id="Wood"]
-albedo_color = Color(0.42, 0.29, 0.19, 1)
-roughness = 0.9
-
 [sub_resource type="StandardMaterial3D" id="Iron"]
 albedo_color = Color(0.34, 0.35, 0.4, 1)
 roughness = 0.5
@@ -18,28 +14,28 @@ albedo_color = Color(0.8, 0.6, 0.28, 1)
 roughness = 0.4
 
 [sub_resource type="CylinderMesh" id="Chain1Mesh"]
-material = SubResource("Brass")
+material = SubResource("Iron")
 top_radius = 0.035
 bottom_radius = 0.035
 height = 2.0
 radial_segments = 6
 
 [sub_resource type="CylinderMesh" id="Chain2Mesh"]
-material = SubResource("Brass")
+material = SubResource("Iron")
 top_radius = 0.035
 bottom_radius = 0.035
 height = 2.0
 radial_segments = 6
 
 [sub_resource type="CylinderMesh" id="Chain3Mesh"]
-material = SubResource("Brass")
+material = SubResource("Iron")
 top_radius = 0.035
 bottom_radius = 0.035
 height = 2.0
 radial_segments = 6
 
 [sub_resource type="CylinderMesh" id="Chain4Mesh"]
-material = SubResource("Brass")
+material = SubResource("Iron")
 top_radius = 0.035
 bottom_radius = 0.035
 height = 2.0
@@ -60,7 +56,6 @@ size = Vector3(2.0, 2.4, 1.7)
 [node name="Deck" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.090, 0.000)
 mesh = ExtResource("detail_1")
-surface_material_override/0 = SubResource("Wood")
 
 [node name="DeckRim" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.080, 0.000)
@@ -106,7 +101,6 @@ mesh = SubResource("Chain4Mesh")
 [node name="Top" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 2.440, 0.000)
 mesh = ExtResource("detail_4")
-surface_material_override/0 = SubResource("Wood")
 
 [node name="Rail" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.950, -0.740)

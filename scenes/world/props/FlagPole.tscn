@@ -1,27 +1,11 @@
 [gd_scene format=3]
 
-[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/pole_110_70_3600.res" id="detail_1"]
-[sub_resource type="StandardMaterial3D" id="PoleStone"]
-albedo_color = Color(0.46, 0.46, 0.5, 1)
-roughness = 0.9
-
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/drum_1050_950_280.res" id="detail_1"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/drum_650_550_300.res" id="detail_2"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/pole_110_70_3600.res" id="detail_3"]
 [sub_resource type="StandardMaterial3D" id="PoleWood"]
 albedo_color = Color(0.38, 0.27, 0.18, 1)
 roughness = 0.9
-
-[sub_resource type="CylinderMesh" id="Step1Mesh"]
-material = SubResource("PoleStone")
-top_radius = 0.95
-bottom_radius = 1.05
-height = 0.28
-radial_segments = 8
-
-[sub_resource type="CylinderMesh" id="Step2Mesh"]
-material = SubResource("PoleStone")
-top_radius = 0.55
-bottom_radius = 0.65
-height = 0.3
-radial_segments = 8
 
 [sub_resource type="StandardMaterial3D" id="PoleGold"]
 albedo_color = Color(0.86, 0.66, 0.3, 1)
@@ -42,15 +26,15 @@ height = 2.0
 
 [node name="Step1" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.140, 0.000)
-mesh = SubResource("Step1Mesh")
+mesh = ExtResource("detail_1")
 
 [node name="Step2" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.420, 0.000)
-mesh = SubResource("Step2Mesh")
+mesh = ExtResource("detail_2")
 
 [node name="Pole" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 2.050, 0.000)
-mesh = ExtResource("detail_1")
+mesh = ExtResource("detail_3")
 surface_material_override/0 = SubResource("PoleWood")
 
 [node name="Knob" type="MeshInstance3D" parent="."]

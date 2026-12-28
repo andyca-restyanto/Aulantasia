@@ -17,6 +17,10 @@ const HIDDEN_POINTS_NEEDED: int = 2
 ## Benda yang lebih pendek atau lebih ramping dari ini (pagar, tiang lampu) dibiarkan.
 const MINIMUM_HEIGHT: float = 1.2
 const MINIMUM_WIDTH: float = 1.0
+## Metadata pada mesh yang terlalu ramping untuk menutupi pemain (batang palem, karang). Bendanya memudar
+## paling banyak `SLIM_TRANSPARENCY`, supaya pohonnya tidak tampak hilang.
+const SLIM_META: StringName = &"is_slim"
+const SLIM_TRANSPARENCY: float = 0.45
 
 @export var target: Node3D
 @export_range(0.0, 1.0, 0.05) var faded_transparency: float = 0.9
@@ -48,7 +52,7 @@ func _physics_process(delta: float) -> void:
 	for prop: FadingProp in _props:
 		var goal: float = 0.0
 		if _hides_target(prop, eye) or _crowds_camera(prop, eye):
-			goal = faded_transparency
+			goal = minf(faded_transparency, prop.fade_limit)
 		if not is_equal_approx(prop.transparency, goal):
 			prop.set_transparency(move_toward(prop.transparency, goal, step))
 
@@ -72,6 +76,7 @@ func _crowds_camera(prop: FadingProp, eye: Vector3) -> bool:
 class FadingProp:
 	var bounds: AABB = AABB()
 	var transparency: float = 0.0
+	var fade_limit: float = 1.0
 	var _meshes: Array[MeshInstance3D] = []
 	## Hanya terisi di renderer Compatibility, dibuat saat bendanya pertama kali memudar.
 	var _alpha_meshes: Array[AlphaMesh] = []
@@ -109,7 +114,9 @@ class FadingProp:
 		var mesh: MeshInstance3D = node as MeshInstance3D
 		if mesh != null and mesh.mesh != null:
 			_meshes.append(mesh)
-			if mesh.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_OFF:
+			if mesh.has_meta(SLIM_META):
+				fade_limit = SLIM_TRANSPARENCY
+			elif mesh.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_OFF:
 				_solids.append(mesh)
 		for child: Node in node.get_children():
 			_collect(child)

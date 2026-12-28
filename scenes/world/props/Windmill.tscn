@@ -1,11 +1,15 @@
 [gd_scene format=3]
 
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/slabs_1100_140_360.res" id="sill"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/slabs_1400_120_760.res" id="cap"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/beam_1160_140_200.res" id="lintel"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/beam_120_1560_160.res" id="post"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/rubble_1240_1800_600.res" id="porch"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/door_800_1450_80.res" id="door"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/beam_90_2050_90.res" id="spar"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/sail_560_1500_50.res" id="sail"]
 [ext_resource type="ArrayMesh" path="res://assets/meshes/detail/cone_red_1550_1300.res" id="detail_5"]
-[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/sail_620_2100_50.res" id="detail_6"]
-[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/beam_90_2500_90.res" id="detail_7"]
 [ext_resource type="ArrayMesh" path="res://assets/meshes/detail/drum_1900_1780_800.res" id="detail_1"]
-[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/door_800_1500_140.res" id="detail_2"]
-[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/boards_1060_1620_100.res" id="detail_3"]
 [ext_resource type="ArrayMesh" path="res://assets/meshes/detail/pole_120_120_900.res" id="detail_4"]
 [ext_resource type="Material" path="res://assets/textures/mat_plaster.tres" id="1_mat_plaster"]
 [ext_resource type="Script" path="res://scripts/world/WindmillRotor.gd" id="rotor"]
@@ -33,6 +37,9 @@ radial_segments = 12
 height = 3
 radius = 1.9
 
+[sub_resource type="BoxShape3D" id="PorchShape"]
+size = Vector3(1.4, 2, 0.8)
+
 [sub_resource type="CylinderMesh" id="CylinderMesh_hub"]
 material = SubResource("rotor_wood")
 top_radius = 0.2
@@ -54,20 +61,40 @@ mesh = ExtResource("detail_1")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.85, 0)
 mesh = ExtResource("detail_5")
 
-[node name="Door" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 1.72)
-mesh = ExtResource("detail_2")
+[node name="Porch" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 1.66)
+mesh = ExtResource("porch")
 
-[node name="DoorFrame" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.81, 1.69)
-mesh = ExtResource("detail_3")
+[node name="PorchCap" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.86, 1.68)
+mesh = ExtResource("cap")
+
+[node name="Door" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.86, 1.98)
+mesh = ExtResource("door")
+
+[node name="DoorPostL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.46, 0.9, 2.0)
+mesh = ExtResource("post")
+
+[node name="DoorPostR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.46, 0.9, 2.0)
+mesh = ExtResource("post")
+
+[node name="DoorLintel" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.68, 2.0)
+mesh = ExtResource("lintel")
+
+[node name="Doorstep" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07, 2.14)
+mesh = ExtResource("sill")
 
 [node name="Axle" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 3.7, 1.5)
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 4, 1.45)
 mesh = ExtResource("detail_4")
 
 [node name="Rotor" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.7, 1.82)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 1.82)
 script = ExtResource("rotor")
 
 [node name="Hub" type="MeshInstance3D" parent="Rotor"]
@@ -75,37 +102,41 @@ transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0.06)
 mesh = SubResource("CylinderMesh_hub")
 
 [node name="Blade0" type="MeshInstance3D" parent="Rotor"]
-transform = Transform3D(0.9135, -0.4067, 0, 0.4067, 0.9135, 0, 0, 0, 1, -0.5491, 1.2333, 0.080)
-mesh = ExtResource("detail_6")
+transform = Transform3D(0.9135, -0.4067, 0, 0.4067, 0.9135, 0, 0, 0, 1, -0.7033, 1.088, 0.08)
+mesh = ExtResource("sail")
 
 [node name="Spar0" type="MeshInstance3D" parent="Rotor"]
-transform = Transform3D(0.9135, -0.4067, 0, 0.4067, 0.9135, 0, 0, 0, 1, -0.5084, 1.1419, 0)
-mesh = ExtResource("detail_7")
+transform = Transform3D(0.9135, -0.4067, 0, 0.4067, 0.9135, 0, 0, 0, 1, -0.4149, 0.9318, 0)
+mesh = ExtResource("spar")
 
 [node name="Blade1" type="MeshInstance3D" parent="Rotor"]
-transform = Transform3D(-0.4067, -0.9135, 0, 0.9135, -0.4067, 0, 0, 0, 1, -1.2333, -0.5491, 0.082)
-mesh = ExtResource("detail_6")
+transform = Transform3D(-0.4067, -0.9135, 0, 0.9135, -0.4067, 0, 0, 0, 1, -1.088, -0.7033, 0.082)
+mesh = ExtResource("sail")
 
 [node name="Spar1" type="MeshInstance3D" parent="Rotor"]
-transform = Transform3D(-0.4067, -0.9135, 0, 0.9135, -0.4067, 0, 0, 0, 1, -1.1419, -0.5084, 0)
-mesh = ExtResource("detail_7")
+transform = Transform3D(-0.4067, -0.9135, 0, 0.9135, -0.4067, 0, 0, 0, 1, -0.9318, -0.4149, 0)
+mesh = ExtResource("spar")
 
 [node name="Blade2" type="MeshInstance3D" parent="Rotor"]
-transform = Transform3D(-0.9135, 0.4067, 0, -0.4067, -0.9135, 0, 0, 0, 1, 0.5491, -1.2333, 0.084)
-mesh = ExtResource("detail_6")
+transform = Transform3D(-0.9135, 0.4067, 0, -0.4067, -0.9135, 0, 0, 0, 1, 0.7033, -1.088, 0.084)
+mesh = ExtResource("sail")
 
 [node name="Spar2" type="MeshInstance3D" parent="Rotor"]
-transform = Transform3D(-0.9135, 0.4067, 0, -0.4067, -0.9135, 0, 0, 0, 1, 0.5084, -1.1419, 0)
-mesh = ExtResource("detail_7")
+transform = Transform3D(-0.9135, 0.4067, 0, -0.4067, -0.9135, 0, 0, 0, 1, 0.4149, -0.9318, 0)
+mesh = ExtResource("spar")
 
 [node name="Blade3" type="MeshInstance3D" parent="Rotor"]
-transform = Transform3D(0.4067, 0.9135, 0, -0.9135, 0.4067, 0, 0, 0, 1, 1.2333, 0.5491, 0.086)
-mesh = ExtResource("detail_6")
+transform = Transform3D(0.4067, 0.9135, 0, -0.9135, 0.4067, 0, 0, 0, 1, 1.088, 0.7033, 0.086)
+mesh = ExtResource("sail")
 
 [node name="Spar3" type="MeshInstance3D" parent="Rotor"]
-transform = Transform3D(0.4067, 0.9135, 0, -0.9135, 0.4067, 0, 0, 0, 1, 1.1419, 0.5084, 0)
-mesh = ExtResource("detail_7")
+transform = Transform3D(0.4067, 0.9135, 0, -0.9135, 0.4067, 0, 0, 0, 1, 0.9318, 0.4149, 0)
+mesh = ExtResource("spar")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 shape = SubResource("CylinderShape3D_9")
+
+[node name="PorchCollider" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1.8)
+shape = SubResource("PorchShape")

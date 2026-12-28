@@ -23,6 +23,8 @@ const OTHER_MATERIALS: Dictionary[String, String] = {
 const MORTAR: Color = Color(0.36, 0.34, 0.33)
 const STONES: Array[Color] = [
 	Color(0.62, 0.65, 0.72), Color(0.56, 0.6, 0.69), Color(0.64, 0.64, 0.66), Color(0.51, 0.55, 0.64)]
+## Pintu selebar ini atau lebih punya dua daun.
+const DOUBLE_DOOR_WIDTH: float = 1.6
 const MOSS: Color = Color(0.44, 0.56, 0.3)
 const BRICK: Color = Color(0.68, 0.42, 0.34)
 const TIMBER: Color = Color(0.86, 0.8, 0.76)
@@ -217,7 +219,7 @@ func _block(
 func _stone_tint(height: float, is_mossy: bool = true) -> Color:
 	var color: Color = _shade(STONES[_random.randi() % STONES.size()], 0.09)
 	if is_mossy and _random.randf() < 0.05 + 0.1 * exp(-height * 1.5):
-		color = color.lerp(MOSS, _random.randf_range(0.3, 0.8))
+		color = color.lerp(MOSS, _random.randf_range(0.15, 0.42))
 	return color
 
 
@@ -365,20 +367,48 @@ func _log(center: Vector3, along: Vector3, length: float, radius: float) -> void
 	_rod("wood", center - along * length * 0.5, center + along * length * 0.5, radius * 1.02, radius * 1.02, 8)
 
 
+## Daun pintu papan. Yang lebar menjadi dua daun yang bertemu di tengah, beserta ambang batunya.
 func _detail_door(x: float, y: float, z: float) -> void:
-	_planking(Vector3.ZERO, Vector3.RIGHT, Vector3.UP, Vector2(x, y), z * 0.8, 0.2)
+	if x < DOUBLE_DOOR_WIDTH:
+		_door_leaf(0.0, x, y, z, -1.0)
+		return
+	for side: float in [-1.0, 1.0]:
+		_door_leaf(side * x * 0.25, x * 0.5 - 0.012, y, z, side)
+		_tint = IRON
+		_beam("iron", Vector3(side * 0.13, 0, z * 0.5), Vector3(0.1, 0.16, 0.03), 0.01)
+		_tint = STEEL
+		_ring("iron", _at(side * 0.13, -0.06, z * 0.5 + 0.035, Basis(Vector3.RIGHT, PI * 0.5)), 0.07, 0.012, 14)
+	_tint = Color(0.12, 0.08, 0.06)
+	_add_box("plain", Vector3.ZERO, Vector3(0.03, y - 0.02, z * 0.5))
+	_tint = STONES[2] * 0.92
+	for index: int in 3:
+		_tint = _stone_tint(0.0, false)
+		_beam("stone", Vector3((index - 1) * x * 0.36, -y * 0.5 + 0.03, z * 0.5 + 0.16), Vector3(x * 0.355, 0.1, 0.34), 0.025,
+			Basis.IDENTITY, 1.0)
+
+
+## Satu daun pintu berengsel di sisi `hinge` (-1 kiri, 1 kanan): papan tegak, palang, dan dua sabuk besi.
+func _door_leaf(middle: float, x: float, y: float, z: float, hinge: float) -> void:
+	_planking(Vector3(middle, 0, 0), Vector3.RIGHT, Vector3.UP, Vector2(x, y), z * 0.8, 0.2)
 	_tint = Color(0.16, 0.11, 0.08)
-	_add_box("plain", Vector3.ZERO, Vector3(x - 0.01, y - 0.01, z * 0.4))
-	# Dua engsel besi panjang berpaku di kedua mukanya.
+	_add_box("plain", Vector3(middle, 0, 0), Vector3(x - 0.01, y - 0.01, z * 0.4))
+	var edge: float = middle + hinge * x * 0.5
 	for direction: float in [1.0, -1.0]:
-		for ratio: float in [-0.3, 0.3]:
+		for ratio: float in [-0.32, 0.32]:
+			var height: float = minf(0.075, y * 0.045)
+			var length: float = x * 0.74
+			var front: float = direction * z * 0.42
+			var center: Vector3 = Vector3(edge - hinge * length * 0.5, y * ratio, front)
 			_tint = IRON
-			var length: float = x * 0.72
-			var center: Vector3 = Vector3(-x * 0.5 + length * 0.5, y * ratio, direction * z * 0.42)
-			_beam("iron", center, Vector3(length, minf(0.09, y * 0.05), z * 0.24), 0.008)
+			_beam("iron", center, Vector3(length, height, z * 0.24), 0.008)
+			# Ujungnya melebar seperti mata tombak, pangkalnya bergulung di poros engsel.
+			_beam("iron", center - Vector3(hinge * length * 0.5, 0, 0), Vector3(height * 1.1, height * 1.1, z * 0.22), 0.008,
+				Basis(Vector3.BACK, PI * 0.25))
+			_rod("iron", Vector3(edge - hinge * 0.02, y * ratio - height, front), Vector3(edge - hinge * 0.02, y * ratio + height, front),
+				0.022, 0.022, 8)
 			_tint = STEEL * 0.8
 			for nail: int in 3:
-				_beam("iron", center + Vector3(length * (nail - 1) * 0.38, 0, direction * z * 0.13), Vector3.ONE * 0.03, 0.008)
+				_beam("iron", center + Vector3(length * (nail - 1) * 0.36, 0, direction * z * 0.13), Vector3.ONE * 0.028, 0.008)
 
 
 ## Daun pintu besar atau tutup palka: papan saja, karena besinya sudah node sendiri.
@@ -403,23 +433,27 @@ func _pole_profile(bottom: float, top: float, height: float) -> Array:
 		Vector2(maxf(0.001, top - edge), half), Vector2(0.001, half)]
 
 
-## Batang pohon atau akar: kulitnya beralur dalam dan sedikit berbonggol.
+## Batang pohon atau akar: alur kulitnya tegak mengikuti batang, pangkalnya melebar menjadi kaki akar.
 func _detail_trunk(bottom: float, top: float, height: float) -> void:
 	var half: float = height * 0.5
-	var columns: int = clampi(roundi(bottom * 26.0), 14, 56)
-	var rows: int = clampi(roundi(height / 0.4), 4, 20)
-	var ridges: float = maxf(5.0, columns / 4.0)
-	_tint = Color(0.98, 0.98, 0.98)
-	_add_grid(_get_tool("bark"), columns, rows, func(u: float, v: float) -> Vector3:
+	var columns: int = clampi(roundi(bottom * 60.0), 20, 56)
+	var rows: int = clampi(roundi(height / 0.3), 5, 22)
+	var ridges: float = roundf(maxf(5.0, columns / 5.0))
+	var waist: float = lerpf(bottom, top, 0.3) * 0.98 if height > bottom * 4.0 else bottom
+	_tint = Color(0.8, 0.68, 0.6)
+	_add_grid(_get_tool("wood"), rows, columns, func(v: float, u: float) -> Vector3:
 		var angle: float = u * TAU
 		var y: float = lerpf(-half, half, v)
-		var groove: float = pow(absf(sin(angle * roundf(ridges) * 0.5 + _noise.get_noise_2d(y * 40.0, cos(angle) * 20.0) * 1.6)), 0.6)
-		var knob: float = _noise.get_noise_3d(cos(angle) * 40.0, y * 45.0, sin(angle) * 40.0)
-		var radius: float = lerpf(bottom, top, v) * (0.88 + 0.1 * groove + 0.07 * knob)
-		return Vector3(cos(angle) * radius, y, sin(angle) * radius), false)
+		var bend: float = _noise.get_noise_1d(y * 30.0) * 0.35
+		var groove: float = pow(absf(sin(angle * ridges * 0.5 + bend)), 0.5)
+		var toes: float = 0.5 + 0.5 * sin(angle * 5.0 + 0.6)
+		var foot: float = exp(-v * height * 5.0) * (0.45 + 0.55 * toes)
+		var knob: float = _noise.get_noise_3d(cos(angle) * 40.0, y * 25.0, sin(angle) * 40.0)
+		var radius: float = lerpf(lerpf(waist, top, v), bottom, foot) * (0.86 + 0.12 * groove + 0.05 * knob)
+		return Vector3(cos(angle) * radius, y, sin(angle) * radius), true)
 	_tint = Color(0.92, 0.9, 0.86)
-	_disc("log_end", _at(0, half - 0.005, 0), maxf(0.01, top * 0.95), 14)
-	_disc("log_end", _at(0, -half + 0.005, 0, Basis(Vector3.RIGHT, PI)), bottom * 0.95, 14)
+	_disc("log_end", _at(0, half - 0.005, 0), maxf(0.01, top * 0.93), 14)
+	_disc("log_end", _at(0, -half + 0.005, 0, Basis(Vector3.RIGHT, PI)), waist * 0.9, 14)
 
 
 # --- Tembok ---
@@ -429,7 +463,7 @@ func _detail_masonry(x: float, y: float, z: float) -> void:
 	var stone: Vector2 = Vector2(0.52, 0.27) if small > 0.5 else Vector2(0.34, 0.2)
 	# Dinding panjang peta memakai batu lebih besar supaya mesh-nya tetap ringan.
 	var reach: float = maxf(x, z)
-	if reach > 5.0:
+	if reach > 5.0 and y > 1.0:
 		stone = Vector2(0.86, 0.44) if reach < 16.0 else Vector2(1.15, 0.52)
 	_masonry_box(Vector3(x, y, z), stone)
 
@@ -490,7 +524,7 @@ func _detail_drum(bottom: float, top: float, height: float) -> void:
 
 ## Tembok bundar bercat; warnanya dari scene.
 func _detail_painted(bottom: float, top: float, height: float) -> void:
-	_ring_wall(bottom, top, height, Vector2(0.55, 0.3), 1.0, "shape")
+	_ring_wall(bottom, top, height, Vector2(0.4, 0.2), 1.0, "shape")
 	_turned("shape", Transform3D.IDENTITY, [
 		Vector2(bottom - 0.025, -height * 0.5), Vector2(top - 0.025, height * 0.5)], 28)
 
@@ -634,24 +668,37 @@ func _facet_grid(points: Array, columns: int, rows: int, outward: Vector3) -> vo
 				_facet("shape", [points[a + 1], points[b + 1], points[b]], outward, Vector3.RIGHT)
 
 
-## Bongkah batu: bola yang mukanya patah-patah.
+## Batu alam: bongkah yang sisi-sisinya terbelah rata, dengan tepi aus dan lumut tipis di atasnya.
 func _detail_boulder(radius: float, height: float) -> void:
-	var columns: int = 14
-	var rows: int = 9
-	var points: Array = []
-	for row: int in rows + 1:
+	var cuts: Array[Vector4] = []
+	for index: int in 15:
+		var turn: float = index * 2.39996 + _random.randf_range(-0.3, 0.3)
+		var lift: float = lerpf(-0.75, 0.95, (index + 0.5) / 15.0)
+		var flat: float = sqrt(1.0 - lift * lift)
+		cuts.append(Vector4(cos(turn) * flat, lift, sin(turn) * flat, _random.randf_range(0.76, 0.92)))
+	var columns: int = 22
+	var rows: int = 12
+	var place: Callable = func(column: int, row: int) -> Vector3:
 		var tilt: float = lerpf(-PI * 0.5, PI * 0.5, float(row) / rows)
-		for column: int in columns + 1:
-			var angle: float = TAU * (column % columns) / columns + row * 0.28
-			var way: Vector3 = Vector3(cos(angle) * cos(tilt), sin(tilt), sin(angle) * cos(tilt))
-			points.append(way * Vector3(radius, height * 0.5, radius) * (0.94 + 0.1 * _noise.get_noise_3dv(way * 90.0)))
+		var angle: float = TAU * (column % columns) / columns
+		var way: Vector3 = Vector3(cos(angle) * cos(tilt), sin(tilt), sin(angle) * cos(tilt))
+		var reach: float = 1.0
+		for cut: Vector4 in cuts:
+			var facing: float = way.dot(Vector3(cut.x, cut.y, cut.z))
+			if facing > 0.05:
+				reach = minf(reach, cut.w / facing)
+		reach += 0.025 * _noise.get_noise_3dv(way * 160.0)
+		return way * Vector3(radius, height * 0.5, radius) * reach
+	var base: Color = STONES[_random.randi() % STONES.size()] * 0.9
 	for row: int in rows:
 		for column: int in columns:
-			var a: int = row * (columns + 1) + column
-			var b: int = a + columns + 1
-			for trio: Array in [[a, a + 1, b + 1], [a, b + 1, b]]:
-				var face: Array = trio.map(func(index: int) -> Vector3: return points[index])
-				_facet("shape", face, face[0] + face[1] + face[2], Vector3.RIGHT)
+			var face: Array = [place.call(column, row), place.call(column + 1, row), place.call(column + 1, row + 1), place.call(column, row + 1)]
+			var middle: Vector3 = (face[0] + face[2]) * 0.5
+			var normal: Vector3 = (face[2] - face[0]).cross(face[3] - face[1]).normalized()
+			_tint = base * (0.97 + 0.12 * _noise.get_noise_3dv(middle * 60.0 / maxf(radius, 0.1)))
+			var moss: float = smoothstep(0.55, 0.95, absf(normal.y)) * smoothstep(0.05, 0.35, _noise.get_noise_3dv(middle * 50.0)) * float(middle.y > 0.0)
+			_tint = _tint.lerp(MOSS * 0.8, moss * 0.45)
+			_facet("stone", face, middle, Vector3.RIGHT)
 
 
 ## Balok berbahan khusus dari scene: batu nisan, besi, tiang bercat.
@@ -1081,26 +1128,28 @@ func _detail_ringwall(bottom: float, top: float, height: float) -> void:
 		Vector2(bottom - 0.045, -height * 0.5), Vector2(top - 0.045, height * 0.5)], 24)
 
 
-## Daun kincir: rangka kayu berpetak dengan layar yang menggembung.
+## Daun kincir: kisi-kisi kayu dengan layar terpasang di belakangnya; ujung luarnya dibiarkan terbuka.
 func _detail_sail(x: float, y: float, z: float) -> void:
-	_tint = Color(0.95, 0.9, 0.78)
+	_tint = Color(0.93, 0.86, 0.72)
 	for direction: float in [1.0, -1.0]:
-		_sheet("cloth", 4, 8, func(u: float, v: float) -> Vector3:
-			var belly: float = sin(PI * u) * (0.6 + 0.4 * absf(sin(PI * v * 4.0))) * 0.05
-			return Vector3((u - 0.5) * x * 0.94, (v - 0.5) * y * 0.97, belly + direction * 0.004), Vector3.BACK * direction)
-	_tint = _shade(Color(0.8, 0.74, 0.7), 0.04)
-	for edge: float in [-0.5, 0.5]:
-		_beam("wood", Vector3(edge * (x - 0.04), 0, 0), Vector3(0.045, y, z), 0.008)
-	for index: int in 5:
-		_beam("wood", Vector3(0, lerpf(-0.5, 0.5, index / 4.0) * (y - 0.04), -0.012), Vector3(x, 0.04, z * 0.8), 0.008)
+		_sheet("cloth", 6, 14, func(u: float, v: float) -> Vector3:
+			var belly: float = sin(PI * u) * (0.5 + 0.5 * absf(sin(PI * v * 6.0))) * 0.05
+			return Vector3((u - 0.5) * x * 0.92, lerpf(-0.48, 0.3, v) * y, -z * 0.35 - belly + direction * 0.004), Vector3.BACK * direction)
+	for edge: float in [-0.5, 0.0, 0.5]:
+		_tint = _shade(Color(0.74, 0.62, 0.54), 0.06)
+		_beam("wood", Vector3(edge * (x - 0.045), 0, 0), Vector3(0.05 if edge != 0.0 else 0.035, y, z), 0.008)
+	var bars: int = maxi(6, roundi(y / 0.22))
+	for index: int in bars + 1:
+		_tint = _shade(Color(0.74, 0.62, 0.54), 0.08)
+		_beam("wood", Vector3(0, (float(index) / bars - 0.5) * (y - 0.04), z * 0.1), Vector3(x, 0.034, z * 0.7), 0.006)
 
 
 ## Ruas parit: dua tepi tanah miring, dasar berlumpur, dan batu di bibirnya. Ujungnya selalu sama supaya bersambung.
 func _detail_canal(x: float, depth: float, z: float) -> void:
 	var half: float = z * 0.5
 	var profile: Array[Vector2] = [
-		Vector2(half + 0.22, 0.006), Vector2(half + 0.03, 0.02), Vector2(half - 0.1, -depth * 0.16),
-		Vector2(half - 0.26, -depth * 0.55), Vector2(half - 0.4, -depth * 0.9), Vector2(0.0, -depth)]
+		Vector2(half + 0.45, 0.022), Vector2(half - 0.06, 0.04), Vector2(half - 0.17, -depth * 0.16),
+		Vector2(half - 0.28, -depth * 0.55), Vector2(half - 0.4, -depth * 0.9), Vector2(0.0, -depth)]
 	var tints: Array[Color] = [
 		Color(0.95, 0.92, 0.85), Color(1.0, 0.95, 0.86), Color(0.86, 0.78, 0.7), Color(0.7, 0.62, 0.56), Color(0.56, 0.5, 0.46)]
 	var columns: int = 16
@@ -1110,7 +1159,7 @@ func _detail_canal(x: float, depth: float, z: float) -> void:
 			var free: float = smoothstep(0.0, 0.15, minf(along, 1.0 - along))
 			var wave: float = _noise.get_noise_3d(along * x * 60.0, side * 300.0, row * 55.0) * free
 			var at: Vector2 = profile[row]
-			var shift: float = wave * (0.26 if row == 0 else 0.13 if row < 5 else 0.0)
+			var shift: float = wave * (0.16 if row == 0 else 0.13 if row < 5 else 0.0)
 			return Vector3((along - 0.5) * x, at.y + (wave * 0.05 if row > 1 else 0.0), side * (at.x + shift))
 		for row: int in profile.size() - 1:
 			_tint = tints[row]
@@ -1118,11 +1167,11 @@ func _detail_canal(x: float, depth: float, z: float) -> void:
 				var corners: Array = [
 					place.call(column, row), place.call(column + 1, row), place.call(column + 1, row + 1), place.call(column, row + 1)]
 				_facet("earth", corners, Vector3(0, 1, -side * 0.6), Vector3.RIGHT)
-		for index: int in 9:
-			var radius: float = _random.randf_range(0.06, 0.13)
+		for index: int in 5:
+			var radius: float = _random.randf_range(0.04, 0.11)
 			_tint = STONES[_random.randi_range(0, STONES.size() - 1)]
 			var spot: Vector3 = Vector3(
-				_random.randf_range(-0.47, 0.47) * x, 0.01, side * (half + _random.randf_range(-0.06, 0.08)))
+				_random.randf_range(-0.47, 0.47) * x, 0.01, side * (half + _random.randf_range(-0.16, 0.3)))
 			_turned("stone", _at(spot.x, spot.y, spot.z, Basis(Vector3.UP, _random.randf() * TAU)), [
 				Vector2(0.01, -radius * 0.6), Vector2(radius, -radius * 0.3), Vector2(radius * 0.9, radius * 0.25), Vector2(0.01, radius * 0.55)],
 				7, 1.0, false, func(angle: float) -> float: return 0.88 + 0.16 * sin(angle * 2.0 + 0.7))
@@ -1131,3 +1180,167 @@ func _detail_canal(x: float, depth: float, z: float) -> void:
 		var at: float = (index - 2) * x * 0.19 + _random.randf_range(-0.2, 0.2)
 		_turned("stone", _at(at, -depth, _random.randf_range(-0.3, 0.3)), [
 			Vector2(0.01, -0.02), Vector2(0.09, 0.0), Vector2(0.07, 0.05), Vector2(0.01, 0.07)], 7)
+
+
+# --- Papan nama, ukiran, dan batu tegak ---
+
+## Papan nama berbingkai yang dipaku di dinding, dengan lambang timbul di tengahnya.
+func _sign(x: float, y: float, z: float) -> float:
+	_planking(Vector3.ZERO, Vector3.UP, Vector3.LEFT, Vector2(y - 0.04, x - 0.04), z * 0.6, 0.14, Color(0.78, 0.62, 0.5))
+	_tint = Color(0.62, 0.52, 0.46)
+	for side: float in [-1.0, 1.0]:
+		_beam("wood", Vector3(0, side * (y * 0.5 - 0.02), 0), Vector3(x, 0.05, z), 0.01)
+		_beam("wood", Vector3(side * (x * 0.5 - 0.02), 0, 0), Vector3(0.05, y, z), 0.01)
+	for side: float in [-1.0, 1.0]:
+		_tint = IRON
+		_beam("iron", Vector3(side * x * 0.36, y * 0.5 + 0.02, 0), Vector3(0.05, 0.12, z + 0.02), 0.008)
+	return z * 0.3
+
+
+## Kantong bekal.
+func _detail_signbag(x: float, y: float, z: float) -> void:
+	var front: float = _sign(x, y, z)
+	var unit: float = y * 0.62
+	_tint = Color(1.25, 1.05, 0.72)
+	_turned("burlap", _at(0, -unit * 0.62, front), [
+		Vector2(0.01, 0.0), Vector2(unit * 0.42, 0.02), Vector2(unit * 0.5, unit * 0.35), Vector2(unit * 0.36, unit * 0.75),
+		Vector2(unit * 0.12, unit * 0.95), Vector2(unit * 0.26, unit * 1.2), Vector2(0.01, unit * 1.14)], 14, 0.45)
+	_tint = Color(0.42, 0.2, 0.14)
+	_ring("rope", _at(0, unit * 0.33, front, Basis.from_scale(Vector3(1, 1, 0.5))), unit * 0.15, 0.014, 12)
+
+
+## Kristal Rune.
+func _detail_signrune(x: float, y: float, z: float) -> void:
+	var front: float = _sign(x, y, z)
+	var unit: float = y * 0.62
+	for entry: Array in [[0.0, 0.7, 0.0], [-0.42, 0.46, 0.5], [0.42, 0.46, -0.5]]:
+		_tint = Color(0.45, 0.78, 0.95) if entry[0] == 0.0 else Color(0.32, 0.58, 0.85)
+		var tall: float = unit * entry[1]
+		_turned("plain", _at(entry[0] * unit, -unit * 0.08, front + 0.01, Basis(Vector3.BACK, entry[2])), [
+			Vector2(0.002, -tall), Vector2(tall * 0.36, -tall * 0.2), Vector2(tall * 0.36, tall * 0.25), Vector2(0.002, tall)], 6, 0.5)
+
+
+## Perisai bertatah.
+func _detail_signshield(x: float, y: float, z: float) -> void:
+	var front: float = _sign(x, y, z)
+	var unit: float = y * 0.62
+	var turn: Basis = Basis(Vector3.RIGHT, PI * 0.5)
+	_tint = Color(0.5, 0.18, 0.15)
+	_turned("plain", _at(0, 0, front, turn), [Vector2(unit * 0.66, 0.0), Vector2(unit * 0.62, 0.02), Vector2(0.01, 0.05)], 20)
+	_tint = STEEL
+	_ring("iron", _at(0, 0, front + 0.015, turn), unit * 0.66, 0.018, 24)
+	_ball("iron", Transform3D(Basis.from_scale(Vector3(0.2, 0.2, 0.16) * unit), Vector3(0, 0, front + 0.05)))
+	for index: int in 6:
+		var angle: float = TAU * index / 6.0
+		_ball("iron", Transform3D(Basis.from_scale(Vector3.ONE * 0.013), Vector3(cos(angle) * unit * 0.45, sin(angle) * unit * 0.45, front + 0.035)), 6, 4)
+
+
+## Gelas berbusa.
+func _detail_signmug(x: float, y: float, z: float) -> void:
+	var front: float = _sign(x, y, z)
+	var unit: float = y * 0.62
+	_tint = Color(1.5, 1.05, 0.55)
+	_turned("wood", _at(-unit * 0.08, -unit * 0.6, front), [
+		Vector2(0.01, 0.0), Vector2(unit * 0.4, 0.0), Vector2(unit * 0.36, unit * 0.9), Vector2(0.01, unit * 0.9)], 14, 0.5, true)
+	_tint = STEEL
+	for level: float in [0.14, 0.7]:
+		_hoop("iron", unit * (level - 0.6), unit * 0.09, unit * 0.4, unit * 0.39, 0.006, 16,
+			_at(-unit * 0.08, 0, front, Basis.from_scale(Vector3(1, 1, 0.52))))
+	_tint = Color(0.96, 0.93, 0.85)
+	for offset: float in [-0.3, -0.05, 0.2]:
+		_ball("plain", Transform3D(Basis.from_scale(Vector3(0.2, 0.15, 0.14) * unit), Vector3((offset - 0.03) * unit, unit * 0.34, front + 0.01)), 10, 6)
+	_tint = Color(0.62, 0.42, 0.24)
+	var path: Array = []
+	for step: int in 7:
+		var angle: float = lerpf(PI * 0.5, -PI * 0.5, step / 6.0)
+		path.append(Vector3(unit * (0.3 + 0.32 * cos(angle)), unit * (-0.15 + 0.28 * sin(angle)), front + 0.01))
+	_tube("wood", path, [0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02], 6)
+
+
+## Paron dan palu.
+func _detail_signanvil(x: float, y: float, z: float) -> void:
+	var front: float = _sign(x, y, z)
+	var unit: float = y * 0.62
+	_tint = STEEL * 1.2
+	_beam("iron", Vector3(0, unit * 0.02, front + 0.01), Vector3(unit * 1.0, unit * 0.28, 0.06), 0.012)
+	_beam("iron", Vector3(0, -unit * 0.26, front + 0.01), Vector3(unit * 0.42, unit * 0.32, 0.05), 0.01)
+	_beam("iron", Vector3(0, -unit * 0.48, front + 0.01), Vector3(unit * 0.8, unit * 0.16, 0.06), 0.01)
+	_rod("iron", Vector3(-unit * 0.48, unit * 0.06, front + 0.01), Vector3(-unit * 0.86, unit * 0.12, front + 0.01), unit * 0.1, 0.006, 8)
+	_tint = Color(0.6, 0.42, 0.28)
+	_rod("wood", Vector3(unit * 0.05, unit * 0.32, front + 0.03), Vector3(unit * 0.62, unit * 0.62, front + 0.03), 0.014, 0.014, 6)
+	_tint = IRON
+	_beam("iron", Vector3(unit * 0.08, unit * 0.34, front + 0.03), Vector3(0.05, unit * 0.36, 0.05), 0.008, Basis(Vector3.BACK, 0.48))
+
+
+## Satu baris aksara terpahat selebar `x`; warnanya dari scene.
+func _detail_glyphs(x: float, y: float, z: float) -> void:
+	_tint = Color.WHITE
+	var count: int = maxi(2, roundi(x / 0.1))
+	var step: float = x / count
+	var tall: float = y * 1.35
+	for index: int in count:
+		var at: float = (index + 0.5) * step - x * 0.5
+		var turn: float = _random.randf_range(-0.5, 0.5)
+		_beam("shape", Vector3(at - step * 0.14, 0, 0), Vector3(0.018, tall, z), 0.004)
+		_beam("shape", Vector3(at + step * 0.08, tall * _random.randf_range(-0.2, 0.3), 0), Vector3(step * 0.55, 0.016, z), 0.004,
+			Basis(Vector3.BACK, turn))
+		if index % 3 != 1:
+			_beam("shape", Vector3(at + step * 0.24, 0, 0), Vector3(0.016, tall * 0.7, z), 0.004, Basis(Vector3.BACK, turn * 0.6))
+
+
+## Lempeng batu bertulis: tepinya aus, dan bidang tulisannya sedikit tenggelam di dalam bingkai.
+func _detail_stele(x: float, y: float, z: float) -> void:
+	var paint: Color = Color(0.5, 0.52, 0.6)
+	_tint = paint
+	_beam("stone", Vector3.ZERO, Vector3(x - 0.02, y, z - 0.05), 0.02)
+	for direction: float in [1.0, -1.0]:
+		var front: float = direction * (z * 0.5 - 0.03)
+		for side: float in [-1.0, 1.0]:
+			for part: int in 3:
+				_tint = _shade(paint * 1.08, 0.07)
+				_beam("stone", Vector3(side * (x * 0.5 - 0.055), (part - 1) * y / 3.0, front), Vector3(0.11, y / 3.0 - 0.006, 0.06), 0.016,
+					Basis.IDENTITY, 1.2)
+			_tint = _shade(paint * 1.08, 0.07)
+			_beam("stone", Vector3(0, side * (y * 0.5 - 0.055), front), Vector3(x - 0.22, 0.11, 0.06), 0.016, Basis.IDENTITY, 1.2)
+
+
+## Tugu persegi meruncing dari balok batu bersusun. Node-nya diputar 45 derajat, jadi sisinya ikut diputar di sini.
+func _detail_obelisk(bottom: float, top: float, height: float) -> void:
+	var turn: Basis = Basis(Vector3.UP, PI * 0.25)
+	if top < 0.05:
+		_tint = Color(0.6, 0.6, 0.66)
+		var peak: Vector3 = Vector3.UP * height * 0.5
+		for side: int in 4:
+			var first: Vector3 = Vector3(cos(side * PI * 0.5), 0, sin(side * PI * 0.5)) * bottom - peak
+			var second: Vector3 = Vector3(cos((side + 1) * PI * 0.5), 0, sin((side + 1) * PI * 0.5)) * bottom - peak
+			_facet("stone", [first, second, peak], first + second + Vector3.UP * 0.2, second - first)
+		return
+	var rows: int = 5
+	for row: int in rows:
+		var ratio: float = (row + 0.5) / rows
+		var width: float = lerpf(bottom, top, ratio) * sqrt(2.0)
+		_tint = _shade(Color(0.55, 0.55, 0.62), 0.09)
+		_beam("stone", Vector3.UP * ((ratio - 0.5) * height), Vector3(width, height / rows - 0.008, width), 0.035, turn, 1.0)
+	_tint = MORTAR
+	_turned("plain", Transform3D.IDENTITY, [Vector2(bottom * 0.9, -height * 0.5), Vector2(top * 0.9, height * 0.5)], 4)
+
+
+## Tudung tungku: lapisan batu yang makin menyempit ke arah cerobong.
+func _detail_hood(x: float, y: float, z: float) -> void:
+	var rows: int = 5
+	for row: int in rows:
+		var ratio: float = float(row) / (rows - 1)
+		var width: float = lerpf(x, x * 0.4, ratio)
+		var stones: int = maxi(2, roundi(width / 0.42))
+		for index: int in stones:
+			_tint = _stone_tint(0.0, false)
+			_beam("stone", Vector3(((index + 0.5) / stones - 0.5) * width, ((row + 0.5) / rows - 0.5) * y, lerpf(0.0, -z * 0.14, ratio)),
+				Vector3(width / stones - 0.008, y / rows - 0.006, lerpf(z, z * 0.62, ratio)), 0.03, Basis.IDENTITY, 1.0)
+
+
+## Bulu di pangkal anak panah: tiga helai tipis mengelilingi batangnya.
+func _detail_fletch(x: float, _y: float, z: float) -> void:
+	for index: int in 3:
+		_tint = Color(0.92, 0.88, 0.8) if index > 0 else Color(0.72, 0.24, 0.18)
+		var turn: Basis = Basis(Vector3.BACK, TAU * index / 3.0)
+		_beam("plain", turn * Vector3(0, x * 0.32, 0), Vector3(0.008, x * 0.42, z), 0.002, turn)

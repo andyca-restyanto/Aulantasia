@@ -51,6 +51,7 @@
 [ext_resource type="Script" path="res://scripts/world/DialogueFacing.gd" id="dialoguefacing"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Warehouse.tscn" id="warehouse"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Campfire.tscn" id="campfire"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/CookPot.tscn" id="cookpot"]
 [ext_resource type="Script" path="res://scripts/world/FlagVisibility.gd" id="flagvisibility"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/LighthouseGlow.tscn" id="lighthouseglow"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/FenceLow.tscn" id="fencelow"]
@@ -127,36 +128,6 @@ size = Vector3(1, 2, 4)
 [sub_resource type="PlaneMesh" id="BackdropSlope"]
 material = ExtResource("mat_sand")
 size = Vector2(170.0, 25.96)
-
-[sub_resource type="StandardMaterial3D" id="PotIron"]
-albedo_color = Color(0.2, 0.2, 0.23, 1)
-roughness = 0.5
-
-[sub_resource type="CylinderMesh" id="KitchenPotMesh"]
-material = SubResource("PotIron")
-top_radius = 0.62
-bottom_radius = 0.42
-height = 0.62
-radial_segments = 16
-
-[sub_resource type="StandardMaterial3D" id="PotSoup"]
-albedo_color = Color(0.86, 0.56, 0.24, 1)
-roughness = 0.9
-
-[sub_resource type="CylinderMesh" id="KitchenSoupMesh"]
-material = SubResource("PotSoup")
-top_radius = 0.55
-bottom_radius = 0.55
-height = 0.04
-radial_segments = 16
-
-[sub_resource type="BoxMesh" id="PotLeg1Mesh"]
-material = SubResource("PotIron")
-size = Vector3(0.08, 1.0, 0.08)
-
-[sub_resource type="BoxMesh" id="PotLeg2Mesh"]
-material = SubResource("PotIron")
-size = Vector3(0.08, 1.0, 0.08)
 
 [sub_resource type="PlaneMesh" id="Patch_NorthStreet1"]
 material = ExtResource("mat_patch_cobble")
@@ -1028,21 +999,8 @@ transform = Transform3D(0.9903, 0, 0.1392, 0, 1.0000, 0, -0.1392, 0, 0.9903, 34.
 [node name="KitchenFire" parent="Props" instance=ExtResource("campfire")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -6.000, 0.000, 5.000)
 
-[node name="KitchenPot" type="MeshInstance3D" parent="Props"]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -6.000, 0.780, 5.000)
-mesh = SubResource("KitchenPotMesh")
-
-[node name="KitchenSoup" type="MeshInstance3D" parent="Props"]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -6.000, 1.080, 5.000)
-mesh = SubResource("KitchenSoupMesh")
-
-[node name="PotLeg1" type="MeshInstance3D" parent="Props"]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -6.720, 0.500, 5.000)
-mesh = SubResource("PotLeg1Mesh")
-
-[node name="PotLeg2" type="MeshInstance3D" parent="Props"]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -5.280, 0.500, 5.000)
-mesh = SubResource("PotLeg2Mesh")
+[node name="KitchenPot" parent="Props" instance=ExtResource("cookpot")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -6.000, 0.000, 5.000)
 
 [node name="LighthouseLamp" type="Node3D" parent="Story"]
 script = ExtResource("flagvisibility")

@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/signbag_900_400_80.res" id="sign_board"]
 [ext_resource type="ArrayMesh" path="res://assets/meshes/detail/framed_3000_2400_2600.res" id="detail_1"]
 [ext_resource type="ArrayMesh" path="res://assets/meshes/detail/masonry_3080_400_2680.res" id="detail_2"]
 [ext_resource type="ArrayMesh" path="res://assets/meshes/detail/gable_plaster_2900_1140_2900.res" id="detail_3"]
@@ -17,11 +18,7 @@
 [ext_resource type="ArrayMesh" path="res://assets/meshes/detail/beam_45_700_60.res" id="detail_15"]
 [ext_resource type="ArrayMesh" path="res://assets/meshes/detail/beam_900_45_60.res" id="detail_16"]
 [ext_resource type="ArrayMesh" path="res://assets/meshes/detail/boards_1100_80_300.res" id="detail_17"]
-[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/chamfer_70_70_600.res" id="detail_18"]
-[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/boards_660_600_60.res" id="detail_19"]
 [ext_resource type="Material" path="res://assets/textures/mat_gold.tres" id="6_mat_gold"]
-[ext_resource type="Material" path="res://assets/textures/mat_iron.tres" id="8_mat_iron"]
-[ext_resource type="Material" path="res://assets/textures/mat_herb.tres" id="9_mat_herb"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_10"]
 material = ExtResource("6_mat_gold")
@@ -29,20 +26,6 @@ radius = 0.045
 height = 0.09
 radial_segments = 10
 rings = 5
-
-[sub_resource type="SphereMesh" id="SphereMesh_20"]
-material = ExtResource("9_mat_herb")
-radius = 0.17
-height = 0.3
-radial_segments = 10
-rings = 5
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_21"]
-material = ExtResource("6_mat_gold")
-top_radius = 0.08
-bottom_radius = 0.04
-height = 0.1
-radial_segments = 12
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_22"]
 size = Vector3(3.08, 2.4, 2.68)
@@ -141,22 +124,9 @@ mesh = ExtResource("detail_16")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.94, 1.42)
 mesh = ExtResource("detail_17")
 
-[node name="SignArm" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02, 2.3, 1.6)
-mesh = ExtResource("detail_18")
-surface_material_override/0 = ExtResource("8_mat_iron")
-
 [node name="SignBoard" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02, 1.95, 1.85)
-mesh = ExtResource("detail_19")
-
-[node name="IconBag" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02, 1.9, 1.92)
-mesh = SubResource("SphereMesh_20")
-
-[node name="IconKnot" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02, 2.08, 1.92)
-mesh = SubResource("CylinderMesh_21")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 1.9, 1.4)
+mesh = ExtResource("sign_board")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)

@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/signmug_1000_440_80.res" id="sign_board"]
 [ext_resource type="ArrayMesh" path="res://assets/meshes/detail/framed_6000_3000_3600.res" id="detail_1"]
 [ext_resource type="ArrayMesh" path="res://assets/meshes/detail/masonry_6100_600_3700.res" id="detail_2"]
 [ext_resource type="ArrayMesh" path="res://assets/meshes/detail/gable_plaster_4300_1940_6100.res" id="detail_3"]
@@ -16,10 +17,7 @@
 [ext_resource type="ArrayMesh" path="res://assets/meshes/detail/beam_90_800_120.res" id="detail_14"]
 [ext_resource type="ArrayMesh" path="res://assets/meshes/detail/beam_45_800_60.res" id="detail_15"]
 [ext_resource type="ArrayMesh" path="res://assets/meshes/detail/beam_1000_45_60.res" id="detail_16"]
-[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/chamfer_80_80_900.res" id="detail_17"]
-[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/boards_700_500_60.res" id="detail_18"]
 [ext_resource type="Material" path="res://assets/textures/mat_gold.tres" id="6_mat_gold"]
-[ext_resource type="Material" path="res://assets/textures/mat_iron.tres" id="8_mat_iron"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_10"]
 material = ExtResource("6_mat_gold")
@@ -149,14 +147,9 @@ mesh = ExtResource("detail_15")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 1.6, 1.88)
 mesh = ExtResource("detail_16")
 
-[node name="SignArm" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 2.6, 2.2)
-mesh = ExtResource("detail_17")
-surface_material_override/0 = ExtResource("8_mat_iron")
-
-[node name="Sign" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 2.2, 2.5)
-mesh = ExtResource("detail_18")
+[node name="SignBoard" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.26, 1.91)
+mesh = ExtResource("sign_board")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
