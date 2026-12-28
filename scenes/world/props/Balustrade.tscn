@@ -1,30 +1,9 @@
 [gd_scene format=3]
 
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/masonry_2000_120_260.res" id="detail_1"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/masonry_2000_100_240.res" id="detail_2"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/chamfer_140_310_140.res" id="detail_3"]
 [ext_resource type="Material" path="res://assets/textures/mat_stone_brick.tres" id="mat_stone_brick"]
-
-[sub_resource type="BoxMesh" id="BaseMesh"]
-material = ExtResource("mat_stone_brick")
-size = Vector3(2, 0.12, 0.26)
-
-[sub_resource type="BoxMesh" id="TopMesh"]
-material = ExtResource("mat_stone_brick")
-size = Vector3(2, 0.1, 0.24)
-
-[sub_resource type="BoxMesh" id="Baluster1Mesh"]
-material = ExtResource("mat_stone_brick")
-size = Vector3(0.14, 0.31, 0.14)
-
-[sub_resource type="BoxMesh" id="Baluster2Mesh"]
-material = ExtResource("mat_stone_brick")
-size = Vector3(0.14, 0.31, 0.14)
-
-[sub_resource type="BoxMesh" id="Baluster3Mesh"]
-material = ExtResource("mat_stone_brick")
-size = Vector3(0.14, 0.31, 0.14)
-
-[sub_resource type="BoxMesh" id="Baluster4Mesh"]
-material = ExtResource("mat_stone_brick")
-size = Vector3(0.14, 0.31, 0.14)
 
 [sub_resource type="BoxShape3D" id="Collider"]
 size = Vector3(2, 1, 0.26)
@@ -33,27 +12,31 @@ size = Vector3(2, 1, 0.26)
 
 [node name="Base" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.060, 0.000)
-mesh = SubResource("BaseMesh")
+mesh = ExtResource("detail_1")
 
 [node name="Top" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.460, 0.000)
-mesh = SubResource("TopMesh")
+mesh = ExtResource("detail_2")
 
 [node name="Baluster1" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -0.750, 0.265, 0.000)
-mesh = SubResource("Baluster1Mesh")
+mesh = ExtResource("detail_3")
+surface_material_override/0 = ExtResource("mat_stone_brick")
 
 [node name="Baluster2" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -0.250, 0.265, 0.000)
-mesh = SubResource("Baluster2Mesh")
+mesh = ExtResource("detail_3")
+surface_material_override/0 = ExtResource("mat_stone_brick")
 
 [node name="Baluster3" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.250, 0.265, 0.000)
-mesh = SubResource("Baluster3Mesh")
+mesh = ExtResource("detail_3")
+surface_material_override/0 = ExtResource("mat_stone_brick")
 
 [node name="Baluster4" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.750, 0.265, 0.000)
-mesh = SubResource("Baluster4Mesh")
+mesh = ExtResource("detail_3")
+surface_material_override/0 = ExtResource("mat_stone_brick")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.500, 0.000)

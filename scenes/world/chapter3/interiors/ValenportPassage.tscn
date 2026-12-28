@@ -1,10 +1,15 @@
 [gd_scene format=3]
 
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/masonry_18400_2800_200.res" id="detail_1"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/masonry_200_2760_4400.res" id="detail_2"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/slabs_18400_300_240.res" id="detail_3"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/beam_260_2740_300.res" id="detail_4"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/beam_220_220_1500.res" id="detail_5"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/beam_200_2100_260.res" id="detail_6"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/beam_1700_220_320.res" id="detail_7"]
 [ext_resource type="Script" path="res://scripts/world/HD2DWorldEnvironment.gd" id="hd2dworldenvironment"]
 [ext_resource type="Material" path="res://assets/textures/mat_cobble.tres" id="mat_cobble"]
-[ext_resource type="Material" path="res://assets/textures/mat_stone_brick.tres" id="mat_stone_brick"]
 [ext_resource type="Material" path="res://assets/textures/mat_cave_rock.tres" id="mat_cave_rock"]
-[ext_resource type="Material" path="res://assets/textures/mat_wood.tres" id="mat_wood"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Torch.tscn" id="torch"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Crate.tscn" id="crate"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Barrel.tscn" id="barrel"]
@@ -23,57 +28,9 @@
 material = ExtResource("mat_cobble")
 size = Vector3(18, 0.2, 4.4)
 
-[sub_resource type="BoxMesh" id="BoxMesh_2"]
-material = ExtResource("mat_stone_brick")
-size = Vector3(18.4, 2.8, 0.2)
-
-[sub_resource type="BoxMesh" id="BoxMesh_3"]
-material = ExtResource("mat_stone_brick")
-size = Vector3(0.2, 2.76, 4.4)
-
-[sub_resource type="BoxMesh" id="BoxMesh_4"]
-material = ExtResource("mat_stone_brick")
-size = Vector3(0.2, 2.76, 4.4)
-
-[sub_resource type="BoxMesh" id="BoxMesh_5"]
-material = ExtResource("mat_stone_brick")
-size = Vector3(18.4, 0.3, 0.24)
-
 [sub_resource type="BoxMesh" id="BoxMesh_6"]
 material = ExtResource("mat_cave_rock")
 size = Vector3(18.4, 0.2, 1.6)
-
-[sub_resource type="BoxMesh" id="BoxMesh_7"]
-material = ExtResource("mat_wood")
-size = Vector3(0.26, 2.74, 0.3)
-
-[sub_resource type="BoxMesh" id="BoxMesh_8"]
-material = ExtResource("mat_wood")
-size = Vector3(0.22, 0.22, 1.5)
-
-[sub_resource type="BoxMesh" id="BoxMesh_9"]
-material = ExtResource("mat_wood")
-size = Vector3(0.26, 2.74, 0.3)
-
-[sub_resource type="BoxMesh" id="BoxMesh_10"]
-material = ExtResource("mat_wood")
-size = Vector3(0.22, 0.22, 1.5)
-
-[sub_resource type="BoxMesh" id="BoxMesh_11"]
-material = ExtResource("mat_wood")
-size = Vector3(0.26, 2.74, 0.3)
-
-[sub_resource type="BoxMesh" id="BoxMesh_12"]
-material = ExtResource("mat_wood")
-size = Vector3(0.22, 0.22, 1.5)
-
-[sub_resource type="BoxMesh" id="BoxMesh_13"]
-material = ExtResource("mat_wood")
-size = Vector3(0.26, 2.74, 0.3)
-
-[sub_resource type="BoxMesh" id="BoxMesh_14"]
-material = ExtResource("mat_wood")
-size = Vector3(0.22, 0.22, 1.5)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_15"]
 size = Vector3(22, 1, 9)
@@ -105,33 +62,9 @@ size = Vector3(0.34, 0.012, 0.24)
 material = ExtResource("mat_black_hull")
 size = Vector3(1.1, 2.0, 0.1)
 
-[sub_resource type="BoxMesh" id="BoxMesh_23"]
-material = ExtResource("mat_wood")
-size = Vector3(0.2, 2.1, 0.26)
-
-[sub_resource type="BoxMesh" id="BoxMesh_24"]
-material = ExtResource("mat_wood")
-size = Vector3(0.2, 2.1, 0.26)
-
-[sub_resource type="BoxMesh" id="BoxMesh_25"]
-material = ExtResource("mat_wood")
-size = Vector3(1.7, 0.22, 0.32)
-
 [sub_resource type="BoxMesh" id="BoxMesh_26"]
 material = ExtResource("mat_black_hull")
 size = Vector3(1.1, 2.0, 0.1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_27"]
-material = ExtResource("mat_wood")
-size = Vector3(0.2, 2.1, 0.26)
-
-[sub_resource type="BoxMesh" id="BoxMesh_28"]
-material = ExtResource("mat_wood")
-size = Vector3(0.2, 2.1, 0.26)
-
-[sub_resource type="BoxMesh" id="BoxMesh_29"]
-material = ExtResource("mat_wood")
-size = Vector3(1.7, 0.22, 0.32)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_30"]
 size = Vector3(1.2, 2, 4.2)
@@ -177,19 +110,19 @@ mesh = SubResource("BoxMesh_1")
 
 [node name="WallBack" type="MeshInstance3D" parent="Room"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, -2.3)
-mesh = SubResource("BoxMesh_2")
+mesh = ExtResource("detail_1")
 
 [node name="WallL" type="MeshInstance3D" parent="Room"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.1, 1.38, 0)
-mesh = SubResource("BoxMesh_3")
+mesh = ExtResource("detail_2")
 
 [node name="WallR" type="MeshInstance3D" parent="Room"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.1, 1.38, 0)
-mesh = SubResource("BoxMesh_4")
+mesh = ExtResource("detail_2")
 
 [node name="Curb" type="MeshInstance3D" parent="Room"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 2.32)
-mesh = SubResource("BoxMesh_5")
+mesh = ExtResource("detail_3")
 
 [node name="FrontEarth" type="MeshInstance3D" parent="Room"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.18, 3.24)
@@ -197,35 +130,35 @@ mesh = SubResource("BoxMesh_6")
 
 [node name="Post0" type="MeshInstance3D" parent="Room"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, 1.37, -2.07)
-mesh = SubResource("BoxMesh_7")
+mesh = ExtResource("detail_4")
 
 [node name="Beam0" type="MeshInstance3D" parent="Room"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, 2.6, -1.2)
-mesh = SubResource("BoxMesh_8")
+mesh = ExtResource("detail_5")
 
 [node name="Post1" type="MeshInstance3D" parent="Room"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 1.37, -2.07)
-mesh = SubResource("BoxMesh_9")
+mesh = ExtResource("detail_4")
 
 [node name="Beam1" type="MeshInstance3D" parent="Room"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 2.6, -1.2)
-mesh = SubResource("BoxMesh_10")
+mesh = ExtResource("detail_5")
 
 [node name="Post2" type="MeshInstance3D" parent="Room"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 1.37, -2.07)
-mesh = SubResource("BoxMesh_11")
+mesh = ExtResource("detail_4")
 
 [node name="Beam2" type="MeshInstance3D" parent="Room"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 2.6, -1.2)
-mesh = SubResource("BoxMesh_12")
+mesh = ExtResource("detail_5")
 
 [node name="Post3" type="MeshInstance3D" parent="Room"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 1.37, -2.07)
-mesh = SubResource("BoxMesh_13")
+mesh = ExtResource("detail_4")
 
 [node name="Beam3" type="MeshInstance3D" parent="Room"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 2.6, -1.2)
-mesh = SubResource("BoxMesh_14")
+mesh = ExtResource("detail_5")
 
 [node name="FloorShape" type="CollisionShape3D" parent="Room"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
@@ -311,15 +244,15 @@ mesh = SubResource("BoxMesh_22")
 
 [node name="ArchiveDoorJambL" type="MeshInstance3D" parent="Room"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.05, 1.05, -2.12)
-mesh = SubResource("BoxMesh_23")
+mesh = ExtResource("detail_6")
 
 [node name="ArchiveDoorJambR" type="MeshInstance3D" parent="Room"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.75, 1.05, -2.12)
-mesh = SubResource("BoxMesh_24")
+mesh = ExtResource("detail_6")
 
 [node name="ArchiveDoorLintel" type="MeshInstance3D" parent="Room"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.4, 2.2, -2.09)
-mesh = SubResource("BoxMesh_25")
+mesh = ExtResource("detail_7")
 
 [node name="ArchiveDoor" parent="Story" instance=ExtResource("doorportal3d")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.4, 0, -1.85)
@@ -334,15 +267,15 @@ mesh = SubResource("BoxMesh_26")
 
 [node name="WaterwayDoorJambL" type="MeshInstance3D" parent="Room"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.75, 1.05, -2.12)
-mesh = SubResource("BoxMesh_27")
+mesh = ExtResource("detail_6")
 
 [node name="WaterwayDoorJambR" type="MeshInstance3D" parent="Room"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.05, 1.05, -2.12)
-mesh = SubResource("BoxMesh_28")
+mesh = ExtResource("detail_6")
 
 [node name="WaterwayDoorLintel" type="MeshInstance3D" parent="Room"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.4, 2.2, -2.09)
-mesh = SubResource("BoxMesh_29")
+mesh = ExtResource("detail_7")
 
 [node name="WaterwayDoor" parent="Story" instance=ExtResource("doorportal3d")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.4, 0, -1.85)

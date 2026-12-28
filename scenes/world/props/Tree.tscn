@@ -1,22 +1,9 @@
 [gd_scene format=3]
 
-[ext_resource type="Material" path="res://assets/textures/mat_bark.tres" id="1_mat_bark"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/trunk_280_160_1800.res" id="detail_1"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/trunk_110_70_1000.res" id="detail_2"]
 [ext_resource type="Material" path="res://assets/textures/mat_leaf.tres" id="2_mat_leaf"]
 [ext_resource type="Material" path="res://assets/textures/mat_leaf_shell.tres" id="3_mat_leaf_shell"]
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_1"]
-material = ExtResource("1_mat_bark")
-top_radius = 0.16
-bottom_radius = 0.28
-height = 1.8
-radial_segments = 12
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_2"]
-material = ExtResource("1_mat_bark")
-top_radius = 0.07
-bottom_radius = 0.11
-height = 1
-radial_segments = 12
 
 [sub_resource type="SphereMesh" id="SphereMesh_3"]
 material = ExtResource("2_mat_leaf")
@@ -95,15 +82,15 @@ size = Vector3(0.5, 1.8, 0.5)
 
 [node name="Trunk" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
-mesh = SubResource("CylinderMesh_1")
+mesh = ExtResource("detail_1")
 
 [node name="BranchA" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.7071, 0.7071, 0, -0.7071, 0.7071, 0, 0, 0, 1, 0.32, 1.8, 0)
-mesh = SubResource("CylinderMesh_2")
+mesh = ExtResource("detail_2")
 
 [node name="BranchB" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.6691, -0.7431, 0, 0.7431, 0.6691, 0, 0, 0, 1, -0.32, 1.7, 0)
-mesh = SubResource("CylinderMesh_2")
+mesh = ExtResource("detail_2")
 
 [node name="Crown" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.75, 0)

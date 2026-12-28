@@ -1,14 +1,10 @@
 [gd_scene format=3]
 
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/post_80_50_2200.res" id="detail_1"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/chamfer_340_50_340.res" id="detail_2"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/chamfer_30_380_30.res" id="detail_3"]
 [ext_resource type="Material" path="res://assets/textures/mat_iron.tres" id="1_mat_iron"]
 [ext_resource type="Material" path="res://assets/textures/mat_window_glow.tres" id="2_mat_window_glow"]
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_1"]
-material = ExtResource("1_mat_iron")
-top_radius = 0.05
-bottom_radius = 0.08
-height = 2.2
-radial_segments = 12
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_2"]
 material = ExtResource("1_mat_iron")
@@ -21,20 +17,12 @@ radial_segments = 12
 material = ExtResource("2_mat_window_glow")
 size = Vector3(0.24, 0.34, 0.24)
 
-[sub_resource type="BoxMesh" id="BoxMesh_4"]
-material = ExtResource("1_mat_iron")
-size = Vector3(0.34, 0.05, 0.34)
-
 [sub_resource type="CylinderMesh" id="CylinderMesh_5"]
 material = ExtResource("1_mat_iron")
 top_radius = 0
 bottom_radius = 0.28
 height = 0.2
 radial_segments = 12
-
-[sub_resource type="BoxMesh" id="BoxMesh_6"]
-material = ExtResource("1_mat_iron")
-size = Vector3(0.03, 0.38, 0.03)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7"]
 size = Vector3(0.2, 2, 0.2)
@@ -43,7 +31,8 @@ size = Vector3(0.2, 2, 0.2)
 
 [node name="Pole" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
-mesh = SubResource("CylinderMesh_1")
+mesh = ExtResource("detail_1")
+surface_material_override/0 = ExtResource("1_mat_iron")
 
 [node name="Foot" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09, 0)
@@ -56,7 +45,8 @@ cast_shadow = 0
 
 [node name="Tray" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.11, 0)
-mesh = SubResource("BoxMesh_4")
+mesh = ExtResource("detail_2")
+surface_material_override/0 = ExtResource("1_mat_iron")
 cast_shadow = 0
 
 [node name="Cap" type="MeshInstance3D" parent="."]
@@ -66,22 +56,26 @@ cast_shadow = 0
 
 [node name="Bar" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.13, 2.3, -0.13)
-mesh = SubResource("BoxMesh_6")
+mesh = ExtResource("detail_3")
+surface_material_override/0 = ExtResource("1_mat_iron")
 cast_shadow = 0
 
 [node name="Bar2" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.13, 2.3, 0.13)
-mesh = SubResource("BoxMesh_6")
+mesh = ExtResource("detail_3")
+surface_material_override/0 = ExtResource("1_mat_iron")
 cast_shadow = 0
 
 [node name="Bar3" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.13, 2.3, -0.13)
-mesh = SubResource("BoxMesh_6")
+mesh = ExtResource("detail_3")
+surface_material_override/0 = ExtResource("1_mat_iron")
 cast_shadow = 0
 
 [node name="Bar4" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.13, 2.3, 0.13)
-mesh = SubResource("BoxMesh_6")
+mesh = ExtResource("detail_3")
+surface_material_override/0 = ExtResource("1_mat_iron")
 cast_shadow = 0
 
 [node name="Light" type="OmniLight3D" parent="."]

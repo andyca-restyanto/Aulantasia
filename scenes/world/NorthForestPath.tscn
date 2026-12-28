@@ -1,9 +1,11 @@
 [gd_scene format=3]
 
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/beam_2900_160_160.res" id="detail_1"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/beam_100_100_4200.res" id="detail_2"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/beam_60_60_4200.res" id="detail_3"]
 [ext_resource type="PackedScene" path="res://scenes/world/FieldBase.tscn" id="1_fieldbase"]
 [ext_resource type="Script" path="res://scripts/world/HD2DWorldEnvironment.gd" id="2_hd2dworldenvironment"]
 [ext_resource type="Material" path="res://assets/textures/mat_planks.tres" id="3_mat_planks"]
-[ext_resource type="Material" path="res://assets/textures/mat_wood.tres" id="4_mat_wood"]
 [ext_resource type="Material" path="res://assets/textures/mat_bark.tres" id="5_mat_bark"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/LightShaft.tscn" id="6_lightshaft"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Rock.tscn" id="7_rock"]
@@ -44,18 +46,6 @@ size = Vector3(22.4, 4, 3.4)
 [sub_resource type="BoxMesh" id="BoxMesh_5"]
 material = ExtResource("3_mat_planks")
 size = Vector3(2.9, 0.16, 4.1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_6"]
-material = ExtResource("4_mat_wood")
-size = Vector3(2.9, 0.16, 0.16)
-
-[sub_resource type="BoxMesh" id="BoxMesh_7"]
-material = ExtResource("4_mat_wood")
-size = Vector3(0.1, 0.1, 4.2)
-
-[sub_resource type="BoxMesh" id="BoxMesh_8"]
-material = ExtResource("4_mat_wood")
-size = Vector3(0.06, 0.06, 4.2)
 
 [sub_resource type="BoxMesh" id="BoxMesh_9"]
 material = ExtResource("5_mat_bark")
@@ -204,19 +194,19 @@ mesh = SubResource("BoxMesh_5")
 
 [node name="BridgeBeam" type="MeshInstance3D" parent="Props"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, -1.4)
-mesh = SubResource("BoxMesh_6")
+mesh = ExtResource("detail_1")
 
 [node name="BridgeBeam2" type="MeshInstance3D" parent="Props"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 2.4)
-mesh = SubResource("BoxMesh_6")
+mesh = ExtResource("detail_1")
 
 [node name="BridgeRail" type="MeshInstance3D" parent="Props"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0.72, 0.5)
-mesh = SubResource("BoxMesh_7")
+mesh = ExtResource("detail_2")
 
 [node name="BridgeRailLow" type="MeshInstance3D" parent="Props"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0.4, 0.5)
-mesh = SubResource("BoxMesh_8")
+mesh = ExtResource("detail_3")
 
 [node name="BridgePost" type="MeshInstance3D" parent="Props"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, -0.1, -1.45)
@@ -236,11 +226,11 @@ mesh = SubResource("BoxMesh_9")
 
 [node name="BridgeRail2" type="MeshInstance3D" parent="Props"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0.72, 0.5)
-mesh = SubResource("BoxMesh_7")
+mesh = ExtResource("detail_2")
 
 [node name="BridgeRailLow2" type="MeshInstance3D" parent="Props"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0.4, 0.5)
-mesh = SubResource("BoxMesh_8")
+mesh = ExtResource("detail_3")
 
 [node name="BridgePost5" type="MeshInstance3D" parent="Props"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, -0.1, -1.45)

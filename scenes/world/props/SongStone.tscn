@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
-
-
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/chamfer_1200_200_600.res" id="detail_1"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/chamfer_940_1340_260.res" id="detail_2"]
 [sub_resource type="StandardMaterial3D" id="Stone"]
 albedo_color = Color(0.44, 0.43, 0.5, 1)
 roughness = 0.9
@@ -13,14 +13,6 @@ roughness = 0.4
 [sub_resource type="StandardMaterial3D" id="BaseStone"]
 albedo_color = Color(0.34, 0.33, 0.38, 1)
 roughness = 0.9
-
-[sub_resource type="BoxMesh" id="BaseMesh"]
-material = SubResource("BaseStone")
-size = Vector3(1.2, 0.2, 0.6)
-
-[sub_resource type="BoxMesh" id="SlabMesh"]
-material = SubResource("Stone")
-size = Vector3(0.94, 1.34, 0.26)
 
 [sub_resource type="PrismMesh" id="CrownMesh"]
 material = SubResource("Stone")
@@ -49,11 +41,13 @@ size = Vector3(1.2, 1.8, 0.6)
 
 [node name="Base" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.100, 0.000)
-mesh = SubResource("BaseMesh")
+mesh = ExtResource("detail_1")
+surface_material_override/0 = SubResource("BaseStone")
 
 [node name="Slab" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.850, 0.000)
-mesh = SubResource("SlabMesh")
+mesh = ExtResource("detail_2")
+surface_material_override/0 = SubResource("Stone")
 
 [node name="Crown" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.680, 0.000)

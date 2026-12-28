@@ -1,16 +1,9 @@
 [gd_scene format=3]
 
-[ext_resource type="Material" path="res://assets/textures/mat_rock.tres" id="1_mat_rock"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/drum_420_340_700.res" id="detail_1"]
 [ext_resource type="Material" path="res://assets/textures/mat_cloth_purple.tres" id="2_mat_cloth_purple"]
 [ext_resource type="Material" path="res://assets/textures/mat_crystal.tres" id="3_mat_crystal"]
 [ext_resource type="Material" path="res://assets/textures/mat_gold.tres" id="4_mat_gold"]
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_1"]
-material = ExtResource("1_mat_rock")
-top_radius = 0.34
-bottom_radius = 0.42
-height = 0.7
-radial_segments = 12
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_2"]
 material = ExtResource("2_mat_cloth_purple")
@@ -47,7 +40,7 @@ size = Vector3(0.8, 1, 0.8)
 
 [node name="Base" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
-mesh = SubResource("CylinderMesh_1")
+mesh = ExtResource("detail_1")
 
 [node name="Cloth" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)

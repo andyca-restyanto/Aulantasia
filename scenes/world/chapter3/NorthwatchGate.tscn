@@ -1,5 +1,8 @@
 [gd_scene format=3]
 
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/cladding_3600_3200_300.res" id="detail_1"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/chamfer_3600_200_80.res" id="detail_2"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/rubble_4600_500_700.res" id="detail_3"]
 [ext_resource type="PackedScene" path="res://scenes/world/FieldBase.tscn" id="fieldbase"]
 [ext_resource type="Script" path="res://scripts/world/HD2DWorldEnvironment.gd" id="hd2dworldenvironment"]
 [ext_resource type="Material" path="res://assets/textures/mat_snow.tres" id="mat_snow"]
@@ -11,9 +14,7 @@
 [ext_resource type="PackedScene" path="res://scenes/world/props/FortWall.tscn" id="fortwall"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/FortTower.tscn" id="forttower"]
 [ext_resource type="Script" path="res://scripts/world/FlagBarrier.gd" id="flagbarrier"]
-[ext_resource type="Material" path="res://assets/textures/mat_wood.tres" id="mat_wood"]
 [ext_resource type="Material" path="res://assets/textures/mat_iron.tres" id="mat_iron"]
-[ext_resource type="Material" path="res://assets/textures/mat_rock.tres" id="mat_rock"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/WoodcutterHut.tscn" id="woodcutterhut"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/WatchTower.tscn" id="watchtower"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Barricade.tscn" id="barricade"]
@@ -53,28 +54,8 @@ size = Vector3(3.6, 2, 1)
 material = ExtResource("mat_patch_dirt")
 size = Vector2(3.2, 23)
 
-[sub_resource type="BoxMesh" id="BoxMesh_8"]
-material = ExtResource("mat_wood")
-size = Vector3(3.6, 3.2, 0.3)
-
-[sub_resource type="BoxMesh" id="BoxMesh_9"]
-material = ExtResource("mat_iron")
-size = Vector3(3.6, 0.2, 0.08)
-
-[sub_resource type="BoxMesh" id="BoxMesh_10"]
-material = ExtResource("mat_iron")
-size = Vector3(3.6, 0.2, 0.08)
-
-[sub_resource type="BoxMesh" id="BoxMesh_11"]
-material = ExtResource("mat_iron")
-size = Vector3(3.6, 0.2, 0.08)
-
 [sub_resource type="BoxShape3D" id="BoxShape3D_12"]
 size = Vector3(3.6, 4, 0.6)
-
-[sub_resource type="BoxMesh" id="BoxMesh_13"]
-material = ExtResource("mat_rock")
-size = Vector3(4.6, 0.5, 0.7)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_14"]
 size = Vector3(6, 2, 1)
@@ -252,19 +233,22 @@ blocked_by_flag = "ch3_northwatch_opened"
 
 [node name="GateLeaf" type="MeshInstance3D" parent="Story/GateBarrier"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1.6, -11.9)
-mesh = SubResource("BoxMesh_8")
+mesh = ExtResource("detail_1")
 
 [node name="GateBand" type="MeshInstance3D" parent="Story/GateBarrier"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.6, -11.72)
-mesh = SubResource("BoxMesh_9")
+mesh = ExtResource("detail_2")
+surface_material_override/0 = ExtResource("mat_iron")
 
 [node name="GateBand2" type="MeshInstance3D" parent="Story/GateBarrier"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1.7, -11.72)
-mesh = SubResource("BoxMesh_10")
+mesh = ExtResource("detail_2")
+surface_material_override/0 = ExtResource("mat_iron")
 
 [node name="GateBand3" type="MeshInstance3D" parent="Story/GateBarrier"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2.8, -11.72)
-mesh = SubResource("BoxMesh_11")
+mesh = ExtResource("detail_2")
+surface_material_override/0 = ExtResource("mat_iron")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Story/GateBarrier"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2, -11.9)
@@ -272,7 +256,7 @@ shape = SubResource("BoxShape3D_12")
 
 [node name="GateBeam" type="MeshInstance3D" parent="Props"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 3.5, -11.9)
-mesh = SubResource("BoxMesh_13")
+mesh = ExtResource("detail_3")
 
 [node name="WoodcutterHut" parent="Props" instance=ExtResource("woodcutterhut")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -9.4, 0, -6.6)

@@ -1,5 +1,15 @@
 [gd_scene format=3]
 
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/boards_1700_100_4000.res" id="detail_1"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/beam_70_60_4000.res" id="detail_2"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/beam_90_950_90.res" id="detail_3"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/boards_1700_100_3600.res" id="detail_4"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/beam_70_60_3600.res" id="detail_5"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/boards_1700_100_5400.res" id="detail_6"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/beam_70_60_5400.res" id="detail_7"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/boards_900_80_2000.res" id="detail_8"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/pole_60_50_900.res" id="detail_9"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/pole_120_120_800.res" id="detail_10"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Rowboat.tscn" id="rowboat"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Ship.tscn" id="ship"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Rock.tscn" id="rock"]
@@ -9,8 +19,6 @@
 [ext_resource type="PackedScene" path="res://scenes/world/props/Crate.tscn" id="crate"]
 [ext_resource type="PackedScene" path="res://scenes/world/WorldSignpost.tscn" id="sign"]
 [ext_resource type="PackedScene" path="res://scenes/world/LocationPortal3D.tscn" id="portal"]
-[ext_resource type="Material" path="res://assets/textures/mat_planks.tres" id="planks"]
-[ext_resource type="Material" path="res://assets/textures/mat_wood.tres" id="wood"]
 [ext_resource type="Material" path="res://assets/textures/mat_black_hull.tres" id="iron"]
 [ext_resource type="Script" path="res://scripts/world/FlagVisibility.gd" id="flag"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/NorthGate.tscn" id="south_northgate"]
@@ -26,66 +34,12 @@ data = PackedVector3Array(28.25, 0, -10.04, 28.09, 0, -10.00, 28.09, 2.5, -10.00
 [sub_resource type="BoxShape3D" id="post_shape"]
 size = Vector3(0.3, 1, 0.3)
 
-[sub_resource type="BoxMesh" id="post"]
-material = ExtResource("wood")
-size = Vector3(0.09, 0.95, 0.09)
-
-[sub_resource type="BoxMesh" id="pier"]
-material = ExtResource("planks")
-size = Vector3(0.9, 0.08, 2)
-
-[sub_resource type="CylinderMesh" id="pile"]
-material = ExtResource("wood")
-top_radius = 0.05
-bottom_radius = 0.06
-height = 0.9
-radial_segments = 8
-
 [sub_resource type="TorusMesh" id="link"]
 material = ExtResource("iron")
 inner_radius = 0.07
 outer_radius = 0.14
 rings = 10
 ring_segments = 6
-
-[sub_resource type="CylinderMesh" id="boom"]
-material = ExtResource("wood")
-top_radius = 0.12
-bottom_radius = 0.12
-height = 0.8
-radial_segments = 8
-
-[sub_resource type="BoxMesh" id="deck_Gildencross"]
-material = ExtResource("planks")
-size = Vector3(1.7, 0.1, 4.0)
-
-[sub_resource type="BoxMesh" id="rail_Gildencross"]
-material = ExtResource("wood")
-size = Vector3(0.07, 0.06, 4.0)
-
-[sub_resource type="BoxMesh" id="deck_Frostgate"]
-material = ExtResource("planks")
-size = Vector3(1.7, 0.1, 3.6)
-
-[sub_resource type="BoxMesh" id="rail_Frostgate"]
-material = ExtResource("wood")
-size = Vector3(0.07, 0.06, 3.6)
-
-[sub_resource type="BoxMesh" id="deck_CaelumSpire"]
-material = ExtResource("planks")
-size = Vector3(1.7, 0.1, 5.4)
-
-[sub_resource type="BoxMesh" id="rail_CaelumSpire"]
-material = ExtResource("wood")
-size = Vector3(0.07, 0.06, 5.4)
-
-[sub_resource type="BoxMesh" id="deck_SolisAcre"]
-material = ExtResource("planks")
-size = Vector3(1.7, 0.1, 4.0)
-
-[sub_resource type="BoxMesh" id="rail_SolisAcre"]
-material = ExtResource("wood")
-size = Vector3(0.07, 0.06, 4.0)
 
 [node name="CentralRivers" type="Node3D"]
 
@@ -105,211 +59,211 @@ transform = Transform3D(0.9487, 0, 0.3162, 0, 1.0000, 0, -0.3162, 0, 0.9487, 30.
 
 [node name="Deck" type="MeshInstance3D" parent="Bridges/Gildencross"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, -0.030, 0.000)
-mesh = SubResource("deck_Gildencross")
+mesh = ExtResource("detail_1")
 
 [node name="RailL" type="MeshInstance3D" parent="Bridges/Gildencross"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -0.800, 0.420, 0.000)
-mesh = SubResource("rail_Gildencross")
+mesh = ExtResource("detail_2")
 
 [node name="PostL0" type="MeshInstance3D" parent="Bridges/Gildencross"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -0.800, 0.020, -1.900)
-mesh = SubResource("post")
+mesh = ExtResource("detail_3")
 
 [node name="PostL1" type="MeshInstance3D" parent="Bridges/Gildencross"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -0.800, 0.020, -0.633)
-mesh = SubResource("post")
+mesh = ExtResource("detail_3")
 
 [node name="PostL2" type="MeshInstance3D" parent="Bridges/Gildencross"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -0.800, 0.020, 0.633)
-mesh = SubResource("post")
+mesh = ExtResource("detail_3")
 
 [node name="PostL3" type="MeshInstance3D" parent="Bridges/Gildencross"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -0.800, 0.020, 1.900)
-mesh = SubResource("post")
+mesh = ExtResource("detail_3")
 
 [node name="RailR" type="MeshInstance3D" parent="Bridges/Gildencross"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.800, 0.420, 0.000)
-mesh = SubResource("rail_Gildencross")
+mesh = ExtResource("detail_2")
 
 [node name="PostR0" type="MeshInstance3D" parent="Bridges/Gildencross"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.800, 0.020, -1.900)
-mesh = SubResource("post")
+mesh = ExtResource("detail_3")
 
 [node name="PostR1" type="MeshInstance3D" parent="Bridges/Gildencross"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.800, 0.020, -0.633)
-mesh = SubResource("post")
+mesh = ExtResource("detail_3")
 
 [node name="PostR2" type="MeshInstance3D" parent="Bridges/Gildencross"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.800, 0.020, 0.633)
-mesh = SubResource("post")
+mesh = ExtResource("detail_3")
 
 [node name="PostR3" type="MeshInstance3D" parent="Bridges/Gildencross"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.800, 0.020, 1.900)
-mesh = SubResource("post")
+mesh = ExtResource("detail_3")
 
 [node name="Frostgate" type="Node3D" parent="Bridges"]
 transform = Transform3D(0.1724, 0, 0.9850, 0, 1.0000, 0, -0.9850, 0, 0.1724, 42.350, 0.000, 5.060)
 
 [node name="Deck" type="MeshInstance3D" parent="Bridges/Frostgate"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, -0.030, 0.000)
-mesh = SubResource("deck_Frostgate")
+mesh = ExtResource("detail_4")
 
 [node name="RailL" type="MeshInstance3D" parent="Bridges/Frostgate"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -0.800, 0.420, 0.000)
-mesh = SubResource("rail_Frostgate")
+mesh = ExtResource("detail_5")
 
 [node name="PostL0" type="MeshInstance3D" parent="Bridges/Frostgate"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -0.800, 0.020, -1.700)
-mesh = SubResource("post")
+mesh = ExtResource("detail_3")
 
 [node name="PostL1" type="MeshInstance3D" parent="Bridges/Frostgate"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -0.800, 0.020, -0.567)
-mesh = SubResource("post")
+mesh = ExtResource("detail_3")
 
 [node name="PostL2" type="MeshInstance3D" parent="Bridges/Frostgate"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -0.800, 0.020, 0.567)
-mesh = SubResource("post")
+mesh = ExtResource("detail_3")
 
 [node name="PostL3" type="MeshInstance3D" parent="Bridges/Frostgate"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -0.800, 0.020, 1.700)
-mesh = SubResource("post")
+mesh = ExtResource("detail_3")
 
 [node name="RailR" type="MeshInstance3D" parent="Bridges/Frostgate"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.800, 0.420, 0.000)
-mesh = SubResource("rail_Frostgate")
+mesh = ExtResource("detail_5")
 
 [node name="PostR0" type="MeshInstance3D" parent="Bridges/Frostgate"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.800, 0.020, -1.700)
-mesh = SubResource("post")
+mesh = ExtResource("detail_3")
 
 [node name="PostR1" type="MeshInstance3D" parent="Bridges/Frostgate"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.800, 0.020, -0.567)
-mesh = SubResource("post")
+mesh = ExtResource("detail_3")
 
 [node name="PostR2" type="MeshInstance3D" parent="Bridges/Frostgate"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.800, 0.020, 0.567)
-mesh = SubResource("post")
+mesh = ExtResource("detail_3")
 
 [node name="PostR3" type="MeshInstance3D" parent="Bridges/Frostgate"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.800, 0.020, 1.700)
-mesh = SubResource("post")
+mesh = ExtResource("detail_3")
 
 [node name="CaelumSpire" type="Node3D" parent="Bridges"]
 transform = Transform3D(-0.9648, 0, -0.2631, 0, 1.0000, 0, 0.2631, 0, -0.9648, -39.500, 0.000, -0.500)
 
 [node name="Deck" type="MeshInstance3D" parent="Bridges/CaelumSpire"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, -0.030, 0.000)
-mesh = SubResource("deck_CaelumSpire")
+mesh = ExtResource("detail_6")
 
 [node name="RailL" type="MeshInstance3D" parent="Bridges/CaelumSpire"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -0.800, 0.420, 0.000)
-mesh = SubResource("rail_CaelumSpire")
+mesh = ExtResource("detail_7")
 
 [node name="PostL0" type="MeshInstance3D" parent="Bridges/CaelumSpire"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -0.800, 0.020, -2.600)
-mesh = SubResource("post")
+mesh = ExtResource("detail_3")
 
 [node name="PostL1" type="MeshInstance3D" parent="Bridges/CaelumSpire"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -0.800, 0.020, -0.867)
-mesh = SubResource("post")
+mesh = ExtResource("detail_3")
 
 [node name="PostL2" type="MeshInstance3D" parent="Bridges/CaelumSpire"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -0.800, 0.020, 0.867)
-mesh = SubResource("post")
+mesh = ExtResource("detail_3")
 
 [node name="PostL3" type="MeshInstance3D" parent="Bridges/CaelumSpire"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -0.800, 0.020, 2.600)
-mesh = SubResource("post")
+mesh = ExtResource("detail_3")
 
 [node name="RailR" type="MeshInstance3D" parent="Bridges/CaelumSpire"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.800, 0.420, 0.000)
-mesh = SubResource("rail_CaelumSpire")
+mesh = ExtResource("detail_7")
 
 [node name="PostR0" type="MeshInstance3D" parent="Bridges/CaelumSpire"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.800, 0.020, -2.600)
-mesh = SubResource("post")
+mesh = ExtResource("detail_3")
 
 [node name="PostR1" type="MeshInstance3D" parent="Bridges/CaelumSpire"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.800, 0.020, -0.867)
-mesh = SubResource("post")
+mesh = ExtResource("detail_3")
 
 [node name="PostR2" type="MeshInstance3D" parent="Bridges/CaelumSpire"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.800, 0.020, 0.867)
-mesh = SubResource("post")
+mesh = ExtResource("detail_3")
 
 [node name="PostR3" type="MeshInstance3D" parent="Bridges/CaelumSpire"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.800, 0.020, 2.600)
-mesh = SubResource("post")
+mesh = ExtResource("detail_3")
 
 [node name="SolisAcre" type="Node3D" parent="Bridges"]
 transform = Transform3D(0.4472, 0, -0.8944, 0, 1.0000, 0, 0.8944, 0, 0.4472, -12.200, 0.000, 22.100)
 
 [node name="Deck" type="MeshInstance3D" parent="Bridges/SolisAcre"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, -0.030, 0.000)
-mesh = SubResource("deck_SolisAcre")
+mesh = ExtResource("detail_1")
 
 [node name="RailL" type="MeshInstance3D" parent="Bridges/SolisAcre"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -0.800, 0.420, 0.000)
-mesh = SubResource("rail_SolisAcre")
+mesh = ExtResource("detail_2")
 
 [node name="PostL0" type="MeshInstance3D" parent="Bridges/SolisAcre"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -0.800, 0.020, -1.900)
-mesh = SubResource("post")
+mesh = ExtResource("detail_3")
 
 [node name="PostL1" type="MeshInstance3D" parent="Bridges/SolisAcre"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -0.800, 0.020, -0.633)
-mesh = SubResource("post")
+mesh = ExtResource("detail_3")
 
 [node name="PostL2" type="MeshInstance3D" parent="Bridges/SolisAcre"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -0.800, 0.020, 0.633)
-mesh = SubResource("post")
+mesh = ExtResource("detail_3")
 
 [node name="PostL3" type="MeshInstance3D" parent="Bridges/SolisAcre"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -0.800, 0.020, 1.900)
-mesh = SubResource("post")
+mesh = ExtResource("detail_3")
 
 [node name="RailR" type="MeshInstance3D" parent="Bridges/SolisAcre"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.800, 0.420, 0.000)
-mesh = SubResource("rail_SolisAcre")
+mesh = ExtResource("detail_2")
 
 [node name="PostR0" type="MeshInstance3D" parent="Bridges/SolisAcre"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.800, 0.020, -1.900)
-mesh = SubResource("post")
+mesh = ExtResource("detail_3")
 
 [node name="PostR1" type="MeshInstance3D" parent="Bridges/SolisAcre"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.800, 0.020, -0.633)
-mesh = SubResource("post")
+mesh = ExtResource("detail_3")
 
 [node name="PostR2" type="MeshInstance3D" parent="Bridges/SolisAcre"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.800, 0.020, 0.633)
-mesh = SubResource("post")
+mesh = ExtResource("detail_3")
 
 [node name="PostR3" type="MeshInstance3D" parent="Bridges/SolisAcre"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.800, 0.020, 1.900)
-mesh = SubResource("post")
+mesh = ExtResource("detail_3")
 
 [node name="Valenport" type="Node3D" parent="Docks"]
 transform = Transform3D(0.1736, 0, 0.9848, 0, 1.0000, 0, -0.9848, 0, 0.1736, 41.000, 0.000, 0.900)
 
 [node name="Deck" type="MeshInstance3D" parent="Docks/Valenport"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, -0.020, 0.600)
-mesh = SubResource("pier")
+mesh = ExtResource("detail_8")
 
 [node name="Pile0" type="MeshInstance3D" parent="Docks/Valenport"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -0.480, -0.150, 0.500)
-mesh = SubResource("pile")
+mesh = ExtResource("detail_9")
 
 [node name="Pile1" type="MeshInstance3D" parent="Docks/Valenport"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.480, -0.150, 0.500)
-mesh = SubResource("pile")
+mesh = ExtResource("detail_9")
 
 [node name="Pile2" type="MeshInstance3D" parent="Docks/Valenport"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -0.480, -0.150, 1.500)
-mesh = SubResource("pile")
+mesh = ExtResource("detail_9")
 
 [node name="Pile3" type="MeshInstance3D" parent="Docks/Valenport"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.480, -0.150, 1.500)
-mesh = SubResource("pile")
+mesh = ExtResource("detail_9")
 
 [node name="Boat" parent="Docks/Valenport" instance=ExtResource("rowboat")]
 transform = Transform3D(0.4000, 0, 0.0000, 0, 0.4000, 0, -0.0000, 0, 0.4000, 1.000, -0.100, 1.000)
@@ -330,23 +284,23 @@ transform = Transform3D(0.0000, 0, 1.0000, 0, 1.0000, 0, -1.0000, 0, 0.0000, 4.2
 
 [node name="Deck" type="MeshInstance3D" parent="Docks/AethelCrown"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, -0.020, 0.600)
-mesh = SubResource("pier")
+mesh = ExtResource("detail_8")
 
 [node name="Pile0" type="MeshInstance3D" parent="Docks/AethelCrown"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -0.480, -0.150, 0.500)
-mesh = SubResource("pile")
+mesh = ExtResource("detail_9")
 
 [node name="Pile1" type="MeshInstance3D" parent="Docks/AethelCrown"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.480, -0.150, 0.500)
-mesh = SubResource("pile")
+mesh = ExtResource("detail_9")
 
 [node name="Pile2" type="MeshInstance3D" parent="Docks/AethelCrown"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -0.480, -0.150, 1.500)
-mesh = SubResource("pile")
+mesh = ExtResource("detail_9")
 
 [node name="Pile3" type="MeshInstance3D" parent="Docks/AethelCrown"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.480, -0.150, 1.500)
-mesh = SubResource("pile")
+mesh = ExtResource("detail_9")
 
 [node name="Boat" parent="Docks/AethelCrown" instance=ExtResource("ship")]
 transform = Transform3D(0.2000, 0, 0.0000, 0, 0.2000, 0, -0.0000, 0, 0.2000, 1.700, -0.100, 2.200)
@@ -415,15 +369,15 @@ mesh = SubResource("link")
 
 [node name="Boom0" type="MeshInstance3D" parent="Barriers/EastChain"]
 transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -47.8, -0.02, -2.10)
-mesh = SubResource("boom")
+mesh = ExtResource("detail_10")
 
 [node name="Boom1" type="MeshInstance3D" parent="Barriers/EastChain"]
 transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -47.8, -0.02, -1.15)
-mesh = SubResource("boom")
+mesh = ExtResource("detail_10")
 
 [node name="Boom2" type="MeshInstance3D" parent="Barriers/EastChain"]
 transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -47.8, -0.02, -0.20)
-mesh = SubResource("boom")
+mesh = ExtResource("detail_10")
 
 [node name="SouthJam" type="Node3D" parent="Barriers"]
 script = ExtResource("flag")

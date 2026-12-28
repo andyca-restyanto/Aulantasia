@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/boards_1280_80_720.res" id="detail_1"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/beam_100_370_100.res" id="detail_2"]
 [ext_resource type="PackedScene" path="res://scenes/world/HouseInterior.tscn" id="houseinterior"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/DocumentDesk.tscn" id="documentdesk"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Shelf.tscn" id="shelf"]
@@ -9,27 +11,6 @@
 [ext_resource type="Material" path="res://assets/textures/mat_plaster.tres" id="mat_plaster"]
 [ext_resource type="PackedScene" path="res://scenes/world/Inspectable.tscn" id="inspectable"]
 [ext_resource type="Script" path="res://scripts/world/CastleResidentSpawner.gd" id="castleresidentspawner"]
-[ext_resource type="Material" path="res://assets/textures/mat_wood.tres" id="mat_wood"]
-
-[sub_resource type="BoxMesh" id="st_Top"]
-material = ExtResource("mat_wood")
-size = Vector3(1.28, 0.08, 0.72)
-
-[sub_resource type="BoxMesh" id="st_Leg1"]
-material = ExtResource("mat_wood")
-size = Vector3(0.1, 0.37, 0.1)
-
-[sub_resource type="BoxMesh" id="st_Leg2"]
-material = ExtResource("mat_wood")
-size = Vector3(0.1, 0.37, 0.1)
-
-[sub_resource type="BoxMesh" id="st_Leg3"]
-material = ExtResource("mat_wood")
-size = Vector3(0.1, 0.37, 0.1)
-
-[sub_resource type="BoxMesh" id="st_Leg4"]
-material = ExtResource("mat_wood")
-size = Vector3(0.1, 0.37, 0.1)
 
 [sub_resource type="BoxMesh" id="st_MapSheet"]
 material = ExtResource("mat_plaster")
@@ -79,23 +60,23 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9, 0, 1.3)
 
 [node name="Top" type="MeshInstance3D" parent="Props/MapTable"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41, 0)
-mesh = SubResource("st_Top")
+mesh = ExtResource("detail_1")
 
 [node name="Leg1" type="MeshInstance3D" parent="Props/MapTable"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 0.185, -0.27)
-mesh = SubResource("st_Leg1")
+mesh = ExtResource("detail_2")
 
 [node name="Leg2" type="MeshInstance3D" parent="Props/MapTable"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0.185, -0.27)
-mesh = SubResource("st_Leg2")
+mesh = ExtResource("detail_2")
 
 [node name="Leg3" type="MeshInstance3D" parent="Props/MapTable"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 0.185, 0.27)
-mesh = SubResource("st_Leg3")
+mesh = ExtResource("detail_2")
 
 [node name="Leg4" type="MeshInstance3D" parent="Props/MapTable"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0.185, 0.27)
-mesh = SubResource("st_Leg4")
+mesh = ExtResource("detail_2")
 
 [node name="MapSheet" type="MeshInstance3D" parent="Props/MapTable"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47, 0)

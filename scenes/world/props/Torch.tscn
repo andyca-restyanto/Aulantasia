@@ -1,16 +1,9 @@
 [gd_scene format=3]
 
-[ext_resource type="Material" path="res://assets/textures/mat_wood.tres" id="1_mat_wood"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/pole_80_60_1700.res" id="detail_1"]
 [ext_resource type="Material" path="res://assets/textures/mat_iron.tres" id="2_mat_iron"]
 [ext_resource type="Material" path="res://assets/textures/mat_ember.tres" id="3_mat_ember"]
 [ext_resource type="Script" path="res://scripts/world/FlickerLight.gd" id="4_flickerlight"]
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_1"]
-material = ExtResource("1_mat_wood")
-top_radius = 0.06
-bottom_radius = 0.08
-height = 1.7
-radial_segments = 12
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_2"]
 material = ExtResource("2_mat_iron")
@@ -74,7 +67,7 @@ color_ramp = SubResource("GradientTexture1D_8")
 
 [node name="Pole" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
-mesh = SubResource("CylinderMesh_1")
+mesh = ExtResource("detail_1")
 
 [node name="Bowl" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.72, 0)

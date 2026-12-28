@@ -1,60 +1,19 @@
 [gd_scene format=3]
 
-[ext_resource type="Material" path="res://assets/textures/mat_wood.tres" id="wood"]
-[ext_resource type="Material" path="res://assets/textures/mat_planks.tres" id="planks"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/boards_1280_56_760.res" id="detail_1"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/beam_1200_64_48.res" id="detail_2"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/beam_96_320_96.res" id="detail_3"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/beam_112_56_640.res" id="detail_4"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/beam_80_56_576.res" id="detail_5"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/beam_848_64_48.res" id="detail_6"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/pole_68_60_136.res" id="detail_7"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/beam_40_80_24.res" id="detail_8"]
 [ext_resource type="Material" path="res://assets/textures/mat_iron.tres" id="iron"]
 [ext_resource type="Material" path="res://assets/textures/mat_cloth_cream.tres" id="foam"]
 [ext_resource type="Material" path="res://assets/textures/mat_plaster.tres" id="plate"]
 [ext_resource type="Material" path="res://assets/textures/mat_hay.tres" id="bread"]
 [ext_resource type="Material" path="res://assets/textures/mat_leaf.tres" id="bottle"]
 [ext_resource type="Material" path="res://assets/textures/mat_window_glow.tres" id="wax"]
-
-[sub_resource type="BoxMesh" id="BoxMesh_1"]
-material = ExtResource("planks")
-size = Vector3(1.28, 0.056, 0.76)
-
-[sub_resource type="BoxMesh" id="BoxMesh_2"]
-material = ExtResource("wood")
-size = Vector3(1.2, 0.064, 0.048)
-
-[sub_resource type="BoxMesh" id="BoxMesh_3"]
-material = ExtResource("wood")
-size = Vector3(1.2, 0.064, 0.048)
-
-[sub_resource type="BoxMesh" id="BoxMesh_4"]
-material = ExtResource("wood")
-size = Vector3(0.096, 0.32, 0.096)
-
-[sub_resource type="BoxMesh" id="BoxMesh_5"]
-material = ExtResource("wood")
-size = Vector3(0.112, 0.056, 0.64)
-
-[sub_resource type="BoxMesh" id="BoxMesh_6"]
-material = ExtResource("wood")
-size = Vector3(0.08, 0.056, 0.576)
-
-[sub_resource type="BoxMesh" id="BoxMesh_7"]
-material = ExtResource("wood")
-size = Vector3(0.096, 0.32, 0.096)
-
-[sub_resource type="BoxMesh" id="BoxMesh_8"]
-material = ExtResource("wood")
-size = Vector3(0.112, 0.056, 0.64)
-
-[sub_resource type="BoxMesh" id="BoxMesh_9"]
-material = ExtResource("wood")
-size = Vector3(0.08, 0.056, 0.576)
-
-[sub_resource type="BoxMesh" id="BoxMesh_10"]
-material = ExtResource("wood")
-size = Vector3(0.848, 0.064, 0.048)
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_11"]
-material = ExtResource("wood")
-top_radius = 0.06
-bottom_radius = 0.068
-height = 0.136
-radial_segments = 12
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_12"]
 material = ExtResource("iron")
@@ -68,17 +27,6 @@ material = ExtResource("foam")
 top_radius = 0.0528
 bottom_radius = 0.048
 height = 0.024
-radial_segments = 12
-
-[sub_resource type="BoxMesh" id="BoxMesh_14"]
-material = ExtResource("wood")
-size = Vector3(0.04, 0.08, 0.024)
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_15"]
-material = ExtResource("wood")
-top_radius = 0.06
-bottom_radius = 0.068
-height = 0.136
 radial_segments = 12
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_16"]
@@ -95,17 +43,6 @@ bottom_radius = 0.048
 height = 0.024
 radial_segments = 12
 
-[sub_resource type="BoxMesh" id="BoxMesh_18"]
-material = ExtResource("wood")
-size = Vector3(0.04, 0.08, 0.024)
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_19"]
-material = ExtResource("wood")
-top_radius = 0.06
-bottom_radius = 0.068
-height = 0.136
-radial_segments = 12
-
 [sub_resource type="CylinderMesh" id="CylinderMesh_20"]
 material = ExtResource("iron")
 top_radius = 0.072
@@ -119,10 +56,6 @@ top_radius = 0.0528
 bottom_radius = 0.048
 height = 0.024
 radial_segments = 12
-
-[sub_resource type="BoxMesh" id="BoxMesh_22"]
-material = ExtResource("wood")
-size = Vector3(0.04, 0.08, 0.024)
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_23"]
 material = ExtResource("plate")
@@ -177,47 +110,47 @@ size = Vector3(1.28, 0.64, 0.76)
 
 [node name="Top" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
-mesh = SubResource("BoxMesh_1")
+mesh = ExtResource("detail_1")
 
 [node name="Edge1" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.352, -0.336)
-mesh = SubResource("BoxMesh_2")
+mesh = ExtResource("detail_2")
 
 [node name="Edge2" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.352, 0.336)
-mesh = SubResource("BoxMesh_3")
+mesh = ExtResource("detail_2")
 
 [node name="Leg1" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.48, 0.184, 0)
-mesh = SubResource("BoxMesh_4")
+mesh = ExtResource("detail_3")
 
 [node name="Foot1" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.48, 0.028, 0)
-mesh = SubResource("BoxMesh_5")
+mesh = ExtResource("detail_4")
 
 [node name="Brace1" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.48, 0.32, 0)
-mesh = SubResource("BoxMesh_6")
+mesh = ExtResource("detail_5")
 
 [node name="Leg2" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.48, 0.184, 0)
-mesh = SubResource("BoxMesh_7")
+mesh = ExtResource("detail_3")
 
 [node name="Foot2" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.48, 0.028, 0)
-mesh = SubResource("BoxMesh_8")
+mesh = ExtResource("detail_4")
 
 [node name="Brace2" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.48, 0.32, 0)
-mesh = SubResource("BoxMesh_9")
+mesh = ExtResource("detail_5")
 
 [node name="Bar" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0)
-mesh = SubResource("BoxMesh_10")
+mesh = ExtResource("detail_6")
 
 [node name="MugWest" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.44, 0.496, 0.096)
-mesh = SubResource("CylinderMesh_11")
+mesh = ExtResource("detail_7")
 
 [node name="MugWestBand" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.44, 0.476, 0.096)
@@ -229,11 +162,11 @@ mesh = SubResource("CylinderMesh_13")
 
 [node name="MugWestHandle" type="MeshInstance3D" parent="."]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -0.528, 0.5, 0.096)
-mesh = SubResource("BoxMesh_14")
+mesh = ExtResource("detail_8")
 
 [node name="MugEast" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.448, 0.496, -0.08)
-mesh = SubResource("CylinderMesh_15")
+mesh = ExtResource("detail_7")
 
 [node name="MugEastBand" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.448, 0.476, -0.08)
@@ -245,11 +178,11 @@ mesh = SubResource("CylinderMesh_17")
 
 [node name="MugEastHandle" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.536, 0.5, -0.08)
-mesh = SubResource("BoxMesh_18")
+mesh = ExtResource("detail_8")
 
 [node name="MugNorth" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.128, 0.496, -0.24)
-mesh = SubResource("CylinderMesh_19")
+mesh = ExtResource("detail_7")
 
 [node name="MugNorthBand" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.128, 0.476, -0.24)
@@ -261,7 +194,7 @@ mesh = SubResource("CylinderMesh_21")
 
 [node name="MugNorthHandle" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, 0.2107, 0.5, -0.2701)
-mesh = SubResource("BoxMesh_22")
+mesh = ExtResource("detail_8")
 
 [node name="Plate" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16, 0.44, 0.12)

@@ -1,35 +1,10 @@
 [gd_scene format=3]
 
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/boulder_800_1360.res" id="detail_1"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/boulder_900_1530.res" id="detail_2"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/boulder_500_850.res" id="detail_3"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/trunk_160_60_2600.res" id="detail_4"]
 [ext_resource type="Material" path="res://assets/textures/mat_rock.tres" id="1_mat_rock"]
-[ext_resource type="Material" path="res://assets/textures/mat_bark.tres" id="2_mat_bark"]
-
-[sub_resource type="SphereMesh" id="SphereMesh_1"]
-material = ExtResource("1_mat_rock")
-radius = 0.8
-height = 1.36
-radial_segments = 8
-rings = 5
-
-[sub_resource type="SphereMesh" id="SphereMesh_2"]
-material = ExtResource("1_mat_rock")
-radius = 0.9
-height = 1.53
-radial_segments = 8
-rings = 5
-
-[sub_resource type="SphereMesh" id="SphereMesh_3"]
-material = ExtResource("1_mat_rock")
-radius = 0.5
-height = 0.85
-radial_segments = 8
-rings = 5
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_4"]
-material = ExtResource("2_mat_bark")
-top_radius = 0.06
-bottom_radius = 0.16
-height = 2.6
-radial_segments = 7
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_5"]
 size = Vector3(3.6, 2.4, 1.6)
@@ -38,39 +13,45 @@ size = Vector3(3.6, 2.4, 1.6)
 
 [node name="Stone0" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, 0.5, 0)
-mesh = SubResource("SphereMesh_1")
+mesh = ExtResource("detail_1")
+surface_material_override/0 = ExtResource("1_mat_rock")
 
 [node name="Stone1" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.6, -0.1)
-mesh = SubResource("SphereMesh_2")
+mesh = ExtResource("detail_2")
+surface_material_override/0 = ExtResource("1_mat_rock")
 
 [node name="Stone2" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, -0.2)
-mesh = SubResource("SphereMesh_1")
+mesh = ExtResource("detail_1")
+surface_material_override/0 = ExtResource("1_mat_rock")
 
 [node name="Stone3" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.35, 0.6)
-mesh = SubResource("SphereMesh_3")
+mesh = ExtResource("detail_3")
+surface_material_override/0 = ExtResource("1_mat_rock")
 
 [node name="Stone4" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 0.4, 0.4)
-mesh = SubResource("SphereMesh_3")
+mesh = ExtResource("detail_3")
+surface_material_override/0 = ExtResource("1_mat_rock")
 
 [node name="Stone5" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0.4, 0.3)
-mesh = SubResource("SphereMesh_3")
+mesh = ExtResource("detail_3")
+surface_material_override/0 = ExtResource("1_mat_rock")
 
 [node name="Root0" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.866, -0.5, 0, 0.5, 0.866, 0, 0, 0, 1, -0.7, 1.2, 0.5)
-mesh = SubResource("CylinderMesh_4")
+mesh = ExtResource("detail_4")
 
 [node name="Root1" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.788, 0.6157, 0, -0.6157, 0.788, 0, 0, 0, 1, 0.5, 1.2, 0.5)
-mesh = SubResource("CylinderMesh_4")
+mesh = ExtResource("detail_4")
 
 [node name="Root2" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.9781, -0.2079, 0, 0.2079, 0.9781, 0, 0, 0, 1, 1.2, 1.2, 0.5)
-mesh = SubResource("CylinderMesh_4")
+mesh = ExtResource("detail_4")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)

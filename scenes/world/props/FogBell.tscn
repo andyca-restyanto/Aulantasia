@@ -1,12 +1,9 @@
 [gd_scene format=3]
 
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/tiles_slate_s_1900_80_600.res" id="detail_1"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/tiles_slate_n_1900_80_600.res" id="detail_2"]
 [ext_resource type="ArrayMesh" path="res://assets/meshes/prop_bell_frame.res" id="prop_bell_frame"]
 [ext_resource type="ArrayMesh" path="res://assets/meshes/prop_bell.res" id="prop_bell"]
-[ext_resource type="Material" path="res://assets/textures/mat_roof_slate.tres" id="4_mat_roof_slate"]
-
-[sub_resource type="BoxMesh" id="BoxMesh_5"]
-material = ExtResource("4_mat_roof_slate")
-size = Vector3(1.9, 0.08, 0.6)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_6"]
 size = Vector3(1.5, 2.2, 0.4)
@@ -22,11 +19,11 @@ mesh = ExtResource("prop_bell")
 
 [node name="RoofF" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 0.8192, -0.5736, 0, 0.5736, 0.8192, 0, 2.75, 0.22)
-mesh = SubResource("BoxMesh_5")
+mesh = ExtResource("detail_1")
 
 [node name="RoofB" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 0.8192, 0.5736, 0, -0.5736, 0.8192, 0, 2.75, -0.22)
-mesh = SubResource("BoxMesh_5")
+mesh = ExtResource("detail_2")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)

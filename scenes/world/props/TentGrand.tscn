@@ -1,5 +1,9 @@
 [gd_scene format=3]
 
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/drape_6000_2400_4400.res" id="detail_1"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/tent_7200_2200_5200.res" id="detail_2"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/chamfer_6100_140_4500.res" id="detail_3"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/chamfer_6100_160_4500.res" id="detail_4"]
 [ext_resource type="Texture2D" path="res://assets/textures/tex_cloth_cream.png" id="tex_cloth_cream"]
 
 [sub_resource type="StandardMaterial3D" id="NightCloth"]
@@ -13,22 +17,6 @@ texture_filter = 2
 [sub_resource type="StandardMaterial3D" id="Silver"]
 albedo_color = Color(0.8, 0.82, 0.88, 1)
 roughness = 0.35
-
-[sub_resource type="BoxMesh" id="WallsMesh"]
-material = SubResource("NightCloth")
-size = Vector3(6, 2.4, 4.4)
-
-[sub_resource type="PrismMesh" id="RoofMesh"]
-material = SubResource("NightCloth")
-size = Vector3(7.2, 2.2, 5.2)
-
-[sub_resource type="BoxMesh" id="TrimMesh"]
-material = SubResource("Silver")
-size = Vector3(6.1, 0.14, 4.5)
-
-[sub_resource type="BoxMesh" id="HemMesh"]
-material = SubResource("Silver")
-size = Vector3(6.1, 0.16, 4.5)
 
 [sub_resource type="StandardMaterial3D" id="Dark"]
 albedo_color = Color(0.07, 0.06, 0.09, 1)
@@ -59,19 +47,23 @@ size = Vector3(6.2, 3, 4.6)
 
 [node name="Walls" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.200, 0.000)
-mesh = SubResource("WallsMesh")
+mesh = ExtResource("detail_1")
+surface_material_override/0 = SubResource("NightCloth")
 
 [node name="Roof" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 3.500, 0.000)
-mesh = SubResource("RoofMesh")
+mesh = ExtResource("detail_2")
+surface_material_override/0 = SubResource("NightCloth")
 
 [node name="Trim" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 2.280, 0.000)
-mesh = SubResource("TrimMesh")
+mesh = ExtResource("detail_3")
+surface_material_override/0 = SubResource("Silver")
 
 [node name="Hem" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.080, 0.000)
-mesh = SubResource("HemMesh")
+mesh = ExtResource("detail_4")
+surface_material_override/0 = SubResource("Silver")
 
 [node name="Door" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.980, 2.240)

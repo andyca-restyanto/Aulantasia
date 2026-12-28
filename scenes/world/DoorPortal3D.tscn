@@ -1,14 +1,11 @@
 [gd_scene format=3]
 
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/chamfer_1100_60_500.res" id="detail_1"]
 [ext_resource type="Script" path="res://scripts/world/DoorPortal3D.gd" id="1_doorportal3d"]
 [ext_resource type="Material" path="res://assets/textures/mat_rock.tres" id="2_mat_rock"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1"]
 size = Vector3(0.9, 1, 0.7)
-
-[sub_resource type="BoxMesh" id="BoxMesh_2"]
-material = ExtResource("2_mat_rock")
-size = Vector3(1.1, 0.06, 0.5)
 
 [node name="DoorPortal3D" type="Area3D"]
 collision_layer = 2
@@ -23,7 +20,8 @@ shape = SubResource("BoxShape3D_1")
 
 [node name="Step" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0.25)
-mesh = SubResource("BoxMesh_2")
+mesh = ExtResource("detail_1")
+surface_material_override/0 = ExtResource("2_mat_rock")
 
 [node name="Light" type="OmniLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9, 0.5)

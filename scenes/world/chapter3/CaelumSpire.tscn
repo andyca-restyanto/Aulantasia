@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/slabs_1600_240_440.res" id="detail_1"]
 [ext_resource type="PackedScene" path="res://scenes/world/FieldBase.tscn" id="fieldbase"]
 [ext_resource type="Script" path="res://scripts/world/HD2DWorldEnvironment.gd" id="hd2dworldenvironment"]
 [ext_resource type="Material" path="res://assets/textures/mat_grass_dark.tres" id="mat_grass_dark"]
@@ -17,7 +18,6 @@
 [ext_resource type="PackedScene" path="res://scenes/world/props/RuneStand.tscn" id="runestand"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Lamp.tscn" id="lamp"]
 [ext_resource type="Material" path="res://assets/textures/mat_black_hull.tres" id="mat_black_hull"]
-[ext_resource type="Material" path="res://assets/textures/mat_rock.tres" id="mat_rock"]
 [ext_resource type="Script" path="res://scripts/world/FlagVisibility.gd" id="flagvisibility"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/FogWall.tscn" id="fogwall"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Tent.tscn" id="tent"]
@@ -70,10 +70,6 @@ size = Vector2(1.8, 5)
 [sub_resource type="BoxMesh" id="BoxMesh_9"]
 material = ExtResource("mat_black_hull")
 size = Vector3(1.2, 2, 0.3)
-
-[sub_resource type="BoxMesh" id="BoxMesh_10"]
-material = ExtResource("mat_rock")
-size = Vector3(1.6, 0.24, 0.44)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_11"]
 size = Vector3(5, 2, 1)
@@ -323,7 +319,7 @@ mesh = SubResource("BoxMesh_9")
 
 [node name="TowerLintel" type="MeshInstance3D" parent="Props"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2.1, -6.4)
-mesh = SubResource("BoxMesh_10")
+mesh = ExtResource("detail_1")
 
 [node name="SiegeMist" type="Node3D" parent="Props"]
 script = ExtResource("flagvisibility")

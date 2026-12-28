@@ -1,7 +1,13 @@
 [gd_scene format=3]
 
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/crag_1900_4400_3400.res" id="detail_1"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/crag_2300_1860_3360.res" id="detail_2"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/crag_2000_3400_2200.res" id="detail_3"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/crag_2000_2800_2200.res" id="detail_4"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/crag_4200_1400_2400.res" id="detail_5"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/cladding_300_2600_400.res" id="detail_6"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/cladding_3000_350_470.res" id="detail_7"]
 [ext_resource type="Material" path="res://assets/textures/mat_rock.tres" id="mat_rock"]
-[ext_resource type="Material" path="res://assets/textures/mat_wood.tres" id="mat_wood"]
 [ext_resource type="Shader" path="res://assets/textures/tunnel.gdshader" id="shader"]
 [ext_resource type="Texture2D" path="res://assets/textures/tex_rock.png" id="rock"]
 
@@ -15,53 +21,17 @@ shader_parameter/mouth_light = 1.3
 material = SubResource("inside")
 size = Vector3(2.2, 2.55, 3.2)
 
-[sub_resource type="BoxMesh" id="m0"]
-material = ExtResource("mat_rock")
-size = Vector3(1.9, 4.4, 3.4)
-
 [sub_resource type="BoxShape3D" id="s0"]
-size = Vector3(1.9, 4.4, 3.4)
-
-[sub_resource type="BoxMesh" id="m1"]
-material = ExtResource("mat_rock")
 size = Vector3(1.9, 4.4, 3.4)
 
 [sub_resource type="BoxShape3D" id="s1"]
 size = Vector3(1.9, 4.4, 3.4)
 
-[sub_resource type="BoxMesh" id="m2"]
-material = ExtResource("mat_rock")
-size = Vector3(2.3, 1.86, 3.36)
-
-[sub_resource type="BoxMesh" id="m3"]
-material = ExtResource("mat_rock")
-size = Vector3(2, 3.4, 2.2)
-
 [sub_resource type="BoxShape3D" id="s3"]
 size = Vector3(2, 3.4, 2.2)
 
-[sub_resource type="BoxMesh" id="m4"]
-material = ExtResource("mat_rock")
-size = Vector3(2, 2.8, 2.2)
-
 [sub_resource type="BoxShape3D" id="s4"]
 size = Vector3(2, 2.8, 2.2)
-
-[sub_resource type="BoxMesh" id="m5"]
-material = ExtResource("mat_rock")
-size = Vector3(4.2, 1.4, 2.4)
-
-[sub_resource type="BoxMesh" id="m6"]
-material = ExtResource("mat_wood")
-size = Vector3(0.3, 2.6, 0.4)
-
-[sub_resource type="BoxMesh" id="m7"]
-material = ExtResource("mat_wood")
-size = Vector3(0.3, 2.6, 0.4)
-
-[sub_resource type="BoxMesh" id="m8"]
-material = ExtResource("mat_wood")
-size = Vector3(3, 0.35, 0.47)
 
 [node name="TunnelMouth" type="StaticBody3D"]
 
@@ -72,7 +42,8 @@ mesh = SubResource("InsideMesh")
 
 [node name="RockSideLeft" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.06, 2.2, -1.5)
-mesh = SubResource("m0")
+mesh = ExtResource("detail_1")
+surface_material_override/0 = ExtResource("mat_rock")
 
 [node name="RockSideLeftShape" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.06, 2.2, -1.5)
@@ -80,7 +51,8 @@ shape = SubResource("s0")
 
 [node name="RockSideRight" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.06, 2.2, -1.5)
-mesh = SubResource("m1")
+mesh = ExtResource("detail_1")
+surface_material_override/0 = ExtResource("mat_rock")
 
 [node name="RockSideRightShape" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.06, 2.2, -1.5)
@@ -88,11 +60,13 @@ shape = SubResource("s1")
 
 [node name="RockAbove" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, -1.5)
-mesh = SubResource("m2")
+mesh = ExtResource("detail_2")
+surface_material_override/0 = ExtResource("mat_rock")
 
 [node name="RockLeft" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.9497, -0.0498, 0.309, 0.0523, 0.9986, 0, -0.3086, 0.0162, 0.9511, -2.8, 1.5, -0.1)
-mesh = SubResource("m3")
+mesh = ExtResource("detail_3")
+surface_material_override/0 = ExtResource("mat_rock")
 
 [node name="RockLeftShape" type="CollisionShape3D" parent="."]
 transform = Transform3D(0.9497, -0.0498, 0.309, 0.0523, 0.9986, 0, -0.3086, 0.0162, 0.9511, -2.8, 1.5, -0.1)
@@ -100,7 +74,8 @@ shape = SubResource("s3")
 
 [node name="RockRight" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.9374, 0.0655, -0.342, -0.0698, 0.9976, 0, 0.3412, 0.0239, 0.9397, 2.9, 1.2, 0)
-mesh = SubResource("m4")
+mesh = ExtResource("detail_4")
+surface_material_override/0 = ExtResource("mat_rock")
 
 [node name="RockRightShape" type="CollisionShape3D" parent="."]
 transform = Transform3D(0.9374, 0.0655, -0.342, -0.0698, 0.9976, 0, 0.3412, 0.0239, 0.9397, 2.9, 1.2, 0)
@@ -108,16 +83,17 @@ shape = SubResource("s4")
 
 [node name="RockTop" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.9939, -0.0347, 0.1045, 0.0349, 0.9994, 0, -0.1045, 0.0037, 0.9945, -0.3, 4.6, -0.9)
-mesh = SubResource("m5")
+mesh = ExtResource("detail_5")
+surface_material_override/0 = ExtResource("mat_rock")
 
 [node name="PostLeft" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.24, 1.3, 0.35)
-mesh = SubResource("m6")
+mesh = ExtResource("detail_6")
 
 [node name="PostRight" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.24, 1.3, 0.35)
-mesh = SubResource("m7")
+mesh = ExtResource("detail_6")
 
 [node name="Beam" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7, 0.35)
-mesh = SubResource("m8")
+mesh = ExtResource("detail_7")

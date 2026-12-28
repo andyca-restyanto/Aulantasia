@@ -1,5 +1,10 @@
 [gd_scene format=3]
 
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/chamfer_15400_60_100.res" id="detail_1"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/chamfer_14200_60_100.res" id="detail_2"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/chamfer_12400_60_100.res" id="detail_3"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/chamfer_100_60_14800.res" id="detail_4"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/chamfer_100_60_15100.res" id="detail_5"]
 [ext_resource type="PackedScene" path="res://scenes/world/FieldBase.tscn" id="fieldbase"]
 [ext_resource type="Script" path="res://scripts/world/HD2DWorldEnvironment.gd" id="hd2dworldenvironment"]
 [ext_resource type="Material" path="res://assets/textures/mat_cave.tres" id="mat_cave"]
@@ -110,46 +115,6 @@ size = Vector2(3.0, 16.6)
 [sub_resource type="PlaneMesh" id="Patch_RoadTurn2"]
 material = ExtResource("mat_patch_dirt")
 size = Vector2(3.0, 16.9)
-
-[sub_resource type="BoxMesh" id="Rail1Mesh"]
-material = ExtResource("mat_iron")
-size = Vector3(15.4, 0.06, 0.1)
-
-[sub_resource type="BoxMesh" id="Rail2Mesh"]
-material = ExtResource("mat_iron")
-size = Vector3(15.4, 0.06, 0.1)
-
-[sub_resource type="BoxMesh" id="Rail3Mesh"]
-material = ExtResource("mat_iron")
-size = Vector3(14.2, 0.06, 0.1)
-
-[sub_resource type="BoxMesh" id="Rail4Mesh"]
-material = ExtResource("mat_iron")
-size = Vector3(14.2, 0.06, 0.1)
-
-[sub_resource type="BoxMesh" id="Rail5Mesh"]
-material = ExtResource("mat_iron")
-size = Vector3(12.4, 0.06, 0.1)
-
-[sub_resource type="BoxMesh" id="Rail6Mesh"]
-material = ExtResource("mat_iron")
-size = Vector3(12.4, 0.06, 0.1)
-
-[sub_resource type="BoxMesh" id="Rail7Mesh"]
-material = ExtResource("mat_iron")
-size = Vector3(0.1, 0.06, 14.8)
-
-[sub_resource type="BoxMesh" id="Rail8Mesh"]
-material = ExtResource("mat_iron")
-size = Vector3(0.1, 0.06, 14.8)
-
-[sub_resource type="BoxMesh" id="Rail9Mesh"]
-material = ExtResource("mat_iron")
-size = Vector3(0.1, 0.06, 15.1)
-
-[sub_resource type="BoxMesh" id="Rail10Mesh"]
-material = ExtResource("mat_iron")
-size = Vector3(0.1, 0.06, 15.1)
 
 [node name="GreyMineA1" instance=ExtResource("fieldbase")]
 map_id = "eastern_grey_mine_a1"
@@ -360,43 +325,53 @@ instance_shader_parameters/half_size = Vector2(1.5, 8.45)
 
 [node name="Rail1" type="MeshInstance3D" parent="Ground"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -13.300, 0.035, -0.050)
-mesh = SubResource("Rail1Mesh")
+mesh = ExtResource("detail_1")
+surface_material_override/0 = ExtResource("mat_iron")
 
 [node name="Rail2" type="MeshInstance3D" parent="Ground"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -13.300, 0.035, 1.050)
-mesh = SubResource("Rail2Mesh")
+mesh = ExtResource("detail_1")
+surface_material_override/0 = ExtResource("mat_iron")
 
 [node name="Rail3" type="MeshInstance3D" parent="Ground"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 1.500, 0.035, 13.550)
-mesh = SubResource("Rail3Mesh")
+mesh = ExtResource("detail_2")
+surface_material_override/0 = ExtResource("mat_iron")
 
 [node name="Rail4" type="MeshInstance3D" parent="Ground"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 1.500, 0.035, 14.650)
-mesh = SubResource("Rail4Mesh")
+mesh = ExtResource("detail_2")
+surface_material_override/0 = ExtResource("mat_iron")
 
 [node name="Rail5" type="MeshInstance3D" parent="Ground"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 14.800, 0.035, 27.450)
-mesh = SubResource("Rail5Mesh")
+mesh = ExtResource("detail_3")
+surface_material_override/0 = ExtResource("mat_iron")
 
 [node name="Rail6" type="MeshInstance3D" parent="Ground"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 14.800, 0.035, 28.550)
-mesh = SubResource("Rail6Mesh")
+mesh = ExtResource("detail_3")
+surface_material_override/0 = ExtResource("mat_iron")
 
 [node name="Rail7" type="MeshInstance3D" parent="Ground"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -6.150, 0.036, 7.300)
-mesh = SubResource("Rail7Mesh")
+mesh = ExtResource("detail_4")
+surface_material_override/0 = ExtResource("mat_iron")
 
 [node name="Rail8" type="MeshInstance3D" parent="Ground"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -5.050, 0.036, 7.300)
-mesh = SubResource("Rail8Mesh")
+mesh = ExtResource("detail_4")
+surface_material_override/0 = ExtResource("mat_iron")
 
 [node name="Rail9" type="MeshInstance3D" parent="Ground"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 8.050, 0.036, 21.050)
-mesh = SubResource("Rail9Mesh")
+mesh = ExtResource("detail_5")
+surface_material_override/0 = ExtResource("mat_iron")
 
 [node name="Rail10" type="MeshInstance3D" parent="Ground"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 9.150, 0.036, 21.050)
-mesh = SubResource("Rail10Mesh")
+mesh = ExtResource("detail_5")
+surface_material_override/0 = ExtResource("mat_iron")
 
 [node name="Outline" type="Node3D" parent="Boundary"]
 script = ExtResource("townboundary")

@@ -1,7 +1,16 @@
 [gd_scene format=3]
 
-
-
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/painted_1750_1590_1400.res" id="detail_1"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/painted_1590_1430_1400.res" id="detail_2"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/painted_1430_1270_1400.res" id="detail_3"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/painted_1270_1110_1400.res" id="detail_4"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/painted_1110_950_1400.res" id="detail_5"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/chamfer_60_500_60.res" id="detail_6"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/painted_1050_60_800.res" id="detail_7"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/chamfer_900_1600_160.res" id="detail_8"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/chamfer_1140_1800_160.res" id="detail_9"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/chamfer_1400_480_700.res" id="detail_10"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/chamfer_400_600_200.res" id="detail_11"]
 [sub_resource type="StandardMaterial3D" id="White"]
 albedo_color = Color(0.92, 0.9, 0.84, 1)
 roughness = 0.9
@@ -29,41 +38,6 @@ bottom_radius = 2.3
 height = 0.6
 radial_segments = 20
 
-[sub_resource type="CylinderMesh" id="Drum1Mesh"]
-material = SubResource("White")
-top_radius = 1.59
-bottom_radius = 1.75
-height = 1.4
-radial_segments = 20
-
-[sub_resource type="CylinderMesh" id="Drum2Mesh"]
-material = SubResource("Red")
-top_radius = 1.43
-bottom_radius = 1.59
-height = 1.4
-radial_segments = 20
-
-[sub_resource type="CylinderMesh" id="Drum3Mesh"]
-material = SubResource("White")
-top_radius = 1.27
-bottom_radius = 1.43
-height = 1.4
-radial_segments = 20
-
-[sub_resource type="CylinderMesh" id="Drum4Mesh"]
-material = SubResource("Red")
-top_radius = 1.1099999999999999
-bottom_radius = 1.27
-height = 1.4
-radial_segments = 20
-
-[sub_resource type="CylinderMesh" id="Drum5Mesh"]
-material = SubResource("White")
-top_radius = 0.95
-bottom_radius = 1.1099999999999999
-height = 1.4
-radial_segments = 20
-
 [sub_resource type="CylinderMesh" id="GalleryMesh"]
 material = SubResource("Iron")
 top_radius = 1.45
@@ -78,38 +52,6 @@ outer_radius = 1.42
 rings = 24
 ring_segments = 6
 
-[sub_resource type="BoxMesh" id="RailPost1Mesh"]
-material = SubResource("Iron")
-size = Vector3(0.06, 0.5, 0.06)
-
-[sub_resource type="BoxMesh" id="RailPost2Mesh"]
-material = SubResource("Iron")
-size = Vector3(0.06, 0.5, 0.06)
-
-[sub_resource type="BoxMesh" id="RailPost3Mesh"]
-material = SubResource("Iron")
-size = Vector3(0.06, 0.5, 0.06)
-
-[sub_resource type="BoxMesh" id="RailPost4Mesh"]
-material = SubResource("Iron")
-size = Vector3(0.06, 0.5, 0.06)
-
-[sub_resource type="BoxMesh" id="RailPost5Mesh"]
-material = SubResource("Iron")
-size = Vector3(0.06, 0.5, 0.06)
-
-[sub_resource type="BoxMesh" id="RailPost6Mesh"]
-material = SubResource("Iron")
-size = Vector3(0.06, 0.5, 0.06)
-
-[sub_resource type="BoxMesh" id="RailPost7Mesh"]
-material = SubResource("Iron")
-size = Vector3(0.06, 0.5, 0.06)
-
-[sub_resource type="BoxMesh" id="RailPost8Mesh"]
-material = SubResource("Iron")
-size = Vector3(0.06, 0.5, 0.06)
-
 [sub_resource type="StandardMaterial3D" id="Glass"]
 albedo_color = Color(0.44, 0.6, 0.66, 1)
 roughness = 0.25
@@ -120,33 +62,6 @@ top_radius = 0.78
 bottom_radius = 0.78
 height = 1.2
 radial_segments = 12
-
-[sub_resource type="CylinderMesh" id="RoofMesh"]
-material = SubResource("Red")
-top_radius = 0.06
-bottom_radius = 1.05
-height = 0.8
-radial_segments = 16
-
-[sub_resource type="BoxMesh" id="DoorMesh"]
-material = SubResource("Wood")
-size = Vector3(0.9, 1.6, 0.16)
-
-[sub_resource type="BoxMesh" id="DoorFrameMesh"]
-material = SubResource("Stone")
-size = Vector3(1.14, 1.8, 0.16)
-
-[sub_resource type="BoxMesh" id="StepMesh"]
-material = SubResource("Stone")
-size = Vector3(1.4, 0.48, 0.7)
-
-[sub_resource type="BoxMesh" id="Window1Mesh"]
-material = SubResource("Iron")
-size = Vector3(0.4, 0.6, 0.2)
-
-[sub_resource type="BoxMesh" id="Window2Mesh"]
-material = SubResource("Iron")
-size = Vector3(0.4, 0.6, 0.2)
 
 [sub_resource type="CylinderShape3D" id="Collider"]
 radius = 2.3
@@ -163,23 +78,28 @@ mesh = SubResource("BaseMesh")
 
 [node name="Drum1" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.300, 0.000)
-mesh = SubResource("Drum1Mesh")
+mesh = ExtResource("detail_1")
+surface_material_override/0 = SubResource("White")
 
 [node name="Drum2" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 2.700, 0.000)
-mesh = SubResource("Drum2Mesh")
+mesh = ExtResource("detail_2")
+surface_material_override/0 = SubResource("Red")
 
 [node name="Drum3" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 4.100, 0.000)
-mesh = SubResource("Drum3Mesh")
+mesh = ExtResource("detail_3")
+surface_material_override/0 = SubResource("White")
 
 [node name="Drum4" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 5.500, 0.000)
-mesh = SubResource("Drum4Mesh")
+mesh = ExtResource("detail_4")
+surface_material_override/0 = SubResource("Red")
 
 [node name="Drum5" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 6.900, 0.000)
-mesh = SubResource("Drum5Mesh")
+mesh = ExtResource("detail_5")
+surface_material_override/0 = SubResource("White")
 
 [node name="Gallery" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 7.660, 0.000)
@@ -191,35 +111,43 @@ mesh = SubResource("GalleryRailMesh")
 
 [node name="RailPost1" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 1.380, 7.960, 0.000)
-mesh = SubResource("RailPost1Mesh")
+mesh = ExtResource("detail_6")
+surface_material_override/0 = SubResource("Iron")
 
 [node name="RailPost2" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.976, 7.960, 0.976)
-mesh = SubResource("RailPost2Mesh")
+mesh = ExtResource("detail_6")
+surface_material_override/0 = SubResource("Iron")
 
 [node name="RailPost3" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 7.960, 1.380)
-mesh = SubResource("RailPost3Mesh")
+mesh = ExtResource("detail_6")
+surface_material_override/0 = SubResource("Iron")
 
 [node name="RailPost4" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -0.976, 7.960, 0.976)
-mesh = SubResource("RailPost4Mesh")
+mesh = ExtResource("detail_6")
+surface_material_override/0 = SubResource("Iron")
 
 [node name="RailPost5" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -1.380, 7.960, 0.000)
-mesh = SubResource("RailPost5Mesh")
+mesh = ExtResource("detail_6")
+surface_material_override/0 = SubResource("Iron")
 
 [node name="RailPost6" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -0.976, 7.960, -0.976)
-mesh = SubResource("RailPost6Mesh")
+mesh = ExtResource("detail_6")
+surface_material_override/0 = SubResource("Iron")
 
 [node name="RailPost7" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -0.000, 7.960, -1.380)
-mesh = SubResource("RailPost7Mesh")
+mesh = ExtResource("detail_6")
+surface_material_override/0 = SubResource("Iron")
 
 [node name="RailPost8" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.976, 7.960, -0.976)
-mesh = SubResource("RailPost8Mesh")
+mesh = ExtResource("detail_6")
+surface_material_override/0 = SubResource("Iron")
 
 [node name="LampRoom" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 8.350, 0.000)
@@ -227,27 +155,33 @@ mesh = SubResource("LampRoomMesh")
 
 [node name="Roof" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 9.350, 0.000)
-mesh = SubResource("RoofMesh")
+mesh = ExtResource("detail_7")
+surface_material_override/0 = SubResource("Red")
 
 [node name="Door" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.360, 1.720)
-mesh = SubResource("DoorMesh")
+mesh = ExtResource("detail_8")
+surface_material_override/0 = SubResource("Wood")
 
 [node name="DoorFrame" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.420, 1.640)
-mesh = SubResource("DoorFrameMesh")
+mesh = ExtResource("detail_9")
+surface_material_override/0 = SubResource("Stone")
 
 [node name="Step" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.240, 2.300)
-mesh = SubResource("StepMesh")
+mesh = ExtResource("detail_10")
+surface_material_override/0 = SubResource("Stone")
 
 [node name="Window1" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 3.400, 1.420)
-mesh = SubResource("Window1Mesh")
+mesh = ExtResource("detail_11")
+surface_material_override/0 = SubResource("Iron")
 
 [node name="Window2" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 5.800, 1.160)
-mesh = SubResource("Window2Mesh")
+mesh = ExtResource("detail_11")
+surface_material_override/0 = SubResource("Iron")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.600, 0.000)

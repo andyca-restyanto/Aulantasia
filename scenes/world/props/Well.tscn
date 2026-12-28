@@ -1,19 +1,16 @@
 [gd_scene format=3]
 
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/ringwall_800_780_700.res" id="detail_8"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/pole_110_140_220.res" id="detail_1"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/beam_120_1700_120.res" id="detail_2"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/gable_wood_1000_540_1200.res" id="detail_3"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/tiles_red_s_1900_160_1105.res" id="detail_4"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/boards_100_260_1125.res" id="detail_5"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/tiles_red_n_1900_160_1105.res" id="detail_6"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/beam_2000_160_200.res" id="detail_7"]
 [ext_resource type="Material" path="res://assets/textures/mat_stone_brick.tres" id="1_mat_stone_brick"]
 [ext_resource type="Material" path="res://assets/textures/mat_water.tres" id="2_mat_water"]
-[ext_resource type="Material" path="res://assets/textures/mat_wood.tres" id="3_mat_wood"]
 [ext_resource type="Material" path="res://assets/textures/mat_hay.tres" id="4_mat_hay"]
-[ext_resource type="Material" path="res://assets/textures/mat_roof_red.tres" id="5_mat_roof_red"]
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_1"]
-material = ExtResource("1_mat_stone_brick")
-top_radius = 0.78
-bottom_radius = 0.8
-height = 0.7
-radial_segments = 12
-cap_top = false
-cap_bottom = false
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_inner"]
 material = ExtResource("1_mat_stone_brick")
@@ -39,36 +36,9 @@ bottom_radius = 0.6
 height = 0.02
 radial_segments = 12
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_3"]
-material = ExtResource("3_mat_wood")
-top_radius = 0.14
-bottom_radius = 0.11
-height = 0.22
-radial_segments = 12
-
 [sub_resource type="BoxMesh" id="BoxMesh_4"]
 material = ExtResource("4_mat_hay")
 size = Vector3(0.02, 0.5, 0.02)
-
-[sub_resource type="BoxMesh" id="BoxMesh_5"]
-material = ExtResource("3_mat_wood")
-size = Vector3(0.12, 1.7, 0.12)
-
-[sub_resource type="PrismMesh" id="PrismMesh_6"]
-material = ExtResource("3_mat_wood")
-size = Vector3(1, 0.54, 1.2)
-
-[sub_resource type="BoxMesh" id="BoxMesh_7"]
-material = ExtResource("5_mat_roof_red")
-size = Vector3(1.9, 0.16, 1.1046)
-
-[sub_resource type="BoxMesh" id="BoxMesh_8"]
-material = ExtResource("3_mat_wood")
-size = Vector3(0.1, 0.26, 1.1246)
-
-[sub_resource type="BoxMesh" id="BoxMesh_9"]
-material = ExtResource("3_mat_wood")
-size = Vector3(2, 0.16, 0.2)
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_10"]
 height = 1
@@ -78,7 +48,7 @@ radius = 0.8
 
 [node name="Ring" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
-mesh = SubResource("CylinderMesh_1")
+mesh = ExtResource("detail_8")
 
 [node name="RingInside" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
@@ -95,7 +65,7 @@ mesh = SubResource("CylinderMesh_2")
 
 [node name="Bucket" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 1.3, 0)
-mesh = SubResource("CylinderMesh_3")
+mesh = ExtResource("detail_1")
 
 [node name="Rope" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 1.65, 0)
@@ -103,43 +73,43 @@ mesh = SubResource("BoxMesh_4")
 
 [node name="PostLeft" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 0.95, 0)
-mesh = SubResource("BoxMesh_5")
+mesh = ExtResource("detail_2")
 
 [node name="PostRight" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.95, 0)
-mesh = SubResource("BoxMesh_5")
+mesh = ExtResource("detail_2")
 
 [node name="Gable" type="MeshInstance3D" parent="."]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 2.01, 0)
-mesh = SubResource("PrismMesh_6")
+mesh = ExtResource("detail_3")
 
 [node name="RoofFront" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 0.7348, -0.6783, 0, 0.6783, 0.7348, 0, 2.0342, 0.4601)
-mesh = SubResource("BoxMesh_7")
+mesh = ExtResource("detail_4")
 
 [node name="BargeFrontL" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 0.7348, -0.6783, 0, 0.6783, 0.7348, -0.97, 1.9932, 0.4829)
-mesh = SubResource("BoxMesh_8")
+mesh = ExtResource("detail_5")
 
 [node name="BargeFrontR" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 0.7348, -0.6783, 0, 0.6783, 0.7348, 0.97, 1.9932, 0.4829)
-mesh = SubResource("BoxMesh_8")
+mesh = ExtResource("detail_5")
 
 [node name="RoofBack" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 0.7348, 0.6783, 0, -0.6783, 0.7348, 0, 2.0342, -0.4601)
-mesh = SubResource("BoxMesh_7")
+mesh = ExtResource("detail_6")
 
 [node name="BargeBackL" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 0.7348, 0.6783, 0, -0.6783, 0.7348, -0.97, 1.9932, -0.4829)
-mesh = SubResource("BoxMesh_8")
+mesh = ExtResource("detail_5")
 
 [node name="BargeBackR" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 0.7348, 0.6783, 0, -0.6783, 0.7348, 0.97, 1.9932, -0.4829)
-mesh = SubResource("BoxMesh_8")
+mesh = ExtResource("detail_5")
 
 [node name="Ridge" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.494, 0)
-mesh = SubResource("BoxMesh_9")
+mesh = ExtResource("detail_7")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)

@@ -1,29 +1,14 @@
 [gd_scene format=3]
 
-[ext_resource type="Material" path="res://assets/textures/mat_planks.tres" id="planks"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/chamfer_800_120_1260.res" id="detail_1"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/boards_70_600_1400.res" id="detail_2"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/boards_860_600_70.res" id="detail_3"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/chamfer_100_70_1500.res" id="detail_4"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/chamfer_820_60_100.res" id="detail_5"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/boulder_360_500.res" id="detail_6"]
 [ext_resource type="Material" path="res://assets/textures/mat_iron.tres" id="iron"]
 [ext_resource type="Material" path="res://assets/textures/mat_rock.tres" id="rock"]
 [ext_resource type="Material" path="res://assets/textures/mat_crystal.tres" id="crystal"]
-
-[sub_resource type="BoxMesh" id="side"]
-material = ExtResource("planks")
-size = Vector3(0.07, 0.6, 1.4)
-
-[sub_resource type="BoxMesh" id="end"]
-material = ExtResource("planks")
-size = Vector3(0.86, 0.6, 0.07)
-
-[sub_resource type="BoxMesh" id="floor"]
-material = ExtResource("iron")
-size = Vector3(0.8, 0.12, 1.26)
-
-[sub_resource type="BoxMesh" id="rim_side"]
-material = ExtResource("iron")
-size = Vector3(0.1, 0.07, 1.5)
-
-[sub_resource type="BoxMesh" id="rim_end"]
-material = ExtResource("iron")
-size = Vector3(0.82, 0.06, 0.1)
 
 [sub_resource type="CylinderMesh" id="wheel"]
 material = ExtResource("iron")
@@ -31,13 +16,6 @@ top_radius = 0.17
 bottom_radius = 0.17
 height = 0.08
 radial_segments = 12
-
-[sub_resource type="SphereMesh" id="ore"]
-material = ExtResource("rock")
-radius = 0.36
-height = 0.5
-radial_segments = 10
-rings = 5
 
 [sub_resource type="CylinderMesh" id="shard"]
 material = ExtResource("crystal")
@@ -57,39 +35,44 @@ shape = SubResource("shape")
 
 [node name="Floor" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.38, 0)
-mesh = SubResource("floor")
+mesh = ExtResource("detail_1")
+surface_material_override/0 = ExtResource("iron")
 
 [node name="SideLeft" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.465, 0.72, 0)
-mesh = SubResource("side")
+mesh = ExtResource("detail_2")
 
 [node name="SideRight" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.465, 0.72, 0)
-mesh = SubResource("side")
+mesh = ExtResource("detail_2")
 
 [node name="EndFront" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.715, 0.64)
-mesh = SubResource("end")
+mesh = ExtResource("detail_3")
 
 [node name="EndBack" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.715, -0.64)
-mesh = SubResource("end")
+mesh = ExtResource("detail_3")
 
 [node name="RimLeft" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.47, 1.04, 0)
-mesh = SubResource("rim_side")
+mesh = ExtResource("detail_4")
+surface_material_override/0 = ExtResource("iron")
 
 [node name="RimRight" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.47, 1.04, 0)
-mesh = SubResource("rim_side")
+mesh = ExtResource("detail_4")
+surface_material_override/0 = ExtResource("iron")
 
 [node name="RimFront" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.04, 0.69)
-mesh = SubResource("rim_end")
+mesh = ExtResource("detail_5")
+surface_material_override/0 = ExtResource("iron")
 
 [node name="RimBack" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.04, -0.69)
-mesh = SubResource("rim_end")
+mesh = ExtResource("detail_5")
+surface_material_override/0 = ExtResource("iron")
 
 [node name="Wheel1" type="MeshInstance3D" parent="."]
 transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -0.42, 0.2, 0.42)
@@ -109,11 +92,13 @@ mesh = SubResource("wheel")
 
 [node name="OreA" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14, 0.9, 0.28)
-mesh = SubResource("ore")
+mesh = ExtResource("detail_6")
+surface_material_override/0 = ExtResource("rock")
 
 [node name="OreB" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.92, -0.22)
-mesh = SubResource("ore")
+mesh = ExtResource("detail_6")
+surface_material_override/0 = ExtResource("rock")
 
 [node name="ShardA" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.94, 0.34, 0, -0.34, 0.94, 0, 0, 0, 1, 0.14, 1.16, 0.2)

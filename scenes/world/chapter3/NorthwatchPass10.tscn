@@ -1,5 +1,8 @@
 [gd_scene format=3]
 
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/rubble_4600_500_700.res" id="detail_1"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/cladding_3900_3200_300.res" id="detail_2"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/chamfer_3900_200_80.res" id="detail_3"]
 [ext_resource type="PackedScene" path="res://scenes/world/FieldBase.tscn" id="base"]
 [ext_resource type="Script" path="res://scripts/world/HD2DWorldEnvironment.gd" id="env"]
 [ext_resource type="Script" path="res://scripts/world/MapExit.gd" id="mapexit"]
@@ -13,27 +16,13 @@
 [ext_resource type="Script" path="res://scripts/world/EncounterManager.gd" id="encounter"]
 [ext_resource type="Script" path="res://scripts/world/FlagBarrier.gd" id="flagbarrier"]
 [ext_resource type="PackedScene" path="res://scenes/world/Inspectable.tscn" id="inspectable"]
-[ext_resource type="Material" path="res://assets/textures/mat_wood.tres" id="mwood"]
 [ext_resource type="Material" path="res://assets/textures/mat_iron.tres" id="miron"]
-[ext_resource type="Material" path="res://assets/textures/mat_rock.tres" id="mrock"]
 
 [sub_resource type="BoxShape3D" id="ground"]
 size = Vector3(110, 1, 110)
 
 [sub_resource type="BoxShape3D" id="exit_z"]
 size = Vector3(6, 2, 2)
-
-[sub_resource type="BoxMesh" id="leaf"]
-material = ExtResource("mwood")
-size = Vector3(3.9, 3.2, 0.3)
-
-[sub_resource type="BoxMesh" id="band"]
-material = ExtResource("miron")
-size = Vector3(3.9, 0.2, 0.08)
-
-[sub_resource type="BoxMesh" id="beam"]
-material = ExtResource("mrock")
-size = Vector3(4.6, 0.5, 0.7)
 
 [sub_resource type="BoxShape3D" id="leaf_body"]
 size = Vector3(4.4, 4, 0.9)
@@ -123,7 +112,7 @@ shape = SubResource("exit_z")
 
 [node name="GateBeam" type="MeshInstance3D" parent="Props"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, -8.4)
-mesh = SubResource("beam")
+mesh = ExtResource("detail_1")
 
 [node name="GateBarrier" type="StaticBody3D" parent="Story"]
 script = ExtResource("flagbarrier")
@@ -131,19 +120,22 @@ blocked_by_flag = "ch6_north_border_open"
 
 [node name="GateLeaf" type="MeshInstance3D" parent="Story/GateBarrier"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, -8.4)
-mesh = SubResource("leaf")
+mesh = ExtResource("detail_2")
 
 [node name="GateBand1" type="MeshInstance3D" parent="Story/GateBarrier"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, -8.22)
-mesh = SubResource("band")
+mesh = ExtResource("detail_3")
+surface_material_override/0 = ExtResource("miron")
 
 [node name="GateBand2" type="MeshInstance3D" parent="Story/GateBarrier"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, -8.22)
-mesh = SubResource("band")
+mesh = ExtResource("detail_3")
+surface_material_override/0 = ExtResource("miron")
 
 [node name="GateBand3" type="MeshInstance3D" parent="Story/GateBarrier"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8, -8.22)
-mesh = SubResource("band")
+mesh = ExtResource("detail_3")
+surface_material_override/0 = ExtResource("miron")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Story/GateBarrier"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -8.4)

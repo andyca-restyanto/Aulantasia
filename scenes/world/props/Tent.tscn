@@ -1,11 +1,8 @@
 [gd_scene format=3]
 
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/camptent_3000_2000_3200.res" id="detail_1"]
 [ext_resource type="Material" path="res://assets/textures/mat_cloth_cream.tres" id="1_mat_cloth_cream"]
 [ext_resource type="Material" path="res://assets/textures/mat_black_hull.tres" id="2_mat_black_hull"]
-
-[sub_resource type="PrismMesh" id="PrismMesh_1"]
-material = ExtResource("1_mat_cloth_cream")
-size = Vector3(3, 2, 3.2)
 
 [sub_resource type="PrismMesh" id="PrismMesh_2"]
 material = ExtResource("2_mat_black_hull")
@@ -18,7 +15,8 @@ size = Vector3(3, 2, 3.2)
 
 [node name="Cloth" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-mesh = SubResource("PrismMesh_1")
+mesh = ExtResource("detail_1")
+surface_material_override/0 = ExtResource("1_mat_cloth_cream")
 
 [node name="Opening" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 1.6)

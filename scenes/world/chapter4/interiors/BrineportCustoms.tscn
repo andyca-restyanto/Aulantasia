@@ -1,15 +1,11 @@
 [gd_scene format=3]
 
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/boards_1100_40_1100.res" id="detail_1"]
 [ext_resource type="PackedScene" path="res://scenes/world/HouseInterior.tscn" id="houseinterior"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/DocumentDesk.tscn" id="documentdesk"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Shelf.tscn" id="shelf"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/ManifestPapers.tscn" id="manifestpapers"]
-[ext_resource type="Material" path="res://assets/textures/mat_wood.tres" id="mat_wood"]
 [ext_resource type="PackedScene" path="res://scenes/world/Inspectable.tscn" id="inspectable"]
-
-[sub_resource type="BoxMesh" id="HatchMesh"]
-material = ExtResource("mat_wood")
-size = Vector3(1.1, 0.04, 1.1)
 
 [node name="BrineportCustoms" instance=ExtResource("houseinterior")]
 map_id = "eastern_brineport_customs"
@@ -25,7 +21,7 @@ transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 1.6
 
 [node name="Hatch" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -3.000, 0.020, -2.200)
-mesh = SubResource("HatchMesh")
+mesh = ExtResource("detail_1")
 
 [node name="LootChest" parent="."]
 chest_id = "eastern_brineport_customs"

@@ -1,18 +1,12 @@
 [gd_scene format=3]
 
-[ext_resource type="Material" path="res://assets/textures/mat_wood.tres" id="mat_wood"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/beam_100_1750_100.res" id="detail_1"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/beam_900_80_80.res" id="detail_2"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/beam_30_30_420.res" id="detail_3"]
 [ext_resource type="Material" path="res://assets/textures/mat_hay.tres" id="mat_hay"]
 [ext_resource type="Material" path="res://assets/textures/mat_cloth_red.tres" id="mat_cloth_red"]
 [ext_resource type="Material" path="res://assets/textures/mat_cloth_cream.tres" id="mat_cloth_cream"]
 [ext_resource type="Material" path="res://assets/textures/mat_gold.tres" id="mat_gold"]
-
-[sub_resource type="BoxMesh" id="Leg"]
-material = ExtResource("mat_wood")
-size = Vector3(0.1, 1.75, 0.1)
-
-[sub_resource type="BoxMesh" id="Bar"]
-material = ExtResource("mat_wood")
-size = Vector3(0.9, 0.08, 0.08)
 
 [sub_resource type="CylinderMesh" id="Face"]
 material = ExtResource("mat_hay")
@@ -42,10 +36,6 @@ bottom_radius = 0.13
 height = 0.03
 radial_segments = 20
 
-[sub_resource type="BoxMesh" id="Shaft"]
-material = ExtResource("mat_wood")
-size = Vector3(0.03, 0.03, 0.42)
-
 [sub_resource type="BoxMesh" id="Feather"]
 material = ExtResource("mat_cloth_cream")
 size = Vector3(0.1, 0.1, 0.1)
@@ -57,19 +47,19 @@ size = Vector3(1.12, 2, 0.8)
 
 [node name="LegLeft" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.34, 0.84, 0)
-mesh = SubResource("Leg")
+mesh = ExtResource("detail_1")
 
 [node name="LegRight" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.34, 0.84, 0)
-mesh = SubResource("Leg")
+mesh = ExtResource("detail_1")
 
 [node name="LegBack" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 0.9397, 0.342, 0, -0.342, 0.9397, 0, 0.8, -0.3)
-mesh = SubResource("Leg")
+mesh = ExtResource("detail_1")
 
 [node name="Bar" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-mesh = SubResource("Bar")
+mesh = ExtResource("detail_2")
 
 [node name="Face" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 1.15, 0.16)
@@ -89,7 +79,7 @@ mesh = SubResource("Eye")
 
 [node name="Arrow" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 1.22, 0.5)
-mesh = SubResource("Shaft")
+mesh = ExtResource("detail_3")
 
 [node name="ArrowFeather" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 1.22, 0.68)
@@ -97,7 +87,7 @@ mesh = SubResource("Feather")
 
 [node name="Arrow2" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.24, 1, 0.5)
-mesh = SubResource("Shaft")
+mesh = ExtResource("detail_3")
 
 [node name="Arrow2Feather" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.24, 1, 0.68)

@@ -1,5 +1,8 @@
 [gd_scene format=3]
 
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/boards_160_2600_780.res" id="detail_1"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/chamfer_100_160_4000.res" id="detail_2"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/pole_150_130_1500.res" id="detail_3"]
 [ext_resource type="PackedScene" path="res://scenes/world/FieldBase.tscn" id="1_fieldbase"]
 [ext_resource type="Script" path="res://scripts/world/HD2DWorldEnvironment.gd" id="2_hd2dworldenvironment"]
 [ext_resource type="Material" path="res://assets/textures/mat_cobble.tres" id="3_mat_cobble"]
@@ -25,7 +28,6 @@
 [ext_resource type="PackedScene" path="res://scenes/world/props/HouseSlate.tscn" id="23_houseslate"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Well.tscn" id="24_well"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/CanalBridge.tscn" id="25_canalbridge"]
-[ext_resource type="Material" path="res://assets/textures/mat_wood.tres" id="26_mat_wood"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Rowboat.tscn" id="27_rowboat"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/FogBell.tscn" id="28_fogbell"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Crate.tscn" id="29_crate"]
@@ -110,9 +112,6 @@ size = Vector3(3, 3, 5.1)
 [sub_resource type="BoxShape3D" id="BoxShape3D_14"]
 size = Vector3(46, 3, 21)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_15"]
-size = Vector3(70, 3, 21)
-
 [sub_resource type="BoxShape3D" id="BoxShape3D_16"]
 size = Vector3(4, 3, 14.6)
 
@@ -165,27 +164,9 @@ size = Vector3(0.8, 3, 7)
 [sub_resource type="BoxShape3D" id="BoxShape3D_30"]
 size = Vector3(0.3, 2.6, 4.2)
 
-[sub_resource type="BoxMesh" id="BoxMesh_31"]
-material = ExtResource("18_mat_planks")
-size = Vector3(0.16, 2.6, 0.78)
-
-[sub_resource type="BoxMesh" id="BoxMesh_32"]
-material = ExtResource("19_mat_iron")
-size = Vector3(0.1, 0.16, 4)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_33"]
-size = Vector3(0.3, 2, 18)
-
 [sub_resource type="BoxMesh" id="BoxMesh_34"]
 material = ExtResource("18_mat_planks")
 size = Vector3(4, 0.2, 6.6)
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_35"]
-material = ExtResource("26_mat_wood")
-top_radius = 0.13
-bottom_radius = 0.15
-height = 1.5
-radial_segments = 8
 
 [sub_resource type="QuadMesh" id="QuadMesh_36"]
 material = ExtResource("43_mat_tuft")
@@ -521,39 +502,43 @@ shape = SubResource("BoxShape3D_30")
 
 [node name="Plank0" type="MeshInstance3D" parent="Props/GateClosed"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, -1.64)
-mesh = SubResource("BoxMesh_31")
+mesh = ExtResource("detail_1")
 
 [node name="Plank1" type="MeshInstance3D" parent="Props/GateClosed"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, -0.82)
-mesh = SubResource("BoxMesh_31")
+mesh = ExtResource("detail_1")
 
 [node name="Plank2" type="MeshInstance3D" parent="Props/GateClosed"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
-mesh = SubResource("BoxMesh_31")
+mesh = ExtResource("detail_1")
 
 [node name="Plank3" type="MeshInstance3D" parent="Props/GateClosed"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0.82)
-mesh = SubResource("BoxMesh_31")
+mesh = ExtResource("detail_1")
 
 [node name="Plank4" type="MeshInstance3D" parent="Props/GateClosed"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 1.64)
-mesh = SubResource("BoxMesh_31")
+mesh = ExtResource("detail_1")
 
 [node name="Bar" type="MeshInstance3D" parent="Props/GateClosed"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14, 0.7, 0)
-mesh = SubResource("BoxMesh_32")
+mesh = ExtResource("detail_2")
+surface_material_override/0 = ExtResource("19_mat_iron")
 
 [node name="BarIn" type="MeshInstance3D" parent="Props/GateClosed"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14, 0.7, 0)
-mesh = SubResource("BoxMesh_32")
+mesh = ExtResource("detail_2")
+surface_material_override/0 = ExtResource("19_mat_iron")
 
 [node name="Bar2" type="MeshInstance3D" parent="Props/GateClosed"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14, 1.9, 0)
-mesh = SubResource("BoxMesh_32")
+mesh = ExtResource("detail_2")
+surface_material_override/0 = ExtResource("19_mat_iron")
 
 [node name="BarIn2" type="MeshInstance3D" parent="Props/GateClosed"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14, 1.9, 0)
-mesh = SubResource("BoxMesh_32")
+mesh = ExtResource("detail_2")
+surface_material_override/0 = ExtResource("19_mat_iron")
 
 [node name="SorenWatch" type="StaticBody3D" parent="Props"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.3, 0, 0)
@@ -616,27 +601,27 @@ mesh = SubResource("BoxMesh_34")
 
 [node name="Pile" type="MeshInstance3D" parent="Ground"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.85, 0.05, 10.6)
-mesh = SubResource("CylinderMesh_35")
+mesh = ExtResource("detail_3")
 
 [node name="Pile2" type="MeshInstance3D" parent="Ground"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.15, 0.05, 10.6)
-mesh = SubResource("CylinderMesh_35")
+mesh = ExtResource("detail_3")
 
 [node name="Pile3" type="MeshInstance3D" parent="Ground"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.85, 0.05, 13)
-mesh = SubResource("CylinderMesh_35")
+mesh = ExtResource("detail_3")
 
 [node name="Pile4" type="MeshInstance3D" parent="Ground"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.15, 0.05, 13)
-mesh = SubResource("CylinderMesh_35")
+mesh = ExtResource("detail_3")
 
 [node name="Pile5" type="MeshInstance3D" parent="Ground"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.85, 0.05, 15.2)
-mesh = SubResource("CylinderMesh_35")
+mesh = ExtResource("detail_3")
 
 [node name="Pile6" type="MeshInstance3D" parent="Ground"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.15, 0.05, 15.2)
-mesh = SubResource("CylinderMesh_35")
+mesh = ExtResource("detail_3")
 
 [node name="Rowboat" parent="Props" instance=ExtResource("27_rowboat")]
 transform = Transform3D(0.1392, 0, 0.9903, 0, 1, 0, -0.9903, 0, 0.1392, -8.6, -0.45, 13.4)

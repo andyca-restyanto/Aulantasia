@@ -1,19 +1,26 @@
 [gd_scene format=3]
 
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/masonry_16400_2800_200.res" id="detail_1"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/masonry_200_2800_13000.res" id="detail_2"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/beam_300_200_13000.res" id="detail_3"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/wainscot_60_900_12860.res" id="detail_4"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/wainscot_16000_900_60.res" id="detail_5"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/beam_16400_200_340.res" id="detail_6"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/beam_200_2720_260.res" id="detail_7"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/beam_70_900_60.res" id="detail_8"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/beam_7200_220_200.res" id="detail_9"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/slabs_5000_200_1800.res" id="detail_10"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/rubble_600_2800_600.res" id="detail_11"]
 [ext_resource type="PackedScene" path="res://scenes/world/FieldBase.tscn" id="fieldbase"]
 [ext_resource type="Script" path="res://scripts/world/HD2DWorldEnvironment.gd" id="hd2dworldenvironment"]
 [ext_resource type="Material" path="res://assets/textures/mat_cobble.tres" id="mat_cobble"]
-[ext_resource type="Material" path="res://assets/textures/mat_stone_brick.tres" id="mat_stone_brick"]
-[ext_resource type="Material" path="res://assets/textures/mat_wood.tres" id="mat_wood"]
 [ext_resource type="Material" path="res://assets/textures/mat_window_glow.tres" id="mat_window_glow"]
 [ext_resource type="Material" path="res://assets/textures/mat_cloth_red.tres" id="mat_cloth_red"]
 [ext_resource type="Material" path="res://assets/textures/mat_cloth_cream.tres" id="mat_cloth_cream"]
-[ext_resource type="Material" path="res://assets/textures/mat_rock.tres" id="mat_rock"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Chair.tscn" id="chair"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Rock.tscn" id="rock"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Torch.tscn" id="torch"]
 [ext_resource type="Script" path="res://scripts/world/StoryTrigger.gd" id="storytrigger"]
-[ext_resource type="PackedScene" path="res://scenes/world/DialogueActor.tscn" id="dialogueactor"]
 [ext_resource type="Script" path="res://scripts/world/MapExit.gd" id="mapexit"]
 [ext_resource type="Script" path="res://scripts/world/DialogueFacing.gd" id="dialoguefacing"]
 [ext_resource type="PackedScene" path="res://scenes/world/NPC.tscn" id="npc"]
@@ -22,93 +29,21 @@
 material = ExtResource("mat_cobble")
 size = Vector3(16, 0.2, 13)
 
-[sub_resource type="BoxMesh" id="BoxMesh_2"]
-material = ExtResource("mat_stone_brick")
-size = Vector3(16.4, 2.8, 0.2)
-
-[sub_resource type="BoxMesh" id="BoxMesh_3"]
-material = ExtResource("mat_stone_brick")
-size = Vector3(0.2, 2.8, 13)
-
-[sub_resource type="BoxMesh" id="BoxMesh_4"]
-material = ExtResource("mat_wood")
-size = Vector3(0.3, 0.2, 13)
-
-[sub_resource type="BoxMesh" id="BoxMesh_5"]
-material = ExtResource("mat_wood")
-size = Vector3(0.06, 0.9, 12.86)
-
-[sub_resource type="BoxMesh" id="BoxMesh_6"]
-material = ExtResource("mat_stone_brick")
-size = Vector3(0.2, 2.8, 13)
-
-[sub_resource type="BoxMesh" id="BoxMesh_7"]
-material = ExtResource("mat_wood")
-size = Vector3(0.3, 0.2, 13)
-
-[sub_resource type="BoxMesh" id="BoxMesh_8"]
-material = ExtResource("mat_wood")
-size = Vector3(0.06, 0.9, 12.86)
-
-[sub_resource type="BoxMesh" id="BoxMesh_9"]
-material = ExtResource("mat_wood")
-size = Vector3(16, 0.9, 0.06)
-
-[sub_resource type="BoxMesh" id="BoxMesh_10"]
-material = ExtResource("mat_wood")
-size = Vector3(16.4, 0.2, 0.34)
-
-[sub_resource type="BoxMesh" id="BoxMesh_11"]
-material = ExtResource("mat_wood")
-size = Vector3(0.2, 2.72, 0.26)
-
-[sub_resource type="BoxMesh" id="BoxMesh_12"]
-material = ExtResource("mat_wood")
-size = Vector3(0.2, 2.72, 0.26)
-
-[sub_resource type="BoxMesh" id="BoxMesh_13"]
-material = ExtResource("mat_wood")
-size = Vector3(0.2, 2.72, 0.26)
-
-[sub_resource type="BoxMesh" id="BoxMesh_14"]
-material = ExtResource("mat_wood")
-size = Vector3(0.2, 2.72, 0.26)
-
-[sub_resource type="BoxMesh" id="BoxMesh_15"]
-material = ExtResource("mat_wood")
-size = Vector3(0.2, 2.72, 0.26)
-
 [sub_resource type="BoxMesh" id="BoxMesh_16"]
 material = ExtResource("mat_window_glow")
 size = Vector3(0.9, 0.9, 0.08)
-
-[sub_resource type="BoxMesh" id="BoxMesh_17"]
-material = ExtResource("mat_wood")
-size = Vector3(0.07, 0.9, 0.06)
 
 [sub_resource type="BoxMesh" id="BoxMesh_18"]
 material = ExtResource("mat_window_glow")
 size = Vector3(0.9, 0.9, 0.08)
 
-[sub_resource type="BoxMesh" id="BoxMesh_19"]
-material = ExtResource("mat_wood")
-size = Vector3(0.07, 0.9, 0.06)
-
 [sub_resource type="BoxMesh" id="BoxMesh_20"]
 material = ExtResource("mat_window_glow")
 size = Vector3(0.9, 0.9, 0.08)
 
-[sub_resource type="BoxMesh" id="BoxMesh_21"]
-material = ExtResource("mat_wood")
-size = Vector3(0.07, 0.9, 0.06)
-
 [sub_resource type="BoxMesh" id="BoxMesh_22"]
 material = ExtResource("mat_window_glow")
 size = Vector3(0.9, 0.9, 0.08)
-
-[sub_resource type="BoxMesh" id="BoxMesh_23"]
-material = ExtResource("mat_wood")
-size = Vector3(0.07, 0.9, 0.06)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_24"]
 size = Vector3(20, 1, 19)
@@ -122,16 +57,8 @@ size = Vector3(1, 4, 15)
 [sub_resource type="BoxShape3D" id="BoxShape3D_27"]
 size = Vector3(16, 4, 1)
 
-[sub_resource type="BoxMesh" id="BoxMesh_28"]
-material = ExtResource("mat_wood")
-size = Vector3(7.2, 0.22, 0.2)
-
 [sub_resource type="BoxShape3D" id="BoxShape3D_29"]
 size = Vector3(7.2, 4, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_30"]
-material = ExtResource("mat_wood")
-size = Vector3(7.2, 0.22, 0.2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_31"]
 size = Vector3(7.2, 4, 1)
@@ -151,51 +78,23 @@ size = Vector3(2.6, 0.016, 6.5)
 material = ExtResource("mat_cloth_cream")
 size = Vector3(2.2, 0.016, 6.1)
 
-[sub_resource type="BoxMesh" id="BoxMesh_36"]
-material = ExtResource("mat_rock")
-size = Vector3(5, 0.2, 1.8)
-
 [sub_resource type="BoxShape3D" id="BoxShape3D_37"]
 size = Vector3(5, 1, 1.8)
-
-[sub_resource type="BoxMesh" id="BoxMesh_38"]
-material = ExtResource("mat_rock")
-size = Vector3(0.6, 2.8, 0.6)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_39"]
 size = Vector3(0.65, 3, 0.65)
 
-[sub_resource type="BoxMesh" id="BoxMesh_40"]
-material = ExtResource("mat_rock")
-size = Vector3(0.6, 2.8, 0.6)
-
 [sub_resource type="BoxShape3D" id="BoxShape3D_41"]
 size = Vector3(0.65, 3, 0.65)
-
-[sub_resource type="BoxMesh" id="BoxMesh_42"]
-material = ExtResource("mat_rock")
-size = Vector3(0.6, 2.8, 0.6)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_43"]
 size = Vector3(0.65, 3, 0.65)
 
-[sub_resource type="BoxMesh" id="BoxMesh_44"]
-material = ExtResource("mat_rock")
-size = Vector3(0.6, 2.8, 0.6)
-
 [sub_resource type="BoxShape3D" id="BoxShape3D_45"]
 size = Vector3(0.65, 3, 0.65)
 
-[sub_resource type="BoxMesh" id="BoxMesh_46"]
-material = ExtResource("mat_rock")
-size = Vector3(0.6, 2.8, 0.6)
-
 [sub_resource type="BoxShape3D" id="BoxShape3D_47"]
 size = Vector3(0.65, 3, 0.65)
-
-[sub_resource type="BoxMesh" id="BoxMesh_48"]
-material = ExtResource("mat_rock")
-size = Vector3(0.6, 2.8, 0.6)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_49"]
 size = Vector3(0.65, 3, 0.65)
@@ -245,59 +144,59 @@ mesh = SubResource("BoxMesh_1")
 
 [node name="WallBack" type="MeshInstance3D" parent="Room"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1.4, -6.6)
-mesh = SubResource("BoxMesh_2")
+mesh = ExtResource("detail_1")
 
 [node name="WallLeft" type="MeshInstance3D" parent="Room"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -8.1, 1.4, 0)
-mesh = SubResource("BoxMesh_3")
+mesh = ExtResource("detail_2")
 
 [node name="BeamLeft" type="MeshInstance3D" parent="Room"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -8, 2.83, 0)
-mesh = SubResource("BoxMesh_4")
+mesh = ExtResource("detail_3")
 
 [node name="WainscotLeft" type="MeshInstance3D" parent="Room"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -7.97, 0.45, 0)
-mesh = SubResource("BoxMesh_5")
+mesh = ExtResource("detail_4")
 
 [node name="WallRight" type="MeshInstance3D" parent="Room"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 8.1, 1.4, 0)
-mesh = SubResource("BoxMesh_6")
+mesh = ExtResource("detail_2")
 
 [node name="BeamRight" type="MeshInstance3D" parent="Room"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 8, 2.83, 0)
-mesh = SubResource("BoxMesh_7")
+mesh = ExtResource("detail_3")
 
 [node name="WainscotRight" type="MeshInstance3D" parent="Room"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 7.97, 0.45, 0)
-mesh = SubResource("BoxMesh_8")
+mesh = ExtResource("detail_4")
 
 [node name="Wainscot" type="MeshInstance3D" parent="Room"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.45, -6.47)
-mesh = SubResource("BoxMesh_9")
+mesh = ExtResource("detail_5")
 
 [node name="Beam" type="MeshInstance3D" parent="Room"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2.86, -6.5)
-mesh = SubResource("BoxMesh_10")
+mesh = ExtResource("detail_6")
 
 [node name="Post" type="MeshInstance3D" parent="Room"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -7.88, 1.36, -6.4)
-mesh = SubResource("BoxMesh_11")
+mesh = ExtResource("detail_7")
 
 [node name="Post2" type="MeshInstance3D" parent="Room"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -3.94, 1.36, -6.4)
-mesh = SubResource("BoxMesh_12")
+mesh = ExtResource("detail_7")
 
 [node name="Post3" type="MeshInstance3D" parent="Room"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1.36, -6.4)
-mesh = SubResource("BoxMesh_13")
+mesh = ExtResource("detail_7")
 
 [node name="Post4" type="MeshInstance3D" parent="Room"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3.94, 1.36, -6.4)
-mesh = SubResource("BoxMesh_14")
+mesh = ExtResource("detail_7")
 
 [node name="Post5" type="MeshInstance3D" parent="Room"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 7.88, 1.36, -6.4)
-mesh = SubResource("BoxMesh_15")
+mesh = ExtResource("detail_7")
 
 [node name="Window" type="MeshInstance3D" parent="Room"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6, 1.78, -6.47)
@@ -305,7 +204,7 @@ mesh = SubResource("BoxMesh_16")
 
 [node name="WindowBar" type="MeshInstance3D" parent="Room"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6, 1.78, -6.43)
-mesh = SubResource("BoxMesh_17")
+mesh = ExtResource("detail_8")
 
 [node name="Window2" type="MeshInstance3D" parent="Room"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -2, 1.78, -6.47)
@@ -313,7 +212,7 @@ mesh = SubResource("BoxMesh_18")
 
 [node name="WindowBar2" type="MeshInstance3D" parent="Room"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -2, 1.78, -6.43)
-mesh = SubResource("BoxMesh_19")
+mesh = ExtResource("detail_8")
 
 [node name="Window3" type="MeshInstance3D" parent="Room"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 2, 1.78, -6.47)
@@ -321,7 +220,7 @@ mesh = SubResource("BoxMesh_20")
 
 [node name="WindowBar3" type="MeshInstance3D" parent="Room"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 2, 1.78, -6.43)
-mesh = SubResource("BoxMesh_21")
+mesh = ExtResource("detail_8")
 
 [node name="Window4" type="MeshInstance3D" parent="Room"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 6, 1.78, -6.47)
@@ -329,7 +228,7 @@ mesh = SubResource("BoxMesh_22")
 
 [node name="WindowBar4" type="MeshInstance3D" parent="Room"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 6, 1.78, -6.43)
-mesh = SubResource("BoxMesh_23")
+mesh = ExtResource("detail_8")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Room"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, -0.5, 0)
@@ -349,7 +248,7 @@ shape = SubResource("BoxShape3D_27")
 
 [node name="Sill" type="MeshInstance3D" parent="Room"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -4.4, 0.11, 6.6)
-mesh = SubResource("BoxMesh_28")
+mesh = ExtResource("detail_9")
 
 [node name="CollisionShape3D5" type="CollisionShape3D" parent="Room"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -4.4, 2, 7)
@@ -357,7 +256,7 @@ shape = SubResource("BoxShape3D_29")
 
 [node name="Sill2" type="MeshInstance3D" parent="Room"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 4.4, 0.11, 6.6)
-mesh = SubResource("BoxMesh_30")
+mesh = ExtResource("detail_9")
 
 [node name="CollisionShape3D6" type="CollisionShape3D" parent="Room"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 4.4, 2, 7)
@@ -401,7 +300,7 @@ shadow_enabled = true
 
 [node name="Dais" type="MeshInstance3D" parent="Room"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.1, -5.4)
-mesh = SubResource("BoxMesh_36")
+mesh = ExtResource("detail_10")
 
 [node name="CollisionShape3D8" type="CollisionShape3D" parent="Room"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.5, -5.4)
@@ -412,7 +311,7 @@ transform = Transform3D(1.4672, 0, 0.3119, 0, 1.5, 0, -0.3119, 0, 1.4672, 0, 0.2
 
 [node name="Pillar" type="MeshInstance3D" parent="Room"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -5, 1.4, -3.4)
-mesh = SubResource("BoxMesh_38")
+mesh = ExtResource("detail_11")
 
 [node name="CollisionShape3D9" type="CollisionShape3D" parent="Room"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -5, 1.5, -3.4)
@@ -420,7 +319,7 @@ shape = SubResource("BoxShape3D_39")
 
 [node name="Pillar2" type="MeshInstance3D" parent="Room"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -5, 1.4, 0.2)
-mesh = SubResource("BoxMesh_40")
+mesh = ExtResource("detail_11")
 
 [node name="CollisionShape3D10" type="CollisionShape3D" parent="Room"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -5, 1.5, 0.2)
@@ -428,7 +327,7 @@ shape = SubResource("BoxShape3D_41")
 
 [node name="Pillar3" type="MeshInstance3D" parent="Room"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -5, 1.4, 3.8)
-mesh = SubResource("BoxMesh_42")
+mesh = ExtResource("detail_11")
 
 [node name="CollisionShape3D11" type="CollisionShape3D" parent="Room"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -5, 1.5, 3.8)
@@ -436,7 +335,7 @@ shape = SubResource("BoxShape3D_43")
 
 [node name="Pillar4" type="MeshInstance3D" parent="Room"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5, 1.4, -3.4)
-mesh = SubResource("BoxMesh_44")
+mesh = ExtResource("detail_11")
 
 [node name="CollisionShape3D12" type="CollisionShape3D" parent="Room"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5, 1.5, -3.4)
@@ -444,7 +343,7 @@ shape = SubResource("BoxShape3D_45")
 
 [node name="Pillar5" type="MeshInstance3D" parent="Room"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5, 1.4, 0.2)
-mesh = SubResource("BoxMesh_46")
+mesh = ExtResource("detail_11")
 
 [node name="CollisionShape3D13" type="CollisionShape3D" parent="Room"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5, 1.5, 0.2)
@@ -452,7 +351,7 @@ shape = SubResource("BoxShape3D_47")
 
 [node name="Pillar6" type="MeshInstance3D" parent="Room"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5, 1.4, 3.8)
-mesh = SubResource("BoxMesh_48")
+mesh = ExtResource("detail_11")
 
 [node name="CollisionShape3D14" type="CollisionShape3D" parent="Room"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5, 1.5, 3.8)

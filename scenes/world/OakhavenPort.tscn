@@ -1,10 +1,13 @@
 [gd_scene format=3]
 
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/beam_11000_160_160.res" id="detail_1"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/trunk_140_120_1900.res" id="detail_2"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/masonry_68380_1620_1880.res" id="detail_3"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/masonry_20880_1620_1880.res" id="detail_4"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/boards_1100_80_1900.res" id="detail_5"]
 [ext_resource type="PackedScene" path="res://scenes/world/FieldBase.tscn" id="1_fieldbase"]
 [ext_resource type="Script" path="res://scripts/world/HD2DWorldEnvironment.gd" id="2_hd2dworldenvironment"]
 [ext_resource type="Material" path="res://assets/textures/mat_planks.tres" id="3_mat_planks"]
-[ext_resource type="Material" path="res://assets/textures/mat_wood.tres" id="4_mat_wood"]
-[ext_resource type="Material" path="res://assets/textures/mat_bark.tres" id="5_mat_bark"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Tavern.tscn" id="6_tavern"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/ShopItem.tscn" id="7_shopitem"]
 [ext_resource type="PackedScene" path="res://scenes/world/DoorPortal3D.tscn" id="8_doorportal3d"]
@@ -50,17 +53,6 @@ size = Vector3(44, 4, 1)
 [sub_resource type="BoxMesh" id="BoxMesh_4"]
 material = ExtResource("3_mat_planks")
 size = Vector3(11, 0.16, 5)
-
-[sub_resource type="BoxMesh" id="BoxMesh_5"]
-material = ExtResource("4_mat_wood")
-size = Vector3(11, 0.16, 0.16)
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_6"]
-material = ExtResource("5_mat_bark")
-top_radius = 0.12
-bottom_radius = 0.14
-height = 1.9
-radial_segments = 12
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7"]
 size = Vector3(23, 4, 3.2)
@@ -143,17 +135,9 @@ size = Vector3(19.88, 1.62, 16.68)
 material = ExtResource("30_mat_cobble")
 size = Vector3(68.5, 0.22, 2)
 
-[sub_resource type="BoxMesh" id="BoxMesh_29"]
-material = ExtResource("31_mat_stone_brick")
-size = Vector3(68.38, 1.62, 1.88)
-
 [sub_resource type="BoxMesh" id="BoxMesh_30"]
 material = ExtResource("30_mat_cobble")
 size = Vector3(21, 0.22, 2)
-
-[sub_resource type="BoxMesh" id="BoxMesh_31"]
-material = ExtResource("31_mat_stone_brick")
-size = Vector3(20.88, 1.62, 1.88)
 
 [sub_resource type="BoxMesh" id="BoxMesh_32"]
 material = ExtResource("30_mat_cobble")
@@ -247,10 +231,6 @@ size = Vector3(1, 2, 5.2)
 [sub_resource type="BoxShape3D" id="BoxShape3D_pier"]
 size = Vector3(9.5, 2, 5.4)
 
-[sub_resource type="BoxMesh" id="BoxMesh_gangplank"]
-material = ExtResource("3_mat_planks")
-size = Vector3(1.1, 0.08, 1.9)
-
 [node name="OakhavenPort" instance=ExtResource("1_fieldbase")]
 map_id = "oakhaven_port"
 
@@ -308,59 +288,59 @@ mesh = SubResource("BoxMesh_4")
 
 [node name="PierBeam" type="MeshInstance3D" parent="Props"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, -0.21, -0.85)
-mesh = SubResource("BoxMesh_5")
+mesh = ExtResource("detail_1")
 
 [node name="PierPost" type="MeshInstance3D" parent="Props"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.7, -0.55, -1.07)
-mesh = SubResource("CylinderMesh_6")
+mesh = ExtResource("detail_2")
 
 [node name="PierPost2" type="MeshInstance3D" parent="Props"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.82, -0.55, -1.07)
-mesh = SubResource("CylinderMesh_6")
+mesh = ExtResource("detail_2")
 
 [node name="PierPost3" type="MeshInstance3D" parent="Props"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.94, -0.55, -1.07)
-mesh = SubResource("CylinderMesh_6")
+mesh = ExtResource("detail_2")
 
 [node name="PierPost4" type="MeshInstance3D" parent="Props"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.06, -0.55, -1.07)
-mesh = SubResource("CylinderMesh_6")
+mesh = ExtResource("detail_2")
 
 [node name="PierPost5" type="MeshInstance3D" parent="Props"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.18, -0.55, -1.07)
-mesh = SubResource("CylinderMesh_6")
+mesh = ExtResource("detail_2")
 
 [node name="PierPost6" type="MeshInstance3D" parent="Props"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.3, -0.55, -1.07)
-mesh = SubResource("CylinderMesh_6")
+mesh = ExtResource("detail_2")
 
 [node name="PierBeam2" type="MeshInstance3D" parent="Props"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, -0.21, 3.955)
-mesh = SubResource("BoxMesh_5")
+mesh = ExtResource("detail_1")
 
 [node name="PierPost7" type="MeshInstance3D" parent="Props"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.7, -0.55, 4.07)
-mesh = SubResource("CylinderMesh_6")
+mesh = ExtResource("detail_2")
 
 [node name="PierPost8" type="MeshInstance3D" parent="Props"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.82, -0.55, 4.07)
-mesh = SubResource("CylinderMesh_6")
+mesh = ExtResource("detail_2")
 
 [node name="PierPost9" type="MeshInstance3D" parent="Props"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.94, -0.55, 4.07)
-mesh = SubResource("CylinderMesh_6")
+mesh = ExtResource("detail_2")
 
 [node name="PierPost10" type="MeshInstance3D" parent="Props"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.06, -0.55, 4.07)
-mesh = SubResource("CylinderMesh_6")
+mesh = ExtResource("detail_2")
 
 [node name="PierPost11" type="MeshInstance3D" parent="Props"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.18, -0.55, 4.07)
-mesh = SubResource("CylinderMesh_6")
+mesh = ExtResource("detail_2")
 
 [node name="PierPost12" type="MeshInstance3D" parent="Props"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.3, -0.55, 4.07)
-mesh = SubResource("CylinderMesh_6")
+mesh = ExtResource("detail_2")
 
 [node name="CollisionShape3D5" type="CollisionShape3D" parent="Walls"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 2, 9.6)
@@ -865,7 +845,7 @@ mesh = SubResource("BoxMesh_28")
 
 [node name="Bank9" type="MeshInstance3D" parent="Ground"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.75, -1.01, 12.2)
-mesh = SubResource("BoxMesh_29")
+mesh = ExtResource("detail_3")
 cast_shadow = 0
 
 [node name="Surface10" type="MeshInstance3D" parent="Ground"]
@@ -874,7 +854,7 @@ mesh = SubResource("BoxMesh_30")
 
 [node name="Bank10" type="MeshInstance3D" parent="Ground"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44.5, -1.01, 12.2)
-mesh = SubResource("BoxMesh_31")
+mesh = ExtResource("detail_4")
 cast_shadow = 0
 
 [node name="Surface11" type="MeshInstance3D" parent="Ground"]
@@ -1009,4 +989,4 @@ shape = SubResource("BoxShape3D_pier")
 
 [node name="Gangplank" type="MeshInstance3D" parent="Props"]
 transform = Transform3D(1, 0, 0, 0, 0.848, 0.53, 0, -0.53, 0.848, 21.6, 0.5, -1.5)
-mesh = SubResource("BoxMesh_gangplank")
+mesh = ExtResource("detail_5")

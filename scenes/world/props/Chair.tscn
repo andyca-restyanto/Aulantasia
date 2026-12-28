@@ -1,39 +1,11 @@
 [gd_scene format=3]
 
-[ext_resource type="Material" path="res://assets/textures/mat_wood.tres" id="wood"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/boards_400_48_290.res" id="detail_1"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/pillow_320_32_230.res" id="detail_2"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/beam_56_106_56.res" id="detail_3"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/beam_56_560_56.res" id="detail_4"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/beam_288_88_32.res" id="detail_5"]
 [ext_resource type="Material" path="res://assets/textures/mat_cloth_red.tres" id="cloth"]
-
-[sub_resource type="BoxMesh" id="BoxMesh_1"]
-material = ExtResource("wood")
-size = Vector3(0.4, 0.048, 0.29)
-
-[sub_resource type="BoxMesh" id="BoxMesh_2"]
-material = ExtResource("cloth")
-size = Vector3(0.32, 0.032, 0.23)
-
-[sub_resource type="BoxMesh" id="BoxMesh_3"]
-material = ExtResource("wood")
-size = Vector3(0.056, 0.106, 0.056)
-
-[sub_resource type="BoxMesh" id="BoxMesh_4"]
-material = ExtResource("wood")
-size = Vector3(0.056, 0.106, 0.056)
-
-[sub_resource type="BoxMesh" id="BoxMesh_5"]
-material = ExtResource("wood")
-size = Vector3(0.056, 0.56, 0.056)
-
-[sub_resource type="BoxMesh" id="BoxMesh_6"]
-material = ExtResource("wood")
-size = Vector3(0.056, 0.56, 0.056)
-
-[sub_resource type="BoxMesh" id="BoxMesh_7"]
-material = ExtResource("wood")
-size = Vector3(0.288, 0.088, 0.032)
-
-[sub_resource type="BoxMesh" id="BoxMesh_8"]
-material = ExtResource("wood")
-size = Vector3(0.288, 0.088, 0.032)
 
 [sub_resource type="BoxShape3D" id="body"]
 size = Vector3(0.4, 0.46, 0.29)
@@ -42,35 +14,36 @@ size = Vector3(0.4, 0.46, 0.29)
 
 [node name="Seat" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.13, 0)
-mesh = SubResource("BoxMesh_1")
+mesh = ExtResource("detail_1")
 
 [node name="Cushion" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.166, 0.008)
-mesh = SubResource("BoxMesh_2")
+mesh = ExtResource("detail_2")
+surface_material_override/0 = ExtResource("cloth")
 
 [node name="Leg1" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16, 0.053, 0.11)
-mesh = SubResource("BoxMesh_3")
+mesh = ExtResource("detail_3")
 
 [node name="Leg2" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16, 0.053, 0.11)
-mesh = SubResource("BoxMesh_4")
+mesh = ExtResource("detail_3")
 
 [node name="Post1" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.168, 0.28, -0.115)
-mesh = SubResource("BoxMesh_5")
+mesh = ExtResource("detail_4")
 
 [node name="Post2" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.168, 0.28, -0.115)
-mesh = SubResource("BoxMesh_6")
+mesh = ExtResource("detail_4")
 
 [node name="Slat1" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.31, -0.115)
-mesh = SubResource("BoxMesh_7")
+mesh = ExtResource("detail_5")
 
 [node name="Slat2" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47, -0.115)
-mesh = SubResource("BoxMesh_8")
+mesh = ExtResource("detail_5")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23, 0)

@@ -1,5 +1,10 @@
 [gd_scene format=3]
 
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/beam_200_1700_200.res" id="detail_1"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/beam_2200_140_160.res" id="detail_2"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/beam_60_1200_60.res" id="detail_3"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/boards_900_100_700.res" id="detail_4"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/chamfer_300_2200_9200.res" id="detail_5"]
 [ext_resource type="PackedScene" path="res://scenes/world/FieldBase.tscn" id="fieldbase"]
 [ext_resource type="Script" path="res://scripts/world/HD2DWorldEnvironment.gd" id="hd2dworldenvironment"]
 [ext_resource type="Material" path="res://assets/textures/mat_stone_brick.tres" id="mat_stone_brick"]
@@ -48,36 +53,8 @@ size = Vector3(4.4, 1.2, 0.9)
 [sub_resource type="BoxShape3D" id="ScaleShape"]
 size = Vector3(2.6, 1.2, 0.8)
 
-[sub_resource type="BoxMesh" id="ScalePost"]
-material = ExtResource("mat_wood")
-size = Vector3(0.2, 1.7, 0.2)
-
-[sub_resource type="BoxMesh" id="ScaleBeam"]
-material = ExtResource("mat_wood")
-size = Vector3(2.2, 0.14, 0.16)
-
-[sub_resource type="BoxMesh" id="ScaleChainLeft"]
-material = ExtResource("mat_wood")
-size = Vector3(0.06, 1.2, 0.06)
-
-[sub_resource type="BoxMesh" id="ScaleChainRight"]
-material = ExtResource("mat_wood")
-size = Vector3(0.06, 1.2, 0.06)
-
-[sub_resource type="BoxMesh" id="ScalePanLeft"]
-material = ExtResource("mat_wood")
-size = Vector3(0.9, 0.1, 0.7)
-
-[sub_resource type="BoxMesh" id="ScalePanRight"]
-material = ExtResource("mat_wood")
-size = Vector3(0.9, 0.1, 0.7)
-
 [sub_resource type="BoxShape3D" id="ScaleGateShape"]
 size = Vector3(0.4, 3, 9.2)
-
-[sub_resource type="BoxMesh" id="ScaleGateMesh"]
-material = ExtResource("mat_iron")
-size = Vector3(0.3, 2.2, 9.2)
 
 [sub_resource type="PlaneMesh" id="Water_River"]
 material = ExtResource("mat_water")
@@ -369,27 +346,27 @@ shape = SubResource("ScaleShape")
 
 [node name="Post" type="MeshInstance3D" parent="Props/Scale"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.850, 0.000)
-mesh = SubResource("ScalePost")
+mesh = ExtResource("detail_1")
 
 [node name="Beam" type="MeshInstance3D" parent="Props/Scale"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.630, 0.000)
-mesh = SubResource("ScaleBeam")
+mesh = ExtResource("detail_2")
 
 [node name="ChainLeft" type="MeshInstance3D" parent="Props/Scale"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -1.000, 1.000, 0.020)
-mesh = SubResource("ScaleChainLeft")
+mesh = ExtResource("detail_3")
 
 [node name="ChainRight" type="MeshInstance3D" parent="Props/Scale"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 1.000, 1.000, 0.020)
-mesh = SubResource("ScaleChainRight")
+mesh = ExtResource("detail_3")
 
 [node name="PanLeft" type="MeshInstance3D" parent="Props/Scale"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -1.000, 0.380, 0.020)
-mesh = SubResource("ScalePanLeft")
+mesh = ExtResource("detail_4")
 
 [node name="PanRight" type="MeshInstance3D" parent="Props/Scale"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 1.000, 0.380, 0.020)
-mesh = SubResource("ScalePanRight")
+mesh = ExtResource("detail_4")
 
 [node name="Load" parent="Props/Scale" instance=ExtResource("sack")]
 transform = Transform3D(0.7000, 0, 0.0000, 0, 0.7000, 0, -0.0000, 0, 0.7000, -1.000, 0.430, 0.100)
@@ -411,7 +388,8 @@ shape = SubResource("ScaleGateShape")
 
 [node name="Door" type="MeshInstance3D" parent="Story/ScaleGate"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.100, 0.000)
-mesh = SubResource("ScaleGateMesh")
+mesh = ExtResource("detail_5")
+surface_material_override/0 = ExtResource("mat_iron")
 
 [node name="ScaleGateInspect" parent="Story" instance=ExtResource("inspectable")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 15.2, 0, 0.9)

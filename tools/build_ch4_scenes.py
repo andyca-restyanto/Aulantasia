@@ -8,6 +8,8 @@ import random
 import sys
 from pathlib import Path
 
+import prop_details
+
 ROOT = Path(sys.argv[1] if len(sys.argv) > 1 else ".")
 OUT = ROOT / "scenes/world/chapter4"
 SUN = "Transform3D(0.6428, 0.5693, -0.5126, 0, 0.6691, 0.7431, 0.766, -0.4777, 0.4301, 0, 12, 0)"
@@ -36,9 +38,10 @@ class Scene:
         lines = [header] + [f"{k} = {v}" for k, v in props.items()]
         self.nodes.append("\n".join(lines))
 
-    def text(self):
+    def text(self, prop=None):
+        """Isi scene; dinding, balok, dan bagian `prop` memakai mesh berdetail (`prop_details.py`)."""
         parts = ["[gd_scene format=3]", "\n".join(self.ext)] + self.subs + self.nodes
-        return "\n\n".join(parts) + "\n"
+        return prop_details.apply("\n\n".join(parts) + "\n", prop)[0]
 
 
 def xf(x, y, z, yaw=0.0, scale=1.0):

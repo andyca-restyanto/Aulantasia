@@ -1,23 +1,7 @@
 [gd_scene format=3]
 
-[ext_resource type="Material" path="res://assets/textures/mat_wood.tres" id="mat_wood"]
-
-[sub_resource type="BoxMesh" id="RailTopMesh"]
-material = ExtResource("mat_wood")
-size = Vector3(1.74, 0.08, 0.07)
-
-[sub_resource type="BoxMesh" id="RailBottomMesh"]
-material = ExtResource("mat_wood")
-size = Vector3(1.74, 0.08, 0.07)
-
-[sub_resource type="BoxMesh" id="PostLeftMesh"]
-material = ExtResource("mat_wood")
-size = Vector3(0.12, 0.7, 0.12)
-
-[sub_resource type="BoxMesh" id="PostRightMesh"]
-material = ExtResource("mat_wood")
-size = Vector3(0.12, 0.7, 0.12)
-
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/beam_1740_80_70.res" id="detail_1"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/beam_120_700_120.res" id="detail_2"]
 [sub_resource type="BoxShape3D" id="Collider"]
 size = Vector3(2, 1, 0.2)
 
@@ -25,19 +9,19 @@ size = Vector3(2, 1, 0.2)
 
 [node name="RailTop" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.520, 0.000)
-mesh = SubResource("RailTopMesh")
+mesh = ExtResource("detail_1")
 
 [node name="RailBottom" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.260, 0.000)
-mesh = SubResource("RailBottomMesh")
+mesh = ExtResource("detail_1")
 
 [node name="PostLeft" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -0.930, 0.350, 0.000)
-mesh = SubResource("PostLeftMesh")
+mesh = ExtResource("detail_2")
 
 [node name="PostRight" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.930, 0.350, 0.000)
-mesh = SubResource("PostRightMesh")
+mesh = ExtResource("detail_2")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.500, 0.000)

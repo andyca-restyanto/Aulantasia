@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/masonry_8900_2600_240.res" id="detail_1"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/masonry_200_2600_5900.res" id="detail_2"]
 [ext_resource type="PackedScene" path="res://scenes/world/HouseInterior.tscn" id="houseinterior"]
 [ext_resource type="Material" path="res://assets/textures/mat_stone_brick.tres" id="mat_stone_brick"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Torch.tscn" id="torch"]
@@ -15,18 +17,6 @@
 [sub_resource type="BoxMesh" id="StoneFloorMesh"]
 material = ExtResource("mat_stone_brick")
 size = Vector3(8.9, 0.03, 5.9)
-
-[sub_resource type="BoxMesh" id="StoneBackMesh"]
-material = ExtResource("mat_stone_brick")
-size = Vector3(8.9, 2.6, 0.24)
-
-[sub_resource type="BoxMesh" id="StoneSideLMesh"]
-material = ExtResource("mat_stone_brick")
-size = Vector3(0.2, 2.6, 5.9)
-
-[sub_resource type="BoxMesh" id="StoneSideRMesh"]
-material = ExtResource("mat_stone_brick")
-size = Vector3(0.2, 2.6, 5.9)
 
 [sub_resource type="StandardMaterial3D" id="CellIron"]
 albedo_color = Color(0.24, 0.25, 0.3, 1)
@@ -297,15 +287,15 @@ mesh = SubResource("StoneFloorMesh")
 
 [node name="StoneBack" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.300, -2.900)
-mesh = SubResource("StoneBackMesh")
+mesh = ExtResource("detail_1")
 
 [node name="StoneSideL" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -4.400, 1.300, 0.000)
-mesh = SubResource("StoneSideLMesh")
+mesh = ExtResource("detail_2")
 
 [node name="StoneSideR" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 4.400, 1.300, 0.000)
-mesh = SubResource("StoneSideRMesh")
+mesh = ExtResource("detail_2")
 
 [node name="CellTorch1" parent="Props" instance=ExtResource("torch")]
 transform = Transform3D(0.8000, 0, 0.0000, 0, 0.8000, 0, -0.0000, 0, 0.8000, -2.000, 0.000, -2.550)
