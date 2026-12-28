@@ -20,6 +20,9 @@ const MINIMUM_WIDTH: float = 1.0
 
 @export var target: Node3D
 @export_range(0.0, 1.0, 0.05) var faded_transparency: float = 0.9
+## Benda di antara kamera dan pemain yang lebih dekat dari ini ke kamera ikut memudar, walau tidak
+## menutupi pemainnya. Untuk kamera rendah yang lewat di samping bangunan; 0 = tidak dipakai.
+@export_range(0.0, 6.0, 0.1, "suffix:m") var near_clearance: float = 0.0
 @export_range(0.05, 2.0, 0.05, "suffix:s") var fade_seconds: float = 0.25
 
 var _props: Array[FadingProp] = []
@@ -43,7 +46,9 @@ func _physics_process(delta: float) -> void:
 	var eye: Vector3 = camera.global_position
 	var step: float = delta / fade_seconds * faded_transparency
 	for prop: FadingProp in _props:
-		var goal: float = faded_transparency if _hides_target(prop, eye) else 0.0
+		var goal: float = 0.0
+		if _hides_target(prop, eye) or _crowds_camera(prop, eye):
+			goal = faded_transparency
 		if not is_equal_approx(prop.transparency, goal):
 			prop.set_transparency(move_toward(prop.transparency, goal, step))
 
@@ -54,6 +59,13 @@ func _hides_target(prop: FadingProp, eye: Vector3) -> bool:
 		if prop.blocks(eye, target.global_position + Vector3.UP * height):
 			hidden_points += 1
 	return hidden_points >= HIDDEN_POINTS_NEEDED
+
+
+func _crowds_camera(prop: FadingProp, eye: Vector3) -> bool:
+	if near_clearance <= 0.0 or prop.bounds.position.z <= target.global_position.z:
+		return false
+	var nearest: Vector3 = eye.clamp(prop.bounds.position, prop.bounds.end)
+	return eye.distance_to(nearest) < near_clearance
 
 
 ## Satu benda beserta semua mesh di dalamnya.

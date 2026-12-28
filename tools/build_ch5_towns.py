@@ -134,18 +134,34 @@ TOWNS = {
                    "dof_near_margin": 1.6, "dof_near_transition": 2.5, "dof_far_margin": 5.0, "dof_far_transition": 9.0},
         # Kamera serendah ini masuk ke dedaunan pohon selatan, jadi barisnya dipindah ke belakang kamera.
         "south_tree_distance": 14.5,
+        # Atap rumah selatan yang lewat tepat di samping kamera ikut memudar (`OcclusionFader`).
+        "near_clearance": 3.0,
         "decor": [("Warehouse", 14.0, -9.6, 0, 1.0), ("CellarHatch", 18.9, -8.2, 0, 1.0), ("CellarHatch", 0.3, 9.6, 0, 1.0),
                   ("HouseBurnt", -20.6, -9.2, 0, 1.0), ("HouseBurnt", 5.0, -9.2, 0, 1.0),
-                  ("Well", -5.4, 7.6, 0, 1.0), ("FarmCart", -8.4, 6.2, 100, 1.0), ("FarmCart", 7.0, 5.9, 75, 0.9),
+                  # Benda tinggi tidak boleh berdiri tepat di depan jalan utama: kamera rendahnya melihat dari sana.
+                  ("Well", 2.0, -1.8, 0, 1.0), ("FarmCart", -6.8, 9.3, 100, 1.0), ("FarmCart", 8.7, 7.7, 75, 0.9),
                   ("HarvestBale", 24.0, 16.0, 0, 1.0), ("HarvestBale", 25.7, 16.6, 80, 1.0), ("HarvestSheaf", 22.6, 16.6, 0, 1.0),
                   ("HarvestSheaf", -12.6, -0.6, 0, 1.0), ("HarvestSheaf", -11.6, -1.0, 40, 1.0), ("HarvestBale", -26.6, 5.8, 10, 1.0),
                   ("Fence", 21.6, 0.2, 0, 1.0), ("Fence", 23.6, 0.2, 0, 1.0), ("Fence", 25.6, 0.2, 0, 1.0),
                   ("RedMarker", 21.0, 0.3, 0, 0.9), ("Barrel", -9.6, -8.0, 0, 1.0), ("Barrel", -8.9, -8.3, 0, 1.0),
                   *[("TrainingDummy", x, 15.8, 0, 1.0) for x in (-20.0, -9.6, 3.6)],
-                  ("Sack", 11.0, -7.2, 0, 1.0), ("Crate", 17.2, -7.2, 10, 0.9)],
+                  ("Sack", 11.0, -7.2, 0, 1.0), ("Crate", 17.2, -7.2, 10, 0.9),
+                  # Kelompok kecil di kaki bangunan dan tepi ladang.
+                  ("LogPile", -17.3, -9.0, 0, 1.0), ("Sack", -23.8, -8.8, 20, 0.9), ("Sack", -23.4, -8.2, 70, 0.8),
+                  ("Sack", -1.2, -8.6, 80, 1.0), ("Sack", -1.9, -8.7, 30, 0.9), ("Barrel", -0.4, -8.6, 0, 0.9),
+                  ("LogPile", 9.0, -8.9, 90, 1.0), ("Stump", 8.7, -7.8, 0, 1.0), ("Bush", -7.4, -9.2, 0, 1.0), ("Bush", 1.2, -9.4, 60, 0.9),
+                  ("LogPile", -16.2, 9.4, 0, 1.0), ("Barrel", -16.3, 10.7, 0, 0.9), ("Crate", -8.2, 10.4, 15, 0.9), ("Barrel", -8.3, 9.5, 0, 1.0),
+                  ("Stump", 7.8, 10.7, 0, 1.0), ("LogPile", 7.9, 9.4, 0, 0.9), ("Barrel", 15.2, 10.6, 0, 0.9), ("Sack", 15.3, 9.8, 40, 1.0),
+                  ("HarvestBale", 21.2, 9.3, 90, 0.9), ("HarvestBale", -22.2, 9.3, 90, 0.9), ("Bush", -13.8, 10.4, 0, 0.9), ("Bush", 2.3, 9.9, 90, 0.9),
+                  ("Bush", 26.9, 10.0, 0, 1.0), ("HarvestSheaf", 25.6, 6.2, 0, 1.0), ("HarvestSheaf", 24.8, 6.6, 50, 0.9), ("HarvestBale", 26.6, 7.0, 80, 0.9),
+                  ("Fence", -8.0, -0.5, 0, 1.0), ("Fence", -6.0, -0.5, 0, 1.0), ("Fence", 21.6, -4.0, 0, 1.0)],
+        # Pemandangan di luar batas kota: lereng di utara dengan pohon berlapis dan atap lumbung desa tetangga.
+        "backdrop": {"slope": (-19.0, -44.0, 7.0), "width": 170.0, "rows": (-22.0, -26.0, -31.0, -37.0), "spacing": 3.6,
+                     "sides": (-36.0, -39.5, 34.0, 37.5), "side_depth": (-18.0, 12.0), "road": (-1.0, 6.0),
+                     "barns": [("Warehouse", -31.0, -23.6, 12), ("House", -9.0, -24.0, -8), ("Warehouse", 11.0, -24.4, 6), ("House", 33.0, -23.8, 10)]},
         # Petak gandum utuh (x, z, lebar, dalam) dan petak yang sudah hangus.
-        "wheat": [(24.0, -1.7, 7.4, 3.0), (-9.0, -2.0, 5.0, 2.4), (-21.0, 19.2, 14.0, 3.6), (-6.0, 19.2, 13.0, 3.6),
-                  (6.6, 19.2, 8.6, 3.6), (-15.0, 6.2, 7.0, 2.0)],
+        "wheat": [(24.0, -1.7, 7.4, 3.0), (-10.2, -1.7, 9.6, 1.8), (-21.0, 19.2, 14.0, 3.6), (-6.0, 19.2, 13.0, 3.6),
+                  (6.6, 19.2, 8.6, 3.6), (-14.6, 6.5, 9.0, 2.2), (-27.7, 8.8, 2.8, 3.0)],
         "ash": [(9.4, -2.0, 7.6, 3.2), (12.6, 6.1, 9.0, 2.4), (18.0, 18.6, 8.0, 5.0), (-19.6, -1.9, 7.0, 2.6)],
         "extra_spawns": {"from_barn": [14.0, 0, -6.4], "from_hall": [23.0, 0, -5.9], "from_granary": [18.9, 0, -5.7],
                          "from_granary_hatch": [0.3, 0, 12.2], "from_stand": [-19.4, 0, 2.6]},
@@ -714,6 +730,38 @@ def build_school():
     return f"{MAPS}chapter4/interiors/WillowmereSchool.tscn", s
 
 
+def backdrop(s, data):
+    """Lereng rumput di utara kota dengan baris pohon dan bangunan di atasnya. Semuanya di luar pagar, tidak bisa didatangi."""
+    near, far, height = data["slope"]
+    lean = math.degrees(math.atan2(height, near - far))
+    ground = lambda z: round(max(0.0, (near - z) / (near - far) * height), 3)
+    s.node('[node name="Backdrop" type="Node3D" parent="."]')
+    mesh = s.sub("PlaneMesh", "BackdropSlope", material=s.res("Material", "res://assets/textures/mat_grass.tres"),
+                 size=f'Vector2({data["width"]}, {round(math.hypot(near - far, height), 2)})')
+    s.node('[node name="Slope" type="MeshInstance3D" parent="Backdrop"]', transform=pitched(-1.0, height / 2 - 0.02, (near + far) / 2, lean),
+           cast_shadow=0, mesh=mesh)
+    rng = random.Random(len(data["rows"]))
+    half = data["width"] / 2 - 4
+    count = int(2 * half / data["spacing"])
+    for n, z in enumerate(data["rows"], start=1):
+        spots = [(-1 - half + (index + 0.5 * (n % 2)) * data["spacing"], z + rng.uniform(-0.8, 0.8)) for index in range(count)]
+        tree_row(s, f"Trees{n}", ground(z), [(x, tz) for x, tz in spots
+                                             if all(abs(x - bx) > 3.6 or abs(tz - bz) > 3.4 for _name, bx, bz, _yaw in data["barns"])])
+    start, end = data["side_depth"]
+    sides = [(x + rng.uniform(-0.5, 0.5), start + index * data["spacing"]) for x in data["sides"]
+             for index in range(int((end - start) / data["spacing"]) + 1)]
+    tree_row(s, "TreesSide", 0.0, [(x, z) for x, z in sides if x < 0 or not data["road"][0] < z < data["road"][1]])
+    for n, (name, x, z, yaw) in enumerate(data["barns"], start=1):
+        prop(s, f"Barn{n}", P + f"{name}.tscn", x, z, yaw, parent="Backdrop", y=ground(z))
+
+
+def tree_row(s, name, y, spots):
+    values = ", ".join(f"{value:.2f}" for spot in spots for value in spot)
+    s.node(f'[node name="{name}" type="Node3D" parent="Backdrop"]', transform=xf(0, y, 0),
+           script=s.res("Script", "res://scripts/world/TownBoundary.gd"), tree_spots=f"PackedVector2Array({values})",
+           trees=f'Array[PackedScene]([{s.res("PackedScene", P + "Tree.tscn")}])')
+
+
 def build_town(town):
     s = towns.build_town(town)
     s.res_names = set()
@@ -722,9 +770,13 @@ def build_town(town):
         # Hanya nilai yang berbeda dari bawaan `FieldCameraRig`.
         s.node('[node name="CameraRig" parent="."]',
                **{key: f"Vector3{value}" if isinstance(value, tuple) else value for key, value in data["camera"].items()})
+    if "near_clearance" in data:
+        s.node('[node name="OcclusionFader" parent="."]', near_clearance=data["near_clearance"])
     if "south_tree_distance" in data:
         south = next(n for n, node in enumerate(s.nodes) if node.startswith('[node name="South" type="Node3D" parent="Boundary"]'))
         s.nodes[south] = re.sub(r"tree_distance = [\d.]+", f"tree_distance = {data['south_tree_distance']}", s.nodes[south])
+    if "backdrop" in data:
+        backdrop(s, data["backdrop"])
     for n, area in enumerate(data.get("wheat", []), start=1):
         patch(s, f"Field{n}", "res://assets/textures/mat_patch_dirt.tres", area[0], area[1], area[2] + 0.6, area[3] + 0.5, 0.012)
         wheat(s, f"Wheat{n}", "Ground", *area, seed=n)
