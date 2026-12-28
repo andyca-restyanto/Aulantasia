@@ -47,6 +47,8 @@ uniform vec4 closed_eye_a = vec4(0.0);
 uniform vec4 closed_eye_b = vec4(0.0);
 uniform vec3 eyelid_color : source_color = vec3(0.9, 0.7, 0.55);
 uniform vec3 lash_color : source_color = vec3(0.2, 0.12, 0.08);
+/// Tebal garis bulu mata dalam piksel sprite; 2 untuk sheet versi 64 px.
+uniform float lash_size = 1.0;
 
 /// Peta kain (`{sheet}_clothes.png`, putih = kain) untuk sprite yang bajunya berganti warna, warna rata-rata
 /// kain aslinya, dan warna barunya. Tidak dipakai selama `has_clothes` mati.
@@ -229,7 +231,7 @@ void fragment() {
 	vec2 pixel = uv * sheet_size;
 	vec4 eye = is_inside(pixel, closed_eye_a) ? closed_eye_a : closed_eye_b;
 	if (!is_side && is_inside(pixel, eye)) {
-		float from_bottom = (eye.y + eye.w - pixel.y) / pixel_ratio;
+		float from_bottom = (eye.y + eye.w - pixel.y) / (pixel_ratio * lash_size);
 		texel.rgb = from_bottom > 1.0 && from_bottom <= 2.0 ? lash_color : eyelid_color;
 	}
 	texel *= COLOR;

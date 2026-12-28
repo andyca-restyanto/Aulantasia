@@ -12,6 +12,9 @@ extends Sprite3D
 ## Bila di samping sheet ada normal map-nya (`{nama_sheet}_n.png`, susunan frame yang sama), badannya
 ## ikut berlekuk terkena cahaya. Tanpa file itu tampilannya seperti biasa.
 ##
+## Di peta yang terdaftar di `pixel_sprites.json`, gambarnya diganti versi 64 px (PixelSpriteRules).
+## Letak wajah, normal map, dan peta kainnya tetap milik sheet asli.
+##
 ## Selama dialog (`begin_conversation()` sampai `end_conversation()`) yang sedang diam bernapas,
 ## berkedip, dan bisa diberi gestur lewat `play_gesture()`; diatur DialogueGestures.
 
@@ -101,6 +104,8 @@ var _proportion: Vector2 = Vector2.ONE
 var _lit_material: ShaderMaterial
 ## Piksel sheet ini untuk tiap piksel frame standar; 2 untuk frame 256 px.
 var _pixel_ratio: float = 1.0
+## Piksel sheet untuk satu piksel gambarnya; lebih dari 1 hanya untuk versi 64 px.
+var _pixel_block: int = 1
 ## Entri sheet ini di `sprite_faces.json`; kosong = tidak berkedip, dan mengangguk dengan badannya.
 var _face_data: Dictionary = {}
 
@@ -182,14 +187,14 @@ func setup(data: Dictionary) -> void:
 	_proportion = _read_proportion(sprite_data)
 	var path: String = DataManager.read_string(assets, "sprite_sheet", "")
 	texture = TextureFallback.load_sprite_sheet(
-		path,
+		_pick_sheet(path),
 		Vector2i(frame_size, frame_size),
 		_walk_frames,
 		DIRECTION_ROWS,
 		DataManager.read_color(sprite_data, "placeholder_color", Color.MAGENTA))
 	hframes = _walk_frames
 	vframes = DIRECTION_ROWS
-	_pixel_ratio = TextureFallback.get_frame_size(texture, hframes) / STANDARD_FRAME
+	_measure_pixels(path)
 	_apply_lit_material(path)
 	_apply_size()
 
@@ -434,9 +439,9 @@ func _animate_conversation(delta: float) -> void:
 	if _face_data.has("chins"):
 		var direction: int = DIRECTION_ROWS - int(_facing) if flip_h else int(_facing)
 		var chins: Array = DataManager.read_array(_face_data, "chins")
-		_lit_material.set_shader_parameter("chin_row", float(chins[direction]))
+		_lit_material.set_shader_parameter("chin_row", _snap_to_pixel(float(chins[direction])))
 		# Piksel utuh, supaya gambarnya tetap tajam.
-		_lit_material.set_shader_parameter("head_drop", roundf(_gesture_pose.z * _pixel_ratio))
+		_lit_material.set_shader_parameter("head_drop", _snap_to_pixel(_gesture_pose.z * _pixel_ratio))
 	_next_blink -= delta
 	_blink_left -= delta
 	if _next_blink <= 0.0:
@@ -461,11 +466,19 @@ func _set_eyes_closed(is_closed: bool) -> void:
 	for index: int in 2:
 		var box: Vector4 = Vector4.ZERO
 		if index < boxes.size():
-			var values: Array = boxes[index]
-			box = Vector4(corner.x + float(values[0]), corner.y + float(values[1]),
-				float(values[2]), float(values[3]))
+			box = _get_eye_box(boxes[index], corner)
 		_lit_material.set_shader_parameter(
 			"closed_eye_a" if index == 0 else "closed_eye_b", box)
+
+
+## Kotak mata di sheet; pada versi 64 px melebar sampai batas piksel gambarnya.
+func _get_eye_box(values: Array, corner: Vector2) -> Vector4:
+	var place: Vector2 = Vector2(float(values[0]), float(values[1]))
+	var end: Vector2 = place + Vector2(float(values[2]), float(values[3]))
+	var block: Vector2 = Vector2.ONE * _pixel_block
+	place = (place / block).floor() * block
+	end = (end / block).ceil() * block
+	return Vector4(corner.x + place.x, corner.y + place.y, end.x - place.x, end.y - place.y)
 
 
 static func _read_proportion(sprite_data: Dictionary) -> Vector2:
@@ -476,6 +489,22 @@ static func _read_proportion(sprite_data: Dictionary) -> Vector2:
 		push_warning("proportion harus berisi [lebar, tinggi].")
 		return Vector2.ONE
 	return Vector2(float(values[0]), float(values[1]))
+
+
+func _pick_sheet(path: String) -> String:
+	return PixelSpriteRules.get_sheet_path(path, WorldMap.find_map_id(self))
+
+
+## `path` = sheet asli yang ditulis di data. Panggil setelah `texture` dan `hframes` diisi.
+func _measure_pixels(path: String) -> void:
+	var frame_size: int = TextureFallback.get_frame_size(texture, hframes)
+	_pixel_ratio = frame_size / STANDARD_FRAME
+	_pixel_block = 1 if _pick_sheet(path) == path else PixelSpriteRules.get_block_size(frame_size)
+
+
+## Membulatkan ke piksel gambarnya, supaya bagian yang bergeser tetap segaris dengan yang lain.
+func _snap_to_pixel(value: float) -> float:
+	return roundf(value / _pixel_block) * _pixel_block
 
 
 ## `false` bila sheet-nya belum lengkap, sehingga `sprite_sheet` yang dipakai.
@@ -489,10 +518,10 @@ func _load_overworld_sheet(
 	var grid: Vector2i = read_grid(
 		sprite_data, Vector2i(OVERWORLD_COLUMNS, OVERWORLD_DIRECTIONS * State.size()))
 	texture = TextureFallback.load_sprite_sheet(
-		path, Vector2i(frame_size, frame_size), grid.x, grid.y, Color.MAGENTA)
+		_pick_sheet(path), Vector2i(frame_size, frame_size), grid.x, grid.y, Color.MAGENTA)
 	hframes = grid.x
 	vframes = grid.y
-	_pixel_ratio = TextureFallback.get_frame_size(texture, hframes) / STANDARD_FRAME
+	_measure_pixels(path)
 	_frames_per_direction = maxi(1, grid.x * grid.y / OVERWORLD_DIRECTIONS)
 	var sheet_name: String = path.get_file().get_basename()
 	if DataManager.has_entry(FACE_TABLE, sheet_name):
@@ -592,6 +621,7 @@ func _apply_lit_material(sheet_path: String = "") -> void:
 	_lit_material.set_shader_parameter("is_mirrored", flip_h)
 	_lit_material.set_shader_parameter("sheet_grid", Vector2(hframes, vframes))
 	_lit_material.set_shader_parameter("pixel_ratio", _pixel_ratio)
+	_lit_material.set_shader_parameter("lash_size", maxf(1.0, _pixel_block / _pixel_ratio))
 	if _face_data.has("skin"):
 		_lit_material.set_shader_parameter(
 			"eyelid_color", DataManager.read_color(_face_data, "skin", Color.WHITE))
