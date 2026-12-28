@@ -23,6 +23,7 @@ const DEFAULT_POINTS: String = "-6,2.6;4,14;-6,-4.6;-20,2.6;22,2.6"
 const LOAD_SECONDS: float = 2.0
 const SETTLE_SECONDS: float = 1.6
 const FPS_SECONDS: float = 5.0
+const GROUND_PROBE_HEIGHT: float = 2.0
 
 var _options: Dictionary[String, String] = {}
 
@@ -87,7 +88,7 @@ func _read_points() -> Array[Vector2]:
 func _take_shot(map: WorldMap, point: Vector2) -> void:
 	var player: PlayerController3D = map.get_node(^"%Player")
 	var camera_rig: FieldCameraRig = map.get_node(^"%CameraRig")
-	player.global_position = Vector3(point.x, player.global_position.y, point.y)
+	player.global_position = _find_ground(map, point)
 	camera_rig.snap_to_target()
 	await get_tree().create_timer(SETTLE_SECONDS).timeout
 	_hide_interface()
@@ -101,6 +102,15 @@ func _take_shot(map: WorldMap, point: Vector2) -> void:
 	print("FOTO %s" % path)
 	if _options.has("fps"):
 		print("FPS %s %.1f" % [point, await _measure_fps()])
+
+
+## Titik itu di atas tanahnya, termasuk di teras dan tangga.
+func _find_ground(map: WorldMap, point: Vector2) -> Vector3:
+	var top: Vector3 = Vector3(point.x, GROUND_PROBE_HEIGHT, point.y)
+	var query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(
+		top, top + Vector3.DOWN * GROUND_PROBE_HEIGHT * 2.0, 1)
+	var hit: Dictionary = map.get_world_3d().direct_space_state.intersect_ray(query)
+	return Vector3(point.x, 0.0, point.y) if hit.is_empty() else hit["position"]
 
 
 ## Dicari ulang tiap foto, karena balon ucapan dan banner bisa dibuat belakangan.

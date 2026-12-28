@@ -13,6 +13,7 @@ import re
 import sys
 
 import build_ch4_towns as towns
+import ch5_terrain as terrain
 from build_ch4_dungeons import tidy
 from build_ch4_scenes import P, Scene, patch, prop, xf
 
@@ -72,8 +73,8 @@ TOWNS = {
                   ("FortTower", -26.6, -10.4, 0, 0.9), ("Tent", -20.6, -9.4, 0, 1.0), ("Tent", -17.6, -10.2, 20, 0.9),
                   ("Campfire", -22.6, -7.6, 0, 0.8),
                   ("Stall", -10.6, -1.2, 0, 1.0), ("Stall", 9.0, -1.2, 0, 1.0), ("Stall", 13.0, -1.2, 0, 1.0),
-                  ("Well", -5.4, 7.6, 0, 1.0), ("CellarHatch", 0.3, 9.6, 0, 1.0), ("Barrel", -1.6, 9.2, 0, 0.9),
-                  ("FarmCart", -21.4, 5.9, 100, 1.0), ("Sack", -7.8, -1.0, 20, 1.0), ("Crate", -13.0, -1.0, 10, 1.0),
+                  ("Well", -5.4, 7.6, 0, 0.85), ("CellarHatch", 0.3, 9.6, 0, 1.0), ("Barrel", -1.6, 9.2, 0, 0.9),
+                  ("FarmCart", -21.4, 5.9, 100, 0.85), ("Sack", -7.8, -1.0, 20, 1.0), ("Crate", -13.0, -1.0, 10, 1.0),
                   ("Crate", 17.4, 16.1, 0, 1.0), ("Crate", 18.6, 16.2, 25, 1.0), ("Barrel", 13.2, 16.2, 0, 1.0),
                   ("FishingNet", 5.0, 16.2, 0, 1.0), ("LogPile", -16.6, 16.4, 0, 1.0), ("LogPile", -11.6, 16.4, 0, 0.9)],
         "extra_spawns": {"from_south": [-27.0, 0, 2.6], "from_dam": [-4.0, 0, -9.2], "from_guardhouse": [23.0, 0, -5.9],
@@ -289,7 +290,7 @@ TOWNS = {
         "exit": (SOUTH_MAP, "southern_dustmarch"),
         "west_exit": {"target": MAPS + "chapter4/DustmarchDunes.tscn", "spawn": "from_east", "flag": "ch5_s4_01_done",
                       "inspect": "inspect_ch5_dust_dunes_barred", "barricade": True},
-        "decor": [("MineEntrance", -21.5, -11.6, 0, 1.0), ("Well", -5.4, 8.0, 0, 1.0), ("Stall", -10.4, -1.0, 0, 1.0),
+        "decor": [("MineEntrance", -21.5, -11.6, 0, 1.0), ("Well", -5.4, 8.0, 0, 0.85), ("Stall", -10.4, -1.0, 0, 1.0),
                   ("Stall", -14.0, -1.0, 0, 1.0), ("Sack", -12.2, -1.2, 20, 1.0), ("CellarHatch", -20.4, -1.8, 0, 1.0),
                   ("CellarHatch", 0.3, 9.6, 0, 1.0), ("Camel", 8.4, -1.7, 0, 1.0), ("Barrel", 6.0, -2.0, 0, 1.0),
                   ("TentRed", -24.6, 16.6, 0, 1.0), ("TentBlue", -14.6, 16.8, 0, 1.0), ("TentOchre", 2.6, 16.8, 0, 1.0),
@@ -405,8 +406,8 @@ TOWNS = {
                       "inspect": "inspect_ch5_deep_tunnel_barred", "barricade": True},
         # Danau bawah tanah.
         "ponds": [(-1.0, 19.8, 46.0, 4.0)],
-        "decor": [("CellarHatch", 0.3, 9.6, 0, 1.0), ("Anvil", -25.4, -4.4, 0, 1.0),
-                  ("OrePile", -27.0, -4.6, 0, 1.0), ("Crystal", -28.2, 8.0, 0, 1.0), ("Crystal", 26.6, 15.6, 40, 1.1),
+        "decor": [("CellarHatch", 0.3, 9.6, 0, 1.0), ("Anvil", -26.8, -4.4, 0, 1.0),
+                  ("OrePile", -28.4, -4.6, 0, 1.0), ("Crystal", -28.2, 8.0, 0, 1.0), ("Crystal", 26.6, 15.6, 40, 1.1),
                   ("Crystal", -14.2, 16.4, 80, 0.9), ("Crystal", 7.4, 16.6, 10, 0.9),
                   ("Minecart", -20.6, 6.0, 90, 1.0), ("Barrel", 9.0, 6.2, 0, 1.0), ("Crate", 10.2, 6.0, 12, 1.0),
                   ("Stall", 14.6, -1.2, 0, 1.0), ("Stall", -8.4, -1.2, 0, 1.0), ("Barrel", -26.4, 15.4, 0, 1.0),
@@ -519,7 +520,7 @@ TOWNS = {
         "west_exit": {"target": MAPS + "chapter4/RavenholtHill.tscn", "spawn": "from_east", "flag": "ch5_s8_06_done",
                       "inspect": "inspect_ch5_raven_west_barred", "barricade": True},
         "decor": [("CellarHatch", 0.3, 9.6, 0, 1.0), ("Crate", 10.8, -7.2, 0, 1.0), ("Crate", 11.7, -7.0, 16, 0.9), ("Barrel", 9.4, -7.2, 0, 1.0),
-                  ("FlagPole", 4.2, -0.7, 0, 1.0), ("Well", -16.6, 6.2, 0, 1.0), ("Stall", 14.6, -1.2, 0, 1.0), ("Stall", -10.6, -1.2, 0, 1.0),
+                  ("FlagPole", 4.2, -0.7, 0, 1.0), ("Well", -16.6, 6.2, 0, 0.85), ("Stall", 14.6, -1.2, 0, 1.0), ("Stall", -10.6, -1.2, 0, 1.0),
                   ("FortTower", -28.6, -11.6, 0, 0.7), ("FortTower", 27.4, -11.6, 0, 0.7), ("Barrel", -21.4, 15.8, 0, 1.0), ("Crate", 22.4, 15.8, 10, 1.0),
                   ("Sack", -22.4, 15.8, 0, 1.0), ("Pine", -27.6, 15.0, 0, 0.8), ("Pine", 26.6, 15.6, 40, 0.8), ("ArmorStand", 13.0, -7.3, 0, 1.0),
                   *[("RavenCage", x, z - 0.9, 0, 1.0) for x, z in RAVENS]],
@@ -569,8 +570,61 @@ TOWNS = {
 towns.TOWNS.update(TOWNS)
 
 
+PILOT_CAMERA = {"tilt_degrees": 19.5, "distance": 9.5, "target_offset": (0.0, 1.5, 0.0), "dof_near_margin": 1.6,
+                "dof_near_transition": 2.5, "dof_far_margin": 5.0, "dof_far_transition": 9.0}
+
+
+def backdrop_of(material, trees, barns, **extra):
+    return {"slope": (-19.0, -44.0, 7.0), "width": 170.0, "rows": (-22.0, -26.0, -31.0, -37.0), "spacing": 3.6,
+            "sides": (-36.0, -39.5, 34.0, 37.5), "side_depth": (-18.0, 12.0), "road": (-1.0, 6.0), "west_road": True,
+            "material": material, "trees": trees, "barns": barns, **extra}
+
+
+# Gaya kota: latar di luar pagar, hiasan kecil (`clutter`, lihat `ch5_terrain.py`), dan teras tinggi. Kamera dan
+# jarak pohonnya sama dengan Amberfield.
+LOOKS = {
+    "gate": {
+        "backdrop": backdrop_of("mat_grass_dark", ["Tree", "Pine"], [("HouseSlate", -29.0, -23.8, 10), ("Warehouse", 10.0, -24.2, -6), ("House", 31.0, -23.6, 8)]),
+        "clutter": {"gap": [("Crate", 0.9), ("Barrel", 0.9), ("Sack", 1.0), ("LogPile", 0.8), ("Bush", 0.8)],
+                    "fringe": [("Crate", 0.9), ("Barrel", 0.9), ("Sack", 1.0)], "verge": [("Bush", 0.55), ("Sack", 0.9), ("Stump", 0.7)]}},
+    "willowmere": {
+        "backdrop": backdrop_of("mat_grass_dark", ["Tree"], [("House", -30.0, -23.8, 12), ("HouseSlate", 8.0, -24.0, -8)]),
+        "clutter": {"gap": [("Barrel", 0.9), ("Bush", 0.9), ("Stump", 0.9), ("Crate", 0.8), ("LogPile", 0.8)],
+                    "fringe": [("Barrel", 0.8), ("Crate", 0.8)], "verge": [("Bush", 0.6), ("Stump", 0.7)]}},
+    "dustmarch": {
+        "backdrop": backdrop_of("mat_sand", ["Rock"], [("House", -31.0, -23.8, 14), ("HouseSlate", -8.0, -24.0, -10), ("House", 12.0, -24.4, 6), ("HouseSlate", 33.0, -23.8, 8)]),
+        "clutter": {"gap": [("Sack", 1.0), ("Barrel", 0.9), ("Crate", 0.9), ("Rock", 0.6)],
+                    "fringe": [("Sack", 1.0), ("Barrel", 0.8), ("Rock", 0.6)], "verge": [("Rock", 0.4), ("Sack", 0.9)]}},
+    "cinderhold": {
+        "backdrop": backdrop_of("mat_rock", ["Rock"], [("HouseSlate", -30.0, -23.8, 10), ("Forge", -7.0, -24.6, -6), ("HouseSlate", 13.0, -24.0, 8), ("Forge", 34.0, -24.0, 0)]),
+        "clutter": {"gap": [("OrePile", 0.8), ("Barrel", 0.9), ("Crate", 0.9), ("Rock", 0.7), ("LogPile", 0.8)],
+                    "fringe": [("OrePile", 0.8), ("Barrel", 0.8), ("Rock", 0.6)], "verge": [("Rock", 0.45), ("OrePile", 0.6)]},
+        "terraces": {"spans": [(None, None, 1.2)], "wall": "mat_stone_brick", "rail": "Balustrade"}},
+    "deepanvil": {
+        "backdrop": backdrop_of("mat_cave", ["CaveRock"], [("HouseSlate", -20.0, -24.6, 8), ("HouseSlate", 11.0, -24.6, -8)], spacing=5.4, rows=(-24.0, -31.0)),
+        "clutter": {"gap": [("OrePile", 0.8), ("Barrel", 0.9), ("Crate", 0.9), ("Crystal", 0.5)],
+                    "fringe": [("OrePile", 0.8), ("Barrel", 0.8), ("Rock", 0.6)], "verge": [("Rock", 0.45), ("Crystal", 0.35)]},
+        "terraces": {"spans": [(None, -8.6, 1.2), (11.0, None, 1.2)], "street_stairs": [-8.6], "wall": "mat_stone_brick", "rail": "Balustrade"}},
+    "palmreach": {
+        "backdrop": backdrop_of("mat_sand", ["Palm"], [("House", -30.0, -23.8, 12), ("Warehouse", -8.0, -24.2, -8), ("House", 14.0, -24.0, 6), ("HouseSlate", 34.0, -23.6, 8)], spacing=4.4),
+        "clutter": {"gap": [("Barrel", 0.9), ("Crate", 0.9), ("Sack", 1.0), ("Coral", 0.7)],
+                    "fringe": [("Barrel", 0.8), ("Crate", 0.8)], "verge": [("Coral", 0.5), ("Sack", 0.9)]},
+        "terraces": {"spans": [(10.8, None, 1.2)], "street_stairs": [10.8], "wall": "mat_stone_brick", "rail": "FenceLow"}},
+    "ravenholt": {
+        "backdrop": backdrop_of("mat_grass_dark", ["Pine"], [("HouseSlate", -31.0, -23.8, 8), ("House", -20.0, -24.0, -6), ("HouseSlate", -7.0, -23.8, 4), ("House", 6.0, -24.2, -8), ("HouseSlate", 18.0, -23.8, 8), ("House", 32.0, -24.0, 6)]),
+        "clutter": {"gap": [("Crate", 0.9), ("Barrel", 0.9), ("Sack", 1.0), ("LogPile", 0.8)],
+                    "fringe": [("Crate", 0.8), ("Barrel", 0.8), ("Sack", 1.0)], "verge": [("Bush", 0.55), ("Sack", 0.9)]},
+        "terraces": {"spans": [(None, None, 1.2)], "wall": "mat_cobble", "steps": "mat_stone_brick", "rail": "Balustrade"}},
+}
+for _town, _look in LOOKS.items():
+    TOWNS[_town].update(camera=PILOT_CAMERA, south_tree_distance=14.5, near_clearance=3.0, **_look)
+    TOWNS[_town]["decor"] += terrain.clutter(_town, TOWNS[_town])
+
+
 def spawns(town="gate"):
-    return towns.spawns_for(town)
+    """Titik kembali kota itu beserta tinggi terasnya, sama dengan `spawns` di maps.json."""
+    data = TOWNS[town]
+    return {name: [x, terrain.level(data, x, z), z] for name, (x, _y, z) in towns.spawns_for(town).items()}
 
 
 def build_guardhouse():
@@ -730,38 +784,6 @@ def build_school():
     return f"{MAPS}chapter4/interiors/WillowmereSchool.tscn", s
 
 
-def backdrop(s, data):
-    """Lereng rumput di utara kota dengan baris pohon dan bangunan di atasnya. Semuanya di luar pagar, tidak bisa didatangi."""
-    near, far, height = data["slope"]
-    lean = math.degrees(math.atan2(height, near - far))
-    ground = lambda z: round(max(0.0, (near - z) / (near - far) * height), 3)
-    s.node('[node name="Backdrop" type="Node3D" parent="."]')
-    mesh = s.sub("PlaneMesh", "BackdropSlope", material=s.res("Material", "res://assets/textures/mat_grass.tres"),
-                 size=f'Vector2({data["width"]}, {round(math.hypot(near - far, height), 2)})')
-    s.node('[node name="Slope" type="MeshInstance3D" parent="Backdrop"]', transform=pitched(-1.0, height / 2 - 0.02, (near + far) / 2, lean),
-           cast_shadow=0, mesh=mesh)
-    rng = random.Random(len(data["rows"]))
-    half = data["width"] / 2 - 4
-    count = int(2 * half / data["spacing"])
-    for n, z in enumerate(data["rows"], start=1):
-        spots = [(-1 - half + (index + 0.5 * (n % 2)) * data["spacing"], z + rng.uniform(-0.8, 0.8)) for index in range(count)]
-        tree_row(s, f"Trees{n}", ground(z), [(x, tz) for x, tz in spots
-                                             if all(abs(x - bx) > 3.6 or abs(tz - bz) > 3.4 for _name, bx, bz, _yaw in data["barns"])])
-    start, end = data["side_depth"]
-    sides = [(x + rng.uniform(-0.5, 0.5), start + index * data["spacing"]) for x in data["sides"]
-             for index in range(int((end - start) / data["spacing"]) + 1)]
-    tree_row(s, "TreesSide", 0.0, [(x, z) for x, z in sides if x < 0 or not data["road"][0] < z < data["road"][1]])
-    for n, (name, x, z, yaw) in enumerate(data["barns"], start=1):
-        prop(s, f"Barn{n}", P + f"{name}.tscn", x, z, yaw, parent="Backdrop", y=ground(z))
-
-
-def tree_row(s, name, y, spots):
-    values = ", ".join(f"{value:.2f}" for spot in spots for value in spot)
-    s.node(f'[node name="{name}" type="Node3D" parent="Backdrop"]', transform=xf(0, y, 0),
-           script=s.res("Script", "res://scripts/world/TownBoundary.gd"), tree_spots=f"PackedVector2Array({values})",
-           trees=f'Array[PackedScene]([{s.res("PackedScene", P + "Tree.tscn")}])')
-
-
 def build_town(town):
     s = towns.build_town(town)
     s.res_names = set()
@@ -772,11 +794,11 @@ def build_town(town):
                **{key: f"Vector3{value}" if isinstance(value, tuple) else value for key, value in data["camera"].items()})
     if "near_clearance" in data:
         s.node('[node name="OcclusionFader" parent="."]', near_clearance=data["near_clearance"])
-    if "south_tree_distance" in data:
+    if "south_tree_distance" in data and not data.get("harbor"):
         south = next(n for n, node in enumerate(s.nodes) if node.startswith('[node name="South" type="Node3D" parent="Boundary"]'))
         s.nodes[south] = re.sub(r"tree_distance = [\d.]+", f"tree_distance = {data['south_tree_distance']}", s.nodes[south])
     if "backdrop" in data:
-        backdrop(s, data["backdrop"])
+        terrain.backdrop(s, data)
     for n, area in enumerate(data.get("wheat", []), start=1):
         patch(s, f"Field{n}", "res://assets/textures/mat_patch_dirt.tres", area[0], area[1], area[2] + 0.6, area[3] + 0.5, 0.012)
         wheat(s, f"Wheat{n}", "Ground", *area, seed=n)
@@ -827,7 +849,7 @@ def build_town(town):
         for n, (x, z) in enumerate(VERSES, start=1):
             prop(s, f"SongStone{n}", P + "SongStone.tscn", x, z - 0.9)
         # Lampu di jalan utara dan selatan; tiang jalan utama sudah dari `build_ch4_towns`.
-        for n, (x, z) in enumerate(((-24.6, -4.6), (-8.8, -4.6), (17.8, -4.6), (-15.4, 15.4), (9.0, 10.2), (20.0, 10.4)), start=1):
+        for n, (x, z) in enumerate(((-25.9, -3.7), (-10.0, -3.7), (17.4, -3.7), (-15.4, 15.4), (9.0, 10.2), (20.0, 10.4)), start=1):
             prop(s, f"DeepLamp{n}", P + "Lamp.tscn", x, z)
         for n, (x, z) in enumerate(((-28.0, 8.4), (26.4, 15.8), (-14.0, 16.8), (7.4, 17.0)), start=1):
             s.node(f'[node name="CrystalGlow{n}" type="OmniLight3D" parent="Props"]', transform=xf(x, 1.2, z),
@@ -856,7 +878,7 @@ def build_town(town):
         for n, x in enumerate((21.0, 7.0, -7.0, -21.0), start=1):
             s.node(f'[node name="ActorFill{n}" type="OmniLight3D" parent="."]', transform=xf(x, 4.5, 7.5), light_color="Color(0.76, 0.82, 1, 1)",
                    light_energy=0.7, omni_range=17.0, light_cull_mask=2)
-        for n, (x, z) in enumerate(((-24.6, -4.0), (-8.8, -4.0), (17.0, -4.0), (-15.4, 11.0), (9.6, 11.0), (20.4, 11.0)), start=1):
+        for n, (x, z) in enumerate(((-26.2, -3.7), (-8.8, -3.7), (17.0, -3.7), (-15.4, 11.0), (9.6, 11.0), (20.4, 11.0)), start=1):
             prop(s, f"CurfewLamp{n}", P + "Lamp.tscn", x, z)
         for name, after, until in (("FlagBlack", "", "ch5_s8_07_done"), ("FlagPatchwork", "ch5_s8_08_done", "")):
             visibility(s, f"Show{name}", required=after, blocked=until)
@@ -874,6 +896,7 @@ def build_town(town):
             # Geladaknya menyisakan air di kiri dan kanan, dan bersambung ke jalan di depan pintu.
             stilts(s, n, x, z + (0.5 if n == 1 else 0.35), w - (2.8 if n == 1 else 2.2), d - 0.5)
         sick_lake(s, [(-1.0, 22.5 + 25.0, 66.0, 58.6)] + [(x, z, w - 0.1, d - 0.1) for x, z, w, d in data["ponds"]])
+    terrain.add_terraces(s, data)
     return s
 
 
@@ -991,7 +1014,7 @@ def town_view(s, town, spot, height, west):
     Isinya tanah, jalan, tembok, dan bangunan dari `build_town()`, jadi selalu sama dengan kotanya. Benda di sebelah
     barat `west`, yang tidak pernah masuk layar, dilewati."""
     source = build_town(town)
-    s.node('[node name="View" type="Node3D" parent="."]', transform=xf(-spot[0], -height, -spot[1]))
+    s.node('[node name="View" type="Node3D" parent="."]', transform=xf(-spot[0], -height - terrain.level(TOWNS[town], *spot), -spot[1]))
     used = []
     for node in source.nodes:
         header = node.split("\n")[0]
@@ -1469,6 +1492,18 @@ def write_low_fence():
     write_prop("FenceLow", s)
 
 
+def write_balustrade():
+    """Pagar batu rendah di tepi teras (`ch5_terrain.py`)."""
+    s = prop_scene("Balustrade")
+    stone = s.res("Material", "res://assets/textures/mat_stone_brick.tres")
+    part(s, "Base", "BoxMesh", stone, (0, 0.06, 0), size="Vector3(2, 0.12, 0.26)")
+    part(s, "Top", "BoxMesh", stone, (0, 0.46, 0), size="Vector3(2, 0.1, 0.24)")
+    for n, x in enumerate((-0.75, -0.25, 0.25, 0.75), start=1):
+        part(s, f"Baluster{n}", "BoxMesh", stone, (x, 0.265, 0), size="Vector3(0.14, 0.31, 0.14)")
+    collider(s, "BoxShape3D", 0.5, size="Vector3(2, 1, 0.26)")
+    write_prop("Balustrade", s)
+
+
 def write_prop(name, s, folder="props/"):
     (ROOT / f"scenes/world/{folder}{name}.tscn").write_text(s.text(), encoding="utf-8", newline="\n")
     print("TULIS", name)
@@ -1645,8 +1680,8 @@ def write(path, scene):
     text = scene.text().replace("scenes/world/chapter4/", "scenes/world/chapter5/").replace('"field_ch4_', '"field_ch5_')
     if path.endswith("/Dustmarch.tscn"):
         text = text.replace("props/House.tscn", "props/TentHouseRed.tscn").replace("props/HouseSlate.tscn", "props/TentHouseBlue.tscn")
-    if path.endswith("/Amberfield.tscn"):
-        # Pagar setinggi pinggang; tokoh di peta ini lebih tinggi (`character_scale` di pixel_sprites.json).
+    if path.endswith(tuple(f"/{data['scene']}.tscn" for data in TOWNS.values())):
+        # Pagar setinggi pinggang; tokoh di semua kota ini lebih tinggi (`character_scale` di pixel_sprites.json).
         text = text.replace("props/Fence.tscn", "props/FenceLow.tscn")
     if path.endswith("/Deepanvil.tscn"):
         text = text.replace("props/Bush.tscn", "props/Rock.tscn")
@@ -1673,11 +1708,17 @@ if __name__ == "__main__":
     parser.add_argument("--only", choices=sorted(TOWNS), help="tulis scene satu kota saja, tanpa interior dan propnya")
     only = parser.parse_args().only
     if only:
-        if only == "amberfield":
-            write_low_fence()
+        write_low_fence()
+        write_balustrade()
         write_town(only)
+        if only == "cinderhold":
+            # Pemandangan dari menara adalah salinan kota ini.
+            write(*build_tower())
+        terrain.sync_heights([only], TOWNS)
         sys.exit()
     write_low_fence()
+    write_balustrade()
+    terrain.sync_heights(TOWNS, TOWNS)
     for town_id in TOWNS:
         write_town(town_id)
         for kind, home in towns.all_interiors(town_id):

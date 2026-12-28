@@ -1,0 +1,60 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/textures/mat_stone_brick.tres" id="mat_stone_brick"]
+
+[sub_resource type="BoxMesh" id="BaseMesh"]
+material = ExtResource("mat_stone_brick")
+size = Vector3(2, 0.12, 0.26)
+
+[sub_resource type="BoxMesh" id="TopMesh"]
+material = ExtResource("mat_stone_brick")
+size = Vector3(2, 0.1, 0.24)
+
+[sub_resource type="BoxMesh" id="Baluster1Mesh"]
+material = ExtResource("mat_stone_brick")
+size = Vector3(0.14, 0.31, 0.14)
+
+[sub_resource type="BoxMesh" id="Baluster2Mesh"]
+material = ExtResource("mat_stone_brick")
+size = Vector3(0.14, 0.31, 0.14)
+
+[sub_resource type="BoxMesh" id="Baluster3Mesh"]
+material = ExtResource("mat_stone_brick")
+size = Vector3(0.14, 0.31, 0.14)
+
+[sub_resource type="BoxMesh" id="Baluster4Mesh"]
+material = ExtResource("mat_stone_brick")
+size = Vector3(0.14, 0.31, 0.14)
+
+[sub_resource type="BoxShape3D" id="Collider"]
+size = Vector3(2, 1, 0.26)
+
+[node name="Balustrade" type="StaticBody3D"]
+
+[node name="Base" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.060, 0.000)
+mesh = SubResource("BaseMesh")
+
+[node name="Top" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.460, 0.000)
+mesh = SubResource("TopMesh")
+
+[node name="Baluster1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -0.750, 0.265, 0.000)
+mesh = SubResource("Baluster1Mesh")
+
+[node name="Baluster2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -0.250, 0.265, 0.000)
+mesh = SubResource("Baluster2Mesh")
+
+[node name="Baluster3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.250, 0.265, 0.000)
+mesh = SubResource("Baluster3Mesh")
+
+[node name="Baluster4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.750, 0.265, 0.000)
+mesh = SubResource("Baluster4Mesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.500, 0.000)
+shape = SubResource("Collider")

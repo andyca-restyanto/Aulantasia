@@ -17,6 +17,10 @@ const BODY_RADIUS: float = 0.28
 ## titik awal diabaikan fisika, jadi rekan pemain yang menempel ke meja bisa melangkah menembusnya.
 const PATH_RADIUS: float = 0.2
 const BODY_HEIGHT: float = 0.5
+## Beda tinggi tanah yang masih boleh ditempati, mis. di tangga. Lebih dari ini berarti di bawah atau di atas teras.
+const MAX_GROUND_STEP: float = 0.3
+## Beda yang lebih kecil dari ini dianggap rata.
+const FLAT_GROUND_STEP: float = 0.05
 ## Penghuni kastil yang lebih jauh dari ini dipanggil mendekat bila ikut berbicara.
 const TALKING_DISTANCE: float = 6.0
 ## Pembicara yang lebih jauh dari ini dari pemain kemungkinan di luar layar (hanya untuk log debug).
@@ -30,6 +34,8 @@ const MISSING_CAST_DISTANCE: float = 9.0
 	Vector3(-0.5, 0.0, 0.95), Vector3(0.5, 0.0, 0.95),
 	Vector3(-1.4, 0.0, 1.15), Vector3(1.4, 0.0, 1.15),
 	Vector3(-0.6, 0.0, -0.8), Vector3(0.6, 0.0, -0.8),
+	Vector3(-1.0, 0.0, -0.35), Vector3(1.0, 0.0, -0.35),
+	Vector3(-1.9, 0.0, -0.3), Vector3(1.9, 0.0, -0.3),
 ]
 ## Jarak minimal ke pemeran dan NPC lain.
 @export_range(0.1, 2.0, 0.05) var clearance: float = 0.7
@@ -78,7 +84,9 @@ func _stage_party(dialogue_id: String) -> void:
 	for spot: Vector3 in spots:
 		if members.is_empty():
 			return
-		var place: Vector3 = origin + spot * player.miniature_scale
+		var place: Vector3 = _stand_on_ground(origin + spot * player.miniature_scale)
+		if absf(place.y - origin.y) > MAX_GROUND_STEP * player.miniature_scale:
+			continue
 		if _is_free(origin, place, taken):
 			taken.append(place)
 			_add_actor(members.pop_front(), dialogue_id, origin, place)
@@ -86,6 +94,20 @@ func _stage_party(dialogue_id: String) -> void:
 
 func _is_far(npc: Node3D) -> bool:
 	return npc.global_position.distance_to(player.global_position) > TALKING_DISTANCE
+
+
+## Titik itu setinggi tanah di bawahnya; tetap seperti semula bila tanahnya rata dengan pemain.
+func _stand_on_ground(place: Vector3) -> Vector3:
+	var lift: Vector3 = Vector3.UP * BODY_HEIGHT * 2.0 * player.miniature_scale
+	var query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(
+		place + lift, place - lift * 2.0, SOLID_MASK, [player.get_rid()])
+	var hit: Dictionary = get_world_3d().direct_space_state.intersect_ray(query)
+	if hit.is_empty():
+		return place
+	var ground: Vector3 = hit["position"]
+	if absf(ground.y - place.y) > FLAT_GROUND_STEP * player.miniature_scale:
+		place.y = ground.y
+	return place
 
 
 func _is_free(origin: Vector3, place: Vector3, taken: Array[Vector3]) -> bool:
