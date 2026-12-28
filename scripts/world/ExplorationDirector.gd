@@ -198,7 +198,7 @@ func _refresh_shot() -> void:
 		camera_rig.blend_shot(
 			1.0, 0.0, Vector3.ZERO, 0.0, ExplorationRules.get_setting("shot_return_seconds", 1.4))
 		return
-	var shot: Dictionary = ExplorationRules.get_shot(shot_id)
+	var shot: Dictionary = ExplorationRules.get_shot(shot_id, _map_id)
 	camera_rig.blend_shot(
 		DataManager.read_float(shot, "zoom", 1.0),
 		DataManager.read_float(shot, "tilt_offset", 0.0),

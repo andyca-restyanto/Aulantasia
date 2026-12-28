@@ -35,14 +35,22 @@ static func get_preset_id(map_id: String) -> String:
 	return ""
 
 
-## Data khusus satu peta (`subtitle`, `zones`, `lights`, `overrides`); kosong bila tidak ada.
+## Data khusus satu peta (`subtitle`, `zones`, `lights`, `overrides`, `shots`); kosong bila tidak ada.
 static func get_map_data(map_id: String) -> Dictionary:
 	var maps: Dictionary = DataManager.get_entry(TABLE, "maps")
 	return DataManager.read_dict(maps, map_id) if maps.has(map_id) else {}
 
 
-static func get_shot(shot_id: String) -> Dictionary:
-	return DataManager.read_dict(DataManager.get_entry(TABLE, "shots"), shot_id)
+## Sudut kamera sementara. Nilai yang ditulis ulang di `maps.{map_id}.shots.{shot_id}` didahulukan.
+static func get_shot(shot_id: String, map_id: String) -> Dictionary:
+	var shot: Dictionary = DataManager.read_dict(DataManager.get_entry(TABLE, "shots"), shot_id)
+	var map_data: Dictionary = get_map_data(map_id)
+	if not map_data.has("shots"):
+		return shot
+	var map_shots: Dictionary = DataManager.read_dict(map_data, "shots")
+	if not map_shots.has(shot_id):
+		return shot
+	return shot.merged(DataManager.read_dict(map_shots, shot_id), true)
 
 
 static func get_accent_light(kind: String) -> Dictionary:

@@ -129,6 +129,11 @@ TOWNS = {
         "sun": ("Color(1, 0.86, 0.6, 1)", 1.45), "ambient": "Color(0.76, 0.72, 0.7, 1)",
         "background": "Color(0.86, 0.74, 0.58, 1)", "fog": "Color(0.92, 0.8, 0.62, 1)", "fog_density": 0.007,
         "exit": (SOUTH_MAP, "southern_amberfield"),
+        # Kamera rendah; preset `southern_city` mengurangi kemiringannya 2,5 derajat lagi.
+        "camera": {"tilt_degrees": 19.5, "distance": 9.5, "target_offset": (0.0, 1.5, 0.0),
+                   "dof_near_margin": 1.6, "dof_near_transition": 2.5, "dof_far_margin": 5.0, "dof_far_transition": 9.0},
+        # Kamera serendah ini masuk ke dedaunan pohon selatan, jadi barisnya dipindah ke belakang kamera.
+        "south_tree_distance": 14.5,
         "decor": [("Warehouse", 14.0, -9.6, 0, 1.0), ("CellarHatch", 18.9, -8.2, 0, 1.0), ("CellarHatch", 0.3, 9.6, 0, 1.0),
                   ("HouseBurnt", -20.6, -9.2, 0, 1.0), ("HouseBurnt", 5.0, -9.2, 0, 1.0),
                   ("Well", -5.4, 7.6, 0, 1.0), ("FarmCart", -8.4, 6.2, 100, 1.0), ("FarmCart", 7.0, 5.9, 75, 0.9),
@@ -713,6 +718,13 @@ def build_town(town):
     s = towns.build_town(town)
     s.res_names = set()
     data = TOWNS[town]
+    if "camera" in data:
+        # Hanya nilai yang berbeda dari bawaan `FieldCameraRig`.
+        s.node('[node name="CameraRig" parent="."]',
+               **{key: f"Vector3{value}" if isinstance(value, tuple) else value for key, value in data["camera"].items()})
+    if "south_tree_distance" in data:
+        south = next(n for n, node in enumerate(s.nodes) if node.startswith('[node name="South" type="Node3D" parent="Boundary"]'))
+        s.nodes[south] = re.sub(r"tree_distance = [\d.]+", f"tree_distance = {data['south_tree_distance']}", s.nodes[south])
     for n, area in enumerate(data.get("wheat", []), start=1):
         patch(s, f"Field{n}", "res://assets/textures/mat_patch_dirt.tres", area[0], area[1], area[2] + 0.6, area[3] + 0.5, 0.012)
         wheat(s, f"Wheat{n}", "Ground", *area, seed=n)
