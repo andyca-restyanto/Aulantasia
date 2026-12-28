@@ -2,12 +2,15 @@
 (`Willowmere.tscn`), Dustmarch (`Dustmarch.tscn`), Cinderhold (`Cinderhold.tscn`), Deepanvil (`Deepanvil.tscn`), Palmreach (`Palmreach.tscn`), Ravenholt (`Ravenholt.tscn`) beserta interiornya, dengan standar dan fungsi yang sama seperti kota Timur (`build_ch4_towns.py`).
 
 Jalankan dari root proyek: python tools/build_ch5_towns.py
+Satu kota saja, tanpa interiornya: python tools/build_ch5_towns.py --only amberfield
 Data warga, toko, dan dialognya di data/json; `spawns()` di sini harus sama dengan `spawns` kota itu di maps.json.
 Kota Selatan berikutnya cukup ditambahkan di `TOWNS`.
 """
+import argparse
 import math
 import random
 import re
+import sys
 
 import build_ch4_towns as towns
 from build_ch4_dungeons import tidy
@@ -1579,12 +1582,22 @@ def write(path, scene):
     print("TULIS", target)
 
 
+def write_town(town_id):
+    town = build_town(town_id)
+    if town_id == "deepanvil":
+        town_lift(town)
+    write(f"{MAPS}chapter4/{TOWNS[town_id]['scene']}.tscn", town)
+
+
 if __name__ == "__main__":
-    for town_id, data in TOWNS.items():
-        town = build_town(town_id)
-        if town_id == "deepanvil":
-            town_lift(town)
-        write(f"{MAPS}chapter4/{data['scene']}.tscn", town)
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--only", choices=sorted(TOWNS), help="tulis scene satu kota saja, tanpa interior dan propnya")
+    only = parser.parse_args().only
+    if only:
+        write_town(only)
+        sys.exit()
+    for town_id in TOWNS:
+        write_town(town_id)
         for kind, home in towns.all_interiors(town_id):
             write(*towns.build_interior(town_id, kind, home))
     write(*build_guardhouse())
