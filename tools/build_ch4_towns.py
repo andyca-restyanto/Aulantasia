@@ -138,7 +138,7 @@ TOWNS = {
         "ponds": [(-14.0, 18.5, 7.0, 3.2), (12.0, 18.5, 8.0, 3.0), (-26.0, -9.0, 4.0, 3.0)],
         "decor": [("Rock", -2.0, 17.2, 0, 1.2), ("Rock", 2.0, 19.6, 60, 1.0), ("Rock", -4.4, 20.2, 120, 1.1),
                   ("Rock", 0.0, 15.6, 200, 0.9), ("Campfire", -1.0, 18.2, 0, 1.0), ("WatchTower", 23.0, -9.0, 0, 1.0),
-                  ("Stump", 5.0, -9.0, 0, 1.0), ("Lamp", -9.0, 0.4, 0, 1.0), ("Lamp", 9.0, 0.4, 0, 1.0),
+                  ("Stump", 8.8, -8.4, 0, 1.0), ("Lamp", -9.0, 0.4, 0, 1.0), ("Lamp", 9.0, 0.4, 0, 1.0),
                   ("Lamp", -9.0, 11.2, 0, 1.0), ("Lamp", 17.0, 11.2, 0, 1.0), ("WoodcutterHut", -21.0, -9.4, 0, 1.0),
                   ("NorthGate", 14.0, -12.3, 0, 1.0), ("GateLeaf", 14.0, -12.3, 0, 1.0), ("Lamp", 10.2, -10.8, 0, 1.0)],
         # Tahap 3: lingkar batu (Fenrik) di selatan, pondok Ulva di barat laut, gerbang barat ke Kolam Bulan
@@ -531,7 +531,7 @@ def _town_story(town):
     if town == "hollow":
         return [
             step("SeedLogPile", f"{p}_seed_1", (-26.0, -7.6), f"{p}_started", f"{p}_seed_1", ("Sack", -0.2, -0.9, 20, 1.0)),
-            step("SeedOldTree", f"{p}_seed_2", (10.0, 16.4), f"{p}_started", f"{p}_seed_2", ("Sack", 0.0, -0.9, 0, 1.0)),
+            step("SeedOldTree", f"{p}_seed_2", (8.4, 15.4), f"{p}_started", f"{p}_seed_2", ("Sack", 0.0, -0.9, 0, 1.0)),
             step("SeedFallenLog", f"{p}_seed_3", (22.0, 16.4), f"{p}_started", f"{p}_scarecrows_beaten",
                  ("Sack", 0.2, -0.9, 0, 1.0)),
             cast("MarlowGranary", "char_ch4_marlow", f"{p}_01_granary", (-4.9, 5.2), (8.5, -1.8), enter_node_id="l01"),

@@ -259,7 +259,7 @@ Datanya di `castle.json`. Yang dihitung adalah `GameState.recruited_echoes` (ter
 
 Saat kastil direbut pemain sudah punya 14 sampai 21 Gema, jadi syarat Level 2 sudah terpenuhi. Supaya Level 1 tetap terasa, kastil **selalu mulai di Level 1** dan naik paling banyak satu level tiap pemain bermalam (`CastleProgress.gd`). Level 2 karena itu terbuka setelah malam pertama. Chapter 3 berakhir dengan 15 sampai 22 Gema, masih di Level 2, jadi semua ruangan rekrutan Chapter 3 ada di Level 1 dan 2. Toby dan Vesper ada di dermaga luar sejak Level 1; dermaga bawah tanah baru terbuka di Level 3 dan tidak punya penghuni.
 
-**Aula dan Balairung.** Aula Utama (`CastleGreatHall.tscn`, di ujung tangga Lantai 1) hanya jalan lewat dan tempat warga markas berdiri; tidak ada pemicu cerita di sana. Semua adegan markas (`ch3_ev14`, `ch3_ev15`, `ch3_extra_03a`, `ch3_ev15b`, `ch3_ev18`, `ch3_ev19`, dan kenaikan level) diputar di Balairung (`CastleEventHall.tscn`), lewat pintu di dinding belakang Aula (x -4,1). Bila salah satunya menunggu, Aula memberi tahu pemain (`CastleEventHint.gd`, `event_hall` di `castle.json`). Aula di Lantai 1 kosong dan tidak dipakai untuk apa pun.
+**Aula dan Balairung.** Aula Utama (aula tengah `CastleFloor2.tscn`, di ujung tangga Lantai 1) hanya jalan lewat dan tempat warga markas berdiri; tidak ada pemicu cerita di sana. Semua adegan markas (`ch3_ev14`, `ch3_ev15`, `ch3_extra_03a`, `ch3_ev15b`, `ch3_ev18`, `ch3_ev19`, dan kenaikan level) diputar di Balairung (`CastleEventHall.tscn`), lewat pintu besar di tengah dinding belakang Aula. Bila salah satunya menunggu, Aula memberi tahu pemain (`CastleEventHint.gd`, `event_hall` di `castle.json`). Aula di Lantai 1 kosong dan tidak dipakai untuk apa pun.
 
 ### Ruangan dan roster
 

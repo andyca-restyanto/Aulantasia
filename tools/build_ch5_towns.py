@@ -239,7 +239,7 @@ TOWNS = {
                       "inspect": "inspect_ch5_willow_upstream_barred", "barricade": True},
         "decor": [("AncientTree", -24.0, -10.4, 0, 0.9), ("CellarHatch", -18.6, -8.2, 0, 1.0), ("CellarHatch", 0.3, 9.6, 0, 1.0),
                   ("Stall", -10.6, -0.8, 0, 1.0), ("FishingNet", 5.0, -9.4, 0, 1.0), ("Barrel", 3.2, -8.6, 0, 1.0),
-                  ("Crate", 7.4, -8.8, 15, 1.0), ("LogPile", -25.6, 6.0, 90, 0.9), ("Stump", -7.6, -0.6, 0, 1.0),
+                  ("Crate", 7.3, -7.5, 15, 1.0), ("LogPile", -25.6, 6.0, 90, 0.9), ("Stump", -7.6, -0.6, 0, 1.0),
                   ("FishingNet", -24.6, 16.2, 0, 1.0), ("Barrel", -17.0, 16.3, 0, 0.9), ("Crate", 25.6, 16.2, 10, 1.0),
                   ("FishingNet", 13.6, 16.3, 0, 1.0), ("Bush", 9.6, 5.4, 0, 1.0), ("Bush", -6.6, 5.4, 0, 1.0),
                   ("ElderTree", 9.2, -10.2, 0, 0.8), ("Stump", 21.0, 5.6, 0, 1.0)],
@@ -292,6 +292,8 @@ TOWNS = {
         "exit": (SOUTH_MAP, "southern_dustmarch"),
         "west_exit": {"target": MAPS + "chapter4/DustmarchDunes.tscn", "spawn": "from_east", "flag": "ch5_s4_01_done",
                       "inspect": "inspect_ch5_dust_dunes_barred", "barricade": True},
+        # Batu Jalan di sekeliling Nahla; tidak boleh lebih ke utara, karena di sana tebing pintu reruntuhan.
+        "stones": [(-25.3, -9.9), (-17.7, -9.9), (-25.7, -8.4), (-17.3, -8.4), (-25.2, -6.9), (-17.8, -6.9)],
         "decor": [("MineEntrance", -21.5, -11.6, 0, 1.0), ("Well", -5.4, 8.0, 0, 0.85), ("Stall", -10.4, -1.0, 0, 1.0),
                   ("Stall", -14.0, -1.0, 0, 1.0), ("Sack", -12.2, -1.2, 20, 1.0), ("CellarHatch", -20.4, -1.8, 0, 1.0),
                   ("CellarHatch", 0.3, 9.6, 0, 1.0), ("Camel", 8.4, -1.7, 0, 1.0), ("Barrel", 6.0, -2.0, 0, 1.0),
@@ -524,7 +526,7 @@ TOWNS = {
         "decor": [("CellarHatch", 0.3, 9.6, 0, 1.0), ("Crate", 10.8, -7.2, 0, 1.0), ("Crate", 11.7, -7.0, 16, 0.9), ("Barrel", 9.4, -7.2, 0, 1.0),
                   ("FlagPole", 4.2, -0.7, 0, 1.0), ("Well", -16.6, 6.2, 0, 0.85), ("Stall", 14.6, -1.2, 0, 1.0), ("Stall", -10.6, -1.2, 0, 1.0),
                   ("FortTower", -28.6, -11.6, 0, 0.7), ("FortTower", 27.4, -11.6, 0, 0.7), ("Barrel", -21.4, 15.8, 0, 1.0), ("Crate", 22.4, 15.8, 10, 1.0),
-                  ("Sack", -22.4, 15.8, 0, 1.0), ("Pine", -27.6, 15.0, 0, 0.8), ("Pine", 26.6, 15.6, 40, 0.8), ("ArmorStand", 13.0, -7.3, 0, 1.0),
+                  ("Sack", -22.4, 15.8, 0, 1.0), ("Pine", -27.6, 15.0, 0, 0.8), ("Pine", 26.6, 15.6, 40, 0.8), ("ArmorStand", 15.3, -7.2, 0, 1.0),
                   *[("RavenCage", x, z - 0.9, 0, 1.0) for x, z in RAVENS]],
         "extra_spawns": {"from_hill": [-27.0, 0, 2.6], "from_hall": [5.0, 0, -5.7], "from_fort_hatch": [0.3, 0, 12.2]},
         "extra_interiors": ["hall"],
@@ -870,7 +872,7 @@ def build_town(town):
     if town == "dustmarch":
         # Enam Batu Jalan mengelilingi Nahla; menyala sejak lambang Raiden mendekat.
         visibility(s, "StoneLight", required="ch5_s4_stones_lit")
-        for n, (x, z) in enumerate(((-24.4, -11.6), (-18.6, -11.6), (-25.2, -9.6), (-17.8, -9.6), (-25.0, -7.5), (-18.0, -7.5)), start=1):
+        for n, (x, z) in enumerate(data["stones"], start=1):
             prop(s, f"Waystone{n}", P + "Waystone.tscn", x, z)
             prop(s, f"Glow{n}", P + "WaystoneGlow.tscn", x, z, parent="Story/StoneLight")
         # Tiga unta yang sudah pulang; tanpa tabrakan karena baru tampil di tengah cerita.

@@ -12,6 +12,7 @@ import random
 import re
 
 import build_ch4_towns as towns
+import prop_spacing
 from build_ch4_scenes import P, patch, prop, xf
 
 EDGE = -3.1
@@ -269,6 +270,8 @@ MESSY = 0.55
 CLEAR_OF_POINTS = 1.5
 CLEAR_OF_PATHS = 1.0
 CLEAR_OF_PROPS = 1.15
+# Hiasan yang menembus benda lain didorong menjauhi pusat kelompoknya sejauh ini, dan baru dilewati bila tetap tidak muat.
+NUDGES = (0.0, 0.2, 0.4, 0.6, 0.8)
 
 
 def load(name):
@@ -336,6 +339,10 @@ def clutter(town_id, data):
     rng = random.Random(len(data["scene"]) * 31)
     points, paths = used_points(town_id, data)
     placed = [(x, z) for _name, x, z, _yaw, _scale in data["decor"]]
+    solid = [prop_spacing.place(*item) for item in data["decor"]]
+    solid += [prop_spacing.place("House" if n % 2 == 0 else "HouseSlate", x, towns.HOME_ROW_Z) for n, x in enumerate(towns.HOME_SLOTS)]
+    solid += [prop_spacing.place(towns.BUILDINGS[kind][0], towns.FACILITY_SLOTS[slot], towns.NORTH_ROW_Z) for slot, kind in data["facilities"]]
+    solid += [prop_spacing.place("Waystone", x, z) for x, z in data.get("stones", [])]
     result = []
     fringe = [(x, 15.9) if data.get("harbor") else (x, z + 0.6) for x, z in FRINGE]
     for kind, spots in (("gap", GAPS), ("fringe", fringe), ("verge", VERGE)):
@@ -344,6 +351,12 @@ def clutter(town_id, data):
                 x, z = round(sx + dx + rng.uniform(-0.1, 0.1), 2), round(sz + dz + rng.uniform(-0.1, 0.1), 2)
                 name, scale = rng.choice(theme[kind])
                 yaw = rng.randrange(0, 360, 10) if name not in ("LogPile", "Crate") else rng.choice((0, 8, -10, 90))
+                shape = lambda px, pz: prop_spacing.place(name, px, pz, yaw, scale)
+                length = math.hypot(dx, dz)
+                spots = [(round(x + dx / length * push, 2), round(z + dz / length * push, 2)) for push in NUDGES]
+                x, z = next((spot for spot in spots if not any(prop_spacing.overlaps(shape(*spot), other, 0.03) for other in solid)), (None, None))
+                if x is None:
+                    continue
                 if is_built(data, x, z) or any(math.hypot(x - px, z - pz) < CLEAR_OF_POINTS for px, pz in points):
                     continue
                 if any(distance_to_path(x, z, path) < CLEAR_OF_PATHS for path in paths):
@@ -351,6 +364,7 @@ def clutter(town_id, data):
                 mine = sum(1 for px, pz in placed if math.hypot(x - px, z - pz) < CLEAR_OF_PROPS * (MESSY if (px, pz) in result_places(result) else 1.3))
                 if mine:
                     continue
+                solid.append(shape(x, z))
                 placed.append((x, z))
                 result.append((name, x, z, yaw, scale))
     return result

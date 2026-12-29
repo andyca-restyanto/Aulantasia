@@ -325,7 +325,7 @@ def build_hollow_road():
                tree_rows=2, tree_distance=distance, tree_spacing=2.4)
 
     for i, (path, x, z, yaw) in enumerate((
-            ("Tent.tscn", -14.4, -3.6, 90), ("Tent.tscn", -14.6, 3.9, 90), ("RedMarker.tscn", -15.4, -2.4, 90),
+            ("Tent.tscn", -14.4, -3.6, 90), ("Tent.tscn", -14.6, 3.9, 90), ("RedMarker.tscn", -12.7, -2.4, 90),
             ("Campfire.tscn", -11.6, 3.6, 0), ("LogPile.tscn", 7.4, -2.4, 0), ("Stump.tscn", -2.4, -3.4, 0),
             ("Rock.tscn", 3.6, 3.4, 40), ("Crate.tscn", 11.2, -2.4, 0), ("Sack.tscn", 10.6, 3.2, 20))):
         prop(s, f"Prop{i + 1}", P + path, x, z, yaw)

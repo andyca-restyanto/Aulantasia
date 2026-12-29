@@ -26,6 +26,7 @@
 [ext_resource type="Script" path="res://scripts/world/ExplorationDirector.gd" id="21_explorationdirector"]
 [ext_resource type="Script" path="res://scripts/world/CastDepartures.gd" id="23_castdepartures"]
 [ext_resource type="Script" path="res://scripts/world/DialogueFraming.gd" id="22_dialogueframing"]
+[ext_resource type="Script" path="res://scripts/world/CastleLife.gd" id="24_castlelife"]
 
 [sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_1"]
 dof_blur_far_enabled = true
@@ -106,6 +107,10 @@ player = NodePath("../Player")
 
 [node name="DialogueGestures" type="Node" parent="." node_paths=PackedStringArray("player")]
 script = ExtResource("20_dialoguegestures")
+player = NodePath("../Player")
+
+[node name="CastleLife" type="Node" parent="." node_paths=PackedStringArray("player")]
+script = ExtResource("24_castlelife")
 player = NodePath("../Player")
 
 [node name="DialogueFraming" type="Node" parent="." node_paths=PackedStringArray("player", "camera_rig")]

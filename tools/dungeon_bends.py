@@ -284,6 +284,8 @@ def bend(scene, land, patch, water, xf):
     boxes, corridors, caps = ([tuple(round(v, 3) for v in r) for r in group] for group in (boxes, corridors, caps))
     walk = boxes + corridors
     corners = outline(walk + caps)
+    # Dipakai `prop_spacing.clear()` supaya lampu yang digeser tetap di ruangnya.
+    frame["areas"] = walk
 
     # Benda dan sekat.
     for n in moved:

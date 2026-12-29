@@ -43,10 +43,10 @@
           }
         },
         {
-          "scene_path": "res://scenes/castle/CastleGreatHall.tscn",
+          "scene_path": "res://scenes/castle/CastleFloor2.tscn",
           "area": "interior",
           "position": [
-            -1.4,
+            -3.4,
             0,
             -0.6
           ],
@@ -300,12 +300,12 @@
           }
         },
         {
-          "scene_path": "res://scenes/castle/CastleGreatHall.tscn",
+          "scene_path": "res://scenes/castle/CastleFloor2.tscn",
           "area": "interior",
           "position": [
-            -5.4,
+            -4.4,
             0,
-            2.6
+            2.9
           ],
           "facing": "right",
           "condition": {
@@ -1341,9 +1341,28 @@
             "required_flag": "ch2_extra_01_done",
             "blocked_by_flag": "ch2_betrayal_shown"
           }
+        },
+        {
+          "scene_path": "res://scenes/castle/CastleFloor3.tscn",
+          "area": "interior",
+          "position": [
+            -13.7,
+            0,
+            -2.5
+          ],
+          "facing": "down",
+          "condition": {
+            "required_flag": "castle_level_3"
+          }
         }
       ],
       "dialogues": [
+        {
+          "condition": {
+            "required_flag": "castle_level_3"
+          },
+          "text": "Misstown masih dijaga Zepharion, jadi aku mewakili warganya dari sini. Perahuku siap kalau kalian butuh."
+        },
         {
           "condition": {
             "required_flag": "ch2_lyra_joined"
@@ -1846,8 +1865,28 @@
       "role": "Tetua Sylvanveil",
       "town": "Hutan Sylvanveil",
       "sprite_id": "npc_sylvanveil_elder",
-      "placements": [],
-      "dialogues": [],
+      "placements": [
+        {
+          "scene_path": "res://scenes/castle/CastleFloor3.tscn",
+          "area": "interior",
+          "position": [
+            -12,
+            0,
+            -2.5
+          ],
+          "facing": "down",
+          "condition": {
+            "required_flag": "castle_level_3",
+            "blocked_by_flag": "ch5_deepanvil_cleared"
+          }
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {},
+          "text": "Hutan kami terbakar, tetapi bangsa Elf masih hidup. Terima kasih sudah memberi kami tempat, Raiden."
+        }
+      ],
       "field_sprite": {
         "frame_size": 128,
         "walk_frames": 4,
@@ -7359,12 +7398,12 @@
       "sprite_id": "npc_vaelen_rider",
       "placements": [
         {
-          "scene_path": "res://scenes/castle/CastleGreatHall.tscn",
+          "scene_path": "res://scenes/castle/CastleFloor2.tscn",
           "area": "interior",
           "position": [
-            -2.2,
+            -1.7,
             0,
-            -2.6
+            -2.9
           ],
           "facing": "down",
           "condition": {
@@ -7395,7 +7434,7 @@
           "condition": {
             "required_flag": "castle_level_2"
           },
-          "text": "Sekarang para prajurit punya kamar di lantai atas. Kami tidak perlu tidur di lorong lagi."
+          "text": "Ruangan di kiri dan kanan aula ini sudah dibuka. Kami tidak perlu tidur di lorong lagi."
         },
         {
           "condition": {
@@ -7405,7 +7444,7 @@
         },
         {
           "condition": {},
-          "text": "Aku Sersan Brann, penjaga aula ini. Kalau ada rapat penting, tempatnya di Balairung, di balik pintu belakang itu."
+          "text": "Aku Sersan Brann, penjaga aula ini. Kalau ada rapat penting, masuklah lewat pintu besar di belakangku."
         }
       ],
       "field_sprite": {
@@ -7449,12 +7488,12 @@
       "sprite_id": "npc_ch3_council_clerk",
       "placements": [
         {
-          "scene_path": "res://scenes/castle/CastleGreatHall.tscn",
+          "scene_path": "res://scenes/castle/CastleFloor2.tscn",
           "area": "interior",
           "position": [
-            2.6,
+            2.9,
             0,
-            0.75
+            0.35
           ],
           "facing": "up",
           "condition": {
@@ -7473,7 +7512,7 @@
           "condition": {
             "required_flag": "castle_level_2"
           },
-          "text": "Ruang Peta di atas sudah dipakai. Meja ini sekarang untuk mencatat barang masuk."
+          "text": "Kamar Peta di sayap kanan sudah dipakai. Meja ini sekarang untuk mencatat barang masuk."
         },
         {
           "condition": {
@@ -12154,7 +12193,25 @@
       "role": "Margravine Dawnspire",
       "town": "Dawnspire Bastion, Timur Aulantasia",
       "sprite_id": "npc_sylvanveil_elder_second",
-      "placements": [],
+      "placements": [
+        {
+          "scene_path": "res://scenes/castle/CastleFloor3.tscn",
+          "area": "interior",
+          "position": [
+            12,
+            0,
+            -2.5
+          ],
+          "facing": "down",
+          "condition": {
+            "required_flags": [
+              "castle_level_3",
+              "ch4_completed"
+            ],
+            "blocked_by_flag": "ch5_deepanvil_cleared"
+          }
+        }
+      ],
       "field_sprite": {
         "frame_size": 128,
         "walk_frames": 4,
@@ -12186,7 +12243,13 @@
       "assets": {
         "overworld_sprite": "res://assets/sprites/npc_sylvanveil_elder_second_overworld_sheet.png",
         "sprite_sheet": "res://assets/sprites/npc_sylvanveil_elder_second_sheet.png"
-      }
+      },
+      "dialogues": [
+        {
+          "condition": {},
+          "text": "Dawnspire bergabung dengan kalian. Kantor ini mewakili semua kota di Timur, dan pintunya selalu terbuka."
+        }
+      ]
     },
     {
       "id": "npc_ch4_howlfen_fenris",
@@ -21363,6 +21426,1594 @@
       },
       "assets": {
         "sprite_sheet": "res://assets/sprites/ch5/npc/npc_ch5_raven_child_sheet.png"
+      }
+    },
+    {
+      "id": "npc_hq_aethelgard_engineer",
+      "name": "Talbot",
+      "role": "Utusan Aethelgard",
+      "town": "Kastil Aethel-Crown",
+      "sprite_id": "npc_aethelgard_rune_seller",
+      "placements": [
+        {
+          "scene_path": "res://scenes/castle/CastleFloor3.tscn",
+          "area": "interior",
+          "position": [
+            -10.3,
+            0,
+            -2.5
+          ],
+          "facing": "down",
+          "condition": {
+            "required_flag": "castle_level_3"
+          }
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {},
+          "text": "Aku Talbot, juru hitung dari Aethelgard. Benteng kami jatuh, tetapi kami masih bisa membuat Rune di sini."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "hframes": 4,
+        "vframes": 15,
+        "animations": {
+          "idle": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "walk": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "run": [
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "placeholder_color": "#9c8a6f"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_aethelgard_rune_seller_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_aethelgard_rune_seller_sheet.png"
+      }
+    },
+    {
+      "id": "npc_hq_elf_scribe",
+      "name": "Mirael",
+      "role": "Penjaga arsip dari Sylvanveil",
+      "town": "Kastil Aethel-Crown",
+      "sprite_id": "npc_sylvanveil_armorer",
+      "placements": [
+        {
+          "scene_path": "res://scenes/castle/CastleFloor3.tscn",
+          "area": "interior",
+          "position": [
+            -22.5,
+            0,
+            -2.5
+          ],
+          "facing": "down",
+          "condition": {
+            "required_flag": "castle_level_3"
+          }
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {},
+          "text": "Aku Mirael dari Sylvanveil. Semua surat perjanjian kusalin dua kali, supaya tidak hilang."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "hframes": 4,
+        "vframes": 15,
+        "animations": {
+          "idle": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "walk": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "run": [
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "placeholder_color": "#6f8f9c"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_sylvanveil_armorer_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_sylvanveil_armorer_sheet.png"
+      }
+    },
+    {
+      "id": "npc_hq_vaelen_captain",
+      "name": "Kapten Rowena",
+      "role": "Pemimpin pasukan Vaelen di markas",
+      "town": "Kastil Aethel-Crown",
+      "sprite_id": "npc_ch5_southern_refugee",
+      "placements": [
+        {
+          "scene_path": "res://scenes/castle/CastleFloor1.tscn",
+          "area": "interior",
+          "position": [
+            12,
+            0,
+            -2.5
+          ],
+          "facing": "down",
+          "condition": {
+            "required_flag": "castle_level_3"
+          }
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {
+            "required_flag": "ch5_completed"
+          },
+          "text": "Selatan sudah bebas? Suatu hari nanti, giliran padang Vaelen yang kita bebaskan."
+        },
+        {
+          "condition": {},
+          "text": "Aku Kapten Rowena dari Vaelen. Pasukan dari Barat dan Central berlatih dan tidur di barak ini."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "hframes": 4,
+        "vframes": 15,
+        "animations": {
+          "idle": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "walk": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "run": [
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "placeholder_color": "#c08a3c"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/ch5/npc/npc_ch5_southern_refugee_full_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_ch5_southern_refugee_sheet.png"
+      }
+    },
+    {
+      "id": "npc_hq_frostgate_envoy",
+      "name": "Olav",
+      "role": "Utusan Frostgate",
+      "town": "Kastil Aethel-Crown",
+      "sprite_id": "npc_misstown_armorer",
+      "placements": [
+        {
+          "scene_path": "res://scenes/castle/CastleFloor3.tscn",
+          "area": "interior",
+          "position": [
+            -19.7,
+            0,
+            -2.5
+          ],
+          "facing": "down",
+          "condition": {
+            "required_flag": "castle_level_3"
+          }
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {},
+          "text": "Aku Olav, dikirim Kapten Halden dari Frostgate. Kalau butuh kayu bakar, bilang saja kepadaku."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#7c6850"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_misstown_armorer_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_misstown_armorer_sheet.png"
+      }
+    },
+    {
+      "id": "npc_hq_valenport_envoy",
+      "name": "Pak Emeric",
+      "role": "Utusan Valenport",
+      "town": "Kastil Aethel-Crown",
+      "sprite_id": "npc_ishwara_rune_seller",
+      "placements": [
+        {
+          "scene_path": "res://scenes/castle/CastleFloor3.tscn",
+          "area": "interior",
+          "position": [
+            -18,
+            0,
+            -2.5
+          ],
+          "facing": "down",
+          "condition": {
+            "required_flag": "castle_level_3"
+          }
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {
+            "required_flag": "ch3_council_exposed"
+          },
+          "text": "Aku Emeric, utusan Valenport. Setelah Corvus jatuh, warga memilih wakilnya sendiri. Akulah orangnya."
+        },
+        {
+          "condition": {},
+          "text": "Aku Emeric dari Valenport. Aku tidak percaya lagi kepada Konsil, jadi aku datang ke sini."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "hframes": 4,
+        "vframes": 15,
+        "animations": {
+          "idle": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "walk": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "run": [
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "placeholder_color": "#9b9b6e"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_ch3_valenport_grocer_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_ishwara_rune_seller_sheet.png"
+      }
+    },
+    {
+      "id": "npc_hq_gildencross_envoy",
+      "name": "Tuan Florent",
+      "role": "Utusan Gildencross",
+      "town": "Kastil Aethel-Crown",
+      "sprite_id": "npc_ch3_council_clerk",
+      "placements": [
+        {
+          "scene_path": "res://scenes/castle/CastleFloor3.tscn",
+          "area": "interior",
+          "position": [
+            -16.3,
+            0,
+            -2.5
+          ],
+          "facing": "down",
+          "condition": {
+            "required_flag": "castle_level_3"
+          }
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {},
+          "text": "Florent, dari Gildencross. Kota kami menyumbang uang, dan aku memastikan uangnya dipakai dengan benar."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "hframes": 4,
+        "vframes": 15,
+        "animations": {
+          "idle": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "walk": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "run": [
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "placeholder_color": "#6c8cac"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_ch3_council_clerk_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_ishwara_tailor_sheet.png"
+      }
+    },
+    {
+      "id": "npc_hq_ironhollow_mason",
+      "name": "Mandor Boris",
+      "role": "Mandor dari Ironhollow",
+      "town": "Kastil Aethel-Crown",
+      "sprite_id": "npc_aethelgard_armorer",
+      "placements": [
+        {
+          "scene_path": "res://scenes/castle/CastleFloor1.tscn",
+          "area": "interior",
+          "position": [
+            -12.4,
+            0,
+            3.5
+          ],
+          "facing": "down",
+          "condition": {
+            "required_flag": "castle_level_2"
+          }
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {
+            "required_flag": "castle_level_5"
+          },
+          "text": "Semua lantai sudah selesai! Sekarang tukangku hanya perlu memperbaiki kursi yang patah."
+        },
+        {
+          "condition": {},
+          "text": "Aku Boris, mandor dari Ironhollow. Pak Stonehand merancang, dan tukangku yang membangun."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "hframes": 4,
+        "vframes": 15,
+        "animations": {
+          "idle": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "walk": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "run": [
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "placeholder_color": "#b5a95e"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_ch3_ironhollow_armorer_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_aethelgard_armorer_sheet.png"
+      }
+    },
+    {
+      "id": "npc_hq_solis_cook",
+      "name": "Bu Mirel",
+      "role": "Juru masak dari Solis-Acre",
+      "town": "Kastil Aethel-Crown",
+      "sprite_id": "npc_ch5_amber_ottil",
+      "placements": [
+        {
+          "scene_path": "res://scenes/castle/CastleFloor1.tscn",
+          "area": "interior",
+          "position": [
+            -33.5,
+            0,
+            -4.3
+          ],
+          "facing": "down",
+          "condition": {
+            "required_flag": "castle_level_4"
+          }
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {},
+          "text": "Aku Mirel dari Solis-Acre. Gandum kota kami dimasak di sini, cukup untuk semua orang. Ayo makan!"
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "hframes": 4,
+        "vframes": 15,
+        "animations": {
+          "idle": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "walk": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "run": [
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "placeholder_color": "#c89a2e"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_ch5_amber_ottil_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_ch5_amber_ottil_sheet.png"
+      }
+    },
+    {
+      "id": "npc_hq_spire_stargazer",
+      "name": "Nenek Isaura",
+      "role": "Pengamat bintang dari Caelum-Spire",
+      "town": "Kastil Aethel-Crown",
+      "sprite_id": "npc_central_villager",
+      "placements": [
+        {
+          "scene_path": "res://scenes/castle/CastleFloor4.tscn",
+          "area": "interior",
+          "position": [
+            -22.6,
+            0,
+            -2.5
+          ],
+          "facing": "down",
+          "condition": {
+            "required_flag": "castle_level_4"
+          }
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {},
+          "text": "Aku Isaura dari Caelum-Spire. Dari ruangan ini bintangnya terlihat jelas, sama seperti di menara kami."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#7c7496"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_central_villager_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_central_villager_sheet.png"
+      }
+    },
+    {
+      "id": "npc_hq_librarian",
+      "name": "Bu Edith",
+      "role": "Penjaga perpustakaan dari Valenport",
+      "town": "Kastil Aethel-Crown",
+      "sprite_id": "npc_ch3_ironhollow_innkeeper",
+      "placements": [
+        {
+          "scene_path": "res://scenes/castle/CastleFloor2.tscn",
+          "area": "interior",
+          "position": [
+            -33.5,
+            0,
+            -3.3
+          ],
+          "facing": "down",
+          "condition": {
+            "required_flag": "castle_level_4"
+          }
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {},
+          "text": "Selamat datang di perpustakaan. Bacalah sesukamu, tetapi kembalikan bukunya ke rak yang sama, ya."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "hframes": 4,
+        "vframes": 15,
+        "animations": {
+          "idle": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "walk": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "run": [
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "placeholder_color": "#748686"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_ch3_ironhollow_innkeeper_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_brindle_innkeeper_sheet.png"
+      }
+    },
+    {
+      "id": "npc_hq_gildencross_patron",
+      "name": "Tuan Valmont",
+      "role": "Saudagar Gildencross",
+      "town": "Kastil Aethel-Crown",
+      "sprite_id": "npc_ch3_banker",
+      "placements": [
+        {
+          "scene_path": "res://scenes/castle/CastleFloor2.tscn",
+          "area": "interior",
+          "position": [
+            33.5,
+            0,
+            -1.5
+          ],
+          "facing": "down",
+          "condition": {
+            "required_flag": "castle_level_5"
+          }
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {},
+          "text": "Aku Valmont, saudagar Gildencross. Kamar ini lebih nyaman daripada rumahku sendiri!"
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "hframes": 4,
+        "vframes": 15,
+        "animations": {
+          "idle": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "walk": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "run": [
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "placeholder_color": "#b89a4c"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_ch3_banker_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_oakhaven_rune_seller_sheet.png"
+      }
+    },
+    {
+      "id": "npc_hq_eastwatch_envoy",
+      "name": "Pak Tobin",
+      "role": "Utusan Eastwatch Ford",
+      "town": "Kastil Aethel-Crown",
+      "sprite_id": "npc_misstown_customs",
+      "placements": [
+        {
+          "scene_path": "res://scenes/castle/CastleFloor3.tscn",
+          "area": "interior",
+          "position": [
+            -24.1,
+            0,
+            3.5
+          ],
+          "facing": "down",
+          "condition": {
+            "required_flags": [
+              "castle_level_3",
+              "ch4_hollow_cleared"
+            ]
+          }
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {},
+          "text": "Aku Tobin dari Eastwatch Ford. Pos tarif kami sudah ditutup, jadi sekarang aku menulis surat untuk para utusan."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "hframes": 4,
+        "vframes": 15,
+        "animations": {
+          "idle": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "walk": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "run": [
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "placeholder_color": "#7a6f9c"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_misstown_customs_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_misstown_customs_sheet.png"
+      }
+    },
+    {
+      "id": "npc_hq_hollow_envoy",
+      "name": "Bu Marlis",
+      "role": "Utusan Oakhaven Hollow",
+      "town": "Kastil Aethel-Crown",
+      "sprite_id": "npc_central_villager",
+      "placements": [
+        {
+          "scene_path": "res://scenes/castle/CastleFloor3.tscn",
+          "area": "interior",
+          "position": [
+            11.1,
+            0,
+            3.5
+          ],
+          "facing": "down",
+          "condition": {
+            "required_flags": [
+              "castle_level_3",
+              "ch4_hollow_cleared"
+            ]
+          }
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {},
+          "text": "Aku Marlis dari Oakhaven Hollow. Kalian menyembuhkan desa kami, jadi kami ikut membantu di sini."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "hframes": 4,
+        "vframes": 15,
+        "animations": {
+          "idle": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "walk": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "run": [
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "placeholder_color": "#b09880"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_central_villager_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_central_villager_sheet.png"
+      }
+    },
+    {
+      "id": "npc_hq_brineport_envoy",
+      "name": "Juru Catat Wystan",
+      "role": "Utusan Serikat Brineport",
+      "town": "Kastil Aethel-Crown",
+      "sprite_id": "npc_misstown_customs",
+      "placements": [
+        {
+          "scene_path": "res://scenes/castle/CastleFloor3.tscn",
+          "area": "interior",
+          "position": [
+            12.9,
+            0,
+            3.5
+          ],
+          "facing": "down",
+          "condition": {
+            "required_flags": [
+              "castle_level_3",
+              "ch4_brineport_sealed"
+            ]
+          }
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {},
+          "text": "Wystan, dari Serikat Brineport. Kiriman garam bulan ini sudah sampai, tepat dua puluh karung."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "hframes": 4,
+        "vframes": 15,
+        "animations": {
+          "idle": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "walk": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "run": [
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "placeholder_color": "#7a6f9c"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_misstown_customs_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_misstown_customs_sheet.png"
+      }
+    },
+    {
+      "id": "npc_hq_howlfen_envoy",
+      "name": "Ruan",
+      "role": "Utusan klan Howlfen",
+      "town": "Kastil Aethel-Crown",
+      "sprite_id": "npc_ch4_howlfen_reedcutter",
+      "placements": [
+        {
+          "scene_path": "res://scenes/castle/CastleFloor3.tscn",
+          "area": "interior",
+          "position": [
+            10.3,
+            0,
+            -2.5
+          ],
+          "facing": "down",
+          "condition": {
+            "required_flags": [
+              "castle_level_3",
+              "ch4_howlfen_siege_won"
+            ]
+          }
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {},
+          "text": "Aku Ruan. Klan Howlfen menepati sumpah. Kalau kalian memanggil, kami datang."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "hframes": 4,
+        "vframes": 15,
+        "animations": {
+          "idle": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "walk": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "run": [
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "placeholder_color": "#3e6a6e"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/ch4/npc/npc_ch4_howlfen_reedcutter_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/ch4/npc/npc_ch4_howlfen_reedcutter_sheet.png"
+      }
+    },
+    {
+      "id": "npc_hq_burrowdeep_envoy",
+      "name": "Zikk",
+      "role": "Utusan Burrowdeep",
+      "town": "Kastil Aethel-Crown",
+      "sprite_id": "npc_ch4_burrowdeep_merchant",
+      "placements": [
+        {
+          "scene_path": "res://scenes/castle/CastleFloor3.tscn",
+          "area": "interior",
+          "position": [
+            13.7,
+            0,
+            -2.5
+          ],
+          "facing": "down",
+          "condition": {
+            "required_flags": [
+              "castle_level_3",
+              "ch4_mine_sealed"
+            ]
+          }
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {
+            "required_flag": "ch5_deepanvil_cleared"
+          },
+          "text": "Zikk dari Burrowdeep! Aku sudah menghitung kastil ini: empat lantai, satu lift, dan banyak sekali tangga!"
+        },
+        {
+          "condition": {},
+          "text": "Zikk dari Burrowdeep! Aku sudah menghitung kastil ini: empat lantai dan banyak sekali tangga!"
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "hframes": 4,
+        "vframes": 15,
+        "animations": {
+          "idle": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "walk": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "run": [
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "placeholder_color": "#7a4a2a"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/ch4/npc/npc_ch4_burrowdeep_merchant_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/ch4/npc/npc_ch4_burrowdeep_merchant_sheet.png"
+      }
+    },
+    {
+      "id": "npc_hq_sunscar_envoy",
+      "name": "Pendeta Ilyana",
+      "role": "Utusan Sunscar Terrace",
+      "town": "Kastil Aethel-Crown",
+      "sprite_id": "npc_sylvanveil_elder_second",
+      "placements": [
+        {
+          "scene_path": "res://scenes/castle/CastleFloor3.tscn",
+          "area": "interior",
+          "position": [
+            22.5,
+            0,
+            -2.5
+          ],
+          "facing": "down",
+          "condition": {
+            "required_flags": [
+              "castle_level_3",
+              "ch4_completed"
+            ]
+          }
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {},
+          "text": "Aku Ilyana dari kuil Sunscar. Semoga matahari menerangi jalan kalian, sejauh apa pun perginya."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "hframes": 4,
+        "vframes": 15,
+        "animations": {
+          "idle": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "walk": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "run": [
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "placeholder_color": "#90a8b8"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_sylvanveil_elder_second_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_sylvanveil_elder_second_sheet.png"
+      }
+    },
+    {
+      "id": "npc_hq_meridian_captain",
+      "name": "Kapten Gerard",
+      "role": "Utusan Meridian Gate",
+      "town": "Kastil Aethel-Crown",
+      "sprite_id": "npc_ch5_gate_dirk",
+      "placements": [
+        {
+          "scene_path": "res://scenes/castle/CastleFloor3.tscn",
+          "area": "interior",
+          "position": [
+            3.7,
+            0,
+            2.6
+          ],
+          "facing": "left",
+          "condition": {
+            "required_flags": [
+              "castle_level_3",
+              "ch5_gate_cleared"
+            ]
+          }
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {
+            "required_flag": "ch5_completed"
+          },
+          "text": "Delapan kota di Selatan sudah bebas. Meja ini akhirnya terlalu kecil untuk semua utusan!"
+        },
+        {
+          "condition": {},
+          "text": "Aku Kapten Gerard dari Meridian Gate. Gerbang Selatan sekarang terbuka untuk kalian."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "hframes": 4,
+        "vframes": 15,
+        "animations": {
+          "idle": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "walk": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "run": [
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "placeholder_color": "#44587e"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_ch5_gate_dirk_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_ch5_gate_dirk_sheet.png"
+      }
+    },
+    {
+      "id": "npc_hq_amberfield_envoy",
+      "name": "Pak Jorvan",
+      "role": "Utusan Amberfield",
+      "town": "Kastil Aethel-Crown",
+      "sprite_id": "npc_ch5_amber_baltus",
+      "placements": [
+        {
+          "scene_path": "res://scenes/castle/CastleFloor3.tscn",
+          "area": "interior",
+          "position": [
+            17.1,
+            0,
+            3.5
+          ],
+          "facing": "down",
+          "condition": {
+            "required_flags": [
+              "castle_level_3",
+              "ch5_amberfield_cleared"
+            ]
+          }
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {},
+          "text": "Aku Jorvan dari Amberfield. Panen tahun ini milik para petani lagi, jadi kami bisa berbagi gandum."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "hframes": 4,
+        "vframes": 15,
+        "animations": {
+          "idle": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "walk": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "run": [
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "placeholder_color": "#8e5a34"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_ch5_amber_baltus_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_ch5_amber_baltus_sheet.png"
+      }
+    },
+    {
+      "id": "npc_hq_willowmere_envoy",
+      "name": "Bu Ragnild",
+      "role": "Utusan Willowmere",
+      "town": "Kastil Aethel-Crown",
+      "sprite_id": "npc_ch5_willow_ragna",
+      "placements": [
+        {
+          "scene_path": "res://scenes/castle/CastleFloor3.tscn",
+          "area": "interior",
+          "position": [
+            18.9,
+            0,
+            3.5
+          ],
+          "facing": "down",
+          "condition": {
+            "required_flags": [
+              "castle_level_3",
+              "ch5_willowmere_cleared"
+            ]
+          }
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {},
+          "text": "Aku Ragnild dari Willowmere. Danau kami sudah jernih lagi. Kapan-kapan mampirlah ke sana."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "hframes": 4,
+        "vframes": 15,
+        "animations": {
+          "idle": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "walk": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "run": [
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "placeholder_color": "#3e6a86"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_ch5_willow_ragna_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_ch5_willow_ragna_sheet.png"
+      }
+    },
+    {
+      "id": "npc_hq_dustmarch_envoy",
+      "name": "Pak Haroun",
+      "role": "Utusan Dustmarch",
+      "town": "Kastil Aethel-Crown",
+      "sprite_id": "npc_ch5_dust_rashid",
+      "placements": [
+        {
+          "scene_path": "res://scenes/castle/CastleFloor3.tscn",
+          "area": "interior",
+          "position": [
+            25.5,
+            0,
+            -2.5
+          ],
+          "facing": "down",
+          "condition": {
+            "required_flags": [
+              "castle_level_3",
+              "ch5_dustmarch_cleared"
+            ]
+          }
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {},
+          "text": "Aku Haroun dari Dustmarch. Kafilah kami membawa kabar dari gurun ke markas ini setiap minggu."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "hframes": 4,
+        "vframes": 15,
+        "animations": {
+          "idle": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "walk": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "run": [
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "placeholder_color": "#4a5aa0"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_ch5_dust_rashid_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_ch5_dust_rashid_sheet.png"
+      }
+    },
+    {
+      "id": "npc_hq_cinderhold_envoy",
+      "name": "Dorrik",
+      "role": "Utusan Cinderhold",
+      "town": "Kastil Aethel-Crown",
+      "sprite_id": "npc_ch5_cinder_odd",
+      "placements": [
+        {
+          "scene_path": "res://scenes/castle/CastleFloor3.tscn",
+          "area": "interior",
+          "position": [
+            22.3,
+            0,
+            3.4
+          ],
+          "facing": "down",
+          "condition": {
+            "required_flags": [
+              "castle_level_3",
+              "ch5_cinderhold_cleared"
+            ]
+          }
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {},
+          "text": "Dorrik, dari Cinderhold. Bengkel kami bekerja untuk kalian sekarang. Bukan untuk Zepharion."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "hframes": 4,
+        "vframes": 15,
+        "animations": {
+          "idle": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "walk": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "run": [
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "placeholder_color": "#6a5240"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_ch5_cinder_odd_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_ch5_cinder_odd_sheet.png"
+      }
+    },
+    {
+      "id": "npc_hq_deepanvil_envoy",
+      "name": "Borin",
+      "role": "Utusan Deepanvil",
+      "town": "Kastil Aethel-Crown",
+      "sprite_id": "npc_ch5_deep_clerk",
+      "placements": [
+        {
+          "scene_path": "res://scenes/castle/CastleFloor3.tscn",
+          "area": "interior",
+          "position": [
+            18,
+            0,
+            -2.5
+          ],
+          "facing": "down",
+          "condition": {
+            "required_flags": [
+              "castle_level_3",
+              "ch5_deepanvil_cleared"
+            ]
+          }
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {},
+          "text": "Borin, dari Deepanvil. Meja Palu sudah setuju. Lift itu juga buatan kami. Pakailah."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "hframes": 4,
+        "vframes": 15,
+        "animations": {
+          "idle": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "walk": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "run": [
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "placeholder_color": "#8a5a34"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_ch5_deep_clerk_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_ch5_deep_clerk_sheet.png"
+      }
+    },
+    {
+      "id": "npc_hq_palmreach_envoy",
+      "name": "Juru Tulis Nico",
+      "role": "Utusan Palmreach",
+      "town": "Kastil Aethel-Crown",
+      "sprite_id": "npc_ch5_palm_clerk",
+      "placements": [
+        {
+          "scene_path": "res://scenes/castle/CastleFloor3.tscn",
+          "area": "interior",
+          "position": [
+            16.3,
+            0,
+            -2.5
+          ],
+          "facing": "down",
+          "condition": {
+            "required_flags": [
+              "castle_level_3",
+              "ch5_palmreach_cleared"
+            ]
+          }
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {},
+          "text": "Nico, dari pelabuhan Palmreach. Syahbandar Lucan mengirim salam dan sekotak jeruk."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "hframes": 4,
+        "vframes": 15,
+        "animations": {
+          "idle": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "walk": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "run": [
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "placeholder_color": "#3e7e5e"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/ch5/npc/npc_ch5_palm_clerk_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/ch5/npc/npc_ch5_palm_clerk_sheet.png"
+      }
+    },
+    {
+      "id": "npc_hq_ravenholt_envoy",
+      "name": "Pak Lothar",
+      "role": "Utusan Ravenholt",
+      "town": "Kastil Aethel-Crown",
+      "sprite_id": "npc_ch5_raven_steward",
+      "placements": [
+        {
+          "scene_path": "res://scenes/castle/CastleFloor3.tscn",
+          "area": "interior",
+          "position": [
+            19.7,
+            0,
+            -2.5
+          ],
+          "facing": "down",
+          "condition": {
+            "required_flags": [
+              "castle_level_3",
+              "ch5_completed"
+            ]
+          }
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {},
+          "text": "Aku Lothar dari Ravenholt. Dulu aku melayani Marsekal. Sekarang aku melayani warga kotaku."
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "hframes": 4,
+        "vframes": 15,
+        "animations": {
+          "idle": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "walk": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "run": [
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "placeholder_color": "#5e4a72"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_ch5_raven_steward_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_ch5_raven_steward_sheet.png"
+      }
+    },
+    {
+      "id": "npc_hq_market_seller",
+      "name": "Bu Sanne",
+      "role": "Penjual kain di pasar dalam",
+      "town": "Kastil Aethel-Crown",
+      "sprite_id": "npc_ch5_amber_marga",
+      "placements": [
+        {
+          "scene_path": "res://scenes/castle/CastleFloor1.tscn",
+          "area": "interior",
+          "position": [
+            31.4,
+            0,
+            -4.5
+          ],
+          "facing": "down",
+          "condition": {
+            "required_flag": "castle_level_5"
+          }
+        }
+      ],
+      "dialogues": [
+        {
+          "condition": {},
+          "text": "Kain dari Central, garam dari Timur, rempah dari Selatan. Sekarang semuanya ada di satu pasar!"
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "hframes": 4,
+        "vframes": 15,
+        "animations": {
+          "idle": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "walk": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "run": [
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "placeholder_color": "#b8862e"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_ch5_amber_marga_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_ch5_amber_marga_sheet.png"
       }
     }
   ]

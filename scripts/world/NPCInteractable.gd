@@ -18,6 +18,11 @@ extends Interactable
 ## Baris dialog yang membuatnya pergi lebih awal, "dialogue_id/node_id"; kosong = hanya menurut flag.
 @export var leave_node: String = ""
 
+## `true` bila kegiatannya diatur CastleLife.
+var has_routine: bool = false
+
+## Pemain ada di dekatnya dan bisa mengajaknya bicara.
+var _is_highlighted: bool = false
 ## Sudah pergi pada `leave_node`.
 var _has_left: bool = false
 ## Syarat kemunculan dari `placements`; kosong = selalu.
@@ -83,7 +88,24 @@ func restore_facing() -> void:
 		_sprite.show_idle(facing)
 
 
+## Menghadap ke satu arah seterusnya; arah ini juga yang dipulihkan setelah dialog.
+func settle(new_facing: CharacterSprite3D.Facing) -> void:
+	facing = new_facing
+	_sprite.show_idle(new_facing)
+
+
+## `true` selama ia menunggu diajak bicara, jadi tidak boleh pergi atau berpaling.
+func is_engaged() -> bool:
+	return _is_highlighted
+
+
+## `false` untuk yang sudah punya geraknya sendiri (lihat CastleLife).
+func can_have_routine() -> bool:
+	return true
+
+
 func set_highlighted(is_highlighted: bool) -> void:
+	_is_highlighted = is_highlighted
 	_bubble.set_active(is_highlighted and not npc_id.is_empty())
 
 

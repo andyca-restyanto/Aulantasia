@@ -23,7 +23,6 @@ var _bark_seconds: float = 0.0
 ## Waktu sampai kegiatan berikutnya: berjalan lagi, atau mengangguk.
 var _wait_left: float = 0.0
 var _bark_left: float = 0.0
-var _is_highlighted: bool = false
 ## Arah hadap saat mengobrol; dipulihkan setelah menoleh ke pemain.
 var _rest_facing: CharacterSprite3D.Facing = CharacterSprite3D.Facing.DOWN
 var _nod_tween: Tween
@@ -78,6 +77,20 @@ func get_sprite_data() -> Dictionary:
 	return super()
 
 
+func settle(new_facing: CharacterSprite3D.Facing) -> void:
+	super(new_facing)
+	_rest_facing = new_facing
+
+
+func is_engaged() -> bool:
+	return super() or _bark_left > 0.0
+
+
+## Yang duduk atau punya jalurnya sendiri tidak diatur CastleLife.
+func can_have_routine() -> bool:
+	return not _is_seated and not _is_walking()
+
+
 func _process(delta: float) -> void:
 	if not visible:
 		return
@@ -85,7 +98,7 @@ func _process(delta: float) -> void:
 		_bark_left -= delta
 		if _bark_left <= 0.0:
 			_finish_bark()
-	elif _is_highlighted:
+	elif _is_highlighted or has_routine:
 		# Menunggu selagi pemain ada di dekatnya, agar mudah diajak bicara.
 		return
 	elif _wait_left > 0.0:

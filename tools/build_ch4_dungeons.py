@@ -20,6 +20,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_ch4_scenes import Scene, xf, prop, patch, water, land, environment, P  # noqa: E402
 import ch4_branch_layout as branch  # noqa: E402
 import dungeon_bends  # noqa: E402
+import prop_spacing  # noqa: E402
 
 ROOT = Path(sys.argv[1] if len(sys.argv) > 1 else ".")
 OUT = ROOT / "scenes/world/chapter4"
@@ -351,7 +352,7 @@ def bend_screen(s):
         print("LURUS", frame["name"])
     else:
         PLANS[frame["map"]] = (frame, plan)
-    return s
+    return prop_spacing.clear(s)
 
 
 def write_spawns(maps):
@@ -508,7 +509,7 @@ def build_3():
 def build_4():
     # Jalan pintas di timur turun langsung ke Eastwatch setelah buku pemeriksa diambil.
     s = cliff_path(4, (chain_scene(3), "from_east"), (EAST_FORD, "from_chain_post", "ch4_ledger_found"), False)
-    decorate(s, random.Random(44), [("WatchTower.tscn", 14.0, -3.6, 180), ("Tent.tscn", 11.0, 3.2, 0),
+    decorate(s, random.Random(44), [("WatchTower.tscn", 14.0, -3.6, 180), ("Tent.tscn", 12.4, 3.0, 0),
                                     ("RedMarker.tscn", 6.2, -3.0, 0), ("Crate.tscn", -8.0, -3.2, 0)])
     # Kepala Pemeriksa menghadang di jalan sampai kalah (`victory_flag` `ch4_s1_boss_won`).
     s.node(f'[node name="Inspector" parent="Actors" instance={s.res("PackedScene", "res://scenes/world/NPC.tscn")}]',

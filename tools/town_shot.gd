@@ -8,6 +8,7 @@ extends Node
 ##   --scene=res://...   peta yang dipotret (bawaan: Amberfield)
 ##   --points="x,z;x,z"  tempat pemain berdiri
 ##   --flags=a,b         flag cerita yang dinyalakan sebelum peta dimuat
+##   --recruit=a,b       karakter yang direkrut sebelum peta dimuat
 ##   --name=teks         awalan nama gambar di `_shots/`
 ##   --quality=id        tingkat di `graphics.json` (bawaan: full)
 ##   --fps               mengukur FPS di tiap titik setelah dipotret
@@ -54,6 +55,8 @@ func _run() -> void:
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(OUTPUT_FOLDER))
 	for flag: String in _options.get("flags", "").split(",", false):
 		GameState.set_flag(flag)
+	for character_id: String in _options.get("recruit", "").split(",", false):
+		GameState.recruit_character(character_id)
 	var map: WorldMap = _load_map()
 	if map == null:
 		get_tree().quit(1)

@@ -21,6 +21,7 @@ import random
 
 import build_ch4_dungeons as dungeon
 import ch4_branch_layout as branch
+import prop_spacing
 from build_ch4_dungeons import P, ROAD_Z, boss_room, chest, cliff_path, decorate, prop, tidy, xf
 
 ROOT = dungeon.ROOT
@@ -1317,6 +1318,8 @@ def build_fortress_4():
     return s
 
 
+# Pintu ruang jaga berdiri di depan tembok utara, jadi temboknya tidak perlu dilubangi; sama dengan `DOOR_Z` di `WatchBells.gd`.
+WATCH_DOOR_Z = -4.25
 # Pos jaga di layar 5 dan loncengnya: X, ukuran, dan urutan pos yang dikosongkan (0 = paling barat).
 WATCH_POSTS = (-5.0, 1.0, 7.0)
 WATCH_BELLS = (("small", -13.0, 0.4, (2, 1, 0)), ("medium", -11.0, 0.55, (1, 2, 0)), ("large", -9.0, 0.72, (0, 1, 2)))
@@ -1333,14 +1336,21 @@ def build_fortress_5():
     orders = ", ".join(f'"ch5_fort_bell_{key}": PackedInt32Array({", ".join(map(str, order))})' for key, _, _, order in WATCH_BELLS)
     s.node('[node name="Watch" type="Node3D" parent="Story" node_paths=PackedStringArray("player")]',
            script=s.res("Script", "res://scripts/world/WatchBells.gd"), solved_flag='"ch5_fort_posts_dismissed"',
-           caught_dialogue_id='"field_ch5_fort_caught"', guard_id='"mon_ch5_keep_guard"', player='NodePath("../../Player")',
+           caught_dialogue_id='"field_ch5_fort_caught"', guard_id='"npc_ch5_raven_soldier"', player='NodePath("../../Player")',
            bell_orders="Dictionary[String, PackedInt32Array]({" + orders + "})")
     gate = s.sub("BoxShape3D", "PostGate", size="Vector3(0.7, 3, 10)")
+    doorway = s.res("PackedScene", P + "StoneDoorway.tscn")
+    black = s.sub("StandardMaterial3D", "DoorBlack", shading_mode=0, albedo_color="Color(0.015, 0.015, 0.025, 1)")
+    shade = s.sub("QuadMesh", "DoorShade", material=black, size="Vector2(1.6, 2.42)")
     carpet = s.sub("BoxMesh", "PostCarpet", material=cloth, size="Vector3(1.5, 0.02, 9.2)")
     for n, x in enumerate(WATCH_POSTS, start=1):
         post = f"Story/Watch/Post{n}"
         s.node(f'[node name="Post{n}" type="StaticBody3D" parent="Story/Watch"]', transform=xf(x, 0, 0))
         s.node(f'[node name="Gate" type="CollisionShape3D" parent="{post}"]', transform=xf(0, 1.5, 0), shape=gate)
+        # Pintu ruang jaga: penjaga yang selesai masuk ke sini, dan penggantinya keluar dari sini.
+        s.node(f'[node name="Door" parent="{post}" instance={doorway}]', transform=xf(0, 0, WATCH_DOOR_Z))
+        s.node(f'[node name="Shade" type="MeshInstance3D" parent="{post}"]', transform=xf(0, 1.21, tidy(WATCH_DOOR_Z - 0.13)),
+               visible="false", mesh=shade)
         s.node(f'[node name="Carpet{n}" type="MeshInstance3D" parent="Props"]', transform=xf(x, 0.02, 0), mesh=carpet)
         for k, z in enumerate((-2.4, 0.0, 2.4), start=1):
             s.node(f'[node name="Guard{k}" type="Sprite3D" parent="{post}"]', transform=xf(0, 0.5, z), pixel_size=0.0078125,
@@ -1629,7 +1639,7 @@ def build_bridge():
 
 
 def write(name, scene):
-    text = scene.text().replace("scenes/world/chapter4/", "scenes/world/chapter5/")
+    text = prop_spacing.clear(scene).text().replace("scenes/world/chapter4/", "scenes/world/chapter5/")
     if name.startswith(("FirstFurnace", "CinderholdBridge")):
         text = text.replace("mat_water.tres", "mat_lava.tres")
     path = ROOT / f"scenes/world/chapter5/{name}.tscn"

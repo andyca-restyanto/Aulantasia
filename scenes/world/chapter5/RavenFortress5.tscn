@@ -15,6 +15,7 @@
 [ext_resource type="Script" path="res://scripts/utils/CharacterSprite3D.gd" id="charactersprite3d"]
 [ext_resource type="PackedScene" path="res://scenes/world/BlobShadow.tscn" id="blobshadow"]
 [ext_resource type="Script" path="res://scripts/world/WatchBells.gd" id="watchbells"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/StoneDoorway.tscn" id="stonedoorway"]
 [ext_resource type="ArrayMesh" path="res://assets/meshes/prop_bell.res" id="prop_bell"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/RedMarker.tscn" id="redmarker"]
 [ext_resource type="Script" path="res://scripts/world/StoryTrigger.gd" id="storytrigger"]
@@ -40,6 +41,14 @@ roughness = 0.95
 
 [sub_resource type="BoxShape3D" id="PostGate"]
 size = Vector3(0.7, 3, 10)
+
+[sub_resource type="StandardMaterial3D" id="DoorBlack"]
+shading_mode = 0
+albedo_color = Color(0.015, 0.015, 0.025, 1)
+
+[sub_resource type="QuadMesh" id="DoorShade"]
+material = SubResource("DoorBlack")
+size = Vector2(1.6, 2.42)
 
 [sub_resource type="BoxMesh" id="PostCarpet"]
 material = SubResource("PostCloth")
@@ -181,7 +190,7 @@ player = NodePath("../../Player")
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -14, 0, -3.9)
 
 [node name="Light2" parent="Props" instance=ExtResource("torch")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -2, 0, -3.9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -2.9, 0, -3.9)
 
 [node name="Light3" parent="Props" instance=ExtResource("torch")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 14, 0, -13.6)
@@ -190,7 +199,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 14, 0, -13.6)
 script = ExtResource("watchbells")
 solved_flag = "ch5_fort_posts_dismissed"
 caught_dialogue_id = "field_ch5_fort_caught"
-guard_id = "mon_ch5_keep_guard"
+guard_id = "npc_ch5_raven_soldier"
 player = NodePath("../../Player")
 bell_orders = Dictionary[String, PackedInt32Array]({"ch5_fort_bell_small": PackedInt32Array(2, 1, 0), "ch5_fort_bell_medium": PackedInt32Array(1, 2, 0), "ch5_fort_bell_large": PackedInt32Array(0, 1, 2)})
 
@@ -200,6 +209,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -7, 0, 0)
 [node name="Gate" type="CollisionShape3D" parent="Story/Watch/Post1"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.500, 0.000)
 shape = SubResource("PostGate")
+
+[node name="Door" parent="Story/Watch/Post1" instance=ExtResource("stonedoorway")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.000, -4.250)
+
+[node name="Shade" type="MeshInstance3D" parent="Story/Watch/Post1"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.210, -4.380)
+visible = false
+mesh = SubResource("DoorShade")
 
 [node name="Carpet1" type="MeshInstance3D" parent="Props"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -7, 0.02, 0)
@@ -251,6 +268,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1, 0, 0)
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.500, 0.000)
 shape = SubResource("PostGate")
 
+[node name="Door" parent="Story/Watch/Post2" instance=ExtResource("stonedoorway")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.000, -4.250)
+
+[node name="Shade" type="MeshInstance3D" parent="Story/Watch/Post2"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.210, -4.380)
+visible = false
+mesh = SubResource("DoorShade")
+
 [node name="Carpet2" type="MeshInstance3D" parent="Props"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1, 0.02, 0)
 mesh = SubResource("PostCarpet")
@@ -300,6 +325,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5, 0, 0)
 [node name="Gate" type="CollisionShape3D" parent="Story/Watch/Post3"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.500, 0.000)
 shape = SubResource("PostGate")
+
+[node name="Door" parent="Story/Watch/Post3" instance=ExtResource("stonedoorway")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.000, -4.250)
+
+[node name="Shade" type="MeshInstance3D" parent="Story/Watch/Post3"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.210, -4.380)
+visible = false
+mesh = SubResource("DoorShade")
 
 [node name="Carpet3" type="MeshInstance3D" parent="Props"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5, 0.02, 0)

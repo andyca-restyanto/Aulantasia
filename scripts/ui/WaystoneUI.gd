@@ -98,6 +98,11 @@ func _add_lift_stops() -> Button:
 	for stop: Dictionary in CastleRules.get_lift_stops():
 		var button: Button = _add_button(
 			_list, DataManager.read_string(stop, "name", ""), _on_stop_pressed.bind(stop))
+		# Lantai tempat pemain berdiri tetap tertulis, tetapi tidak bisa dipilih.
+		if DataManager.read_string(stop, "scene_path", "") == get_tree().current_scene.scene_file_path:
+			button.disabled = true
+			button.focus_mode = Control.FOCUS_NONE
+			continue
 		if first_button == null:
 			first_button = button
 	return first_button

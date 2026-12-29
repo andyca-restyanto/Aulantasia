@@ -104,6 +104,11 @@ static func is_area_in(candidate_id: String, floor_number: int, area_id: String 
 	return get_floor(candidate_id) == floor_number
 
 
+## Nama ruangan yang tidak punya fasilitas, juga tulisan papan arah tangga (`rooms`).
+static func get_room_name(room_id: String) -> String:
+	return DataManager.read_string(DataManager.get_entry(TABLE, "rooms"), room_id, room_id)
+
+
 static func get_area_name(area_id: String) -> String:
 	return DataManager.read_string(DataManager.read_dict(
 		DataManager.get_entry(TABLE, "areas"), area_id), "name", area_id)

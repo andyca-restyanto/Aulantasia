@@ -1,14 +1,14 @@
 [gd_scene format=3]
 
-[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/chamfer_350_60_1300.res" id="detail_1"]
-[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/chamfer_30_130_1300.res" id="detail_2"]
-[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/masonry_2300_1000_100.res" id="detail_3"]
-[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/masonry_100_980_1300.res" id="detail_4"]
-[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/beam_120_100_1300.res" id="detail_5"]
-[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/beam_1920_100_100.res" id="detail_6"]
-[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/beam_1980_100_80.res" id="detail_7"]
-[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/beam_140_400_140.res" id="detail_8"]
-[ext_resource type="Material" path="res://assets/textures/mat_cloth_red.tres" id="red"]
+[ext_resource type="Material" path="res://assets/textures/mat_cloth_red.tres" id="mat_cloth_red"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/chamfer_340_60_1400.res" id="chamfer_340_60_1400"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/chamfer_30_170_1400.res" id="chamfer_30_170_1400"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/masonry_2600_1360_100.res" id="masonry_2600_1360_100"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/masonry_100_1360_1400.res" id="masonry_100_1360_1400"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/beam_120_100_1400.res" id="beam_120_100_1400"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/beam_2200_100_100.res" id="beam_2200_100_100"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/beam_2400_80_80.res" id="beam_2400_80_80"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/beam_120_500_120.res" id="beam_120_500_120"]
 
 [sub_resource type="StandardMaterial3D" id="Tread"]
 albedo_color = Color(0.66, 0.62, 0.56, 1)
@@ -23,161 +23,215 @@ albedo_color = Color(0.05, 0.04, 0.05, 1)
 roughness = 0.95
 
 [sub_resource type="BoxMesh" id="Box_3"]
-material = ExtResource("red")
-size = Vector3(0.33, 0.016, 0.7)
+material = ExtResource("mat_cloth_red")
+size = Vector3(0.32, 0.016, 0.8)
 
 [sub_resource type="BoxMesh" id="Box_6"]
-material = ExtResource("red")
-size = Vector3(0.33, 0.016, 0.7)
+material = ExtResource("mat_cloth_red")
+size = Vector3(0.32, 0.016, 0.8)
 
 [sub_resource type="BoxMesh" id="Box_9"]
-material = ExtResource("red")
-size = Vector3(0.33, 0.016, 0.7)
+material = ExtResource("mat_cloth_red")
+size = Vector3(0.32, 0.016, 0.8)
 
 [sub_resource type="BoxMesh" id="Box_12"]
-material = ExtResource("red")
-size = Vector3(0.33, 0.016, 0.7)
+material = ExtResource("mat_cloth_red")
+size = Vector3(0.32, 0.016, 0.8)
 
 [sub_resource type="BoxMesh" id="Box_15"]
-material = ExtResource("red")
-size = Vector3(0.33, 0.016, 0.7)
+material = ExtResource("mat_cloth_red")
+size = Vector3(0.32, 0.016, 0.8)
 
 [sub_resource type="BoxMesh" id="Box_18"]
-material = ExtResource("red")
-size = Vector3(0.33, 0.016, 0.7)
+material = ExtResource("mat_cloth_red")
+size = Vector3(0.32, 0.016, 0.8)
 
 [sub_resource type="BoxMesh" id="Box_21"]
-material = SubResource("Dark")
-size = Vector3(2.3, 0.04, 1.4)
+material = ExtResource("mat_cloth_red")
+size = Vector3(0.32, 0.016, 0.8)
 
-[sub_resource type="BoxShape3D" id="Shape"]
-size = Vector3(2.2, 1.5, 1.4)
+[sub_resource type="BoxMesh" id="Box_24"]
+material = ExtResource("mat_cloth_red")
+size = Vector3(0.32, 0.016, 0.8)
+
+[sub_resource type="BoxMesh" id="Box_27"]
+material = SubResource("Dark")
+size = Vector3(2.6, 0.04, 1.5)
+
+[sub_resource type="BoxShape3D" id="Shape_34"]
+size = Vector3(2.4, 2.8, 0.1)
+
+[sub_resource type="BoxShape3D" id="Shape_35"]
+size = Vector3(0.3, 2.8, 1.4)
+
+[sub_resource type="BoxShape3D" id="Shape_36"]
+size = Vector3(2.759, 0.2, 1.4)
 
 [node name="StairsDown" type="StaticBody3D"]
-editor_description = "Tangga turun ke kanan di lubang lantai selebar 2,1 dan sedalam 1,3 yang menempel di dinding. Titik nolnya di muka dinding; lantai peta harus dilubangi di sana."
+editor_description = "Tangga turun ke kanan di lubang lantai 2.4 x 1.4 yang menempel di dinding, dibuat tools/build_castle.py. Titik nolnya di muka dinding; lantai dan tabrakan peta harus dilubangi di sana."
 
 [node name="Step1" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.875, -0.16, 0.65)
-mesh = ExtResource("detail_1")
-surface_material_override/0 = SubResource("Tread")
-
-[node name="Riser1" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.035, -0.065, 0.65)
-mesh = ExtResource("detail_2")
-surface_material_override/0 = SubResource("Riser")
-
-[node name="Runner1" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.86, -0.122, 0.6)
-mesh = SubResource("Box_3")
-
-[node name="Step2" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.525, -0.29, 0.65)
-mesh = ExtResource("detail_1")
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -1.050, -0.170, 0.700)
+mesh = ExtResource("chamfer_340_60_1400")
 surface_material_override/0 = SubResource("Tread")
 
 [node name="Riser2" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.685, -0.195, 0.65)
-mesh = ExtResource("detail_2")
-surface_material_override/0 = SubResource("Riser")
-
-[node name="Runner2" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.51, -0.252, 0.6)
-mesh = SubResource("Box_6")
-
-[node name="Step3" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.175, -0.42, 0.65)
-mesh = ExtResource("detail_1")
-surface_material_override/0 = SubResource("Tread")
-
-[node name="Riser3" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.335, -0.325, 0.65)
-mesh = ExtResource("detail_2")
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -1.200, -0.055, 0.700)
+mesh = ExtResource("chamfer_30_170_1400")
 surface_material_override/0 = SubResource("Riser")
 
 [node name="Runner3" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16, -0.382, 0.6)
-mesh = SubResource("Box_9")
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -1.050, -0.130, 0.670)
+mesh = SubResource("Box_3")
 
 [node name="Step4" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.175, -0.55, 0.65)
-mesh = ExtResource("detail_1")
-surface_material_override/0 = SubResource("Tread")
-
-[node name="Riser4" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.015, -0.455, 0.65)
-mesh = ExtResource("detail_2")
-surface_material_override/0 = SubResource("Riser")
-
-[node name="Runner4" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.19, -0.512, 0.6)
-mesh = SubResource("Box_12")
-
-[node name="Step5" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.525, -0.68, 0.65)
-mesh = ExtResource("detail_1")
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -0.750, -0.340, 0.700)
+mesh = ExtResource("chamfer_340_60_1400")
 surface_material_override/0 = SubResource("Tread")
 
 [node name="Riser5" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.365, -0.585, 0.65)
-mesh = ExtResource("detail_2")
-surface_material_override/0 = SubResource("Riser")
-
-[node name="Runner5" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.54, -0.642, 0.6)
-mesh = SubResource("Box_15")
-
-[node name="Step6" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.875, -0.81, 0.65)
-mesh = ExtResource("detail_1")
-surface_material_override/0 = SubResource("Tread")
-
-[node name="Riser6" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.715, -0.715, 0.65)
-mesh = ExtResource("detail_2")
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -0.900, -0.225, 0.700)
+mesh = ExtResource("chamfer_30_170_1400")
 surface_material_override/0 = SubResource("Riser")
 
 [node name="Runner6" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.89, -0.772, 0.6)
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -0.750, -0.300, 0.670)
+mesh = SubResource("Box_6")
+
+[node name="Step7" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -0.450, -0.510, 0.700)
+mesh = ExtResource("chamfer_340_60_1400")
+surface_material_override/0 = SubResource("Tread")
+
+[node name="Riser8" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -0.600, -0.395, 0.700)
+mesh = ExtResource("chamfer_30_170_1400")
+surface_material_override/0 = SubResource("Riser")
+
+[node name="Runner9" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -0.450, -0.470, 0.670)
+mesh = SubResource("Box_9")
+
+[node name="Step10" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -0.150, -0.680, 0.700)
+mesh = ExtResource("chamfer_340_60_1400")
+surface_material_override/0 = SubResource("Tread")
+
+[node name="Riser11" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -0.300, -0.565, 0.700)
+mesh = ExtResource("chamfer_30_170_1400")
+surface_material_override/0 = SubResource("Riser")
+
+[node name="Runner12" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -0.150, -0.640, 0.670)
+mesh = SubResource("Box_12")
+
+[node name="Step13" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.150, -0.850, 0.700)
+mesh = ExtResource("chamfer_340_60_1400")
+surface_material_override/0 = SubResource("Tread")
+
+[node name="Riser14" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -0.000, -0.735, 0.700)
+mesh = ExtResource("chamfer_30_170_1400")
+surface_material_override/0 = SubResource("Riser")
+
+[node name="Runner15" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.150, -0.810, 0.670)
+mesh = SubResource("Box_15")
+
+[node name="Step16" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.450, -1.020, 0.700)
+mesh = ExtResource("chamfer_340_60_1400")
+surface_material_override/0 = SubResource("Tread")
+
+[node name="Riser17" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.300, -0.905, 0.700)
+mesh = ExtResource("chamfer_30_170_1400")
+surface_material_override/0 = SubResource("Riser")
+
+[node name="Runner18" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.450, -0.980, 0.670)
 mesh = SubResource("Box_18")
 
-[node name="WallBack" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -0.05)
-mesh = ExtResource("detail_3")
+[node name="Step19" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.750, -1.190, 0.700)
+mesh = ExtResource("chamfer_340_60_1400")
+surface_material_override/0 = SubResource("Tread")
 
-[node name="WallRight" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.085, -0.5, 0.65)
-mesh = ExtResource("detail_4")
+[node name="Riser20" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.600, -1.075, 0.700)
+mesh = ExtResource("chamfer_30_170_1400")
+surface_material_override/0 = SubResource("Riser")
 
-[node name="Under" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.02, 0.65)
+[node name="Runner21" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.750, -1.150, 0.670)
 mesh = SubResource("Box_21")
 
-[node name="CurbRight" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 0.05, 0.65)
-mesh = ExtResource("detail_5")
+[node name="Step22" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 1.050, -1.360, 0.700)
+mesh = ExtResource("chamfer_340_60_1400")
+surface_material_override/0 = SubResource("Tread")
 
-[node name="CurbFront" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.05, 1.34)
-mesh = ExtResource("detail_6")
+[node name="Riser23" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.900, -1.245, 0.700)
+mesh = ExtResource("chamfer_30_170_1400")
+surface_material_override/0 = SubResource("Riser")
 
-[node name="CurbBack" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 0.05, 0.04)
-mesh = ExtResource("detail_7")
+[node name="Runner24" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 1.050, -1.320, 0.670)
+mesh = SubResource("Box_24")
 
-[node name="NewelL" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.78, 0.2, 1.35)
-mesh = ExtResource("detail_8")
+[node name="PitBack25" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, -0.680, -0.050)
+mesh = ExtResource("masonry_2600_1360_100")
 
-[node name="NewelR" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 0.2, 1.35)
-mesh = ExtResource("detail_8")
+[node name="PitEnd26" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 1.250, -0.680, 0.700)
+mesh = ExtResource("masonry_100_1360_1400")
+
+[node name="Under27" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, -1.410, 0.700)
+mesh = SubResource("Box_27")
+
+[node name="CurbEnd28" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 1.250, 0.050, 0.700)
+mesh = ExtResource("beam_120_100_1400")
+
+[node name="CurbFront29" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.100, 0.050, 1.440)
+mesh = ExtResource("beam_2200_100_100")
+
+[node name="Rail30" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.050, 0.460, 1.450)
+mesh = ExtResource("beam_2400_80_80")
+
+[node name="Newel31" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -1.150, 0.250, 1.450)
+mesh = ExtResource("beam_120_500_120")
+
+[node name="Newel32" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.250, 1.450)
+mesh = ExtResource("beam_120_500_120")
+
+[node name="Newel33" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 1.250, 0.250, 1.450)
+mesh = ExtResource("beam_120_500_120")
+
+[node name="Shape34" type="CollisionShape3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.030, 0.200, 1.450)
+shape = SubResource("Shape_34")
+
+[node name="Shape35" type="CollisionShape3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 1.350, 0.200, 0.700)
+shape = SubResource("Shape_35")
+
+[node name="Shape36" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.87002, 0.49301, 0, -0.49301, 0.87002, 0, 0, 0, 1, -0.0493, -0.7670, 0.7)
+shape = SubResource("Shape_36")
 
 [node name="Glow" type="OmniLight3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.35, 0.75)
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.100, 0.350, 0.800)
 light_color = Color(1, 0.8, 0.56, 1)
 light_energy = 0.7
-omni_range = 1.9
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 0.75, 0.69)
-shape = SubResource("Shape")
+omni_range = 2.1
