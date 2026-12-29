@@ -31,6 +31,11 @@ var _material: ShaderMaterial
 @onready var _shadow: Decal = %Shadow
 
 
+func _enter_tree() -> void:
+	if not is_node_ready():
+		RoamingHorse.fit_character_scale(self)
+
+
 func _ready() -> void:
 	_material = CharacterSprite3D.create_lit_material(_sprite.texture)
 	_sprite.material_override = _material

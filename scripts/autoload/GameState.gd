@@ -148,6 +148,8 @@ var fallen_members: Array[String]:
 
 ## Nomor chapter terakhir yang tamat; 0 di awal permainan.
 var completed_chapter: int = 0
+## Versi demo: perpindahan peta berikutnya diganti layar akhir chapter (`DemoRules`).
+var _demo_end_pending: bool = false
 
 ## Lama bermain (detik), tidak termasuk saat permainan dijeda.
 var play_seconds: float = 0.0
@@ -1722,7 +1724,7 @@ func return_to_party(character_id: String) -> bool:
 ## Memeriksa `trigger_condition` dialog. Tanpa kondisi berarti selalu bisa dipicu.
 func can_trigger_dialogue(dialogue_id: String) -> bool:
 	var dialogue: Dictionary = DataManager.get_dialogue(dialogue_id)
-	if dialogue.is_empty():
+	if dialogue.is_empty() or DemoRules.is_dialogue_locked(dialogue_id):
 		return false
 	if not dialogue.has("trigger_condition"):
 		return true
@@ -1731,6 +1733,8 @@ func can_trigger_dialogue(dialogue_id: String) -> bool:
 
 ## Chapter yang sedang dimainkan (1 sejak New Game; `set_chapter` 4 berarti Chapter 3 selesai).
 func get_current_chapter() -> int:
+	if DemoRules.is_locked(completed_chapter + 1):
+		return DemoRules.get_last_chapter()
 	return completed_chapter + 1
 
 
@@ -1903,6 +1907,11 @@ func _apply_action(action: Dictionary) -> void:
 			heal_all_party()
 		"change_scene":
 			_request_scene_fade(action)
+			# `set_chapter` di baris yang sama sudah melewati chapter terakhir demo: ceritanya berhenti di sini.
+			if _demo_end_pending:
+				_demo_end_pending = false
+				EventBus.scene_change_requested.emit(DemoRules.END_SCENE_PATH, "")
+				return
 			EventBus.scene_change_requested.emit(
 				DataManager.read_string(action, "scene_path", ""),
 				DataManager.read_optional_string(action, "spawn_id"))
@@ -1914,6 +1923,7 @@ func _apply_action(action: Dictionary) -> void:
 			# Chapter yang sedang dimainkan selalu satu di atas chapter terakhir yang tamat.
 			completed_chapter = DataManager.read_int(
 				action, "chapter_number", completed_chapter + 1) - 1
+			_demo_end_pending = DemoRules.is_locked(completed_chapter + 1)
 		"trigger_chapter_end":
 			completed_chapter = DataManager.read_int(action, "chapter_number", completed_chapter)
 			EventBus.chapter_ended.emit(completed_chapter)

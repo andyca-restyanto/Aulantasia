@@ -574,14 +574,8 @@ TOWNS = {
 towns.TOWNS.update(TOWNS)
 
 
-PILOT_CAMERA = {"tilt_degrees": 19.5, "distance": 9.5, "target_offset": (0.0, 1.5, 0.0), "dof_near_margin": 1.6,
-                "dof_near_transition": 2.5, "dof_far_margin": 5.0, "dof_far_transition": 9.0}
-
-
-def backdrop_of(material, trees, barns, **extra):
-    return {"slope": (-19.0, -44.0, 7.0), "width": 170.0, "rows": (-22.0, -26.0, -31.0, -37.0), "spacing": 3.6,
-            "sides": (-36.0, -39.5, 34.0, 37.5), "side_depth": (-18.0, 12.0), "road": (-1.0, 6.0), "west_road": True,
-            "material": material, "trees": trees, "barns": barns, **extra}
+PILOT_CAMERA = terrain.TOWN_CAMERA
+backdrop_of = terrain.backdrop_of
 
 
 # Gaya kota: latar di luar pagar, hiasan kecil (`clutter`, lihat `ch5_terrain.py`), dan teras tinggi. Kamera dan
@@ -621,7 +615,7 @@ LOOKS = {
         "terraces": {"spans": [(None, None, 1.2)], "wall": "mat_cobble", "steps": "mat_stone_brick", "rail": "Balustrade"}},
 }
 for _town, _look in LOOKS.items():
-    TOWNS[_town].update(camera=PILOT_CAMERA, south_tree_distance=14.5, near_clearance=3.0, **_look)
+    TOWNS[_town].update(camera=PILOT_CAMERA, south_tree_distance=terrain.SOUTH_TREE_DISTANCE, near_clearance=terrain.NEAR_CLEARANCE, **_look)
     TOWNS[_town]["decor"] += terrain.clutter(_town, TOWNS[_town])
 
 
@@ -845,17 +839,7 @@ def build_town(town):
     s = towns.build_town(town)
     s.res_names = set()
     data = TOWNS[town]
-    if "camera" in data:
-        # Hanya nilai yang berbeda dari bawaan `FieldCameraRig`.
-        s.node('[node name="CameraRig" parent="."]',
-               **{key: f"Vector3{value}" if isinstance(value, tuple) else value for key, value in data["camera"].items()})
-    if "near_clearance" in data:
-        s.node('[node name="OcclusionFader" parent="."]', near_clearance=data["near_clearance"])
-    if "south_tree_distance" in data and not data.get("harbor"):
-        south = next(n for n, node in enumerate(s.nodes) if node.startswith('[node name="South" type="Node3D" parent="Boundary"]'))
-        s.nodes[south] = re.sub(r"tree_distance = [\d.]+", f"tree_distance = {data['south_tree_distance']}", s.nodes[south])
-    if "backdrop" in data:
-        terrain.backdrop(s, data)
+    terrain.add_look(s, data)
     for n, area in enumerate(data.get("wheat", []), start=1):
         patch(s, f"Field{n}", "res://assets/textures/mat_patch_dirt.tres", area[0], area[1], area[2] + 0.6, area[3] + 0.5, 0.012)
         wheat(s, f"Wheat{n}", "Ground", *area, seed=n)
@@ -1698,6 +1682,8 @@ def write_dustmarch_props():
 
     camel = (ROOT / "scenes/world/props/HorseBrineport.tscn").read_text(encoding="utf-8")
     camel = camel.replace("prop_horse_brineport", "prop_camel").replace("HorseBrineport", "Camel")
+    # Unta sudah digambar sebesar tokoh kota Selatan.
+    camel = camel.replace('script = ExtResource("roaminghorse")\n', 'script = ExtResource("roaminghorse")\nfollows_character_scale = false\n')
     (ROOT / "scenes/world/props/Camel.tscn").write_text(camel, encoding="utf-8", newline="\n")
 
     write_graves()

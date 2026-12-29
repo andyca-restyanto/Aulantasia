@@ -407,3 +407,30 @@ Satu tahap = satu kota lengkap (peta, 9 story, dungeon, bos, rekrutan), diuji du
 1. **Percabangan:** dimulai dari pilihan dialog pemain di 5.8.9. Jalur Mahkota berujung ending baik atau biasa, Jalur Kursi Kosong berujung sad ending.
 2. **Jumlah story:** 9 di tiap kota, 72 seluruhnya, dengan satu dungeon dan satu bos per kota.
 3. **Rekrutan yang bisa terlewat:** empat, yaitu Odalys, Zahra, Sigrun, dan Jossa. Sebelas lainnya wajib.
+
+## Kesulitan bos dan War Battle (berlaku sekarang)
+
+Tabel ini menggantikan angka HP, serangan, dan hasil simulasi yang ditulis lebih awal di dokumen ini.
+
+- Semua bos bertindak dua kali tiap ronde (`boss.turns_per_round`). Beberapa di antaranya lebih sering memakai serangan area atau punya `critical_bonus`.
+- Uji bos: enam orang setingkat, perlengkapan setara toko satu kota sebelumnya, tiga Mega Medicine, tanpa Resonansi. "Pemain aktif" memakai sihir serangan dan menyembuhkan di bawah separuh HP. "Tidak selesai" berarti belum ada pertarungan yang tuntas dalam batas waktu uji.
+- Uji War Battle: "bermain hati-hati" menghitung ancaman tiap petak, bertahan, dan mengepung; "asal maju" menyerang musuh terdekat.
+
+| Pertarungan | Bos | HP | Serangan senjata | Lv / senjata | Pemain aktif | Auto Battle |
+|---|---|---|---|---|---|---|
+| `battle_ch5_driftwood_dam` | Komandan Brusk | 5100 | 130 | 25 / 8 | 9/10, 11-17 ronde | 0/10 |
+| `battle_ch5_sealed_granary` | Penuai Besi | 4900 | 67 | 26 / 9 | 7/10, 10-22 ronde | 0/10 |
+| `battle_ch5_zahra_duel` | Zahra | 4950 | 140 | 27 / 10 | 10/10, 8-9 ronde | 0/10 |
+| `battle_ch5_willow_roots` | Induk Akar Busuk | 5700 | 102 | 27 / 9 | 8/10, 12-21 ronde | 0/8 |
+| `battle_ch5_waystone_ruins` | Inkuisitor Malakor | 5800 | 95 | 28 / 10 | 8/10, 8-22 ronde | 0/9 |
+| `battle_ch5_first_furnace` | Penjaga Bara | 6600 | 149 | 30 / 10 | 8/10, 12-24 ronde | 0/7 |
+| `battle_ch5_thousand_hammers` | Thane Morgrund | 6200 | 172 | 31 / 11 | 9/10, 10-19 ronde | 0/10 |
+| `battle_ch5_coral_shipyard` | Laksamana Drusk | 7450 | 188 | 32 / 11 | 9/10, 13-18 ronde | 0/7 |
+| `battle_ch5_raven_fortress` | Marsekal Oriane Drace | 7600 | 184 | 33 / 12 | 9/10, 12-16 ronde | 0/9 |
+
+| Pertempuran | Tambahan kekuatan musuh | Bermain hati-hati | Asal maju |
+|---|---|---|---|
+| `war_ch5_amberfield` | Serang +3, pasukan x1.3 | 4/5 | 1/8 |
+| `war_ch5_cinderhold_bridge` | Serang +1, pasukan x1.1 | 6/6 | 0/8 |
+| `war_ch5_palmreach_bay` | Serang +3, pasukan x1.3 | 6/6 | 0/8 |
+| `war_ch5_ravenholt` | Serang +2, pasukan x1.15 | 5/5 | 2/8 |

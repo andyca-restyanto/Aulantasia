@@ -49,7 +49,7 @@
 [ext_resource type="PackedScene" path="res://scenes/world/NPC.tscn" id="46_npc"]
 [ext_resource type="PackedScene" path="res://scenes/world/DialogueActor.tscn" id="47_dialogueactor"]
 [ext_resource type="Script" path="res://scripts/world/TownBoundary.gd" id="tb_townboundary"]
-[ext_resource type="PackedScene" path="res://scenes/world/props/Fence.tscn" id="tb_fence"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/FenceLow.tscn" id="tb_fence"]
 [ext_resource type="Script" path="res://scripts/world/HeavyEntranceCutscene.gd" id="heavyentrance"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/StepDust.tscn" id="stepdust"]
 [ext_resource type="Script" path="res://scripts/world/EmberGlow.gd" id="emberglow"]
@@ -58,6 +58,8 @@
 [ext_resource type="Material" path="res://assets/textures/mat_charred_cold.tres" id="cold_mat"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/CellarHatch.tscn" id="cellarhatch"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/WorkshopGate.tscn" id="workshopgate"]
+[ext_resource type="Material" path="res://assets/textures/mat_rock.tres" id="style_mat_rock"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Sack.tscn" id="style_sack"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1"]
 size = Vector3(110, 1, 110)
@@ -125,6 +127,10 @@ size = Vector3(1.6, 2, 4)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_17"]
 size = Vector3(4.6, 2, 1)
+
+[sub_resource type="PlaneMesh" id="BackdropSlope"]
+material = ExtResource("style_mat_rock")
+size = Vector2(170.0, 26.57)
 
 [node name="AethelgardFort" instance=ExtResource("1_fieldbase")]
 map_id = "aethelgard_fort"
@@ -893,7 +899,7 @@ piece = ExtResource("tb_fence")
 piece_length = 2
 trees = Array[PackedScene]([ExtResource("35_pine")])
 tree_rows = 2
-tree_distance = 6.2
+tree_distance = 14.5
 tree_spacing = 2.2
 
 [node name="SouthWest" type="Node3D" parent="Boundary"]
@@ -903,7 +909,7 @@ piece = ExtResource("tb_fence")
 piece_length = 2
 trees = Array[PackedScene]([ExtResource("35_pine")])
 tree_rows = 2
-tree_distance = 6.2
+tree_distance = 14.5
 tree_spacing = 2.2
 
 [node name="WestSide" type="Node3D" parent="Boundary"]
@@ -1098,3 +1104,85 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.3, 0, -4.6)
 target_scene_path = "res://scenes/world/chapter6/InnerWorkshop1.tscn"
 spawn_id = "from_west"
 required_flag = "ch6_s23_done"
+
+[node name="CameraRig" parent="."]
+tilt_degrees = 19.5
+distance = 9.5
+target_offset = Vector3(0.0, 1.5, 0.0)
+dof_near_margin = 1.6
+dof_near_transition = 2.5
+dof_far_margin = 5.0
+dof_far_transition = 9.0
+
+[node name="OcclusionFader" parent="."]
+near_clearance = 3.0
+
+[node name="Backdrop" type="Node3D" parent="."]
+
+[node name="Slope" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 0.9409, -0.3387, 0, 0.3387, 0.9409, 0.000, 4.480, -33.500)
+cast_shadow = 0
+mesh = SubResource("BackdropSlope")
+
+[node name="Trees1" type="Node3D" parent="Backdrop"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.080, 0.000)
+script = ExtResource("tb_townboundary")
+tree_spots = PackedVector2Array(-79.20, -24.42, -75.60, -24.63, -72.00, -24.17, -68.40, -24.55, -64.80, -24.69, -61.20, -24.16, -57.60, -23.33, -54.00, -23.52, -50.40, -23.58, -46.80, -24.44, -43.20, -23.94, -39.60, -24.36, -36.00, -24.52, -32.40, -24.63, -28.80, -24.46, -25.20, -23.32, -21.60, -23.47, -18.00, -23.51, -14.40, -23.52, -10.80, -24.49, -7.20, -24.30, -3.60, -23.80, 0.00, -23.63, 3.60, -23.43, 7.20, -23.39, 10.80, -24.66, 14.40, -23.83, 18.00, -23.73, 21.60, -23.99, 25.20, -24.52, 28.80, -24.04, 32.40, -24.66, 36.00, -23.30, 39.60, -23.42, 43.20, -23.92, 46.80, -24.32, 50.40, -23.35, 54.00, -23.88, 57.60, -23.39, 61.20, -23.44, 64.80, -23.99, 68.40, -24.14, 72.00, -23.84, 75.60, -24.11, 79.20, -24.54)
+trees = Array[PackedScene]([ExtResource("35_pine"), ExtResource("36_rock")])
+
+[node name="Trees2" type="Node3D" parent="Backdrop"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 2.520, 0.000)
+script = ExtResource("tb_townboundary")
+tree_spots = PackedVector2Array(-81.00, -28.31, -77.40, -27.50, -73.80, -28.73, -70.20, -28.73, -66.60, -27.80, -63.00, -28.35, -59.40, -27.94, -55.80, -28.05, -52.20, -28.25, -48.60, -27.20, -45.00, -28.49, -41.40, -28.14, -37.80, -28.48, -34.20, -27.79, -30.60, -28.36, -27.00, -28.23, -23.40, -27.60, -19.80, -28.29, -16.20, -27.91, -12.60, -27.35, -9.00, -28.64, -5.40, -28.70, -1.80, -28.43, 1.80, -27.58, 5.40, -27.82, 9.00, -28.42, 12.60, -28.27, 16.20, -28.52, 19.80, -28.07, 23.40, -28.73, 27.00, -27.68, 30.60, -27.37, 34.20, -27.27, 37.80, -27.62, 41.40, -27.26, 45.00, -28.77, 48.60, -28.34, 52.20, -27.25, 55.80, -27.56, 59.40, -28.14, 63.00, -27.29, 66.60, -27.81, 70.20, -27.49, 73.80, -28.33, 77.40, -28.49)
+trees = Array[PackedScene]([ExtResource("35_pine"), ExtResource("36_rock")])
+
+[node name="Trees3" type="Node3D" parent="Backdrop"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 4.320, 0.000)
+script = ExtResource("tb_townboundary")
+tree_spots = PackedVector2Array(-79.20, -33.09, -75.60, -33.58, -72.00, -33.19, -68.40, -32.26, -64.80, -33.27, -61.20, -33.78, -57.60, -33.73, -54.00, -33.53, -50.40, -32.55, -46.80, -33.22, -43.20, -33.34, -39.60, -33.64, -36.00, -32.23, -32.40, -33.12, -28.80, -33.47, -25.20, -33.71, -21.60, -33.71, -18.00, -33.53, -14.40, -32.72, -10.80, -33.56, -7.20, -33.73, -3.60, -33.01, 0.00, -33.40, 3.60, -32.20, 7.20, -33.60, 10.80, -32.95, 14.40, -32.56, 18.00, -33.15, 21.60, -32.22, 25.20, -33.04, 28.80, -33.41, 32.40, -33.14, 36.00, -33.74, 39.60, -33.13, 43.20, -33.40, 46.80, -32.38, 50.40, -32.47, 54.00, -33.00, 57.60, -33.75, 61.20, -33.39, 64.80, -33.41, 68.40, -33.47, 72.00, -33.43, 75.60, -32.41, 79.20, -33.57)
+trees = Array[PackedScene]([ExtResource("35_pine"), ExtResource("36_rock")])
+
+[node name="Trees4" type="Node3D" parent="Backdrop"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 6.480, 0.000)
+script = ExtResource("tb_townboundary")
+tree_spots = PackedVector2Array(-81.00, -39.72, -77.40, -38.32, -73.80, -38.90, -70.20, -38.22, -66.60, -39.16, -63.00, -38.36, -59.40, -38.75, -55.80, -38.53, -52.20, -38.61, -48.60, -39.01, -45.00, -39.65, -41.40, -39.46, -37.80, -38.40, -34.20, -38.36, -30.60, -38.32, -27.00, -39.26, -23.40, -38.75, -19.80, -38.52, -16.20, -38.77, -12.60, -38.50, -9.00, -38.96, -5.40, -38.75, -1.80, -38.70, 1.80, -39.37, 5.40, -38.32, 9.00, -38.27, 12.60, -39.68, 16.20, -38.25, 19.80, -38.26, 23.40, -38.73, 27.00, -39.73, 30.60, -38.36, 34.20, -39.60, 37.80, -38.25, 41.40, -38.73, 45.00, -39.70, 48.60, -39.53, 52.20, -38.78, 55.80, -38.89, 59.40, -38.61, 63.00, -38.32, 66.60, -39.45, 70.20, -39.79, 73.80, -38.32, 77.40, -39.78)
+trees = Array[PackedScene]([ExtResource("35_pine"), ExtResource("36_rock")])
+
+[node name="TreesSide" type="Node3D" parent="Backdrop"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.000, 0.000)
+script = ExtResource("tb_townboundary")
+tree_spots = PackedVector2Array(-30.62, -20.00, -31.38, -16.40, -30.69, -12.80, -30.72, -9.20, -30.62, -5.60, -30.95, -2.00, -30.62, 1.60, -31.30, 5.20, -30.83, 8.80, -31.17, 12.40, -34.11, -20.00, -34.23, -16.40, -34.53, -12.80, -34.47, -9.20, -34.97, -5.60, -34.97, -2.00, -34.41, 1.60, -34.51, 5.20, -34.14, 8.80, -34.39, 12.40, 30.64, -20.00, 30.86, -16.40, 31.27, -12.80, 31.02, -9.20, 30.51, -5.60, 31.34, -2.00, 31.33, 1.60, 30.59, 5.20, 31.04, 8.80, 30.88, 12.40, 34.79, -20.00, 34.31, -16.40, 34.23, -12.80, 34.49, -9.20, 34.97, -5.60, 34.10, -2.00, 34.11, 1.60, 34.62, 5.20, 34.89, 8.80, 34.51, 12.40)
+trees = Array[PackedScene]([ExtResource("35_pine"), ExtResource("36_rock")])
+
+[node name="Style1" parent="Props" instance=ExtResource("34_crate")]
+transform = Transform3D(0.8912, 0, 0.1253, 0, 0.9000, 0, -0.1253, 0, 0.8912, -19.500, 0.000, 1.790)
+
+[node name="Style2" parent="Props" instance=ExtResource("34_crate")]
+transform = Transform3D(0.0000, 0, 0.9000, 0, 0.9000, 0, -0.9000, 0, 0.0000, -12.250, 0.000, 1.790)
+
+[node name="Style3" parent="Props" instance=ExtResource("style_sack")]
+transform = Transform3D(-1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, -1.0000, -12.130, 0.000, 0.940)
+
+[node name="Style4" parent="Props" instance=ExtResource("style_sack")]
+transform = Transform3D(0.1736, 0, -0.9848, 0, 1.0000, 0, 0.9848, 0, 0.1736, -17.410, 0.000, -8.330)
+
+[node name="Style5" parent="Props" instance=ExtResource("33_barrel")]
+transform = Transform3D(0.1563, 0, -0.8863, 0, 0.9000, 0, 0.8863, 0, 0.1563, 12.210, 0.000, -8.130)
+
+[node name="Style6" parent="Props" instance=ExtResource("33_barrel")]
+transform = Transform3D(0.5785, 0, 0.6894, 0, 0.9000, 0, -0.6894, 0, 0.5785, 15.310, 0.000, 6.680)
+
+[node name="Style7" parent="Props" instance=ExtResource("34_crate")]
+transform = Transform3D(0.9000, 0, 0.0000, 0, 0.9000, 0, -0.0000, 0, 0.9000, 14.210, 0.000, 7.630)
+
+[node name="Style8" parent="Props" instance=ExtResource("33_barrel")]
+transform = Transform3D(0.9000, 0, 0.0000, 0, 0.9000, 0, -0.0000, 0, 0.9000, 13.380, 0.000, -7.480)
+
+[node name="Style9" parent="Props" instance=ExtResource("33_barrel")]
+transform = Transform3D(0.5785, 0, 0.6894, 0, 0.9000, 0, -0.6894, 0, 0.5785, 20.650, 0.000, -6.630)
+
+[node name="Style10" parent="Props" instance=ExtResource("34_crate")]
+transform = Transform3D(0.0000, 0, 0.9000, 0, 0.9000, 0, -0.9000, 0, 0.0000, 16.440, 0.000, 6.680)
+
+[node name="Style11" parent="Props" instance=ExtResource("34_crate")]
+transform = Transform3D(0.8912, 0, 0.1253, 0, 0.9000, 0, -0.1253, 0, 0.8912, 21.710, 0.000, 6.680)

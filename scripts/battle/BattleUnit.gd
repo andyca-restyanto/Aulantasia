@@ -75,6 +75,8 @@ var weapon_magic: int = 0
 var spell_power_factor: float = 1.0
 ## Jumlah giliran yang sudah dijalani, untuk jadwal aksi khusus musuh.
 var turns_taken: int = 0
+## Giliran yang sudah dijalani di ronde ini; bos mendapat lebih dari satu.
+var turns_this_round: int = 0
 ## Peluang menangkis serangan fisik (0-1), dari perlengkapan.
 var block_chance: float = 0.0
 ## Pengali damage fisik selama masuk cangkang (skill `harden`); 1 = tidak bercangkang.
@@ -203,8 +205,17 @@ func get_rune_ids() -> Array[String]:
 	return _rune_ids
 
 
-## Tambahan peluang kritikal serangan senjata dari efek pasif Rune dan bonus set.
+## Bos bergerak lebih dari sekali tiap ronde; anggota party selalu sekali.
+func get_turns_per_round() -> int:
+	return 1 if team == Team.PARTY else MonsterRules.get_turns_per_round(
+		DataManager.get_enemy(unit_id))
+
+
+## Tambahan peluang kritikal serangan senjata dari efek pasif Rune dan bonus set, atau
+## `critical_bonus` milik monster.
 func get_critical_bonus() -> float:
+	if team == Team.ENEMY:
+		return MonsterRules.get_critical_bonus(DataManager.get_enemy(unit_id))
 	return (
 		RuneRules.get_passive_total(_rune_ids, "critical_chance_bonus")
 		+ GearRules.get_set_passive_total(_gear, "critical_chance_bonus"))

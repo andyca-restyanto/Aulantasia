@@ -5,12 +5,11 @@ Jalankan dari root proyek: python tools/build_ch4_scenes.py
 Kota-kota Timur lainnya dibuat tools/build_ch4_towns.py, Peta Benua Timur tools/build_eastern_map.py."""
 import math
 import random
-import sys
 from pathlib import Path
 
 import prop_details
 
-ROOT = Path(sys.argv[1] if len(sys.argv) > 1 else ".")
+ROOT = Path(".")
 OUT = ROOT / "scenes/world/chapter4"
 SUN = "Transform3D(0.6428, 0.5693, -0.5126, 0, 0.6691, 0.7431, 0.766, -0.4777, 0.4301, 0, 12, 0)"
 
@@ -143,9 +142,9 @@ def build_ford():
     floor = s.sub("BoxShape3D", "FloorShape", size="Vector3(110, 1, 110)")
     s.node('[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]',
            transform=xf(0, -0.5, 0), shape=floor)
-    land(s, "LandEast", 10, 0, 44, 40)
+    land(s, "LandEast", 32, 2, 88, 44)
     land(s, "LandWest", -38, -10, 44, 60)
-    land(s, "LandNorth", 10, -30, 44, 20)
+    land(s, "LandNorth", 32, -30, 88, 20)
     water(s, "River", RIVER_X, 0, 4, 70)
     patch(s, "MainRoad", "res://assets/textures/mat_patch_dirt.tres", 6.5, 0.5, 37, 3.2)
     patch(s, "Square", "res://assets/textures/mat_patch_cobble.tres", 1, -2.2, 12, 2.4, 0.014)
@@ -465,3 +464,6 @@ if __name__ == "__main__":
                          build_interior("shop", "EastwatchFordItemShop", "from_item_shop"))):
         (OUT / path).write_text(scene.text(), encoding="utf-8", newline="\n")
         print("TULIS", OUT / path)
+    # Kamera, latar, dan hiasan kotanya (lihat skrip itu).
+    import style_old_towns
+    style_old_towns.style_file("chapter4/EastwatchFord")

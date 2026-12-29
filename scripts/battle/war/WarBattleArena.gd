@@ -20,6 +20,8 @@ const AURA_SCENE: PackedScene = preload("res://scenes/battle/effects/AuraEffect.
 const MOVE_COLOR: Color = Color(0.25, 0.55, 1.0, 0.42)
 const TARGET_COLOR: Color = Color(1.0, 0.2, 0.15, 0.46)
 const SUPPORT_COLOR: Color = Color(0.25, 0.95, 0.45, 0.42)
+## Jangkauan serang musuh yang sedang ditunjuk kursor.
+const DANGER_COLOR: Color = Color(1.0, 0.5, 0.1, 0.34)
 const GOAL_COLOR: Color = Color(1.0, 0.82, 0.3, 0.3)
 const ENEMY_BANNER_COLOR: Color = Color(1.0, 0.45, 0.38)
 const ALLY_BANNER_COLOR: Color = Color(0.6, 0.85, 1.0)
@@ -45,6 +47,8 @@ var _data: Dictionary = {}
 var _hold_turns: int = 1
 var _allies: Array[WarUnit] = []
 var _enemies: Array[WarUnit] = []
+## Musuh yang belum bergerak di giliran musuh.
+var _waiting: Array[WarUnit] = []
 ## `true` bila pertempuran ini diulang: dialog pembuka dilewati.
 var _is_retry: bool = false
 var _is_over: bool = false
@@ -54,6 +58,8 @@ var _selected: WarUnit
 var _origin: Vector2i = Vector2i.ZERO
 var _came_from: Dictionary[Vector2i, Vector2i] = {}
 var _options: Array[Vector2i] = []
+## Petak yang bisa diserang tiap musuh di giliran berikutnya, dihitung saat memilih pasukan.
+var _danger: Dictionary[WarUnit, Array] = {}
 ## Skill yang sedang dibidik; kosong untuk serangan biasa.
 var _aimed_skill: String = ""
 
@@ -185,6 +191,9 @@ func _select(unit: WarUnit) -> void:
 	_grid.clear_highlights()
 	_grid.show_highlights(_options, MOVE_COLOR)
 	_grid.show_highlights(threatened, TARGET_COLOR)
+	_danger.clear()
+	for enemy: WarUnit in _enemies:
+		_danger[enemy] = _get_danger_cells(enemy)
 	phase = Phase.MOVE
 	_hud.set_end_turn_enabled(false)
 	_hud.set_hint("hint_move")
@@ -291,6 +300,8 @@ func _on_hud_action_chosen(action_key: String) -> void:
 			_aim(_selected.skill_key)
 		"wait":
 			_hud.hide_actions()
+			_selected.is_bracing = true
+			_show_text(_selected, _hud.get_text("guarding"), WarUnit.TEAM_COLORS[WarUnit.Team.ALLY])
 			_finish_unit(_selected)
 		"back":
 			cancel()
@@ -331,13 +342,17 @@ func _begin_enemy_phase() -> void:
 	await _start_side(_enemies)
 	if not _enemies.is_empty():
 		await _hud.play_banner("phase_enemy", ENEMY_BANNER_COLOR)
-	# Daftar aslinya berkurang saat ada pasukan yang habis karena serangan balasan.
-	for enemy: WarUnit in _enemies.duplicate():
-		var plan: WarAI.Plan = WarAI.plan(enemy, _enemies, _allies, _grid)
-		_move_cursor(enemy.cell)
-		await _walk(enemy, plan.cell, plan.came_from)
-		if plan.target != null:
-			await _attack(enemy, plan.target)
+	# `_hurt()` ikut mengurangi daftar ini saat ada pasukan yang habis karena serangan balasan.
+	_waiting = _enemies.duplicate()
+	while not _waiting.is_empty():
+		var plan: WarAI.Plan = WarAI.choose(_waiting, _enemies, _allies, _grid)
+		_waiting.erase(plan.unit)
+		_move_cursor(plan.unit.cell)
+		await _walk(plan.unit, plan.cell, plan.came_from)
+		if plan.uses_skill:
+			await _use_skill(plan.unit, plan.skill_cell)
+		elif plan.target != null:
+			await _attack(plan.unit, plan.target)
 		if await _check_defeat():
 			return
 	_begin_ally_phase()
@@ -347,6 +362,7 @@ func _begin_enemy_phase() -> void:
 func _start_side(units: Array[WarUnit]) -> void:
 	for unit: WarUnit in units.duplicate():
 		unit.is_guarding = false
+		unit.is_bracing = false
 		var burn: int = _grid.get_burn(unit.cell)
 		if burn <= 0:
 			continue
@@ -470,7 +486,9 @@ func _attack(attacker: WarUnit, defender: WarUnit) -> void:
 	defender.face(attacker.cell - defender.cell)
 	await attacker.strike(defender, PROJECTILE_SCENE, SLASH_SCENE)
 	var is_standing: bool = await _hurt(defender, WarRules.roll_damage(
-		WarRules.estimate_damage(attacker, defender, _grid.get_defense(defender.cell))))
+		WarRules.estimate_damage(
+			attacker, defender, _grid.get_defense(defender.cell), 1.0, -1,
+			WarRules.count_flankers(attacker, defender, _get_side(attacker)))))
 	await _pause(ACTION_PAUSE)
 	if not is_standing or not can_counter:
 		return
@@ -537,6 +555,7 @@ func _hurt(unit: WarUnit, damage: int) -> bool:
 		return true
 	_allies.erase(unit)
 	_enemies.erase(unit)
+	_waiting.erase(unit)
 	_show_text(
 		unit, _hud.get_text("defeated").format({"name": unit.display_name}),
 		WarUnit.TEAM_COLORS[unit.side])
@@ -551,6 +570,33 @@ func _show_text(unit: WarUnit, text: String, color: Color) -> void:
 
 
 # --- Jangkauan ---
+
+func _get_side(unit: WarUnit) -> Array[WarUnit]:
+	return _allies if unit.side == WarUnit.Team.ALLY else _enemies
+
+
+## Semua petak yang bisa diserang `enemy` setelah bergerak, termasuk dengan skillnya.
+func _get_danger_cells(enemy: WarUnit) -> Array[Vector2i]:
+	var blocked: Array[Vector2i] = []
+	for ally: WarUnit in _allies:
+		# Pasukan yang sedang dipilih akan pindah, jadi petaknya dianggap kosong.
+		if ally != _selected:
+			blocked.append(ally.cell)
+	var limits: Vector2i = enemy.attack_range
+	if not enemy.skill_key.is_empty() and enemy.skill_uses > 0:
+		var skill_limits: Vector2i = WarRules.read_range(WarRules.get_skill(enemy.skill_key))
+		limits = Vector2i(mini(limits.x, skill_limits.x), maxi(limits.y, skill_limits.y))
+	var cells: Dictionary[Vector2i, bool] = {}
+	for start: Vector2i in _grid.get_costs([enemy.cell], enemy.move, blocked):
+		for y: int in range(-limits.y, limits.y + 1):
+			for x: int in range(-limits.y, limits.y + 1):
+				var cell: Vector2i = start + Vector2i(x, y)
+				if (
+						not cells.has(cell) and WarRules.is_in_range(absi(x) + absi(y), limits)
+						and _grid.is_walkable(cell)):
+					cells[cell] = true
+	return cells.keys()
+
 
 func _get_reachable(unit: WarUnit, came_from: Dictionary[Vector2i, Vector2i]) -> Array[Vector2i]:
 	var blocked: Array[Vector2i] = []
@@ -596,7 +642,8 @@ func _get_skill_cells(unit: WarUnit) -> Array[Vector2i]:
 func _get_skill_targets(unit: WarUnit, skill: Dictionary, cell: Vector2i) -> Array[WarUnit]:
 	var radius: int = DataManager.read_int(skill, "radius", 0)
 	var effect: String = DataManager.read_string(skill, "effect", "")
-	return (_allies if _is_support(skill) else _enemies).filter(
+	var is_player: bool = unit.side == WarUnit.Team.ALLY
+	return (_allies if _is_support(skill) == is_player else _enemies).filter(
 		func(target: WarUnit) -> bool:
 			if WarRules.get_distance(target.cell, cell) > radius:
 				return false
@@ -620,7 +667,26 @@ func _move_cursor(cell: Vector2i) -> void:
 	_cursor = cell
 	_cursor_mesh.position = _grid.get_world(cell)
 	var unit: WarUnit = get_unit_at(cell)
-	_hud.show_cell(unit, _grid.get_terrain(cell), _get_forecast(cell, unit))
+	if phase == Phase.SELECT:
+		_grid.clear_highlights()
+		if unit != null and unit.side == WarUnit.Team.ENEMY:
+			_grid.show_highlights(_get_danger_cells(unit), DANGER_COLOR)
+	_hud.show_cell(unit, _grid.get_terrain(cell), _get_forecast(cell, unit), _get_threat(cell))
+
+
+## Ancaman bila pasukan terpilih berhenti di `cell`: berapa musuh yang bisa menyerangnya di giliran
+## berikutnya dan perkiraan damage semuanya. Kosong di luar pemilihan petak.
+func _get_threat(cell: Vector2i) -> String:
+	if phase != Phase.MOVE or not _options.has(cell):
+		return ""
+	var count: int = 0
+	var damage: int = 0
+	for enemy: WarUnit in _danger:
+		if _danger[enemy].has(cell):
+			damage += WarRules.estimate_damage(enemy, _selected, _grid.get_defense(cell))
+			count += 1
+	return _hud.get_text("threat" if count > 0 else "threat_none").format(
+		{"count": count, "damage": damage})
 
 
 ## Perkiraan hasil selama membidik; kosong di luar itu.
@@ -637,15 +703,25 @@ func _get_forecast(cell: Vector2i, target: WarUnit) -> String:
 					{"amount": mini(int(power), target.max_troops - target.troops)})
 			"guard", "rally":
 				return ""
+	var flankers: int = 0
+	if _aimed_skill.is_empty():
+		flankers = WarRules.count_flankers(_selected, target, _allies)
+	else:
+		power *= 1.0 + _selected.skill_power_bonus
 	var damage: int = WarRules.estimate_damage(
-		_selected, target, _grid.get_defense(target.cell), power)
+		_selected, target, _grid.get_defense(target.cell), power, -1, flankers)
 	var counter: String = _hud.get_text("no_counter")
 	if _aimed_skill.is_empty() and damage < target.troops and _can_counter(_selected, target):
 		counter = str(_estimate_counter(_selected, target, damage))
 	var text: String = _hud.get_text("forecast").format({"damage": damage, "counter": counter})
 	var matchup: String = _hud.describe_matchup(
 		WarRules.get_class_multiplier(_selected.class_key, target.class_key))
-	return text if matchup.is_empty() else "%s\n%s" % [text, matchup]
+	if not matchup.is_empty():
+		text += "\n" + matchup
+	if flankers > 0:
+		text += "\n" + _hud.get_text("forecast_flank").format(
+			{"percent": roundi((WarRules.get_flank_multiplier(flankers) - 1.0) * 100.0)})
+	return text
 
 
 ## `false` bila `screen_position` di luar papan.
@@ -702,6 +778,8 @@ func _spawn_unit(unit_key: String, side: WarUnit.Team, wanted: Vector2i) -> void
 		var unit: WarUnit = UNIT_SCENE.instantiate()
 		_units.add_child(unit)
 		unit.setup(unit_key, side, cell)
+		if side == WarUnit.Team.ENEMY and _data.has("enemy_strength"):
+			unit.apply_strength(DataManager.read_dict(_data, "enemy_strength"))
 		unit.position = _grid.get_world(cell)
 		(_allies if side == WarUnit.Team.ALLY else _enemies).append(unit)
 		return

@@ -57,6 +57,14 @@ def actors_of(map_id, npcs, dialogues):
                     wanted.add(entry["dialogue_id"])
     for citizen in load("ambient_npcs")["towns"].get(map_id, []):
         ids.add(citizen["sprite_id"])
+    for key, town in load("patrols")["towns"].items():
+        if map_id in (key, town.get("map_id")):
+            ids.update(patrol["sprite_id"] for patrol in town["patrols"])
+    # Tokoh yang dipasang `StoryStageSpawner` beserta dialognya.
+    for entry in load("story_stages")["stages"].get(map_id, []):
+        if entry.get("npc_id"):
+            ids.add(entry["npc_id"])
+        wanted.update([entry["dialogue_id"]] if entry.get("dialogue_id") else entry.get("dialogue_ids", []))
     # Lanjutan sebuah dialog (`..._02b_`) memakai awalan yang sama.
     prefixes = {match.group() for match in (re.match(r"ch\d+_s\d+_", name) for name in wanted) if match}
     for name, dialogue in dialogues.items():

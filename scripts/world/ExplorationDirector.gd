@@ -4,7 +4,7 @@ extends Node
 ## kamera, cahaya, kabut, warna akhir, zona kamera, nama area, dan ucapan singkat.
 ##
 ## Ada di `FieldBase.tscn`, jadi siap lebih dulu daripada isi scene peta: CameraZone, FlickerLight,
-## dan LightTransition membaca nilai yang sudah disesuaikan. Peta tanpa preset (Chapter 1 dan 2)
+## dan LightTransition membaca nilai yang sudah disesuaikan. Peta tanpa preset (Chapter 1 dan 2 selain kotanya)
 ## tidak diubah, kecuali pemain sendiri menurunkan kualitas gambarnya di Settings.
 
 const ACCENT_LIGHT_SCENE: PackedScene = preload("res://scenes/world/props/AccentLight.tscn")

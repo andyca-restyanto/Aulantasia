@@ -422,3 +422,28 @@ Kunci transisi `SceneFlow._is_changing_map` dilepas di `_on_scene_changed`, dan 
 **Belum bisa dicapai (kontennya belum dibuat, bukan bug):** story 4-30, lima dungeon, War Battle Chapter 4, dan langkah sub-story missable. Flag berikut dibaca tetapi belum dinyalakan apa pun: `ch4_hollow_cleared` (membuka Brineport), `ch4_brineport_arrived`, `ch4_brineport_sealed`, `ch4_howlfen_siege_won`, `ch4_burrowdeep_arrived`, `ch4_mine_sealed`, `ch4_sunscar_arrived`, `ch4_regent_order_seen`, `ch4_dawnspire_march`, `ch4_ledger_found`, `ch4_river_east_open`, `ch4_completed`, serta `ch4_sub_{nerys,ulva,skrit,aurel}_open` dan `ch4_sub_*_active`. Akhir konten yang bisa dimainkan sekarang adalah Oakhaven Hollow setelah story 3.
 
 **Missable.** Lima missable Chapter 4 adalah Wren, Nerys, Ulva, Skrit, dan Aurel (`missables.json`). Penguncinya (`locked_by_flag`) belum bisa menyala sebelum story 5, 12, 18, 24, dan 28 dibuat, jadi tidak ada yang bisa terkunci lebih awal. Sub-story Wren sudah dibuka story 3, tetapi Wren dan langkah `_active`-nya belum dipasang di Hollow.
+
+## Kesulitan bos dan War Battle (berlaku sekarang)
+
+Tabel ini menggantikan angka HP, serangan, dan hasil simulasi yang ditulis lebih awal di dokumen ini.
+
+- Semua bos bertindak dua kali tiap ronde (`boss.turns_per_round`). Beberapa di antaranya lebih sering memakai serangan area atau punya `critical_bonus`.
+- Uji bos: enam orang setingkat, perlengkapan setara toko satu kota sebelumnya, tiga Mega Medicine, tanpa Resonansi. "Pemain aktif" memakai sihir serangan dan menyembuhkan di bawah separuh HP. "Tidak selesai" berarti belum ada pertarungan yang tuntas dalam batas waktu uji.
+- Uji War Battle: "bermain hati-hati" menghitung ancaman tiap petak, bertahan, dan mengepung; "asal maju" menyerang musuh terdekat.
+
+| Pertarungan | Bos | HP | Serangan senjata | Lv / senjata | Pemain aktif | Auto Battle |
+|---|---|---|---|---|---|---|
+| `battle_ch4_chain_post` | Kepala Pemeriksa Wabah | 3850 | 118 | 20 / 5 | 8/10, 15-23 ronde | 0/10 |
+| `battle_ch4_fenrik_duel` | Fenrik | 3900 | 109 | 21 / 6 | 6/10, 9-15 ronde | 0/10 |
+| `battle_ch4_salt_vault` | Ondine Vass | 3700 | 104 | 21 / 6 | 8/10, 9-19 ronde | 0/10 |
+| `battle_ch4_sunken_pool` | Alpha yang Mengamuk | 4000 | 93 | 22 / 6 | 9/10, 14-23 ronde | 0/10 |
+| `battle_ch4_cannon_seat` | Mesin Penggali Soul | 5050 | 148 | 23 / 7 | 7/10, 12-20 ronde | 0/9 |
+| `battle_ch4_seven_towers` | Regent Malvern Thorne | 4800 | 107 | 24 / 8 | 8/8, 12-14 ronde | 0/5 |
+
+| Pertempuran | Tambahan kekuatan musuh | Bermain hati-hati | Asal maju |
+|---|---|---|---|
+| `war_ch4_eastwatch_ford` | Serang +4, pasukan x1.4 | 5/6 | 2/7 |
+| `war_ch4_brineport_harbor` | Serang +1, pasukan x1.1 | 3/3 | 0/8 |
+| `war_ch4_howlfen_siege` | Serang +1, pasukan x1.1 | 4/4 | 1/8 |
+| `war_ch4_grey_mine_exodus` | Serang +4, pasukan x1.4 | 4/4 | 0/8 |
+| `war_ch4_dawnspire_dawn` | Serang +2, pasukan x1.2 | 4/4 | 0/8 |

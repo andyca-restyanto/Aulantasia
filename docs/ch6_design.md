@@ -253,3 +253,31 @@ Belum ada: potret Merrick, Hadrik, dan rekrutan Chapter 6 lain; sprite Hadrik da
 - **Percikan menara (story 4):** satu Prism Jelly diganti Lantern Wraith karena dua Prism Jelly menyerap sihir dan laganya sampai 20 ronde. Sekarang 14-15 ronde (aktif), 9-13 (Auto Battle).
 - Simulasi Lv 33 untuk pertarungan Babak 1 yang lain: aktif 6/6 semuanya. Zirah uji (story 9), Induk Bunga Kelabu, dan Raksasa Aether Kedua tidak selesai dalam 45 ronde dengan Auto Battle, jadi pemain perlu memilih aksinya sendiri.
 - Diperbaiki: anggota cadangan yang berbicara sekarang tampil di peta, dan bendera Sabela tidak lagi menulis peringatan data di War Battle.
+
+## Kesulitan bos dan War Battle (berlaku sekarang)
+
+Tabel ini menggantikan angka HP, serangan, dan hasil simulasi yang ditulis lebih awal di dokumen ini.
+
+- Semua bos bertindak dua kali tiap ronde (`boss.turns_per_round`). Beberapa di antaranya lebih sering memakai serangan area atau punya `critical_bonus`.
+- Uji bos: enam orang setingkat, perlengkapan setara toko satu kota sebelumnya, tiga Mega Medicine, tanpa Resonansi. "Pemain aktif" memakai sihir serangan dan menyembuhkan di bawah separuh HP. "Tidak selesai" berarti belum ada pertarungan yang tuntas dalam batas waktu uji.
+- Uji War Battle: "bermain hati-hati" menghitung ancaman tiap petak, bertahan, dan mengepung; "asal maju" menyerang musuh terdekat.
+
+| Pertarungan | Bos | HP | Serangan senjata | Lv / senjata | Pemain aktif | Auto Battle |
+|---|---|---|---|---|---|---|
+| `battle_ch6_s10_rurik` | Kapten Rurik | 6250 | 193 | 33 / 12 | 7/10, 10-16 ronde | 0/10 |
+| `battle_ch6_s09_trial` | Zirah Latihan | 8350 | 192 | 33 / 12 | 10/10, 16-21 ronde | 0/9 |
+| `battle_ch6_training_fast` | Serigala Latihan | 7500 | 194 | 33 / 12 | 10/10, 12-20 ronde | 0/9 |
+| `battle_ch6_training_mage` | Arwah Latihan | 7200 | 108 | 33 / 12 | 7/10, 11-18 ronde | 3/8 |
+| `battle_ch6_gray_bloom` | Induk Bunga Kelabu | 7000 | 179 | 35 / 12 | 8/10, 12-30 ronde | 0/10 |
+| `battle_ch6_nameless_rider` | Penunggang Tanpa Nama | 8750 | 202 | 36 / 13 | 7/10, 13-18 ronde | 0/10 |
+| `battle_ch6_second_construct` | Raksasa Aether Kedua | 9200 | 240 | 37 / 13 | 7/10, 11-20 ronde | 0/10 |
+| `battle_ch6_fort_straub` | Komandan Straub | 6950 | 208 | 37 / 13 | 8/10, 9-14 ronde | 0/10 |
+| `battle_ch6_canal_mother` | Induk Lamprey | 8750 | 264 | 38 / 14 | 8/10, 12-31 ronde | 0/10 |
+| `battle_ch6_hadrik` | Gubernur Hadrik | 9900 | 218 | 39 / 14 | 9/10, 13-16 ronde | 0/10 |
+
+| Pertempuran | Tambahan kekuatan musuh | Bermain hati-hati | Asal maju |
+|---|---|---|---|
+| `war_ch6_frostgate` | - | 5/6 | 1/8 |
+| `war_ch6_vaelen` | - | 4/5 | 0/8 |
+| `war_ch6_vaelen_lost` | Serang +1, pasukan x1.1 | 5/5 | 0/8 |
+| `war_ch6_misstown` | Serang +2, pasukan x1.15 | 5/5 | 0/8 |

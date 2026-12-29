@@ -28,7 +28,7 @@ static func get_attack(character_data: Dictionary, weapon_level: int) -> int:
 
 ## Chapter yang sedang dimainkan; menentukan level tempa yang sudah terbuka.
 static func get_current_chapter() -> int:
-	return GameState.completed_chapter + 1
+	return GameState.get_current_chapter()
 
 
 static func get_potch_cost(target_level: int) -> int:

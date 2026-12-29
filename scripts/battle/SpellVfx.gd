@@ -1,48 +1,29 @@
 class_name SpellVfx
-extends Node3D
+extends SpellVfxMoves
 ## Animasi satu sihir Rune: lingkaran dan bola tenaga saat merapal, efek menuju target, lalu
 ## ledakan di tiap target. Dibuat BattleUnit untuk setiap sihir dan menghapus dirinya sendiri.
 ##
-## `vfx_type` spell (`runes.json`) menentukan bentuknya. Angkanya dari `spell_vfx` di
-## `battle_effects.json`, yang bisa diganti per sihir lewat `spell_anims` (kuncinya `anim_id`).
-## Semua ukuran dikali `vfx_scale`, jadi sihir berlevel tinggi tampil lebih besar.
+## `vfx_type` spell (`runes.json`) menentukan bentuknya: gerakan dasar di sini, sisanya di
+## SpellVfxMoves. Angkanya dari `spell_vfx` di `battle_effects.json`, yang bisa diganti per sihir
+## lewat `spell_anims` (kuncinya `anim_id`). Semua ukuran dikali `vfx_scale`, jadi sihir berlevel
+## tinggi tampil lebih besar.
 
 const PROJECTILE_SCENE: PackedScene = preload("res://scenes/battle/effects/WeaponProjectile.tscn")
 const AURA_SCENE: PackedScene = preload("res://scenes/battle/effects/AuraEffect.tscn")
 const BURST_SCENE: PackedScene = preload("res://scenes/battle/effects/BurstEffect.tscn")
-const ORB_TEXTURE: Texture2D = preload("res://assets/textures/fx_orb.png")
-const CIRCLE_TEXTURE: Texture2D = preload("res://assets/textures/fx_circle.png")
-const SPARK_TEXTURE: Texture2D = preload("res://assets/textures/fx_spark.png")
 
 const CAST_SOUND: String = "sfx_cast"
 const IMPACT_SOUND: String = "sfx_impact"
 const HEAL_SOUND: String = "sfx_heal"
 
-const BODY_HEIGHT: float = 0.5
-## Lingkaran di tanah sedikit terangkat agar tidak berkedip dengan lantai.
-const GROUND_HEIGHT: float = 0.05
+## Gambar khusus sihir (hasil tools/build_spell_textures.py); ikut tampil saat merapal dan kena.
+const SPELL_TEXTURE_PREFIX: String = "res://assets/textures/fx_spell_"
+const IMPACT_PIECES: int = 6
 const LINGER_SECONDS: float = 1.2
-## Aura dan ledakan tumbuh lebih pelan daripada efek utamanya, supaya layar tetap terbaca.
-const SOFT_SCALE_FACTOR: float = 0.4
-const STAGGER_SECONDS: float = 0.07
-const FADE_SECONDS: float = 0.28
 const SLASH_FRAMES: int = 4
-const BOLT_SEGMENTS: int = 6
-## Tiap ombak terdiri dari sekian ruas, dan beberapa ombak menyusul yang pertama.
-const WAVE_SEGMENTS: int = 14
+## Beberapa ombak menyusul yang pertama.
 const WAVE_LAYERS: int = 3
 const WAVE_STEP_SECONDS: float = 0.05
-
-## Gradasi tiang cahaya, dibuat sekali untuk semua sihir.
-static var _column_gradient: GradientTexture2D = null
-
-var _config: Dictionary = {}
-var _vfx_type: String = ""
-var _color: Color = Color.WHITE
-## Warna kedua, milik tiap sihir.
-var _accent: Color = Color.WHITE
-var _scale: float = 1.0
-var _is_heal: bool = false
 
 
 static func create(parent: Node, spell: Dictionary, color: Color) -> SpellVfx:
@@ -72,7 +53,8 @@ func play_cast(caster_position: Vector3, style: Dictionary, seconds: float) -> v
 			caster_position, _accent, 0.4, (1.0 + index * 0.5) * _get_soft_scale(), seconds * 0.7,
 			index * seconds * 0.15)
 	var charge: Sprite3D = _add_sprite(
-		ORB_TEXTURE, _accent, DataManager.read_float(style, "charge_size", 0.3) * _scale,
+		_get_texture() if _has_spell_texture() else ORB_TEXTURE, _accent,
+		DataManager.read_float(style, "charge_size", 0.3) * _scale,
 		caster_position + Vector3.UP * DataManager.read_float(style, "charge_height", BODY_HEIGHT))
 	charge.scale = Vector3.ONE * 0.1
 	var tween: Tween = create_tween()
@@ -115,7 +97,8 @@ func play_travel(from: Vector3, points: Array[Vector3]) -> void:
 		"heal_dome":
 			await _play_heal_dome(points)
 		_:
-			push_warning("SpellVfx: vfx_type '%s' belum punya animasi." % _vfx_type)
+			if not await _play_move(from, points):
+				push_warning("SpellVfx: vfx_type '%s' belum punya animasi." % _vfx_type)
 
 
 ## Ledakan di tiap target. Target yang dipulihkan juga menampilkan efeknya sendiri (BattleUnit).
@@ -128,6 +111,24 @@ func play_impact(points: Array[Vector3]) -> void:
 		var burst: BattleEffect = BattleEffect.spawn(BURST_SCENE, self, point, _color)
 		burst.scale = Vector3.ONE * _get_soft_scale()
 		_add_ring(point, _accent, 0.2, 1.5 * _get_soft_scale(), 0.4)
+		if _has_spell_texture():
+			_add_pieces(point + Vector3.UP * BODY_HEIGHT)
+
+
+## Pecahan gambar sihirnya terlempar melingkar dari badan target.
+func _add_pieces(center: Vector3) -> void:
+	for index: int in IMPACT_PIECES:
+		var angle: float = index * TAU / IMPACT_PIECES + randf_range(-0.3, 0.3)
+		var piece: Sprite3D = _add_sprite(
+			_get_texture(), _color if index % 2 == 0 else _accent, 0.2 * _get_soft_scale(), center)
+		_fly(
+			piece, center + Vector3(cos(angle), sin(angle) * 0.7, 0.0) * 0.9 * _get_soft_scale(),
+			0.35, 0.0, Tween.EASE_OUT)
+
+
+func _has_spell_texture() -> bool:
+	return _config.has("texture") and DataManager.read_string(
+		_config, "texture", "").begins_with(SPELL_TEXTURE_PREFIX)
 
 
 ## Membiarkan sisa efeknya memudar, lalu menghapus semuanya.
@@ -387,277 +388,3 @@ func _play_heal_dome(points: Array[Vector3]) -> void:
 	for point: Vector3 in points:
 		_add_sparks(point, _accent, roundi(8 * _scale), 0.4, 1.2)
 	await _wait(seconds)
-
-
-# --- Potongan efek ---
-
-func _add_sprite(
-		texture: Texture2D, color: Color, width: float, world_position: Vector3) -> Sprite3D:
-	var sprite: Sprite3D = Sprite3D.new()
-	sprite.texture = texture
-	sprite.pixel_size = width / texture.get_width()
-	sprite.modulate = color
-	sprite.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	sprite.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
-	sprite.no_depth_test = true
-	sprite.render_priority = 2
-	add_child(sprite)
-	sprite.global_position = world_position
-	return sprite
-
-
-## Lingkaran di tanah yang berubah dari jari-jari `from_radius` ke `to_radius` sambil memudar.
-func _add_ring(
-		world_position: Vector3, color: Color, from_radius: float, to_radius: float,
-		seconds: float, delay: float = 0.0) -> void:
-	var ring: Sprite3D = Sprite3D.new()
-	ring.texture = CIRCLE_TEXTURE
-	ring.pixel_size = 2.0 / CIRCLE_TEXTURE.get_width()
-	ring.modulate = Color(color, 0.0)
-	ring.axis = Vector3.AXIS_Y
-	ring.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
-	add_child(ring)
-	ring.global_position = world_position + Vector3.UP * GROUND_HEIGHT
-	ring.scale = Vector3.ONE * from_radius
-	var tween: Tween = create_tween()
-	if delay > 0.0:
-		tween.tween_interval(delay)
-	tween.tween_property(ring, "modulate:a", 0.9, 0.05)
-	tween.tween_property(ring, "scale", Vector3.ONE * to_radius, seconds).set_trans(
-		Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	tween.parallel().tween_property(ring, "modulate:a", 0.0, seconds).set_trans(
-		Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	tween.tween_callback(ring.queue_free)
-
-
-## Tiang cahaya yang tumbuh dari tanah lalu memudar; `is_solid` = duri runcing yang tidak bercahaya.
-func _add_column(
-		base: Vector3, radius: float, height: float, color: Color, grow_seconds: float,
-		hold_seconds: float, is_solid: bool = false) -> void:
-	var mesh: CylinderMesh = CylinderMesh.new()
-	mesh.bottom_radius = radius
-	mesh.top_radius = 0.0 if is_solid else radius * 0.75
-	mesh.height = height
-	mesh.radial_segments = 5 if is_solid else 12
-	mesh.rings = 1
-	mesh.cap_top = false
-	mesh.cap_bottom = false
-	var column: MeshInstance3D = _add_mesh(mesh, color, is_solid)
-	if not is_solid:
-		(column.material_override as StandardMaterial3D).albedo_texture = _get_column_gradient()
-	column.global_position = base
-	column.scale.y = 0.01
-	var tween: Tween = create_tween()
-	tween.tween_method(func(progress: float) -> void:
-		column.scale.y = progress
-		column.global_position.y = base.y + height * progress * 0.5,
-		0.01, 1.0, grow_seconds).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	tween.tween_interval(hold_seconds * 0.4)
-	_fade_mesh(tween, column, hold_seconds * 0.6)
-
-
-## Satu dinding ombak melengkung: samar di tanah dan terang di puncaknya, sambil bergerak maju.
-func _add_wave_crest(
-		from: Vector3, to: Vector3, half_width: float, height: float, seconds: float,
-		delay: float) -> void:
-	var tool: SurfaceTool = SurfaceTool.new()
-	tool.begin(Mesh.PRIMITIVE_TRIANGLE_STRIP)
-	for index: int in WAVE_SEGMENTS + 1:
-		var ratio: float = index * 2.0 / WAVE_SEGMENTS - 1.0
-		# -Z = arah maju. Tengahnya paling depan dan paling tinggi.
-		var foot: Vector3 = Vector3(ratio * half_width, 0.0, ratio * ratio * half_width * 0.45)
-		var top: float = height * (1.0 - ratio * ratio * 0.75) * randf_range(0.75, 1.15)
-		tool.set_color(Color(_color, 0.25))
-		tool.add_vertex(foot)
-		tool.set_color(_color.lerp(_accent, 0.5))
-		tool.add_vertex(foot + Vector3(0.0, top, -top * 0.35))
-	var crest: MeshInstance3D = _add_mesh(tool.commit(), Color.WHITE)
-	var material: StandardMaterial3D = crest.material_override
-	material.vertex_color_use_as_albedo = true
-	crest.look_at_from_position(from, to)
-	crest.scale = Vector3(0.35, 0.3, 1.0)
-	crest.hide()
-	var tween: Tween = create_tween()
-	tween.tween_interval(delay)
-	tween.tween_callback(crest.show)
-	tween.tween_property(crest, "global_position", to, seconds).set_trans(
-		Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
-	tween.parallel().tween_property(crest, "scale", Vector3.ONE, seconds * 0.7)
-	_fade_mesh(tween, crest, FADE_SECONDS)
-
-
-func _add_dome(center: Vector3, radius: float, color: Color, seconds: float) -> void:
-	var mesh: SphereMesh = SphereMesh.new()
-	mesh.radius = radius
-	mesh.height = radius
-	mesh.is_hemisphere = true
-	mesh.radial_segments = 24
-	mesh.rings = 8
-	var dome: MeshInstance3D = _add_mesh(mesh, Color(color, 0.32))
-	dome.global_position = center
-	dome.scale = Vector3.ONE * 0.05
-	var tween: Tween = create_tween()
-	tween.tween_property(dome, "scale", Vector3.ONE, seconds * 0.5).set_trans(
-		Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	_fade_mesh(tween, dome, seconds * 0.5)
-
-
-## Sinar yang menjulur dari `from` ke `to`, lalu memudar.
-func _add_beam(from: Vector3, to: Vector3, radius: float, color: Color, seconds: float) -> void:
-	var beam: MeshInstance3D = _add_segment(from, to, radius, color)
-	var full: Basis = beam.global_basis
-	var tween: Tween = create_tween()
-	tween.tween_method(func(progress: float) -> void:
-		beam.global_transform = Transform3D(
-			full * Basis.from_scale(Vector3(1.0, progress, 1.0)), from.lerp(to, progress * 0.5)),
-		0.01, 1.0, seconds * 0.5).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	tween.tween_interval(seconds * 0.5)
-	_fade_mesh(tween, beam, FADE_SECONDS)
-
-
-## Petir patah-patah: lapisan luar berwarna elemen dan inti berwarna `_accent`.
-func _add_lightning(from: Vector3, to: Vector3) -> void:
-	var previous: Vector3 = from
-	for index: int in BOLT_SEGMENTS:
-		var next: Vector3 = from.lerp(to, float(index + 1) / BOLT_SEGMENTS)
-		if index < BOLT_SEGMENTS - 1:
-			next += Vector3(
-				randf_range(-0.22, 0.22), randf_range(-0.12, 0.12), randf_range(-0.22, 0.22))
-		for layer: int in 2:
-			var segment: MeshInstance3D = _add_segment(
-				previous, next, _get_size() * (1.0 if layer == 0 else 0.4),
-				_color if layer == 0 else _accent)
-			var tween: Tween = create_tween()
-			tween.tween_interval(0.1)
-			_fade_mesh(tween, segment, FADE_SECONDS)
-		previous = next
-
-
-func _add_segment(from: Vector3, to: Vector3, radius: float, color: Color) -> MeshInstance3D:
-	var mesh: CylinderMesh = CylinderMesh.new()
-	mesh.top_radius = radius
-	mesh.bottom_radius = radius
-	mesh.height = maxf(0.01, from.distance_to(to))
-	mesh.radial_segments = 6
-	mesh.rings = 1
-	var segment: MeshInstance3D = _add_mesh(mesh, color)
-	# Silinder memanjang di sumbu Y, jadi sumbu Y-nya diarahkan sepanjang sinar.
-	var along: Vector3 = from.direction_to(to)
-	if along.is_zero_approx():
-		along = Vector3.UP
-	var side: Vector3 = along.cross(
-		Vector3.UP if absf(along.y) < 0.9 else Vector3.RIGHT).normalized()
-	segment.global_transform = Transform3D(
-		Basis(side, along, side.cross(along)), from.lerp(to, 0.5))
-	return segment
-
-
-func _add_mesh(mesh: Mesh, color: Color, is_solid: bool = false) -> MeshInstance3D:
-	var material: StandardMaterial3D = StandardMaterial3D.new()
-	material.albedo_color = color
-	material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	material.disable_fog = true
-	if not is_solid:
-		material.albedo_color.a *= 0.75
-		material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		material.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
-		material.cull_mode = BaseMaterial3D.CULL_DISABLED
-	var instance: MeshInstance3D = MeshInstance3D.new()
-	instance.mesh = mesh
-	instance.material_override = material
-	instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(instance)
-	return instance
-
-
-## Memudarkan `instance` di ujung `tween`, lalu menghapusnya.
-func _fade_mesh(tween: Tween, instance: MeshInstance3D, seconds: float) -> void:
-	tween.tween_property(instance.material_override, "albedo_color:a", 0.0, seconds)
-	tween.tween_callback(instance.queue_free)
-
-
-func _add_sparks(
-		base: Vector3, color: Color, amount: int, radius: float, speed: float) -> void:
-	for index: int in amount:
-		var start: Vector3 = base + Vector3(
-			randf_range(-radius, radius), randf_range(0.05, 0.3), randf_range(-radius, radius))
-		var spark: Sprite3D = _add_sprite(SPARK_TEXTURE, color, randf_range(0.08, 0.18), start)
-		var seconds: float = randf_range(0.35, 0.7)
-		var tween: Tween = create_tween()
-		tween.tween_property(
-			spark, "global_position",
-			start + Vector3(randf_range(-0.3, 0.3), speed * seconds, randf_range(-0.3, 0.3)),
-			seconds).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-		tween.parallel().tween_property(spark, "modulate:a", 0.0, seconds)
-		tween.tween_callback(spark.queue_free)
-
-
-func _add_light(base: Vector3, energy: float) -> void:
-	var light: OmniLight3D = OmniLight3D.new()
-	light.light_color = _color
-	light.light_energy = energy
-	light.omni_range = 3.0 * _get_soft_scale()
-	add_child(light)
-	light.global_position = base + Vector3(0.0, 0.7, 0.3)
-	var tween: Tween = create_tween()
-	tween.tween_property(light, "light_energy", 0.0, 0.45)
-	tween.tween_callback(light.queue_free)
-
-
-# --- Bantuan ---
-
-func _get_texture() -> Texture2D:
-	var texture: Texture2D = TextureFallback.load_texture(
-		DataManager.read_string(_config, "texture", ""))
-	return ORB_TEXTURE if texture == null else texture
-
-
-## Terang di tanah dan menghilang di puncak. Sisi silinder memakai paruh atas UV-nya.
-static func _get_column_gradient() -> GradientTexture2D:
-	if _column_gradient == null:
-		var gradient: Gradient = Gradient.new()
-		gradient.set_color(0, Color(1.0, 1.0, 1.0, 0.0))
-		gradient.set_color(1, Color.WHITE)
-		_column_gradient = GradientTexture2D.new()
-		_column_gradient.gradient = gradient
-		_column_gradient.fill_to = Vector2(0.0, 0.5)
-	return _column_gradient
-
-
-func _get_size() -> float:
-	return DataManager.read_float(_config, "size", 0.3) * _scale
-
-
-func _get_height() -> float:
-	return DataManager.read_float(_config, "height", 1.0) * _get_soft_scale()
-
-
-func _get_seconds() -> float:
-	return DataManager.read_float(_config, "seconds", 0.5)
-
-
-func _get_count() -> int:
-	return maxi(1, DataManager.read_int(_config, "count", 1))
-
-
-func _get_soft_scale() -> float:
-	return 1.0 + (_scale - 1.0) * SOFT_SCALE_FACTOR
-
-
-func _get_center(points: Array[Vector3]) -> Vector3:
-	var center: Vector3 = Vector3.ZERO
-	for point: Vector3 in points:
-		center += point / points.size()
-	return center
-
-
-## Jarak target terjauh dari `center`.
-func _get_spread(points: Array[Vector3], center: Vector3) -> float:
-	var spread: float = 0.0
-	for point: Vector3 in points:
-		spread = maxf(spread, center.distance_to(point))
-	return spread
-
-
-func _wait(seconds: float) -> void:
-	await get_tree().create_timer(seconds).timeout

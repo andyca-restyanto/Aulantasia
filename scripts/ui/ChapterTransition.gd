@@ -28,7 +28,7 @@ func _ready() -> void:
 	_summary_label.text = DataManager.read_string(chapter, "summary", "")
 	_echo_label.text = DataManager.read_string(texts, "echoes", "").format(
 		{"count": GameState.recruited_echoes.size()})
-	_next_label.text = DataManager.read_string(chapter, "next", "")
+	_next_label.text = DemoRules.get_end_text(number, DataManager.read_string(chapter, "next", ""))
 	_continue_data = DataManager.read_dict(chapter, "continue") if chapter.has("continue") else {}
 	_continue_button.visible = not _continue_data.is_empty()
 	_continue_button.text = (

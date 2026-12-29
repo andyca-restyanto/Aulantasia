@@ -934,9 +934,13 @@ def all_interiors(town):
 
 
 if __name__ == "__main__":
+    import ch4_looks
+    import ch5_terrain
     INTERIORS.mkdir(parents=True, exist_ok=True)
-    for town, data in TOWNS.items():
-        (OUT / f"{data['scene']}.tscn").write_text(build_town(town).text(), encoding="utf-8", newline="\n")
+    styled = ch4_looks.styled_towns()
+    ch5_terrain.sync_heights(styled, styled)
+    for town, data in styled.items():
+        (OUT / f"{data['scene']}.tscn").write_text(ch4_looks.build(town, data), encoding="utf-8", newline="\n")
         print("TULIS", OUT / f"{data['scene']}.tscn")
         for kind, home in all_interiors(town):
             path, scene = build_interior(town, kind, home)

@@ -7,7 +7,10 @@
     "worn_out_power": 0.55,
     "spread": 0.1,
     "counter_multiplier": 0.6,
-    "guard_multiplier": 0.5
+    "guard_multiplier": 0.5,
+    "flank_bonus": 0.2,
+    "flank_limit": 2,
+    "brace_multiplier": 0.7
   },
   "terrain": {
     ".": {
@@ -476,6 +479,62 @@
       "power": 0,
       "uses": 3,
       "color": "#bfe6e0"
+    },
+    "enemy_volley": {
+      "name": "Hujan Panah",
+      "description": "Panah ke satu area dari jauh, tanpa balasan.",
+      "effect": "damage",
+      "target": "enemy",
+      "range": [
+        2,
+        3
+      ],
+      "radius": 1,
+      "power": 0.7,
+      "uses": 1,
+      "color": "#ff9a7a"
+    },
+    "enemy_oil": {
+      "name": "Obor Minyak",
+      "description": "Api ke satu area kecil, tanpa balasan.",
+      "effect": "damage",
+      "target": "enemy",
+      "range": [
+        1,
+        3
+      ],
+      "radius": 1,
+      "power": 0.9,
+      "uses": 1,
+      "color": "#ff6a2a"
+    },
+    "enemy_bash": {
+      "name": "Hantaman Perisai",
+      "description": "Pukulan keras yang tidak bisa dibalas.",
+      "effect": "damage",
+      "target": "enemy",
+      "range": [
+        1,
+        1
+      ],
+      "radius": 0,
+      "power": 1.4,
+      "uses": 1,
+      "color": "#ff7a5a"
+    },
+    "enemy_rush": {
+      "name": "Terjangan",
+      "description": "Serbuan cepat yang tidak bisa dibalas.",
+      "effect": "damage",
+      "target": "enemy",
+      "range": [
+        1,
+        1
+      ],
+      "radius": 0,
+      "power": 1.3,
+      "uses": 1,
+      "color": "#ff7a5a"
     }
   },
   "setup": {
@@ -1139,7 +1198,7 @@
       "attack": 9,
       "defense": 8,
       "attack_style": "bow",
-      "skill": null,
+      "skill": "enemy_volley",
       "soldier_id": "enemy_imperial_archer"
     },
     "zepharion_heavy": {
@@ -1149,7 +1208,7 @@
       "attack": 10,
       "defense": 12,
       "attack_style": "cleave",
-      "skill": null,
+      "skill": "enemy_bash",
       "soldier_id": "enemy_zepharion_heavy_guard"
     },
     "zepharion_raiders": {
@@ -1159,7 +1218,7 @@
       "attack": 9,
       "defense": 7,
       "attack_style": "blade",
-      "skill": null,
+      "skill": "enemy_rush",
       "soldier_id": "enemy_zepharion_war_hound",
       "ai": "rush",
       "move": 4
@@ -1171,7 +1230,7 @@
       "attack": 10,
       "defense": 10,
       "attack_style": "dark_orb",
-      "skill": null,
+      "skill": "enemy_oil",
       "soldier_id": "enemy_imperial_soldier"
     },
     "char_ch3_dorian": {
@@ -1393,7 +1452,7 @@
       "attack": 9,
       "defense": 9,
       "attack_style": "blade",
-      "skill": null,
+      "skill": "enemy_bash",
       "soldier_id": "npc_ch5_amber_guard"
     },
     "char_ch5_odalys": {
@@ -1501,7 +1560,8 @@
       "attack": 10,
       "defense": 10,
       "attack_style": "blade",
-      "soldier_id": "npc_ch5_palm_marine"
+      "soldier_id": "npc_ch5_palm_marine",
+      "skill": "enemy_rush"
     },
     "char_ch5_varek": {
       "actor_id": "char_ch5_varek",

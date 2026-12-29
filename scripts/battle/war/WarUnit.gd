@@ -36,6 +36,8 @@ var is_commander: bool = false
 ## Mengincar mulut lorong lebih dulu daripada bertarung.
 var is_rushing: bool = false
 var is_guarding: bool = false
+## Perintah Bertahan: tidak menyerang, tetapi damage yang diterima berkurang sampai giliran berikutnya.
+var is_bracing: bool = false
 ## Karakter yang ditugaskan sebagai pendukung lewat menu Atur Unit (`setup.supports`).
 var supports: Array[String] = []
 ## Tambahan kekuatan skill dari pendukung Rune Khusus (0,2 = 20% lebih kuat).
@@ -65,6 +67,16 @@ func apply_banner(banner: Dictionary) -> void:
 		defense += DataManager.read_float(banner, "defense", 0.0)
 	if banner.has("move"):
 		move += DataManager.read_int(banner, "move", 0)
+
+
+## Kekuatan pasukan musuh di satu pertempuran (`enemy_strength` di `war_battles.json`): `attack` dan
+## `defense` ditambahkan, `troops` mengalikan jumlah pasukannya.
+func apply_strength(strength: Dictionary) -> void:
+	apply_banner(strength)
+	if strength.has("troops"):
+		max_troops = roundi(max_troops * DataManager.read_float(strength, "troops", 1.0))
+		troops = max_troops
+		_refresh_troops()
 
 
 ## Memasang pendukung dari menu Atur Unit, sekali sebelum giliran pertama. Efeknya dijumlahkan:

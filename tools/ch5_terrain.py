@@ -1,4 +1,5 @@
-"""Teras tinggi, tangga, latar, dan hiasan tepi untuk kota Chapter 5. Dipakai `build_ch5_towns.py`.
+"""Gaya visual kota: kamera, teras tinggi, tangga, latar, dan hiasan tepi. Dipakai `build_ch5_towns.py`,
+`build_ch4_towns.py` (lewat `ch4_looks.py`), dan `style_old_towns.py` (kamera dan latar saja).
 
 Teras hanya di utara: tepinya di Z `EDGE`, dan dinding penahannya menghadap kamera. Kota memintanya lewat `terraces`:
     "terraces": {"spans": [(x0, x1, tinggi)], "wall": bahan, "rail": prop pagar, "steps": bahan tangga (opsional), "street_stairs": [x]}
@@ -15,6 +16,13 @@ import build_ch4_towns as towns
 import prop_spacing
 from build_ch4_scenes import P, patch, prop, xf
 
+# Kamera semua kota; hanya nilai yang berbeda dari bawaan `FieldCameraRig`.
+TOWN_CAMERA = {"tilt_degrees": 19.5, "distance": 9.5, "target_offset": (0.0, 1.5, 0.0), "dof_near_margin": 1.6,
+               "dof_near_transition": 2.5, "dof_far_margin": 5.0, "dof_far_transition": 9.0}
+# Pohon selatan berdiri di belakang kamera, dan bangunan sedekat ini ke kamera memudar.
+SOUTH_TREE_DISTANCE = 14.5
+NEAR_CLEARANCE = 3.0
+
 EDGE = -3.1
 RUN = 2.1
 STEPS = 8
@@ -22,6 +30,30 @@ STAIR_WIDTH = 2.4
 FAR = 61.0
 FAR_NORTH = -41.0
 DATA = towns.ROOT / "data/json"
+
+
+def add_camera(s, camera, near_clearance):
+    s.node('[node name="CameraRig" parent="."]',
+           **{key: f"Vector3{value}" if isinstance(value, tuple) else value for key, value in camera.items()})
+    s.node('[node name="OcclusionFader" parent="."]', near_clearance=near_clearance)
+
+
+def add_look(s, data):
+    """Kamera, jarak pohon selatan, dan latar sebuah kota hasil `build_ch4_towns.build_town()`."""
+    if "camera" in data:
+        add_camera(s, data["camera"], data["near_clearance"])
+    if "south_tree_distance" in data and not data.get("harbor"):
+        south = next(n for n, node in enumerate(s.nodes) if node.startswith('[node name="South" type="Node3D" parent="Boundary"]'))
+        s.nodes[south] = re.sub(r"tree_distance = [\d.]+", f"tree_distance = {data['south_tree_distance']}", s.nodes[south])
+    if "backdrop" in data:
+        backdrop(s, data)
+
+
+def backdrop_of(material, trees, barns, **extra):
+    """Latar bawaan kota 58 x 36,5 unit; `extra` mengganti sebagian isinya."""
+    return {"slope": (-19.0, -44.0, 7.0), "width": 170.0, "rows": (-22.0, -26.0, -31.0, -37.0), "spacing": 3.6,
+            "sides": (-36.0, -39.5, 34.0, 37.5), "side_depth": (-18.0, 12.0), "road": (-1.0, 6.0), "west_road": True,
+            "material": material, "trees": trees, "barns": barns, **extra}
 
 
 def spans_of(data):
@@ -217,6 +249,9 @@ def pitched(x, y, z, pitch):
 def backdrop(s, town):
     """Lereng di utara kota dengan baris pohon dan bangunan di atasnya. Semuanya di luar pagar, tidak bisa didatangi."""
     data = town["backdrop"]
+    center = data.get("center", -1.0)
+    # Petak (x0, x1, z0, z1) yang tidak boleh berpohon: laut, sungai, dan jalan keluar kota.
+    clear = lambda x, z: not any(x0 <= x <= x1 and z0 <= z <= z1 for x0, x1, z0, z1 in data.get("avoid", []))
     near, far, height = data["slope"]
     lean = math.degrees(math.atan2(height, near - far))
     slope = lambda z: max(0.0, (near - z) / (near - far) * height)
@@ -227,15 +262,16 @@ def backdrop(s, town):
     material = data.get("material", "mat_grass")
     mesh = s.sub("PlaneMesh", "BackdropSlope", material=s.res("Material", f"res://assets/textures/{material}.tres"),
                  size=f'Vector2({data["width"]}, {round(math.hypot(near - far, height), 2)})')
-    s.node('[node name="Slope" type="MeshInstance3D" parent="Backdrop"]', transform=pitched(-1.0, height / 2 - 0.02, (near + far) / 2, lean),
+    s.node('[node name="Slope" type="MeshInstance3D" parent="Backdrop"]', transform=pitched(center, height / 2 - 0.02, (near + far) / 2, lean),
            cast_shadow=0, mesh=mesh)
     rng = random.Random(len(data["rows"]))
     half = data["width"] / 2 - 4
     count = int(2 * half / data["spacing"])
     kinds = data.get("trees", ["Tree"])
     for n, z in enumerate(data["rows"], start=1):
-        spots = [(-1 - half + (index + 0.5 * (n % 2)) * data["spacing"], z + rng.uniform(-0.8, 0.8)) for index in range(count)]
+        spots = [(center - half + (index + 0.5 * (n % 2)) * data["spacing"], z + rng.uniform(-0.8, 0.8)) for index in range(count)]
         spots = [(x, tz) for x, tz in spots if all(abs(x - bx) > 3.6 or abs(tz - bz) > 3.4 for _name, bx, bz, _yaw in data["barns"])]
+        spots = [spot for spot in spots if clear(*spot)]
         heights = sorted({level(town, x, z) for x, _z in spots})
         for k, tall in enumerate(heights):
             group = [(x, tz) for x, tz in spots if level(town, x, z) == tall]
@@ -244,6 +280,7 @@ def backdrop(s, town):
     sides = [(x + rng.uniform(-0.5, 0.5), start + index * data["spacing"]) for x in data["sides"]
              for index in range(int((end - start) / data["spacing"]) + 1)]
     sides = [(x, z) for x, z in sides if (x < 0 and not data.get("west_road")) or not data["road"][0] < z < data["road"][1]]
+    sides = [spot for spot in sides if clear(*spot)]
     heights = sorted({level(town, x, z) for x, z in sides})
     for k, tall in enumerate(heights):
         tree_row(s, "TreesSide" + ("" if k == 0 else f"_{k + 1}"), tall - base, [(x, z) for x, z in sides if level(town, x, z) == tall], kinds)
@@ -279,14 +316,14 @@ def load(name):
 
 
 def scene_file(data):
-    return f"chapter5/{data['scene']}.tscn"
+    return f"{data.get('folder', 'chapter5')}/{data['scene']}.tscn"
 
 
 def used_points(town_id, data):
     """Titik yang harus tetap lapang: pintu, titik kembali, cerita, dan warga. Yang kedua: jalur orang berjalan."""
     points = [(place[0], place[2]) for place in towns.spawns_for(town_id).values()]
-    points += [entry["position"] for entry in data.get("story", []) if entry["kind"] != "prop"]
-    points += [(entry["position"][0], entry["position"][1]) for entry in data.get("story", []) if entry["kind"] == "prop"]
+    points += [entry["position"] for entry in [*data.get("story", []), *towns._town_story(town_id)] if entry["kind"] != "prop"]
+    points += [(entry["position"][0], entry["position"][1]) for entry in [*data.get("story", []), *towns._town_story(town_id)] if entry["kind"] == "prop"]
     points += [towns.facility_door(kind, slot) for slot, kind in data["facilities"]]
     points += [towns.home_door(index) for index in range(len(data["homes"]))]
     for npc in load("npcs")["npcs"]:
@@ -314,7 +351,8 @@ def distance_to_path(x, z, path):
 def is_built(data, x, z):
     """Di dalam atau menempel bangunan, kolam, tangga, atau dinding teras."""
     rows = [(towns.FACILITY_SLOTS[slot], towns.NORTH_ROW_Z, 3.4 if kind in ("inn", "smithy") else 1.9, 2.2) for slot, kind in data["facilities"]]
-    rows.append((towns.FACILITY_SLOTS[data["landmark"][0]], towns.NORTH_ROW_Z, 3.5, 2.5))
+    if "landmark" in data:
+        rows.append((towns.FACILITY_SLOTS[data["landmark"][0]], towns.NORTH_ROW_Z, 3.5, 2.5))
     rows += [(slot, towns.HOME_ROW_Z, 2.45, 1.95) for slot in towns.HOME_SLOTS]
     rows += [(px, pz, w / 2 + 0.3, d / 2 + 0.3) for px, pz, w, d in data.get("ponds", [])]
     if "ditch" in data:
@@ -342,6 +380,9 @@ def clutter(town_id, data):
     solid = [prop_spacing.place(*item) for item in data["decor"]]
     solid += [prop_spacing.place("House" if n % 2 == 0 else "HouseSlate", x, towns.HOME_ROW_Z) for n, x in enumerate(towns.HOME_SLOTS)]
     solid += [prop_spacing.place(towns.BUILDINGS[kind][0], towns.FACILITY_SLOTS[slot], towns.NORTH_ROW_Z) for slot, kind in data["facilities"]]
+    if "landmark" in data:
+        slot, building, yaw = data["landmark"]
+        solid.append(prop_spacing.place(building, towns.FACILITY_SLOTS[slot], towns.NORTH_ROW_Z - (0.6 if building == "Warehouse" else 0), yaw))
     solid += [prop_spacing.place("Waystone", x, z) for x, z in data.get("stones", [])]
     result = []
     fringe = [(x, 15.9) if data.get("harbor") else (x, z + 0.6) for x, z in FRINGE]

@@ -66,14 +66,17 @@ func set_end_turn_enabled(is_enabled: bool) -> void:
 	_end_turn_button.disabled = not is_enabled
 
 
-## `unit` `null` = hanya keterangan petaknya.
-func show_cell(unit: WarUnit, terrain: Dictionary, forecast: String = "") -> void:
+## `unit` `null` = hanya keterangan petaknya. `threat` = ancaman musuh di petak itu.
+func show_cell(
+		unit: WarUnit, terrain: Dictionary, forecast: String = "", threat: String = "") -> void:
 	_unit_panel.visible = true
 	var terrain_key: String = (
 		"terrain_burn" if DataManager.read_int(terrain, "burn", 0) > 0 else "terrain")
 	_terrain_label.text = get_text(terrain_key).format({
 		"name": DataManager.read_string(terrain, "name", ""),
 		"defense": roundi(DataManager.read_float(terrain, "defense", 0.0) * 100.0)})
+	if not threat.is_empty():
+		_terrain_label.text += "\n" + threat
 	for control: Control in [_unit_icon, _unit_name, _unit_bar, _unit_info]:
 		control.visible = unit != null
 	if unit == null:

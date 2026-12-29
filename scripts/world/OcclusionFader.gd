@@ -21,6 +21,9 @@ const MINIMUM_WIDTH: float = 1.0
 ## paling banyak `SLIM_TRANSPARENCY`, supaya pohonnya tidak tampak hilang.
 const SLIM_META: StringName = &"is_slim"
 const SLIM_TRANSPARENCY: float = 0.45
+## Bagian yang menyala (jendela, jamur, kristal) hilang sepenuhnya di titik ini, karena cahayanya masih tampak
+## melayang sendirian saat bangunannya sudah hampir tidak terlihat.
+const GLOW_HIDE_POINT: float = 0.6
 
 @export var target: Node3D
 @export_range(0.0, 1.0, 0.05) var faded_transparency: float = 0.9
@@ -78,6 +81,8 @@ class FadingProp:
 	var transparency: float = 0.0
 	var fade_limit: float = 1.0
 	var _meshes: Array[MeshInstance3D] = []
+	## Sejajar dengan `_meshes`: apakah bagian itu menyala sendiri.
+	var _glows: Array[bool] = []
 	## Hanya terisi di renderer Compatibility, dibuat saat bendanya pertama kali memudar.
 	var _alpha_meshes: Array[AlphaMesh] = []
 	## Mesh yang dihitung sebagai penghalang; hiasan tanpa bayangan (tepi daun, sinar) tidak termasuk.
@@ -101,19 +106,30 @@ class FadingProp:
 	func set_transparency(value: float) -> void:
 		transparency = value
 		if RenderingServer.get_current_rendering_method() != COMPATIBILITY_METHOD:
-			for mesh: MeshInstance3D in _meshes:
-				mesh.transparency = value
+			for index: int in _meshes.size():
+				_meshes[index].transparency = _get_part_transparency(index, value)
 			return
 		if _alpha_meshes.is_empty():
 			for mesh: MeshInstance3D in _meshes:
 				_alpha_meshes.append(AlphaMesh.new(mesh))
-		for alpha_mesh: AlphaMesh in _alpha_meshes:
-			alpha_mesh.set_transparency(value)
+		for index: int in _alpha_meshes.size():
+			_alpha_meshes[index].set_transparency(_get_part_transparency(index, value))
+
+	func _get_part_transparency(index: int, value: float) -> float:
+		return minf(value / GLOW_HIDE_POINT, 1.0) if _glows[index] else value
+
+	func _is_glowing(mesh: MeshInstance3D) -> bool:
+		for surface: int in mesh.mesh.get_surface_count():
+			var material: BaseMaterial3D = mesh.get_active_material(surface) as BaseMaterial3D
+			if material != null and material.emission_enabled:
+				return true
+		return false
 
 	func _collect(node: Node) -> void:
 		var mesh: MeshInstance3D = node as MeshInstance3D
 		if mesh != null and mesh.mesh != null:
 			_meshes.append(mesh)
+			_glows.append(_is_glowing(mesh))
 			if mesh.has_meta(SLIM_META):
 				fade_limit = SLIM_TRANSPARENCY
 			elif mesh.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_OFF:

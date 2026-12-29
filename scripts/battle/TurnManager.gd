@@ -2,7 +2,8 @@ class_name TurnManager
 extends Node
 ## Mengatur ronde dan giliran pertarungan.
 ##
-## Setiap ronde, semua unit hidup bergiliran dari SPD tertinggi. Pada giliran party, manager
+## Setiap ronde, semua unit hidup bergiliran dari SPD tertinggi, dan bos bergerak dua kali
+## (`boss.turns_per_round` di `battle_rules.json`). Pada giliran party, manager
 ## memancarkan `EventBus.battle_turn_started` lalu menunggu `EventBus.battle_command_selected`
 ## dari BattleHUD. Musuh memilih aksinya sendiri; jadwal sihir dan skill boss ada di `ai` pada
 ## `monsters.json`.
@@ -186,6 +187,7 @@ func _run_battle() -> void:
 		if not _current_unit.is_alive():
 			continue
 
+		_current_unit.turns_this_round += 1
 		_current_unit.shell_multiplier = 1.0
 		_current_unit.is_defending = false
 		if _current_unit.is_bound:
@@ -197,7 +199,11 @@ func _run_battle() -> void:
 		var action: BattleAction = null
 		if _current_unit.team == BattleUnit.Team.ENEMY:
 			EventBus.battle_turn_started.emit(_current_unit)
-			await _regrow(_current_unit)
+			if _current_unit.turns_this_round == 1:
+				await _regrow(_current_unit)
+			else:
+				EventBus.battle_effect_triggered.emit(
+					"acts_again", {"actor": _current_unit.display_name})
 			action = _choose_enemy_action(_current_unit)
 		else:
 			await _regenerate(_current_unit)
@@ -222,6 +228,8 @@ func _start_round() -> void:
 	round_number += 1
 	for enemy: BattleUnit in _enemies:
 		enemy.set_staggered(are_enemies_staggered())
+	for unit: BattleUnit in _party + _enemies:
+		unit.turns_this_round = 0
 
 
 func _get_enemy_stagger_rounds(debuff_id: String) -> int:
@@ -257,7 +265,28 @@ func _build_turn_order() -> Array[BattleUnit]:
 		if a.team != b.team:
 			return a.team == BattleUnit.Team.PARTY
 		return a.slot < b.slot)
-	return order
+	return _add_extra_turns(order)
+
+
+## Giliran tambahan bos disebar merata di ronde itu, supaya pemain selalu sempat menyembuhkan di
+## antaranya: bila giliran pertamanya di awal, yang kedua datang setelah separuh unit lain bergerak.
+func _add_extra_turns(order: Array[BattleUnit]) -> Array[BattleUnit]:
+	var places: Array[Dictionary] = []
+	for index: int in order.size():
+		var turns: int = order[index].get_turns_per_round()
+		for turn: int in turns:
+			places.append({
+				"unit": order[index],
+				"place": fposmod(index + turn * order.size() / float(turns), order.size()),
+				"is_extra": turn > 0})
+	places.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		if not is_equal_approx(a["place"], b["place"]):
+			return a["place"] < b["place"]
+		return not a["is_extra"] and b["is_extra"])
+	var result: Array[BattleUnit] = []
+	for entry: Dictionary in places:
+		result.append(entry["unit"])
+	return result
 
 
 ## Musuh memakai aksi khusus bila jadwalnya tiba. Selain itu ia menyerang target acak yang
@@ -527,7 +556,7 @@ func _revive_fallen() -> void:
 			EventBus.battle_effect_triggered.emit("revive", {"target": enemy.display_name})
 
 
-## Sifat `regrow`: pulih di awal gilirannya, kecuali sejak giliran terakhirnya ia terkena sihir
+## Sifat `regrow`: pulih di awal giliran pertamanya tiap ronde, kecuali sejak itu ia terkena sihir
 ## berelemen `stopped_by`.
 func _regrow(enemy: BattleUnit) -> void:
 	var amount: int = enemy.get_regrowth()
@@ -718,7 +747,9 @@ func _calculate_result(
 					target.get_max_hp() * DataManager.read_float(action.data, "hp_ratio", 0.0)))
 		return DamageCalculator.calculate_attack(
 			action.actor, target, rng,
-			DataManager.read_float(action.data, "power_multiplier", 1.0))
+			DataManager.read_float(action.data, "power_multiplier", 1.0),
+			(DataManager.read_float(action.data, "critical_bonus", 0.0)
+				if action.data.has("critical_bonus") else 0.0))
 
 	if action.type == BattleAction.Type.ITEM and effect_type == "heal":
 		return DamageCalculator.create_heal(target, DataManager.read_int(action.data, "amount", 0))

@@ -32,6 +32,9 @@ const TARGET_TRIES: int = 12
 const MIN_STEP: float = 0.5
 const GROUP: StringName = &"roaming_horses"
 
+## Ikut membesar di peta yang tokohnya lebih tinggi (`character_scale` di pixel_sprites.json).
+@export var follows_character_scale: bool = true
+
 @export_group("Jelajah")
 ## Jarak terjauh dari tempat asalnya. 0 = tidak berpindah.
 @export_range(0.0, 20.0, 0.1) var roam_radius: float = 0.0
@@ -64,6 +67,12 @@ var _material: ShaderMaterial
 @onready var _sprite: Sprite3D = %Sprite
 @onready var _shape: CollisionShape3D = %CollisionShape
 @onready var _shadow: Decal = %Shadow
+
+
+func _enter_tree() -> void:
+	# Sebelum `_ready()` turunannya mencatat tinggi spritenya.
+	if follows_character_scale and not is_node_ready():
+		fit_character_scale(self)
 
 
 func _ready() -> void:
@@ -201,6 +210,16 @@ func _face(octant: int) -> void:
 	_shape.rotation.y = -octant * CharacterSprite3D.OCTANT_ANGLE
 	place_shadow(_shadow, octant)
 	_update_frame()
+
+
+## Membesarkan sprite dan bayangan hewan sebesar tokoh di peta itu; juga dipakai MountedRider.
+static func fit_character_scale(animal: Node3D) -> void:
+	var factor: float = PixelSpriteRules.get_character_scale(WorldMap.find_map_id(animal))
+	var sprite: Sprite3D = animal.get_node(^"Sprite")
+	var shadow: Decal = animal.get_node(^"Shadow")
+	sprite.pixel_size *= factor
+	sprite.position *= factor
+	shadow.size *= Vector3(factor, 1.0, factor)
 
 
 ## Memutar bayangan searah badan dan meletakkannya di bawah tengah badan; juga dipakai MountedRider.

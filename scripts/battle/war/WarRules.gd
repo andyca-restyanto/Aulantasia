@@ -5,7 +5,7 @@ extends RefCounted
 ## Penyihir unggul atas Pasukan Berat, Pasukan Berat atas Infanteri, Infanteri atas Pemanah, dan
 ## Pemanah atas Penyihir (`strong_multiplier`, sebaliknya `weak_multiplier`). Kavaleri netral.
 ##
-## Damage = `base_damage` x (serang / tahan) x kelas x kekuatan sisa pasukan x medan. Level dan
+## Damage = `base_damage` x (serang / tahan) x kelas x kekuatan sisa pasukan x medan x kepungan. Level dan
 ## statistik karakter tidak berpengaruh, jadi tingkat kesulitannya sama untuk semua simpanan.
 
 const TABLE: String = "war_rules"
@@ -165,19 +165,34 @@ static func get_class_names(class_key: String, key: String) -> String:
 	return ", ".join(names)
 
 
-## Damage tanpa unsur acak, untuk perkiraan dan AI. `troops` = sisa pasukan penyerang.
+## Banyaknya teman penyerang (selain dirinya) yang menempel pada `defender`, untuk bonus kepungan.
+static func count_flankers(
+		attacker: WarUnit, defender: WarUnit, attacker_side: Array[WarUnit]) -> int:
+	return attacker_side.filter(func(ally: WarUnit) -> bool:
+		return ally != attacker and get_distance(ally.cell, defender.cell) == 1).size()
+
+
+## 1 + `flank_bonus` tiap pengepung, paling banyak `flank_limit`.
+static func get_flank_multiplier(flankers: int) -> float:
+	return 1.0 + get_constant("flank_bonus") * mini(flankers, int(get_constant("flank_limit")))
+
+
+## Damage tanpa unsur acak, untuk perkiraan dan AI. `troops` = sisa pasukan penyerang, `flankers`
+## dari `count_flankers()` (hanya serangan biasa; skill dan balasan tidak mendapat bonusnya).
 static func estimate_damage(
 		attacker: WarUnit, defender: WarUnit, terrain_defense: float,
-		power: float = 1.0, troops: int = -1) -> int:
+		power: float = 1.0, troops: int = -1, flankers: int = 0) -> int:
 	var remaining: int = attacker.troops if troops < 0 else troops
 	var worn_out: float = get_constant("worn_out_power")
 	var strength: float = worn_out + (1.0 - worn_out) * remaining / float(attacker.max_troops)
 	var damage: float = (
 		get_constant("base_damage") * attacker.attack / maxf(1.0, defender.defense)
 		* get_class_multiplier(attacker.class_key, defender.class_key)
-		* strength * (1.0 - terrain_defense) * power)
+		* strength * (1.0 - terrain_defense) * power * get_flank_multiplier(flankers))
 	if defender.is_guarding:
 		damage *= get_constant("guard_multiplier")
+	elif defender.is_bracing:
+		damage *= get_constant("brace_multiplier")
 	return maxi(int(get_constant("minimum_damage")), roundi(damage))
 
 

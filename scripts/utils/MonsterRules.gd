@@ -32,6 +32,24 @@ static func get_weapon_attack(monster: Dictionary, level: int) -> int:
 	return _scale(monster, DataManager.read_dict(monster, "weapon"), "base_attack", level)
 
 
+## Banyaknya giliran tiap ronde: `turns_per_round` milik monster itu bila ada, `boss.turns_per_round`
+## di `battle_rules.json` untuk semua bos, dan satu untuk yang lain.
+static func get_turns_per_round(monster: Dictionary) -> int:
+	if monster.has("turns_per_round"):
+		return maxi(1, DataManager.read_int(monster, "turns_per_round", 1))
+	if not monster.has("is_boss") or not DataManager.read_bool(monster, "is_boss", false):
+		return 1
+	return maxi(1, DataManager.read_int(
+		DataManager.get_entry("battle_rules", "boss"), "turns_per_round", 1))
+
+
+## Tambahan peluang kritikal (0-1) semua serangan senjata dan skill monster itu.
+static func get_critical_bonus(monster: Dictionary) -> float:
+	if not monster.has("critical_bonus"):
+		return 0.0
+	return DataManager.read_float(monster, "critical_bonus", 0.0)
+
+
 ## Pengali sihir musuh. Kekuatan spell di `runes.json` dibuat untuk MGC party, jadi boss ber-MGC
 ## tinggi memakai `spell_power_factor` agar sihir areanya tidak langsung menumbangkan semua.
 static func get_spell_power_factor(monster: Dictionary) -> float:

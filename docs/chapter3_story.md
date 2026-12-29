@@ -482,3 +482,32 @@ Rak Perlengkapan Dorian dan toko Talia tutup selama pemiliknya ikut party aktif,
 7. Chapter 4. Penghubungnya sudah ada (lihat **Awal Chapter 4** di CLAUDE.md), jadi `continue` milik Chapter 3 di `chapters.json` tidak dibutuhkan lagi.
 8. Gambar khusus ketiga petugas toko markas, yang sekarang meminjam sheet penjual kota lain.
 9. Gambar khusus cerita tambahan. Pak Linus, Severin, Induk Lamprey, dan Zirah Juru Kunci sekarang meminjam sheet yang sudah ada, dan Pak Linus serta Severin belum punya potret.
+
+## Kesulitan bos dan War Battle (berlaku sekarang)
+
+Tabel ini menggantikan angka HP, serangan, dan hasil simulasi yang ditulis lebih awal di dokumen ini.
+
+- Semua bos bertindak dua kali tiap ronde (`boss.turns_per_round`). Beberapa di antaranya lebih sering memakai serangan area atau punya `critical_bonus`.
+- Uji bos: enam orang setingkat, perlengkapan setara toko satu kota sebelumnya, tiga Mega Medicine, tanpa Resonansi. "Pemain aktif" memakai sihir serangan dan menyembuhkan di bawah separuh HP. "Tidak selesai" berarti belum ada pertarungan yang tuntas dalam batas waktu uji.
+- Uji War Battle: "bermain hati-hati" menghitung ancaman tiap petak, bertahan, dan mengepung; "asal maju" menyerang musuh terdekat.
+
+| Pertarungan | Bos | HP | Serangan senjata | Lv / senjata | Pemain aktif | Auto Battle |
+|---|---|---|---|---|---|---|
+| `boss_malakor_cavern` | Inkuisitor Malakor | 1100 | 47 | 7 / 2 | 10/10, 17-19 ronde | 3/9 |
+| `boss_brindle_captain` | Kapten Garrison Zepharion | 1550 | 100 | 10 / 3 | 7/10, 11-19 ronde | 0/10 |
+| `enc_ch2_aethelgard_boss` | Aether-Core Construct | 2700 | 60 | 12 / 3 | 7/10, 11-21 ronde | 0/10 |
+| `battle_ch2_misstown_gate` | Komandan Penyergap Zepharion | 2400 | 91 | 13 / 3 | 8/10, 8-11 ronde | 0/10 |
+| `battle_ch2_sylvanveil_rearguard` | Pyre-Warden Zepharion | 1900 | 55 | 14 / 3 | 6/10, 6-10 ronde | 0/10 |
+| `battle_ch3_lantern_brood` | Induk Lamprey | 2400 | 124 | 15 / 3 | 8/10, 7-13 ronde | 0/10 |
+| `battle_ch3_kaelen_duel` | Kaelen | 2900 | 74 | 16 / 4 | 9/10, 7-16 ronde | 0/10 |
+| `battle_ch3_ironhollow_overseer` | Mandor Tungku Zepharion | 2850 | 112 | 16 / 4 | 9/10, 8-12 ronde | 0/10 |
+| `battle_ch3_spire_malakor` | Inkuisitor Malakor | 2800 | 72 | 17 / 5 | 8/10, 8-19 ronde | 0/10 |
+| `battle_ch3_crown_locksmith` | Zirah Juru Kunci | 3250 | 133 | 17 / 5 | 8/10, 7-14 ronde | 0/10 |
+| `battle_ch3_silent_banquet` | Utusan Severin | 3250 | 121 | 18 / 5 | 9/10, 9-14 ronde | 0/10 |
+| `battle_ch3_crown_sentinel` | Penjaga Mahkota | 3200 | 110 | 18 / 5 | 8/10, 7-10 ronde | 0/10 |
+| `battle_ch3_northwatch_warden` | Panglima Gerbang Northwatch | 3900 | 132 | 19 / 5 | 9/10, 11-19 ronde | 0/10 |
+
+| Pertempuran | Tambahan kekuatan musuh | Bermain hati-hati | Asal maju |
+|---|---|---|---|
+| `war_ch2_sylvanveil` | Serang +0, pasukan x0.95 | 2/2 | 4/6 |
+| `war_ch3_northwatch` | Serang +2, pasukan x1.2 | 3/3 | 0/8 |
