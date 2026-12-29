@@ -1,0 +1,424 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/masonry_4900_160_3600.res" id="detail_1"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/masonry_1640_600_240.res" id="detail_2"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/masonry_4600_600_240.res" id="detail_3"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/masonry_240_600_3040.res" id="detail_4"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/boards_1140_1860_100.res" id="detail_5"]
+[ext_resource type="Material" path="res://assets/textures/mat_prop_iron.tres" id="prop_iron"]
+[ext_resource type="Material" path="res://assets/textures/mat_dirt.tres" id="dirt"]
+
+[sub_resource type="StandardMaterial3D" id="Glass"]
+albedo_color = Color(0.62, 0.74, 0.7, 0.34)
+roughness = 0.15
+transparency = 1
+cull_mode = 2
+metallic_specular = 0.8
+
+[sub_resource type="BoxMesh" id="B_PaneFront_1613004"]
+material = SubResource("Glass")
+size = Vector3(1.6, 1.3, 0.04)
+
+[sub_resource type="BoxMesh" id="B_PostF_00915012"]
+material = ExtResource("prop_iron")
+size = Vector3(0.09, 1.5, 0.12)
+
+[sub_resource type="BoxMesh" id="B_BeamF_472012018"]
+material = ExtResource("prop_iron")
+size = Vector3(4.72, 0.12, 0.18)
+
+[sub_resource type="BoxMesh" id="B_PaneBack_4613004"]
+material = SubResource("Glass")
+size = Vector3(4.6, 1.3, 0.04)
+
+[sub_resource type="BoxMesh" id="B_PostB_00915012"]
+material = ExtResource("prop_iron")
+size = Vector3(0.09, 1.5, 0.12)
+
+[sub_resource type="BoxMesh" id="B_BeamB_472012018"]
+material = ExtResource("prop_iron")
+size = Vector3(4.72, 0.12, 0.18)
+
+[sub_resource type="BoxMesh" id="B_PaneSide_0041330999999999999996"]
+material = SubResource("Glass")
+size = Vector3(0.04, 1.3, 3.1)
+
+[sub_resource type="BoxMesh" id="B_BeamSide_0160130999999999999996"]
+material = ExtResource("prop_iron")
+size = Vector3(0.16, 0.1, 3.1)
+
+[sub_resource type="BoxMesh" id="B_RoofPane_469999999999999900420155644370746373"]
+material = SubResource("Glass")
+size = Vector3(4.7, 0.04, 2.01556)
+
+[sub_resource type="BoxMesh" id="B_Rafter_00800820155644370746373"]
+material = ExtResource("prop_iron")
+size = Vector3(0.08, 0.08, 2.01556)
+
+[sub_resource type="BoxMesh" id="B_Ridge_48999999999999995012014"]
+material = ExtResource("prop_iron")
+size = Vector3(4.9, 0.12, 0.14)
+
+[sub_resource type="StandardMaterial3D" id="Stem"]
+albedo_color = Color(0.3, 0.36, 0.28, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="Bud"]
+albedo_color = Color(0.56, 0.5, 0.62, 1)
+roughness = 0.6
+emission_enabled = true
+emission = Color(0.4, 0.34, 0.46, 1)
+emission_energy_multiplier = 0.5
+
+[sub_resource type="BoxMesh" id="B_Bed_390315"]
+material = ExtResource("dirt")
+size = Vector3(3.9, 0.3, 1.5)
+
+[sub_resource type="BoxMesh" id="B_Stem_00507005"]
+material = SubResource("Stem")
+size = Vector3(0.05, 0.7, 0.05)
+
+[sub_resource type="SphereMesh" id="BudMesh"]
+material = SubResource("Bud")
+radius = 0.16
+height = 0.24
+radial_segments = 8
+rings = 4
+
+[sub_resource type="BoxMesh" id="B_Stem_00508005"]
+material = SubResource("Stem")
+size = Vector3(0.05, 0.8, 0.05)
+
+[sub_resource type="BoxMesh" id="B_Stem_00509005"]
+material = SubResource("Stem")
+size = Vector3(0.05, 0.9, 0.05)
+
+[sub_resource type="BoxMesh" id="B_Stem_00506005"]
+material = SubResource("Stem")
+size = Vector3(0.05, 0.6, 0.05)
+
+[sub_resource type="BoxMesh" id="B_Stem_00510005"]
+material = SubResource("Stem")
+size = Vector3(0.05, 1, 0.05)
+
+[sub_resource type="BoxMesh" id="B_Stem_00505005"]
+material = SubResource("Stem")
+size = Vector3(0.05, 0.5, 0.05)
+
+[sub_resource type="BoxShape3D" id="Shape"]
+size = Vector3(4.9, 3, 3.5)
+
+[node name="GrayGreenhouse" type="StaticBody3D"]
+
+[node name="Foot" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+mesh = ExtResource("detail_1")
+
+[node name="BaseFront0" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.48, 0.45, 1.65)
+mesh = ExtResource("detail_2")
+
+[node name="PaneFront0" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.48, 1.4, 1.65)
+mesh = SubResource("B_PaneFront_1613004")
+cast_shadow = 0
+
+[node name="BaseFront1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.48, 0.45, 1.65)
+mesh = ExtResource("detail_2")
+
+[node name="PaneFront1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.48, 1.4, 1.65)
+mesh = SubResource("B_PaneFront_1613004")
+cast_shadow = 0
+
+[node name="PostF0" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25, 1.4, 1.65)
+mesh = SubResource("B_PostF_00915012")
+
+[node name="PostF1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.48, 1.4, 1.65)
+mesh = SubResource("B_PostF_00915012")
+
+[node name="PostF2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.66, 1.4, 1.65)
+mesh = SubResource("B_PostF_00915012")
+
+[node name="PostF3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.66, 1.4, 1.65)
+mesh = SubResource("B_PostF_00915012")
+
+[node name="PostF4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.48, 1.4, 1.65)
+mesh = SubResource("B_PostF_00915012")
+
+[node name="PostF5" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.25, 1.4, 1.65)
+mesh = SubResource("B_PostF_00915012")
+
+[node name="BeamF" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.14, 1.65)
+mesh = SubResource("B_BeamF_472012018")
+
+[node name="BaseBack" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, -1.65)
+mesh = ExtResource("detail_3")
+
+[node name="PaneBack" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, -1.65)
+mesh = SubResource("B_PaneBack_4613004")
+cast_shadow = 0
+
+[node name="PostB0" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25, 1.4, -1.65)
+mesh = SubResource("B_PostB_00915012")
+
+[node name="PostB1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.48, 1.4, -1.65)
+mesh = SubResource("B_PostB_00915012")
+
+[node name="PostB2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.66, 1.4, -1.65)
+mesh = SubResource("B_PostB_00915012")
+
+[node name="PostB3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.66, 1.4, -1.65)
+mesh = SubResource("B_PostB_00915012")
+
+[node name="PostB4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.48, 1.4, -1.65)
+mesh = SubResource("B_PostB_00915012")
+
+[node name="PostB5" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.25, 1.4, -1.65)
+mesh = SubResource("B_PostB_00915012")
+
+[node name="BeamB" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.14, -1.65)
+mesh = SubResource("B_BeamB_472012018")
+
+[node name="BaseSide0" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3, 0.45, 0)
+mesh = ExtResource("detail_4")
+
+[node name="PaneSide0" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3, 1.4, 0)
+mesh = SubResource("B_PaneSide_0041330999999999999996")
+cast_shadow = 0
+
+[node name="BeamSide0" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3, 2.13, 0)
+mesh = SubResource("B_BeamSide_0160130999999999999996")
+
+[node name="BaseSide1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3, 0.45, 0)
+mesh = ExtResource("detail_4")
+
+[node name="PaneSide1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3, 1.4, 0)
+mesh = SubResource("B_PaneSide_0041330999999999999996")
+cast_shadow = 0
+
+[node name="BeamSide1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3, 2.13, 0)
+mesh = SubResource("B_BeamSide_0160130999999999999996")
+
+[node name="RoofPane0" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.8682, -0.4961, 0, 0.4961, 0.8682, 0, 2.68, 0.855)
+mesh = SubResource("B_RoofPane_469999999999999900420155644370746373")
+cast_shadow = 0
+
+[node name="Rafter00" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.8682, -0.4961, 0, 0.4961, 0.8682, -2.3, 2.72, 0.855)
+mesh = SubResource("B_Rafter_00800820155644370746373")
+
+[node name="Rafter01" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.8682, -0.4961, 0, 0.4961, 0.8682, -1.15, 2.72, 0.855)
+mesh = SubResource("B_Rafter_00800820155644370746373")
+
+[node name="Rafter02" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.8682, -0.4961, 0, 0.4961, 0.8682, 0, 2.72, 0.855)
+mesh = SubResource("B_Rafter_00800820155644370746373")
+
+[node name="Rafter03" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.8682, -0.4961, 0, 0.4961, 0.8682, 1.15, 2.72, 0.855)
+mesh = SubResource("B_Rafter_00800820155644370746373")
+
+[node name="Rafter04" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.8682, -0.4961, 0, 0.4961, 0.8682, 2.3, 2.72, 0.855)
+mesh = SubResource("B_Rafter_00800820155644370746373")
+
+[node name="RoofPane1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.8682, 0.4961, 0, -0.4961, 0.8682, 0, 2.68, -0.855)
+mesh = SubResource("B_RoofPane_469999999999999900420155644370746373")
+cast_shadow = 0
+
+[node name="Rafter10" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.8682, 0.4961, 0, -0.4961, 0.8682, -2.3, 2.72, -0.855)
+mesh = SubResource("B_Rafter_00800820155644370746373")
+
+[node name="Rafter11" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.8682, 0.4961, 0, -0.4961, 0.8682, -1.15, 2.72, -0.855)
+mesh = SubResource("B_Rafter_00800820155644370746373")
+
+[node name="Rafter12" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.8682, 0.4961, 0, -0.4961, 0.8682, 0, 2.72, -0.855)
+mesh = SubResource("B_Rafter_00800820155644370746373")
+
+[node name="Rafter13" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.8682, 0.4961, 0, -0.4961, 0.8682, 1.15, 2.72, -0.855)
+mesh = SubResource("B_Rafter_00800820155644370746373")
+
+[node name="Rafter14" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.8682, 0.4961, 0, -0.4961, 0.8682, 2.3, 2.72, -0.855)
+mesh = SubResource("B_Rafter_00800820155644370746373")
+
+[node name="Ridge" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.22, 0)
+mesh = SubResource("B_Ridge_48999999999999995012014")
+
+[node name="Door" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.09, 1.67)
+mesh = ExtResource("detail_5")
+
+[node name="Bed" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, -0.5)
+mesh = SubResource("B_Bed_390315")
+
+[node name="Stem0" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.05602, 0.821259, -0.113655)
+mesh = SubResource("B_Stem_00507005")
+
+[node name="Bud0" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.05602, 1.19252, -0.113655)
+mesh = SubResource("BudMesh")
+
+[node name="Stem1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.858163, 0.865705, -1.09946)
+mesh = SubResource("B_Stem_00508005")
+
+[node name="Bud1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.858163, 1.28141, -1.09946)
+mesh = SubResource("BudMesh")
+
+[node name="Stem2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.107085, 0.79329, -0.188323)
+mesh = SubResource("B_Stem_00507005")
+
+[node name="Bud2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.107085, 1.13658, -0.188323)
+mesh = SubResource("BudMesh")
+
+[node name="Stem3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.972503, 0.900479, -0.772762)
+mesh = SubResource("B_Stem_00509005")
+
+[node name="Bud3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.972503, 1.35096, -0.772762)
+mesh = SubResource("BudMesh")
+
+[node name="Stem4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.827369, 0.834576, -0.603192)
+mesh = SubResource("B_Stem_00508005")
+
+[node name="Bud4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.827369, 1.21915, -0.603192)
+mesh = SubResource("BudMesh")
+
+[node name="Stem5" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.655386, 0.838404, -0.868418)
+mesh = SubResource("B_Stem_00508005")
+
+[node name="Bud5" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.655386, 1.22681, -0.868418)
+mesh = SubResource("BudMesh")
+
+[node name="Stem6" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.09845, 0.900841, -0.781375)
+mesh = SubResource("B_Stem_00509005")
+
+[node name="Bud6" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.09845, 1.35168, -0.781375)
+mesh = SubResource("BudMesh")
+
+[node name="Stem7" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.668484, 0.783896, -0.0868612)
+mesh = SubResource("B_Stem_00507005")
+
+[node name="Bud7" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.668484, 1.11779, -0.0868612)
+mesh = SubResource("BudMesh")
+
+[node name="Stem8" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.46472, 0.901195, -0.139661)
+mesh = SubResource("B_Stem_00509005")
+
+[node name="Bud8" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.46472, 1.35239, -0.139661)
+mesh = SubResource("BudMesh")
+
+[node name="Stem9" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.197235, 0.749291, -0.987464)
+mesh = SubResource("B_Stem_00506005")
+
+[node name="Bud9" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.197235, 1.04858, -0.987464)
+mesh = SubResource("BudMesh")
+
+[node name="Stem10" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.485708, 0.937843, -0.75058)
+mesh = SubResource("B_Stem_00510005")
+
+[node name="Bud10" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.485708, 1.42569, -0.75058)
+mesh = SubResource("BudMesh")
+
+[node name="Stem11" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.318851, 0.863851, -0.858951)
+mesh = SubResource("B_Stem_00508005")
+
+[node name="Bud11" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.318851, 1.2777, -0.858951)
+mesh = SubResource("BudMesh")
+
+[node name="Stem12" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.502634, 0.927378, 0.0192847)
+mesh = SubResource("B_Stem_00510005")
+
+[node name="Bud12" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.502634, 1.40476, 0.0192847)
+mesh = SubResource("BudMesh")
+
+[node name="Stem13" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0527442, 0.874478, -0.326514)
+mesh = SubResource("B_Stem_00508005")
+
+[node name="Bud13" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0527442, 1.29896, -0.326514)
+mesh = SubResource("BudMesh")
+
+[node name="Stem14" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.09982, 0.707105, 0.07165)
+mesh = SubResource("B_Stem_00505005")
+
+[node name="Bud14" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.09982, 0.964211, 0.07165)
+mesh = SubResource("BudMesh")
+
+[node name="Stem15" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.499045, 0.776081, -0.377903)
+mesh = SubResource("B_Stem_00507005")
+
+[node name="Bud15" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.499045, 1.10216, -0.377903)
+mesh = SubResource("BudMesh")
+
+[node name="Glow" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+light_color = Color(0.66, 0.9, 0.62, 1)
+light_energy = 1.4
+omni_range = 4.5
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("Shape")

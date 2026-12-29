@@ -25,7 +25,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 SPRITES = ROOT / "assets" / "sprites"
-FOLDERS = [SPRITES, SPRITES / "ch4" / "npc", SPRITES / "ch5" / "npc"]
+FOLDERS = [SPRITES, SPRITES / "ch4" / "npc", SPRITES / "ch5" / "npc", SPRITES / "ch6" / "npc"]
 TABLE = ROOT / "data" / "json" / "sprite_normals.json"
 RECOLOR_MARK = "aulantasia_recolor"
 COLUMNS = 4

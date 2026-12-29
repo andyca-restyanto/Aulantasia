@@ -286,6 +286,10 @@ func _on_event_bus_battle_finished(is_victory: bool) -> void:
 	await get_tree().create_timer(BATTLE_RESULT_SECONDS).timeout
 	var finished_battle: BattleRequest = _battle
 	_battle = null
+	# Latihan: menang atau kalah, HP dan charge dipulihkan sebelum kembali ke peta.
+	var encounter: Dictionary = DataManager.get_encounter(finished_battle.encounter_id)
+	if encounter.has("heals_after") and DataManager.read_bool(encounter, "heals_after", false):
+		GameState.heal_all_party()
 	var arena: BattleArena = get_tree().current_scene as BattleArena
 	if not is_victory and arena != null and arena.is_game_over():
 		EventBus.game_over_requested.emit()

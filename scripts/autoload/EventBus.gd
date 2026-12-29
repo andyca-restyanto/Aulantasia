@@ -122,6 +122,10 @@ signal waystone_travel_requested
 @warning_ignore("unused_signal")
 signal castle_lift_requested
 
+## Minta daftar tukar perlengkapan set dibuka di WaystoneUI (aksi dialog `open_barter`, Rikkit di markas).
+@warning_ignore("unused_signal")
+signal barter_requested
+
 ## Memindahkan besi pemberat (aksi dialog `move_weights`), didengar CounterweightLifts. `place` adalah
 ## `rack` atau nama node lift. `amount` positif = taruh, negatif = ambil, 0 = ambil semuanya.
 @warning_ignore("unused_signal")

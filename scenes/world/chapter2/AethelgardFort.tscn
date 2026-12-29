@@ -52,6 +52,12 @@
 [ext_resource type="PackedScene" path="res://scenes/world/props/Fence.tscn" id="tb_fence"]
 [ext_resource type="Script" path="res://scripts/world/HeavyEntranceCutscene.gd" id="heavyentrance"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/StepDust.tscn" id="stepdust"]
+[ext_resource type="Script" path="res://scripts/world/EmberGlow.gd" id="emberglow"]
+[ext_resource type="Material" path="res://assets/textures/mat_ember.tres" id="ember_mat"]
+[ext_resource type="Material" path="res://assets/textures/mat_charred.tres" id="charred_mat"]
+[ext_resource type="Material" path="res://assets/textures/mat_charred_cold.tres" id="cold_mat"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/CellarHatch.tscn" id="cellarhatch"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/WorkshopGate.tscn" id="workshopgate"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1"]
 size = Vector3(110, 1, 110)
@@ -265,6 +271,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.8, 0, 9.4)
 [node name="FortWallBreachRuined" type="Node3D" parent="Props"]
 script = ExtResource("10_flagvisibility")
 required_flag = "ch2_vaelen_fallen"
+blocked_by_flag = "ch6_s26_done"
 
 [node name="FortWallBreach" parent="Props/FortWallBreachRuined" instance=ExtResource("11_fortwallbreach")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.8, 0, 9.4)
@@ -285,6 +292,7 @@ transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -23.9, 0, 2)
 [node name="FortWallBreachRuined2" type="Node3D" parent="Props"]
 script = ExtResource("10_flagvisibility")
 required_flag = "ch2_vaelen_fallen"
+blocked_by_flag = "ch6_s26_done"
 
 [node name="FortWallBreach" parent="Props/FortWallBreachRuined2" instance=ExtResource("11_fortwallbreach")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -23.9, 0, 2)
@@ -308,6 +316,7 @@ transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -23.9, 0, -6)
 [node name="FortWallBreachRuined3" type="Node3D" parent="Props"]
 script = ExtResource("10_flagvisibility")
 required_flag = "ch2_vaelen_fallen"
+blocked_by_flag = "ch6_s26_done"
 
 [node name="FortWallBreach" parent="Props/FortWallBreachRuined3" instance=ExtResource("11_fortwallbreach")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -23.9, 0, -6)
@@ -358,6 +367,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.4, 0, -8.6)
 [node name="HouseBurntRuined" type="Node3D" parent="Props"]
 script = ExtResource("10_flagvisibility")
 required_flag = "ch2_vaelen_fallen"
+blocked_by_flag = "ch6_s26_free"
 
 [node name="HouseBurnt" parent="Props/HouseBurntRuined" instance=ExtResource("14_houseburnt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.4, 0, -8.6)
@@ -377,6 +387,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.8, 0, -8.6)
 [node name="HouseBurntRuined2" type="Node3D" parent="Props"]
 script = ExtResource("10_flagvisibility")
 required_flag = "ch2_vaelen_fallen"
+blocked_by_flag = "ch6_s26_free"
 
 [node name="HouseBurnt" parent="Props/HouseBurntRuined2" instance=ExtResource("14_houseburnt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.8, 0, -8.6)
@@ -396,6 +407,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.6, 0, -8.4)
 [node name="HouseBurntRuined3" type="Node3D" parent="Props"]
 script = ExtResource("10_flagvisibility")
 required_flag = "ch2_vaelen_fallen"
+blocked_by_flag = "ch6_s26_free"
 
 [node name="HouseBurnt" parent="Props/HouseBurntRuined3" instance=ExtResource("14_houseburnt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.6, 0, -8.4)
@@ -423,6 +435,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, -8.2)
 [node name="HouseBurntRuined4" type="Node3D" parent="Props"]
 script = ExtResource("10_flagvisibility")
 required_flag = "ch2_vaelen_fallen"
+blocked_by_flag = "ch6_s26_free"
 
 [node name="HouseBurnt" parent="Props/HouseBurntRuined4" instance=ExtResource("14_houseburnt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, -8.2)
@@ -610,6 +623,7 @@ transform = Transform3D(1.0034, 0, -0.4259, 0, 1.09, 0, 0.4259, 0, 1.0034, 22.63
 [node name="RuinSmoke" type="Node3D" parent="Props"]
 script = ExtResource("10_flagvisibility")
 required_flag = "ch2_vaelen_fallen"
+blocked_by_flag = "ch3_started"
 
 [node name="Smoke" parent="Props/RuinSmoke" instance=ExtResource("37_smoke")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.5, 0, 2)
@@ -617,6 +631,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.5, 0, 2)
 [node name="RuinSmoke2" type="Node3D" parent="Props"]
 script = ExtResource("10_flagvisibility")
 required_flag = "ch2_vaelen_fallen"
+blocked_by_flag = "ch3_started"
 
 [node name="Smoke" parent="Props/RuinSmoke2" instance=ExtResource("37_smoke")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.8, 0, 8)
@@ -624,6 +639,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.8, 0, 8)
 [node name="RuinFire" type="Node3D" parent="Props"]
 script = ExtResource("10_flagvisibility")
 required_flag = "ch2_vaelen_fallen"
+blocked_by_flag = "ch3_started"
 
 [node name="Fire" parent="Props/RuinFire" instance=ExtResource("38_fire")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.8, 0, -7)
@@ -631,6 +647,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.8, 0, -7)
 [node name="RuinSmoke3" type="Node3D" parent="Props"]
 script = ExtResource("10_flagvisibility")
 required_flag = "ch2_vaelen_fallen"
+blocked_by_flag = "ch3_started"
 
 [node name="Smoke" parent="Props/RuinSmoke3" instance=ExtResource("37_smoke")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.6, 0, -8.6)
@@ -638,6 +655,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.6, 0, -8.6)
 [node name="RuinFire2" type="Node3D" parent="Props"]
 script = ExtResource("10_flagvisibility")
 required_flag = "ch2_vaelen_fallen"
+blocked_by_flag = "ch3_started"
 
 [node name="Fire" parent="Props/RuinFire2" instance=ExtResource("38_fire")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.6, 0, -7)
@@ -645,6 +663,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.6, 0, -7)
 [node name="RuinSmoke4" type="Node3D" parent="Props"]
 script = ExtResource("10_flagvisibility")
 required_flag = "ch2_vaelen_fallen"
+blocked_by_flag = "ch3_started"
 
 [node name="Smoke" parent="Props/RuinSmoke4" instance=ExtResource("37_smoke")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, -8)
@@ -652,6 +671,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, -8)
 [node name="RuinEmberField" type="Node3D" parent="Props"]
 script = ExtResource("10_flagvisibility")
 required_flag = "ch2_vaelen_fallen"
+blocked_by_flag = "ch3_started"
 
 [node name="EmberField" parent="Props/RuinEmberField" instance=ExtResource("39_emberfield")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
@@ -659,6 +679,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
 [node name="RuinFire3" type="Node3D" parent="Props"]
 script = ExtResource("10_flagvisibility")
 required_flag = "ch2_vaelen_fallen"
+blocked_by_flag = "ch3_started"
 
 [node name="Fire" parent="Props/RuinFire3" instance=ExtResource("38_fire")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, -6)
@@ -667,6 +688,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, -6)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, -1.4)
 script = ExtResource("40_flagbarrier")
 required_flag = "ch2_vaelen_fallen"
+blocked_by_flag = "ch6_s26_free"
 
 [node name="Barricade" parent="Props/RuinBarricade" instance=ExtResource("41_barricade")]
 transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, 0, 0, 0)
@@ -675,6 +697,7 @@ transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, 0, 0, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -1)
 script = ExtResource("40_flagbarrier")
 required_flag = "ch2_vaelen_fallen"
+blocked_by_flag = "ch6_s26_free"
 
 [node name="Barricade" parent="Props/RuinBarricade2" instance=ExtResource("41_barricade")]
 transform = Transform3D(0.866, 0, -0.5, 0, 1, 0, 0.5, 0, 0.866, 0, 0, 0)
@@ -683,6 +706,7 @@ transform = Transform3D(0.866, 0, -0.5, 0, 1, 0, 0.5, 0, 0.866, 0, 0, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 0, 7)
 script = ExtResource("40_flagbarrier")
 required_flag = "ch2_vaelen_fallen"
+blocked_by_flag = "ch6_s26_free"
 
 [node name="Barricade" parent="Props/RuinBarricade3" instance=ExtResource("41_barricade")]
 transform = Transform3D(0.9903, 0, 0.1392, 0, 1, 0, -0.1392, 0, 0.9903, 0, 0, 0)
@@ -691,6 +715,7 @@ transform = Transform3D(0.9903, 0, 0.1392, 0, 1, 0, -0.1392, 0, 0.9903, 0, 0, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 0, 1.6)
 script = ExtResource("40_flagbarrier")
 required_flag = "ch2_vaelen_fallen"
+blocked_by_flag = "ch6_s26_free"
 
 [node name="Rock" parent="Props/RuinRubble" instance=ExtResource("36_rock")]
 transform = Transform3D(-0.1452, 0, -0.5822, 0, 0.6, 0, 0.5822, 0, -0.1452, 0, 0, 0)
@@ -699,6 +724,7 @@ transform = Transform3D(-0.1452, 0, -0.5822, 0, 0.6, 0, 0.5822, 0, -0.1452, 0, 0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 0, -3)
 script = ExtResource("40_flagbarrier")
 required_flag = "ch2_vaelen_fallen"
+blocked_by_flag = "ch6_s26_free"
 
 [node name="Rock" parent="Props/RuinRubble2" instance=ExtResource("36_rock")]
 transform = Transform3D(-0.4854, 0, 0.3527, 0, 0.6, 0, -0.3527, 0, -0.4854, 0, 0, 0)
@@ -707,6 +733,7 @@ transform = Transform3D(-0.4854, 0, 0.3527, 0, 0.6, 0, -0.3527, 0, -0.4854, 0, 0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 0, -3.2)
 script = ExtResource("40_flagbarrier")
 required_flag = "ch2_vaelen_fallen"
+blocked_by_flag = "ch6_s26_free"
 
 [node name="Rock" parent="Props/RuinRubble3" instance=ExtResource("36_rock")]
 transform = Transform3D(-0.5985, 0, -0.0419, 0, 0.6, 0, 0.0419, 0, -0.5985, 0, 0, 0)
@@ -910,3 +937,164 @@ camera_rig = NodePath("../../CameraRig")
 dust_scene = ExtResource("stepdust")
 camera_shift = Vector3(2.8, 0, -0.9)
 cutscene_id = "aethelgard_construct_wake"
+
+[node name="FortWallIntactFreed" type="Node3D" parent="Props"]
+script = ExtResource("10_flagvisibility")
+required_flag = "ch6_s26_done"
+
+[node name="FortWall" parent="Props/FortWallIntactFreed" instance=ExtResource("9_fortwall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.8, 0, 9.4)
+
+[node name="FortWallIntact2Freed" type="Node3D" parent="Props"]
+script = ExtResource("10_flagvisibility")
+required_flag = "ch6_s26_done"
+
+[node name="FortWall" parent="Props/FortWallIntact2Freed" instance=ExtResource("9_fortwall")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -23.9, 0, 2)
+
+[node name="FortWallIntact3Freed" type="Node3D" parent="Props"]
+script = ExtResource("10_flagvisibility")
+required_flag = "ch6_s26_done"
+
+[node name="FortWall" parent="Props/FortWallIntact3Freed" instance=ExtResource("9_fortwall")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -23.9, 0, -6)
+
+[node name="ShopArmorIntactFreed" type="Node3D" parent="Props"]
+script = ExtResource("10_flagvisibility")
+required_flag = "ch6_s26_free"
+
+[node name="ShopArmor" parent="Props/ShopArmorIntactFreed" instance=ExtResource("13_shoparmor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.4, 0, -8.6)
+
+[node name="DoorFreed" parent="Story" instance=ExtResource("15_doorportal3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, -7.23)
+target_scene_path = "res://scenes/world/chapter2/interiors/AethelgardArmorShop.tscn"
+required_flag = "ch6_s26_free"
+
+[node name="ShopItemIntactFreed" type="Node3D" parent="Props"]
+script = ExtResource("10_flagvisibility")
+required_flag = "ch6_s26_free"
+
+[node name="ShopItem" parent="Props/ShopItemIntactFreed" instance=ExtResource("16_shopitem")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.8, 0, -8.6)
+
+[node name="Door2Freed" parent="Story" instance=ExtResource("15_doorportal3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.4, 0, -7.23)
+target_scene_path = "res://scenes/world/chapter2/interiors/AethelgardItemShop.tscn"
+required_flag = "ch6_s26_free"
+
+[node name="ShopRuneIntactFreed" type="Node3D" parent="Props"]
+script = ExtResource("10_flagvisibility")
+required_flag = "ch6_s26_free"
+
+[node name="ShopRune" parent="Props/ShopRuneIntactFreed" instance=ExtResource("17_shoprune")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.6, 0, -8.4)
+
+[node name="Door3Freed" parent="Story" instance=ExtResource("15_doorportal3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, -7.03)
+target_scene_path = "res://scenes/world/chapter2/interiors/AethelgardRuneShop.tscn"
+required_flag = "ch6_s26_free"
+
+[node name="Door4Freed" parent="Story" instance=ExtResource("15_doorportal3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.8, 0, 2.08)
+target_scene_path = "res://scenes/world/chapter2/interiors/AethelgardInn.tscn"
+required_flag = "ch6_s26_free"
+
+[node name="ForgeIntactFreed" type="Node3D" parent="Props"]
+script = ExtResource("10_flagvisibility")
+required_flag = "ch6_s26_free"
+
+[node name="Forge" parent="Props/ForgeIntactFreed" instance=ExtResource("19_forge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, -8.2)
+
+[node name="LabSmokeFreed" type="Node3D" parent="Props"]
+script = ExtResource("10_flagvisibility")
+required_flag = "ch6_s26_free"
+
+[node name="GreenSmoke" parent="Props/LabSmokeFreed" instance=ExtResource("27_greensmoke")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.6, 3.2, -8.2)
+
+[node name="DoorBarracksFreed" parent="Story" instance=ExtResource("15_doorportal3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 11.8, 0, 6.97)
+target_scene_path = "res://scenes/world/chapter2/interiors/AethelgardBarracks.tscn"
+required_flag = "ch6_s26_free"
+
+[node name="DoorScholarHomeFreed" parent="Story" instance=ExtResource("15_doorportal3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 18.2, 0, 6.97)
+target_scene_path = "res://scenes/world/chapter2/interiors/AethelgardScholarHome.tscn"
+required_flag = "ch6_s26_free"
+
+[node name="AshLight" type="Node" parent="." node_paths=PackedStringArray("sun", "world_environment")]
+script = ExtResource("42_lighttransition")
+trigger_flag = "ch3_started"
+sun = NodePath("../Sun")
+world_environment = NodePath("../WorldEnvironment")
+duration_seconds = 0.0
+sun_color = Color(0.76, 0.79, 0.86, 1)
+sun_energy = 0.85
+background_color = Color(0.36, 0.38, 0.42, 1)
+ambient_color = Color(0.58, 0.61, 0.68, 1)
+ambient_energy = 0.48
+fog_color = Color(0.56, 0.58, 0.63, 1)
+fog_density = 0.018
+
+[node name="FreedLight" type="Node" parent="." node_paths=PackedStringArray("sun", "world_environment")]
+script = ExtResource("42_lighttransition")
+trigger_flag = "ch6_s26_free"
+sun = NodePath("../Sun")
+world_environment = NodePath("../WorldEnvironment")
+duration_seconds = 0.0
+sun_color = Color(1, 0.93, 0.8, 1)
+sun_energy = 1.4
+background_color = Color(0.48, 0.66, 0.82, 1)
+ambient_color = Color(0.66, 0.72, 0.82, 1)
+ambient_energy = 0.46
+fog_color = Color(0.8, 0.86, 0.92, 1)
+fog_density = 0.008
+
+[node name="EmberGlow" type="Node" parent="." node_paths=PackedStringArray("root")]
+script = ExtResource("emberglow")
+root = NodePath("../Props")
+cooled_flag = "ch3_started"
+hot_materials = Array[Material]([ExtResource("ember_mat"), ExtResource("charred_mat")])
+cooled_material = ExtResource("cold_mat")
+
+[node name="TunnelHatchTown" type="StaticBody3D" parent="Props"]
+script = ExtResource("40_flagbarrier")
+required_flag = "ch6_started"
+
+[node name="CellarHatch" parent="Props/TunnelHatchTown" instance=ExtResource("cellarhatch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.4, 0, -10.4)
+
+[node name="WorkshopGateTown" type="StaticBody3D" parent="Props"]
+script = ExtResource("40_flagbarrier")
+required_flag = "ch6_started"
+
+[node name="WorkshopGate" parent="Props/WorkshopGateTown" instance=ExtResource("workshopgate")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.3, 0, -5.6)
+
+[node name="WorkshopHatchTown" type="StaticBody3D" parent="Props"]
+script = ExtResource("40_flagbarrier")
+required_flag = "ch6_started"
+
+[node name="CellarHatch" parent="Props/WorkshopHatchTown" instance=ExtResource("cellarhatch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.0, 0, 3.6)
+
+[node name="DoorTunnel" parent="Story" instance=ExtResource("15_doorportal3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.4, 0, -8.95)
+target_scene_path = "res://scenes/world/chapter6/interiors/AethelgardTunnel.tscn"
+spawn_id = "from_town"
+required_flag = "ch6_s23_started"
+blocked_by_flag = "ch6_s26_free"
+
+[node name="DoorWorkshopHatch" parent="Story" instance=ExtResource("15_doorportal3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.0, 0, 5.05)
+target_scene_path = "res://scenes/world/chapter6/InnerWorkshopB3.tscn"
+spawn_id = "from_town"
+required_flag = "ch6_forge_exit_open"
+
+[node name="DoorWorkshop" parent="Story" instance=ExtResource("15_doorportal3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.3, 0, -4.6)
+target_scene_path = "res://scenes/world/chapter6/InnerWorkshop1.tscn"
+spawn_id = "from_west"
+required_flag = "ch6_s23_done"

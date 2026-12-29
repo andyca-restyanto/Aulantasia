@@ -1,13 +1,17 @@
 class_name AutoBattleAI
 extends RefCounted
-## Memilih perintah party saat Auto Battle menyala: menyembuhkan teman yang HP-nya di bawah
-## `heal_below_hp_ratio` (`auto_battle` di `battle_rules.json`), selain itu menyerang musuh terlemah.
+## Memilih perintah party saat Auto Battle menyala: membangkitkan teman yang tumbang, menyembuhkan
+## teman yang HP-nya di bawah `heal_below_hp_ratio` (`auto_battle` di `battle_rules.json`), selain
+## itu menyerang musuh terlemah.
 ##
 ## Sihir serangan dan Resonansi sengaja tidak dipakai, agar jatahnya tetap diatur pemain.
 
 
 static func choose_action(turn_manager: TurnManager, actor: BattleUnit) -> BattleAction:
-	var action: BattleAction = _create_heal(turn_manager, actor)
+	var action: BattleAction = _create_revive(turn_manager, actor)
+	if action != null:
+		return action
+	action = _create_heal(turn_manager, actor)
 	if action != null:
 		return action
 	action = BattleAction.create(BattleAction.Type.ATTACK, actor)
@@ -15,6 +19,26 @@ static func choose_action(turn_manager: TurnManager, actor: BattleUnit) -> Battl
 	if action.target != null:
 		return action
 	return BattleAction.create(BattleAction.Type.DEFEND, actor)
+
+
+## Sihir `revive` untuk semua bila yang tumbang lebih dari satu, selain itu untuk satu orang; `null`
+## bila tidak ada yang tumbang atau sihirnya tidak bisa dipakai.
+static func _create_revive(turn_manager: TurnManager, actor: BattleUnit) -> BattleAction:
+	var fallen: Array[BattleUnit] = turn_manager.get_fallen_allies(actor)
+	var preferred_target: String = "all_fallen" if fallen.size() > 1 else "fallen_ally"
+	var best: Dictionary = {}
+	for spell: Dictionary in actor.get_spells():
+		if (
+				DataManager.read_string(spell, "effect_type", "") == "revive"
+				and turn_manager.is_spell_usable(actor, spell)
+				and (best.is_empty() or DataManager.read_string(spell, "target", "") == preferred_target)):
+			best = spell
+	if best.is_empty():
+		return null
+	var action: BattleAction = BattleAction.create(BattleAction.Type.RUNE, actor, best)
+	if action.get_target_type() == "fallen_ally":
+		action.target = fallen[0]
+	return action
 
 
 ## Sihir didahulukan karena jatahnya pulih di penginapan; item dipakai bila tidak ada sihir.

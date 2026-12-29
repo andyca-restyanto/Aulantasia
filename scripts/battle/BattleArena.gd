@@ -131,7 +131,10 @@ func _find_empty_enemy_slot() -> int:
 
 ## Musuh pertarungan acak berlevel acak sesuai `level_range` petanya atau zona monsternya. Musuh cerita memakai level dari
 ## `enemy_levels` di `encounters.json`, atau level dasarnya bila tidak disebut.
+## Latihan Madoc (`training`) mengikuti rata-rata level party.
 func _get_enemy_level(enemy_id: String) -> int:
+	if _is_training():
+		return GameState.get_average_level()
 	var monster: Dictionary = DataManager.get_enemy(enemy_id)
 	if _request.enemy_slots.is_empty():
 		var encounter: Dictionary = DataManager.get_encounter(encounter_id)
@@ -181,7 +184,12 @@ func _give_monster_rewards() -> void:
 		GameState.add_item(item_id, drops[item_id])
 		_hud.show_reward(item_id, drops[item_id])
 	# HUD menambahkan kenaikan level ke pesannya lewat `EventBus.character_leveled_up`.
-	GameState.give_battle_experience(experience, _get_survivor_ids())
+	GameState.give_battle_experience(experience, _get_survivor_ids(), _is_training())
+
+
+func _is_training() -> bool:
+	var encounter: Dictionary = DataManager.get_encounter(encounter_id)
+	return encounter.has("training") and DataManager.read_bool(encounter, "training", false)
 
 
 func _get_survivor_ids() -> Array[String]:

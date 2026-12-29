@@ -1,0 +1,219 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/textures/mat_prop_wood.tres" id="prop_wood"]
+[ext_resource type="Material" path="res://assets/textures/mat_dirt.tres" id="dirt"]
+
+[sub_resource type="BoxMesh" id="B_Side_23028008"]
+material = ExtResource("prop_wood")
+size = Vector3(2.3, 0.28, 0.08)
+
+[sub_resource type="BoxMesh" id="B_End_008028092"]
+material = ExtResource("prop_wood")
+size = Vector3(0.08, 0.28, 0.92)
+
+[sub_resource type="BoxMesh" id="B_Soil_21402092"]
+material = ExtResource("dirt")
+size = Vector3(2.14, 0.2, 0.92)
+
+[sub_resource type="StandardMaterial3D" id="Stem"]
+albedo_color = Color(0.34, 0.56, 0.28, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="Bud"]
+albedo_color = Color(0.9, 0.94, 0.84, 1)
+roughness = 0.6
+emission_enabled = true
+emission = Color(0.3, 0.34, 0.26, 1)
+emission_energy_multiplier = 0.5
+
+[sub_resource type="BoxMesh" id="B_Stem_0035040035"]
+material = SubResource("Stem")
+size = Vector3(0.035, 0.4, 0.035)
+
+[sub_resource type="SphereMesh" id="BudMesh"]
+material = SubResource("Bud")
+radius = 0.1
+height = 0.15
+radial_segments = 8
+rings = 4
+
+[sub_resource type="BoxMesh" id="B_Stem_0035050035"]
+material = SubResource("Stem")
+size = Vector3(0.035, 0.5, 0.035)
+
+[sub_resource type="BoxMesh" id="B_Leaf_02002007"]
+material = SubResource("Stem")
+size = Vector3(0.2, 0.02, 0.07)
+
+[sub_resource type="BoxMesh" id="B_Stem_0035030035"]
+material = SubResource("Stem")
+size = Vector3(0.035, 0.3, 0.035)
+
+[sub_resource type="BoxShape3D" id="Shape"]
+size = Vector3(2.3, 0.7, 1.05)
+
+[node name="PoisonBedClean" type="StaticBody3D"]
+
+[node name="Side0" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, -0.5)
+mesh = SubResource("B_Side_23028008")
+
+[node name="Side1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, 0.5)
+mesh = SubResource("B_Side_23028008")
+
+[node name="End0" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.11, 0.14, 0)
+mesh = SubResource("B_End_008028092")
+
+[node name="End1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.11, 0.14, 0)
+mesh = SubResource("B_End_008028092")
+
+[node name="Soil" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11, 0)
+mesh = SubResource("B_Soil_21402092")
+
+[node name="Stem0" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.976685, 0.4, -0.212923)
+mesh = SubResource("B_Stem_0035040035")
+
+[node name="Bud0" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.976685, 0.62, -0.212923)
+mesh = SubResource("BudMesh")
+
+[node name="Stem1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.571768, 0.45, -0.224151)
+mesh = SubResource("B_Stem_0035050035")
+
+[node name="Bud1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.571768, 0.72, -0.224151)
+mesh = SubResource("BudMesh")
+
+[node name="Leaf1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.511768, 0.3, -0.224151)
+mesh = SubResource("B_Leaf_02002007")
+
+[node name="Stem2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.380826, 0.4, -0.297893)
+mesh = SubResource("B_Stem_0035040035")
+
+[node name="Bud2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.380826, 0.62, -0.297893)
+mesh = SubResource("BudMesh")
+
+[node name="Stem3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0436904, 0.45, -0.262507)
+mesh = SubResource("B_Stem_0035050035")
+
+[node name="Bud3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0436904, 0.72, -0.262507)
+mesh = SubResource("BudMesh")
+
+[node name="Leaf3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0163096, 0.3, -0.262507)
+mesh = SubResource("B_Leaf_02002007")
+
+[node name="Stem4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.295837, 0.4, -0.166166)
+mesh = SubResource("B_Stem_0035040035")
+
+[node name="Bud4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.295837, 0.62, -0.166166)
+mesh = SubResource("BudMesh")
+
+[node name="Stem5" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.595599, 0.35, -0.162236)
+mesh = SubResource("B_Stem_0035030035")
+
+[node name="Bud5" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.595599, 0.52, -0.162236)
+mesh = SubResource("BudMesh")
+
+[node name="Leaf5" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.655599, 0.3, -0.162236)
+mesh = SubResource("B_Leaf_02002007")
+
+[node name="Stem6" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.93888, 0.45, -0.161113)
+mesh = SubResource("B_Stem_0035050035")
+
+[node name="Bud6" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.93888, 0.72, -0.161113)
+mesh = SubResource("BudMesh")
+
+[node name="Stem7" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.955409, 0.35, 0.162423)
+mesh = SubResource("B_Stem_0035030035")
+
+[node name="Bud7" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.955409, 0.52, 0.162423)
+mesh = SubResource("BudMesh")
+
+[node name="Leaf7" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.895409, 0.3, 0.162423)
+mesh = SubResource("B_Leaf_02002007")
+
+[node name="Stem8" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.677684, 0.35, 0.3132)
+mesh = SubResource("B_Stem_0035030035")
+
+[node name="Bud8" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.677684, 0.52, 0.3132)
+mesh = SubResource("BudMesh")
+
+[node name="Stem9" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.347823, 0.4, 0.164962)
+mesh = SubResource("B_Stem_0035040035")
+
+[node name="Bud9" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.347823, 0.62, 0.164962)
+mesh = SubResource("BudMesh")
+
+[node name="Leaf9" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.287823, 0.3, 0.164962)
+mesh = SubResource("B_Leaf_02002007")
+
+[node name="Stem10" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0138151, 0.4, 0.275012)
+mesh = SubResource("B_Stem_0035040035")
+
+[node name="Bud10" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0138151, 0.62, 0.275012)
+mesh = SubResource("BudMesh")
+
+[node name="Stem11" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.329978, 0.4, 0.307376)
+mesh = SubResource("B_Stem_0035040035")
+
+[node name="Bud11" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.329978, 0.62, 0.307376)
+mesh = SubResource("BudMesh")
+
+[node name="Leaf11" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.389978, 0.3, 0.307376)
+mesh = SubResource("B_Leaf_02002007")
+
+[node name="Stem12" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.641938, 0.35, 0.252306)
+mesh = SubResource("B_Stem_0035030035")
+
+[node name="Bud12" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.641938, 0.52, 0.252306)
+mesh = SubResource("BudMesh")
+
+[node name="Stem13" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.973041, 0.35, 0.175593)
+mesh = SubResource("B_Stem_0035030035")
+
+[node name="Bud13" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.973041, 0.52, 0.175593)
+mesh = SubResource("BudMesh")
+
+[node name="Leaf13" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.03304, 0.3, 0.175593)
+mesh = SubResource("B_Leaf_02002007")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+shape = SubResource("Shape")

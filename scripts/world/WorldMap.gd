@@ -15,6 +15,7 @@ func _ready() -> void:
 	_player.global_position = _get_start_position(map_data)
 	_player.setup(GameState.get_protagonist_id())
 	_camera_rig.snap_to_target()
+	PatrolRules.restore_guards(map_id)
 	EventBus.map_entered.emit(map_id, DataManager.read_string(map_data, "display_name", map_id))
 
 

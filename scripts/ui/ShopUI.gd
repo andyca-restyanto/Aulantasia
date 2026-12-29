@@ -140,6 +140,12 @@ func _get_stock(town_id: String, shop: Dictionary) -> Array[String]:
 	if shop.has("successor_ids") and GameState.is_recruited(
 			DataManager.read_optional_string(shop, "successor")):
 		goods.append_array(DataManager.read_array(shop, "successor_ids"))
+	# Dagangan yang baru ada setelah syarat ceritanya terpenuhi (`later_stock`).
+	for entry: Variant in shop.get("later_stock", []):
+		var extra: Dictionary = entry if entry is Dictionary else {}
+		if GameState.is_condition_met(DataManager.read_dict(extra, "condition")):
+			goods.append_array(DataManager.read_array(
+				extra, "rune_ids" if _is_rune_shop() else "item_ids"))
 	for goods_id: String in goods:
 		if _is_sold_here(goods_id):
 			stock.append(goods_id)

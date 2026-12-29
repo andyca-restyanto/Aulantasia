@@ -1,0 +1,137 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/textures/mat_water.tres" id="water"]
+[ext_resource type="Material" path="res://assets/textures/mat_rock.tres" id="rock"]
+
+[sub_resource type="CylinderMesh" id="rim"]
+top_radius = 0.82
+bottom_radius = 0.9
+height = 0.12
+material = ExtResource("rock")
+
+[sub_resource type="CylinderMesh" id="pool"]
+top_radius = 0.72
+bottom_radius = 0.72
+height = 0.02
+material = ExtResource("water")
+
+[sub_resource type="StandardMaterial3D" id="white"]
+albedo_color = Color(0.98, 0.95, 0.97, 1)
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="gold"]
+albedo_color = Color(0.98, 0.8, 0.3, 1)
+
+[sub_resource type="StandardMaterial3D" id="leaf"]
+albedo_color = Color(0.25, 0.5, 0.28, 1)
+
+[sub_resource type="SphereMesh" id="petal"]
+radius = 0.075
+height = 0.3
+radial_segments = 8
+rings = 4
+material = SubResource("white")
+
+[sub_resource type="SphereMesh" id="heart"]
+radius = 0.06
+height = 0.12
+radial_segments = 8
+rings = 4
+material = SubResource("gold")
+
+[sub_resource type="CylinderMesh" id="pad"]
+top_radius = 0.2
+bottom_radius = 0.2
+height = 0.015
+radial_segments = 14
+material = SubResource("leaf")
+
+[sub_resource type="CylinderShape3D" id="shape"]
+radius = 0.86
+height = 1.0
+
+
+[node name="LotusPool" type="Node3D"]
+
+[node name="Rim" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
+mesh = SubResource("rim")
+
+[node name="Pool" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, 0)
+mesh = SubResource("pool")
+instance_shader_parameters/round_radius = 0.72
+
+[node name="Heart" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24, 0)
+mesh = SubResource("heart")
+
+[node name="Petal00" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.4976, 0.8674, -0.0000, -0.8674, 0.4976, 0.0000, 0.0000, 0.0000, 1.0000, 0.130, 0.2, 0.000)
+mesh = SubResource("petal")
+
+[node name="Petal01" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.3518, 0.6134, -0.7071, -0.8674, 0.4976, 0.0000, 0.3518, 0.6134, 0.7071, 0.092, 0.2, 0.092)
+mesh = SubResource("petal")
+
+[node name="Petal02" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.0000, 0.0000, -1.0000, -0.8674, 0.4976, 0.0000, 0.4976, 0.8674, 0.0000, 0.000, 0.2, 0.130)
+mesh = SubResource("petal")
+
+[node name="Petal03" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.3518, -0.6134, -0.7071, -0.8674, 0.4976, 0.0000, 0.3518, 0.6134, -0.7071, -0.092, 0.2, 0.092)
+mesh = SubResource("petal")
+
+[node name="Petal04" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.4976, -0.8674, -0.0000, -0.8674, 0.4976, 0.0000, 0.0000, 0.0000, -1.0000, -0.130, 0.2, 0.000)
+mesh = SubResource("petal")
+
+[node name="Petal05" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.3518, -0.6134, 0.7071, -0.8674, 0.4976, 0.0000, -0.3518, -0.6134, -0.7071, -0.092, 0.2, -0.092)
+mesh = SubResource("petal")
+
+[node name="Petal06" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.0000, -0.0000, 1.0000, -0.8674, 0.4976, 0.0000, -0.4976, -0.8674, -0.0000, -0.000, 0.2, -0.130)
+mesh = SubResource("petal")
+
+[node name="Petal07" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.3518, 0.6134, 0.7071, -0.8674, 0.4976, 0.0000, -0.3518, -0.6134, 0.7071, 0.092, 0.2, -0.092)
+mesh = SubResource("petal")
+
+[node name="Petal10" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.8525, 0.5227, -0.0000, -0.5227, 0.8525, 0.0000, 0.0000, 0.0000, 1.0000, 0.060, 0.27, 0.000)
+mesh = SubResource("petal")
+
+[node name="Petal11" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.2634, 0.1615, -0.9511, -0.5227, 0.8525, 0.0000, 0.8108, 0.4971, 0.3090, 0.019, 0.27, 0.057)
+mesh = SubResource("petal")
+
+[node name="Petal12" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.6897, -0.4229, -0.5878, -0.5227, 0.8525, 0.0000, 0.5011, 0.3072, -0.8090, -0.049, 0.27, 0.035)
+mesh = SubResource("petal")
+
+[node name="Petal13" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.6897, -0.4229, 0.5878, -0.5227, 0.8525, 0.0000, -0.5011, -0.3072, -0.8090, -0.049, 0.27, -0.035)
+mesh = SubResource("petal")
+
+[node name="Petal14" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.2634, 0.1615, 0.9511, -0.5227, 0.8525, 0.0000, -0.8108, -0.4971, 0.3090, 0.019, 0.27, -0.057)
+mesh = SubResource("petal")
+
+[node name="Pad0" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42, 0.145, 0.2)
+mesh = SubResource("pad")
+
+[node name="Pad1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0.145, 0.3)
+mesh = SubResource("pad")
+
+[node name="Pad2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.145, -0.48)
+mesh = SubResource("pad")
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("shape")

@@ -18,9 +18,9 @@ static func is_owned() -> bool:
 		DataManager.read_string(DataManager.get_entry(TABLE, "rules"), "obtained_flag", ""))
 
 
-## Rekrutan Aktif; Guest tidak dihitung.
+## Rekrutan Aktif; Guest tidak dihitung. Gema yang gugur tetap dihitung supaya kastil tidak mundur.
 static func get_active_recruits() -> int:
-	return GameState.recruited_echoes.size()
+	return GameState.get_gathered_echo_count()
 
 
 static func get_max_level() -> int:
@@ -236,6 +236,18 @@ static func get_event_hall_notice() -> String:
 ## Kebun Oswin: `planted_flag`, lalu `stage_flags` yang menyala satu per satu tiap bermalam.
 static func get_garden() -> Dictionary:
 	return DataManager.get_entry(TABLE, "garden")
+
+
+## Ekspedisi Fabrizio: bentuknya sama dengan kebun, hasilnya siap setelah sekali bermalam.
+static func get_expedition() -> Dictionary:
+	return DataManager.get_entry(TABLE, "expedition")
+
+
+## Jatah sekali tiap bermalam (mis. obat Hollis), dimatikan lagi setelah bermalam.
+static func get_nightly_flags() -> Array[String]:
+	var flags: Array[String] = []
+	flags.assign(DataManager.read_array(DataManager.get_entry(TABLE, "nightly"), "flags"))
+	return flags
 
 
 ## Tambahan statistik dari hidangan Jossa yang sedang berlaku (`meals.dishes` di `castle.json`).

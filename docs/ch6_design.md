@@ -1,0 +1,255 @@
+# Chapter 6: Barat yang Kembali
+
+Status: **disetujui** 29 Desember 2026. Ketujuh tahap selesai (story 1-30, keseimbangan, dan alur penuh).
+
+## 1. Inti cerita
+
+Dua ribu orang berangkat ke Utara di akhir Chapter 5, tetapi Gerbang Salju Utara ditutup Vane. Frostgate mengabarkan bahwa pasukan Zepharion di Barat siap menyerang Central dari belakang. Barat harus dibebaskan dulu, dan untuk itu Raiden mengumpulkan pasukan pembebasan.
+
+| Jalur dari 5.8.9 | Alasan ke Barat |
+|---|---|
+| `ch5_route_crown` | Racun untuk Raja dibuat di Sylvanveil dan dikirim lewat pelabuhan Misstown |
+| `ch5_route_empty_chair` | Meriam Vane diperbaiki di bengkel Aethelgard |
+
+Peta, rekrutan, dan jumlah story sama di kedua jalur. Yang berbeda hanya sebagian dialog dan kehadiran Maelis.
+
+**Musuh utama:** Gubernur Hadrik, penguasa Barat, yang menyandera keluarga warga. Ia juga diperintah menangkap pembawa Rune Purba hidup-hidup, karena meriam Vane butuh penyulut (5.8.6). Karena itu Seraphine dan Evander ikut diburu.
+
+**Cerita lama yang diselesaikan:** Isolde ditawan sejak Chapter 2, Adipati Roderic gugur di jembatan, Corvin mempertanggungjawabkan pengkhianatannya, dan warga Elf pulang ke Sylvanveil.
+
+## 2. Rekrutan: 20 (11 petarung, 9 spesialis markas)
+
+17 dari Central, Timur, dan Selatan; 3 dari pembebasan Barat. Semuanya direkrut lewat cerita utama, jadi tidak ada yang bisa terlewat. Tidak ada nama yang sama dengan NPC, kecuali Isolde yang memang tokoh lama (Chapter 2).
+
+| No. | Nama | Asal | Peran | Harus membawa |
+|---|---|---|---|---|
+| 1 | Aveline | Valenport | Petarung `S`, pemain anggar cepat | Dorian |
+| 2 | Bjarke | Ironhollow | Petarung `S`, penambang berpalu, penahan serangan | - |
+| 3 | Cyrille | Caelum-Spire | Petarung `L`, penyihir petir, murid Vespera | Vespera |
+| 4 | Vargha | Howlfen | Petarung `S`, Lycanthrope, kritikal tinggi | Fenrik |
+| 5 | Seraphine | Oakhaven Hollow | Petarung `L`, penyembuh, **Rune Purba pembangkit** | - |
+| 6 | Leoric | Dawnspire | Petarung `M`, bekas prajurit Regent | Aldric |
+| 7 | Samir | Dustmarch | Petarung `L`, pemanah gurun | - |
+| 8 | Thyra | Deepanvil | Petarung `S`, Dwarf berkapak | Hargrim |
+| 9 | Evander | Ravenholt | Petarung `S`, pedang besar, **Rune Purba vampiric** | Varek |
+| 10 | Brenna | Vaelen (Barat) | Petarung `M`, penunggang kuda | - |
+| 11 | Isolde | Aethelgard (Barat) | Petarung `S`, pedang dan perisai, penahan serangan | - |
+| 12 | Melisande | Gildencross | Pemusik: memilih lagu markas | - |
+| 13 | Rikkit | Burrowdeep | Tukang barter (Kobold): menukar perlengkapan set yang dobel | - |
+| 14 | Madoc | Brineport | Pelatih: latihan melawan monster setingkat bos | - |
+| 15 | Hollis | Palmreach | Tabib: satu obat kuat tiap bermalam | Rafe |
+| 16 | Sabela | Amberfield | Penjahit bendera: bendera pilihan memberi bonus War Battle | - |
+| 17 | Lunette | Eastwatch Ford | Kepala perbekalan: satu slot pendukung tambahan di Atur Unit | - |
+| 18 | Fabrizio | Meridian Gate | Pemburu harta: mengirim ekspedisi, hasilnya diambil setelah bermalam | - |
+| 19 | Ysmay | Sunscar Terrace | Peramal: menyebut tujuan berikutnya dan siapa yang harus dibawa | - |
+| 20 | Merrick | Misstown (Barat) | Juru kronik: memutar ulang ringkasan cerita | - |
+
+- **Syarat membawa tokoh:** tokohnya harus di party aktif atau cadangan. Ketujuhnya petarung yang pasti dimiliki pemain. Bila belum dibawa, calon rekrutan menyebut nama orang yang ingin ia temui.
+- **Isolde** baru terlihat sebagai Gema di Chapter 6. Di Chapter 2 ia tetap NPC biasa (`npc_aethelgard_commander`), tanpa tanda apa pun bahwa ia bisa direkrut.
+- **Jumlah Gema:** paling banyak 69 setelah chapter ini. Markas bisa mencapai Level 4, sihir Level 3 Raiden bisa terbuka (60 Gema), dan 99 Gema butuh 30 rekrutan lagi di chapter berikutnya.
+
+### Dua Rune Purba baru
+
+Terkunci pada pemiliknya, tidak dijual, dan tidak bisa dilepas.
+
+| Rune | Pemilik | Lv 1 | Lv 2 | Lv 3 | Lv 4 |
+|---|---|---|---|---|---|
+| Ashen Cradle Rune | Seraphine | Pulihkan satu anggota | Bangkitkan satu anggota (30% HP) | Pulihkan semua | Bangkitkan semua yang tumbang (50% HP) |
+| Nightbloom Covenant Rune | Evander | Serap HP satu musuh | Serap HP satu baris | Serap besar dari satu musuh | Serap semua musuh, HP dibagi ke seluruh party |
+
+- Pembangkitan hanya untuk anggota yang tumbang di pertarungan. Ini efek sihir baru untuk pemain.
+- Bila Garrick gugur, Seraphine mencoba menolongnya dan gagal, supaya pemain mengerti batas Rune itu.
+
+### Latihan Madoc
+
+- Di gedung latihan markas pemain memilih satu dari tiga monster khusus latihan, semuanya setingkat bos: penahan serangan, penyihir, dan penyerang cepat.
+- Levelnya mengikuti rata-rata party. Kalah bukan Game Over, dan HP serta charge pulih setelahnya.
+- Hadiahnya EXP besar, dan anggota yang levelnya tertinggal mendapat lebih banyak. Tidak ada Potch atau barang.
+
+## 3. Tiga puluh story utama
+
+**Babak 1: Panggilan (1-14).** Story 2-13 bebas urutannya. Story 14 terbuka setelah semuanya selesai.
+
+| Story | Tempat | Isi | Rekrut |
+|---|---|---|---|
+| 1 | Balairung markas | Kabar dari Frostgate; Cassian menyusun daftar orang yang dibutuhkan | |
+| 2 | Valenport, Solis-Acre | Petani kehilangan tanah karena bekas orang Corvus | Aveline |
+| 3 | Ironhollow | Mencari penambang yang tertimbun | Bjarke |
+| 4 | Caelum-Spire | Sihir murid Vespera lepas kendali | Cyrille |
+| 5 | Gildencross | Lagu yang menyimpan sandi dari Barat | Melisande |
+| 6 | Howlfen | Vargha dituduh menyerang desa, padahal pelakunya mata-mata | Vargha |
+| 7 | Oakhaven Hollow, Eastwatch | Perawat yang bisa membangkitkan orang diburu Zepharion | Seraphine, Lunette |
+| 8 | Dawnspire, Sunscar | Bekas prajurit Regent ingin menebus kesalahannya | Leoric, Ysmay |
+| 9 | Burrowdeep, Brineport | Ditipu Kobold, lalu diuji pelatih tua | Rikkit, Madoc |
+| 10 | Meridian Gate, Dustmarch | Memburu perwira yang membakar kafilah | Fabrizio, Samir |
+| 11 | Deepanvil, Cinderhold | Kapak leluhur diperebutkan dua klan | Thyra |
+| 12 | Palmreach, Willowmere | Tabib yang pernah meracik obat untuk Dewan Zepharion | Hollis |
+| 13 | Ravenholt, Amberfield | Tahanan yang takut pada Rune-nya sendiri; bendera pasukan dijahit | Evander, Sabela |
+| 14 | Frostgate | Semua berkumpul, lalu **War Battle 1** | |
+
+**Babak 2: Pembebasan Barat (15-30)**
+
+| Story | Tempat | Isi | Rekrut |
+|---|---|---|---|
+| 15 | Hearthwell | Elara membuka lagi lorong akar yang dulu ia tutup | |
+| 16 | Sylvanveil | Warga dipaksa menanam bahan racun di hutan hangus | |
+| 17 | Rumah Kaca Kelabu | **Dungeon dan bos 1** | |
+| 18 | Sylvanveil | Kota bebas; pohon pertama ditanam lagi | |
+| 19 | Vaelen | Garrick pulang ke kota yang ketakutan | |
+| 20 | Makam Penunggang | **Dungeon dan bos 2**; pesan terakhir Roderic | |
+| 21 | Jembatan Vaelen | Menyelamatkan sandera, **didahului pilihan penentu** | |
+| 22 | Vaelen | **War Battle 2** | Brenna |
+| 23 | Aethelgard | Isolde dijadwalkan dihukum mati | |
+| 24 | Bengkel Dalam | **Dungeon**; suku cadang meriam dirusak | |
+| 25 | Bengkel Dalam | **Bos 3**; Isolde dibebaskan | |
+| 26 | Aethelgard | Warga merebut benteng | Isolde |
+| 27 | Misstown | Masuk diam-diam; Merrick menyimpan catatan pengiriman | |
+| 28 | Kanal Bawah | **Dungeon dan bos 4**; Corvin ditemukan | |
+| 29 | Pelabuhan Misstown | **War Battle 3**, lalu duel melawan Hadrik (**bos terakhir**) | |
+| 30 | Misstown | Corvin diadili warga, dan jalan ke Utara terbuka | Merrick |
+
+## 4. Pilihan yang menentukan hidup Garrick
+
+Sebelum story 21. Pemain masih bisa menyimpan di persembunyian Vaelen. Sandera harus menyeberangi jembatan sebelum bala bantuan musuh tiba, dan Garrick meminta izin menahannya sendirian.
+
+| Pilihan | Akibat |
+|---|---|
+| "Baik, kami percaya kepadamu, Garrick." | War Battle 2 lebih mudah, tetapi **Garrick gugur** |
+| "Tidak. Kita tahan jembatan ini bersama." | Garrick hidup, tetapi War Battle 2 mendapat satu pasukan musuh tambahan |
+
+- **Petunjuk:** Roderic gugur dengan cara yang sama, Bintang gelisah, dan Piagam Pembebasan berbunyi "tidak ada yang pulang sebelum semua bisa pulang". Yumi bertanya sekali lagi sebelum keputusan berlaku.
+- **Bila gugur:** ia hilang permanen dari party, markas, Resonansi, dan War Battle. Perlengkapan dan Rune yang bisa dilepas kembali ke tas. Namanya di Prasasti meredup, dan ia dimakamkan di Vaelen.
+- Gema paling banyak 98, jadi ending baik tertutup. Level markas dan sihir yang sudah terbuka tidak turun.
+
+## 5. Suasana dan penjaga di Barat
+
+- Langit kelabu, bendera hitam, jam malam, rumah terkunci, warga berbisik. Setelah bebas, kota berangsur ramai.
+- Melewati penjaga memunculkan "!" lalu pertarungan. Yang kalah hilang selama pemain di kota itu, dan **muncul lagi setiap pemain keluar lalu masuk kembali**, sampai kotanya bebas.
+- Masuk ke rumah, toko, atau dungeon kota itu tidak dihitung keluar kota.
+- Tiap kota punya satu persembunyian untuk menginap dan menyimpan.
+
+## 6. Isi lainnya
+
+- **Dungeon:** empat, masing-masing enam layar utama, dua cabang, satu teka-teki, dan jalan pintas ke kota.
+- **Bos:** lima, sekitar Lv 35-42, ditambah tiga monster latihan dan monster baru wilayah Barat.
+- **War Battle:** tiga (Frostgate, Vaelen, Misstown).
+- **Tempa dan toko:** senjata Lv 13-15 (`min_chapter` 6) dan barang baru di kota yang sudah bebas.
+- **Gambar:** 19 rekrutan baru, bos, dan monster butuh gambar AI. Isolde sudah punya gambar peta, tetapi belum punya gambar bertarung. Prompt disiapkan, dan gambar pengganti dipakai sampai yang asli ada.
+
+**Dampak ke `docs/ch5_ch6_branches.md`:** cerita Zepharion bergeser ke Chapter 7 dan penutupnya ke Chapter 8. Maelis direkrut di Chapter 7, hanya di Jalur Mahkota.
+
+## 7. Urutan pengerjaan
+
+1. Data 20 rekrutan, dua Rune Purba, syarat membawa tokoh, kematian Garrick, dan penjaga yang muncul lagi
+2. Babak 1 (story 1-14) dan fitur spesialis markas
+3. Sylvanveil
+4. Vaelen dan pilihan penentu
+5. Aethelgard
+6. Misstown dan penutup
+7. Uji keseimbangan dan pemeriksaan seluruh alur
+
+## 8. Catatan tahap 1
+
+- **Data:** 20 `char_ch6_*` di `characters.json` (Gema 21-31 petarung, 66-74 spesialis), pasukan dan pendukung War Battle, tujuh Resonansi baru, dan pos di markas.
+- **Nama flag yang sudah dipakai data:** `ch6_{nama}_ready` membuka ajakan bergabung, dan dialognya `ch6_join_{nama}`. Cerita tahap berikutnya wajib menyalakan flag itu.
+- **Gambar:** semua sheet hasil `tools/recolor_ch6.py`. Potretnya belum ada, jadi yang tampil siluet.
+- **Garrick gugur:** ia tetap dihitung untuk level markas dan sihir Raiden (`get_gathered_echo_count()`), tetapi tidak untuk jumlah Gema yang tampil.
+- **Uji pertarungan** (Drace dan dua pengawalnya, Lv 33, senjata Lv 12, bukan party yang sama dengan tabel Chapter 5): pemain aktif 8/8 dengan Evander dan Seraphine (6-7 ronde), 8/8 dengan Varek dan Vespera (5 ronde), dan 8/8 dengan Evander dan Vespera (4 ronde). Auto Battle 3/3 di dua susunan pertama (39-40 ronde).
+- **Belum diuji:** kesembilan petarung baru lainnya dalam laga penuh. Dikerjakan bersama bos Chapter 6.
+
+## 9. Catatan tahap 2
+
+- **Isi:** story 1-14, 17 rekrutan, enam fitur markas, latihan Madoc, dan War Battle Frostgate. Akhir Chapter 5 kini langsung bersambung ke Balairung.
+- **Penempatan:** adegan di 22 peta lama ditulis di `story_stages.json`, bukan di scene kotanya.
+- **Musuh:** semuanya memakai gambar musuh yang sudah ada. Potret rekrutan baru belum ada.
+- **War Battle Frostgate** (tahan 8 giliran): pemain yang menjaga gerbang dan jalan kota menang 8/8. Pemain yang membiarkan jalan kota kosong kalah.
+- **Uji pertarungan** (enam kali tiap baris, senjata Lv 12, Lv 33 kecuali disebut lain):
+
+| Pertarungan | Cara main | Menang | Ronde |
+|---|---|---|---|
+| Lorong Ironhollow (story 3, musuh Lv 20) | Auto | 6/6 | 10 |
+| Mata-mata Gildencross (5) | Auto | 6/6 | 7-8 |
+| Egon di Howlfen (6) | Auto | 6/6 | 10-11 |
+| Rurik di Dustmarch (10) | Aktif | 6/6 | 7-8 |
+| Rurik di Dustmarch (10) | Auto | 6/6 | 32-34 |
+| Lamprey Willowmere (12) | Auto | 6/6 | 13-17 |
+| Pemburu di penjara Ravenholt (13) | Auto | 6/6 | 8 |
+| Latihan penahan | Aktif | 6/6 | 12 |
+| Latihan penyihir | Aktif | 6/6 | 11 |
+| Latihan penyihir, Lv 45 | Aktif | 6/6 | 17-24 |
+| Latihan penyerang cepat | Aktif | 6/6 | 10-11 |
+| Latihan penyerang cepat, Lv 28 | Aktif | 6/6 | 8 |
+
+- Penagih tanah (2), kilat liar (4), pemburu di Hollow (7), dan desertir (8) juga 6/6 dengan Auto Battle.
+- **EXP latihan:** pada party Lv 35, satu kemenangan memberi 8000 EXP, sekitar sepersembilan kebutuhan naik level. Anggota Lv 20 langsung naik satu level.
+
+## 10. Catatan tahap 3 (Sylvanveil, story 15-18)
+
+- Sudah dibuat: terowongan akar, persembunyian, kota yang diduduki dan yang bebas, dungeon Rumah Kaca Kelabu (12 layar), bos Induk Bunga Kelabu, tiga monster baru, enam patroli, enam barang baru, dan tempa Lv 13-15.
+- Diuji: alur story 15 sampai 18, stok toko, patroli yang muncul lagi, gerbang World Map dan Batu Jalan, semua pintu dan peti dungeon terjangkau, serta kebakaran Chapter 2.
+- Simulasi (enam pertarungan tiap baris, Lv 33-34): bos dengan pemain aktif menang 6/6 dalam 8-9 ronde dan dengan Auto Battle 0/6 (tidak selesai dalam 45 ronde); kedua jenis patroli menang 6/6 dan monster acak dungeon 24/24 dengan Auto Battle (8-14 ronde, setara Benteng Gagak).
+- Gambar monster dan warga masih recolor, dan potret rekrutan Chapter 6 masih pengganti.
+
+## 11. Catatan tahap 4 (Vaelen, story 19-22)
+
+- Sudah dibuat: gudang persembunyian, kota yang diduduki dan yang bebas, dungeon Makam Penunggang (12 layar), bos Penunggang Tanpa Nama, dua monster baru, enam patroli, jembatan Vaelen, pilihan penentu Garrick, War Battle kedua dalam dua versi, perekrutan Brenna, dan enam barang baru.
+- Diuji: story 19 sampai 22 dengan kedua pilihan Garrick, patroli yang muncul lagi, stok toko, semua pintu dan peti dungeon terjangkau, serta Vaelen Chapter 2 saat utuh dan saat terbakar.
+- Simulasi pertarungan (enam kali tiap baris):
+
+| Pertarungan | Cara main | Menang | Ronde |
+|---|---|---|---|
+| Penunggang Tanpa Nama (bos) | Aktif, Lv 35 | 6/6 | 11 |
+| Penunggang Tanpa Nama (bos) | Auto, Lv 35 | 5/6 | 40-45 |
+| Patroli biasa dan kuat | Auto, Lv 34 | 6/6 dan 6/6 | 9-17 |
+| Pos jembatan | Auto, Lv 35 | 6/6 | 15-17 |
+| Gelombang kedua di jembatan | Auto, Lv 35 | 5/6 | 20-26 |
+| Monster acak makam | Auto, Lv 34 | 6/6 | 8-20 |
+
+- War Battle (tahan 7 giliran): pemain yang menjaga ketiga celah dan menaruh Raiden di belakang menang 10/10 (Garrick selamat) dan 5/5 (Garrick gugur). Menyerang tanpa menjaga celah menang 4/5 dan 2/5. Raiden yang menjaga celah tengah sendiri membuat pertempuran kalah di giliran 3.
+- Gambar monster dan warga masih recolor, dan potret rekrutan Chapter 6 masih pengganti.
+
+## 12. Catatan tahap 5 (Aethelgard, story 23-26)
+
+- Kota diduduki, bebas (`ch6_s26_free`), lalu temboknya utuh lagi (`ch6_s26_done`). Persembunyiannya Terowongan Pengungsi, dijaga Kopral Dunn.
+- Tokoh baru bukan Gema: Insinyur Falk (menyerah dan membantu Bramwell) dan Komandan Straub. Gambarnya recolor sementara.
+- Dua pertarungan bos, simulasi party Lv 34 (6 kali tiap baris):
+
+| Lawan | Pemain aktif | Auto Battle |
+|---|---|---|
+| Raksasa Aether Kedua (Lv 37, HP 8000) | menang 6/6, 7-13 ronde | menang 5/6, sekitar 44 ronde |
+| Komandan Straub (Lv 36, HP 6300) dan pasukannya, setelah tahap 7 | menang 6/6, 10-12 ronde (Lv 36) | menang 5/6, 39-45 ronde (Lv 36) |
+
+- Perlengkapan baru: Zirah Tembok Benteng (hadiah bos dan toko), Helm Penjaga Obor, Perisai Batu Terakhir, Sepatu Tukang Batu. Obat baru: Semur Penjaga Tembok dan Bekal Pengepungan.
+
+## 13. Catatan tahap 6 (Misstown dan penutup, story 27-30)
+
+| Dialog | Tempat | Selesai |
+|---|---|---|
+| `ch6_s27_a_cellar` | Ruang bawah gudang Bosko (`MisstownCellar.tscn`) | `ch6_s27_started` |
+| `ch6_s27_b_town` | Pertama kali keluar ke kota | `ch6_s27_town` |
+| `ch6_s27_c_ledger` | Merrick di rumah Pak Orsin; jawabannya Kapal Gagak | `ch6_s27_ledger` |
+| `ch6_s27_d_hatch` | Penjaga palka: surat utang Bosko, atau bertarung | `ch6_s27_done` |
+| `ch6_s28_a_inside`, `_c_corvin`, `_d_found` | Kanal Bawah, layar 1 dan 6 | `ch6_s28_done` |
+| `ch6_s29_a_plan`, `_b_bell` | Persembunyian, lalu lonceng kabut | `ch6_s29_war_won` |
+| `ch6_s29_c_hadrik`, `_d_free` | Ujung dermaga | `ch6_s29_free` |
+| `ch6_s30_a_trial`, `ch6_join_merrick` | Depan balai kota | `ch6_s30_done`, `ch6_north_border_open` |
+| `ch6_s30_b_west_free` | Balairung | `ch6_completed`, layar akhir chapter |
+
+Hasil simulasi (enam pertarungan tiap baris, party Lv 35-36):
+
+| Pertarungan | Aktif | Auto Battle |
+|---|---|---|
+| Induk Lamprey (Lv 38, 7600 HP) | 6/6, 11-12 ronde | 6/6, sekitar 41 ronde |
+| Gubernur Hadrik (Lv 40, 8600 HP) | 6/6, 12-13 ronde | 6/6, 36-38 ronde |
+| War Battle dermaga | 5/5 bila mulut dermaga dijaga | 3/5 bila maju begitu saja |
+
+Belum ada: potret Merrick, Hadrik, dan rekrutan Chapter 6 lain; sprite Hadrik dan Induk Lamprey masih warna ulang tokoh lama.
+
+## 14. Catatan tahap 7 (keseimbangan dan alur penuh)
+
+- **Alur penuh:** story 1-30 dijalankan dalam satu permainan tanpa flag yang dipaksakan, di dua susunan pilihan (jalur mahkota dengan Garrick gugur, dan jalur kursi kosong dengan Garrick selamat). Keduanya sampai ke layar akhir chapter dan merekrut ke-20 tokoh. Kemenangan pertarungan dan War Battle dinyatakan oleh alat ujinya; peluang menangnya diukur terpisah.
+- **Laju level (perhitungan):** mulai Lv 33, dengan sekitar 12 pertarungan acak dan 3 patroli tiap kota, party mencapai sekitar Lv 34,5 setelah Sylvanveil, 35,7 setelah Vaelen, 36,9 setelah Aethelgard, dan 37,8 di akhir.
+- **Komandan Straub** dinaikkan: HP 6300, serangan satu baris, dan jurus tiap giliran kedua.
+- **Percikan menara (story 4):** satu Prism Jelly diganti Lantern Wraith karena dua Prism Jelly menyerap sihir dan laganya sampai 20 ronde. Sekarang 14-15 ronde (aktif), 9-13 (Auto Battle).
+- Simulasi Lv 33 untuk pertarungan Babak 1 yang lain: aktif 6/6 semuanya. Zirah uji (story 9), Induk Bunga Kelabu, dan Raksasa Aether Kedua tidak selesai dalam 45 ronde dengan Auto Battle, jadi pemain perlu memilih aksinya sendiri.
+- Diperbaiki: anggota cadangan yang berbicara sekarang tampil di peta, dan bendera Sabela tidak lagi menulis peringatan data di War Battle.

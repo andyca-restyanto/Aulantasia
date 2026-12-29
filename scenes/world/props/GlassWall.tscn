@@ -1,0 +1,73 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/masonry_2000_700_500.res" id="detail_1"]
+[ext_resource type="Material" path="res://assets/textures/mat_prop_iron.tres" id="prop_iron"]
+
+[sub_resource type="StandardMaterial3D" id="Glass"]
+albedo_color = Color(0.62, 0.74, 0.7, 0.3)
+roughness = 0.15
+transparency = 1
+cull_mode = 2
+metallic_specular = 0.8
+
+[sub_resource type="BoxMesh" id="B_Pane_19619004"]
+material = SubResource("Glass")
+size = Vector3(1.96, 1.9, 0.04)
+
+[sub_resource type="BoxMesh" id="B_Post_008195012"]
+material = ExtResource("prop_iron")
+size = Vector3(0.08, 1.95, 0.12)
+
+[sub_resource type="BoxMesh" id="B_Rail_201016"]
+material = ExtResource("prop_iron")
+size = Vector3(2, 0.1, 0.16)
+
+[sub_resource type="BoxMesh" id="B_Rail_2008014"]
+material = ExtResource("prop_iron")
+size = Vector3(2, 0.08, 0.14)
+
+[sub_resource type="BoxMesh" id="B_Top_201402"]
+material = ExtResource("prop_iron")
+size = Vector3(2, 0.14, 0.2)
+
+[sub_resource type="BoxShape3D" id="Shape"]
+size = Vector3(2, 2.4, 0.5)
+
+[node name="GlassWall" type="StaticBody3D"]
+
+[node name="Base" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+mesh = ExtResource("detail_1")
+
+[node name="Pane" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0)
+mesh = SubResource("B_Pane_19619004")
+cast_shadow = 0
+
+[node name="Post0" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.96, 1.66, 0)
+mesh = SubResource("B_Post_008195012")
+
+[node name="Post1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.66, 0)
+mesh = SubResource("B_Post_008195012")
+
+[node name="Post2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.96, 1.66, 0)
+mesh = SubResource("B_Post_008195012")
+
+[node name="Rail1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+mesh = SubResource("B_Rail_201016")
+
+[node name="Rail2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+mesh = SubResource("B_Rail_2008014")
+
+[node name="Top3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.66, 0)
+mesh = SubResource("B_Top_201402")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+shape = SubResource("Shape")

@@ -8,6 +8,8 @@ class HitResult extends RefCounted:
 	var target: BattleUnit
 	var amount: int = 0
 	var is_heal: bool = false
+	## Penyembuhan yang membangkitkan anggota yang tumbang.
+	var is_revive: bool = false
 	var is_critical: bool = false
 	var is_miss: bool = false
 	var is_blocked: bool = false
@@ -110,6 +112,13 @@ static func create_heal(target: BattleUnit, amount: int) -> HitResult:
 	result.is_heal = true
 	# Hanya HP yang benar-benar pulih.
 	result.amount = clampi(amount, 0, target.get_max_hp() - target.current_hp)
+	return result
+
+
+## Membangkitkan target yang tumbang dengan `hp_ratio` bagian dari HP penuhnya, paling sedikit 1.
+static func create_revive(target: BattleUnit, hp_ratio: float) -> HitResult:
+	var result: HitResult = create_heal(target, maxi(1, roundi(target.get_max_hp() * hp_ratio)))
+	result.is_revive = true
 	return result
 
 

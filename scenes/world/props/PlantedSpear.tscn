@@ -1,0 +1,56 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/textures/mat_prop_wood.tres" id="prop_wood"]
+[ext_resource type="Material" path="res://assets/textures/mat_prop_iron.tres" id="prop_iron"]
+
+[sub_resource type="StandardMaterial3D" id="Ribbon"]
+albedo_color = Color(0.62, 0.16, 0.14, 1)
+roughness = 0.9
+cull_mode = 2
+
+[sub_resource type="CylinderMesh" id="Shaft"]
+material = ExtResource("prop_wood")
+top_radius = 0.028
+bottom_radius = 0.028
+height = 1.9
+radial_segments = 8
+
+[sub_resource type="CylinderMesh" id="Blade"]
+material = ExtResource("prop_iron")
+top_radius = 0.0
+bottom_radius = 0.07
+height = 0.36
+radial_segments = 6
+
+[sub_resource type="BoxMesh" id="B_RibbonA_0301002"]
+material = SubResource("Ribbon")
+size = Vector3(0.3, 0.1, 0.02)
+
+[sub_resource type="BoxMesh" id="B_RibbonB_022008002"]
+material = SubResource("Ribbon")
+size = Vector3(0.22, 0.08, 0.02)
+
+[sub_resource type="BoxShape3D" id="Shape"]
+size = Vector3(0.3, 1.6, 0.3)
+
+[node name="PlantedSpear" type="StaticBody3D"]
+
+[node name="Shaft" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9950, -0.0998, 0, 0.0998, 0.9950, 0, 0, 0, 1, 0, 0.95, 0)
+mesh = SubResource("Shaft")
+
+[node name="Blade" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9950, -0.0998, 0, 0.0998, 0.9950, 0, 0, 0, 1, -0.105, 2.06, 0)
+mesh = SubResource("Blade")
+
+[node name="RibbonA" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9689, 0.2474, 0, -0.2474, 0.9689, 0, 0, 0, 1, 0.06, 1.76, 0.02)
+mesh = SubResource("B_RibbonA_0301002")
+
+[node name="RibbonB" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.8776, 0.4794, 0, -0.4794, 0.8776, 0, 0, 0, 1, 0.03, 1.63, 0.03)
+mesh = SubResource("B_RibbonB_022008002")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("Shape")

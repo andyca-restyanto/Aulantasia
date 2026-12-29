@@ -67,6 +67,11 @@ func _get_locked_notice() -> String:
 			location.has("ferry_dock") and DataManager.read_bool(location, "ferry_dock", false)
 			and FerryRules.should_explain() and not FerryRules.is_open()):
 		return FerryRules.get_blocked_notice()
+	# Alasan yang berganti menurut cerita (`locked_notices`: `condition` dan `key`); yang pertama terpenuhi dipakai.
+	for entry: Variant in location.get("locked_notices", []):
+		var notice: Dictionary = entry if entry is Dictionary else {}
+		if WorldViewRules.is_open(notice, "condition"):
+			return DataManager.read_string(notice, "key", "")
 	return DataManager.read_optional_string(location, "locked_notice")
 
 

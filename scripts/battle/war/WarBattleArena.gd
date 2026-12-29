@@ -712,6 +712,10 @@ func _spawn_unit(unit_key: String, side: WarUnit.Team, wanted: Vector2i) -> void
 ## Pilihan sebelumnya untuk pertempuran ini (`GameState.get_war_supports()`) dipakai lagi, juga saat
 ## mengulang.
 func _ask_unit_setup() -> void:
+	var banner: Dictionary = WarRules.get_banner()
+	if not banner.is_empty():
+		for unit: WarUnit in _allies:
+			unit.apply_banner(banner)
 	var units: Array[WarUnit] = []
 	var has_editable: bool = false
 	for unit: WarUnit in _allies:

@@ -237,6 +237,30 @@
       "defense": 0.25,
       "burn": 0,
       "tile_color": "#b8a88a66"
+    },
+    "F": {
+      "name": "Jalan Frostgate",
+      "move_cost": 1,
+      "defense": 0.15,
+      "burn": 0,
+      "is_goal": true,
+      "tile_color": "#d8b46a66"
+    },
+    "M": {
+      "name": "Barisan Jerami",
+      "move_cost": 0,
+      "defense": 0.0,
+      "burn": 0,
+      "tile_color": "#c89a3a66",
+      "prop_scene": "res://scenes/world/props/HarvestBale.tscn"
+    },
+    "Q": {
+      "name": "Halaman Balai",
+      "move_cost": 1,
+      "defense": 0.15,
+      "burn": 0,
+      "is_goal": true,
+      "tile_color": "#d8b46a66"
     }
   },
   "classes": {
@@ -803,8 +827,136 @@
         "effect": "attack",
         "amount": 3,
         "role": "melee"
+      },
+      "char_ch6_aveline": {
+        "name": "Langkah Anggar",
+        "effect": "attack",
+        "amount": 2,
+        "role": "melee"
+      },
+      "char_ch6_bjarke": {
+        "name": "Dinding Batu",
+        "effect": "defense",
+        "amount": 3,
+        "role": "melee"
+      },
+      "char_ch6_cyrille": {
+        "name": "Badai Guru",
+        "effect": "skill_power",
+        "amount": 0.25,
+        "role": "mage"
+      },
+      "char_ch6_vargha": {
+        "name": "Cakar Merah",
+        "effect": "attack",
+        "amount": 3,
+        "role": "melee"
+      },
+      "char_ch6_seraphine": {
+        "name": "Bara Perawat",
+        "effect": "troops",
+        "amount": 20,
+        "role": "support"
+      },
+      "char_ch6_leoric": {
+        "name": "Barisan Tombak",
+        "effect": "defense",
+        "amount": 3,
+        "role": "melee"
+      },
+      "char_ch6_samir": {
+        "name": "Panah Gurun",
+        "effect": "attack",
+        "amount": 3,
+        "role": "archer"
+      },
+      "char_ch6_thyra": {
+        "name": "Kapak Leluhur",
+        "effect": "attack",
+        "amount": 3,
+        "role": "melee"
+      },
+      "char_ch6_evander": {
+        "name": "Bunga Malam",
+        "effect": "skill_power",
+        "amount": 0.2,
+        "role": "melee"
+      },
+      "char_ch6_brenna": {
+        "name": "Serbuan Padang",
+        "effect": "attack",
+        "amount": 3,
+        "role": "melee"
+      },
+      "char_ch6_isolde": {
+        "name": "Perintah Komandan",
+        "effect": "defense",
+        "amount": 3,
+        "role": "melee"
+      },
+      "char_ch6_melisande": {
+        "name": "Lagu Semangat",
+        "effect": "skill_uses",
+        "amount": 1,
+        "role": "support"
+      },
+      "char_ch6_rikkit": {
+        "name": "Barang Tukaran",
+        "effect": "troops",
+        "amount": 13,
+        "role": "support"
+      },
+      "char_ch6_madoc": {
+        "name": "Latihan Keras",
+        "effect": "attack",
+        "amount": 2,
+        "role": "support"
+      },
+      "char_ch6_hollis": {
+        "name": "Obat Kuat",
+        "effect": "troops",
+        "amount": 22,
+        "role": "support"
+      },
+      "char_ch6_sabela": {
+        "name": "Bendera Baru",
+        "effect": "defense",
+        "amount": 2,
+        "role": "support"
+      },
+      "char_ch6_lunette": {
+        "name": "Bekal Cukup",
+        "effect": "troops",
+        "amount": 20,
+        "role": "support"
+      },
+      "char_ch6_fabrizio": {
+        "name": "Jalan Rahasia",
+        "effect": "attack",
+        "amount": 2,
+        "role": "support"
+      },
+      "char_ch6_ysmay": {
+        "name": "Tanda Bintang",
+        "effect": "skill_power",
+        "amount": 0.2,
+        "role": "support"
+      },
+      "char_ch6_merrick": {
+        "name": "Catatan Lama",
+        "effect": "defense",
+        "amount": 2,
+        "role": "support"
       }
-    }
+    },
+    "extra_slots": [
+      {
+        "condition": {
+          "recruited": "char_ch6_lunette"
+        },
+        "amount": 1
+      }
+    ]
   },
   "units": {
     "hero_01": {
@@ -1369,6 +1521,127 @@
       "defense": 10,
       "attack_style": "spear",
       "soldier_id": "npc_ch5_raven_soldier"
+    },
+    "char_ch6_aveline": {
+      "actor_id": "char_ch6_aveline",
+      "name": "Pasukan Aveline",
+      "class": "infantry",
+      "attack": 14,
+      "defense": 10,
+      "attack_style": "blade",
+      "skill": "ambush",
+      "soldier_id": "npc_ch4_brineport_guild_guard"
+    },
+    "char_ch6_bjarke": {
+      "actor_id": "char_ch6_bjarke",
+      "name": "Penambang Bjarke",
+      "class": "heavy",
+      "attack": 13,
+      "defense": 15,
+      "attack_style": "hammer",
+      "skill": "bulwark",
+      "soldier_id": "npc_ch5_cinder_stoker"
+    },
+    "char_ch6_cyrille": {
+      "actor_id": "char_ch6_cyrille",
+      "name": "Penyihir Petir Cyrille",
+      "class": "mages",
+      "attack": 15,
+      "defense": 8,
+      "attack_style": "wind_orb",
+      "skill": "flame",
+      "soldier_id": "npc_ch4_oakhaven_hollow_villager"
+    },
+    "char_ch6_vargha": {
+      "actor_id": "char_ch6_vargha",
+      "name": "Kawanan Vargha",
+      "class": "infantry",
+      "attack": 15,
+      "defense": 10,
+      "attack_style": "claw",
+      "skill": "ambush",
+      "soldier_id": "npc_ch4_lycan_citizen"
+    },
+    "char_ch6_seraphine": {
+      "actor_id": "char_ch6_seraphine",
+      "name": "Perawat Seraphine",
+      "class": "mages",
+      "attack": 10,
+      "defense": 10,
+      "attack_style": "fire_orb",
+      "skill": "first_aid",
+      "soldier_id": "npc_ch4_oakhaven_hollow_villager"
+    },
+    "char_ch6_leoric": {
+      "actor_id": "char_ch6_leoric",
+      "name": "Tombak Leoric",
+      "class": "heavy",
+      "attack": 14,
+      "defense": 14,
+      "attack_style": "spear",
+      "skill": "bulwark",
+      "soldier_id": "npc_ch4_dawnspire_bastion_guard"
+    },
+    "char_ch6_samir": {
+      "actor_id": "char_ch6_samir",
+      "name": "Pemanah Samir",
+      "class": "archers",
+      "attack": 14,
+      "defense": 9,
+      "attack_style": "bow",
+      "skill": "volley",
+      "soldier_id": "npc_ch5_dust_tarek"
+    },
+    "char_ch6_thyra": {
+      "actor_id": "char_ch6_thyra",
+      "name": "Kapak Thyra",
+      "class": "heavy",
+      "attack": 15,
+      "defense": 13,
+      "attack_style": "cleave",
+      "skill": "rally",
+      "soldier_id": "npc_ch5_deep_miner"
+    },
+    "char_ch6_evander": {
+      "actor_id": "char_ch6_evander",
+      "name": "Pasukan Evander",
+      "class": "infantry",
+      "attack": 15,
+      "defense": 11,
+      "attack_style": "blade",
+      "skill": "ambush",
+      "soldier_id": "npc_ch5_raven_porter"
+    },
+    "char_ch6_brenna": {
+      "actor_id": "char_ch6_brenna",
+      "name": "Kavaleri Brenna",
+      "class": "cavalry",
+      "attack": 14,
+      "defense": 11,
+      "attack_style": "spear",
+      "skill": "charge",
+      "soldier_id": "npc_vaelen_rider"
+    },
+    "char_ch6_isolde": {
+      "actor_id": "char_ch6_isolde",
+      "name": "Garda Isolde",
+      "class": "heavy",
+      "attack": 13,
+      "defense": 15,
+      "attack_style": "blade",
+      "skill": "rally",
+      "soldier_id": "npc_aethelgard_armorer"
+    }
+  },
+  "banners": {
+    "ch6_banner_sun": {
+      "attack": 1
+    },
+    "ch6_banner_tree": {
+      "defense": 1
+    },
+    "ch6_banner_bird": {
+      "move": 1
     }
   }
 }

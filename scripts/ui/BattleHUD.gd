@@ -133,7 +133,8 @@ func _show_commands() -> void:
 	if not can_attack:
 		_message_label.text += " " + _get_text("messages", "out_of_reach")
 	_set_enabled(_attack_button, can_attack)
-	_set_enabled(_rune_button, _actor.get_spells().any(_actor.can_cast))
+	_set_enabled(_rune_button, _actor.get_spells().any(
+		func(spell: Dictionary) -> bool: return _turn_manager.is_spell_usable(_actor, spell)))
 	_set_enabled(_item_button, not GameState.get_battle_item_ids().is_empty())
 	_set_enabled(_unite_button, not _turn_manager.get_available_unites(_actor).is_empty())
 	if _turn_manager.can_flee():
@@ -174,7 +175,7 @@ func _add_spell_option(spell: Dictionary) -> void:
 		"name": DataManager.read_string(spell, "name", ""),
 		"charges": _actor.spell_charges[level - 1],
 		"max_charges": _actor.max_spell_charges[level - 1],
-	}), BattleAction.Type.RUNE, spell, _show_spells, _actor.can_cast(spell))
+	}), BattleAction.Type.RUNE, spell, _show_spells, _turn_manager.is_spell_usable(_actor, spell))
 
 
 func _add_header(text: String) -> void:
@@ -327,6 +328,8 @@ func _describe_action(
 			result_key = "miss"
 		elif result.is_blocked:
 			result_key = "block"
+		elif result.is_revive:
+			result_key = "revived"
 		elif result.is_heal:
 			result_key = "heal"
 		parts.append(_get_text("messages", result_key).format({

@@ -141,6 +141,11 @@ var key_items: Array[String]:
 	get:
 		return get_owned_item_ids(CATEGORY_KEY)
 
+## Gema yang gugur di cerita, urut waktunya (lihat `lose_character()`). Hanya untuk dibaca.
+var fallen_members: Array[String]:
+	get:
+		return _fallen_members.duplicate()
+
 ## Nomor chapter terakhir yang tamat; 0 di awal permainan.
 var completed_chapter: int = 0
 
@@ -176,6 +181,8 @@ var _roster: Dictionary[String, CharacterState] = {}
 var _party_slots: Array[String] = []
 ## Anggota roster yang hanya bergabung sementara (lihat `RECRUIT_GUEST`), termasuk yang sedang dipinjam cerita.
 var _guest_ids: Array[String] = []
+## Anggota yang gugur di cerita: bukan bagian roster lagi dan tidak bisa direkrut ulang.
+var _fallen_members: Array[String] = []
 ## Isi `get_story_guests()` terakhir yang sudah diumumkan.
 var _last_story_guests: Array[String] = []
 ## Anggota yang sedang dipinjam cerita (lihat `remove_temporarily()`): ID -> slot asalnya.
@@ -215,6 +222,7 @@ func reset_new_game() -> void:
 	_roster.clear()
 	_guest_ids.clear()
 	_absent_members.clear()
+	_fallen_members.clear()
 	_pending_party_choices.clear()
 	_story_swaps.clear()
 	_reserve_overflow.clear()
@@ -317,6 +325,7 @@ func save_game(slot_id: int) -> bool:
 		"party_slots": _party_slots,
 		"guest_party": _guest_ids,
 		"absent_members": _absent_members,
+		"fallen_members": _fallen_members,
 		"castle_spots": castle_spots,
 		"defeated_monsters": _defeated_monsters,
 		"items": _item_counts,
@@ -389,6 +398,12 @@ func load_game(slot_id: int) -> bool:
 		DataManager.read_vector3(saved_world, "position", Vector3.ZERO)
 		if saved_world.has("position") else Vector3.ZERO)
 	_restore_roster(data["roster"])
+	_fallen_members.clear()
+	# Simpanan dari sebelum ada anggota yang bisa gugur tidak punya kunci ini.
+	if data.has("fallen_members"):
+		for fallen_id: Variant in DataManager.read_array(data, "fallen_members"):
+			if DataManager.has_entry("characters", str(fallen_id)):
+				_fallen_members.append(str(fallen_id))
 	_guest_ids.clear()
 	for guest_id: Variant in data["guest_party"]:
 		if is_recruited(str(guest_id)) and _guest_ids.size() < GUEST_SIZE:
@@ -696,8 +711,8 @@ func get_character_state(character_id: String) -> CharacterState:
 ## - `RECRUIT_GUEST`: masuk `guest_party` sampai `remove_guest()`; paling banyak `GUEST_SIZE` orang.
 ## Levelnya menyamai rata-rata party aktif agar anggota baru tidak tertinggal. Guest yang direkrut
 ## lagi sebagai Aliansi menjadi anggota tetap.
-## Mengembalikan `false` jika sudah direkrut, tidak dikenal, tidak bisa direkrut, atau tempat Guest
-## sudah penuh.
+## Mengembalikan `false` jika sudah direkrut, sudah gugur, tidak dikenal, tidak bisa direkrut, atau
+## tempat Guest sudah penuh.
 func recruit_character(character_id: String, recruit_type: String = RECRUIT_ALLIANCE) -> bool:
 	if recruit_type != RECRUIT_ALLIANCE and recruit_type != RECRUIT_GUEST:
 		push_warning("GameState: tipe rekrutmen '%s' tidak dikenal." % recruit_type)
@@ -711,7 +726,7 @@ func recruit_character(character_id: String, recruit_type: String = RECRUIT_ALLI
 		EventBus.character_recruited.emit(character_id, recruit_type)
 		_join_party(character_id)
 		return true
-	if is_recruited(character_id) or data.is_empty():
+	if is_recruited(character_id) or is_fallen(character_id) or data.is_empty():
 		return false
 	if not DataManager.read_bool(data, "recruitable", false):
 		push_warning("GameState: karakter '%s' tidak bisa direkrut." % character_id)
@@ -758,6 +773,50 @@ func remove_guest(character_id: String) -> bool:
 	return true
 
 
+## `true` bila karakter ini gugur di cerita.
+func is_fallen(character_id: String) -> bool:
+	return _fallen_members.has(character_id)
+
+
+## Gema yang pernah menjawab panggilan, termasuk yang gugur. Dipakai syarat level kastil dan sihir
+## Raiden supaya keduanya tidak mundur; jumlah Gema yang tampil tetap `recruited_echoes`.
+func get_gathered_echo_count() -> int:
+	return recruited_echoes.size() + _fallen_members.size()
+
+
+## Anggota tetap gugur di cerita (aksi dialog `lose_character`): ia hilang selamanya dari party, bar,
+## markas, Resonansi, dan War Battle. Perlengkapan dan Rune yang bisa dilepas kembali ke tas; Rune
+## terkunci ikut hilang bersamanya.
+func lose_character(character_id: String) -> bool:
+	if (
+			not is_recruited(character_id) or is_guest(character_id)
+			or character_id == get_protagonist_id()):
+		push_warning("GameState: '%s' tidak bisa gugur." % character_id)
+		return false
+	if not _vacate_party_slot(character_id):
+		return false
+	var state: CharacterState = _roster[character_id]
+	for item_id: String in state.equipped_gear.values():
+		if not item_id.is_empty():
+			add_item(item_id)
+	for rune_id: String in state.equipped_runes.values():
+		if not rune_id.is_empty() and not RuneRules.is_rune_locked(rune_id):
+			add_rune(rune_id)
+	_roster.erase(character_id)
+	_fallen_members.append(character_id)
+	_absent_members.erase(character_id)
+	_pending_party_choices.erase(character_id)
+	_reserve_overflow.erase(character_id)
+	castle_spots.erase(character_id)
+	_story_swaps = _story_swaps.filter(
+		func(swap: Dictionary) -> bool: return not swap.values().has(character_id))
+	# Susunan pendukung lama bisa memuatnya, jadi pertempuran berikutnya diatur dari awal.
+	_war_supports.clear()
+	EventBus.party_changed.emit(get_party_slots())
+	_seat_story_members()
+	return true
+
+
 ## Statistik karakter di levelnya sekarang, termasuk bonus perlengkapan dan hidangan Jossa.
 func get_total_stats(state: CharacterState) -> Dictionary[String, int]:
 	var stats: Dictionary[String, int] = GearRules.get_total_stats(
@@ -771,14 +830,34 @@ func get_total_stats(state: CharacterState) -> Dictionary[String, int]:
 ## Membagikan EXP kemenangan: penuh untuk `survivor_ids` dan sebagian untuk `reserve_party`
 ## (`reserve_experience_ratio`). Anggota aktif yang tumbang, yang menunggu di bar markas, yang
 ## sedang pergi, dan Guest tidak mendapat apa-apa.
-func give_battle_experience(amount: int, survivor_ids: Array[String]) -> void:
+##
+## `catches_up` (latihan Madoc): yang levelnya di bawah anggota tertinggi mendapat tambahan per selisih
+## level (`training` di `battle_rules.json`).
+func give_battle_experience(
+		amount: int, survivor_ids: Array[String], catches_up: bool = false) -> void:
+	var highest_level: int = 0
+	if catches_up:
+		for character_id: String in active_party + reserve_party:
+			highest_level = maxi(highest_level, _roster[character_id].level)
 	for character_id: String in survivor_ids:
 		if active_party.has(character_id):
-			_add_experience(_roster[character_id], amount)
+			_add_experience(
+				_roster[character_id],
+				roundi(amount * _get_catch_up_factor(_roster[character_id], highest_level)))
 	var ratio: float = DataManager.read_float(
 		DataManager.get_entry("battle_rules", "leveling"), "reserve_experience_ratio", 0.0)
 	for character_id: String in reserve_party:
-		_add_experience(_roster[character_id], roundi(amount * ratio))
+		_add_experience(
+			_roster[character_id],
+			roundi(amount * ratio * _get_catch_up_factor(_roster[character_id], highest_level)))
+
+
+func _get_catch_up_factor(state: CharacterState, highest_level: int) -> float:
+	var rules: Dictionary = DataManager.get_entry("battle_rules", "training")
+	return minf(
+		1.0 + maxi(0, highest_level - state.level)
+			* DataManager.read_float(rules, "bonus_per_missing_level", 0.0),
+		DataManager.read_float(rules, "maximum_factor", 1.0))
 
 
 ## Saat naik level, HP bertambah sebesar kenaikan batasnya dan spell charge terisi penuh.
@@ -798,6 +877,43 @@ func _add_experience(state: CharacterState, amount: int) -> void:
 	state.current_hp += _get_max_hp(state) - old_max_hp
 	state.spell_charges = get_max_spell_charges(state)
 	EventBus.character_leveled_up.emit(state.character_id, state.level)
+
+
+## Bagian set yang bisa diberikan kepada Rikkit: ada di tas, dan masih punya kembarannya di tas atau
+## sedang dipakai seseorang.
+func get_barter_offers() -> Array[String]:
+	return _get_set_pieces().filter(func(item_id: String) -> bool:
+		return get_item_count(item_id) > 0 and get_item_count(item_id) + _count_worn(item_id) > 1)
+
+
+## Bagian set yang belum dimiliki sama sekali.
+func get_barter_wishes() -> Array[String]:
+	return _get_set_pieces().filter(func(item_id: String) -> bool:
+		return get_item_count(item_id) + _count_worn(item_id) == 0)
+
+
+## Menukar satu bagian set yang dobel dengan yang belum dimiliki. `false` tanpa perubahan bila tidak bisa.
+func barter_gear(given_id: String, wanted_id: String) -> bool:
+	if not get_barter_offers().has(given_id) or not get_barter_wishes().has(wanted_id):
+		return false
+	remove_item(given_id)
+	return add_item(wanted_id)
+
+
+func _get_set_pieces() -> Array[String]:
+	return DataManager.get_ids(DataManager.ITEM_TABLE).filter(
+		func(item_id: String) -> bool: return not GearRules.get_set_id(item_id).is_empty())
+
+
+func _count_worn(item_id: String) -> int:
+	var count: int = 0
+	for state: CharacterState in _roster.values():
+		count += state.equipped_gear.values().count(item_id)
+	return count
+
+
+func get_average_level() -> int:
+	return _get_average_level()
 
 
 func _get_average_level() -> int:
@@ -874,20 +990,21 @@ func heal_all_party() -> void:
 func pass_night() -> void:
 	heal_all_party()
 	castle_spots.clear()
-	_grow_garden()
-	for meal_flag: String in CastleRules.get_meal_flags():
-		if get_flag(meal_flag):
-			set_flag(meal_flag, false)
+	_grow_overnight(CastleRules.get_garden())
+	_grow_overnight(CastleRules.get_expedition())
+	for daily_flag: String in CastleRules.get_meal_flags() + CastleRules.get_nightly_flags():
+		if get_flag(daily_flag):
+			set_flag(daily_flag, false)
 	if CastleRules.is_owned():
 		set_flag(CastleRules.NIGHT_FLAG)
 
 
-## Kebun Oswin tumbuh satu tahap tiap bermalam sejak ditanami (`garden` di `castle.json`).
-func _grow_garden() -> void:
-	var garden: Dictionary = CastleRules.get_garden()
-	if not get_flag(DataManager.read_string(garden, "planted_flag", "")):
+## Maju satu tahap tiap bermalam sejak `planted_flag` menyala: kebun Oswin (`garden` di `castle.json`)
+## dan ekspedisi Fabrizio (`expedition`).
+func _grow_overnight(data: Dictionary) -> void:
+	if not get_flag(DataManager.read_string(data, "planted_flag", "")):
 		return
-	for stage_flag: Variant in DataManager.read_array(garden, "stage_flags"):
+	for stage_flag: Variant in DataManager.read_array(data, "stage_flags"):
 		if not get_flag(str(stage_flag)):
 			set_flag(str(stage_flag))
 			return
@@ -1643,8 +1760,13 @@ func is_condition_met(condition: Dictionary) -> bool:
 			"recruited":
 				if not is_recruited(target):
 					return false
+			# Yang gugur pernah direkrut, jadi ajakan bergabungnya tidak muncul lagi.
 			"not_recruited":
-				if is_recruited(target):
+				if is_recruited(target) or is_fallen(target):
+					return false
+			# Ikut bepergian: di party aktif atau cadangan (bukan di bar, markas, atau dipinjam cerita).
+			"in_party":
+				if not active_party.has(target) and not reserve_party.has(target):
 					return false
 			"required_item":
 				if get_item_count(target) <= 0:
@@ -1711,6 +1833,8 @@ func _apply_action(action: Dictionary) -> void:
 				RECRUIT_ALLIANCE if recruit_type.is_empty() else recruit_type)
 		"remove_guest":
 			remove_guest(DataManager.read_string(action, "target_id", ""))
+		"lose_character":
+			lose_character(DataManager.read_string(action, "target_id", ""))
 		"temp_remove_party":
 			remove_temporarily(DataManager.read_string(action, "target_id", ""))
 		"return_party":
@@ -1761,6 +1885,9 @@ func _apply_action(action: Dictionary) -> void:
 		"open_castle_lift":
 			# Ditunda agar dialog yang memintanya sempat ditutup lebih dulu.
 			EventBus.castle_lift_requested.emit.call_deferred()
+		"open_barter":
+			# Ditunda agar dialog yang memintanya sempat ditutup lebih dulu.
+			EventBus.barter_requested.emit.call_deferred()
 		"move_weights":
 			EventBus.weights_move_requested.emit(
 				DataManager.read_string(action, "place", ""), DataManager.read_int(action, "amount", 0))
@@ -1813,7 +1940,7 @@ func is_spell_unlocked(spell: Dictionary) -> bool:
 		"flag":
 			return get_flag(DataManager.read_string(condition, "flag_name", ""))
 		"echo_count":
-			return recruited_echoes.size() >= DataManager.read_int(condition, "required_count", 0)
+			return get_gathered_echo_count() >= DataManager.read_int(condition, "required_count", 0)
 	push_warning("GameState: unlock_condition '%s' tidak dikenal." % type)
 	return false
 

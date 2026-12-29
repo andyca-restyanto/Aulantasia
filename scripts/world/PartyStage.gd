@@ -1,6 +1,6 @@
 class_name PartyStage
 extends Node3D
-## Memunculkan anggota party aktif dan Guest hanya selama dialog yang melibatkan mereka. Saat
+## Memunculkan anggota party (aktif dan cadangan) dan Guest hanya selama dialog yang melibatkan mereka. Saat
 ## menjelajah, yang tampil di peta hanya tokoh utama.
 ##
 ## Begitu dialog dimulai, setiap anggota yang punya baris di dialog itu melangkah keluar dari posisi
@@ -49,9 +49,11 @@ func _ready() -> void:
 
 
 ## Anggota party, Guest, dan spesialis markas yang berbicara di dialog itu, urut kemunculannya.
+## Cadangan ikut dihitung karena syarat `in_party` juga terpenuhi olehnya.
 func _get_speaking_members(dialogue_id: String) -> Array[String]:
 	var party: Array[String] = (
-		GameState.active_party + GameState.guest_party + GameState.hq_specialists)
+		GameState.active_party + GameState.reserve_party + GameState.guest_party
+		+ GameState.hq_specialists)
 	var speakers: Array[String] = []
 	for node: Variant in DataManager.read_array(DataManager.get_dialogue(dialogue_id), "nodes"):
 		if not node is Dictionary:

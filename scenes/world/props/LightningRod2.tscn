@@ -1,0 +1,54 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/drum_360_300_240.res" id="detail_1"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/pole_90_70_1500.res" id="detail_2"]
+[sub_resource type="StandardMaterial3D" id="copper"]
+albedo_color = Color(0.85, 0.45, 0.22, 1)
+metallic = 0.6
+roughness = 0.35
+
+[sub_resource type="TorusMesh" id="ring"]
+inner_radius = 0.12
+outer_radius = 0.24
+material = SubResource("copper")
+
+[sub_resource type="StandardMaterial3D" id="gem"]
+albedo_color = Color(0.5, 0.66, 0.8, 1)
+roughness = 0.2
+
+[sub_resource type="PrismMesh" id="tip"]
+size = Vector3(0.3, 0.42, 0.3)
+material = SubResource("gem")
+
+[sub_resource type="CylinderShape3D" id="shape"]
+radius = 0.36
+height = 1.6
+
+
+[node name="LightningRod2" type="Node3D"]
+
+[node name="Foot" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
+mesh = ExtResource("detail_1")
+
+[node name="Pole" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+mesh = ExtResource("detail_2")
+
+[node name="Tip" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.88, 0)
+mesh = SubResource("tip")
+
+[node name="Ring1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.62, 0)
+mesh = SubResource("ring")
+
+[node name="Ring2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.98, 0)
+mesh = SubResource("ring")
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("shape")

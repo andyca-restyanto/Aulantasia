@@ -324,6 +324,9 @@ func _get_delta() -> float:
 
 
 func _is_on_screen(place: Vector3) -> bool:
+	# Peta bisa berganti selagi pemerannya masih berjalan.
+	if not is_inside_tree():
+		return false
 	var camera: Camera3D = get_viewport().get_camera_3d()
 	if camera == null:
 		return false

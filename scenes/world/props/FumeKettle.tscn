@@ -1,0 +1,73 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/trunk_500_400_120.res" id="detail_1"]
+[ext_resource type="Material" path="res://assets/textures/mat_prop_iron.tres" id="prop_iron"]
+[ext_resource type="Material" path="res://assets/textures/mat_prop_bronze.tres" id="prop_bronze"]
+[ext_resource type="Material" path="res://assets/textures/mat_charred.tres" id="charred"]
+
+[sub_resource type="CylinderMesh" id="Pot"]
+material = ExtResource("prop_bronze")
+top_radius = 0.62
+bottom_radius = 0.42
+height = 0.7
+radial_segments = 18
+
+[sub_resource type="TorusMesh" id="Rim"]
+material = ExtResource("prop_iron")
+inner_radius = 0.56
+outer_radius = 0.68
+rings = 20
+ring_segments = 8
+
+[sub_resource type="StandardMaterial3D" id="BrewMat"]
+albedo_color = Color(0.32, 0.34, 0.3, 1)
+roughness = 0.2
+
+[sub_resource type="CylinderMesh" id="Brew"]
+material = SubResource("BrewMat")
+top_radius = 0.57
+bottom_radius = 0.57
+height = 0.04
+radial_segments = 18
+
+[sub_resource type="BoxMesh" id="B_Leg_00805008"]
+material = ExtResource("prop_iron")
+size = Vector3(0.08, 0.5, 0.08)
+
+[sub_resource type="BoxShape3D" id="Shape"]
+size = Vector3(1.3, 1.2, 1.3)
+
+[node name="FumeKettle" type="StaticBody3D"]
+
+[node name="Pot" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
+mesh = SubResource("Pot")
+
+[node name="Rim" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.07, 0)
+mesh = SubResource("Rim")
+
+[node name="Brew" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.02, 0)
+mesh = SubResource("Brew")
+
+[node name="Leg0" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.368585, 0.25, 0.201359)
+mesh = SubResource("B_Leg_00805008")
+
+[node name="Leg1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.358588, 0.25, 0.218666)
+mesh = SubResource("B_Leg_00805008")
+
+[node name="Leg2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0102424, 0.25, -0.419875)
+mesh = SubResource("B_Leg_00805008")
+
+[node name="Coals" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
+mesh = ExtResource("detail_1")
+surface_material_override/0 = ExtResource("charred")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("Shape")

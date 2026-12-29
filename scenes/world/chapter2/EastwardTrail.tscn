@@ -32,6 +32,9 @@
 [ext_resource type="Script" path="res://scripts/world/ActorCompanionCutscene.gd" id="actorcompanion"]
 [ext_resource type="PackedScene" path="res://scenes/world/NPC.tscn" id="npc"]
 [ext_resource type="Script" path="res://scripts/world/CameraZone.gd" id="camerazone"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/TunnelMouth.tscn" id="tunnelmouth"]
+[ext_resource type="Script" path="res://scripts/world/SlidingPropCutscene.gd" id="slidingprop"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/StepDust.tscn" id="stepdust"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1"]
 size = Vector3(110, 1, 110)
@@ -93,6 +96,9 @@ size = Vector3(1, 2, 4.4)
 
 [sub_resource type="BoxShape3D" id="BoxLyraCameraZone"]
 size = Vector3(5, 2, 4.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rootexit"]
+size = Vector3(1, 2, 2.4)
 
 [node name="EastwardTrail" instance=ExtResource("1_fieldbase")]
 map_id = "eastward_trail"
@@ -527,3 +533,29 @@ shape = SubResource("BoxLyraCameraZone")
 
 [node name="Tent3" parent="Props" instance=ExtResource("11_tent")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 0, -2.2)
+
+[node name="RootTunnel" parent="Props" instance=ExtResource("tunnelmouth")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -25.9, 0, -0.2)
+
+[node name="RootExit" type="Area3D" parent="Story"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.1, 0, -0.2)
+collision_layer = 0
+monitorable = false
+script = ExtResource("25_mapexit")
+target_scene_path = "res://scenes/world/chapter6/interiors/SylvanveilHollow.tscn"
+spawn_id = "from_trail"
+required_flag = "ch6_s15_roots_open"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/RootExit"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_rootexit")
+
+[node name="RootsOpen" type="Node3D" parent="Story" node_paths=PackedStringArray("prop", "camera_rig")]
+script = ExtResource("slidingprop")
+cutscene_id = "ch6_roots_open"
+prop = NodePath("../../Props/CollapsedTunnel")
+slide_offset = Vector3(0, -5.6, 0)
+slide_seconds = 2.4
+moved_flag = "ch6_s15_roots_open"
+camera_rig = NodePath("../../CameraRig")
+dust_scene = ExtResource("stepdust")

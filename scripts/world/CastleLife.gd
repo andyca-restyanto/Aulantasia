@@ -635,6 +635,9 @@ func _on_event_bus_dialogue_started(_dialogue_id: String) -> void:
 
 
 func _on_event_bus_dialogue_finished(_dialogue_id: String) -> void:
+	# Dialog yang pindah peta sudah melepas node ini dari tree.
+	if not is_inside_tree():
+		return
 	# DialogueGestures menghentikan napas pemerannya di sinyal yang sama.
 	await get_tree().process_frame
 	for routine: Routine in _routines:

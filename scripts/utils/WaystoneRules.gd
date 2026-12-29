@@ -17,9 +17,13 @@ static func get_open_regions() -> Array[Dictionary]:
 		var region: Dictionary = entry if entry is Dictionary else {}
 		if not WorldViewRules.is_open(region, "condition"):
 			continue
+		# Syarat tambahan per kota (`town_conditions`), mis. kota yang masih diduduki musuh.
+		var conditions: Dictionary = region.get("town_conditions", {})
 		var towns: Array[String] = []
 		for town: Variant in DataManager.read_array(region, "towns"):
-			if not get_destination(str(town)).is_empty():
+			if (
+					WorldViewRules.is_open(conditions, str(town))
+					and not get_destination(str(town)).is_empty()):
 				towns.append(str(town))
 		if not towns.is_empty():
 			open_regions.append({"name": DataManager.read_string(region, "name", ""), "towns": towns})

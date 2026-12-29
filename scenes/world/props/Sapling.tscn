@@ -1,0 +1,121 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/textures/mat_leaf.tres" id="leaf"]
+[ext_resource type="Material" path="res://assets/textures/mat_leaf_shell.tres" id="leaf_shell"]
+[ext_resource type="Material" path="res://assets/textures/mat_dirt.tres" id="dirt"]
+[ext_resource type="Material" path="res://assets/textures/mat_prop_bark.tres" id="prop_bark"]
+[ext_resource type="Material" path="res://assets/textures/mat_prop_wood.tres" id="prop_wood"]
+[ext_resource type="Material" path="res://assets/textures/mat_prop_rope.tres" id="prop_rope"]
+
+[sub_resource type="CylinderMesh" id="Mound"]
+material = ExtResource("dirt")
+top_radius = 0.4
+bottom_radius = 0.62
+height = 0.16
+radial_segments = 14
+
+[sub_resource type="CylinderMesh" id="Trunk"]
+material = ExtResource("prop_bark")
+top_radius = 0.035
+bottom_radius = 0.06
+height = 0.95
+radial_segments = 8
+
+[sub_resource type="BoxMesh" id="B_Stake_00509005"]
+material = ExtResource("prop_wood")
+size = Vector3(0.05, 0.9, 0.05)
+
+[sub_resource type="BoxMesh" id="B_Tie_024004008"]
+material = ExtResource("prop_rope")
+size = Vector3(0.24, 0.04, 0.08)
+
+[sub_resource type="SphereMesh" id="Leaf0"]
+material = ExtResource("leaf")
+radius = 0.32
+height = 0.54
+radial_segments = 10
+rings = 5
+
+[sub_resource type="SphereMesh" id="Shell0"]
+material = ExtResource("leaf_shell")
+radius = 0.36
+height = 0.6
+radial_segments = 10
+rings = 5
+
+[sub_resource type="SphereMesh" id="Leaf1"]
+material = ExtResource("leaf")
+radius = 0.22399999999999998
+height = 0.378
+radial_segments = 10
+rings = 5
+
+[sub_resource type="SphereMesh" id="Shell1"]
+material = ExtResource("leaf_shell")
+radius = 0.252
+height = 0.42
+radial_segments = 10
+rings = 5
+
+[sub_resource type="SphereMesh" id="Leaf2"]
+material = ExtResource("leaf")
+radius = 0.2304
+height = 0.38880000000000003
+radial_segments = 10
+rings = 5
+
+[sub_resource type="SphereMesh" id="Shell2"]
+material = ExtResource("leaf_shell")
+radius = 0.2592
+height = 0.432
+radial_segments = 10
+rings = 5
+
+[sub_resource type="BoxShape3D" id="Shape"]
+size = Vector3(0.7, 1.2, 0.7)
+
+[node name="Sapling" type="StaticBody3D"]
+
+[node name="Mound" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+mesh = SubResource("Mound")
+
+[node name="Trunk" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+mesh = SubResource("Trunk")
+
+[node name="Stake" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9928, -0.1197, 0, 0.1197, 0.9928, 0, 0, 0, 1, 0.18, 0.5, 0)
+mesh = SubResource("B_Stake_00509005")
+
+[node name="Tie" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08, 0.72, 0)
+mesh = SubResource("B_Tie_024004008")
+
+[node name="Crown0" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+mesh = SubResource("Leaf0")
+
+[node name="CrownShell0" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+mesh = SubResource("Shell0")
+
+[node name="Crown1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.22, 1.02, 0.06)
+mesh = SubResource("Leaf1")
+
+[node name="CrownShell1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.22, 1.02, 0.06)
+mesh = SubResource("Shell1")
+
+[node name="Crown2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22, 1.06, -0.04)
+mesh = SubResource("Leaf2")
+
+[node name="CrownShell2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22, 1.06, -0.04)
+mesh = SubResource("Shell2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("Shape")

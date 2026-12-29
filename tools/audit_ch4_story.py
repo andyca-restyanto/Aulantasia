@@ -1,6 +1,6 @@
-"""Audit statis story Chapter 4 atau 5: flag, pemicu scene, tujuan pintu, spawn, dan missable.
+"""Audit statis story Chapter 4, 5, atau 6: flag, pemicu scene, tujuan pintu, spawn, dan missable.
 
-Jalankan dari root proyek: python tools/audit_ch4_story.py [--chapter 5] (bawaannya Chapter 4).
+Jalankan dari root proyek: python tools/audit_ch4_story.py [--chapter 5|6] (bawaannya Chapter 4).
 Tidak mengubah file apa pun. "Dibaca tetapi tidak pernah dinyalakan" berarti tahap yang
 menunggu flag itu belum bisa dicapai: kontennya belum dibuat, atau namanya salah ketik.
 """
@@ -12,7 +12,7 @@ if '--chapter' in ARGS:
     CHAPTER = int(ARGS[at + 1])
     del ARGS[at:at + 2]
 CH = f'ch{CHAPTER}'
-CONTINENT = {4: 'eastern_map', 5: 'southern_map'}[CHAPTER]
+CONTINENT = {4: 'eastern_map', 5: 'southern_map', 6: 'central_map'}[CHAPTER]
 ROOT = ARGS[0] if ARGS else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 J = lambda n: json.load(open(os.path.join(ROOT, 'data/json', n), encoding='utf-8'))
 

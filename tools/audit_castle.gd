@@ -9,7 +9,9 @@ extends Node
 const SCENES: Array[String] = [
 	"res://scenes/castle/CastleFloor1.tscn", "res://scenes/castle/CastleFloor2.tscn",
 	"res://scenes/castle/CastleFloor3.tscn", "res://scenes/castle/CastleFloor4.tscn",
-	"res://scenes/castle/CastleBasement.tscn", "res://scenes/castle/CastleRuneShop.tscn"]
+	"res://scenes/castle/CastleBasement.tscn", "res://scenes/castle/CastleRuneShop.tscn",
+	"res://scenes/castle/CastleTraining.tscn", "res://scenes/castle/CastleArchery.tscn",
+	"res://scenes/castle/CastleBar.tscn"]
 const FLAGS: Array[String] = [
 	"ch3_council_exposed", "ch4_hollow_cleared", "ch4_brineport_sealed", "ch4_howlfen_siege_won",
 	"ch4_mine_sealed", "ch4_completed", "ch5_gate_cleared", "ch5_amberfield_cleared",

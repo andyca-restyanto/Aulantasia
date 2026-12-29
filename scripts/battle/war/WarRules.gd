@@ -35,9 +35,23 @@ static func get_skill(skill_key: String) -> Dictionary:
 	return DataManager.read_dict(DataManager.get_entry(TABLE, "skills"), skill_key)
 
 
-## Banyaknya slot pendukung tiap pasukan yang bisa diatur (`setup.support_slots`).
+## Banyaknya slot pendukung tiap pasukan yang bisa diatur: `setup.support_slots`, ditambah
+## `extra_slots` yang syaratnya terpenuhi (Lunette sudah direkrut).
 static func get_support_slots() -> int:
-	return maxi(0, DataManager.read_int(_get_setup(), "support_slots", 0))
+	var slots: int = DataManager.read_int(_get_setup(), "support_slots", 0)
+	for entry: Variant in DataManager.read_array(_get_setup(), "extra_slots"):
+		if entry is Dictionary and GameState.is_condition_met(DataManager.read_dict(entry, "condition")):
+			slots += DataManager.read_int(entry, "amount", 0)
+	return maxi(0, slots)
+
+
+## Bendera Sabela yang sedang dipakai (`banners` di `war_rules.json`, kuncinya flag), atau kosong.
+static func get_banner() -> Dictionary:
+	var banners: Dictionary = DataManager.get_entry("war_rules", "banners")
+	for flag: String in banners:
+		if GameState.get_flag(flag):
+			return DataManager.read_dict(banners, flag)
+	return {}
 
 
 ## Pasukan yang bisa diatur menurut `setup.editable`: `party` = pasukan pihak pemain yang dipimpin

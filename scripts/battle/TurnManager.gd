@@ -113,6 +113,21 @@ func get_living_allies(unit: BattleUnit) -> Array[BattleUnit]:
 	return _get_living(_get_allies(unit))
 
 
+## Teman yang tumbang dan bisa dibangkitkan sihir `revive`. Yang kabur dari arena tidak termasuk.
+func get_fallen_allies(unit: BattleUnit) -> Array[BattleUnit]:
+	return _get_allies(unit).filter(
+		func(ally: BattleUnit) -> bool: return not ally.is_alive() and not ally.has_escaped)
+
+
+## Charge-nya masih ada, dan sihir `revive` hanya bisa dipakai bila ada teman yang tumbang.
+func is_spell_usable(actor: BattleUnit, spell: Dictionary) -> bool:
+	if not actor.can_cast(spell):
+		return false
+	return (
+		DataManager.read_optional_string(spell, "effect_type") != "revive"
+		or not get_fallen_allies(actor).is_empty())
+
+
 ## Musuh yang terjangkau senjata `actor` menurut aturan S/M/L. Kosong bila senjata S dipakai dari
 ## baris belakang.
 func get_attack_targets(actor: BattleUnit) -> Array[BattleUnit]:
@@ -136,6 +151,8 @@ func get_target_choices(action: BattleAction) -> Array[BattleUnit]:
 			return _get_living(_get_opponents(action.actor))
 		"single_ally":
 			return _get_living(_get_allies(action.actor))
+		"fallen_ally":
+			return get_fallen_allies(action.actor)
 	return []
 
 
@@ -144,7 +161,7 @@ func is_action_valid(action: BattleAction) -> bool:
 		return false
 	match action.type:
 		BattleAction.Type.RUNE:
-			if not action.actor.can_cast(action.data):
+			if not is_spell_usable(action.actor, action.data):
 				return false
 		BattleAction.Type.ITEM:
 			if GameState.get_item_count(DataManager.read_string(action.data, "id", "")) <= 0:
@@ -155,7 +172,7 @@ func is_action_valid(action: BattleAction) -> bool:
 			if not get_available_unites(action.actor).has(action.data):
 				return false
 	match action.get_target_type():
-		"self", "all_enemies", "all_allies":
+		"self", "all_enemies", "all_allies", "all_fallen":
 			return true
 	return get_target_choices(action).has(action.target)
 
@@ -341,6 +358,8 @@ func _perform_action(action: BattleAction) -> void:
 	if action.type == BattleAction.Type.RUNE:
 		_stop_regrowth(action, results)
 		_crack_steam_armor(action, results)
+		if action.data.has("drain_ratio"):
+			_drain_life(action, results)
 	if skill_effect == "harden":
 		action.actor.shell_multiplier = DataManager.read_float(
 			action.data, "physical_damage_multiplier", 1.0)
@@ -399,6 +418,31 @@ func _steal_life(actor: BattleUnit, results: Array[DamageCalculator.HitResult]) 
 		if not result.is_miss and not result.is_blocked and not result.is_heal:
 			damage += result.amount
 	_heal_from_rune(actor, roundi(damage * ratio), "life_steal")
+
+
+## Sihir ber-`drain_ratio`: sebagian damage-nya menjadi HP perapalnya, atau dibagi rata ke semua
+## temannya yang masih berdiri bila `drain_shared`.
+func _drain_life(action: BattleAction, results: Array[DamageCalculator.HitResult]) -> void:
+	var damage: int = 0
+	for result: DamageCalculator.HitResult in results:
+		if not result.is_miss and not result.is_heal:
+			damage += result.amount
+	var amount: int = roundi(damage * DataManager.read_float(action.data, "drain_ratio", 0.0))
+	if (
+			not action.data.has("drain_shared")
+			or not DataManager.read_bool(action.data, "drain_shared", false)):
+		_heal_from_rune(action.actor, amount, "life_steal")
+		return
+	var allies: Array[BattleUnit] = get_living_allies(action.actor)
+	var share: int = roundi(float(amount) / maxi(1, allies.size()))
+	var healed: int = 0
+	for ally: BattleUnit in allies:
+		var healing: DamageCalculator.HitResult = DamageCalculator.create_heal(ally, share)
+		if healing.amount > 0:
+			ally.apply_result(healing)
+			healed += healing.amount
+	if healed > 0:
+		EventBus.battle_effect_triggered.emit("life_shared", {"amount": healed})
 
 
 ## Rune ber-`turn_regeneration`: pulih di awal giliran sebelum pemain memilih perintah.
@@ -687,6 +731,9 @@ func _calculate_result(
 				return DamageCalculator.calculate_magic_damage(
 					action.actor, multiplier,
 					DataManager.read_float(action.data, "spell_power", 0.0), target, rng)
+			"revive":
+				return DamageCalculator.create_revive(
+					target, DataManager.read_float(action.data, "hp_ratio", 0.0))
 	push_warning("TurnManager: effect_type '%s' tidak dikenal." % effect_type)
 	return null
 
@@ -697,6 +744,8 @@ func _get_affected_units(action: BattleAction) -> Array[BattleUnit]:
 			return _get_living(_get_opponents(action.actor))
 		"all_allies":
 			return _get_living(_get_allies(action.actor))
+		"all_fallen":
+			return get_fallen_allies(action.actor)
 		"row_enemies":
 			return _get_living(_get_opponents(action.actor)).filter(
 				func(unit: BattleUnit) -> bool:

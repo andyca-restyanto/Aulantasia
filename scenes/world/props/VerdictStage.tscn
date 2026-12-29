@@ -1,0 +1,111 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/chamfer_50_300_50.res" id="detail_1"]
+[ext_resource type="Material" path="res://assets/textures/mat_prop_wood.tres" id="prop_wood"]
+
+[sub_resource type="StandardMaterial3D" id="Black"]
+albedo_color = Color(0.09, 0.08, 0.1, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="Red"]
+albedo_color = Color(0.5, 0.1, 0.12, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="B_Deck_3201215"]
+material = ExtResource("prop_wood")
+size = Vector3(3.2, 0.12, 1.5)
+
+[sub_resource type="BoxMesh" id="B_Leg_014044014"]
+material = ExtResource("prop_wood")
+size = Vector3(0.14, 0.44, 0.14)
+
+[sub_resource type="BoxMesh" id="B_Skirt_31038005"]
+material = SubResource("Black")
+size = Vector3(3.1, 0.38, 0.05)
+
+[sub_resource type="BoxMesh" id="B_Mark_05024002"]
+material = SubResource("Red")
+size = Vector3(0.5, 0.24, 0.02)
+
+[sub_resource type="BoxMesh" id="B_StepA_07014032"]
+material = ExtResource("prop_wood")
+size = Vector3(0.7, 0.14, 0.32)
+
+[sub_resource type="BoxMesh" id="B_StepB_07014032"]
+material = ExtResource("prop_wood")
+size = Vector3(0.7, 0.14, 0.32)
+
+[sub_resource type="BoxMesh" id="B_Post_01415014"]
+material = ExtResource("prop_wood")
+size = Vector3(0.14, 1.5, 0.14)
+
+[sub_resource type="BoxMesh" id="B_PostTop_0501018"]
+material = ExtResource("prop_wood")
+size = Vector3(0.5, 0.1, 0.18)
+
+[sub_resource type="StandardMaterial3D" id="Iron"]
+albedo_color = Color(0.27, 0.28, 0.32, 1)
+roughness = 0.5
+metallic = 0.45
+
+[sub_resource type="BoxShape3D" id="Shape"]
+size = Vector3(3.2, 1.2, 1.5)
+
+[node name="VerdictStage" type="StaticBody3D"]
+
+[node name="Deck" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("B_Deck_3201215")
+
+[node name="Leg0" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.45, 0.22, -0.6)
+mesh = SubResource("B_Leg_014044014")
+
+[node name="Leg1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.45, 0.22, -0.6)
+mesh = SubResource("B_Leg_014044014")
+
+[node name="Leg2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.45, 0.22, 0.6)
+mesh = SubResource("B_Leg_014044014")
+
+[node name="Leg3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.45, 0.22, 0.6)
+mesh = SubResource("B_Leg_014044014")
+
+[node name="Leg4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22, 0.6)
+mesh = SubResource("B_Leg_014044014")
+
+[node name="Skirt" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24, 0.7)
+mesh = SubResource("B_Skirt_31038005")
+
+[node name="Mark" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0.735)
+mesh = SubResource("B_Mark_05024002")
+
+[node name="StepA" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.98, 0.33, 0)
+mesh = SubResource("B_StepA_07014032")
+
+[node name="StepB" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0.12, 0)
+mesh = SubResource("B_StepB_07014032")
+
+[node name="Post" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.31, -0.45)
+mesh = SubResource("B_Post_01415014")
+
+[node name="PostTop" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, -0.45)
+mesh = SubResource("B_PostTop_0501018")
+
+[node name="Chain" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -0.36)
+mesh = ExtResource("detail_1")
+surface_material_override/0 = SubResource("Iron")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("Shape")

@@ -40,7 +40,8 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
-	var party: Array[String] = GameState.active_party + GameState.guest_party
+	var party: Array[String] = (
+		GameState.active_party + GameState.reserve_party + GameState.guest_party)
 	var party_center: Vector3 = _get_party_center(party)
 	for id: String in _cast:
 		var member: Node3D = _cast[id]

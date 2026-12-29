@@ -58,6 +58,7 @@
 [ext_resource type="MultiMesh" path="res://assets/meshes/misstown_ground_grass.res" id="gd_grass"]
 [ext_resource type="MultiMesh" path="res://assets/meshes/misstown_ground_stones.res" id="gd_stones"]
 [ext_resource type="MultiMesh" path="res://assets/meshes/misstown_ground_mounds.res" id="gd_mounds"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/CellarHatch.tscn" id="cellarhatch"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_dock_tax"]
 size = Vector3(1.4, 2, 5)
@@ -720,10 +721,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.75, 0, 7.6)
 transform = Transform3D(0.766, 0, 0.6428, 0, 1, 0, -0.6428, 0, 0.766, 26.9, 0, 6.4)
 
 [node name="Barrel5" parent="Props" instance=ExtResource("30_barrel")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.6, 0, 0.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.3, 0, 1.9)
 
 [node name="Barrel6" parent="Props" instance=ExtResource("30_barrel")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.3, 0, 1.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.2, 0, -2.6)
 
 [node name="Sack3" parent="Props" instance=ExtResource("33_sack")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.9, 0, -3)
@@ -801,6 +802,7 @@ transform = Transform3D(0.0318, 0, -0.9094, 0, 0.91, 0, 0.9094, 0, 0.0318, 26.78
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 0, 2.9)
 script = ExtResource("17_flagbarrier")
 required_flag = "ch2_misstown_ambushed"
+blocked_by_flag = "ch6_s29_free"
 
 [node name="Barricade" parent="Props/Ambush" instance=ExtResource("39_barricade")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, 0)
@@ -809,6 +811,7 @@ transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.6, 0, 2.3)
 script = ExtResource("17_flagbarrier")
 required_flag = "ch2_misstown_ambushed"
+blocked_by_flag = "ch6_s29_free"
 
 [node name="Barricade" parent="Props/Ambush2" instance=ExtResource("39_barricade")]
 transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, 0, 0, 0)
@@ -817,6 +820,7 @@ transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, 0, 0, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.2, 0, -3.6)
 script = ExtResource("17_flagbarrier")
 required_flag = "ch2_misstown_ambushed"
+blocked_by_flag = "ch6_s29_free"
 
 [node name="Barricade" parent="Props/Ambush3" instance=ExtResource("39_barricade")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, 0)
@@ -824,6 +828,7 @@ transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, 0)
 [node name="AmbushTorch" type="Node3D" parent="Props"]
 script = ExtResource("40_flagvisibility")
 required_flag = "ch2_misstown_ambushed"
+blocked_by_flag = "ch6_s29_free"
 
 [node name="Torch" parent="Props/AmbushTorch" instance=ExtResource("41_torch")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -2.9)
@@ -831,6 +836,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -2.9)
 [node name="AmbushTorch2" type="Node3D" parent="Props"]
 script = ExtResource("40_flagvisibility")
 required_flag = "ch2_misstown_ambushed"
+blocked_by_flag = "ch6_s29_free"
 
 [node name="Torch" parent="Props/AmbushTorch2" instance=ExtResource("41_torch")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 2.9)
@@ -838,6 +844,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 2.9)
 [node name="AmbushTorch3" type="Node3D" parent="Props"]
 script = ExtResource("40_flagvisibility")
 required_flag = "ch2_misstown_ambushed"
+blocked_by_flag = "ch6_s29_free"
 
 [node name="Torch" parent="Props/AmbushTorch3" instance=ExtResource("41_torch")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.4, 0, -5.4)
@@ -845,6 +852,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.4, 0, -5.4)
 [node name="AmbushTorch4" type="Node3D" parent="Props"]
 script = ExtResource("40_flagvisibility")
 required_flag = "ch2_misstown_ambushed"
+blocked_by_flag = "ch6_s29_free"
 
 [node name="Torch" parent="Props/AmbushTorch4" instance=ExtResource("41_torch")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.6, 0, -6.6)
@@ -1189,6 +1197,7 @@ transform = Transform3D(0.9703, 0, 0.2419, 0, 1, 0, -0.2419, 0, 0.9703, 15.2, 0,
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.75, 0, 5.4)
 script = ExtResource("17_flagbarrier")
 required_flag = "ch2_misstown_ambushed"
+blocked_by_flag = "ch6_s29_free"
 
 [node name="Barricade" parent="Props/AmbushQuay" instance=ExtResource("39_barricade")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
@@ -1197,6 +1206,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.4, 0, 11)
 script = ExtResource("17_flagbarrier")
 required_flag = "ch2_misstown_ambushed"
+blocked_by_flag = "ch6_s29_free"
 
 [node name="Barricade" parent="Props/AmbushQuay2" instance=ExtResource("39_barricade")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, 0)
@@ -1205,6 +1215,7 @@ transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.2, 0, 6.6)
 script = ExtResource("17_flagbarrier")
 required_flag = "ch2_misstown_ambushed"
+blocked_by_flag = "ch6_s29_free"
 
 [node name="Barricade" parent="Props/AmbushQuay3" instance=ExtResource("39_barricade")]
 transform = Transform3D(0.62, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
@@ -1223,3 +1234,116 @@ blocked_by_flag = "ch2_misstown_ambushed"
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 25.6, 0, -6.6)
 target_scene_path = "res://scenes/world/chapter2/interiors/MisstownClerkHome.tscn"
 blocked_by_flag = "ch2_misstown_ambushed"
+
+[node name="DoorFreed" parent="Story" instance=ExtResource("10_doorportal3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.5, 0, -5.94)
+target_scene_path = "res://scenes/world/chapter2/interiors/BoskoWarehouse.tscn"
+required_flag = "ch6_s29_free"
+
+[node name="Door2Freed" parent="Story" instance=ExtResource("10_doorportal3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.2, 0, -7.23)
+target_scene_path = "res://scenes/world/chapter2/interiors/MisstownItemShop.tscn"
+required_flag = "ch6_s29_free"
+
+[node name="Door3Freed" parent="Story" instance=ExtResource("10_doorportal3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 0, -7.62)
+target_scene_path = "res://scenes/world/chapter2/interiors/MisstownInn.tscn"
+required_flag = "ch6_s29_free"
+
+[node name="Door4Freed" parent="Story" instance=ExtResource("10_doorportal3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -7.23)
+target_scene_path = "res://scenes/world/chapter2/interiors/MisstownArmorShop.tscn"
+required_flag = "ch6_s29_free"
+
+[node name="Door5Freed" parent="Story" instance=ExtResource("10_doorportal3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.8, 0, -7.23)
+target_scene_path = "res://scenes/world/chapter2/interiors/MisstownRuneShop.tscn"
+required_flag = "ch6_s29_free"
+
+[node name="Door6Freed" parent="Story" instance=ExtResource("10_doorportal3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, -7.5)
+target_scene_path = "res://scenes/world/chapter2/interiors/MisstownHall.tscn"
+required_flag = "ch6_s29_free"
+
+[node name="DoorFisherHomeFreed" parent="Story" instance=ExtResource("10_doorportal3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -26.8, 0, -12.43)
+target_scene_path = "res://scenes/world/chapter2/interiors/MisstownFisherHome.tscn"
+required_flag = "ch6_s29_free"
+
+[node name="DoorDockhandHomeFreed" parent="Story" instance=ExtResource("10_doorportal3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -26, 0, -6.9)
+target_scene_path = "res://scenes/world/chapter2/interiors/MisstownDockhandHome.tscn"
+required_flag = "ch6_s29_free"
+
+[node name="DoorClerkHomeFreed" parent="Story" instance=ExtResource("10_doorportal3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 25.6, 0, -6.6)
+target_scene_path = "res://scenes/world/chapter2/interiors/MisstownClerkHome.tscn"
+required_flag = "ch6_s29_free"
+
+[node name="AshLight" type="Node" parent="." node_paths=PackedStringArray("sun", "world_environment")]
+script = ExtResource("42_lighttransition")
+trigger_flag = "ch3_started"
+sun = NodePath("../Sun")
+world_environment = NodePath("../WorldEnvironment")
+duration_seconds = 0.0
+sun_color = Color(0.74, 0.79, 0.88, 1)
+sun_energy = 0.8
+background_color = Color(0.36, 0.39, 0.44, 1)
+ambient_color = Color(0.56, 0.61, 0.7, 1)
+ambient_energy = 0.5
+fog_color = Color(0.58, 0.62, 0.68, 1)
+fog_density = 0.024
+
+[node name="FreedLight" type="Node" parent="." node_paths=PackedStringArray("sun", "world_environment")]
+script = ExtResource("42_lighttransition")
+trigger_flag = "ch6_s29_free"
+sun = NodePath("../Sun")
+world_environment = NodePath("../WorldEnvironment")
+duration_seconds = 0.0
+sun_color = Color(1, 0.92, 0.8, 1)
+sun_energy = 1.12
+background_color = Color(0.48, 0.66, 0.82, 1)
+ambient_color = Color(0.62, 0.7, 0.82, 1)
+ambient_energy = 0.42
+fog_color = Color(0.8, 0.86, 0.92, 1)
+fog_density = 0.008
+
+[node name="CellarHatchTown" type="StaticBody3D" parent="Props"]
+script = ExtResource("17_flagbarrier")
+required_flag = "ch6_started"
+
+[node name="CellarHatch" parent="Props/CellarHatchTown" instance=ExtResource("cellarhatch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5, 0, -15.6)
+
+[node name="CanalHatchTown" type="StaticBody3D" parent="Props"]
+script = ExtResource("17_flagbarrier")
+required_flag = "ch6_started"
+
+[node name="CellarHatch" parent="Props/CanalHatchTown" instance=ExtResource("cellarhatch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.2, 0, -1.0)
+
+[node name="CanalHatchWest" type="StaticBody3D" parent="Props"]
+script = ExtResource("17_flagbarrier")
+required_flag = "ch6_started"
+
+[node name="CellarHatch" parent="Props/CanalHatchWest" instance=ExtResource("cellarhatch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.4, 0, 5.9)
+
+[node name="DoorCellar" parent="Story" instance=ExtResource("10_doorportal3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5, 0, -14.15)
+target_scene_path = "res://scenes/world/chapter6/interiors/MisstownCellar.tscn"
+spawn_id = "from_town"
+required_flag = "ch6_s27_started"
+blocked_by_flag = "ch6_s29_free"
+
+[node name="DoorCanal" parent="Story" instance=ExtResource("10_doorportal3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.2, 0, 0.25)
+target_scene_path = "res://scenes/world/chapter6/LowerCanal1.tscn"
+spawn_id = "from_west"
+required_flag = "ch6_s27_done"
+
+[node name="DoorCanalHatch" parent="Story" instance=ExtResource("10_doorportal3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.4, 0, 7.35)
+target_scene_path = "res://scenes/world/chapter6/LowerCanalB3.tscn"
+spawn_id = "from_town"
+required_flag = "ch6_canal_exit_open"

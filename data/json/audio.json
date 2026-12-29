@@ -11,6 +11,15 @@
       "path": "res://assets/audio/bgm/bgm_ishwara_peaceful",
       "volume_db": -8.0
     },
+    "bgm_castle_hall": {
+      "path": "res://assets/audio/bgm/bgm_ishwara_peaceful",
+      "volume_db": -8.0,
+      "variants": [
+        {"track": "bgm_oakhaven_port", "condition": {"required_flag": "ch6_music_harbor"}},
+        {"track": "bgm_world_map", "condition": {"required_flag": "ch6_music_journey"}},
+        {"track": "bgm_brindle_mine", "condition": {"required_flag": "ch6_music_miner"}}
+      ]
+    },
     "bgm_ishwara_siege": {
       "path": "res://assets/audio/bgm/bgm_ishwara_siege",
       "volume_db": -8.0
@@ -70,13 +79,15 @@
         {
           "track": "bgm_ishwara_siege",
           "condition": {
-            "required_flag": "ch2_misstown_ambushed"
+            "required_flag": "ch2_misstown_ambushed",
+            "blocked_by_flag": "ch6_s29_free"
           }
         },
         {
           "track": "bgm_occupied_town",
           "condition": {
-            "required_flag": "ch2_betrayal_shown"
+            "required_flag": "ch2_betrayal_shown",
+            "blocked_by_flag": "ch6_s29_free"
           }
         }
       ]
@@ -88,7 +99,8 @@
         {
           "track": "bgm_occupied_town",
           "condition": {
-            "required_flag": "ch2_misstown_escaped"
+            "required_flag": "ch2_misstown_escaped",
+            "blocked_by_flag": "ch6_s22_free"
           }
         }
       ]
@@ -100,7 +112,8 @@
         {
           "track": "bgm_occupied_town",
           "condition": {
-            "required_flag": "ch2_vaelen_fallen"
+            "required_flag": "ch2_vaelen_fallen",
+            "blocked_by_flag": "ch6_s26_free"
           }
         }
       ]
@@ -109,10 +122,12 @@
       "path": "res://assets/audio/bgm/bgm_world_map",
       "volume_db": -8.0,
       "variants": [
+        {"track": "bgm_occupied_town", "condition": {"required_flag": "ch6_started", "blocked_by_flag": "ch6_s18_free"}},
         {
           "track": "bgm_ishwara_siege",
           "condition": {
-            "required_flag": "ch2_aethelgard_fallen"
+            "required_flag": "ch2_aethelgard_fallen",
+            "blocked_by_flag": "ch6_started"
           }
         }
       ]

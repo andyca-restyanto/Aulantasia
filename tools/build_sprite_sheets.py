@@ -39,7 +39,7 @@ from PIL import Image, ImageFilter
 
 SPRITES = Path("assets/sprites")
 # Folder gambar mentah; yang lebih awal didahulukan bila nama berkasnya sama.
-SOURCES = [SPRITES / "ch5", SPRITES / "ch5" / "npc", SPRITES / "ch4", SPRITES / "ch4" / "npc", SPRITES / "ch3", SPRITES]
+SOURCES = [SPRITES / "ch6", SPRITES / "ch6" / "npc", SPRITES / "ch5", SPRITES / "ch5" / "npc", SPRITES / "ch4", SPRITES / "ch4" / "npc", SPRITES / "ch3", SPRITES]
 # Ukuran frame standar; semua angka piksel di alat dan kode memakai ukuran ini.
 FRAME = 128
 SHARP_FRAME = 256

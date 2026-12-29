@@ -56,6 +56,17 @@ var _tint_tween: Tween
 @onready var _ring: MeshInstance3D = %Ring
 
 
+## Tambahan dari bendera Sabela, sekali di awal pertempuran (`WarRules.get_banner()`).
+func apply_banner(banner: Dictionary) -> void:
+	# Tiap bendera hanya berisi satu tambahan, jadi kunci yang tidak ada bukan kesalahan data.
+	if banner.has("attack"):
+		attack += DataManager.read_float(banner, "attack", 0.0)
+	if banner.has("defense"):
+		defense += DataManager.read_float(banner, "defense", 0.0)
+	if banner.has("move"):
+		move += DataManager.read_int(banner, "move", 0)
+
+
 ## Memasang pendukung dari menu Atur Unit, sekali sebelum giliran pertama. Efeknya dijumlahkan:
 ## `troops` menambah pasukan dan batasnya, `attack`/`defense` menambah serang dan tahan,
 ## `skill_uses`/`skill_power` (Rune Khusus) hanya berlaku bila pasukannya punya skill.

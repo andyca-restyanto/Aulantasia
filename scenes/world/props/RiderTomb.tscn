@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/props/StoneDoorway.tscn" id="door"]
+[ext_resource type="Material" path="res://assets/textures/mat_mound_grass.tres" id="mound_grass"]
+[ext_resource type="Material" path="res://assets/textures/mat_prop_iron.tres" id="prop_iron"]
+
+[sub_resource type="SphereMesh" id="MoundMesh"]
+material = ExtResource("mound_grass")
+radius = 1.0
+height = 2.0
+radial_segments = 24
+rings = 12
+
+[sub_resource type="TorusMesh" id="Shoe"]
+material = ExtResource("prop_iron")
+inner_radius = 0.1
+outer_radius = 0.17
+rings = 18
+ring_segments = 8
+
+[sub_resource type="BoxShape3D" id="Shape"]
+size = Vector3(3, 3, 2.4)
+
+[node name="RiderTomb" type="StaticBody3D"]
+
+[node name="Doorway" parent="." instance=ExtResource("door")]
+
+[node name="Mound" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.9, 0, 0, 0, 2.6, 0, 0, 0, 1.5, 0, 0.4, -1.9)
+mesh = SubResource("MoundMesh")
+
+[node name="Shoe0" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.0000, -1.0000, 0, 1.0000, 0.0000, -0.42, 1.3, 0.13)
+mesh = SubResource("Shoe")
+
+[node name="Shoe1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.0000, -1.0000, 0, 1.0000, 0.0000, 0, 1.5, 0.13)
+mesh = SubResource("Shoe")
+
+[node name="Shoe2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.0000, -1.0000, 0, 1.0000, 0.0000, 0.42, 1.3, 0.13)
+mesh = SubResource("Shoe")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -1.5)
+shape = SubResource("Shape")

@@ -330,14 +330,19 @@ func can_revive() -> bool:
 func revive() -> void:
 	current_hp = maxi(1, roundi(get_max_hp() * _revive_ratio))
 	_revive_ratio = 0.0
+	_play_rise()
+	BattleEffect.spawn(
+		AURA_SCENE, get_parent(), global_position, BattleEffect.get_color("action_colors", "skill"))
+	EventBus.battle_unit_changed.emit(self)
+
+
+## Menampilkan lagi sprite yang sudah memudar karena tumbang.
+func _play_rise() -> void:
 	_tint_tween = _restart_tween(_tint_tween)
 	_sprite.restore_lit_material()
 	_sprite.modulate = Color(_base_tint, 1.0)
 	show()
 	_tint_tween.tween_interval(HURT_SECONDS)
-	BattleEffect.spawn(
-		AURA_SCENE, get_parent(), global_position, BattleEffect.get_color("action_colors", "skill"))
-	EventBus.battle_unit_changed.emit(self)
 
 
 ## Berlari keluar arena dan tidak kembali.
@@ -356,6 +361,11 @@ func apply_result(result: DamageCalculator.HitResult, shows_amount: bool = true)
 		_show_floating_text(result)
 	if result.is_miss or result.is_blocked:
 		return
+	if result.is_revive and not is_alive():
+		# Terjerat dan bertahan dari sebelum ia tumbang tidak ikut terbawa.
+		is_bound = false
+		is_defending = false
+		_play_rise()
 	var change: int = result.amount if result.is_heal else -result.amount
 	current_hp = clampi(current_hp + change, 0, get_max_hp())
 	if result.is_heal:

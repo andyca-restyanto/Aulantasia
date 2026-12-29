@@ -411,8 +411,8 @@ def main() -> None:
     parser.add_argument("--only", nargs="*", help="sheet yang digambar di --preview")
     arguments = parser.parse_args()
     entries = {}
-    # NPC hasil recolor (tools/recolor_ch4_npcs.py dan recolor_ch5_npcs.py) ada di subfolder sendiri.
-    folders = [SPRITES, SPRITES / "ch4" / "npc", SPRITES / "ch5" / "npc"]
+    # NPC hasil recolor (tools/recolor_ch4_npcs.py, recolor_ch5_npcs.py, dan recolor_ch6.py) ada di subfolder sendiri.
+    folders = [SPRITES, SPRITES / "ch4" / "npc", SPRITES / "ch5" / "npc", SPRITES / "ch6" / "npc"]
     paths = [path for folder in folders for path in sorted(folder.glob("*" + SUFFIX))]
     files = {path.stem: path for path in reversed(paths)}
     paths = [path for path in paths if files[path.stem] == path]

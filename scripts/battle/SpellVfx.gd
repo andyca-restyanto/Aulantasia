@@ -139,7 +139,7 @@ func _read_spell(spell: Dictionary, color: Color) -> void:
 	_color = color
 	_vfx_type = DataManager.read_string(spell, "vfx_type", "")
 	_scale = maxf(0.1, DataManager.read_float(spell, "vfx_scale", 1.0))
-	_is_heal = DataManager.read_string(spell, "effect_type", "") == "heal"
+	_is_heal = DataManager.read_string(spell, "effect_type", "") in ["heal", "revive"]
 	var types: Dictionary = DataManager.get_entry("battle_effects", "spell_vfx")
 	if not types.has(_vfx_type):
 		push_warning("SpellVfx: vfx_type '%s' tidak ada di battle_effects.json." % _vfx_type)

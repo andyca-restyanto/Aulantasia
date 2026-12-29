@@ -1,5 +1,7 @@
 # Percabangan Cerita dan Ending
 
+> **Pergeseran chapter (29 Desember 2026):** Chapter 6 sekarang berisi pembebasan Barat (`docs/ch6_design.md`), yang sama untuk kedua jalur. Karena itu cerita Zepharion di dokumen ini menjadi Chapter 7 dan penutupnya Chapter 8. Maelis direkrut di Chapter 7, hanya di Jalur Mahkota. Bila Garrick gugur di Chapter 6, Gema paling banyak 98 dan ending baik tertutup juga di Jalur Mahkota.
+
 Status: **rancangan** (23 Desember 2026). Cerita bercabang lewat **satu pilihan dialog pemain** di akhir Chapter 5 (story 5.8.9). Isi Chapter 5 ada di `docs/ch5_design.md` dan sama untuk semua pemain sampai pilihan itu.
 
 ## 1. Bagan
@@ -20,7 +22,7 @@ Chapter 5 (sama untuk semua)
 | Pilihan pemain | Mengantar Maelis menyelamatkan Raja | Mengejar Vane selagi meriamnya rusak |
 | Flag | `ch5_route_crown` | `ch5_route_empty_chair` |
 | Raja Zepharion | Masih bisa diselamatkan | Meninggal |
-| Maelis | Direkrut di Chapter 6 | Pulang sendiri, lalu ditawan |
+| Maelis | Direkrut di Chapter 7 | Pulang sendiri, lalu ditawan |
 | Vane | Tahu ia ditipu Dewan | Merebut takhta |
 | Bos terakhir | Aldemar Kaul, Ketua Dewan Bangsawan | Kaisar Vane |
 | Ending | Baik atau biasa | Sedih |
@@ -59,13 +61,13 @@ Kedua pilihan terdengar masuk akal. Yang kedua bukan pilihan jahat: Raiden ingin
 
 ## 3. Jalur Mahkota
 
-**Chapter 6: Salju di Atas Mahkota**
+**Chapter 7: Salju di Atas Mahkota**
 - Pasukan Pembebasan melewati Gerbang Salju Utara (`ch6_north_border_open`) masuk ke Zepharion bersama Maelis, yang bergabung sebagai Gema Langit.
 - Rakyat Zepharion ternyata juga lapar dan takut. Tiap kota punya komandan yang harus diyakinkan dengan bukti, bukan selalu dikalahkan.
 - Mira, Bramwell, dan peramu dari Timur membuat penawar. Party menyusup ke istana untuk memberikannya kepada Raja.
 - Vane menemukan sendiri bahwa Dewan meracuni Raja yang ia bela.
 
-**Chapter 7: Pulang**
+**Chapter 8: Pulang**
 - Dewan Bangsawan merebut meriam dan mengarahkannya ke ibu kota mereka sendiri.
 - Duel terakhir dengan Vane, yang tidak meminta maaf dan tidak berharap dimaafkan.
 - Bos terakhir: Aldemar Kaul, menyatu dengan inti Soul Cannon.
@@ -77,13 +79,13 @@ Kedua pilihan terdengar masuk akal. Yang kedua bukan pilihan jahat: Raiden ingin
 
 ## 4. Jalur Kursi Kosong
 
-**Chapter 6: Suara yang Hilang**
+**Chapter 7: Suara yang Hilang**
 - Pasukan mengejar Vane lewat Gerbang Salju Utara. Mereka menemukan perkemahannya kosong: ia sudah memancing mereka menjauh dari ibu kota.
 - Kabar datang terlambat. Raja meninggal, Maelis ditawan, dan Vane menghukum Dewan Bangsawan lalu mengangkat dirinya menjadi Kaisar.
 - Meriam menembak penuh untuk pertama kalinya, ke Gerbang Northwatch yang baru dikosongkan. Sebagian kota memilih menyerah.
 - Suara dalam segel, yaitu orang-orang yang berdiri di samping Raiden, mulai hilang satu per satu.
 
-**Chapter 7: Tanpa Mahkota**
+**Chapter 8: Tanpa Mahkota**
 - Party masuk ke ibu kota yang hampir kosong dan membebaskan Maelis. Ia tidak marah, dan itu lebih berat bagi Raiden.
 - Bos terakhir: Kaisar Vane, yang memaksakan Rune Purba ke tangannya untuk menyulut meriam.
 - Setelah Vane kalah, meriam sudah telanjur menyala. Ia hanya bisa dimatikan dari ruang isinya, dan yang masuk harus membawa segel.
@@ -109,9 +111,9 @@ Tidak ada yang menyalahkan pemain. Akhirnya sedih karena Raiden melindungi semua
 - **Data pilihan:** dua `choices` di node terakhir `ch5_s8_09_south_stands`, masing-masing menuju node konfirmasinya. Flag jalur baru dinyalakan aksi pilihan "Yakin.", bersama `ch5_completed`.
 - **Hanya satu jalur:** `trigger_condition` dialog pilihan memakai `blocked_by_flag` `ch5_completed`, jadi pilihan tidak pernah muncul dua kali dan kedua flag tidak pernah menyala bersamaan.
 - **"Aku pikir-pikir dulu"** tidak menyalakan flag apa pun. War Battle tidak terulang karena kemenangannya punya flag sendiri; Maelis berdiri di alun-alun Ravenholt untuk memulai lagi dialognya.
-- **Dialog Chapter 6 dan 7** memakai `required_flag` jalurnya. Adegan yang sama untuk kedua jalur ditulis sekali, dengan baris bersyarat (`condition`) untuk reaksi yang berbeda.
+- **Dialog Chapter 7 dan 8** memakai `required_flag` jalurnya. Adegan yang sama untuk kedua jalur ditulis sekali, dengan baris bersyarat (`condition`) untuk reaksi yang berbeda.
 - **Tokoh kunci:** `story_party.json` punya fase terpisah untuk tiap jalur.
-- **Rekrutan lain** Chapter 6 dan 7 tersedia di kedua jalur, kecuali Maelis.
+- **Rekrutan lain** Chapter 7 dan 8 tersedia di kedua jalur, kecuali Maelis.
 - **Simpanan:** sebelum bos terakhir ada titik simpan, dan kartu slot simpanan menampilkan nama jalurnya. Pemain yang ingin melihat ending lain memakai simpanan sebelum 5.8.9.
 
 ### Menghemat pekerjaan
@@ -124,4 +126,4 @@ Kedua jalur memakai peta, dungeon, dan monster Utara yang **sama**. Yang berbeda
 | Bos terakhir dan adegan ending | Rekrutan, toko, sampingan |
 | Satu War Battle tambahan per jalur | Markas Aethel-Crown (tidak ada versi rusak) |
 
-Perkiraannya, jalur kedua menambah sekitar sepertiga pekerjaan Chapter 6 dan 7, bukan dua kali lipat. Jalur Mahkota dibuat dan diuji lebih dulu.
+Perkiraannya, jalur kedua menambah sekitar sepertiga pekerjaan Chapter 7 dan 8, bukan dua kali lipat. Jalur Mahkota dibuat dan diuji lebih dulu.

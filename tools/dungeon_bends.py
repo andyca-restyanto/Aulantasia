@@ -25,19 +25,24 @@ PIECES = {
     "CaveRock.tscn": (-2.36, 2.84, 2.1, 1.97, 3.7, 2.0),
     "Cliff.tscn": (-3.83, 4.18, 2.53, 1.89, 4.8, 2.6),
     "StoneWall.tscn": (-2.0, 2.0, 0.48, 0.48, 2.6, 0.4),
+    "GlassWall.tscn": (-1.0, 1.0, 0.25, 0.25, 2.75, 0.3),
     "Bush.tscn": (-0.9, 0.97, 0.7, 0.7, 0.75, 0.6),
 }
+# Jarak antarpotongan dinding yang tidak boleh bertumpuk; selain ini 1,6 unit.
+SPACING = {"GlassWall.tscn": 2.0}
 # Benda di belakang dinding: jangkauannya (sudah termasuk skala 1,2), tinggi, jarak dari jalan, jarak antarbenda.
 BACKDROPS = {"CaveCliff.tscn": (5.8, 5.8, 5.9, 3.6), "Pine.tscn": (2.0, 5.2, 2.4, 2.4), "Tree.tscn": (2.4, 4.9, 2.6, 2.6)}
 # Setengah lebar benda yang lebih besar dari 1 unit, supaya potongannya tidak membelahnya.
 WIDE = {"AncientTree": 5.6, "WatchTower": 2.0, "Tent": 1.8, "FallenLog": 1.9, "FortTower": 0.5, "ShipFrame": 4.0, "TunnelMouth": 4.4,
         "MineEntrance": 4.4, "TunnelArch": 2.4, "StoneDoorway": 2.2, "FarmCart": 1.8, "CollapsedTunnel": 2.6, "Bed": 1.5,
-        "CanalBridge": 2.4, "DocumentDesk": 1.3, "TrailGate": 1.8}
+        "CanalBridge": 2.4, "DocumentDesk": 1.3, "TrailGate": 1.8, "CannonBarrel": 2.6, "PrisonCell": 2.8}
 WIDE_NAMES = {"Belt": 2.5, "Pool": 1.8, "Pit": 1.7, "Lift": 1.7, "Lava": 1.5, "Bed": 1.5, "Channel": 2.4, "Flood": 2.3, "Post": 1.0,
-              "Tunnel": 1.3, "Scale": 1.6}
+              "Tunnel": 1.3, "Scale": 1.6, "Statue": 1.6}
 # Bagian yang harus tetap satu ruang: teka-teki yang dilihat sekaligus dan yang memakai waktu.
 KEEP = {"SevenTowers2": (-3.2, 11.2), "SevenTowers4": (-5.2, 13.2), "SealedGranary5": (-11.4, 9.6), "DriftwoodDam5": (-9.6, 7.4),
-        "WillowRoots5": (-10.9, 5.8), "CoralShipyard5": (-12.4, 10.2), "RavenFortress5": (-14.0, 9.2)}
+        "WillowRoots5": (-10.9, 5.8), "CoralShipyard5": (-12.4, 10.2), "RavenFortress5": (-14.0, 9.2),
+        "InnerWorkshop5": (-7.8, 4.6), "InnerWorkshop6": (3.4, 10.6),
+        "LowerCanal5": (-9.2, 6.4), "LowerCanal6": (2.0, 10.6)}
 
 
 def tidy(value):
@@ -460,8 +465,9 @@ def enclose(scene, frame, corners, walk, caps, mouths, quiet, columns, rng):
             for group in runs(good, 0.2):
                 first, last = group[0], group[-1]
                 spread = last - first
-                number = math.ceil(spread / 1.6)
-                step = spread / number if number else 1.6
+                spacing = SPACING.get(wall, 1.6)
+                number = math.ceil(spread / spacing)
+                step = spread / number if number else spacing
                 strip("Rock", start, direction, first - step / 2, last + step / 2, scene.res("PackedScene", props + wall), step, offset)
                 covered.append((first + a0 + 0.3, last + a1 - 0.3))
         place = 0.0
