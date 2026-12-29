@@ -740,6 +740,7 @@
         "recruitable": true,
         "dialogue_ids": [
           "ch6_s07_a_orders",
+          "ch6_join_lunette_k",
           "ch6_join_lunette"
         ],
         "required_flag": "ch6_started"
@@ -762,7 +763,8 @@
           "ch6_s07_c_awakened",
           "ch6_join_seraphine"
         ],
-        "required_flag": "ch6_s07_started"
+        "required_flag": "ch6_s07_started",
+        "without_flag": "ch6_chair_story"
       },
       {
         "kind": "npc",
@@ -775,7 +777,8 @@
         "facing": "down",
         "npc_id": "npc_ch6_olin",
         "dialogue_ids": [],
-        "required_flag": "ch6_s07_started"
+        "required_flag": "ch6_s07_started",
+        "without_flag": "ch6_chair_story"
       },
       {
         "kind": "actor",
@@ -793,7 +796,8 @@
           0,
           -0.4
         ],
-        "facing": "right"
+        "facing": "right",
+        "without_flag": "ch6_chair_story"
       },
       {
         "kind": "actor",
@@ -811,7 +815,82 @@
           0,
           -0.8
         ],
-        "facing": "right"
+        "facing": "right",
+        "without_flag": "ch6_chair_story"
+      },
+      {
+        "kind": "npc",
+        "name": "Stage_k_olin",
+        "position": [
+          5.4,
+          0,
+          15.3
+        ],
+        "facing": "down",
+        "npc_id": "npc_ch6_olin",
+        "dialogue_ids": [
+          "ch6_s07_k_after",
+          "ch6_s07_k_olin",
+          "ch6_s07_k_olin_wait"
+        ],
+        "required_flag": "ch6_s07_started",
+        "with_flag": "ch6_chair_story"
+      },
+      {
+        "kind": "actor",
+        "name": "Stage_k_hunter1",
+        "position": [
+          3.2,
+          0,
+          14.4
+        ],
+        "npc_id": "npc_ch6_rune_hunter",
+        "dialogue_id": "ch6_s07_k_olin",
+        "enter_node_id": "hunters",
+        "enter_offset": [
+          -5,
+          0,
+          -0.4
+        ],
+        "facing": "right",
+        "with_flag": "ch6_chair_story"
+      },
+      {
+        "kind": "actor",
+        "name": "Stage_k_hunter2",
+        "position": [
+          2.2,
+          0,
+          15.2
+        ],
+        "npc_id": "npc_ch6_rune_hunter",
+        "dialogue_id": "ch6_s07_k_olin",
+        "enter_node_id": "hunters",
+        "enter_offset": [
+          -5,
+          0,
+          -0.8
+        ],
+        "facing": "right",
+        "with_flag": "ch6_chair_story"
+      },
+      {
+        "name": "Stage_k_bandages",
+        "kind": "inspect",
+        "position": [
+          8.4,
+          0,
+          15.0
+        ],
+        "dialogue_id": "ch6_s07_k_house",
+        "prop_scene": "res://scenes/world/props/Sack.tscn",
+        "prop_offset": [
+          0,
+          0,
+          -0.9
+        ],
+        "required_flag": "ch6_s07_started",
+        "with_flag": "ch6_chair_story"
       }
     ],
     "eastern_dawnspire": [
@@ -830,7 +909,8 @@
           "ch6_s08_a_regent_store",
           "ch6_join_leoric"
         ],
-        "required_flag": "ch6_started"
+        "required_flag": "ch6_started",
+        "without_flag": "ch6_chair_story"
       },
       {
         "kind": "inspect",
@@ -847,7 +927,8 @@
           0,
           -0.9
         ],
-        "required_flag": "ch6_s08_place"
+        "required_flag": "ch6_s08_place",
+        "without_flag": "ch6_chair_story"
       },
       {
         "kind": "actor",
@@ -865,7 +946,8 @@
           0,
           0
         ],
-        "facing": "right"
+        "facing": "right",
+        "without_flag": "ch6_chair_story"
       },
       {
         "kind": "actor",
@@ -883,7 +965,101 @@
           0,
           0
         ],
-        "facing": "right"
+        "facing": "right",
+        "without_flag": "ch6_chair_story"
+      },
+      {
+        "kind": "npc",
+        "name": "Stage_k_marlena",
+        "position": [
+          16,
+          0,
+          -2.4
+        ],
+        "facing": "down",
+        "npc_id": "npc_ch6_marlena",
+        "dialogue_ids": [
+          "ch6_s08_k_landlady",
+          "ch6_s08_k_end",
+          "ch6_s08_k_wait",
+          "ch6_s08_k_returned"
+        ],
+        "required_flag": "ch6_started",
+        "with_flag": "ch6_chair_story"
+      },
+      {
+        "kind": "inspect",
+        "name": "Stage_k_store",
+        "position": [
+          14.6,
+          0,
+          14.2
+        ],
+        "dialogue_id": "ch6_s08_k_store",
+        "prop_scene": "res://scenes/world/props/Crate.tscn",
+        "prop_offset": [
+          0,
+          0,
+          -0.9
+        ],
+        "required_flag": "ch6_s08_place",
+        "with_flag": "ch6_chair_story"
+      },
+      {
+        "kind": "actor",
+        "name": "Stage_k_deserter1",
+        "position": [
+          12,
+          0,
+          13.9
+        ],
+        "npc_id": "npc_ch6_deserter",
+        "dialogue_id": "ch6_s08_k_store",
+        "enter_node_id": "deserter",
+        "enter_offset": [
+          -5,
+          0,
+          0
+        ],
+        "facing": "right",
+        "with_flag": "ch6_chair_story"
+      },
+      {
+        "kind": "actor",
+        "name": "Stage_k_deserter2",
+        "position": [
+          11,
+          0,
+          14.6
+        ],
+        "npc_id": "npc_ch6_deserter",
+        "dialogue_id": "ch6_s08_k_store",
+        "enter_node_id": "deserter",
+        "enter_offset": [
+          -5,
+          0,
+          0
+        ],
+        "facing": "right",
+        "with_flag": "ch6_chair_story"
+      },
+      {
+        "name": "Stage_k_spear",
+        "kind": "inspect",
+        "position": [
+          16.8,
+          0,
+          14.4
+        ],
+        "dialogue_id": "inspect_ch6_k_spear",
+        "prop_scene": "res://scenes/world/props/PlantedSpear.tscn",
+        "prop_offset": [
+          0,
+          0,
+          -0.9
+        ],
+        "required_flag": "ch6_s08_k_names",
+        "with_flag": "ch6_chair_story"
       }
     ],
     "eastern_sunscar": [
@@ -974,6 +1150,7 @@
         "npc_id": "char_ch6_fabrizio",
         "recruitable": true,
         "dialogue_ids": [
+          "ch6_join_fabrizio_k",
           "ch6_join_fabrizio"
         ],
         "required_flag": "ch6_s10_started"
@@ -993,7 +1170,8 @@
           "ch6_s10_b_archer"
         ],
         "required_flag": "ch6_started",
-        "blocked_by_flag": "ch6_samir_ready"
+        "blocked_by_flag": "ch6_samir_ready",
+        "without_flag": "ch6_chair_story"
       },
       {
         "kind": "npc",
@@ -1009,7 +1187,8 @@
         "dialogue_ids": [
           "ch6_join_samir"
         ],
-        "required_flag": "ch6_samir_ready"
+        "required_flag": "ch6_samir_ready",
+        "without_flag": "ch6_chair_story"
       },
       {
         "kind": "inspect",
@@ -1021,7 +1200,8 @@
         ],
         "dialogue_id": "ch6_s10_c_camel",
         "required_flag": "ch6_s10_hunt",
-        "blocked_by_flag": "ch6_samir_ready"
+        "blocked_by_flag": "ch6_samir_ready",
+        "without_flag": "ch6_chair_story"
       },
       {
         "kind": "inspect",
@@ -1033,7 +1213,8 @@
         ],
         "dialogue_id": "ch6_s10_c_child",
         "required_flag": "ch6_s10_hunt",
-        "blocked_by_flag": "ch6_samir_ready"
+        "blocked_by_flag": "ch6_samir_ready",
+        "without_flag": "ch6_chair_story"
       },
       {
         "kind": "inspect",
@@ -1051,7 +1232,8 @@
           -0.9
         ],
         "required_flag": "ch6_s10_hunt",
-        "blocked_by_flag": "ch6_samir_ready"
+        "blocked_by_flag": "ch6_samir_ready",
+        "without_flag": "ch6_chair_story"
       },
       {
         "kind": "actor",
@@ -1069,7 +1251,8 @@
           0,
           0
         ],
-        "facing": "right"
+        "facing": "right",
+        "without_flag": "ch6_chair_story"
       },
       {
         "kind": "actor",
@@ -1087,7 +1270,8 @@
           0,
           0
         ],
-        "facing": "right"
+        "facing": "right",
+        "without_flag": "ch6_chair_story"
       },
       {
         "kind": "actor",
@@ -1105,7 +1289,109 @@
           0,
           0
         ],
-        "facing": "left"
+        "facing": "left",
+        "without_flag": "ch6_chair_story"
+      },
+      {
+        "kind": "npc",
+        "name": "Stage_k_zayn",
+        "position": [
+          18,
+          0,
+          -2.4
+        ],
+        "facing": "down",
+        "npc_id": "npc_ch6_zayn",
+        "dialogue_ids": [
+          "ch6_s10_k_friend",
+          "ch6_s10_k_wait",
+          "ch6_s10_k_farewell"
+        ],
+        "required_flag": "ch6_started",
+        "with_flag": "ch6_chair_story"
+      },
+      {
+        "kind": "inspect",
+        "name": "Stage_k_camel",
+        "position": [
+          -4,
+          0,
+          -4
+        ],
+        "dialogue_id": "ch6_s10_c_camel",
+        "required_flag": "ch6_s10_hunt",
+        "blocked_by_flag": "ch6_s10_k_won",
+        "with_flag": "ch6_chair_story"
+      },
+      {
+        "kind": "inspect",
+        "name": "Stage_k_child",
+        "position": [
+          0,
+          0,
+          1
+        ],
+        "dialogue_id": "ch6_s10_c_child",
+        "required_flag": "ch6_s10_hunt",
+        "blocked_by_flag": "ch6_s10_k_won",
+        "with_flag": "ch6_chair_story"
+      },
+      {
+        "kind": "inspect",
+        "name": "Stage_k_rurik",
+        "position": [
+          -20,
+          0,
+          14.4
+        ],
+        "dialogue_id": "ch6_s10_k_rurik",
+        "prop_scene": "res://scenes/world/props/Crate.tscn",
+        "prop_offset": [
+          0,
+          0,
+          -0.9
+        ],
+        "required_flag": "ch6_s10_hunt",
+        "blocked_by_flag": "ch6_s10_k_won",
+        "with_flag": "ch6_chair_story"
+      },
+      {
+        "kind": "actor",
+        "name": "Stage_k_rurik_actor",
+        "position": [
+          -21.6,
+          0,
+          14.1
+        ],
+        "npc_id": "npc_ch6_rurik",
+        "dialogue_id": "ch6_s10_k_rurik",
+        "enter_node_id": "rurik",
+        "enter_offset": [
+          -1.6,
+          0,
+          0
+        ],
+        "facing": "right",
+        "with_flag": "ch6_chair_story"
+      },
+      {
+        "kind": "actor",
+        "name": "Stage_k_west_soldier",
+        "position": [
+          -21.2,
+          0,
+          15.2
+        ],
+        "npc_id": "npc_ch6_west_soldier",
+        "dialogue_id": "ch6_s10_k_rurik",
+        "enter_node_id": "rurik",
+        "enter_offset": [
+          -2,
+          0,
+          0
+        ],
+        "facing": "right",
+        "with_flag": "ch6_chair_story"
       }
     ],
     "southern_deepanvil": [
@@ -1242,7 +1528,8 @@
           "ch6_s13_b_standing",
           "ch6_join_evander"
         ],
-        "required_flag": "ch6_started"
+        "required_flag": "ch6_started",
+        "without_flag": "ch6_chair_story"
       },
       {
         "kind": "actor",
@@ -1260,7 +1547,57 @@
           0,
           1
         ],
-        "facing": "left"
+        "facing": "left",
+        "without_flag": "ch6_chair_story"
+      },
+      {
+        "kind": "npc",
+        "name": "Stage_k_teun",
+        "position": [
+          -2.6,
+          0,
+          0.6
+        ],
+        "facing": "down",
+        "npc_id": "npc_ch6_teun",
+        "dialogue_ids": [
+          "ch6_s13_k_after",
+          "ch6_s13_k_cell",
+          "ch6_s13_k_wait"
+        ],
+        "required_flag": "ch6_started",
+        "with_flag": "ch6_chair_story"
+      },
+      {
+        "kind": "actor",
+        "name": "Stage_k_hunter",
+        "position": [
+          0.6,
+          0,
+          1.6
+        ],
+        "npc_id": "npc_ch6_rune_hunter",
+        "dialogue_id": "ch6_s13_k_cell",
+        "enter_node_id": "hunters",
+        "enter_offset": [
+          0,
+          0,
+          1
+        ],
+        "facing": "left",
+        "with_flag": "ch6_chair_story"
+      },
+      {
+        "kind": "inspect",
+        "name": "Stage_k_cell",
+        "position": [
+          -1.3,
+          0,
+          -0.6
+        ],
+        "dialogue_id": "ch6_s13_k_empty",
+        "required_flag": "ch6_started",
+        "with_flag": "ch6_chair_story"
       }
     ],
     "southern_amberfield": [
@@ -1377,7 +1714,8 @@
         "dialogue_id": "ch6_s14_a_gathering",
         "enter_node_id": "",
         "starts_on_stage": true,
-        "facing": "left"
+        "facing": "left",
+        "without_flag": "ch6_chair_story"
       },
       {
         "kind": "actor",
@@ -1392,6 +1730,21 @@
         "enter_node_id": "",
         "starts_on_stage": true,
         "facing": "left"
+      },
+      {
+        "kind": "actor",
+        "name": "Stage_k_gather_cyrille",
+        "position": [
+          -6.7,
+          0,
+          1.3
+        ],
+        "npc_id": "char_ch6_cyrille",
+        "dialogue_id": "ch6_s14_a_gathering",
+        "enter_node_id": "",
+        "starts_on_stage": true,
+        "facing": "left",
+        "with_flag": "ch6_chair_story"
       }
     ],
     "eastward_trail": [
@@ -1812,6 +2165,7 @@
         "facing": "left",
         "npc_id": "char_ch6_brenna",
         "dialogue_ids": [
+          "ch6_s21_k_plan",
           "ch6_s21_a_plan",
           "ch6_s22_a_ready",
           "field_ch6_brenna_bridge",
@@ -2550,7 +2904,8 @@
         "dialogue_id": "ch6_s21_d_alone",
         "enter_node_id": "",
         "starts_on_stage": true,
-        "facing": "left"
+        "facing": "left",
+        "without_flag": "ch6_chair_story"
       },
       {
         "kind": "prop",

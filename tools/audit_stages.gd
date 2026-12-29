@@ -5,6 +5,7 @@ extends Node
 ##
 ##   godot --headless --path . res://tools/audit_stages.tscn [-- --maps=valenport,ironhollow]
 ##   ... -- --maps=valenport --draw     menggambar denah tempat kosongnya
+##   ... -- --flags=ch6_chair_story     menyalakan flag dulu, untuk memeriksa jalur cerita lain
 ##
 ## Di denah: `.` kosong, `#` padat atau tidak terjangkau, `n` dekat warga, `w` jalur warga,
 ## `d` dekat pintu atau titik datang, `s` dekat adegan yang sudah dipasang. Satu huruf = 1 unit.
@@ -48,13 +49,18 @@ func _run() -> void:
 	GameState.reset_new_game()
 	for flag: String in FLAGS:
 		GameState.set_flag(flag)
+	for argument: String in OS.get_cmdline_user_args():
+		if argument.begins_with("--flags="):
+			for flag: String in argument.trim_prefix("--flags=").split(",", false):
+				GameState.set_flag(flag)
 	GameState.completed_chapter = 5
 	for map_id: String in wanted:
 		var path: String = _find_scene(map_id)
 		if path.is_empty():
 			_report("PETA TIDAK ADA", map_id, Vector3.ZERO)
 			continue
-		await _check(path, stages.get(map_id, []), draws)
+		var entries: Array = stages.get(map_id, [])
+		await _check(path, entries.filter(StoryStageSpawner.is_on_route), draws)
 	print("MASALAH %d" % _problems)
 	get_tree().quit()
 

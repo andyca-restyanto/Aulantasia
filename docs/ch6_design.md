@@ -11,7 +11,7 @@ Dua ribu orang berangkat ke Utara di akhir Chapter 5, tetapi Gerbang Salju Utara
 | `ch5_route_crown` | Racun untuk Raja dibuat di Sylvanveil dan dikirim lewat pelabuhan Misstown |
 | `ch5_route_empty_chair` | Meriam Vane diperbaiki di bengkel Aethelgard |
 
-Peta, rekrutan, dan jumlah story sama di kedua jalur. Yang berbeda hanya sebagian dialog dan kehadiran Maelis.
+Peta, dungeon, bos, War Battle, dan jumlah story sama di kedua jalur. Di Jalur Kursi Kosong empat Gema tidak bisa direkrut dan pilihan hidup Garrick tidak muncul (lihat **bagian 15**).
 
 **Musuh utama:** Gubernur Hadrik, penguasa Barat, yang menyandera keluarga warga. Ia juga diperintah menangkap pembawa Rune Purba hidup-hidup, karena meriam Vane butuh penyulut (5.8.6). Karena itu Seraphine dan Evander ikut diburu.
 
@@ -119,6 +119,7 @@ Sebelum story 21. Pemain masih bisa menyimpan di persembunyian Vaelen. Sandera h
 
 - **Petunjuk:** Roderic gugur dengan cara yang sama, Bintang gelisah, dan Piagam Pembebasan berbunyi "tidak ada yang pulang sebelum semua bisa pulang". Yumi bertanya sekali lagi sebelum keputusan berlaku.
 - **Bila gugur:** ia hilang permanen dari party, markas, Resonansi, dan War Battle. Perlengkapan dan Rune yang bisa dilepas kembali ke tas. Namanya di Prasasti meredup, dan ia dimakamkan di Vaelen.
+- Pilihan ini hanya ada di Jalur Mahkota. Di Jalur Kursi Kosong Raiden selalu menolak, jadi Garrick selalu selamat.
 - Gema paling banyak 98, jadi ending baik tertutup. Level markas dan sihir yang sudah terbuka tidak turun.
 
 ## 5. Suasana dan penjaga di Barat
@@ -134,7 +135,7 @@ Sebelum story 21. Pemain masih bisa menyimpan di persembunyian Vaelen. Sandera h
 - **Bos:** lima, sekitar Lv 35-42, ditambah tiga monster latihan dan monster baru wilayah Barat.
 - **War Battle:** tiga (Frostgate, Vaelen, Misstown).
 - **Tempa dan toko:** senjata Lv 13-15 (`min_chapter` 6) dan barang baru di kota yang sudah bebas.
-- **Gambar:** 19 rekrutan baru, bos, dan monster butuh gambar AI. Isolde sudah punya gambar peta, tetapi belum punya gambar bertarung. Prompt disiapkan, dan gambar pengganti dipakai sampai yang asli ada.
+- **Gambar:** 9 rekrutan baru, bos, dan monster masih butuh gambar AI. Isolde sudah punya gambar peta, tetapi belum punya gambar bertarung. Prompt disiapkan, dan gambar pengganti dipakai sampai yang asli ada.
 
 **Dampak ke `docs/ch5_ch6_branches.md`:** cerita Zepharion bergeser ke Chapter 7 dan penutupnya ke Chapter 8. Maelis direkrut di Chapter 7, hanya di Jalur Mahkota.
 
@@ -243,6 +244,8 @@ Hasil simulasi (enam pertarungan tiap baris, party Lv 35-36):
 | Gubernur Hadrik (Lv 40, 8600 HP) | 6/6, 12-13 ronde | 6/6, 36-38 ronde |
 | War Battle dermaga | 5/5 bila mulut dermaga dijaga | 3/5 bila maju begitu saja |
 
+Gambar asli dan potret sudah terpasang untuk Aveline, Bjarke, Cyrille, Vargha, Seraphine, Leoric, Samir, Thyra, Evander, dan Brenna.
+
 Belum ada: potret Merrick, Hadrik, dan rekrutan Chapter 6 lain; sprite Hadrik dan Induk Lamprey masih warna ulang tokoh lama.
 
 ## 14. Catatan tahap 7 (keseimbangan dan alur penuh)
@@ -253,6 +256,32 @@ Belum ada: potret Merrick, Hadrik, dan rekrutan Chapter 6 lain; sprite Hadrik da
 - **Percikan menara (story 4):** satu Prism Jelly diganti Lantern Wraith karena dua Prism Jelly menyerap sihir dan laganya sampai 20 ronde. Sekarang 14-15 ronde (aktif), 9-13 (Auto Battle).
 - Simulasi Lv 33 untuk pertarungan Babak 1 yang lain: aktif 6/6 semuanya. Zirah uji (story 9), Induk Bunga Kelabu, dan Raksasa Aether Kedua tidak selesai dalam 45 ronde dengan Auto Battle, jadi pemain perlu memilih aksinya sendiri.
 - Diperbaiki: anggota cadangan yang berbicara sekarang tampil di peta, dan bendera Sabela tidak lagi menulis peringatan data di War Battle.
+
+## 15. Jalur Kursi Kosong (`ch5_route_empty_chair`)
+
+**Tema:** Raiden mengejar Vane selama dua minggu dan pulang dengan tangan kosong. Orang-orang yang seharusnya ia temui sudah berjuang sendirian, dan ia datang terlambat. Karena itu ia tidak mau lagi membiarkan siapa pun sendirian, termasuk Garrick.
+
+Penandanya flag `ch6_chair_story`, dinyalakan pembuka `ch6_s01_b_chair`. Simpanan lama yang sudah `ch6_started` tidak memilikinya, jadi tetap memakai cerita dan rekrutan lengkap.
+
+| Gema | Story | Yang ditemukan pemain | Nasib | Pengganti di peta | Yang tetap direkrut |
+|---|---|---|---|---|---|
+| Seraphine (25) | 7 | Pak Olin yang terluka dan tas obatnya | Dibawa ke Utara | Pak Olin | Lunette |
+| Leoric (26) | 8 | Kertas bergambar bintang, lalu daftar 214 barang | Gugur melawan para pembelot | Bu Marlena, pemilik rumah sewanya | Ysmay |
+| Samir (27) | 10 | Busur patah di dekat jejak Rurik | Gugur mengejar Rurik sendirian | Zayn, temannya | Fabrizio |
+| Evander (29) | 13 | Sel kosong dan mantelnya | Dibawa ke Utara | Teun, penjaga malam penjara | Sabela |
+
+- Rekrutan chapter ini menjadi 16, dan Gema paling banyak 65 setelah Chapter 6. Semua fitur markas tetap terbuka. Prasasti hanya menampilkan tempat kosong, tanpa penjelasan.
+- Dialognya berawalan `ch6_s07_k_`, `ch6_s08_k_`, `ch6_s10_k_`, dan `ch6_s13_k_`, ditambah `ch6_join_lunette_k` dan `ch6_join_fabrizio_k`. Pertarungannya salinan `battle_ch6_*_k_*` dengan `victory_flag` sendiri, karena yang asli membuka ajakan bergabung.
+- **Story 21** memakai `ch6_s21_k_plan`: tanpa pilihan, langsung menyalakan `ch6_garrick_together`. Lanjutannya sama dengan pilihan "bersama" di Jalur Mahkota.
+- **Story 27, 29, dan 30** mengungkap bahwa Hadrik sudah mengirim Seraphine dan Evander kepada Vane. Lima kursi kosong di Balairung untuk Maelis dan keempatnya.
+- Chapter 7 jalur ini harus melanjutkan nasib Seraphine dan Evander di Utara. Leoric dan Samir sudah meninggal.
+
+### Hasil uji (29 Desember 2026)
+
+- Alur diuji per potongan (1-14, 14-18, 19-22, 23-26, 27-30) di empat susunan: Jalur Kursi Kosong, Jalur Mahkota dengan Garrick gugur, Jalur Mahkota dengan Garrick selamat, dan simpanan lama. Kemenangan dinyatakan alat ujinya. Jalur Kursi Kosong selesai dengan 16 rekrutan, dan keempat Gema itu tidak pernah tampil atau berbicara.
+- Bos dan War Battle tidak diubah. Party tanpa Seraphine dan Evander dibandingkan dengan party yang memakai keduanya, delapan kali tiap bos. Alat uji ini bermain lebih kuat daripada "pemain aktif" di tabel bawah, jadi angkanya hanya untuk membandingkan.
+- Setingkat dengan bosnya: tanpa mereka 7-8 dari 8, bersama mereka 8 dari 8. Dengan party enam level di bawahnya (sepuluh kali tiap bos), selisihnya terasa pada Raksasa Aether Kedua (9 lawan 10), Induk Lamprey (7 lawan 10), dan Hadrik (8 lawan 10).
+- Ketiga War Battle dimenangkan 4 dari 4 oleh pemain hati-hati tanpa mereka.
 
 ## Kesulitan bos dan War Battle (berlaku sekarang)
 

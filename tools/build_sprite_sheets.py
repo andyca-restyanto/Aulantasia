@@ -66,14 +66,23 @@ VEILED_CHARACTERS = {"npc_ch5_amber_ottil"}
 WIDE_STEMS = {
     f"{name}_battle_sheet" for name in (
         "boss_ch5_drace", "boss_ch5_ember_warden", "boss_ch5_iron_reaper", "boss_ch5_morgrund",
-        "boss_ch5_rotroot", "char_ch5_hesta", "char_ch5_varek", "mon_ch5_war_raven")}
+        "boss_ch5_rotroot", "char_ch5_hesta", "char_ch5_varek", "char_ch6_aveline",
+        "char_ch6_brenna", "char_ch6_evander", "char_ch6_leoric", "char_ch6_thyra", "char_ch6_vargha",
+        "mon_ch5_war_raven")}
+# Frame yang digambar AI dengan pakaian berpindah sisi: badan sampai selendang pinggangnya diambil dari
+# frame lain di baris yang sama, kakinya tetap. Isinya (baris, kolom, kolom pengganti).
+SWAPPED_CAPES = {"char_ch6_samir": [(row, column, column - 2) for row in (1, 2) for column in (2, 3)]}
+# Frame yang badannya salah hadap: diganti seluruhnya dengan frame lain di baris yang sama.
+WRONG_FRAMES = {f"char_ch6_{name}_overworld_backleft": [(2, 2, 0)] for name in ("brenna", "samir")}
 # Tinggi tokoh di selnya menurut prompt-nya. AI sering menggambar Dwarf, Kobold, dan anak setinggi
 # orang dewasa; yang seperti itu dikecilkan ke tinggi ini, semua arahnya dengan angka yang sama.
-HEIGHT_PROMPTS = Path("docs/chapter5_npcs_prompts.md")
+HEIGHT_PROMPTS = [Path(f"docs/{name}_prompts.md") for name in (
+    "chapter5_npcs", "chapter6_npcs", "chapter6_characters")]
 HEIGHT_PATTERN = re.compile(r"\(`(\w+)`\)(?:(?!^### ).)*?figure height about (\d+)%", re.S | re.M)
 ADULT_HEIGHT = 0.85
 # Yang gambarnya sudah lengkap: promptnya dihapus dari dokumen itu, jadi tingginya dicatat di sini.
 FINISHED_HEIGHTS = {
+    "char_ch6_thyra": 0.68,
     "npc_ch5_amber_pim": 0.62,
     "npc_ch5_cinder_armor_seller": 0.68,
     "npc_ch5_cinder_brokk": 0.68,
@@ -347,9 +356,8 @@ def limit_colors(sheet: Image.Image) -> Image.Image:
 
 @cache
 def read_figure_heights() -> dict[str, float]:
-    if not HEIGHT_PROMPTS.exists():
-        return FINISHED_HEIGHTS
-    found = HEIGHT_PATTERN.findall(HEIGHT_PROMPTS.read_text(encoding="utf-8"))
+    found = [match for path in HEIGHT_PROMPTS if path.exists()
+             for match in HEIGHT_PATTERN.findall(path.read_text(encoding="utf-8"))]
     return FINISHED_HEIGHTS | {character_id: int(height) / 100 for character_id, height in found}
 
 
@@ -375,9 +383,9 @@ def get_idle_height(path: Path) -> float:
 
 
 def get_direction_scale(path: Path, character_id: str) -> float:
-    """Menyamakan tinggi arah lain warga Chapter 5 dengan arah depannya, supaya tidak membesar saat menoleh."""
+    """Menyamakan tinggi arah lain tokoh Chapter 5 dan 6 dengan arah depannya, supaya tidak membesar saat menoleh."""
     front = find_source(f"{character_id}_overworld_sheet")
-    if not character_id.startswith("npc_ch5_") or front is None or front == path:
+    if not character_id.startswith(("npc_ch5_", "npc_ch6_", "char_ch6_")) or front is None or front == path:
         return 1.0
     return min(1.0, get_idle_height(front) / get_idle_height(path))
 
@@ -389,6 +397,45 @@ def shrink_figure(cell: Image.Image, scale: float) -> Image.Image:
     result = Image.new("RGB", [round(side / scale) for side in cell.size], CHROMA_GREEN)
     result.paste(cell, ((result.width - cell.width) // 2, result.height - cell.height))
     return result
+
+
+def find_sash_bottoms(frame: np.ndarray) -> np.ndarray:
+    """Baris terbawah selendang biru di tiap kolom; kolom tanpa selendang memakai baris terbawah semuanya."""
+    red, green, blue = (frame[..., index].astype(int) for index in range(3))
+    sash = (frame[..., 3] > 0) & (blue > red + 18) & (blue > green + 18)
+    rows = np.arange(len(frame))[:, None] * sash
+    bottoms = rows.max(axis=0)
+    # Garis tepi gelap di bawah selendang ikut terbawa.
+    margin = len(frame) // 128
+    return np.where(bottoms > 0, bottoms, int(np.percentile(bottoms[bottoms > 0], 60))) + margin
+
+
+def replace_torso(frame: np.ndarray, donor: np.ndarray) -> np.ndarray:
+    """Memasang badan `donor` sampai selendangnya di atas kaki `frame`."""
+    rows = np.arange(len(frame))[:, None]
+    waist, donor_waist = find_sash_bottoms(frame), find_sash_bottoms(donor)
+    result = np.where((rows > waist)[..., None], frame, 0)
+    for column in range(frame.shape[1]):
+        # Celah di antara kedua selendang diisi warna celana tepat di bawahnya.
+        top, bottom = donor_waist[column] + 1, waist[column] + 1
+        if top < bottom < len(frame):
+            result[top:bottom, column] = result[min(bottom + 2, len(frame) - 1), column]
+    result = np.where(((rows <= donor_waist) & (donor[..., 3] > 0))[..., None], donor, result).astype(np.uint8)
+    result[~remove_specks(result[..., 3] > 0)] = 0
+    return result
+
+
+def fix_frames(sheet: Image.Image, stem: str, size: int) -> None:
+    pixels = np.asarray(sheet).copy()
+
+    def get_box(row: int, column: int) -> tuple[slice, slice]:
+        return slice(row * size, (row + 1) * size), slice(column * size, (column + 1) * size)
+
+    for row, column, donor in SWAPPED_CAPES.get(stem.partition("_overworld_")[0], []):
+        pixels[get_box(row, column)] = replace_torso(pixels[get_box(row, column)], pixels[get_box(row, donor)])
+    for row, column, donor in WRONG_FRAMES.get(stem, []):
+        pixels[get_box(row, column)] = pixels[get_box(row, donor)]
+    sheet.paste(Image.fromarray(pixels))
 
 
 def build_sheet(path: Path, size: int = FRAME) -> Image.Image:
@@ -415,6 +462,8 @@ def build_sheet(path: Path, size: int = FRAME) -> Image.Image:
             elif path.stem.partition("_overworld_")[0] in VEILED_CHARACTERS:
                 frame = neutralize_veil(frame)
             sheet.paste(frame, (column * size, row * size))
+    if path.stem in WRONG_FRAMES or path.stem.partition("_overworld_")[0] in SWAPPED_CAPES:
+        fix_frames(sheet, path.stem, size)
     return sheet
 
 

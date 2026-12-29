@@ -14,12 +14,22 @@
     ]
   },
   "platforms": {
-    "desktop": { "level": "full", "depth_of_field": true },
-    "web": { "level": "balanced", "depth_of_field": false },
-    "mobile": { "level": "light", "depth_of_field": false }
+    "desktop": { "level": "full", "depth_of_field": true, "manages_all_maps": false, "minimum_fps": 45, "level_overrides": {} },
+    "web": {
+      "level": "balanced",
+      "depth_of_field": false,
+      "manages_all_maps": true,
+      "minimum_fps": 30,
+      "level_overrides": { "lamp_shadows": false, "ssao": false },
+      "sun_shadows": {
+        "full": { "splits": 2, "distance": 45 },
+        "balanced": { "splits": 1, "distance": 30 },
+        "light": { "splits": 0 }
+      }
+    },
+    "mobile": { "level": "light", "depth_of_field": false, "manages_all_maps": false, "minimum_fps": 45, "level_overrides": {} }
   },
   "monitor": {
-    "minimum_fps": 45,
     "window_seconds": 4.0,
     "slow_windows": 2,
     "grace_seconds": 3.0

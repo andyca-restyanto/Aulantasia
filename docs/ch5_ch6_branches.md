@@ -1,6 +1,6 @@
 # Percabangan Cerita dan Ending
 
-> **Pergeseran chapter (29 Desember 2026):** Chapter 6 sekarang berisi pembebasan Barat (`docs/ch6_design.md`), yang sama untuk kedua jalur. Karena itu cerita Zepharion di dokumen ini menjadi Chapter 7 dan penutupnya Chapter 8. Maelis direkrut di Chapter 7, hanya di Jalur Mahkota. Bila Garrick gugur di Chapter 6, Gema paling banyak 98 dan ending baik tertutup juga di Jalur Mahkota.
+> **Pergeseran chapter (29 Desember 2026):** Chapter 6 sekarang berisi pembebasan Barat (`docs/ch6_design.md`). Peta dan alurnya sama untuk kedua jalur, tetapi di Jalur Kursi Kosong Seraphine, Leoric, Samir, dan Evander tidak bisa direkrut, dan Garrick selalu selamat (bagian 15 dokumen itu). Karena itu cerita Zepharion di dokumen ini menjadi Chapter 7 dan penutupnya Chapter 8. Maelis direkrut di Chapter 7, hanya di Jalur Mahkota. Bila Garrick gugur di Chapter 6, Gema paling banyak 98 dan ending baik tertutup juga di Jalur Mahkota.
 
 Status: **rancangan** (23 Desember 2026). Cerita bercabang lewat **satu pilihan dialog pemain** di akhir Chapter 5 (story 5.8.9). Isi Chapter 5 ada di `docs/ch5_design.md` dan sama untuk semua pemain sampai pilihan itu.
 
@@ -104,7 +104,7 @@ Kedua pilihan terdengar masuk akal. Yang kedua bukan pilihan jahat: Raiden ingin
 
 Tidak ada yang menyalahkan pemain. Akhirnya sedih karena Raiden melindungi semua orang kecuali dirinya, persis seperti yang selalu dilarang teman-temannya.
 
-**Tidak ada ending 99 di jalur ini.** Maelis memegang salah satu dari 99 Gema dan tidak bisa direkrut di sini, jadi jumlahnya paling banyak 98. Alasannya tidak dijelaskan ke pemain, cukup terlihat dari satu tempat kosong di Prasasti Cakrawala.
+**Tidak ada ending 99 di jalur ini.** Maelis memegang salah satu dari 99 Gema dan tidak bisa direkrut di sini, begitu juga Seraphine, Leoric, Samir, dan Evander sejak Chapter 6, jadi jumlahnya paling banyak 94. Prasasti Cakrawala tidak menjelaskannya, cukup terlihat dari tempat-tempat yang kosong.
 
 ## 5. Aturan teknis
 
@@ -113,7 +113,7 @@ Tidak ada yang menyalahkan pemain. Akhirnya sedih karena Raiden melindungi semua
 - **"Aku pikir-pikir dulu"** tidak menyalakan flag apa pun. War Battle tidak terulang karena kemenangannya punya flag sendiri; Maelis berdiri di alun-alun Ravenholt untuk memulai lagi dialognya.
 - **Dialog Chapter 7 dan 8** memakai `required_flag` jalurnya. Adegan yang sama untuk kedua jalur ditulis sekali, dengan baris bersyarat (`condition`) untuk reaksi yang berbeda.
 - **Tokoh kunci:** `story_party.json` punya fase terpisah untuk tiap jalur.
-- **Rekrutan lain** Chapter 7 dan 8 tersedia di kedua jalur, kecuali Maelis.
+- **Rekrutan lain** Chapter 7 dan 8 tersedia di kedua jalur, kecuali Maelis. Seraphine dan Evander ditawan Vane di Utara pada Jalur Kursi Kosong, dan kedatangan mereka di Chapter 7 belum dirancang.
 - **Simpanan:** sebelum bos terakhir ada titik simpan, dan kartu slot simpanan menampilkan nama jalurnya. Pemain yang ingin melihat ending lain memakai simpanan sebelum 5.8.9.
 
 ### Menghemat pekerjaan

@@ -44,13 +44,13 @@ func _ready() -> void:
 		_read_map_data()
 		EventBus.dialogue_started.connect(_on_event_bus_dialogue_started)
 		EventBus.dialogue_finished.connect(_on_event_bus_dialogue_finished)
-	GraphicsSettings.watch_performance(_preset != null)
+	GraphicsSettings.watch_performance(GraphicsSettings.manages_map(_preset != null))
 	_apply_quality()
 
 
 func _exit_tree() -> void:
+	GraphicsSettings.watch_performance(false)
 	if _preset != null:
-		GraphicsSettings.watch_performance(false)
 		RenderingServer.global_shader_parameter_set(RIM_PARAMETER, 1.0)
 
 

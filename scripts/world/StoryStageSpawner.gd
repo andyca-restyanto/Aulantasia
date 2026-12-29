@@ -9,6 +9,9 @@ extends Node3D
 ## dengan nama `@export` node itu. `prop_scene` pada `inspect` dan `prop` menampilkan bendanya.
 ## Semuanya mengikuti `required_flag` dan `blocked_by_flag`; `required_flag` pada `actor` hanya diperiksa saat
 ## peta dimuat (pemeran yang belum tentu hadir, mis. Garrick).
+##
+## `with_flag` dan `without_flag` (semua jenis) memilih entri menurut jalur cerita, mis.
+## `ch6_chair_story`, dan juga hanya diperiksa saat peta dimuat.
 
 const TABLE: String = "story_stages"
 const NPC_SCENE: PackedScene = preload("res://scenes/world/NPC.tscn")
@@ -18,7 +21,7 @@ const TRIGGER_HEIGHT: float = 2.0
 ## Kunci yang dibaca sendiri, jadi tidak disalin ke properti node.
 const OWN_KEYS: Array[String] = [
 	"kind", "name", "position", "size", "facing", "recruitable", "prop_scene", "prop_offset",
-	"prop_scale", "prop_rotation"]
+	"prop_scale", "prop_rotation", "with_flag", "without_flag"]
 
 
 func _ready() -> void:
@@ -29,8 +32,16 @@ func _ready() -> void:
 	if not stages.has(map.map_id):
 		return
 	for entry: Variant in DataManager.read_array(stages, map.map_id):
-		if entry is Dictionary:
+		if entry is Dictionary and is_on_route(entry):
 			_spawn(entry)
+
+
+## `false` bila entri ini milik jalur cerita yang tidak sedang dimainkan.
+static func is_on_route(data: Dictionary) -> bool:
+	if data.has("with_flag") and not GameState.get_flag(DataManager.read_string(data, "with_flag", "")):
+		return false
+	return not data.has("without_flag") or not GameState.get_flag(
+		DataManager.read_string(data, "without_flag", ""))
 
 
 func _spawn(data: Dictionary) -> void:

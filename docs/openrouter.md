@@ -91,7 +91,20 @@ python tools/openrouter_ch5_npcs.py                                             
 python tools/openrouter_ch5_npcs.py --star --directions frontleft left backleft back      # arah lain
 ```
 
-## 6. Bila gagal
+## 6. Chapter 6
+
+`tools/openrouter_ch6.py` membaca empat berkas: [NPC](chapter6_npcs_prompts.md), [rekrutan](chapter6_characters_prompts.md), [monster](chapter6_monsters_prompts.md), dan [bos](chapter6_bosses_prompts.md). Gambar acuan dibuat lebih dulu, yang sudah ada dilewati, dan skrip bertanya sebelum memakai saldo. Hasilnya di `assets/sprites/ch6/` dan `assets/portraits/ch6/`.
+
+```powershell
+python tools/openrouter_ch6.py --dry-run                                  # semua, tanpa biaya
+python tools/openrouter_ch6.py --only char_ch6_samir                      # satu tokoh lengkap
+python tools/openrouter_ch6.py --group npcs --star --kind map             # arah depan NPC cerita
+python tools/openrouter_ch6.py --group monsters bosses                    # monster dan bos
+```
+
+`--kind` memilih jenis gambarnya: `map` (arah depan), `directions` (empat arah lain), `battle`, atau `portrait`. Setelah gambarnya jadi, ikuti bagian **Memasang ke game** di berkas promptnya; `tools/link_ch6_art.py` mengarahkan data game ke gambar baru.
+
+## 7. Bila gagal
 
 | Pesan | Penyebab |
 |---|---|

@@ -138,9 +138,15 @@ def main() -> None:
     parser.add_argument("--volume", type=float, default=1.3)
     parser.add_argument("--detail", type=float, default=0.8)
     arguments = parser.parse_args()
+    game_data = "".join(
+        (TABLE.parent / f"{name}.json").read_text(encoding="utf-8") for name in ("characters", "npcs", "monsters"))
     jobs, borrowed = [], {}
     for folder in FOLDERS:
         for path in filter(is_sharp, sorted(folder.glob("*_sheet.png"))):
+            # Recolor yang sudah diganti gambar asli bernama sama; kalau dicatat, yang asli meminjam normal map-nya.
+            is_replaced = path.parent != SPRITES and (SPRITES / path.name).exists()
+            if is_replaced and path.relative_to(ROOT).as_posix() not in game_data:
+                continue
             source = find_recolor_source(path)
             if source is not None:
                 borrowed[path.stem] = {"sheet": f"res://{source.relative_to(ROOT).as_posix()}"}

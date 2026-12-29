@@ -6,6 +6,7 @@ HANYA di salinan itu, mengimpornya, lalu mengekspor preset "Web Demo". Proyek as
 
 Pemakaian: python tools/export_web_demo.py --godot <Godot_console.exe> --work <folder kerja>
 Folder kerja dipakai ulang, jadi ekspor berikutnya hanya mengimpor yang berubah.
+Daftar shader untuk layar muat direkam terpisah: tools/web_shaders/record.mjs.
 """
 import argparse
 import re
@@ -23,7 +24,7 @@ FOLDERS = ["assets", "data", "scenes", "scripts", "addons"]
 # Berkas akar yang dibaca Godot sendiri; tanpa susunan bus audio, versi Web berhenti saat dimuat.
 FILES = ["project.godot", "export_presets.cfg", "icon.svg", "icon.svg.import", "default_bus_layout.tres"]
 # Bukan bagian game: gambar mentah, acuan, dan aset Chapter 6.
-SKIPPED = re.compile(r"^assets/(bugs|references|sprites/ch6|sprites/px128/ch6)/|^assets/sprites/px128/[^/]*_ch6_|^assets/sprites/.*\.jpe?g(\.import)?$|^scenes/world/chapter6/")
+SKIPPED = re.compile(r"^assets/(bugs|references|portraits/ch6|sprites/ch6|sprites/px128/ch6)/|^assets/sprites/(px128/)?[^/]*_ch6_|^assets/sprites/.*\.jpe?g(\.import)?$|^scenes/world/chapter6/")
 # (pola, mutu WebP). Peta kain tetap tanpa kompresi hilang karena warnanya dibaca tepat; sheet 128 px bermutu lebih tinggi
 # karena pikselnya lebih besar di layar.
 QUALITY = [
@@ -111,6 +112,42 @@ def run(godot: str, *arguments: str) -> None:
 		sys.exit(f"Godot berhenti dengan kode {result.returncode}: {arguments}")
 
 
+# Akhiran .gz dihindari: itch.io menandainya sebagai kiriman terkompresi.
+# Penyusunan shader di awal (lihat web/shader_warmup.js). Permainan baru mulai setelah unduhan dan kelompok awal selesai.
+WARMUP_SCRIPT = """<script id="shader-warmup" src="index.shader_warmup.js"></script>
+		<script id="shader-warmup-start">
+(function () {
+	const warmup = ShaderWarmup.start(document.getElementById('canvas'), 'index.shaders.bin');
+	const start = engine.start;
+	engine.start = function (...parameters) {
+		const bar = document.getElementById('status-progress');
+		const note = document.createElement('div');
+		note.textContent = 'Menyiapkan gambar. Hanya lama saat pertama kali bermain.';
+		note.style.cssText = 'position: absolute; bottom: 5%; font-family: sans-serif;';
+		document.getElementById('status').appendChild(note);
+		return warmup.then(() => ShaderWarmup.waitForStart((ready, total) => {
+			bar.max = total;
+			bar.value = ready;
+		})).then(() => start.apply(engine, parameters)).then(() => ShaderWarmup.play());
+	};
+}());
+		</script>
+		<script>
+(function () {
+	const statusOverlay"""
+
+
+def add_shader_warmup(folder: Path) -> None:
+	shutil.copyfile(ROOT / "web" / "shader_warmup.js", folder / "index.shader_warmup.js")
+	shutil.copyfile(ROOT / "web" / "shaders.json.gz", folder / "index.shaders.bin")
+	page = (folder / "index.html").read_text(encoding="utf-8")
+	anchor = "\n(function () {\n\tconst statusOverlay"
+	if page.count(anchor) != 1:
+		sys.exit("Halaman ekspor Godot berubah; sesuaikan add_shader_warmup().")
+	page = page.replace(anchor, "\n</script>\n\t\t" + WARMUP_SCRIPT)
+	(folder / "index.html").write_text(page, encoding="utf-8", newline="\n")
+
+
 def main() -> None:
 	parser = argparse.ArgumentParser(description=__doc__)
 	parser.add_argument("--godot", required=True)
@@ -131,6 +168,7 @@ def main() -> None:
 	(OUTPUT / ".gdignore").touch()
 	print("Mengekspor...", flush=True)
 	run(options.godot, "--path", str(work), "--export-release", PRESET, str(OUTPUT / "index.html"))
+	add_shader_warmup(OUTPUT)
 	files = sorted(p for p in OUTPUT.glob("index.*"))
 	for path in files:
 		if path.stat().st_size > FILE_LIMIT:
