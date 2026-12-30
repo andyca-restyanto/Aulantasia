@@ -1,6 +1,6 @@
 # Master Prompt Visual: NPC Chapter 5
 
-Prompt sprite peta untuk NPC di delapan kota Selatan: 114 NPC, 89 di antaranya sudah selesai (✔) dan promptnya sudah dihapus. Karakter ada di [chapter5_characters_prompts.md](chapter5_characters_prompts.md), bos di [chapter5_bosses_prompts.md](chapter5_bosses_prompts.md).
+Prompt sprite peta untuk NPC di delapan kota Selatan: 114 NPC, 95 di antaranya sudah selesai (✔) dan promptnya sudah dihapus. 17 lagi sudah punya gambar depan, jadi yang tersisa hanya prompt arah lainnya; dua anak (Palmreach dan Ravenholt) belum punya gambar sama sekali. Karakter ada di [chapter5_characters_prompts.md](chapter5_characters_prompts.md), bos di [chapter5_bosses_prompts.md](chapter5_bosses_prompts.md).
 
 Semua NPC ini sekarang memakai sprite lama yang diwarnai ulang dan sudah tampil normal, jadi gambarnya bisa dibuat bertahap. Maelis ada di berkas karakter karena ia juga anggota party.
 
@@ -53,10 +53,10 @@ Tanda ✔ (kolom Gambar: **lengkap**) berarti gambar kelima arahnya sudah jadi d
 | ☆ | Perla | `npc_ch5_gate_perla` | Penjaga jalan utara | 5.1.5 | **lengkap** |
 | ☆ | Dirk | `npc_ch5_gate_dirk` | Penjaga gerbang timur | 5.1.5 | **lengkap** |
 | ☆ | Kopral Enno | `npc_ch5_gate_jailer` | Penjaga pos | 5.1.4 | **lengkap** |
-| ☆ | Pak Anselm | `npc_ch5_gate_anselm` | Petani dari Amberfield | 5.1.3 | tinggal punggung |
-| ☆ | Kakek Rufus | `npc_ch5_gate_rufus` | Pemain terompet tua | 5.1.3, 5.1.9 | depan saja |
-| ☆ | Pak Merrit | `npc_ch5_gate_boatman` | Tukang perahu dermaga selatan | 5.1.8 | depan saja |
-| ☆ | Tessa | `npc_ch5_southern_mother` | Pengungsi dari Amberfield | 5.1.9 | depan saja |
+| ☆ | Pak Anselm | `npc_ch5_gate_anselm` | Petani dari Amberfield | 5.1.3 | **lengkap** |
+| ☆ | Kakek Rufus | `npc_ch5_gate_rufus` | Pemain terompet tua | 5.1.3, 5.1.9 | **lengkap** |
+| ☆ | Pak Merrit | `npc_ch5_gate_boatman` | Tukang perahu dermaga selatan | 5.1.8 | **lengkap** |
+| ☆ | Tessa | `npc_ch5_southern_mother` | Pengungsi dari Amberfield | 5.1.9 | **lengkap** |
 
 **Amberfield**
 
@@ -150,7 +150,7 @@ Tanda ✔ (kolom Gambar: **lengkap**) berarti gambar kelima arahnya sudah jadi d
 1. Lampirkan `assets/sprites/char_ch2_bramwell_overworld_sheet.jpeg` sebagai acuan gaya dan kisi, lalu pakai prompt NPC-nya. Rasio 4:3, mis. 2304x1728, simpan `.jpeg`.
 2. Untuk empat arah lain, lampirkan hasil langkah 1 dan pakai prompt **Arah lain** di bawah prompt depan NPC itu (satu prompt = satu gambar). Arah kanan dicerminkan oleh game.
 
-23 NPC belum punya kelima arahnya, dan masing-masing punya prompt untuk arah yang belum ada, yang ditulis menurut gambar depannya, termasuk letak barang di sisi dekat, sisi jauh, dan punggung. NPC lain dibuatkan gambar depannya dulu, lalu memakai prompt umum di [Empat arah lain](#empat-arah-lain).
+17 NPC belum punya kelima arahnya, dan masing-masing punya prompt untuk arah yang belum ada, yang ditulis menurut gambar depannya, termasuk letak barang di sisi dekat, sisi jauh, dan punggung. NPC lain dibuatkan gambar depannya dulu, lalu memakai prompt umum di [Empat arah lain](#empat-arah-lain).
 
 Lewat OpenRouter: `python tools/openrouter_ch5_npcs.py --star --directions frontleft left backleft back` (★ saja; ganti `--star` dengan `--story` untuk ★ dan ☆, dan tambahkan `--dry-run` untuk melihat daftarnya tanpa biaya).
 
@@ -180,397 +180,22 @@ Ciri kota (sudah termasuk di prompt warganya): border town between Central and t
 | ☆ ✔ | Perla | `npc_ch5_gate_perla` | Penjaga jalan utara | manusia |
 | ☆ ✔ | Dirk | `npc_ch5_gate_dirk` | Penjaga gerbang timur | manusia |
 | ☆ ✔ | Kopral Enno | `npc_ch5_gate_jailer` | Penjaga pos | manusia |
-| ☆ | Pak Anselm | `npc_ch5_gate_anselm` | Petani dari Amberfield | manusia |
+| ☆ ✔ | Pak Anselm | `npc_ch5_gate_anselm` | Petani dari Amberfield | manusia |
 | ★ ✔ | Bu Doria | `npc_ch5_gate_doria` | Ibu dua anak dari Amberfield | manusia |
-| ☆ | Kakek Rufus | `npc_ch5_gate_rufus` | Pemain terompet tua | manusia |
-| ☆ | Pak Merrit | `npc_ch5_gate_boatman` | Tukang perahu dermaga selatan | manusia |
+| ☆ ✔ | Kakek Rufus | `npc_ch5_gate_rufus` | Pemain terompet tua | manusia |
+| ☆ ✔ | Pak Merrit | `npc_ch5_gate_boatman` | Tukang perahu dermaga selatan | manusia |
 | ★ ✔ | Pak Dario | `npc_ch5_southern_merchant` | Pedagang yang lolos dari Selatan | manusia |
-| ☆ | Tessa | `npc_ch5_southern_mother` | Pengungsi dari Amberfield | manusia |
-|  | Pengungsi Selatan | `npc_ch5_southern_refugee` | Pengungsi dari balik gerbang | manusia |
-|  | Pak Otto | `npc_ch5_gate_tollkeeper` | Pensiunan penarik cukai | manusia |
+| ☆ ✔ | Tessa | `npc_ch5_southern_mother` | Pengungsi dari Amberfield | manusia |
+| ✔ | Pengungsi Selatan | `npc_ch5_southern_refugee` | Pengungsi dari balik gerbang | manusia |
+| ✔ | Pak Otto | `npc_ch5_gate_tollkeeper` | Pensiunan penarik cukai | manusia |
 |  | Bu Liesel | `npc_ch5_gate_seamster` | Penjahit | manusia |
 |  | Pak Harun | `npc_ch5_gate_drover` | Penggiring sapi | manusia |
 |  | Bu Agatha | `npc_ch5_gate_teacher` | Guru sekolah perbatasan | manusia |
 |  | Pak Bastian | `npc_ch5_gate_brewer` | Pembuat minuman jahe | manusia |
 
-### Pak Anselm (`npc_ch5_gate_anselm`) ☆
-
-Simpan → `assets/sprites/npc_ch5_gate_anselm_overworld_sheet.jpeg`
-
-```text
-STYLE: 16-bit/32-bit HD-2D JRPG character sprite sheet, Suikoden 2 remaster pixel art style, clean hand-placed pixels, crisp pixel edges, dark outline, rich cel-shaded ramps, soft top-left key light, full body, top-down 35-degree isometric perspective, body upright, compact heroic proportions about 4 heads tall.
-Use the attached sheet ONLY as the reference for pixel art style, pixel size, outline, lighting, the 4 x 3 layout and the pose of every cell. Replace the person with a completely NEW character; nothing of the hair, face, body shape or clothes in the attached sheet remains.
-CHARACTER: a gentle farmer of 52, sunburnt face, bushy straw-coloured moustache. Wearing ochre work shirt, brown suspenders, a badly flattened straw hat. Regional style of the town: border town between Central and the South: practical wool and leather, travel-worn cloaks, slate blue and brick red. No bright or saturated green anywhere on the figure.
-HANDS: if the description says that an item is held in a hand or arm, it stays in the same place in all 12 cells; otherwise both hands are empty and relaxed. No weapon in the hands.
-PALETTE: #B47A34 ochre, #D8BC74 straw, #6A4A30 brown.
-DIRECTION: all 12 cells face straight toward the viewer (front view).
-Row 1, IDLE, 4 frames, seamless loop: standing still and breathing, feet never move.
-Row 2, WALK, 4 frames: 1 left foot forward, 2 passing pose, 3 right foot forward, 4 passing pose; the arms swing opposite to the legs.
-Row 3, RUN, 4 frames: 1 left foot driving forward in a long stride, 2 passing pose, 3 right foot driving forward, 4 passing pose; the torso leans forward while the chest keeps facing the viewer.
-LAYOUT: one image, 4:3 landscape, exactly 4 columns x 3 rows = 12 equal square cells. One full-body figure centred in each cell, feet on the same baseline near the bottom of every cell, identical scale in all 12 cells, figure height about 85% of the cell, empty margin on every side. Nothing may touch or cross into a neighbouring cell.
-ANATOMY: natural clearly drawn eyes of equal size, symmetrical face, two arms, two legs, five-fingered hands.
-BACKGROUND: perfectly flat solid chroma green background #00FF00 in every cell. No text, no numbers, no grid lines, no borders, no shadow, no ground, no scenery, no glow.
-```
-
-**Arah lain** (lampirkan `npc_ch5_gate_anselm_overworld_sheet`)
-
-**back** → simpan `npc_ch5_gate_anselm_overworld_back.jpeg`
-
-```text
-Use the attached sprite sheet as the exact reference. Redraw the SAME character, cell by cell, in the same 4 x 3 layout and the same poses (row 1 idle, row 2 walk, row 3 run). Same hair, outfit, colors, body proportions, pixel size, outline and lighting; change ONLY the facing direction.
-CHARACTER: farmer, battered straw hat, bushy blond moustache, ochre shirt, blue scarf, brown trousers.
-DIRECTION, all 12 cells: straight back view: the character walks away from the viewer. The face is not visible at all. Never turn toward the right.
-SIDES: at the LEFT of the image: the hanging end of the blue scarf.
-BACK: straw-blond hair under the hat brim, brown suspenders in a Y shape on the ochre shirt back.
-Same figure height, foot baseline and empty margins as the attached sheet. HD-2D JRPG pixel art, crisp pixel edges, dark outline.
-BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scenery. No bright green on the character.
-```
-
-### Kakek Rufus (`npc_ch5_gate_rufus`) ☆
-
-Simpan → `assets/sprites/npc_ch5_gate_rufus_overworld_sheet.jpeg`
-
-```text
-STYLE: 16-bit/32-bit HD-2D JRPG character sprite sheet, Suikoden 2 remaster pixel art style, clean hand-placed pixels, crisp pixel edges, dark outline, rich cel-shaded ramps, soft top-left key light, full body, top-down 35-degree isometric perspective, body upright, compact heroic proportions about 4 heads tall.
-Use the attached sheet ONLY as the reference for pixel art style, pixel size, outline, lighting, the 4 x 3 layout and the pose of every cell. Replace the person with a completely NEW character; nothing of the hair, face, body shape or clothes in the attached sheet remains.
-CHARACTER: a merry old man of 74, bald crown with white tufts, big white moustache. Wearing rust-red band jacket with worn gold braid, a small dented brass trumpet hanging on a cord at the hip. Regional style of the town: border town between Central and the South: practical wool and leather, travel-worn cloaks, slate blue and brick red. No bright or saturated green anywhere on the figure.
-HANDS: if the description says that an item is held in a hand or arm, it stays in the same place in all 12 cells; otherwise both hands are empty and relaxed. No weapon in the hands.
-PALETTE: #A4542E rust, #C8963C brass, #E8E4DC white.
-DIRECTION: all 12 cells face straight toward the viewer (front view).
-Row 1, IDLE, 4 frames, seamless loop: standing still and breathing, feet never move.
-Row 2, WALK, 4 frames: 1 left foot forward, 2 passing pose, 3 right foot forward, 4 passing pose; the arms swing opposite to the legs.
-Row 3, RUN, 4 frames: 1 left foot driving forward in a long stride, 2 passing pose, 3 right foot driving forward, 4 passing pose; the torso leans forward while the chest keeps facing the viewer.
-LAYOUT: one image, 4:3 landscape, exactly 4 columns x 3 rows = 12 equal square cells. One full-body figure centred in each cell, feet on the same baseline near the bottom of every cell, identical scale in all 12 cells, figure height about 85% of the cell, empty margin on every side. Nothing may touch or cross into a neighbouring cell.
-ANATOMY: natural clearly drawn eyes of equal size, symmetrical face, two arms, two legs, five-fingered hands.
-BACKGROUND: perfectly flat solid chroma green background #00FF00 in every cell. No text, no numbers, no grid lines, no borders, no shadow, no ground, no scenery, no glow.
-```
-
-**Arah lain** (lampirkan `npc_ch5_gate_rufus_overworld_sheet`)
-
-**frontleft** → simpan `npc_ch5_gate_rufus_overworld_frontleft.jpeg`
-
-```text
-Use the attached sprite sheet as the exact reference. Redraw the SAME character, cell by cell, in the same 4 x 3 layout and the same poses (row 1 idle, row 2 walk, row 3 run). Same hair, outfit, colors, body proportions, pixel size, outline and lighting; change ONLY the facing direction.
-CHARACTER: old man, bald crown with white tufts, round glasses, white moustache, blue scarf, rust-red band jacket with gold braid.
-DIRECTION, all 12 cells: three-quarter front view turned 45 degrees: nose, chest and toes point to the LOWER-LEFT of the image. Both eyes are visible, the farther eye slightly narrower. Never turn toward the right.
-SIDES: on the side nearest to the viewer, clearly visible: small brass trumpet hanging at the hip.
-Same figure height, foot baseline and empty margins as the attached sheet. HD-2D JRPG pixel art, crisp pixel edges, dark outline.
-BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scenery. No bright green on the character.
-```
-
-**left** → simpan `npc_ch5_gate_rufus_overworld_left.jpeg`
-
-```text
-Use the attached sprite sheet as the exact reference. Redraw the SAME character, cell by cell, in the same 4 x 3 layout and the same poses (row 1 idle, row 2 walk, row 3 run). Same hair, outfit, colors, body proportions, pixel size, outline and lighting; change ONLY the facing direction.
-CHARACTER: old man, bald crown with white tufts, round glasses, white moustache, blue scarf, rust-red band jacket with gold braid.
-DIRECTION, all 12 cells: exact side profile: nose, chest and toes point to the LEFT edge of the image. Only one eye is visible. Never turn toward the right.
-SIDES: on the side nearest to the viewer, clearly visible: small brass trumpet hanging at the hip.
-Same figure height, foot baseline and empty margins as the attached sheet. HD-2D JRPG pixel art, crisp pixel edges, dark outline.
-BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scenery. No bright green on the character.
-```
-
-**backleft** → simpan `npc_ch5_gate_rufus_overworld_backleft.jpeg`
-
-```text
-Use the attached sprite sheet as the exact reference. Redraw the SAME character, cell by cell, in the same 4 x 3 layout and the same poses (row 1 idle, row 2 walk, row 3 run). Same hair, outfit, colors, body proportions, pixel size, outline and lighting; change ONLY the facing direction.
-CHARACTER: old man, bald crown with white tufts, round glasses, white moustache, blue scarf, rust-red band jacket with gold braid.
-DIRECTION, all 12 cells: three-quarter back view turned 45 degrees: the character walks away toward the UPPER-LEFT of the image. Mostly the back is visible, with only the edge of one cheek at the left; no eyes and no mouth. Never turn toward the right.
-SIDES: on the side nearest to the viewer, clearly visible: small brass trumpet hanging at the hip.
-BACK: bald crown with white tufts at the sides, blue scarf, trumpet cord running diagonally over the rust-red jacket back.
-Same figure height, foot baseline and empty margins as the attached sheet. HD-2D JRPG pixel art, crisp pixel edges, dark outline.
-BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scenery. No bright green on the character.
-```
-
-**back** → simpan `npc_ch5_gate_rufus_overworld_back.jpeg`
-
-```text
-Use the attached sprite sheet as the exact reference. Redraw the SAME character, cell by cell, in the same 4 x 3 layout and the same poses (row 1 idle, row 2 walk, row 3 run). Same hair, outfit, colors, body proportions, pixel size, outline and lighting; change ONLY the facing direction.
-CHARACTER: old man, bald crown with white tufts, round glasses, white moustache, blue scarf, rust-red band jacket with gold braid.
-DIRECTION, all 12 cells: straight back view: the character walks away from the viewer. The face is not visible at all. Never turn toward the right.
-SIDES: at the LEFT of the image: small brass trumpet hanging at the hip.
-BACK: bald crown with white tufts at the sides, blue scarf, trumpet cord running diagonally over the rust-red jacket back.
-Same figure height, foot baseline and empty margins as the attached sheet. HD-2D JRPG pixel art, crisp pixel edges, dark outline.
-BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scenery. No bright green on the character.
-```
-
-### Pak Merrit (`npc_ch5_gate_boatman`) ☆
-
-Simpan → `assets/sprites/npc_ch5_gate_boatman_overworld_sheet.jpeg`
-
-```text
-STYLE: 16-bit/32-bit HD-2D JRPG character sprite sheet, Suikoden 2 remaster pixel art style, clean hand-placed pixels, crisp pixel edges, dark outline, rich cel-shaded ramps, soft top-left key light, full body, top-down 35-degree isometric perspective, body upright, compact heroic proportions about 4 heads tall.
-Use the attached sheet ONLY as the reference for pixel art style, pixel size, outline, lighting, the 4 x 3 layout and the pose of every cell. Replace the person with a completely NEW character; nothing of the hair, face, body shape or clothes in the attached sheet remains.
-CHARACTER: a weathered river boatman of 48, short grey beard, squinting blue eyes. Wearing teal-grey oilskin vest over a knitted cream sweater, flat dark cap, bare forearms. Regional style of the town: border town between Central and the South: practical wool and leather, travel-worn cloaks, slate blue and brick red. No bright or saturated green anywhere on the figure.
-HANDS: if the description says that an item is held in a hand or arm, it stays in the same place in all 12 cells; otherwise both hands are empty and relaxed. No weapon in the hands.
-PALETTE: #3C6E74 teal grey, #E0D4B8 cream, #3A3A42 charcoal.
-DIRECTION: all 12 cells face straight toward the viewer (front view).
-Row 1, IDLE, 4 frames, seamless loop: standing still and breathing, feet never move.
-Row 2, WALK, 4 frames: 1 left foot forward, 2 passing pose, 3 right foot forward, 4 passing pose; the arms swing opposite to the legs.
-Row 3, RUN, 4 frames: 1 left foot driving forward in a long stride, 2 passing pose, 3 right foot driving forward, 4 passing pose; the torso leans forward while the chest keeps facing the viewer.
-LAYOUT: one image, 4:3 landscape, exactly 4 columns x 3 rows = 12 equal square cells. One full-body figure centred in each cell, feet on the same baseline near the bottom of every cell, identical scale in all 12 cells, figure height about 85% of the cell, empty margin on every side. Nothing may touch or cross into a neighbouring cell.
-ANATOMY: natural clearly drawn eyes of equal size, symmetrical face, two arms, two legs, five-fingered hands.
-BACKGROUND: perfectly flat solid chroma green background #00FF00 in every cell. No text, no numbers, no grid lines, no borders, no shadow, no ground, no scenery, no glow.
-```
-
-**Arah lain** (lampirkan `npc_ch5_gate_boatman_overworld_sheet`)
-
-**frontleft** → simpan `npc_ch5_gate_boatman_overworld_frontleft.jpeg`
-
-```text
-Use the attached sprite sheet as the exact reference. Redraw the SAME character, cell by cell, in the same 4 x 3 layout and the same poses (row 1 idle, row 2 walk, row 3 run). Same hair, outfit, colors, body proportions, pixel size, outline and lighting; change ONLY the facing direction.
-CHARACTER: boatman, dark flat cap, short grey beard, teal vest over a cream sweater, brick-red trousers.
-DIRECTION, all 12 cells: three-quarter front view turned 45 degrees: nose, chest and toes point to the LOWER-LEFT of the image. Both eyes are visible, the farther eye slightly narrower. Never turn toward the right.
-Same figure height, foot baseline and empty margins as the attached sheet. HD-2D JRPG pixel art, crisp pixel edges, dark outline.
-BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scenery. No bright green on the character.
-```
-
-**left** → simpan `npc_ch5_gate_boatman_overworld_left.jpeg`
-
-```text
-Use the attached sprite sheet as the exact reference. Redraw the SAME character, cell by cell, in the same 4 x 3 layout and the same poses (row 1 idle, row 2 walk, row 3 run). Same hair, outfit, colors, body proportions, pixel size, outline and lighting; change ONLY the facing direction.
-CHARACTER: boatman, dark flat cap, short grey beard, teal vest over a cream sweater, brick-red trousers.
-DIRECTION, all 12 cells: exact side profile: nose, chest and toes point to the LEFT edge of the image. Only one eye is visible. Never turn toward the right.
-Same figure height, foot baseline and empty margins as the attached sheet. HD-2D JRPG pixel art, crisp pixel edges, dark outline.
-BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scenery. No bright green on the character.
-```
-
-**backleft** → simpan `npc_ch5_gate_boatman_overworld_backleft.jpeg`
-
-```text
-Use the attached sprite sheet as the exact reference. Redraw the SAME character, cell by cell, in the same 4 x 3 layout and the same poses (row 1 idle, row 2 walk, row 3 run). Same hair, outfit, colors, body proportions, pixel size, outline and lighting; change ONLY the facing direction.
-CHARACTER: boatman, dark flat cap, short grey beard, teal vest over a cream sweater, brick-red trousers.
-DIRECTION, all 12 cells: three-quarter back view turned 45 degrees: the character walks away toward the UPPER-LEFT of the image. Mostly the back is visible, with only the edge of one cheek at the left; no eyes and no mouth. Never turn toward the right.
-BACK: grey hair under the flat cap, plain teal vest back, rolled sweater sleeves.
-Same figure height, foot baseline and empty margins as the attached sheet. HD-2D JRPG pixel art, crisp pixel edges, dark outline.
-BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scenery. No bright green on the character.
-```
-
-**back** → simpan `npc_ch5_gate_boatman_overworld_back.jpeg`
-
-```text
-Use the attached sprite sheet as the exact reference. Redraw the SAME character, cell by cell, in the same 4 x 3 layout and the same poses (row 1 idle, row 2 walk, row 3 run). Same hair, outfit, colors, body proportions, pixel size, outline and lighting; change ONLY the facing direction.
-CHARACTER: boatman, dark flat cap, short grey beard, teal vest over a cream sweater, brick-red trousers.
-DIRECTION, all 12 cells: straight back view: the character walks away from the viewer. The face is not visible at all. Never turn toward the right.
-BACK: grey hair under the flat cap, plain teal vest back, rolled sweater sleeves.
-Same figure height, foot baseline and empty margins as the attached sheet. HD-2D JRPG pixel art, crisp pixel edges, dark outline.
-BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scenery. No bright green on the character.
-```
-
-### Tessa (`npc_ch5_southern_mother`) ☆
-
-Simpan → `assets/sprites/npc_ch5_southern_mother_overworld_sheet.jpeg`
-
-```text
-STYLE: 16-bit/32-bit HD-2D JRPG character sprite sheet, Suikoden 2 remaster pixel art style, clean hand-placed pixels, crisp pixel edges, dark outline, rich cel-shaded ramps, soft top-left key light, full body, top-down 35-degree isometric perspective, body upright, compact heroic proportions about 4 heads tall.
-Use the attached sheet ONLY as the reference for pixel art style, pixel size, outline, lighting, the 4 x 3 layout and the pose of every cell. Replace the person with a completely NEW character; nothing of the hair, face, body shape or clothes in the attached sheet remains.
-CHARACTER: an exhausted refugee woman of 30, tangled auburn hair, soot on one cheek. Wearing burnt-orange wool dress with a singed hem, grey blanket around the shoulders. Regional style of the town: border town between Central and the South: practical wool and leather, travel-worn cloaks, slate blue and brick red. No bright or saturated green anywhere on the figure.
-HANDS: if the description says that an item is held in a hand or arm, it stays in the same place in all 12 cells; otherwise both hands are empty and relaxed. No weapon in the hands.
-PALETTE: #B0502E burnt orange, #8E8C8C grey, #5A3C2C brown.
-DIRECTION: all 12 cells face straight toward the viewer (front view).
-Row 1, IDLE, 4 frames, seamless loop: standing still and breathing, feet never move.
-Row 2, WALK, 4 frames: 1 left foot forward, 2 passing pose, 3 right foot forward, 4 passing pose; the arms swing opposite to the legs.
-Row 3, RUN, 4 frames: 1 left foot driving forward in a long stride, 2 passing pose, 3 right foot driving forward, 4 passing pose; the torso leans forward while the chest keeps facing the viewer.
-LAYOUT: one image, 4:3 landscape, exactly 4 columns x 3 rows = 12 equal square cells. One full-body figure centred in each cell, feet on the same baseline near the bottom of every cell, identical scale in all 12 cells, figure height about 85% of the cell, empty margin on every side. Nothing may touch or cross into a neighbouring cell.
-ANATOMY: natural clearly drawn eyes of equal size, symmetrical face, two arms, two legs, five-fingered hands.
-BACKGROUND: perfectly flat solid chroma green background #00FF00 in every cell. No text, no numbers, no grid lines, no borders, no shadow, no ground, no scenery, no glow.
-```
-
-**Arah lain** (lampirkan `npc_ch5_southern_mother_overworld_sheet`)
-
-**frontleft** → simpan `npc_ch5_southern_mother_overworld_frontleft.jpeg`
-
-```text
-Use the attached sprite sheet as the exact reference. Redraw the SAME character, cell by cell, in the same 4 x 3 layout and the same poses (row 1 idle, row 2 walk, row 3 run). Same hair, outfit, colors, body proportions, pixel size, outline and lighting; change ONLY the facing direction.
-CHARACTER: woman, tangled auburn hair, soot on one cheek, grey blanket around the shoulders, burnt-orange dress.
-DIRECTION, all 12 cells: three-quarter front view turned 45 degrees: nose, chest and toes point to the LOWER-LEFT of the image. Both eyes are visible, the farther eye slightly narrower. Never turn toward the right.
-SIDES: on the side nearest to the viewer, clearly visible: the hanging end of the grey blanket.
-Same figure height, foot baseline and empty margins as the attached sheet. HD-2D JRPG pixel art, crisp pixel edges, dark outline.
-BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scenery. No bright green on the character.
-```
-
-**left** → simpan `npc_ch5_southern_mother_overworld_left.jpeg`
-
-```text
-Use the attached sprite sheet as the exact reference. Redraw the SAME character, cell by cell, in the same 4 x 3 layout and the same poses (row 1 idle, row 2 walk, row 3 run). Same hair, outfit, colors, body proportions, pixel size, outline and lighting; change ONLY the facing direction.
-CHARACTER: woman, tangled auburn hair, soot on one cheek, grey blanket around the shoulders, burnt-orange dress.
-DIRECTION, all 12 cells: exact side profile: nose, chest and toes point to the LEFT edge of the image. Only one eye is visible. Never turn toward the right.
-SIDES: on the side nearest to the viewer, clearly visible: the hanging end of the grey blanket.
-Same figure height, foot baseline and empty margins as the attached sheet. HD-2D JRPG pixel art, crisp pixel edges, dark outline.
-BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scenery. No bright green on the character.
-```
-
-**backleft** → simpan `npc_ch5_southern_mother_overworld_backleft.jpeg`
-
-```text
-Use the attached sprite sheet as the exact reference. Redraw the SAME character, cell by cell, in the same 4 x 3 layout and the same poses (row 1 idle, row 2 walk, row 3 run). Same hair, outfit, colors, body proportions, pixel size, outline and lighting; change ONLY the facing direction.
-CHARACTER: woman, tangled auburn hair, soot on one cheek, grey blanket around the shoulders, burnt-orange dress.
-DIRECTION, all 12 cells: three-quarter back view turned 45 degrees: the character walks away toward the UPPER-LEFT of the image. Mostly the back is visible, with only the edge of one cheek at the left; no eyes and no mouth. Never turn toward the right.
-SIDES: on the side nearest to the viewer, clearly visible: the hanging end of the grey blanket.
-BACK: tangled auburn hair, the grey blanket covering the shoulders and upper back, singed dress hem.
-Same figure height, foot baseline and empty margins as the attached sheet. HD-2D JRPG pixel art, crisp pixel edges, dark outline.
-BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scenery. No bright green on the character.
-```
-
-**back** → simpan `npc_ch5_southern_mother_overworld_back.jpeg`
-
-```text
-Use the attached sprite sheet as the exact reference. Redraw the SAME character, cell by cell, in the same 4 x 3 layout and the same poses (row 1 idle, row 2 walk, row 3 run). Same hair, outfit, colors, body proportions, pixel size, outline and lighting; change ONLY the facing direction.
-CHARACTER: woman, tangled auburn hair, soot on one cheek, grey blanket around the shoulders, burnt-orange dress.
-DIRECTION, all 12 cells: straight back view: the character walks away from the viewer. The face is not visible at all. Never turn toward the right.
-SIDES: at the LEFT of the image: the hanging end of the grey blanket.
-BACK: tangled auburn hair, the grey blanket covering the shoulders and upper back, singed dress hem.
-Same figure height, foot baseline and empty margins as the attached sheet. HD-2D JRPG pixel art, crisp pixel edges, dark outline.
-BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scenery. No bright green on the character.
-```
-
-### Pengungsi Selatan (`npc_ch5_southern_refugee`)
-
-Simpan → `assets/sprites/npc_ch5_southern_refugee_overworld_sheet.jpeg`
-
-```text
-STYLE: 16-bit/32-bit HD-2D JRPG character sprite sheet, Suikoden 2 remaster pixel art style, clean hand-placed pixels, crisp pixel edges, dark outline, rich cel-shaded ramps, soft top-left key light, full body, top-down 35-degree isometric perspective, body upright, compact heroic proportions about 4 heads tall.
-Use the attached sheet ONLY as the reference for pixel art style, pixel size, outline, lighting, the 4 x 3 layout and the pose of every cell. Replace the person with a completely NEW character; nothing of the hair, face, body shape or clothes in the attached sheet remains.
-CHARACTER: a thin young refugee man of 25, messy brown hair, hollow cheeks. Wearing dusty golden-brown tunic, torn trousers, a small bundle tied on the back. Regional style of the town: border town between Central and the South: practical wool and leather, travel-worn cloaks, slate blue and brick red. No bright or saturated green anywhere on the figure.
-HANDS: if the description says that an item is held in a hand or arm, it stays in the same place in all 12 cells; otherwise both hands are empty and relaxed. No weapon in the hands.
-PALETTE: #C08A3C gold brown, #7A5C40 brown, #A8A094 dust.
-DIRECTION: all 12 cells face straight toward the viewer (front view).
-Row 1, IDLE, 4 frames, seamless loop: standing still and breathing, feet never move.
-Row 2, WALK, 4 frames: 1 left foot forward, 2 passing pose, 3 right foot forward, 4 passing pose; the arms swing opposite to the legs.
-Row 3, RUN, 4 frames: 1 left foot driving forward in a long stride, 2 passing pose, 3 right foot driving forward, 4 passing pose; the torso leans forward while the chest keeps facing the viewer.
-LAYOUT: one image, 4:3 landscape, exactly 4 columns x 3 rows = 12 equal square cells. One full-body figure centred in each cell, feet on the same baseline near the bottom of every cell, identical scale in all 12 cells, figure height about 85% of the cell, empty margin on every side. Nothing may touch or cross into a neighbouring cell.
-ANATOMY: natural clearly drawn eyes of equal size, symmetrical face, two arms, two legs, five-fingered hands.
-BACKGROUND: perfectly flat solid chroma green background #00FF00 in every cell. No text, no numbers, no grid lines, no borders, no shadow, no ground, no scenery, no glow.
-```
-
-**Arah lain** (lampirkan `npc_ch5_southern_refugee_overworld_sheet`)
-
-**frontleft** → simpan `npc_ch5_southern_refugee_overworld_frontleft.jpeg`
-
-```text
-Use the attached sprite sheet as the exact reference. Redraw the SAME character, cell by cell, in the same 4 x 3 layout and the same poses (row 1 idle, row 2 walk, row 3 run). Same hair, outfit, colors, body proportions, pixel size, outline and lighting; change ONLY the facing direction.
-CHARACTER: thin young man, messy brown hair, golden-brown tunic, slate-blue cloak, red sash.
-DIRECTION, all 12 cells: three-quarter front view turned 45 degrees: nose, chest and toes point to the LOWER-LEFT of the image. Both eyes are visible, the farther eye slightly narrower. Never turn toward the right.
-Same figure height, foot baseline and empty margins as the attached sheet. HD-2D JRPG pixel art, crisp pixel edges, dark outline.
-BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scenery. No bright green on the character.
-```
-
-**left** → simpan `npc_ch5_southern_refugee_overworld_left.jpeg`
-
-```text
-Use the attached sprite sheet as the exact reference. Redraw the SAME character, cell by cell, in the same 4 x 3 layout and the same poses (row 1 idle, row 2 walk, row 3 run). Same hair, outfit, colors, body proportions, pixel size, outline and lighting; change ONLY the facing direction.
-CHARACTER: thin young man, messy brown hair, golden-brown tunic, slate-blue cloak, red sash.
-DIRECTION, all 12 cells: exact side profile: nose, chest and toes point to the LEFT edge of the image. Only one eye is visible. Never turn toward the right.
-Same figure height, foot baseline and empty margins as the attached sheet. HD-2D JRPG pixel art, crisp pixel edges, dark outline.
-BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scenery. No bright green on the character.
-```
-
-**backleft** → simpan `npc_ch5_southern_refugee_overworld_backleft.jpeg`
-
-```text
-Use the attached sprite sheet as the exact reference. Redraw the SAME character, cell by cell, in the same 4 x 3 layout and the same poses (row 1 idle, row 2 walk, row 3 run). Same hair, outfit, colors, body proportions, pixel size, outline and lighting; change ONLY the facing direction.
-CHARACTER: thin young man, messy brown hair, golden-brown tunic, slate-blue cloak, red sash.
-DIRECTION, all 12 cells: three-quarter back view turned 45 degrees: the character walks away toward the UPPER-LEFT of the image. Mostly the back is visible, with only the edge of one cheek at the left; no eyes and no mouth. Never turn toward the right.
-BACK: messy brown hair, the small bedroll bundle tied high on the back over the slate-blue cloak.
-Same figure height, foot baseline and empty margins as the attached sheet. HD-2D JRPG pixel art, crisp pixel edges, dark outline.
-BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scenery. No bright green on the character.
-```
-
-**back** → simpan `npc_ch5_southern_refugee_overworld_back.jpeg`
-
-```text
-Use the attached sprite sheet as the exact reference. Redraw the SAME character, cell by cell, in the same 4 x 3 layout and the same poses (row 1 idle, row 2 walk, row 3 run). Same hair, outfit, colors, body proportions, pixel size, outline and lighting; change ONLY the facing direction.
-CHARACTER: thin young man, messy brown hair, golden-brown tunic, slate-blue cloak, red sash.
-DIRECTION, all 12 cells: straight back view: the character walks away from the viewer. The face is not visible at all. Never turn toward the right.
-BACK: messy brown hair, the small bedroll bundle tied high on the back over the slate-blue cloak.
-Same figure height, foot baseline and empty margins as the attached sheet. HD-2D JRPG pixel art, crisp pixel edges, dark outline.
-BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scenery. No bright green on the character.
-```
-
-### Pak Otto (`npc_ch5_gate_tollkeeper`)
-
-Simpan → `assets/sprites/npc_ch5_gate_tollkeeper_overworld_sheet.jpeg`
-
-```text
-STYLE: 16-bit/32-bit HD-2D JRPG character sprite sheet, Suikoden 2 remaster pixel art style, clean hand-placed pixels, crisp pixel edges, dark outline, rich cel-shaded ramps, soft top-left key light, full body, top-down 35-degree isometric perspective, body upright, compact heroic proportions about 4 heads tall.
-Use the attached sheet ONLY as the reference for pixel art style, pixel size, outline, lighting, the 4 x 3 layout and the pose of every cell. Replace the person with a completely NEW character; nothing of the hair, face, body shape or clothes in the attached sheet remains.
-CHARACTER: a retired toll collector of 66, neat white side whiskers, upright posture. Wearing navy-grey long coat with polished buttons, a stamp pouch at the belt. Regional style of the town: border town between Central and the South: practical wool and leather, travel-worn cloaks, slate blue and brick red. No bright or saturated green anywhere on the figure.
-HANDS: if the description says that an item is held in a hand or arm, it stays in the same place in all 12 cells; otherwise both hands are empty and relaxed. No weapon in the hands.
-PALETTE: #4A5478 navy grey, #C8CCD4 silver, #3A2E2A dark brown.
-DIRECTION: all 12 cells face straight toward the viewer (front view).
-Row 1, IDLE, 4 frames, seamless loop: standing still and breathing, feet never move.
-Row 2, WALK, 4 frames: 1 left foot forward, 2 passing pose, 3 right foot forward, 4 passing pose; the arms swing opposite to the legs.
-Row 3, RUN, 4 frames: 1 left foot driving forward in a long stride, 2 passing pose, 3 right foot driving forward, 4 passing pose; the torso leans forward while the chest keeps facing the viewer.
-LAYOUT: one image, 4:3 landscape, exactly 4 columns x 3 rows = 12 equal square cells. One full-body figure centred in each cell, feet on the same baseline near the bottom of every cell, identical scale in all 12 cells, figure height about 85% of the cell, empty margin on every side. Nothing may touch or cross into a neighbouring cell.
-ANATOMY: natural clearly drawn eyes of equal size, symmetrical face, two arms, two legs, five-fingered hands.
-BACKGROUND: perfectly flat solid chroma green background #00FF00 in every cell. No text, no numbers, no grid lines, no borders, no shadow, no ground, no scenery, no glow.
-```
-
-**Arah lain** (lampirkan `npc_ch5_gate_tollkeeper_overworld_sheet`)
-
-**frontleft** → simpan `npc_ch5_gate_tollkeeper_overworld_frontleft.jpeg`
-
-```text
-Use the attached sprite sheet as the exact reference. Redraw the SAME character, cell by cell, in the same 4 x 3 layout and the same poses (row 1 idle, row 2 walk, row 3 run). Same hair, outfit, colors, body proportions, pixel size, outline and lighting; change ONLY the facing direction.
-CHARACTER: old man, neat white hair and side whiskers, glasses, blue scarf, long navy-grey coat.
-DIRECTION, all 12 cells: three-quarter front view turned 45 degrees: nose, chest and toes point to the LOWER-LEFT of the image. Both eyes are visible, the farther eye slightly narrower. Never turn toward the right.
-SIDES: on the side nearest to the viewer, clearly visible: stamp pouch at the belt.
-Same figure height, foot baseline and empty margins as the attached sheet. HD-2D JRPG pixel art, crisp pixel edges, dark outline.
-BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scenery. No bright green on the character.
-```
-
-**left** → simpan `npc_ch5_gate_tollkeeper_overworld_left.jpeg`
-
-```text
-Use the attached sprite sheet as the exact reference. Redraw the SAME character, cell by cell, in the same 4 x 3 layout and the same poses (row 1 idle, row 2 walk, row 3 run). Same hair, outfit, colors, body proportions, pixel size, outline and lighting; change ONLY the facing direction.
-CHARACTER: old man, neat white hair and side whiskers, glasses, blue scarf, long navy-grey coat.
-DIRECTION, all 12 cells: exact side profile: nose, chest and toes point to the LEFT edge of the image. Only one eye is visible. Never turn toward the right.
-SIDES: on the side nearest to the viewer, clearly visible: stamp pouch at the belt.
-Same figure height, foot baseline and empty margins as the attached sheet. HD-2D JRPG pixel art, crisp pixel edges, dark outline.
-BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scenery. No bright green on the character.
-```
-
-**backleft** → simpan `npc_ch5_gate_tollkeeper_overworld_backleft.jpeg`
-
-```text
-Use the attached sprite sheet as the exact reference. Redraw the SAME character, cell by cell, in the same 4 x 3 layout and the same poses (row 1 idle, row 2 walk, row 3 run). Same hair, outfit, colors, body proportions, pixel size, outline and lighting; change ONLY the facing direction.
-CHARACTER: old man, neat white hair and side whiskers, glasses, blue scarf, long navy-grey coat.
-DIRECTION, all 12 cells: three-quarter back view turned 45 degrees: the character walks away toward the UPPER-LEFT of the image. Mostly the back is visible, with only the edge of one cheek at the left; no eyes and no mouth. Never turn toward the right.
-SIDES: on the side nearest to the viewer, clearly visible: stamp pouch at the belt.
-BACK: neat white hair, blue scarf, long navy-grey coat back with a centre vent and two buttons.
-Same figure height, foot baseline and empty margins as the attached sheet. HD-2D JRPG pixel art, crisp pixel edges, dark outline.
-BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scenery. No bright green on the character.
-```
-
-**back** → simpan `npc_ch5_gate_tollkeeper_overworld_back.jpeg`
-
-```text
-Use the attached sprite sheet as the exact reference. Redraw the SAME character, cell by cell, in the same 4 x 3 layout and the same poses (row 1 idle, row 2 walk, row 3 run). Same hair, outfit, colors, body proportions, pixel size, outline and lighting; change ONLY the facing direction.
-CHARACTER: old man, neat white hair and side whiskers, glasses, blue scarf, long navy-grey coat.
-DIRECTION, all 12 cells: straight back view: the character walks away from the viewer. The face is not visible at all. Never turn toward the right.
-SIDES: at the LEFT of the image: stamp pouch at the belt.
-BACK: neat white hair, blue scarf, long navy-grey coat back with a centre vent and two buttons.
-Same figure height, foot baseline and empty margins as the attached sheet. HD-2D JRPG pixel art, crisp pixel edges, dark outline.
-BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scenery. No bright green on the character.
-```
-
 ### Bu Liesel (`npc_ch5_gate_seamster`)
 
-Simpan → `assets/sprites/npc_ch5_gate_seamster_overworld_sheet.jpeg`
-
-```text
-STYLE: 16-bit/32-bit HD-2D JRPG character sprite sheet, Suikoden 2 remaster pixel art style, clean hand-placed pixels, crisp pixel edges, dark outline, rich cel-shaded ramps, soft top-left key light, full body, top-down 35-degree isometric perspective, body upright, compact heroic proportions about 4 heads tall.
-Use the attached sheet ONLY as the reference for pixel art style, pixel size, outline, lighting, the 4 x 3 layout and the pose of every cell. Replace the person with a completely NEW character; nothing of the hair, face, body shape or clothes in the attached sheet remains.
-CHARACTER: a quick-eyed seamstress of 42, dark blond hair pinned up with needles. Wearing mauve dress, black bodice, a measuring tape around the neck, a pincushion on the wrist. Regional style of the town: border town between Central and the South: practical wool and leather, travel-worn cloaks, slate blue and brick red. No bright or saturated green anywhere on the figure.
-HANDS: if the description says that an item is held in a hand or arm, it stays in the same place in all 12 cells; otherwise both hands are empty and relaxed. No weapon in the hands.
-PALETTE: #8C4E7E mauve, #2E2A32 black, #E0D0A0 tape.
-DIRECTION: all 12 cells face straight toward the viewer (front view).
-Row 1, IDLE, 4 frames, seamless loop: standing still and breathing, feet never move.
-Row 2, WALK, 4 frames: 1 left foot forward, 2 passing pose, 3 right foot forward, 4 passing pose; the arms swing opposite to the legs.
-Row 3, RUN, 4 frames: 1 left foot driving forward in a long stride, 2 passing pose, 3 right foot driving forward, 4 passing pose; the torso leans forward while the chest keeps facing the viewer.
-LAYOUT: one image, 4:3 landscape, exactly 4 columns x 3 rows = 12 equal square cells. One full-body figure centred in each cell, feet on the same baseline near the bottom of every cell, identical scale in all 12 cells, figure height about 85% of the cell, empty margin on every side. Nothing may touch or cross into a neighbouring cell.
-ANATOMY: natural clearly drawn eyes of equal size, symmetrical face, two arms, two legs, five-fingered hands.
-BACKGROUND: perfectly flat solid chroma green background #00FF00 in every cell. No text, no numbers, no grid lines, no borders, no shadow, no ground, no scenery, no glow.
-```
+Gambar depannya sudah jadi, jadi promptnya dihapus. Yang belum ada hanya arah di bawah ini.
 
 **Arah lain** (lampirkan `npc_ch5_gate_seamster_overworld_sheet`)
 
@@ -622,22 +247,7 @@ BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scen
 
 ### Pak Harun (`npc_ch5_gate_drover`)
 
-Simpan → `assets/sprites/npc_ch5_gate_drover_overworld_sheet.jpeg`
-
-```text
-STYLE: 16-bit/32-bit HD-2D JRPG character sprite sheet, Suikoden 2 remaster pixel art style, clean hand-placed pixels, crisp pixel edges, dark outline, rich cel-shaded ramps, soft top-left key light, full body, top-down 35-degree isometric perspective, body upright, compact heroic proportions about 4 heads tall.
-Use the attached sheet ONLY as the reference for pixel art style, pixel size, outline, lighting, the 4 x 3 layout and the pose of every cell. Replace the person with a completely NEW character; nothing of the hair, face, body shape or clothes in the attached sheet remains.
-CHARACTER: a sturdy cattle drover of 50, leathery skin, long grey-brown hair tied back. Wearing brown hide coat, wide belt with a cow bell, muddy tall boots. Regional style of the town: border town between Central and the South: practical wool and leather, travel-worn cloaks, slate blue and brick red. No bright or saturated green anywhere on the figure.
-HANDS: if the description says that an item is held in a hand or arm, it stays in the same place in all 12 cells; otherwise both hands are empty and relaxed. No weapon in the hands.
-PALETTE: #8A5630 hide brown, #C8963C bell brass, #D8CCB0 cream.
-DIRECTION: all 12 cells face straight toward the viewer (front view).
-Row 1, IDLE, 4 frames, seamless loop: standing still and breathing, feet never move.
-Row 2, WALK, 4 frames: 1 left foot forward, 2 passing pose, 3 right foot forward, 4 passing pose; the arms swing opposite to the legs.
-Row 3, RUN, 4 frames: 1 left foot driving forward in a long stride, 2 passing pose, 3 right foot driving forward, 4 passing pose; the torso leans forward while the chest keeps facing the viewer.
-LAYOUT: one image, 4:3 landscape, exactly 4 columns x 3 rows = 12 equal square cells. One full-body figure centred in each cell, feet on the same baseline near the bottom of every cell, identical scale in all 12 cells, figure height about 85% of the cell, empty margin on every side. Nothing may touch or cross into a neighbouring cell.
-ANATOMY: natural clearly drawn eyes of equal size, symmetrical face, two arms, two legs, five-fingered hands.
-BACKGROUND: perfectly flat solid chroma green background #00FF00 in every cell. No text, no numbers, no grid lines, no borders, no shadow, no ground, no scenery, no glow.
-```
+Gambar depannya sudah jadi, jadi promptnya dihapus. Yang belum ada hanya arah di bawah ini.
 
 **Arah lain** (lampirkan `npc_ch5_gate_drover_overworld_sheet`)
 
@@ -689,22 +299,7 @@ BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scen
 
 ### Bu Agatha (`npc_ch5_gate_teacher`)
 
-Simpan → `assets/sprites/npc_ch5_gate_teacher_overworld_sheet.jpeg`
-
-```text
-STYLE: 16-bit/32-bit HD-2D JRPG character sprite sheet, Suikoden 2 remaster pixel art style, clean hand-placed pixels, crisp pixel edges, dark outline, rich cel-shaded ramps, soft top-left key light, full body, top-down 35-degree isometric perspective, body upright, compact heroic proportions about 4 heads tall.
-Use the attached sheet ONLY as the reference for pixel art style, pixel size, outline, lighting, the 4 x 3 layout and the pose of every cell. Replace the person with a completely NEW character; nothing of the hair, face, body shape or clothes in the attached sheet remains.
-CHARACTER: a strict but kind schoolteacher of 58, silver hair in a tight bun, half-moon glasses. Wearing dark violet high-collared dress, white cuffs, chalk dust on the sleeves. Regional style of the town: border town between Central and the South: practical wool and leather, travel-worn cloaks, slate blue and brick red. No bright or saturated green anywhere on the figure.
-HANDS: if the description says that an item is held in a hand or arm, it stays in the same place in all 12 cells; otherwise both hands are empty and relaxed. No weapon in the hands.
-PALETTE: #5E4A7E violet, #ECE8E0 white, #C8CCD4 silver.
-DIRECTION: all 12 cells face straight toward the viewer (front view).
-Row 1, IDLE, 4 frames, seamless loop: standing still and breathing, feet never move.
-Row 2, WALK, 4 frames: 1 left foot forward, 2 passing pose, 3 right foot forward, 4 passing pose; the arms swing opposite to the legs.
-Row 3, RUN, 4 frames: 1 left foot driving forward in a long stride, 2 passing pose, 3 right foot driving forward, 4 passing pose; the torso leans forward while the chest keeps facing the viewer.
-LAYOUT: one image, 4:3 landscape, exactly 4 columns x 3 rows = 12 equal square cells. One full-body figure centred in each cell, feet on the same baseline near the bottom of every cell, identical scale in all 12 cells, figure height about 85% of the cell, empty margin on every side. Nothing may touch or cross into a neighbouring cell.
-ANATOMY: natural clearly drawn eyes of equal size, symmetrical face, two arms, two legs, five-fingered hands.
-BACKGROUND: perfectly flat solid chroma green background #00FF00 in every cell. No text, no numbers, no grid lines, no borders, no shadow, no ground, no scenery, no glow.
-```
+Gambar depannya sudah jadi, jadi promptnya dihapus. Yang belum ada hanya arah di bawah ini.
 
 **Arah lain** (lampirkan `npc_ch5_gate_teacher_overworld_sheet`)
 
@@ -756,22 +351,7 @@ BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scen
 
 ### Pak Bastian (`npc_ch5_gate_brewer`)
 
-Simpan → `assets/sprites/npc_ch5_gate_brewer_overworld_sheet.jpeg`
-
-```text
-STYLE: 16-bit/32-bit HD-2D JRPG character sprite sheet, Suikoden 2 remaster pixel art style, clean hand-placed pixels, crisp pixel edges, dark outline, rich cel-shaded ramps, soft top-left key light, full body, top-down 35-degree isometric perspective, body upright, compact heroic proportions about 4 heads tall.
-Use the attached sheet ONLY as the reference for pixel art style, pixel size, outline, lighting, the 4 x 3 layout and the pose of every cell. Replace the person with a completely NEW character; nothing of the hair, face, body shape or clothes in the attached sheet remains.
-CHARACTER: a jolly ginger-beer brewer of 47, red nose, thick brown sideburns, round belly. Wearing mustard waistcoat, rolled white sleeves, damp leather apron. Regional style of the town: border town between Central and the South: practical wool and leather, travel-worn cloaks, slate blue and brick red. No bright or saturated green anywhere on the figure.
-HANDS: if the description says that an item is held in a hand or arm, it stays in the same place in all 12 cells; otherwise both hands are empty and relaxed. No weapon in the hands.
-PALETTE: #9A7434 mustard, #ECE4D4 white, #5A3C2A leather.
-DIRECTION: all 12 cells face straight toward the viewer (front view).
-Row 1, IDLE, 4 frames, seamless loop: standing still and breathing, feet never move.
-Row 2, WALK, 4 frames: 1 left foot forward, 2 passing pose, 3 right foot forward, 4 passing pose; the arms swing opposite to the legs.
-Row 3, RUN, 4 frames: 1 left foot driving forward in a long stride, 2 passing pose, 3 right foot driving forward, 4 passing pose; the torso leans forward while the chest keeps facing the viewer.
-LAYOUT: one image, 4:3 landscape, exactly 4 columns x 3 rows = 12 equal square cells. One full-body figure centred in each cell, feet on the same baseline near the bottom of every cell, identical scale in all 12 cells, figure height about 85% of the cell, empty margin on every side. Nothing may touch or cross into a neighbouring cell.
-ANATOMY: natural clearly drawn eyes of equal size, symmetrical face, two arms, two legs, five-fingered hands.
-BACKGROUND: perfectly flat solid chroma green background #00FF00 in every cell. No text, no numbers, no grid lines, no borders, no shadow, no ground, no scenery, no glow.
-```
+Gambar depannya sudah jadi, jadi promptnya dihapus. Yang belum ada hanya arah di bawah ini.
 
 **Arah lain** (lampirkan `npc_ch5_gate_brewer_overworld_sheet`)
 
@@ -842,22 +422,7 @@ Ciri kota (sudah termasuk di prompt warganya): golden wheat country: straw hats,
 
 ### Petani Barisan Sabit (`npc_ch5_amber_farmer`)
 
-Simpan → `assets/sprites/npc_ch5_amber_farmer_overworld_sheet.jpeg`
-
-```text
-STYLE: 16-bit/32-bit HD-2D JRPG character sprite sheet, Suikoden 2 remaster pixel art style, clean hand-placed pixels, crisp pixel edges, dark outline, rich cel-shaded ramps, soft top-left key light, full body, top-down 35-degree isometric perspective, body upright, compact heroic proportions about 4 heads tall.
-Use the attached sheet ONLY as the reference for pixel art style, pixel size, outline, lighting, the 4 x 3 layout and the pose of every cell. Replace the person with a completely NEW character; nothing of the hair, face, body shape or clothes in the attached sheet remains.
-CHARACTER: a strong field worker of 40, short brown beard, sunburnt neck. Wearing dark orange linen shirt, straw hat, rope belt, leather shin guards made for harvest work. Regional style of the town: golden wheat country: straw hats, linen, earth colours, sun-browned skin, a few singed or patched garments. No bright or saturated green anywhere on the figure.
-HANDS: if the description says that an item is held in a hand or arm, it stays in the same place in all 12 cells; otherwise both hands are empty and relaxed. No weapon in the hands.
-PALETTE: #A8702E orange, #D8BC74 straw, #5A4030 brown.
-DIRECTION: all 12 cells face straight toward the viewer (front view).
-Row 1, IDLE, 4 frames, seamless loop: standing still and breathing, feet never move.
-Row 2, WALK, 4 frames: 1 left foot forward, 2 passing pose, 3 right foot forward, 4 passing pose; the arms swing opposite to the legs.
-Row 3, RUN, 4 frames: 1 left foot driving forward in a long stride, 2 passing pose, 3 right foot driving forward, 4 passing pose; the torso leans forward while the chest keeps facing the viewer.
-LAYOUT: one image, 4:3 landscape, exactly 4 columns x 3 rows = 12 equal square cells. One full-body figure centred in each cell, feet on the same baseline near the bottom of every cell, identical scale in all 12 cells, figure height about 85% of the cell, empty margin on every side. Nothing may touch or cross into a neighbouring cell.
-ANATOMY: natural clearly drawn eyes of equal size, symmetrical face, two arms, two legs, five-fingered hands.
-BACKGROUND: perfectly flat solid chroma green background #00FF00 in every cell. No text, no numbers, no grid lines, no borders, no shadow, no ground, no scenery, no glow.
-```
+Gambar depannya sudah jadi, jadi promptnya dihapus. Yang belum ada hanya arah di bawah ini.
 
 **Arah lain** (lampirkan `npc_ch5_amber_farmer_overworld_sheet`)
 
@@ -965,22 +530,7 @@ Ciri kota (sudah termasuk di prompt warganya): Dwarf forge city on a volcano: so
 
 ### Ylva (`npc_ch5_cinder_smith`)
 
-Simpan → `assets/sprites/npc_ch5_cinder_smith_overworld_sheet.jpeg`
-
-```text
-STYLE: 16-bit/32-bit HD-2D JRPG character sprite sheet, Suikoden 2 remaster pixel art style, clean hand-placed pixels, crisp pixel edges, dark outline, rich cel-shaded ramps, soft top-left key light, full body, top-down 35-degree isometric perspective, body upright, DWARF proportions about 3 heads tall: a full-size head, a short and very broad body, thick arms, short sturdy legs, never a scaled-down human.
-Use the attached sheet ONLY as the reference for pixel art style, pixel size, outline, lighting, the 4 x 3 layout and the pose of every cell. Replace the person with a completely NEW character; nothing of the hair, face, body shape or clothes in the attached sheet remains.
-CHARACTER: a powerful dwarf woman of 38, shaved sides, copper-red mohawk braid, burn scars on the forearms. Wearing soot-dark red sleeveless shirt, heavy leather apron, thick gloves tucked in the belt. Regional style of the town: Dwarf forge city on a volcano: soot, thick leather, copper rivets, ember red and iron grey, singed hems. No bright or saturated green anywhere on the figure.
-HANDS: if the description says that an item is held in a hand or arm, it stays in the same place in all 12 cells; otherwise both hands are empty and relaxed. No weapon in the hands.
-PALETTE: #7E3428 dark red, #3E3230 soot leather, #C07A44 copper.
-DIRECTION: all 12 cells face straight toward the viewer (front view).
-Row 1, IDLE, 4 frames, seamless loop: standing still and breathing, feet never move.
-Row 2, WALK, 4 frames: 1 left foot forward, 2 passing pose, 3 right foot forward, 4 passing pose; the arms swing opposite to the legs.
-Row 3, RUN, 4 frames: 1 left foot driving forward in a long stride, 2 passing pose, 3 right foot driving forward, 4 passing pose; the torso leans forward while the chest keeps facing the viewer.
-LAYOUT: one image, 4:3 landscape, exactly 4 columns x 3 rows = 12 equal square cells. One full-body figure centred in each cell, feet on the same baseline near the bottom of every cell, identical scale in all 12 cells, figure height about 68% of the cell, empty margin on every side. Nothing may touch or cross into a neighbouring cell.
-ANATOMY: natural clearly drawn eyes of equal size, symmetrical face, two arms, two legs, five-fingered hands.
-BACKGROUND: perfectly flat solid chroma green background #00FF00 in every cell. No text, no numbers, no grid lines, no borders, no shadow, no ground, no scenery, no glow.
-```
+Gambar depannya sudah jadi, jadi promptnya dihapus. Yang belum ada hanya arah di bawah ini.
 
 **Arah lain** (lampirkan `npc_ch5_cinder_smith_overworld_sheet`)
 
@@ -1032,22 +582,7 @@ BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scen
 
 ### Prajurit Zepharion (`npc_ch5_cinder_soldier`)
 
-Simpan → `assets/sprites/npc_ch5_cinder_soldier_overworld_sheet.jpeg`
-
-```text
-STYLE: 16-bit/32-bit HD-2D JRPG character sprite sheet, Suikoden 2 remaster pixel art style, clean hand-placed pixels, crisp pixel edges, dark outline, rich cel-shaded ramps, soft top-left key light, full body, top-down 35-degree isometric perspective, body upright, compact heroic proportions about 4 heads tall.
-Use the attached sheet ONLY as the reference for pixel art style, pixel size, outline, lighting, the 4 x 3 layout and the pose of every cell. Replace the person with a completely NEW character; nothing of the hair, face, body shape or clothes in the attached sheet remains.
-CHARACTER: a disciplined Zepharion soldier of 25, face shadowed by an open steel helmet. Wearing black quilted uniform with dark red trim, steel breastplate, sheathed short sword. A tall slim HUMAN, not a dwarf. No bright or saturated green anywhere on the figure.
-HANDS: if the description says that an item is held in a hand or arm, it stays in the same place in all 12 cells; otherwise both hands are empty and relaxed. No weapon in the hands.
-PALETTE: #2C2C3E black, #7A2430 dark red, #8A8E98 steel.
-DIRECTION: all 12 cells face straight toward the viewer (front view).
-Row 1, IDLE, 4 frames, seamless loop: standing still and breathing, feet never move.
-Row 2, WALK, 4 frames: 1 left foot forward, 2 passing pose, 3 right foot forward, 4 passing pose; the arms swing opposite to the legs.
-Row 3, RUN, 4 frames: 1 left foot driving forward in a long stride, 2 passing pose, 3 right foot driving forward, 4 passing pose; the torso leans forward while the chest keeps facing the viewer.
-LAYOUT: one image, 4:3 landscape, exactly 4 columns x 3 rows = 12 equal square cells. One full-body figure centred in each cell, feet on the same baseline near the bottom of every cell, identical scale in all 12 cells, figure height about 85% of the cell, empty margin on every side. Nothing may touch or cross into a neighbouring cell.
-ANATOMY: natural clearly drawn eyes of equal size, symmetrical face, two arms, two legs, five-fingered hands.
-BACKGROUND: perfectly flat solid chroma green background #00FF00 in every cell. No text, no numbers, no grid lines, no borders, no shadow, no ground, no scenery, no glow.
-```
+Gambar depannya sudah jadi, jadi promptnya dihapus. Yang belum ada hanya arah di bawah ini.
 
 **Arah lain** (lampirkan `npc_ch5_cinder_soldier_overworld_sheet`)
 
@@ -1124,22 +659,7 @@ Ciri kota (sudah termasuk di prompt warganya): Dwarf capital inside a mountain: 
 
 ### Bersi (`npc_ch5_deep_miner`)
 
-Simpan → `assets/sprites/npc_ch5_deep_miner_overworld_sheet.jpeg`
-
-```text
-STYLE: 16-bit/32-bit HD-2D JRPG character sprite sheet, Suikoden 2 remaster pixel art style, clean hand-placed pixels, crisp pixel edges, dark outline, rich cel-shaded ramps, soft top-left key light, full body, top-down 35-degree isometric perspective, body upright, DWARF proportions about 3 heads tall: a full-size head, a short and very broad body, thick arms, short sturdy legs, never a scaled-down human.
-Use the attached sheet ONLY as the reference for pixel art style, pixel size, outline, lighting, the 4 x 3 layout and the pose of every cell. Replace the person with a completely NEW character; nothing of the hair, face, body shape or clothes in the attached sheet remains.
-CHARACTER: a cheerful miner dwarf man of 31, short blond beard, dusty cheeks. Wearing yellow-brown padded jacket, iron helmet with a candle lamp, coiled rope. Regional style of the town: Dwarf capital inside a mountain: carved stone jewellery, heavy wool, clan sashes, lamp-lit gold on cool grey. No bright or saturated green anywhere on the figure.
-HANDS: if the description says that an item is held in a hand or arm, it stays in the same place in all 12 cells; otherwise both hands are empty and relaxed. No weapon in the hands.
-PALETTE: #8A6A3A yellow brown, #7A7E88 iron, #F0C860 candle.
-DIRECTION: all 12 cells face straight toward the viewer (front view).
-Row 1, IDLE, 4 frames, seamless loop: standing still and breathing, feet never move.
-Row 2, WALK, 4 frames: 1 left foot forward, 2 passing pose, 3 right foot forward, 4 passing pose; the arms swing opposite to the legs.
-Row 3, RUN, 4 frames: 1 left foot driving forward in a long stride, 2 passing pose, 3 right foot driving forward, 4 passing pose; the torso leans forward while the chest keeps facing the viewer.
-LAYOUT: one image, 4:3 landscape, exactly 4 columns x 3 rows = 12 equal square cells. One full-body figure centred in each cell, feet on the same baseline near the bottom of every cell, identical scale in all 12 cells, figure height about 68% of the cell, empty margin on every side. Nothing may touch or cross into a neighbouring cell.
-ANATOMY: natural clearly drawn eyes of equal size, symmetrical face, two arms, two legs, five-fingered hands.
-BACKGROUND: perfectly flat solid chroma green background #00FF00 in every cell. No text, no numbers, no grid lines, no borders, no shadow, no ground, no scenery, no glow.
-```
+Gambar depannya sudah jadi, jadi promptnya dihapus. Yang belum ada hanya arah di bawah ini.
 
 **Arah lain** (lampirkan `npc_ch5_deep_miner_overworld_sheet`)
 
@@ -1191,22 +711,7 @@ BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scen
 
 ### Anak Deepanvil (`npc_ch5_deep_child`)
 
-Simpan → `assets/sprites/npc_ch5_deep_child_overworld_sheet.jpeg`
-
-```text
-STYLE: 16-bit/32-bit HD-2D JRPG character sprite sheet, Suikoden 2 remaster pixel art style, clean hand-placed pixels, crisp pixel edges, dark outline, rich cel-shaded ramps, soft top-left key light, full body, top-down 35-degree isometric perspective, body upright, DWARF CHILD proportions about 2.5 heads tall: big round head, stocky little body, no beard.
-Use the attached sheet ONLY as the reference for pixel art style, pixel size, outline, lighting, the 4 x 3 layout and the pose of every cell. Replace the person with a completely NEW character; nothing of the hair, face, body shape or clothes in the attached sheet remains.
-CHARACTER: a curious 7-year-old dwarf child, black bowl-cut hair, round cheeks, no beard. Wearing thick teal-grey knitted sweater to the knees, tiny lamp around the neck. Regional style of the town: Dwarf capital inside a mountain: carved stone jewellery, heavy wool, clan sashes, lamp-lit gold on cool grey. No bright or saturated green anywhere on the figure.
-HANDS: if the description says that an item is held in a hand or arm, it stays in the same place in all 12 cells; otherwise both hands are empty and relaxed. No weapon in the hands.
-PALETTE: #4A7074 teal grey, #C8963C lamp, #5A4030 brown.
-DIRECTION: all 12 cells face straight toward the viewer (front view).
-Row 1, IDLE, 4 frames, seamless loop: standing still and breathing, feet never move.
-Row 2, WALK, 4 frames: 1 left foot forward, 2 passing pose, 3 right foot forward, 4 passing pose; the arms swing opposite to the legs.
-Row 3, RUN, 4 frames: 1 left foot driving forward in a long stride, 2 passing pose, 3 right foot driving forward, 4 passing pose; the torso leans forward while the chest keeps facing the viewer.
-LAYOUT: one image, 4:3 landscape, exactly 4 columns x 3 rows = 12 equal square cells. One full-body figure centred in each cell, feet on the same baseline near the bottom of every cell, identical scale in all 12 cells, figure height about 52% of the cell, empty margin on every side. Nothing may touch or cross into a neighbouring cell.
-ANATOMY: natural clearly drawn eyes of equal size, symmetrical face, two arms, two legs, five-fingered hands.
-BACKGROUND: perfectly flat solid chroma green background #00FF00 in every cell. No text, no numbers, no grid lines, no borders, no shadow, no ground, no scenery, no glow.
-```
+Gambar depannya sudah jadi, jadi promptnya dihapus. Yang belum ada hanya arah di bawah ini.
 
 **Arah lain** (lampirkan `npc_ch5_deep_child_overworld_sheet`)
 
@@ -1280,22 +785,7 @@ Ciri kota (sudah termasuk di prompt warganya): warm southern harbour: light cott
 
 ### Ciro (`npc_ch5_palm_diver`)
 
-Simpan → `assets/sprites/npc_ch5_palm_diver_overworld_sheet.jpeg`
-
-```text
-STYLE: 16-bit/32-bit HD-2D JRPG character sprite sheet, Suikoden 2 remaster pixel art style, clean hand-placed pixels, crisp pixel edges, dark outline, rich cel-shaded ramps, soft top-left key light, full body, top-down 35-degree isometric perspective, body upright, compact heroic proportions about 4 heads tall.
-Use the attached sheet ONLY as the reference for pixel art style, pixel size, outline, lighting, the 4 x 3 layout and the pose of every cell. Replace the person with a completely NEW character; nothing of the hair, face, body shape or clothes in the attached sheet remains.
-CHARACTER: a lean reef diver of 23, wet black hair, brown skin, goggles on the forehead. Wearing short turquoise-blue wrap trousers, sleeveless dark swim vest, net bag of coral at the hip. Regional style of the town: warm southern harbour: light cotton, bare arms, sashes, tanned skin, shell and rope jewellery, sea-worn colours. No bright or saturated green anywhere on the figure.
-HANDS: if the description says that an item is held in a hand or arm, it stays in the same place in all 12 cells; otherwise both hands are empty and relaxed. No weapon in the hands.
-PALETTE: #2A7288 turquoise blue, #2E343C dark, #D86A58 coral.
-DIRECTION: all 12 cells face straight toward the viewer (front view).
-Row 1, IDLE, 4 frames, seamless loop: standing still and breathing, feet never move.
-Row 2, WALK, 4 frames: 1 left foot forward, 2 passing pose, 3 right foot forward, 4 passing pose; the arms swing opposite to the legs.
-Row 3, RUN, 4 frames: 1 left foot driving forward in a long stride, 2 passing pose, 3 right foot driving forward, 4 passing pose; the torso leans forward while the chest keeps facing the viewer.
-LAYOUT: one image, 4:3 landscape, exactly 4 columns x 3 rows = 12 equal square cells. One full-body figure centred in each cell, feet on the same baseline near the bottom of every cell, identical scale in all 12 cells, figure height about 85% of the cell, empty margin on every side. Nothing may touch or cross into a neighbouring cell.
-ANATOMY: natural clearly drawn eyes of equal size, symmetrical face, two arms, two legs, five-fingered hands.
-BACKGROUND: perfectly flat solid chroma green background #00FF00 in every cell. No text, no numbers, no grid lines, no borders, no shadow, no ground, no scenery, no glow.
-```
+Gambar depannya sudah jadi, jadi promptnya dihapus. Yang belum ada hanya arah di bawah ini.
 
 **Arah lain** (lampirkan `npc_ch5_palm_diver_overworld_sheet`)
 
@@ -1347,22 +837,7 @@ BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scen
 
 ### Pak Bram (`npc_ch5_palm_spicer`)
 
-Simpan → `assets/sprites/npc_ch5_palm_spicer_overworld_sheet.jpeg`
-
-```text
-STYLE: 16-bit/32-bit HD-2D JRPG character sprite sheet, Suikoden 2 remaster pixel art style, clean hand-placed pixels, crisp pixel edges, dark outline, rich cel-shaded ramps, soft top-left key light, full body, top-down 35-degree isometric perspective, body upright, compact heroic proportions about 4 heads tall.
-Use the attached sheet ONLY as the reference for pixel art style, pixel size, outline, lighting, the 4 x 3 layout and the pose of every cell. Replace the person with a completely NEW character; nothing of the hair, face, body shape or clothes in the attached sheet remains.
-CHARACTER: a plump spice mixer of 49, sharp nose, orange-stained fingers. Wearing burnt-orange robe, a chest rack of tiny spice boxes. Regional style of the town: warm southern harbour: light cotton, bare arms, sashes, tanned skin, shell and rope jewellery, sea-worn colours. No bright or saturated green anywhere on the figure.
-HANDS: if the description says that an item is held in a hand or arm, it stays in the same place in all 12 cells; otherwise both hands are empty and relaxed. No weapon in the hands.
-PALETTE: #B45A28 burnt orange, #C8963C turmeric, #7A2E24 chilli.
-DIRECTION: all 12 cells face straight toward the viewer (front view).
-Row 1, IDLE, 4 frames, seamless loop: standing still and breathing, feet never move.
-Row 2, WALK, 4 frames: 1 left foot forward, 2 passing pose, 3 right foot forward, 4 passing pose; the arms swing opposite to the legs.
-Row 3, RUN, 4 frames: 1 left foot driving forward in a long stride, 2 passing pose, 3 right foot driving forward, 4 passing pose; the torso leans forward while the chest keeps facing the viewer.
-LAYOUT: one image, 4:3 landscape, exactly 4 columns x 3 rows = 12 equal square cells. One full-body figure centred in each cell, feet on the same baseline near the bottom of every cell, identical scale in all 12 cells, figure height about 85% of the cell, empty margin on every side. Nothing may touch or cross into a neighbouring cell.
-ANATOMY: natural clearly drawn eyes of equal size, symmetrical face, two arms, two legs, five-fingered hands.
-BACKGROUND: perfectly flat solid chroma green background #00FF00 in every cell. No text, no numbers, no grid lines, no borders, no shadow, no ground, no scenery, no glow.
-```
+Gambar depannya sudah jadi, jadi promptnya dihapus. Yang belum ada hanya arah di bawah ini.
 
 **Arah lain** (lampirkan `npc_ch5_palm_spicer_overworld_sheet`)
 
@@ -1414,22 +889,7 @@ BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scen
 
 ### Marisol (`npc_ch5_palm_fisherwife`)
 
-Simpan → `assets/sprites/npc_ch5_palm_fisherwife_overworld_sheet.jpeg`
-
-```text
-STYLE: 16-bit/32-bit HD-2D JRPG character sprite sheet, Suikoden 2 remaster pixel art style, clean hand-placed pixels, crisp pixel edges, dark outline, rich cel-shaded ramps, soft top-left key light, full body, top-down 35-degree isometric perspective, body upright, compact heroic proportions about 4 heads tall.
-Use the attached sheet ONLY as the reference for pixel art style, pixel size, outline, lighting, the 4 x 3 layout and the pose of every cell. Replace the person with a completely NEW character; nothing of the hair, face, body shape or clothes in the attached sheet remains.
-CHARACTER: a strong cheerful fisherwoman of 35, black hair in a scarf, tanned. Wearing bright blue skirt tied up at the knee, white blouse, a flat fish basket on the hip. Regional style of the town: warm southern harbour: light cotton, bare arms, sashes, tanned skin, shell and rope jewellery, sea-worn colours. No bright or saturated green anywhere on the figure.
-HANDS: if the description says that an item is held in a hand or arm, it stays in the same place in all 12 cells; otherwise both hands are empty and relaxed. No weapon in the hands.
-PALETTE: #3E6E9A blue, #F0ECE4 white, #B89A64 basket.
-DIRECTION: all 12 cells face straight toward the viewer (front view).
-Row 1, IDLE, 4 frames, seamless loop: standing still and breathing, feet never move.
-Row 2, WALK, 4 frames: 1 left foot forward, 2 passing pose, 3 right foot forward, 4 passing pose; the arms swing opposite to the legs.
-Row 3, RUN, 4 frames: 1 left foot driving forward in a long stride, 2 passing pose, 3 right foot driving forward, 4 passing pose; the torso leans forward while the chest keeps facing the viewer.
-LAYOUT: one image, 4:3 landscape, exactly 4 columns x 3 rows = 12 equal square cells. One full-body figure centred in each cell, feet on the same baseline near the bottom of every cell, identical scale in all 12 cells, figure height about 85% of the cell, empty margin on every side. Nothing may touch or cross into a neighbouring cell.
-ANATOMY: natural clearly drawn eyes of equal size, symmetrical face, two arms, two legs, five-fingered hands.
-BACKGROUND: perfectly flat solid chroma green background #00FF00 in every cell. No text, no numbers, no grid lines, no borders, no shadow, no ground, no scenery, no glow.
-```
+Gambar depannya sudah jadi, jadi promptnya dihapus. Yang belum ada hanya arah di bawah ini.
 
 **Arah lain** (lampirkan `npc_ch5_palm_fisherwife_overworld_sheet`)
 
@@ -1481,22 +941,7 @@ BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scen
 
 ### Greta (`npc_ch5_palm_shipwright`)
 
-Simpan → `assets/sprites/npc_ch5_palm_shipwright_overworld_sheet.jpeg`
-
-```text
-STYLE: 16-bit/32-bit HD-2D JRPG character sprite sheet, Suikoden 2 remaster pixel art style, clean hand-placed pixels, crisp pixel edges, dark outline, rich cel-shaded ramps, soft top-left key light, full body, top-down 35-degree isometric perspective, body upright, compact heroic proportions about 4 heads tall.
-Use the attached sheet ONLY as the reference for pixel art style, pixel size, outline, lighting, the 4 x 3 layout and the pose of every cell. Replace the person with a completely NEW character; nothing of the hair, face, body shape or clothes in the attached sheet remains.
-CHARACTER: a muscular boat builder woman of 41, short sun-bleached hair, sawdust on the skin. Wearing yellow-brown work vest, canvas trousers, a wood plane in the belt. Regional style of the town: warm southern harbour: light cotton, bare arms, sashes, tanned skin, shell and rope jewellery, sea-worn colours. No bright or saturated green anywhere on the figure.
-HANDS: if the description says that an item is held in a hand or arm, it stays in the same place in all 12 cells; otherwise both hands are empty and relaxed. No weapon in the hands.
-PALETTE: #9A6A34 yellow brown, #E4D8C0 canvas, #8A6A4A wood.
-DIRECTION: all 12 cells face straight toward the viewer (front view).
-Row 1, IDLE, 4 frames, seamless loop: standing still and breathing, feet never move.
-Row 2, WALK, 4 frames: 1 left foot forward, 2 passing pose, 3 right foot forward, 4 passing pose; the arms swing opposite to the legs.
-Row 3, RUN, 4 frames: 1 left foot driving forward in a long stride, 2 passing pose, 3 right foot driving forward, 4 passing pose; the torso leans forward while the chest keeps facing the viewer.
-LAYOUT: one image, 4:3 landscape, exactly 4 columns x 3 rows = 12 equal square cells. One full-body figure centred in each cell, feet on the same baseline near the bottom of every cell, identical scale in all 12 cells, figure height about 85% of the cell, empty margin on every side. Nothing may touch or cross into a neighbouring cell.
-ANATOMY: natural clearly drawn eyes of equal size, symmetrical face, two arms, two legs, five-fingered hands.
-BACKGROUND: perfectly flat solid chroma green background #00FF00 in every cell. No text, no numbers, no grid lines, no borders, no shadow, no ground, no scenery, no glow.
-```
+Gambar depannya sudah jadi, jadi promptnya dihapus. Yang belum ada hanya arah di bawah ini.
 
 **Arah lain** (lampirkan `npc_ch5_palm_shipwright_overworld_sheet`)
 
@@ -1548,22 +993,7 @@ BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scen
 
 ### Kuli Pelabuhan (`npc_ch5_palm_porter`)
 
-Simpan → `assets/sprites/npc_ch5_palm_porter_overworld_sheet.jpeg`
-
-```text
-STYLE: 16-bit/32-bit HD-2D JRPG character sprite sheet, Suikoden 2 remaster pixel art style, clean hand-placed pixels, crisp pixel edges, dark outline, rich cel-shaded ramps, soft top-left key light, full body, top-down 35-degree isometric perspective, body upright, compact heroic proportions about 4 heads tall.
-Use the attached sheet ONLY as the reference for pixel art style, pixel size, outline, lighting, the 4 x 3 layout and the pose of every cell. Replace the person with a completely NEW character; nothing of the hair, face, body shape or clothes in the attached sheet remains.
-CHARACTER: a burly dock porter of 30, shaved head, tanned, thick neck. Wearing blue-grey sleeveless shirt, padded shoulder cloth, wide leather belt. Regional style of the town: warm southern harbour: light cotton, bare arms, sashes, tanned skin, shell and rope jewellery, sea-worn colours. No bright or saturated green anywhere on the figure.
-HANDS: if the description says that an item is held in a hand or arm, it stays in the same place in all 12 cells; otherwise both hands are empty and relaxed. No weapon in the hands.
-PALETTE: #3A6078 blue grey, #C8B088 cloth, #5A4030 leather.
-DIRECTION: all 12 cells face straight toward the viewer (front view).
-Row 1, IDLE, 4 frames, seamless loop: standing still and breathing, feet never move.
-Row 2, WALK, 4 frames: 1 left foot forward, 2 passing pose, 3 right foot forward, 4 passing pose; the arms swing opposite to the legs.
-Row 3, RUN, 4 frames: 1 left foot driving forward in a long stride, 2 passing pose, 3 right foot driving forward, 4 passing pose; the torso leans forward while the chest keeps facing the viewer.
-LAYOUT: one image, 4:3 landscape, exactly 4 columns x 3 rows = 12 equal square cells. One full-body figure centred in each cell, feet on the same baseline near the bottom of every cell, identical scale in all 12 cells, figure height about 85% of the cell, empty margin on every side. Nothing may touch or cross into a neighbouring cell.
-ANATOMY: natural clearly drawn eyes of equal size, symmetrical face, two arms, two legs, five-fingered hands.
-BACKGROUND: perfectly flat solid chroma green background #00FF00 in every cell. No text, no numbers, no grid lines, no borders, no shadow, no ground, no scenery, no glow.
-```
+Gambar depannya sudah jadi, jadi promptnya dihapus. Yang belum ada hanya arah di bawah ini.
 
 **Arah lain** (lampirkan `npc_ch5_palm_porter_overworld_sheet`)
 
@@ -1615,22 +1045,7 @@ BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scen
 
 ### Juru Tulis Pelabuhan (`npc_ch5_palm_clerk`)
 
-Simpan → `assets/sprites/npc_ch5_palm_clerk_overworld_sheet.jpeg`
-
-```text
-STYLE: 16-bit/32-bit HD-2D JRPG character sprite sheet, Suikoden 2 remaster pixel art style, clean hand-placed pixels, crisp pixel edges, dark outline, rich cel-shaded ramps, soft top-left key light, full body, top-down 35-degree isometric perspective, body upright, compact heroic proportions about 4 heads tall.
-Use the attached sheet ONLY as the reference for pixel art style, pixel size, outline, lighting, the 4 x 3 layout and the pose of every cell. Replace the person with a completely NEW character; nothing of the hair, face, body shape or clothes in the attached sheet remains.
-CHARACTER: a tidy harbour clerk of 26, slicked brown hair, ink spot on the nose. Wearing pale slate vest, white shirt, a clipboard held against the chest. Regional style of the town: warm southern harbour: light cotton, bare arms, sashes, tanned skin, shell and rope jewellery, sea-worn colours. No bright or saturated green anywhere on the figure.
-HANDS: if the description says that an item is held in a hand or arm, it stays in the same place in all 12 cells; otherwise both hands are empty and relaxed. No weapon in the hands.
-PALETTE: #5E7482 slate, #F0ECE4 white, #E8DCC0 paper.
-DIRECTION: all 12 cells face straight toward the viewer (front view).
-Row 1, IDLE, 4 frames, seamless loop: standing still and breathing, feet never move.
-Row 2, WALK, 4 frames: 1 left foot forward, 2 passing pose, 3 right foot forward, 4 passing pose; the arms swing opposite to the legs.
-Row 3, RUN, 4 frames: 1 left foot driving forward in a long stride, 2 passing pose, 3 right foot driving forward, 4 passing pose; the torso leans forward while the chest keeps facing the viewer.
-LAYOUT: one image, 4:3 landscape, exactly 4 columns x 3 rows = 12 equal square cells. One full-body figure centred in each cell, feet on the same baseline near the bottom of every cell, identical scale in all 12 cells, figure height about 85% of the cell, empty margin on every side. Nothing may touch or cross into a neighbouring cell.
-ANATOMY: natural clearly drawn eyes of equal size, symmetrical face, two arms, two legs, five-fingered hands.
-BACKGROUND: perfectly flat solid chroma green background #00FF00 in every cell. No text, no numbers, no grid lines, no borders, no shadow, no ground, no scenery, no glow.
-```
+Gambar depannya sudah jadi, jadi promptnya dihapus. Yang belum ada hanya arah di bawah ini.
 
 **Arah lain** (lampirkan `npc_ch5_palm_clerk_overworld_sheet`)
 
@@ -1720,22 +1135,7 @@ Ciri kota (sudah termasuk di prompt warganya): occupied old capital under curfew
 
 ### Ruprecht (`npc_ch5_raven_smith`)
 
-Simpan → `assets/sprites/npc_ch5_raven_smith_overworld_sheet.jpeg`
-
-```text
-STYLE: 16-bit/32-bit HD-2D JRPG character sprite sheet, Suikoden 2 remaster pixel art style, clean hand-placed pixels, crisp pixel edges, dark outline, rich cel-shaded ramps, soft top-left key light, full body, top-down 35-degree isometric perspective, body upright, compact heroic proportions about 4 heads tall.
-Use the attached sheet ONLY as the reference for pixel art style, pixel size, outline, lighting, the 4 x 3 layout and the pose of every cell. Replace the person with a completely NEW character; nothing of the hair, face, body shape or clothes in the attached sheet remains.
-CHARACTER: a skinny smith's apprentice of 17, tousled red hair, brave face, soot on the forehead. Wearing dark red shirt, an adult-sized leather apron folded twice, big gloves. Regional style of the town: occupied old capital under curfew: muted dark wool, long coats, lowered shoulders, small hidden touches of colour. No bright or saturated green anywhere on the figure.
-HANDS: if the description says that an item is held in a hand or arm, it stays in the same place in all 12 cells; otherwise both hands are empty and relaxed. No weapon in the hands.
-PALETTE: #7A3E30 dark red, #4A3428 leather, #C0682E red hair.
-DIRECTION: all 12 cells face straight toward the viewer (front view).
-Row 1, IDLE, 4 frames, seamless loop: standing still and breathing, feet never move.
-Row 2, WALK, 4 frames: 1 left foot forward, 2 passing pose, 3 right foot forward, 4 passing pose; the arms swing opposite to the legs.
-Row 3, RUN, 4 frames: 1 left foot driving forward in a long stride, 2 passing pose, 3 right foot driving forward, 4 passing pose; the torso leans forward while the chest keeps facing the viewer.
-LAYOUT: one image, 4:3 landscape, exactly 4 columns x 3 rows = 12 equal square cells. One full-body figure centred in each cell, feet on the same baseline near the bottom of every cell, identical scale in all 12 cells, figure height about 85% of the cell, empty margin on every side. Nothing may touch or cross into a neighbouring cell.
-ANATOMY: natural clearly drawn eyes of equal size, symmetrical face, two arms, two legs, five-fingered hands.
-BACKGROUND: perfectly flat solid chroma green background #00FF00 in every cell. No text, no numbers, no grid lines, no borders, no shadow, no ground, no scenery, no glow.
-```
+Gambar depannya sudah jadi, jadi promptnya dihapus. Yang belum ada hanya arah di bawah ini.
 
 **Arah lain** (lampirkan `npc_ch5_raven_smith_overworld_sheet`)
 
@@ -1783,22 +1183,7 @@ BACKGROUND: flat solid chroma green #00FF00, no text, grid lines, shadow or scen
 
 ### Kuli Ravenholt (`npc_ch5_raven_porter`)
 
-Simpan → `assets/sprites/npc_ch5_raven_porter_overworld_sheet.jpeg`
-
-```text
-STYLE: 16-bit/32-bit HD-2D JRPG character sprite sheet, Suikoden 2 remaster pixel art style, clean hand-placed pixels, crisp pixel edges, dark outline, rich cel-shaded ramps, soft top-left key light, full body, top-down 35-degree isometric perspective, body upright, compact heroic proportions about 4 heads tall.
-Use the attached sheet ONLY as the reference for pixel art style, pixel size, outline, lighting, the 4 x 3 layout and the pose of every cell. Replace the person with a completely NEW character; nothing of the hair, face, body shape or clothes in the attached sheet remains.
-CHARACTER: a bruised but unbroken porter of 37, short brown beard, bandage around the head. Wearing torn blue-grey work clothes, bare feet, loose rope marks at the wrists. Regional style of the town: occupied old capital under curfew: muted dark wool, long coats, lowered shoulders, small hidden touches of colour. No bright or saturated green anywhere on the figure.
-HANDS: if the description says that an item is held in a hand or arm, it stays in the same place in all 12 cells; otherwise both hands are empty and relaxed. No weapon in the hands.
-PALETTE: #4A5E70 blue grey, #E4DCD0 bandage, #6A5038 brown.
-DIRECTION: all 12 cells face straight toward the viewer (front view).
-Row 1, IDLE, 4 frames, seamless loop: standing still and breathing, feet never move.
-Row 2, WALK, 4 frames: 1 left foot forward, 2 passing pose, 3 right foot forward, 4 passing pose; the arms swing opposite to the legs.
-Row 3, RUN, 4 frames: 1 left foot driving forward in a long stride, 2 passing pose, 3 right foot driving forward, 4 passing pose; the torso leans forward while the chest keeps facing the viewer.
-LAYOUT: one image, 4:3 landscape, exactly 4 columns x 3 rows = 12 equal square cells. One full-body figure centred in each cell, feet on the same baseline near the bottom of every cell, identical scale in all 12 cells, figure height about 85% of the cell, empty margin on every side. Nothing may touch or cross into a neighbouring cell.
-ANATOMY: natural clearly drawn eyes of equal size, symmetrical face, two arms, two legs, five-fingered hands.
-BACKGROUND: perfectly flat solid chroma green background #00FF00 in every cell. No text, no numbers, no grid lines, no borders, no shadow, no ground, no scenery, no glow.
-```
+Gambar depannya sudah jadi, jadi promptnya dihapus. Yang belum ada hanya arah di bawah ini.
 
 **Arah lain** (lampirkan `npc_ch5_raven_porter_overworld_sheet`)
 

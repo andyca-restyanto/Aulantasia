@@ -44,8 +44,11 @@ def find_image(name: str):
 def read_npcs(text: str) -> list[dict]:
     npcs = []
     for who, star, notes, prompt in NPC.findall(text):
+        # Gambar depannya sudah jadi dan promptnya dihapus: yang tertangkap prompt arah lain.
+        has_front = "Simpan → " in notes
         uniform = UNIFORM.search(notes)
-        npcs.append({"id": who, "star": star == " ★", "story": bool(star), "prompt": prompt,
+        npcs.append({"id": who, "star": star == " ★", "story": bool(star),
+                     "prompt": prompt if has_front else "",
                      "uniform": uniform.group(1) if uniform else None,
                      "kobold": "kobold" in prompt.lower()})
     return sorted(npcs, key=lambda npc: (not npc["star"], not npc["story"]))
@@ -89,6 +92,9 @@ def plan(npcs: list[dict], directions: list[str], prompts: tuple, is_forced: boo
             if find_image(name) and not is_forced:
                 continue
             if not directions:
+                if not npc["prompt"]:
+                    print(f"LEWATI {name}: prompt depannya sudah dihapus dari dokumen")
+                    continue
                 tasks.append((name, lambda npc=npc: create_front(npc)))
                 continue
             front = find_image(f"{npc['id']}_overworld_sheet")

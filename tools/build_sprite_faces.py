@@ -97,6 +97,8 @@ MANUAL_EYES: dict[str, list] = {
     "npc_ch5_willow_ida": [[[56, 59, 5, 4], [66, 59, 5, 4]]] * 4,
     "npc_ch5_willow_nils": [[[57, 64, 5, 5], [66, 64, 5, 5]]] * 4,
     "npc_ch5_willow_tove": [[[57, 60, 5, 5], [66, 60, 5, 5]]] * 4,
+    "npc_ch6_grower": [[[56, 47, 6, 5], [67, 47, 5, 5]]] * 4,
+    "npc_ch6_wyll": [[[56, 40, 6, 5], [68, 40, 6, 5]]] * 4,
     "npc_misstown_moneylender": [[[58, 32, 5, 5], [67, 32, 5, 5]]] * 4,
 }
 # Sama, untuk frame diam arah serong depan: satu pasang untuk semua frame, atau satu pasang tiap frame.
@@ -134,6 +136,19 @@ MANUAL_SIDE_EYES: dict[str, list] = {
     "npc_ch5_willow_ida": [[55, 59, 3, 5], [63, 59, 4, 5]],
     "npc_ch5_willow_nils": [[53, 64, 4, 5], [63, 64, 4, 5]],
     "npc_ch5_willow_tove": [[56, 61, 3, 5], [64, 61, 4, 5]],
+    "npc_ch6_rune_hunter": [[52, 38, 4, 5], [60, 38, 6, 6]],
+    "npc_ch6_grower": [[53, 46, 5, 5], [63, 46, 6, 5]],
+    "npc_ch6_ruben": [[52, 43, 5, 5], [62, 43, 7, 5]],
+    "npc_ch6_straub": [[47, 36, 4, 4], [56, 37, 6, 3]],
+    "npc_ch6_tibo": [[53, 41, 5, 5], [63, 41, 6, 5]],
+    "npc_ch6_zayn": [[54, 32, 5, 5], [64, 32, 6, 5]],
+    "npc_ch6_thug": [[50, 37, 4, 5], [58, 37, 7, 5]],
+    "npc_ch6_falk": [[51, 36, 4, 4], [60, 37, 5, 4]],
+    "npc_ch6_nessa": [[53, 33, 4, 5], [62, 34, 7, 5]],
+    "npc_ch6_ulrich": [[50, 34, 4, 4], [61, 35, 5, 4]],
+    "npc_ch6_varnok": [[51, 33, 4, 4], [61, 34, 6, 4]],
+    "npc_ch6_west_soldier": [[52, 43, 4, 5], [60, 43, 6, 6]],
+    "npc_ch6_wyll": [[51, 40, 4, 5], [60, 41, 6, 5]],
 }
 # Baris dagu (piksel frame standar) dan warna kulit untuk yang tebakannya meleset.
 MANUAL_CHINS: dict[str, int] = {"char_ch6_hollis": 55, "char_ch6_rikkit": 89, "npc_ch5_deep_child": 88}

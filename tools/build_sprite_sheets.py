@@ -68,7 +68,7 @@ VEILED_CHARACTERS = {"npc_ch5_amber_ottil"}
 # sedikit lebih kecil di frame; imbangi dengan `proportion` di characters.json atau monsters.json.
 WIDE_STEMS = {
     f"{name}_battle_sheet" for name in (
-        "boss_ch5_drace", "boss_ch5_ember_warden", "boss_ch5_iron_reaper", "boss_ch5_morgrund",
+        "boss_ch5_brusk", "boss_ch5_drace", "boss_ch5_ember_warden", "boss_ch5_iron_reaper", "boss_ch5_morgrund",
         "boss_ch5_rotroot", "boss_ch6_canal_mother", "boss_ch6_gray_bloom", "boss_ch6_hadrik",
         "boss_ch6_nameless_rider", "boss_ch6_second_construct", "enemy_ch6_rurik", "enemy_ch6_straub", "char_ch5_hesta", "char_ch5_varek", "char_ch6_aveline",
         "char_ch6_brenna", "char_ch6_evander", "char_ch6_leoric", "char_ch6_thyra", "char_ch6_vargha",
@@ -89,7 +89,32 @@ WRONG_FRAMES = {f"char_ch6_{name}_overworld_backleft": [(2, 2, 0)] for name in (
     "char_ch6_lunette_overworld_backleft": [(0, 3, 0), (1, 2, 0), (1, 3, 1), (2, 2, 0), (2, 3, 1)],
     "char_ch6_fabrizio_overworld_sheet": [(1, 0, 1), (1, 2, 3), (2, 0, 1), (2, 2, 3)],
     "char_ch6_fabrizio_overworld_back": [(2, 0, 1), (2, 2, 3)],
-    "char_ch6_fabrizio_overworld_backleft": [(2, 2, 0), (2, 3, 1)]}
+    "char_ch6_fabrizio_overworld_backleft": [(2, 2, 0), (2, 3, 1)],
+    # Diamnya pertama kali menghadap depan, padahal tiga frame lainnya sudah serong.
+    "npc_ch6_west_soldier_overworld_frontleft": [(0, 0, 1)],
+    "npc_ch6_rurik_overworld_frontleft": [(0, 0, 1)],
+    "npc_ch6_straub_overworld_frontleft": [(0, 0, 1)],
+    "npc_ch6_straub_overworld_backleft": [(2, 3, 1)],
+    "npc_ch6_varnok_overworld_frontleft": [(0, 0, 1)],
+    "npc_ch6_varnok_overworld_left": [(0, 0, 2), (0, 1, 3)],
+    "npc_ch6_ulrich_overworld_frontleft": [(0, 0, 1)],
+    "npc_ch6_falk_overworld_frontleft": [(0, 0, 1)],
+    "npc_ch6_wyll_overworld_frontleft": [(0, 0, 1)],
+    # Gendongan lengannya hilang di langkah lari ketiga.
+    "npc_ch6_orin_overworld_frontleft": [(2, 2, 0)],
+    "npc_ch6_orin_overworld_left": [(2, 2, 0)]}
+# Sama, tetapi hanya badannya: bagian di atas baris itu (piksel frame 128) diambil dari frame pengganti,
+# supaya kakinya tetap bergantian. Isinya (baris, kolom, kolom pengganti, tinggi batasnya).
+WRONG_TORSOS = {"npc_ch6_orin_overworld_sheet": [(2, 2, 0, 94)]}
+# Dada celemeknya kadang kelabu, kadang tidak: semuanya disamakan dengan warna baju di baris ini.
+# Isinya (baris teratas, baris terbawah, warna kelabu, warna baju), barisnya dalam piksel frame 128.
+RECOLORED_BIBS = {
+    f"npc_ch6_grower_overworld_{part}": (57, 80, (140, 134, 135), (189, 164, 128))
+    for part in ("sheet", "frontleft", "left")}
+# Frame yang digambar menghadap kanan, padahal arahnya kiri: cukup dicerminkan. Isinya (baris, kolom).
+MIRRORED_FRAMES = {
+    "npc_ch6_teun_overworld_backleft": [(2, 2)],
+    "npc_ch6_wyll_overworld_backleft": [(2, 2), (2, 3)]}
 # Tinggi tokoh di selnya menurut prompt-nya. AI sering menggambar Dwarf, Kobold, dan anak setinggi
 # orang dewasa; yang seperti itu dikecilkan ke tinggi ini, semua arahnya dengan angka yang sama.
 HEIGHT_PROMPTS = [Path(f"docs/{name}_prompts.md") for name in (
@@ -111,17 +136,20 @@ FINISHED_HEIGHTS = {
     "npc_ch5_cinder_innkeeper": 0.68,
     "npc_ch5_cinder_odd": 0.68,
     "npc_ch5_cinder_runa": 0.68,
+    "npc_ch5_cinder_smith": 0.68,
     "npc_ch5_cinder_stig": 0.68,
     "npc_ch5_cinder_stoker": 0.68,
     "npc_ch5_cinder_striker": 0.68,
     "npc_ch5_deep_armor_seller": 0.68,
     "npc_ch5_deep_arnora": 0.68,
     "npc_ch5_deep_borek": 0.68,
+    "npc_ch5_deep_child": 0.52,
     "npc_ch5_deep_clerk": 0.68,
     "npc_ch5_deep_innkeeper": 0.68,
     "npc_ch5_deep_item_seller": 0.68,
     "npc_ch5_deep_kettil": 0.68,
     "npc_ch5_deep_lampwright": 0.68,
+    "npc_ch5_deep_miner": 0.68,
     "npc_ch5_deep_morgrund": 0.68,
     "npc_ch5_deep_ropemaker": 0.68,
     "npc_ch5_deep_rune_seller": 0.68,
@@ -138,6 +166,7 @@ FINISHED_HEIGHTS = {
     "npc_ch5_willow_ida": 0.62,
     "npc_ch5_willow_nils": 0.62,
     "npc_ch5_willow_tove": 0.62,
+    "npc_ch6_yrsa": 0.68,
 }
 # Batas hijau terhadap merah di sheet itu: emas paling kuning masih di bawahnya.
 GOLD_GREEN_RATIO = 0.9
@@ -404,15 +433,32 @@ def get_direction_scale(path: Path, character_id: str) -> float:
     front = find_source(f"{character_id}_overworld_sheet")
     if not character_id.startswith(("npc_ch5_", "npc_ch6_", "char_ch6_")) or front is None or front == path:
         return 1.0
-    return min(1.0, get_idle_height(front) / get_idle_height(path))
+    scale = get_idle_height(front) / get_idle_height(path)
+    # NPC Chapter 6 juga dibesarkan bila arah itu digambar lebih pendek daripada arah depannya.
+    return scale if character_id.startswith("npc_ch6_") else min(1.0, scale)
 
 
 def shrink_figure(cell: Image.Image, scale: float) -> Image.Image:
-    """Mengecilkan tokoh dengan memperlebar latar selnya, jadi ukuran pikselnya tetap seragam."""
-    if scale >= 1.0:
+    """Mengecilkan tokoh dengan memperlebar latar selnya, atau membesarkannya dengan memangkas latar itu."""
+    if scale == 1.0:
         return cell
+    if scale > 1.0:
+        width, height = (round(side / scale) for side in cell.size)
+        left = (cell.width - width) // 2
+        return cell.crop((left, cell.height - height, left + width, cell.height))
     result = Image.new("RGB", [round(side / scale) for side in cell.size], CHROMA_GREEN)
     result.paste(cell, ((result.width - cell.width) // 2, result.height - cell.height))
+    return result
+
+
+def center_feet(frame: Image.Image) -> Image.Image:
+    """Menaruh telapak kaki tepat di tengah frame, supaya tokoh tidak bergeser selama diam."""
+    size = frame.width
+    columns = np.nonzero(np.asarray(frame)[size - size // 8:, :, 3] > 128)[1]
+    if columns.size == 0:
+        return frame
+    result = Image.new("RGBA", frame.size)
+    result.paste(frame, (round(size / 2 - columns.mean()), 0))
     return result
 
 
@@ -442,6 +488,15 @@ def replace_torso(frame: np.ndarray, donor: np.ndarray) -> np.ndarray:
     return result
 
 
+def recolor_bib(frames: np.ndarray, top: int, bottom: int, gray: tuple, cloth: tuple) -> None:
+    """Mengganti kain kelabu di dada dengan warna baju, terang gelapnya tetap. Langsung mengubah `frames`."""
+    ratio = len(frames) // FRAME
+    band = frames[top * ratio:bottom * ratio]
+    red, green, blue = (band[..., index].astype(int) for index in range(3))
+    is_gray = (band[..., 3] > 0) & (abs(red - blue) < 24) & (green - red < 6) & (red > 62) & (red < 170)
+    band[is_gray, :3] = np.clip(band[is_gray, :3] * (np.array(cloth) / np.array(gray)), 0, 255).astype(np.uint8)
+
+
 def fix_frames(sheet: Image.Image, stem: str, size: int) -> None:
     pixels = np.asarray(sheet).copy()
 
@@ -452,6 +507,14 @@ def fix_frames(sheet: Image.Image, stem: str, size: int) -> None:
         pixels[get_box(row, column)] = replace_torso(pixels[get_box(row, column)], pixels[get_box(row, donor)])
     for row, column, donor in WRONG_FRAMES.get(stem, []):
         pixels[get_box(row, column)] = pixels[get_box(row, donor)]
+    for row, column, donor, height in WRONG_TORSOS.get(stem, []):
+        top = height * size // FRAME
+        pixels[get_box(row, column)][:top] = pixels[get_box(row, donor)][:top]
+    if stem in RECOLORED_BIBS:
+        for row in range(ROWS):
+            recolor_bib(pixels[row * size:(row + 1) * size], *RECOLORED_BIBS[stem])
+    for row, column in MIRRORED_FRAMES.get(stem, []):
+        pixels[get_box(row, column)] = pixels[get_box(row, column)][:, ::-1].copy()
     sheet.paste(Image.fromarray(pixels))
 
 
@@ -478,8 +541,10 @@ def build_sheet(path: Path, size: int = FRAME) -> Image.Image:
                 frame = remove_green_tint(frame)
             elif path.stem.partition("_overworld_")[0] in VEILED_CHARACTERS:
                 frame = neutralize_veil(frame)
+            if row == 0 and path.stem.startswith("npc_ch6_") and "_overworld_" in path.stem:
+                frame = center_feet(frame)
             sheet.paste(frame, (column * size, row * size))
-    if path.stem in WRONG_FRAMES or path.stem.partition("_overworld_")[0] in SWAPPED_CAPES:
+    if any(path.stem in table for table in (WRONG_FRAMES, WRONG_TORSOS, RECOLORED_BIBS, MIRRORED_FRAMES)) or path.stem.partition("_overworld_")[0] in SWAPPED_CAPES:
         fix_frames(sheet, path.stem, size)
     return sheet
 

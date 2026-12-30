@@ -77,7 +77,9 @@ def read_pictures(text: str) -> list[Picture]:
 
 def exists(picture: Picture) -> bool:
     output = picture.task.output
-    return any(output.with_suffix(suffix).is_file() for suffix in core.MIME_TYPES)
+    # PNG di npc/ adalah gambar pengganti hasil recolor, bukan gambar mentah.
+    return any(output.with_suffix(suffix).is_file() or (
+        suffix != ".png" and (output.parent / "npc" / f"{output.stem}{suffix}").is_file()) for suffix in core.MIME_TYPES)
 
 
 def use_existing_references(task: core.ImageTask) -> None:

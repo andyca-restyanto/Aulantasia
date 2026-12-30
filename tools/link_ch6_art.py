@@ -1,6 +1,6 @@
 """Mengarahkan data game dari gambar sementara Chapter 6 ke gambar aslinya.
 
-Hanya mengubah tokoh yang gambar mentahnya sudah ada di assets/sprites/ch6/ dan sudah dipotong oleh
+Hanya mengubah tokoh yang gambar mentahnya sudah ada di assets/sprites/ch6/ (atau ch6/npc/) dan sudah dipotong oleh
 tools/build_sprite_sheets.py, jadi aman dijalankan berulang kali. Jalankan dari folder proyek:
 
     python tools/link_ch6_art.py [--dry-run]
@@ -24,7 +24,9 @@ BATTLE_SPRITE = {
 
 
 def has_raw(name: str) -> bool:
-    return any((RAW / f"{name}.{suffix}").exists() for suffix in ("jpeg", "jpg", "webp", "png"))
+    # PNG di npc/ adalah gambar pengganti hasil recolor, bukan gambar mentah.
+    return any((RAW / f"{name}.{suffix}").exists() for suffix in ("jpeg", "jpg", "webp", "png")) or any(
+        (RAW / "npc" / f"{name}.{suffix}").exists() for suffix in ("jpeg", "jpg", "webp"))
 
 
 def get_new_assets(owner: str, assets: dict) -> dict:
