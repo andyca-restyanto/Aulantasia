@@ -115,6 +115,8 @@ func _show_node(node: Dictionary) -> void:
 	var speaker: Dictionary = {}
 	if DataManager.has_entry("characters", speaker_id):
 		speaker = DataManager.get_character(speaker_id)
+	elif _has_enemy_portrait(speaker_id):
+		speaker = DataManager.get_entry("monsters", speaker_id)
 
 	var speaker_name: String = DataManager.read_optional_string(node, "speaker_name")
 	if speaker_name.is_empty():
@@ -276,6 +278,12 @@ func _update_portraits(node: Dictionary, speaker: Dictionary) -> void:
 	_portrait_tween = create_tween().set_parallel()
 	_portrait_tween.tween_property(active, "modulate", ACTIVE_TINT, portrait_fade_seconds)
 	_portrait_tween.tween_property(inactive, "modulate", INACTIVE_TINT, portrait_fade_seconds)
+
+
+## Musuh hanya berpotret bila datanya menyebut `portrait_prefix` (mis. Gubernur Hadrik).
+func _has_enemy_portrait(speaker_id: String) -> bool:
+	return DataManager.has_entry("monsters", speaker_id) and DataManager.read_dict(
+		DataManager.get_entry("monsters", speaker_id), "assets").has("portrait_prefix")
 
 
 func _load_portrait(speaker: Dictionary, emotion: String) -> Texture2D:

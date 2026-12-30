@@ -24,7 +24,7 @@ BATTLE_SPRITE = {
 
 
 def has_raw(name: str) -> bool:
-    return any((RAW / f"{name}.{suffix}").exists() for suffix in ("jpeg", "jpg", "webp"))
+    return any((RAW / f"{name}.{suffix}").exists() for suffix in ("jpeg", "jpg", "webp", "png"))
 
 
 def get_new_assets(owner: str, assets: dict) -> dict:

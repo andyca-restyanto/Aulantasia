@@ -40,6 +40,9 @@ from PIL import Image, ImageFilter
 SPRITES = Path("assets/sprites")
 # Folder gambar mentah; yang lebih awal didahulukan bila nama berkasnya sama.
 SOURCES = [SPRITES / "ch6", SPRITES / "ch6" / "npc", SPRITES / "ch5", SPRITES / "ch5" / "npc", SPRITES / "ch4", SPRITES / "ch4" / "npc", SPRITES / "ch3", SPRITES]
+RAW_EXTENSIONS = ["jpeg", "jpg", "webp"]
+# Gambar mentah .png hanya dibaca di sini; .png di folder lain adalah hasil skrip.
+PNG_SOURCES = [SPRITES / "ch6"]
 # Ukuran frame standar; semua angka piksel di alat dan kode memakai ukuran ini.
 FRAME = 128
 SHARP_FRAME = 256
@@ -66,14 +69,27 @@ VEILED_CHARACTERS = {"npc_ch5_amber_ottil"}
 WIDE_STEMS = {
     f"{name}_battle_sheet" for name in (
         "boss_ch5_drace", "boss_ch5_ember_warden", "boss_ch5_iron_reaper", "boss_ch5_morgrund",
-        "boss_ch5_rotroot", "char_ch5_hesta", "char_ch5_varek", "char_ch6_aveline",
+        "boss_ch5_rotroot", "boss_ch6_canal_mother", "boss_ch6_gray_bloom", "boss_ch6_hadrik",
+        "boss_ch6_nameless_rider", "boss_ch6_second_construct", "enemy_ch6_rurik", "enemy_ch6_straub", "char_ch5_hesta", "char_ch5_varek", "char_ch6_aveline",
         "char_ch6_brenna", "char_ch6_evander", "char_ch6_leoric", "char_ch6_thyra", "char_ch6_vargha",
         "mon_ch5_war_raven")}
 # Frame yang digambar AI dengan pakaian berpindah sisi: badan sampai selendang pinggangnya diambil dari
 # frame lain di baris yang sama, kakinya tetap. Isinya (baris, kolom, kolom pengganti).
 SWAPPED_CAPES = {"char_ch6_samir": [(row, column, column - 2) for row in (1, 2) for column in (2, 3)]}
 # Frame yang badannya salah hadap: diganti seluruhnya dengan frame lain di baris yang sama.
-WRONG_FRAMES = {f"char_ch6_{name}_overworld_backleft": [(2, 2, 0)] for name in ("brenna", "samir")}
+WRONG_FRAMES = {f"char_ch6_{name}_overworld_backleft": [(2, 2, 0)] for name in ("brenna", "samir")} | {
+    # Lari lurusnya menoleh ke kiri dan kanan bergantian.
+    f"char_ch6_hollis_overworld_{part}": [(2, 0, 1), (2, 2, 3)] for part in ("sheet", "back")} | {
+    # Bantalan dadanya pindah ke punggung mulai frame kedua.
+    "char_ch6_madoc_overworld_left": [(2, 0, 2)],
+    "char_ch6_rikkit_overworld_backleft": [(1, 2, 0), (1, 3, 1)],
+    # Badannya menoleh ke kiri dan kanan bergantian saat jalan dan lari lurus.
+    "char_ch6_lunette_overworld_sheet": [(1, 0, 1), (1, 2, 3), (2, 0, 1), (2, 2, 3)],
+    "char_ch6_lunette_overworld_back": [(0, 0, 3), (0, 1, 3), (0, 2, 3), (1, 0, 1), (1, 2, 3), (2, 0, 1), (2, 2, 3)],
+    "char_ch6_lunette_overworld_backleft": [(0, 3, 0), (1, 2, 0), (1, 3, 1), (2, 2, 0), (2, 3, 1)],
+    "char_ch6_fabrizio_overworld_sheet": [(1, 0, 1), (1, 2, 3), (2, 0, 1), (2, 2, 3)],
+    "char_ch6_fabrizio_overworld_back": [(2, 0, 1), (2, 2, 3)],
+    "char_ch6_fabrizio_overworld_backleft": [(2, 2, 0), (2, 3, 1)]}
 # Tinggi tokoh di selnya menurut prompt-nya. AI sering menggambar Dwarf, Kobold, dan anak setinggi
 # orang dewasa; yang seperti itu dikecilkan ke tinggi ini, semua arahnya dengan angka yang sama.
 HEIGHT_PROMPTS = [Path(f"docs/{name}_prompts.md") for name in (
@@ -82,6 +98,7 @@ HEIGHT_PATTERN = re.compile(r"\(`(\w+)`\)(?:(?!^### ).)*?figure height about (\d
 ADULT_HEIGHT = 0.85
 # Yang gambarnya sudah lengkap: promptnya dihapus dari dokumen itu, jadi tingginya dicatat di sini.
 FINISHED_HEIGHTS = {
+    "char_ch6_rikkit": 0.58,
     "char_ch6_thyra": 0.68,
     "npc_ch5_amber_pim": 0.62,
     "npc_ch5_cinder_armor_seller": 0.68,
@@ -469,7 +486,7 @@ def build_sheet(path: Path, size: int = FRAME) -> Image.Image:
 
 def find_source(stem: str) -> Path | None:
     for folder in SOURCES:
-        for extension in ("jpeg", "jpg", "webp"):
+        for extension in RAW_EXTENSIONS + (["png"] if folder in PNG_SOURCES else []):
             path = folder / f"{stem}.{extension}"
             if path.exists():
                 return path
@@ -508,7 +525,8 @@ def build_output(job: tuple[str, list[Path]]) -> str:
 
 
 def find_stems(pattern: str) -> list[str]:
-    return sorted({path.stem for folder in SOURCES for path in folder.glob(pattern)})
+    drawings = {path.stem for folder in SOURCES for path in folder.glob(f"{pattern}.jp*g")}
+    return sorted(drawings | {path.stem for folder in PNG_SOURCES for path in folder.glob(f"{pattern}.png")})
 
 
 def main() -> None:
@@ -518,9 +536,9 @@ def main() -> None:
     prefixes = tuple(parser.parse_args().only)
     if not SPRITES.is_dir():
         sys.exit("Jalankan dari folder proyek (assets/sprites tidak ditemukan).")
-    jobs = [(stem, [find_source(stem)]) for stem in find_stems("*_battle*_sheet.jp*g")
+    jobs = [(stem, [find_source(stem)]) for stem in find_stems("*_battle*_sheet")
             if stem.startswith(prefixes)]
-    for stem in find_stems("*_overworld_sheet.jp*g"):
+    for stem in find_stems("*_overworld_sheet"):
         if not stem.startswith(prefixes):
             continue
         character_id = stem.removesuffix("_overworld_sheet")

@@ -65,6 +65,8 @@ TEMPLATE_EYE_HEIGHT = 97
 # Kotak mata tiap frame diam arah depan, untuk yang warna rambutnya terlalu mirip kulit.
 MANUAL_EYES: dict[str, list] = {
     "char_ch2_lyra": [[[57, y, 4, 5], [67, y, 4, 5]] for y in (33, 32, 33, 35)],
+    "char_ch6_hollis": [[[55, y, 6, 4], [66, y, 7, 4]] for y in (39, 37, 39, 39)],
+    "char_ch6_rikkit": [[[53, y, 7, 7], [68, y, 7, 7]] for y in (72, 72, 70, 72)],
     "npc_ch5_amber_pim": [[[57, 62, 4, 5], [66, 62, 4, 5]]] * 4,
     "npc_ch5_amber_tilman": [[[56, 32, 4, 3], [68, 32, 4, 3]]] * 4,
     "npc_ch5_cinder_child": [[[59, 72, 4, 4], [66, 72, 4, 4]]] * 4,
@@ -97,8 +99,10 @@ MANUAL_EYES: dict[str, list] = {
     "npc_ch5_willow_tove": [[[57, 60, 5, 5], [66, 60, 5, 5]]] * 4,
     "npc_misstown_moneylender": [[[58, 32, 5, 5], [67, 32, 5, 5]]] * 4,
 }
-# Sama, untuk frame diam arah serong depan.
+# Sama, untuk frame diam arah serong depan: satu pasang untuk semua frame, atau satu pasang tiap frame.
 MANUAL_SIDE_EYES: dict[str, list] = {
+    "char_ch6_lunette": [[47, 42, 5, 6], [60, 42, 6, 6]],
+    "char_ch6_rikkit": [[[48, y, 6, 7], [62, y, 7, 7]] for y in (73, 73, 71, 73)],
     "npc_ch5_amber_landowner": [[51, 31, 5, 4], [62, 31, 5, 4]],
     "npc_ch5_amber_marga": [[50, 32, 5, 4], [61, 32, 5, 4]],
     "npc_ch5_amber_pim": [[56, 63, 3, 5], [64, 63, 4, 5]],
@@ -132,8 +136,9 @@ MANUAL_SIDE_EYES: dict[str, list] = {
     "npc_ch5_willow_tove": [[56, 61, 3, 5], [64, 61, 4, 5]],
 }
 # Baris dagu (piksel frame standar) dan warna kulit untuk yang tebakannya meleset.
-MANUAL_CHINS: dict[str, int] = {"npc_ch5_deep_child": 88}
+MANUAL_CHINS: dict[str, int] = {"char_ch6_hollis": 55, "char_ch6_rikkit": 89, "npc_ch5_deep_child": 88}
 MANUAL_SKINS: dict[str, str] = {
+    "char_ch6_rikkit": "#688299",
     "npc_ch5_deep_miner": "#e0a070",
     "npc_ch5_palm_diver": "#da9e60",
     "npc_ch5_palm_fisherwife": "#e59f60",
@@ -361,8 +366,9 @@ def find_face(path: Path, sheet: np.ndarray) -> dict:
     for column, boxes in enumerate(MANUAL_EYES.get(name, [])):
         entry["eyes"][str(column)] = boxes
     if name in MANUAL_SIDE_EYES:
-        entry["eyes"].update({
-            str(ROWS_PER_DIRECTION * COLUMNS + column): MANUAL_SIDE_EYES[name] for column in range(COLUMNS)})
+        side = MANUAL_SIDE_EYES[name]
+        side = side if len(side) == COLUMNS else [side] * COLUMNS
+        entry["eyes"].update({str(ROWS_PER_DIRECTION * COLUMNS + column): side[column] for column in range(COLUMNS)})
     if name in MANUAL_CHINS:
         entry["chins"] = [MANUAL_CHINS[name]] * DIRECTIONS
     if name in MANUAL_SKINS:

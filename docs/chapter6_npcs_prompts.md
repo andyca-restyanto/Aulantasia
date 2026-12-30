@@ -42,8 +42,7 @@ Prompt sprite peta untuk 25 NPC Chapter 6. Semuanya sekarang memakai gambar pinj
 | ★ | Insinyur Falk | `npc_ch6_falk` | Bengkel Dalam Aethelgard | Kepala bengkel meriam, saingan lama Bramwell | 25, 26 | Manusia |
 | ★ | Komandan Straub | `npc_ch6_straub` | Aethelgard | Perwira Gubernur Hadrik yang menahan Isolde | 26 | Manusia |
 
-- Prajurit Hadrik, Pemburu Rune, Tukang Pukul, Rurik, dan Straub juga bertarung. Sprite pertarungannya ada di berkas monster dan bos, dan meniru sprite peta di sini, jadi buat yang di sini dulu.
-- Sprite peta Gubernur Hadrik ada di berkas bos.
+- Prajurit Hadrik, Pemburu Rune, Tukang Pukul, Rurik, dan Straub juga bertarung, dan sprite pertarungannya sudah jadi (`assets/sprites/ch6/enemy_ch6_{west_soldier,rune_hunter,thug,rurik,straub}_battle_sheet`). Cocokkan wajah, rambut, dan bajunya dengan gambar itu.
 - Pasukan Hadrik memakai tanda yang sama: seragam ungu tua, baja hitam, dan lambang jangkar besi. Pertahankan di semua gambarnya.
 
 ## Cara pakai

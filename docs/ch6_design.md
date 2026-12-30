@@ -135,7 +135,7 @@ Sebelum story 21. Pemain masih bisa menyimpan di persembunyian Vaelen. Sandera h
 - **Bos:** lima, sekitar Lv 35-42, ditambah tiga monster latihan dan monster baru wilayah Barat.
 - **War Battle:** tiga (Frostgate, Vaelen, Misstown).
 - **Tempa dan toko:** senjata Lv 13-15 (`min_chapter` 6) dan barang baru di kota yang sudah bebas.
-- **Gambar:** 9 rekrutan baru, bos, dan monster masih butuh gambar AI. Isolde sudah punya gambar peta, tetapi belum punya gambar bertarung. Prompt disiapkan, dan gambar pengganti dipakai sampai yang asli ada.
+- **Gambar:** semua rekrutan, bos, dan monster sudah memakai gambar asli; NPC masih butuh gambar AI. Prompt disiapkan, dan gambar pengganti dipakai sampai yang asli ada.
 
 **Dampak ke `docs/ch5_ch6_branches.md`:** cerita Zepharion bergeser ke Chapter 7 dan penutupnya ke Chapter 8. Maelis direkrut di Chapter 7, hanya di Jalur Mahkota.
 
@@ -153,7 +153,7 @@ Sebelum story 21. Pemain masih bisa menyimpan di persembunyian Vaelen. Sandera h
 
 - **Data:** 20 `char_ch6_*` di `characters.json` (Gema 21-31 petarung, 66-74 spesialis), pasukan dan pendukung War Battle, tujuh Resonansi baru, dan pos di markas.
 - **Nama flag yang sudah dipakai data:** `ch6_{nama}_ready` membuka ajakan bergabung, dan dialognya `ch6_join_{nama}`. Cerita tahap berikutnya wajib menyalakan flag itu.
-- **Gambar:** semua sheet hasil `tools/recolor_ch6.py`. Potretnya belum ada, jadi yang tampil siluet.
+- **Gambar:** kedua puluh rekrutan sudah memakai gambar asli lengkap dengan potretnya.
 - **Garrick gugur:** ia tetap dihitung untuk level markas dan sihir Raiden (`get_gathered_echo_count()`), tetapi tidak untuk jumlah Gema yang tampil.
 - **Uji pertarungan** (Drace dan dua pengawalnya, Lv 33, senjata Lv 12, bukan party yang sama dengan tabel Chapter 5): pemain aktif 8/8 dengan Evander dan Seraphine (6-7 ronde), 8/8 dengan Varek dan Vespera (5 ronde), dan 8/8 dengan Evander dan Vespera (4 ronde). Auto Battle 3/3 di dua susunan pertama (39-40 ronde).
 - **Belum diuji:** kesembilan petarung baru lainnya dalam laga penuh. Dikerjakan bersama bos Chapter 6.
@@ -189,7 +189,7 @@ Sebelum story 21. Pemain masih bisa menyimpan di persembunyian Vaelen. Sandera h
 - Sudah dibuat: terowongan akar, persembunyian, kota yang diduduki dan yang bebas, dungeon Rumah Kaca Kelabu (12 layar), bos Induk Bunga Kelabu, tiga monster baru, enam patroli, enam barang baru, dan tempa Lv 13-15.
 - Diuji: alur story 15 sampai 18, stok toko, patroli yang muncul lagi, gerbang World Map dan Batu Jalan, semua pintu dan peti dungeon terjangkau, serta kebakaran Chapter 2.
 - Simulasi (enam pertarungan tiap baris, Lv 33-34): bos dengan pemain aktif menang 6/6 dalam 8-9 ronde dan dengan Auto Battle 0/6 (tidak selesai dalam 45 ronde); kedua jenis patroli menang 6/6 dan monster acak dungeon 24/24 dengan Auto Battle (8-14 ronde, setara Benteng Gagak).
-- Gambar monster dan warga masih recolor, dan potret rekrutan Chapter 6 masih pengganti.
+- Gambar warga masih recolor; gambar monster dan potret rekrutannya sudah asli.
 
 ## 11. Catatan tahap 4 (Vaelen, story 19-22)
 
@@ -207,7 +207,7 @@ Sebelum story 21. Pemain masih bisa menyimpan di persembunyian Vaelen. Sandera h
 | Monster acak makam | Auto, Lv 34 | 6/6 | 8-20 |
 
 - War Battle (tahan 7 giliran): pemain yang menjaga ketiga celah dan menaruh Raiden di belakang menang 10/10 (Garrick selamat) dan 5/5 (Garrick gugur). Menyerang tanpa menjaga celah menang 4/5 dan 2/5. Raiden yang menjaga celah tengah sendiri membuat pertempuran kalah di giliran 3.
-- Gambar monster dan warga masih recolor, dan potret rekrutan Chapter 6 masih pengganti.
+- Gambar warga masih recolor; gambar monster dan potret rekrutannya sudah asli.
 
 ## 12. Catatan tahap 5 (Aethelgard, story 23-26)
 
