@@ -11,7 +11,8 @@ const SCENES: Array[String] = [
 	"res://scenes/castle/CastleFloor3.tscn", "res://scenes/castle/CastleFloor4.tscn",
 	"res://scenes/castle/CastleBasement.tscn", "res://scenes/castle/CastleRuneShop.tscn",
 	"res://scenes/castle/CastleTraining.tscn", "res://scenes/castle/CastleArchery.tscn",
-	"res://scenes/castle/CastleBar.tscn"]
+	"res://scenes/castle/CastleBar.tscn", "res://scenes/castle/CastleSmithy.tscn",
+	"res://scenes/world/chapter3/AethelCrownGate.tscn"]
 const FLAGS: Array[String] = [
 	"ch3_council_exposed", "ch4_hollow_cleared", "ch4_brineport_sealed", "ch4_howlfen_siege_won",
 	"ch4_mine_sealed", "ch4_completed", "ch5_gate_cleared", "ch5_amberfield_cleared",
@@ -130,7 +131,7 @@ func _flood(
 		var cell: Vector2i = queue.pop_back()
 		for side: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
 			var next: Vector2i = cell + side
-			if reached.has(next) or absi(next.x) > 220 or absi(next.y) > 50:
+			if reached.has(next) or absi(next.x) > 220 or absi(next.y) > 70:
 				continue
 			var place: Vector3 = Vector3(next.x * STEP, 0.0, next.y * STEP)
 			if _is_solid(map, place, PLAYER_RADIUS, bodies) or _is_crowded(place, people):
