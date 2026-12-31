@@ -144,7 +144,7 @@ func _read_spell(spell: Dictionary, color: Color) -> void:
 	_color = color
 	_vfx_type = DataManager.read_string(spell, "vfx_type", "")
 	_scale = maxf(0.1, DataManager.read_float(spell, "vfx_scale", 1.0))
-	_is_heal = DataManager.read_string(spell, "effect_type", "") in ["heal", "revive"]
+	_is_heal = DataManager.read_string(spell, "effect_type", "") in ["heal", "revive", "buff"]
 	var types: Dictionary = DataManager.get_entry("battle_effects", "spell_vfx")
 	if not types.has(_vfx_type):
 		push_warning("SpellVfx: vfx_type '%s' tidak ada di battle_effects.json." % _vfx_type)
@@ -155,7 +155,7 @@ func _read_spell(spell: Dictionary, color: Color) -> void:
 	if anims.has(anim_id):
 		_config.merge(DataManager.read_dict(anims, anim_id), true)
 		_accent = DataManager.read_color(_config, "accent", _accent)
-	_is_electric = DataManager.read_bool(_config, "electric", false)
+	_is_electric = _config.has("electric") and DataManager.read_bool(_config, "electric", false)
 
 
 # --- Serangan ---

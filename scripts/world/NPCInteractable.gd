@@ -56,11 +56,19 @@ func get_sprite_data() -> Dictionary:
 func setup_placement(new_npc_id: String, placement: Dictionary) -> void:
 	npc_id = new_npc_id
 	_placement_condition = DataManager.read_dict(placement, "condition")
-	_npc_dialogues = DataManager.read_array(DataManager.get_entry("npcs", npc_id), "dialogues")
+	load_npc_lines()
 	facing = _read_facing(placement)
 
 
+## Memakai ucapan warga ini di `npcs.json` selama tidak ada `dialogue_ids` yang bisa diputar.
+func load_npc_lines() -> void:
+	_npc_dialogues = DataManager.read_array(DataManager.get_entry("npcs", npc_id), "dialogues")
+
+
 func is_available() -> bool:
+	# Spritenya disembunyikan CastDepartures selama ia masih berjalan ke sini.
+	if not npc_id.is_empty() and not _sprite.visible:
+		return false
 	return super() and not (_get_next_dialogue().is_empty() and _get_next_line().is_empty())
 
 

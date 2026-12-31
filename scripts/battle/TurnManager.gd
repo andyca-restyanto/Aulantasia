@@ -41,6 +41,8 @@ var _enemies: Array[BattleUnit] = []
 var _waiting_units: Array[BattleUnit] = []
 var _current_unit: BattleUnit
 var _request: BattleRequest
+## Ronde terakhir `team_regeneration` memulihkan party, supaya hanya berlaku sekali tiap ronde.
+var _team_regeneration_round: int = 0
 ## Musuh kehilangan giliran sampai ronde ini selesai.
 var _enemy_stagger_rounds: int = 0
 var _has_fled: bool = false
@@ -207,6 +209,7 @@ func _run_battle() -> void:
 			action = _choose_enemy_action(_current_unit)
 		else:
 			await _regenerate(_current_unit)
+			await _regenerate_team(_current_unit)
 			while action == null:
 				EventBus.battle_turn_started.emit(_current_unit)
 				var command: BattleAction = await EventBus.battle_command_selected
@@ -216,6 +219,7 @@ func _run_battle() -> void:
 					push_warning("TurnManager: perintah tidak valid, pilih ulang.")
 
 		await _perform_action(action)
+		await _make_last_stands()
 		_return_stolen_potch()
 		await _burst_steam_armor()
 		await _give_last_orders()
@@ -230,6 +234,8 @@ func _start_round() -> void:
 		enemy.set_staggered(are_enemies_staggered())
 	for unit: BattleUnit in _party + _enemies:
 		unit.turns_this_round = 0
+		if round_number > 1:
+			unit.pass_round()
 
 
 func _get_enemy_stagger_rounds(debuff_id: String) -> int:
@@ -364,9 +370,13 @@ func _perform_action(action: BattleAction) -> void:
 	if skill_effect == "summon":
 		await _perform_summon(action)
 		return
+	var is_charge_saved: bool = false
 	match action.type:
 		BattleAction.Type.RUNE:
-			action.actor.spend_charge(action.data)
+			if rng.randf() < action.actor.get_passive("charge_save_chance"):
+				is_charge_saved = true
+			else:
+				action.actor.spend_charge(action.data)
 		BattleAction.Type.ITEM:
 			GameState.remove_item(DataManager.read_string(action.data, "id", ""))
 
@@ -389,6 +399,9 @@ func _perform_action(action: BattleAction) -> void:
 		_crack_steam_armor(action, results)
 		if action.data.has("drain_ratio"):
 			_drain_life(action, results)
+		_apply_status(action, targets, results)
+		if is_charge_saved:
+			EventBus.battle_effect_triggered.emit("charge_saved", {"actor": action.actor.display_name})
 	if skill_effect == "harden":
 		action.actor.shell_multiplier = DataManager.read_float(
 			action.data, "physical_damage_multiplier", 1.0)
@@ -400,6 +413,8 @@ func _perform_action(action: BattleAction) -> void:
 	if action.type == BattleAction.Type.ATTACK:
 		_steal_life(action.actor, results)
 		results = await _perform_extra_attacks(action, results)
+	_reflect_damage(action.actor, results)
+	_harvest_charge(action.actor, targets)
 	await action.actor.play_recovery()
 	if action.type == BattleAction.Type.ATTACK:
 		for result: DamageCalculator.HitResult in results:
@@ -415,14 +430,17 @@ func _perform_summon(action: BattleAction) -> void:
 		EventBus.battle_summon_requested.emit(str(enemy_id))
 
 
-## Pukulan tambahan dari Rune ber-`attack_count`, ke sasaran yang sama selama ia masih berdiri.
+## Pukulan tambahan dari Rune ber-`attack_count` dan peluang `double_strike_chance`, ke sasaran yang sama selama ia masih berdiri.
 ## Mengembalikan hasil yang menentukan balasan: pukulan terakhir yang kena, supaya satu perintah
 ## Serang dibalas paling banyak sekali.
 func _perform_extra_attacks(
 		action: BattleAction, first_results: Array[DamageCalculator.HitResult]
 		) -> Array[DamageCalculator.HitResult]:
 	var answered: Array[DamageCalculator.HitResult] = first_results
-	for index: int in range(1, action.actor.get_attack_count()):
+	var count: int = action.actor.get_attack_count()
+	if rng.randf() < action.actor.get_passive("double_strike_chance"):
+		count += 1
+	for index: int in range(1, count):
 		if action.target == null or not action.target.is_alive():
 			break
 		await action.actor.play_windup(action, [action.target])
@@ -432,6 +450,7 @@ func _perform_extra_attacks(
 		EventBus.battle_action_resolved.emit(action, results)
 		EventBus.battle_effect_triggered.emit("attack_again", {"count": index + 1})
 		_steal_life(action.actor, results)
+		_reflect_damage(action.actor, results)
 		if not result.is_miss:
 			answered = results
 	return answered
@@ -472,6 +491,113 @@ func _drain_life(action: BattleAction, results: Array[DamageCalculator.HitResult
 			healed += healing.amount
 	if healed > 0:
 		EventBus.battle_effect_triggered.emit("life_shared", {"amount": healed})
+
+
+## Efek sementara sihir (`status` di `runes.json`): `stats` mengubah statistik, `barrier` memasang
+## pelindung sebesar pengali itu kali kekuatan pulih perapalnya. Sihir serangan hanya mengenakannya
+## pada sasaran yang kena dan masih berdiri. Bos hanya terkena `status.boss_factor` bagiannya.
+func _apply_status(
+		action: BattleAction, targets: Array[BattleUnit],
+		results: Array[DamageCalculator.HitResult]) -> void:
+	if not action.data.has("status"):
+		return
+	var status: Dictionary = DataManager.read_dict(action.data, "status")
+	var rounds: int = DataManager.read_int(status, "rounds", 1)
+	var changes: Dictionary = DataManager.read_dict(status, "stats") if status.has("stats") else {}
+	var affected: Array[BattleUnit] = targets.filter(func(unit: BattleUnit) -> bool:
+		return unit.is_alive() and not results.any(func(hit: DamageCalculator.HitResult) -> bool:
+			return hit.target == unit and (hit.is_miss or hit.is_heal)))
+	if affected.is_empty():
+		return
+	for unit: BattleUnit in affected:
+		var factor: float = 1.0
+		if unit.team == BattleUnit.Team.ENEMY and DataManager.read_bool(
+				DataManager.get_enemy(unit.unit_id), "is_boss", false):
+			factor = DataManager.read_float(
+				DataManager.get_entry("battle_rules", "status"), "boss_factor", 1.0)
+		var notes: PackedStringArray = []
+		for stat_key: String in changes:
+			var amount: float = DataManager.read_float(changes, stat_key, 0.0) * factor
+			unit.change_stat(stat_key, amount, rounds)
+			notes.append(BattleUnit.describe_stat_change(stat_key, amount))
+		if status.has("barrier"):
+			unit.set_barrier(roundi(DamageCalculator.get_spell_heal_power(
+				action.actor, DataManager.read_float(status, "barrier", 0.0))), rounds)
+			notes.append(DataManager.read_string(
+				DataManager.get_entry("battle_text", "floating"), "barrier", ""))
+		unit.show_note(
+			"\n".join(notes), "heal" if unit.team == action.actor.team else "damage")
+	EventBus.battle_effect_triggered.emit("status_applied", {"rounds": rounds})
+
+
+## `damage_reflect`: sebagian damage yang diterima (senjata maupun sihir) kembali ke penyerangnya.
+## Pantulannya tidak pernah dipantulkan lagi.
+func _reflect_damage(attacker: BattleUnit, results: Array[DamageCalculator.HitResult]) -> void:
+	var total: int = 0
+	var reflectors: PackedStringArray = []
+	for result: DamageCalculator.HitResult in results:
+		if (
+				result.is_miss or result.is_blocked or result.is_heal
+				or result.target.team == attacker.team):
+			continue
+		var amount: int = roundi(result.amount * result.target.get_passive("damage_reflect"))
+		if amount > 0:
+			total += amount
+			reflectors.append(result.target.display_name)
+	if total <= 0 or not attacker.is_alive():
+		return
+	var reflected: DamageCalculator.HitResult = DamageCalculator.HitResult.new()
+	reflected.target = attacker
+	reflected.amount = total
+	attacker.apply_result(reflected)
+	EventBus.battle_effect_triggered.emit("damage_reflect", {
+		"actor": ", ".join(reflectors), "target": attacker.display_name, "amount": total})
+
+
+## `kill_charge`: mengalahkan musuh dengan senjata atau sihir mengembalikan charge sihir, satu untuk
+## tiap musuh yang tumbang.
+func _harvest_charge(actor: BattleUnit, targets: Array[BattleUnit]) -> void:
+	var amount: int = int(actor.get_passive("kill_charge"))
+	if amount <= 0 or not actor.is_alive():
+		return
+	var restored: int = 0
+	for target: BattleUnit in targets:
+		if target.team == actor.team or target.is_alive():
+			continue
+		for index: int in amount:
+			if actor.restore_charge():
+				restored += 1
+	if restored > 0:
+		EventBus.battle_effect_triggered.emit(
+			"kill_charge", {"actor": actor.display_name, "amount": restored})
+
+
+## `last_stand`: pemakainya bangkit seketika dari pukulan mematikan, sekali tiap pertarungan.
+func _make_last_stands() -> void:
+	for unit: BattleUnit in _party:
+		if unit.make_last_stand():
+			EventBus.battle_effect_triggered.emit("last_stand", {"target": unit.display_name})
+			await get_tree().create_timer(action_delay_seconds).timeout
+
+
+## `team_regeneration`: seluruh party pulih di awal giliran pemakainya. Bila beberapa orang
+## memakainya, hanya yang bergerak lebih dulu di ronde itu yang berlaku.
+func _regenerate_team(unit: BattleUnit) -> void:
+	var ratio: float = unit.get_passive("team_regeneration")
+	if ratio <= 0.0 or _team_regeneration_round == round_number:
+		return
+	_team_regeneration_round = round_number
+	var healed: int = 0
+	for ally: BattleUnit in get_living_allies(unit):
+		var healing: DamageCalculator.HitResult = DamageCalculator.create_heal(
+			ally, roundi(ally.get_max_hp() * ratio))
+		if healing.amount > 0:
+			ally.apply_result(healing)
+			healed += healing.amount
+	if healed > 0:
+		EventBus.battle_effect_triggered.emit(
+			"team_regeneration", {"actor": unit.display_name, "amount": healed})
+		await get_tree().create_timer(action_delay_seconds).timeout
 
 
 ## Rune ber-`turn_regeneration`: pulih di awal giliran sebelum pemain memilih perintah.
@@ -524,15 +650,20 @@ func _apply_on_hit(
 	EventBus.battle_effect_triggered.emit(type, values)
 
 
-## Sifat `counter`: membalas senjata jarak dekat (S) yang mengenainya, bila ia masih berdiri.
+## Sifat `counter` musuh, atau `counter_chance` dari perlengkapan party: membalas senjata jarak
+## dekat (S) yang mengenainya, bila ia masih berdiri.
 func _perform_counter(attacker: BattleUnit, hit: DamageCalculator.HitResult) -> void:
 	var defender: BattleUnit = hit.target
 	if hit.is_miss or not defender.is_alive() or attacker.weapon_range != "S":
 		return
-	if defender.team != BattleUnit.Team.ENEMY:
-		return
-	var counter: Dictionary = MonsterRules.get_trait(
-		DataManager.get_enemy(defender.unit_id), "counter")
+	var counter: Dictionary = {}
+	if defender.team == BattleUnit.Team.ENEMY:
+		counter = MonsterRules.get_trait(DataManager.get_enemy(defender.unit_id), "counter")
+	elif defender.get_passive("counter_chance") > 0.0:
+		counter = {
+			"chance": defender.get_passive("counter_chance"),
+			"power_multiplier": DataManager.read_float(
+				DataManager.get_entry("battle_rules", "counter"), "party_power_multiplier", 1.0)}
 	if counter.is_empty() or rng.randf() >= DataManager.read_float(counter, "chance", 0.0):
 		return
 	await get_tree().create_timer(action_delay_seconds).timeout
@@ -762,6 +893,9 @@ func _calculate_result(
 				return DamageCalculator.calculate_magic_damage(
 					action.actor, multiplier,
 					DataManager.read_float(action.data, "spell_power", 0.0), target, rng)
+			"buff":
+				# Tanpa damage atau pemulihan; efeknya dipasang `_apply_status()`.
+				return null
 			"revive":
 				return DamageCalculator.create_revive(
 					target, DataManager.read_float(action.data, "hp_ratio", 0.0))

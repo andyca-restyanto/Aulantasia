@@ -888,9 +888,14 @@ func get_barter_offers() -> Array[String]:
 		return get_item_count(item_id) > 0 and get_item_count(item_id) + _count_worn(item_id) > 1)
 
 
-## Bagian set yang belum dimiliki sama sekali.
+## Bagian set yang belum dimiliki sama sekali. Set ber-`condition` baru ditawarkan setelah syaratnya
+## terpenuhi, supaya set Chapter 6 tidak didapat sebelum tempatnya terbuka.
 func get_barter_wishes() -> Array[String]:
 	return _get_set_pieces().filter(func(item_id: String) -> bool:
+		var gear_set: Dictionary = DataManager.get_entry("gear_sets", GearRules.get_set_id(item_id))
+		if gear_set.has("condition") and not is_condition_met(
+				DataManager.read_dict(gear_set, "condition")):
+			return false
 		return get_item_count(item_id) + _count_worn(item_id) == 0)
 
 
@@ -1195,6 +1200,8 @@ func get_field_heal_amount(character_id: String, spell: Dictionary) -> int:
 		magic += DataManager.read_int(weapon, "base_magic_damage", 0)
 	var power_factor: float = 1.0 + RuneRules.get_passive_total(
 		RuneRules.get_unique_ids(_roster[character_id].equipped_runes), "magic_power_bonus")
+	power_factor += GearRules.get_set_passive_total(
+		_roster[character_id].equipped_gear, "magic_power_bonus")
 	return roundi(DamageCalculator.get_magic_heal_power(
 		magic, DataManager.read_float(spell, "power_multiplier", 1.0)) * power_factor)
 

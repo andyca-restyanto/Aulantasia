@@ -10,6 +10,8 @@ extends Node3D
 ## - selain itu berjalan ke pintu keluar terdekat (musuh berlari), dan baru hilang di luar layar atau di
 ##   ambang pintunya.
 ##
+## Yang posnya di luar layar lalu dipanggil ke dekat pemain berjalan masuk dari arah pos lamanya.
+##
 ## Berlaku sendiri di semua peta, jadi adegan baru tidak perlu mengaturnya.
 
 const ACTOR_SCENE: PackedScene = preload("res://scenes/world/DialogueActor.tscn")
@@ -28,7 +30,7 @@ const GOAL_META: StringName = &"goal"
 
 ## Tokoh yang sama dalam jarak ini berarti hanya berganti node.
 const SAME_PLACE: float = 0.6
-## Tempat barunya lebih jauh dari ini: ia pergi biasa, tidak diikuti sampai ke sana.
+## Tempat barunya lebih jauh dari ini dan di luar layar: ia pergi biasa, tidak diikuti sampai ke sana.
 const NEAR_POST: float = 12.0
 ## Jarak ke pemain saat ia dianggap sudah kembali ke rombongan.
 const JOIN_DISTANCE: float = 0.55
@@ -155,9 +157,16 @@ func _claim_post(leaver: DialogueActor) -> void:
 	if _leavers[leaver] != null:
 		return
 	var post: NPCInteractable = _find_twin(leaver) as NPCInteractable
-	if post != null and post.global_position.distance_to(leaver.global_position) <= NEAR_POST:
+	if post != null and _is_walkable_post(leaver, post):
 		_leavers[leaver] = post
 		post.get_sprite().hide()
+
+
+## Pos yang jauh hanya didatangi bila pemain bisa melihatnya; kalau tidak, ia muncul mendadak di sana.
+func _is_walkable_post(leaver: DialogueActor, post: Node3D) -> bool:
+	return (
+		post.global_position.distance_to(leaver.global_position) <= NEAR_POST
+		or _is_on_screen(post.global_position))
 
 
 ## Tokoh yang sama, yang baru tampil di peta ini. Yang sudah tampil sejak tadi adalah orang lain dengan
@@ -238,7 +247,7 @@ func _hand_over(leaver: DialogueActor, twin: Node3D) -> void:
 	if twin is DialogueActor or distance < SAME_PLACE:
 		_drop(leaver)
 		return
-	if distance > NEAR_POST:
+	if not _is_walkable_post(leaver, twin):
 		await _walk_out(leaver)
 		return
 	_claim_post(leaver)
@@ -251,6 +260,45 @@ func _hand_over(leaver: DialogueActor, twin: Node3D) -> void:
 		if not await _follow(leaver, route, false):
 			return
 	_drop(leaver)
+
+
+## Pos lamanya di luar layar, pos barunya di depan pemain: ia menempuh jalannya mulai dari tepi layar.
+func _bring_in(leaver: DialogueActor) -> void:
+	if not is_inside_tree() or not is_instance_valid(leaver) or not _leavers.has(leaver):
+		return
+	var post: NPCInteractable = _find_twin(leaver) as NPCInteractable
+	if post == null or not _is_on_screen(post.global_position):
+		_drop(leaver)
+		return
+	_leavers[leaver] = post
+	post.get_sprite().hide()
+	# Tabrakan benda yang ikut berubah menurut flag baru berlaku di frame fisika berikutnya.
+	for frame: int in 2:
+		if not await _tick(leaver):
+			return
+	var goal: Array[WayOut] = [WayOut.new(post.global_position, Vector3.ZERO, 0.0)]
+	var route: Array[Vector3] = await _find_route(leaver, goal)
+	if not is_instance_valid(leaver) or not _leavers.has(leaver):
+		return
+	if not route.is_empty():
+		leaver.appear_at(_skip_off_screen(leaver.global_position, route))
+		if not await _follow(leaver, route, false):
+			return
+	_drop(leaver)
+
+
+## Membuang bagian awal `route` yang tidak terlihat. Mengembalikan titik mulainya, tepat di luar layar.
+func _skip_off_screen(start: Vector3, route: Array[Vector3]) -> Vector3:
+	for index: int in range(route.size() - 1, -1, -1):
+		var from: Vector3 = start if index == 0 else route[index - 1]
+		var count: int = maxi(ceili(from.distance_to(route[index]) / SAMPLE), 1)
+		for step: int in range(count - 1, -1, -1):
+			var place: Vector3 = from.lerp(route[index], float(step) / count)
+			if not _is_on_screen(place):
+				for skipped: int in index:
+					route.pop_front()
+				return place
+	return start
 
 
 ## Melangkah ke pemain, kebalikan dari cara PartyStage memunculkannya.
@@ -546,11 +594,16 @@ func _is_free(
 func _on_event_bus_cast_departure_requested(member: Node3D, is_walking: bool) -> void:
 	# Pemain yang tersembunyi berarti peta ini sedang dipakai adegan lain (pelayaran, tidur).
 	# Petanya bisa sudah dilepas karena dialog itu memindahkan scene.
-	if not is_inside_tree() or not player.visible or not _is_on_screen(member.global_position):
+	if not is_inside_tree() or not player.visible:
 		return
 	var is_npc: bool = member is NPCInteractable
 	# Flag yang berubah di luar dialog, mis. setelah menginap, berganti di balik layar gelap.
 	if is_npc and _dialogue_id.is_empty():
+		return
+	if not _is_on_screen(member.global_position):
+		if is_npc:
+			# Sebelum frame ini digambar, setelah NPC di pos barunya ikut tampil.
+			_bring_in.call_deferred(_add_leaver(member))
 		return
 	_see_off(_add_leaver(member), is_npc, is_walking)
 

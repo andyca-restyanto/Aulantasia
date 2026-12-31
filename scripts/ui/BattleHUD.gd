@@ -378,6 +378,10 @@ func _on_event_bus_battle_turn_started(unit: BattleUnit) -> void:
 			{"round": _turn_manager.round_number, "limit": _request.turn_limit}))
 	if _turn_manager.are_enemies_staggered():
 		parts.append(_get_text("debuffs", _request.initial_enemy_debuff))
+	var status: String = unit.describe_status()
+	if not status.is_empty():
+		parts.append(_get_text("labels", "status_line").format(
+			{"actor": unit.display_name, "status": status}))
 	_status_label.text = "   |   ".join(parts)
 	_status_label.visible = not parts.is_empty()
 	if unit.team != BattleUnit.Team.PARTY:

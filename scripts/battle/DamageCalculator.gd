@@ -61,6 +61,7 @@ static func calculate_attack(
 		DataManager.get_entry("battle_rules", "damage"), "attack_factor", 1.0)
 	var multiplier: float = (
 		DataManager.read_float(rules, "critical_multiplier", 1.0) if is_critical else 1.0)
+	multiplier *= attacker.get_desperation_factor()
 	var result: HitResult = _calculate_damage(power, target, "def", rng, multiplier)
 	result.is_critical = is_critical
 	return result
@@ -96,9 +97,14 @@ static func calculate_magic_damage(
 ## Penyembuhan: (MGC + sihir senjata) x `power_multiplier` spell-nya x `heal_factor`.
 static func calculate_magic_heal(
 		caster: BattleUnit, power_multiplier: float, target: BattleUnit) -> HitResult:
-	return create_heal(target, roundi(
+	return create_heal(target, roundi(get_spell_heal_power(caster, power_multiplier)))
+
+
+## Kekuatan pulih sebuah sihir di pertarungan; dipakai juga untuk besar pelindung (`barrier`).
+static func get_spell_heal_power(caster: BattleUnit, power_multiplier: float) -> float:
+	return (
 		get_magic_heal_power(_get_magic_stat(caster), power_multiplier)
-		* caster.spell_power_factor * caster.get_magic_power_factor()))
+		* caster.spell_power_factor * caster.get_magic_power_factor())
 
 
 ## `magic` = MGC + sihir senjata. Dipakai juga oleh sihir penyembuh di luar pertarungan (GameState).
@@ -144,11 +150,11 @@ static func _get_average_speed(units: Array[BattleUnit]) -> float:
 
 
 static func get_attack_power(unit: BattleUnit) -> float:
-	return unit.get_stat("pwr") + unit.weapon_attack
+	return unit.get_stat("pwr") + unit.weapon_attack * unit.get_stat_factor("pwr")
 
 
 static func _get_magic_stat(caster: BattleUnit) -> int:
-	return caster.get_stat("mgc") + caster.weapon_magic
+	return caster.get_stat("mgc") + roundi(caster.weapon_magic * caster.get_stat_factor("mgc"))
 
 
 ## Serangan fisik dan Resonansi, menurut `damage` di `battle_rules.json`.

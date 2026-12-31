@@ -57,6 +57,7 @@ const CRITICAL_TEXT_SCALE: float = 1.35
 const COMBO_TEXT_SCALE: float = 0.8
 const COMBO_TEXT_SPREAD: float = 0.35
 ## Bayangan yang tertinggal di belakang karakter saat melesat.
+const NOTE_TEXT_SCALE: float = 0.75
 const AFTERIMAGE_COUNT: int = 4
 const AFTERIMAGE_SECONDS: float = 0.28
 const AFTERIMAGE_ALPHA: float = 0.45
@@ -111,6 +112,15 @@ var is_defending: bool = false:
 var spell_charges: Array[int] = []
 var max_spell_charges: Array[int] = []
 
+## Sisa pelindung (sihir ber-`barrier`): menahan damage sebelum HP berkurang.
+var barrier: int = 0
+## Bangkit dari pukulan mematikan (`last_stand`) hanya sekali tiap pertarungan.
+var has_made_last_stand: bool = false
+
+## Perubahan statistik sementara dari sihir ber-`status`: nama statistik -> `amount` (bagian dari
+## nilainya, boleh negatif) dan `rounds` yang tersisa.
+var _stat_changes: Dictionary[String, Dictionary] = {}
+var _barrier_rounds: int = 0
 var _stats: Dictionary[String, int] = {}
 ## Rune yang terpasang, urut slot, tanpa slot kosong dan tanpa duplikat.
 var _rune_ids: Array[String] = []
@@ -181,7 +191,15 @@ func get_stat(stat_key: String) -> int:
 	if not _stats.has(stat_key):
 		push_warning("BattleUnit: stat '%s' tidak dikenal." % stat_key)
 		return 0
-	return _stats[stat_key]
+	return roundi(_stats[stat_key] * get_stat_factor(stat_key))
+
+
+## Pengali statistik dari sihir ber-`status` (1 = tidak berubah). `pwr` dan `mgc` juga berlaku untuk
+## kekuatan senjatanya (lihat DamageCalculator), karena serangan musuh hampir seluruhnya dari sana.
+func get_stat_factor(stat_key: String) -> float:
+	if not _stat_changes.has(stat_key):
+		return 1.0
+	return 1.0 + DataManager.read_float(_stat_changes[stat_key], "amount", 0.0)
 
 
 func get_max_hp() -> int:
@@ -216,9 +234,13 @@ func get_turns_per_round() -> int:
 func get_critical_bonus() -> float:
 	if team == Team.ENEMY:
 		return MonsterRules.get_critical_bonus(DataManager.get_enemy(unit_id))
+	return get_passive("critical_chance_bonus")
+
+
+## Jumlah efek pasif bertipe `type` dari Rune yang terpasang dan bonus set perlengkapannya.
+func get_passive(type: String) -> float:
 	return (
-		RuneRules.get_passive_total(_rune_ids, "critical_chance_bonus")
-		+ GearRules.get_set_passive_total(_gear, "critical_chance_bonus"))
+		RuneRules.get_passive_total(_rune_ids, type) + GearRules.get_set_passive_total(_gear, type))
 
 
 ## Berapa kali satu perintah Serang memukul, menurut efek pasif Rune.
@@ -228,29 +250,33 @@ func get_attack_count() -> int:
 
 ## Bagian damage senjata yang ditahan efek pasif Rune dan bonus set (0-1).
 func get_damage_reduction() -> float:
-	return clampf(
-		RuneRules.get_passive_total(_rune_ids, "damage_reduction")
-		+ GearRules.get_set_passive_total(_gear, "damage_reduction"), 0.0, 0.8)
+	return clampf(get_passive("damage_reduction"), 0.0, 0.8)
 
 
 ## Bagian damage sihir yang ditahan efek pasif Rune (0-1).
 func get_magic_damage_reduction() -> float:
-	return clampf(RuneRules.get_passive_total(_rune_ids, "magic_damage_reduction"), 0.0, 0.8)
+	return clampf(get_passive("magic_damage_reduction"), 0.0, 0.8)
 
 
 ## Pengali damage dan pemulihan sihirnya dari efek pasif Rune (1 = biasa).
 func get_magic_power_factor() -> float:
-	return 1.0 + RuneRules.get_passive_total(_rune_ids, "magic_power_bonus")
+	return 1.0 + get_passive("magic_power_bonus")
 
 
 ## Bagian damage serangan senjata yang kembali menjadi HP-nya, menurut efek pasif Rune (0-1).
 func get_life_steal() -> float:
-	return RuneRules.get_passive_total(_rune_ids, "life_steal")
+	return get_passive("life_steal")
+
+
+## Pengali damage senjata dari `low_hp_power`: naik sedikit demi sedikit sampai `amount` penuh
+## saat HP-nya hampir habis.
+func get_desperation_factor() -> float:
+	return 1.0 + get_passive("low_hp_power") * (1.0 - float(current_hp) / maxi(1, get_max_hp()))
 
 
 ## HP yang pulih di awal gilirannya dari efek pasif Rune; 0 bila tidak ada.
 func get_turn_regeneration() -> int:
-	return roundi(get_max_hp() * RuneRules.get_passive_total(_rune_ids, "turn_regeneration"))
+	return roundi(get_max_hp() * get_passive("turn_regeneration"))
 
 
 func get_spells() -> Array[Dictionary]:
@@ -277,6 +303,68 @@ func lose_charge() -> bool:
 			EventBus.battle_unit_changed.emit(self)
 			return true
 	return false
+
+
+## Mengembalikan satu charge ke level spell terendah yang belum penuh. `false` bila semuanya penuh.
+func restore_charge() -> bool:
+	for index: int in mini(spell_charges.size(), max_spell_charges.size()):
+		if spell_charges[index] < max_spell_charges[index]:
+			spell_charges[index] += 1
+			EventBus.battle_unit_changed.emit(self)
+			return true
+	return false
+
+
+## Memasang perubahan statistik selama `rounds` ronde. Statistik yang sama diganti, bukan ditumpuk.
+func change_stat(stat_key: String, amount: float, rounds: int) -> void:
+	_stat_changes[stat_key] = {"amount": amount, "rounds": rounds}
+
+
+## Memasang pelindung sebesar `amount` selama `rounds` ronde; yang lebih besar dipertahankan.
+func set_barrier(amount: int, rounds: int) -> void:
+	barrier = maxi(barrier, amount)
+	_barrier_rounds = rounds
+
+
+## Dipanggil tiap awal ronde: efek sihir yang masanya habis dilepas.
+func pass_round() -> void:
+	for stat_key: String in _stat_changes.keys():
+		var rounds: int = DataManager.read_int(_stat_changes[stat_key], "rounds", 0) - 1
+		if rounds <= 0:
+			_stat_changes.erase(stat_key)
+		else:
+			_stat_changes[stat_key]["rounds"] = rounds
+	if barrier > 0:
+		_barrier_rounds -= 1
+		if _barrier_rounds <= 0:
+			barrier = 0
+
+
+## Efek sihir yang masih berlaku, mis. "PWR +30% (2)   Pelindung 120 (1)"; kosong bila tidak ada.
+func describe_status() -> String:
+	var parts: PackedStringArray = []
+	var labels: Dictionary = DataManager.get_entry("battle_text", "labels")
+	for stat_key: String in _stat_changes:
+		parts.append(DataManager.read_string(labels, "status", "").format({
+			"change": describe_stat_change(
+				stat_key, DataManager.read_float(_stat_changes[stat_key], "amount", 0.0)),
+			"rounds": DataManager.read_int(_stat_changes[stat_key], "rounds", 0)}))
+	if barrier > 0:
+		parts.append(DataManager.read_string(labels, "barrier", "").format(
+			{"amount": barrier, "rounds": _barrier_rounds}))
+	return "   ".join(parts)
+
+
+## Mis. "PWR +30%" atau "DEF -20%".
+static func describe_stat_change(stat_key: String, amount: float) -> String:
+	return "%s %+d%%" % [GearText.get_stat_name(stat_key), roundi(amount * 100.0)]
+
+
+## Tulisan melayang di atas kepala untuk efek yang bukan damage atau pemulihan.
+func show_note(text: String, color_key: String) -> void:
+	FloatingText.spawn(
+		get_parent(), global_position + Vector3.UP * TEXT_HEIGHT, text,
+		BattleEffect.get_color("text_colors", color_key), NOTE_TEXT_SCALE)
 
 
 ## HP yang tumbuh lagi di awal giliran musuh bersifat `regrow` (`hp_ratio` dari HP penuhnya, atau
@@ -306,7 +394,7 @@ func should_burst_steam() -> bool:
 ## Tabung uap pecah untuk selamanya: damage fisik kembali penuh dan DEF turun sebesar `def_loss`.
 func burst_steam() -> void:
 	steam_multiplier = 1.0
-	_stats["def"] = maxi(0, get_stat("def") - DataManager.read_int(
+	_stats["def"] = maxi(0, _stats["def"] - DataManager.read_int(
 		MonsterRules.get_trait(DataManager.get_enemy(unit_id), "steam_armor"), "def_loss", 0))
 	BattleEffect.spawn(
 		AURA_SCENE, get_parent(), global_position, BattleEffect.get_color("action_colors", "skill"))
@@ -328,7 +416,7 @@ func enrage() -> void:
 	var order: Dictionary = MonsterRules.get_trait(DataManager.get_enemy(unit_id), "last_order")
 	var bonus: Dictionary = DataManager.read_dict(order, "stat_bonus")
 	for stat_key: String in bonus:
-		_stats[stat_key] = maxi(0, get_stat(stat_key) + DataManager.read_int(bonus, stat_key, 0))
+		_stats[stat_key] = maxi(0, _stats.get(stat_key, 0) + DataManager.read_int(bonus, stat_key, 0))
 	BattleEffect.spawn(
 		AURA_SCENE, get_parent(), global_position, BattleEffect.get_color("action_colors", "skill"))
 
@@ -368,6 +456,7 @@ func escape(threat: Vector3) -> void:
 ## Menerapkan hasil aksi beserta reaksinya: angka melayang, bergetar, atau memudar.
 ## `shows_amount` dimatikan saat angkanya sudah tampil lewat `flinch()`.
 func apply_result(result: DamageCalculator.HitResult, shows_amount: bool = true) -> void:
+	_absorb_with_barrier(result)
 	if shows_amount:
 		_show_floating_text(result)
 	if result.is_miss or result.is_blocked:
@@ -386,8 +475,31 @@ func apply_result(result: DamageCalculator.HitResult, shows_amount: bool = true)
 		_play_hurt(result.is_critical)
 	if not is_alive():
 		is_defending = false
+		# Efek sihir berakhir saat ia tumbang.
+		_stat_changes.clear()
+		barrier = 0
 		_play_defeat()
 	EventBus.battle_unit_changed.emit(self)
+
+
+## Pelindung menahan damage lebih dulu; `result.amount` menjadi sisa yang benar-benar mengenai HP.
+func _absorb_with_barrier(result: DamageCalculator.HitResult) -> void:
+	if barrier <= 0 or result.is_heal or result.is_miss or result.is_blocked:
+		return
+	var absorbed: int = mini(barrier, result.amount)
+	barrier -= absorbed
+	result.amount -= absorbed
+
+
+## Bertahan dari pukulan mematikan dengan `last_stand` bagian HP-nya, sekali tiap pertarungan.
+## Dipanggil TurnManager setelah aksinya selesai. `false` bila tidak berlaku.
+func make_last_stand() -> bool:
+	var ratio: float = get_passive("last_stand")
+	if ratio <= 0.0 or has_made_last_stand or is_alive() or has_escaped:
+		return false
+	has_made_last_stand = true
+	apply_result(DamageCalculator.create_revive(self, ratio))
+	return true
 
 
 ## Warna sihir: warna elemen rune yang memuatnya, atau `vfx_color` rune yang tidak berelemen.

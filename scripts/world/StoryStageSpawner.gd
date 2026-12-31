@@ -13,6 +13,7 @@ extends Node3D
 ## `with_flag` dan `without_flag` (semua jenis) memilih entri menurut jalur cerita, mis.
 ## `ch6_chair_story`, dan juga hanya diperiksa saat peta dimuat.
 
+const NPC_PREFIX: String = "npc_"
 const TABLE: String = "story_stages"
 const NPC_SCENE: PackedScene = preload("res://scenes/world/NPC.tscn")
 const ACTOR_SCENE: PackedScene = preload("res://scenes/world/DialogueActor.tscn")
@@ -59,6 +60,9 @@ func _spawn(data: Dictionary) -> void:
 	if data.has("facing"):
 		node.set("facing", CharacterSprite3D.Facing[
 			DataManager.read_string(data, "facing", "down").to_upper()])
+	# Tokoh rekrutan (`char_*`) dan musuh tidak ada di `npcs.json`.
+	if node is NPCInteractable and (node as NPCInteractable).npc_id.begins_with(NPC_PREFIX):
+		(node as NPCInteractable).load_npc_lines()
 	add_child(node, true)
 	# DialogueActor membaca peta dari `owner`.
 	node.owner = owner

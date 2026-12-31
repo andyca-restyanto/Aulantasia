@@ -316,3 +316,20 @@ Tabel ini menggantikan angka HP, serangan, dan hasil simulasi yang ditulis lebih
 | `war_ch6_vaelen` | - | 4/5 | 0/8 |
 | `war_ch6_vaelen_lost` | Serang +1, pasukan x1.1 | 5/5 | 0/8 |
 | `war_ch6_misstown` | Serang +2, pasukan x1.15 | 5/5 | 0/8 |
+
+## 16. Set dan Rune Chapter 6
+
+Lima set (`mossdew`, `lastrider`, `sparkwell`, `undertow`, `thornwall`) dan lima Rune (Marching Hymn, Duskweaver, Final Candle, Quicksilver, Gleaner). Aturan dan sumbernya di CLAUDE.md.
+
+Uji melawan Hadrik: enam anggota Lv 40, senjata Lv 13, tanpa Rune tambahan, Auto Battle di pertarungan sungguhan, semuanya memakai set yang sama. Auto Battle tidak pernah menang, dan angka di bawah adalah rentang hasilnya.
+
+| Perlengkapan | Pertarungan | Ronde bertahan | Sisa HP bos |
+|---|---|---|---|
+| Toko Aethelgard | 7 | 14-18 | 81-85% |
+| Embun Lumut | 6 | 16-24 | 73-84% |
+| Penunggang Terakhir | 4 | 22-25 | 69-76% |
+| Percik Abadi | 8 | 12-15 | 84-90% |
+| Arus Ganda | 6 | 16-22 | 57-77% |
+| Duri Balasan | 5 | 16-22 | 68-80% |
+
+Permainan aktif (sihir, Resonansi, dan Rune baru) belum disimulasikan dengan perlengkapan ini.

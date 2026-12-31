@@ -1545,6 +1545,257 @@
       "spells": []
     },
     {
+      "id": "rune_marching_hymn",
+      "name": "Marching Hymn Rune",
+      "buy_price": 14200,
+      "sell_price": 7100,
+      "type": "Elemental",
+      "element": "Light",
+      "description": "Lagu perang yang menguatkan party. Semua sihirnya berlaku 3 ronde.",
+      "spells": [
+        {
+          "spell_level": 1,
+          "max_charges": 4,
+          "name": "Opening Verse",
+          "target": "single_ally",
+          "effect_type": "buff",
+          "power_multiplier": 1.0,
+          "status": {
+            "rounds": 3,
+            "stats": {
+              "pwr": 0.3,
+              "mgc": 0.3
+            }
+          },
+          "usable_in": [
+            "battle"
+          ],
+          "anim_id": "opening_verse",
+          "vfx_type": "heal_lantern",
+          "cast_style": "pray",
+          "vfx_scale": 1.0,
+          "description": "PWR dan MGC satu rekan naik 30% selama 3 ronde."
+        },
+        {
+          "spell_level": 2,
+          "max_charges": 2,
+          "name": "Shieldwall Verse",
+          "target": "all_allies",
+          "effect_type": "buff",
+          "power_multiplier": 1.0,
+          "status": {
+            "rounds": 3,
+            "stats": {
+              "def": 0.25,
+              "mdf": 0.25
+            }
+          },
+          "usable_in": [
+            "battle"
+          ],
+          "anim_id": "shieldwall_verse",
+          "vfx_type": "heal_feathers",
+          "cast_style": "raise",
+          "vfx_scale": 1.35,
+          "description": "DEF dan MDF seluruh party naik 25% selama 3 ronde."
+        },
+        {
+          "spell_level": 3,
+          "max_charges": 1,
+          "name": "Unbroken Choir",
+          "target": "all_allies",
+          "effect_type": "buff",
+          "power_multiplier": 1.0,
+          "status": {
+            "rounds": 3,
+            "barrier": 0.9
+          },
+          "usable_in": [
+            "battle"
+          ],
+          "anim_id": "unbroken_choir",
+          "vfx_type": "heal_link",
+          "cast_style": "pray",
+          "vfx_scale": 1.75,
+          "description": "Memberi seluruh party pelindung yang menahan damage selama 3 ronde."
+        },
+        {
+          "spell_level": 4,
+          "max_charges": 1,
+          "name": "Triumphant March",
+          "target": "all_allies",
+          "effect_type": "buff",
+          "power_multiplier": 1.0,
+          "status": {
+            "rounds": 3,
+            "stats": {
+              "pwr": 0.2,
+              "mgc": 0.2,
+              "spd": 0.2
+            }
+          },
+          "usable_in": [
+            "battle"
+          ],
+          "anim_id": "triumphant_march",
+          "vfx_type": "heal_wings",
+          "cast_style": "channel",
+          "vfx_scale": 2.25,
+          "description": "PWR, MGC, dan SPD seluruh party naik 20% selama 3 ronde."
+        }
+      ]
+    },
+    {
+      "id": "rune_duskweaver",
+      "name": "Duskweaver Rune",
+      "buy_price": 14800,
+      "sell_price": 7400,
+      "type": "Elemental",
+      "element": "Dark",
+      "description": "Benang senja yang melemahkan musuh selama 3 ronde. Bos hanya melemah separuhnya.",
+      "spells": [
+        {
+          "spell_level": 1,
+          "max_charges": 4,
+          "name": "Dusk Needle",
+          "target": "single_enemy",
+          "effect_type": "magic_damage",
+          "power_multiplier": 2.0,
+          "spell_power": 14,
+          "status": {
+            "rounds": 3,
+            "stats": {
+              "pwr": -0.2
+            }
+          },
+          "usable_in": [
+            "battle"
+          ],
+          "anim_id": "dusk_needle",
+          "vfx_type": "gate",
+          "cast_style": "aim",
+          "vfx_scale": 1.0,
+          "description": "Jarum senja menusuk satu musuh. PWR-nya turun 20%."
+        },
+        {
+          "spell_level": 2,
+          "max_charges": 2,
+          "name": "Unraveling Thread",
+          "target": "row_enemies",
+          "effect_type": "magic_damage",
+          "power_multiplier": 1.9,
+          "spell_power": 14,
+          "status": {
+            "rounds": 3,
+            "stats": {
+              "def": -0.2
+            }
+          },
+          "usable_in": [
+            "battle"
+          ],
+          "anim_id": "unraveling_thread",
+          "vfx_type": "serpent",
+          "cast_style": "sweep",
+          "vfx_scale": 1.35,
+          "description": "Benang gelap membelit satu baris musuh. DEF-nya turun 20%."
+        },
+        {
+          "spell_level": 3,
+          "max_charges": 1,
+          "name": "Heavy Night",
+          "target": "single_enemy",
+          "effect_type": "magic_damage",
+          "power_multiplier": 3.1,
+          "spell_power": 18,
+          "status": {
+            "rounds": 3,
+            "stats": {
+              "mdf": -0.3,
+              "spd": -0.3
+            }
+          },
+          "usable_in": [
+            "battle"
+          ],
+          "anim_id": "heavy_night",
+          "vfx_type": "ripple",
+          "cast_style": "raise",
+          "vfx_scale": 1.75,
+          "description": "Malam menimpa satu musuh. MDF dan SPD-nya turun 30%."
+        },
+        {
+          "spell_level": 4,
+          "max_charges": 1,
+          "name": "Endless Dusk",
+          "target": "all_enemies",
+          "effect_type": "magic_damage",
+          "power_multiplier": 3.0,
+          "spell_power": 20,
+          "status": {
+            "rounds": 3,
+            "stats": {
+              "pwr": -0.25,
+              "mgc": -0.25
+            }
+          },
+          "usable_in": [
+            "battle"
+          ],
+          "anim_id": "endless_dusk",
+          "vfx_type": "eclipse",
+          "cast_style": "channel",
+          "vfx_scale": 2.25,
+          "description": "Senja menelan semua musuh. PWR dan MGC mereka turun 25%."
+        }
+      ]
+    },
+    {
+      "id": "rune_final_candle",
+      "name": "Final Candle Rune",
+      "buy_price": 10800,
+      "sell_price": 5400,
+      "type": "Physical",
+      "element": null,
+      "vfx_color": "#ffb45a",
+      "description": "Lilin yang makin terang saat hampir habis. Makin sedikit HP, makin besar damage senjata, sampai +60%.",
+      "passive_effect": {
+        "type": "low_hp_power",
+        "amount": 0.6
+      },
+      "spells": []
+    },
+    {
+      "id": "rune_quicksilver",
+      "name": "Quicksilver Rune",
+      "buy_price": 11200,
+      "sell_price": 5600,
+      "type": "Physical",
+      "element": null,
+      "vfx_color": "#c8d8e8",
+      "description": "Cairan perak yang memantulkan serangan. 25% damage yang diterima, senjata maupun sihir, kembali ke penyerangnya.",
+      "passive_effect": {
+        "type": "damage_reflect",
+        "amount": 0.25
+      },
+      "spells": []
+    },
+    {
+      "id": "rune_gleaner",
+      "name": "Gleaner Rune",
+      "buy_price": 11600,
+      "sell_price": 5800,
+      "type": "Physical",
+      "element": null,
+      "vfx_color": "#9ad48a",
+      "description": "Memungut sisa tenaga lawan. Tiap musuh yang dikalahkan mengembalikan 1 MP Rune.",
+      "passive_effect": {
+        "type": "kill_charge",
+        "amount": 1
+      },
+      "spells": []
+    },
+    {
       "id": "rune_ashen_cradle",
       "name": "Ashen Cradle Rune",
       "buy_price": 12000,
