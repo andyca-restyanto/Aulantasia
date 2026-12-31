@@ -5,6 +5,10 @@ extends Node
 ## Memeriksa isi node `Props` di peta. Tiap bagian benda diuji dengan kotak batasnya sendiri, jadi
 ## atap miring pun terdeteksi tepat. Bayangan bendanya tetap ada.
 ##
+## Bagian atas bangunan hilang seluruhnya, karena sisa yang tipis tampak seperti kabut atau hantu. Pondasinya
+## tetap padat, supaya terlihat di mana badan bangunan yang masih menghalangi jalan. Benda tanpa pondasi
+## (tenda, batu besar) tetap terlihat separuh di bagian yang menapak tanah.
+##
 ## `GeometryInstance3D.transparency` hanya berlaku di Forward+. Di renderer Compatibility (Web)
 ## materialnya diganti sementara dengan salinan yang tembus pandang (`AlphaMesh`).
 
@@ -24,9 +28,18 @@ const SLIM_TRANSPARENCY: float = 0.45
 ## Bagian yang menyala (jendela, jamur, kristal) hilang sepenuhnya di titik ini, karena cahayanya masih tampak
 ## melayang sendirian saat bangunannya sudah hampir tidak terlihat.
 const GLOW_HIDE_POINT: float = 0.6
+## Bagian yang puncaknya serendah ini dianggap pondasi bila menutupi cukup banyak tapak bendanya.
+const BASE_HEIGHT: float = 0.7
+const BASE_COVERAGE: float = 0.4
+## Bangunan tanpa pondasi dibuatkan alas setinggi ini dari bagian dindingnya.
+const WALLS_NODE: NodePath = ^"Walls"
+const PLINTH_HEIGHT: float = 0.35
+## Benda tanpa dinding (pohon, menara kayu) menyisakan batang dan kaki yang menapak tanah dan seramping ini.
+const POST_WIDTH: float = 0.85
+## Batas pudar bagian yang menapak tanah pada benda yang tidak punya sisa padat.
+const GROUND_TRANSPARENCY: float = 0.65
 
 @export var target: Node3D
-@export_range(0.0, 1.0, 0.05) var faded_transparency: float = 0.9
 ## Benda di antara kamera dan pemain yang lebih dekat dari ini ke kamera ikut memudar, walau tidak
 ## menutupi pemainnya. Untuk kamera rendah yang lewat di samping bangunan; 0 = tidak dipakai.
 @export_range(0.0, 6.0, 0.1, "suffix:m") var near_clearance: float = 0.0
@@ -51,11 +64,16 @@ func _physics_process(delta: float) -> void:
 	if camera == null or target == null:
 		return
 	var eye: Vector3 = camera.global_position
-	var step: float = delta / fade_seconds * faded_transparency
+	var step: float = delta / fade_seconds
 	for prop: FadingProp in _props:
 		var goal: float = 0.0
-		if _hides_target(prop, eye) or _crowds_camera(prop, eye):
-			goal = minf(faded_transparency, prop.fade_limit)
+		if _crowds_camera(prop, eye):
+			# Sisa tipisnya tampak seperti kabut atau hantu bila sedekat ini, jadi dihilangkan seluruhnya.
+			goal = prop.fade_limit
+			prop.set_ground_limit(1.0)
+		elif _hides_target(prop, eye):
+			goal = prop.fade_limit
+			prop.set_ground_limit(GROUND_TRANSPARENCY)
 		if not is_equal_approx(prop.transparency, goal):
 			prop.set_transparency(move_toward(prop.transparency, goal, step))
 
@@ -80,6 +98,12 @@ class FadingProp:
 	var bounds: AABB = AABB()
 	var transparency: float = 0.0
 	var fade_limit: float = 1.0
+	## `true` bila ada bagian yang tetap padat saat sisanya hilang.
+	var has_footing: bool = false
+	## Batas pudar bagian di `_grounded`.
+	var _ground_limit: float = GROUND_TRANSPARENCY
+	## Sejajar dengan `_meshes`; kosong bila `has_footing`.
+	var _grounded: Array[bool] = []
 	var _meshes: Array[MeshInstance3D] = []
 	## Sejajar dengan `_meshes`: apakah bagian itu menyala sendiri.
 	var _glows: Array[bool] = []
@@ -87,12 +111,16 @@ class FadingProp:
 	var _alpha_meshes: Array[AlphaMesh] = []
 	## Mesh yang dihitung sebagai penghalang; hiasan tanpa bayangan (tepi daun, sinar) tidak termasuk.
 	var _solids: Array[MeshInstance3D] = []
+	## Alas buatan, hanya tampil selama bangunannya memudar.
+	var _plinth: MeshInstance3D = null
 
 	func _init(root: Node) -> void:
 		_collect(root)
 		for mesh: MeshInstance3D in _solids:
 			var box: AABB = mesh.global_transform * mesh.get_aabb()
 			bounds = box if bounds.size == Vector3.ZERO else bounds.merge(box)
+		if fade_limit >= 1.0 and not _solids.is_empty():
+			_keep_footing(root)
 
 	func blocks(from: Vector3, to: Vector3) -> bool:
 		if not bounds.intersects_segment(from, to):
@@ -103,8 +131,17 @@ class FadingProp:
 				return true
 		return false
 
+	func set_ground_limit(value: float) -> void:
+		if _grounded.is_empty() or is_equal_approx(_ground_limit, value):
+			return
+		_ground_limit = value
+		if transparency > 0.0:
+			set_transparency(transparency)
+
 	func set_transparency(value: float) -> void:
 		transparency = value
+		if _plinth != null:
+			_plinth.visible = value > 0.0
 		if RenderingServer.get_current_rendering_method() != COMPATIBILITY_METHOD:
 			for index: int in _meshes.size():
 				_meshes[index].transparency = _get_part_transparency(index, value)
@@ -115,7 +152,55 @@ class FadingProp:
 		for index: int in _alpha_meshes.size():
 			_alpha_meshes[index].set_transparency(_get_part_transparency(index, value))
 
+	## Mengeluarkan pondasi, atau batang yang menapak tanah, dari daftar yang memudar.
+	func _keep_footing(root: Node) -> void:
+		var ground: float = (root as Node3D).global_position.y if root is Node3D else bounds.position.y
+		var low: Array[MeshInstance3D] = []
+		var posts: Array[MeshInstance3D] = []
+		var base: AABB = AABB()
+		for mesh: MeshInstance3D in _solids:
+			var box: AABB = mesh.global_transform * mesh.get_aabb()
+			if box.end.y - ground <= BASE_HEIGHT:
+				low.append(mesh)
+				base = box if base.size == Vector3.ZERO else base.merge(box)
+			if box.position.y - ground < 0.1 and maxf(box.size.x, box.size.z) <= POST_WIDTH:
+				posts.append(mesh)
+		var walls: MeshInstance3D = root.get_node_or_null(WALLS_NODE) as MeshInstance3D
+		if base.size.x * base.size.z >= bounds.size.x * bounds.size.z * BASE_COVERAGE:
+			_keep(low)
+		elif walls != null and walls.mesh != null:
+			_add_plinth(walls)
+		else:
+			_keep(posts)
+		if not has_footing:
+			for mesh: MeshInstance3D in _meshes:
+				_grounded.append((mesh.global_transform * mesh.get_aabb()).position.y - ground < 0.3)
+
+	func _keep(parts: Array[MeshInstance3D]) -> void:
+		for mesh: MeshInstance3D in parts:
+			var index: int = _meshes.find(mesh)
+			_meshes.remove_at(index)
+			_glows.remove_at(index)
+			has_footing = true
+
+	func _add_plinth(walls: MeshInstance3D) -> void:
+		var box: AABB = walls.get_aabb()
+		var mesh: BoxMesh = BoxMesh.new()
+		# Sedikit lebih kecil dari dindingnya supaya mukanya tidak sebidang.
+		mesh.size = Vector3(box.size.x - 0.06, PLINTH_HEIGHT, box.size.z - 0.06)
+		_plinth = MeshInstance3D.new()
+		_plinth.mesh = mesh
+		_plinth.material_override = walls.get_active_material(0)
+		_plinth.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		_plinth.position = Vector3(
+			box.get_center().x, box.position.y + PLINTH_HEIGHT * 0.5, box.get_center().z)
+		_plinth.hide()
+		walls.add_child(_plinth)
+		has_footing = true
+
 	func _get_part_transparency(index: int, value: float) -> float:
+		if not _grounded.is_empty() and _grounded[index]:
+			return minf(value, _ground_limit)
 		return minf(value / GLOW_HIDE_POINT, 1.0) if _glows[index] else value
 
 	func _is_glowing(mesh: MeshInstance3D) -> bool:

@@ -16,7 +16,20 @@ const SOFT_SCALE_FACTOR: float = 0.4
 const STAGGER_SECONDS: float = 0.07
 const FADE_SECONDS: float = 0.28
 const TRAIL_SECONDS: float = 0.05
-const BOLT_SEGMENTS: int = 6
+## Petir: lebar cahayanya dari `size`, bagian intinya, seberapa jauh ia berbelok, panjang ruas terpendek,
+## banyaknya sambaran beruntun, dan cabangnya.
+const BOLT_GLOW: float = 4.0
+const BOLT_CORE: float = 0.2
+const BOLT_JAG: float = 0.13
+const BOLT_STEP: float = 0.22
+const BOLT_STRIKES: int = 3
+const BOLT_FLICKER_SECONDS: float = 0.08
+const BOLT_BRANCHES: int = 4
+const SKY_HEIGHT: float = 4.5
+## Percikan listrik kecil di sekitar benda atau badan.
+const ARC_SECONDS: float = 0.07
+const ARC_WIDTH: float = 0.07
+const SHOCK_RAYS: int = 6
 ## Tiap ombak terdiri dari sekian ruas.
 const WAVE_SEGMENTS: int = 14
 
@@ -30,6 +43,8 @@ var _color: Color = Color.WHITE
 var _accent: Color = Color.WHITE
 var _scale: float = 1.0
 var _is_heal: bool = false
+## Sihir petir (`electric` di datanya): bendanya berpercik listrik dan targetnya tersetrum.
+var _is_electric: bool = false
 
 
 # --- Potongan efek ---
@@ -239,22 +254,123 @@ func _add_beam(from: Vector3, to: Vector3, radius: float, color: Color, seconds:
 	_fade_mesh(tween, beam, FADE_SECONDS)
 
 
-## Petir patah-patah: lapisan luar berwarna elemen dan inti berwarna `_accent`.
-func _add_lightning(from: Vector3, to: Vector3) -> void:
-	var previous: Vector3 = from
-	for index: int in BOLT_SEGMENTS:
-		var next: Vector3 = from.lerp(to, float(index + 1) / BOLT_SEGMENTS)
-		if index < BOLT_SEGMENTS - 1:
-			next += Vector3(
-				randf_range(-0.22, 0.22), randf_range(-0.12, 0.12), randf_range(-0.22, 0.22))
-		for layer: int in 2:
-			var segment: MeshInstance3D = _add_segment(
-				previous, next, _get_size() * (1.0 if layer == 0 else 0.4),
-				_color if layer == 0 else _accent)
-			var tween: Tween = create_tween()
-			tween.tween_interval(0.1)
-			_fade_mesh(tween, segment, FADE_SECONDS)
-		previous = next
+## Petir dari `from` ke `to`: menyambar beberapa kali dengan bentuk baru, seperti kilat sungguhan.
+func _add_lightning(from: Vector3, to: Vector3, width: float = _get_size() * BOLT_GLOW) -> void:
+	for strike: int in BOLT_STRIKES:
+		var is_last: bool = strike == BOLT_STRIKES - 1
+		_after(strike * BOLT_FLICKER_SECONDS, _add_strike.bind(
+			from, to, width * (1.0 if is_last else 0.75), 0.05, FADE_SECONDS if is_last else 0.04, true))
+
+
+## Satu bentuk petir yang bertahan `hold_seconds` lalu padam selama `fade_seconds`.
+func _add_strike(
+		from: Vector3, to: Vector3, width: float, hold_seconds: float, fade_seconds: float,
+		has_branches: bool) -> void:
+	var tool: SurfaceTool = SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var path: PackedVector3Array = _get_jagged_path(from, to)
+	_draw_bolt(tool, path, width)
+	if has_branches:
+		for index: int in BOLT_BRANCHES:
+			var at: int = randi_range(1, maxi(1, path.size() * 2 / 3))
+			var along: Vector3 = (to - path[at]) * randf_range(0.3, 0.55)
+			var tip: Vector3 = path[at] + along.rotated(
+				_get_view().z, randf_range(0.45, 0.95) * (1.0 if index % 2 == 0 else -1.0))
+			_draw_bolt(tool, _get_jagged_path(path[at], tip), width * 0.5)
+	var bolt: MeshInstance3D = _add_mesh(tool.commit(), Color.WHITE)
+	var material: StandardMaterial3D = bolt.material_override
+	material.vertex_color_use_as_albedo = true
+	material.albedo_color = Color.WHITE
+	# Sedikit ke arah kamera supaya tidak tertanam di badan target.
+	bolt.global_position = _get_view().z * 0.25
+	var tween: Tween = create_tween()
+	tween.tween_interval(hold_seconds)
+	_fade_mesh(tween, bolt, fade_seconds)
+
+
+## Garis lurus yang berulang kali dipatahkan di tengahnya, sejajar layar.
+func _get_jagged_path(from: Vector3, to: Vector3) -> PackedVector3Array:
+	var path: PackedVector3Array = [from, to]
+	var length: float = from.distance_to(to)
+	var side: Vector3 = (to - from).cross(_get_view().z).normalized()
+	var offset: float = length * BOLT_JAG
+	while length > BOLT_STEP:
+		var finer: PackedVector3Array = [path[0]]
+		for index: int in path.size() - 1:
+			finer.append(path[index].lerp(path[index + 1], randf_range(0.4, 0.6)) + (
+				side * offset * randf_range(0.35, 1.0) * (1.0 if randf() < 0.5 else -1.0)))
+			finer.append(path[index + 1])
+		path = finer
+		offset *= 0.6
+		length *= 0.5
+	return path
+
+
+## Pita selebar `width` ke tiap sisi: cahaya berwarna yang memudar ke tepi dan inti putih yang meruncing.
+func _draw_bolt(tool: SurfaceTool, path: PackedVector3Array, width: float) -> void:
+	var view: Vector3 = _get_view().z
+	var glow: Color = _accent if _accent.s > 0.2 else _color
+	var sides: PackedVector3Array = []
+	for index: int in path.size():
+		var along: Vector3 = path[mini(index + 1, path.size() - 1)] - path[maxi(index - 1, 0)]
+		sides.append(along.cross(view).normalized() * lerpf(1.0, 0.45, float(index) / path.size()))
+	for index: int in path.size() - 1:
+		for edge: float in [-1.0, 1.0]:
+			for layer: int in 2:
+				var reach: float = width * edge * (1.0 if layer == 0 else BOLT_CORE)
+				var inner: Color = Color(glow, 0.6) if layer == 0 else Color.WHITE
+				var outer: Color = Color(glow, 0.0) if layer == 0 else Color.WHITE
+				var corners: Array[Vector3] = [
+					path[index], path[index + 1],
+					path[index] + sides[index] * reach, path[index + 1] + sides[index + 1] * reach]
+				for corner: int in [0, 1, 2, 2, 1, 3]:
+					tool.set_color(inner if corner < 2 else outer)
+					tool.add_vertex(corners[corner])
+
+
+## Percikan listrik kecil yang melompat-lompat di sekitar `center` selama `seconds`. Bila `followed`
+## diisi (ID sprite), titiknya mengikuti sprite itu dan berhenti saat ia hilang.
+func _crackle(center: Vector3, radius: float, seconds: float, followed: int = 0) -> void:
+	for step: int in ceili(seconds / ARC_SECONDS):
+		if followed != 0:
+			var sprite: Sprite3D = instance_from_id(followed) as Sprite3D
+			if sprite == null or sprite.is_queued_for_deletion():
+				return
+			center = sprite.global_position
+		var view: Basis = _get_view()
+		for index: int in 2:
+			var angle: float = randf() * TAU
+			var start: Vector3 = Vector3(cos(angle), sin(angle), 0.0) * radius
+			var end: Vector3 = start.rotated(Vector3.BACK, randf_range(0.7, 1.9)) * randf_range(0.6, 1.2)
+			_add_strike(
+				center + view * start, center + view * end, ARC_WIDTH, 0.03, 0.08, false)
+		await _wait(ARC_SECONDS)
+
+
+## Percikan listrik yang mengikuti `sprite` sampai ia hilang; hanya untuk sihir petir.
+func _electrify(sprite: Sprite3D, seconds: float) -> void:
+	if not _is_electric:
+		return
+	_crackle(
+		sprite.global_position, sprite.pixel_size * sprite.texture.get_width() * 0.45, seconds,
+		sprite.get_instance_id())
+
+
+## Sambaran dari langit ke kaki target.
+func _add_sky_strike(point: Vector3, width: float) -> void:
+	_add_lightning(
+		point + Vector3(randf_range(-0.6, 0.6), SKY_HEIGHT, 0.0), point + Vector3.UP * 0.05, width)
+	_add_light(point, 7.0)
+
+
+## Listrik menjalar di tanah dan di badan target sesudah sihir petir mengenainya.
+func _add_shock(point: Vector3) -> void:
+	var reach: float = 0.9 * _get_soft_scale()
+	for index: int in SHOCK_RAYS:
+		var angle: float = index * TAU / SHOCK_RAYS + randf_range(-0.3, 0.3)
+		var tip: Vector3 = point + Vector3(cos(angle), 0.05, sin(angle)) * reach
+		_add_lightning(point + Vector3.UP * GROUND_HEIGHT, tip, ARC_WIDTH * 1.3)
+	_crackle(point + Vector3.UP * BODY_HEIGHT, 0.45, 0.6)
 
 
 func _add_segment(from: Vector3, to: Vector3, radius: float, color: Color) -> MeshInstance3D:

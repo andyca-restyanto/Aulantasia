@@ -1,7 +1,7 @@
 class_name FlagBarrier
 extends StaticBody3D
 ## Penghalang yang hanya ada selama syarat flag cerita terpenuhi (mis. gerbang tertutup atau dinding
-## kabut). Berbeda dengan FlagVisibility, badan padatnya ikut muncul dan hilang.
+## kabut). Seperti FlagVisibility, tetapi ia sendiri badan padatnya.
 
 @export var required_flag: String = ""
 @export var blocked_by_flag: String = ""

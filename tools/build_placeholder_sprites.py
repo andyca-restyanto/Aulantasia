@@ -220,6 +220,10 @@ def to_path(assets: dict, key: str) -> Path | None:
     return Path(value.removeprefix("res://")) if value else None
 
 
+def sibling_overworld(walk: Path) -> Path:
+    return walk.with_name(walk.stem.removesuffix("_sheet") + "_overworld_sheet.png")
+
+
 def main() -> None:
     global PREFIXES
     parser = argparse.ArgumentParser(description="Membuat sprite sementara.")
@@ -245,6 +249,9 @@ def main() -> None:
                 walk.stem.removesuffix("_sheet") == overworld.stem.removesuffix("_overworld_sheet"))
             if is_own_sheet and overworld.exists():
                 walks.append((overworld, walk))
+            elif not overworld and sibling_overworld(walk).exists():
+                # Mis. anak Howlfen, yang sheet petanya ada tetapi tidak ditulis di JSON supaya `proportion` berlaku.
+                walks.append((sibling_overworld(walk), walk))
             elif walk.stem == f"{entry['id']}_sheet":
                 # Sheet pinjaman dibuat oleh pemiliknya, jadi tidak boleh ditimpa boneka.
                 dolls.append((walk, entry["name"]))

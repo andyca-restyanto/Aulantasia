@@ -7,6 +7,9 @@ extends SpellVfxParts
 
 const GOLDEN_ANGLE: float = 2.399963
 const SERPENT_SEGMENTS: int = 11
+## Awan petir punya ukuran sendiri; `size`-nya adalah tebal petir.
+const CLOUD_WIDTH: float = 0.75
+const STORM_CLOUD: Color = Color(0.3, 0.33, 0.45)
 
 
 ## `false` bila `vfx_type`-nya bukan salah satu gerakan di sini.
@@ -120,6 +123,7 @@ func _play_orbit(points: Array[Vector3]) -> void:
 		for index: int in count:
 			var sprite: Sprite3D = _add_sprite(
 				_get_texture(), _color if index % 2 == 0 else _accent, _get_size(), spot)
+			_electrify(sprite, seconds)
 			var tween: Tween = create_tween()
 			tween.tween_method(func(progress: float) -> void:
 				var angle: float = index * TAU / count + progress * TAU * 1.5
@@ -194,13 +198,20 @@ func _play_cage(points: Array[Vector3]) -> void:
 		for index: int in count:
 			var angle: float = index * TAU / count
 			_after(index * 0.035, func() -> void:
+				var foot: Vector3 = spot + Vector3(cos(angle), 0.0, sin(angle)) * 0.85
+				if _is_electric:
+					_add_lightning(foot + Vector3.UP * _get_height(), foot)
+					return
 				_add_column(
-					spot + Vector3(cos(angle), 0.0, sin(angle)) * 0.85, _get_size(), _get_height(),
+					foot, _get_size(), _get_height(),
 					_color if index % 2 == 0 else _accent, 0.1, 0.7, is_solid)
 				_add_flare(spot + Vector3(cos(angle), 0.35, sin(angle)) * Vector3(0.85, 1.0, 0.85)))
 	await _wait(count * 0.035 + 0.22)
 	for spot: Vector3 in _get_spots(points):
 		_add_ring(spot, _accent, 1.3, 0.2, 0.25)
+		if _is_electric:
+			_add_sky_strike(spot, _get_size() * BOLT_GLOW * 1.5)
+			continue
 		_add_column(spot, _get_size() * 2.2, _get_height() * 1.5, _color, 0.1, 0.4)
 		_add_light(spot, 6.0)
 	await _wait(0.15)
@@ -253,6 +264,13 @@ func _play_boomerang(from: Vector3, points: Array[Vector3]) -> void:
 	path.append(path.back() + direction * 1.1 + Vector3.UP * 0.35)
 	var sprite: Sprite3D = _add_turned(_get_texture(), _color, _get_size(), from, 0.0)
 	_leave_trail(sprite, _accent, _get_seconds() * 2.0)
+	_electrify(sprite, _get_seconds() * 2.0)
+	if _is_electric:
+		# Bola listriknya menyambar target berikutnya setiap kali lewat.
+		for index: int in points.size():
+			_after(
+				_get_seconds() * index / (path.size() - 1),
+				_add_lightning.bind(path[index], path[index + 1], 0.16))
 	var tween: Tween = create_tween()
 	tween.tween_method(func(progress: float) -> void:
 		sprite.global_position = _sample(path, progress)
@@ -468,6 +486,7 @@ func _play_hover(points: Array[Vector3]) -> void:
 				ratio * 0.75, _get_height() - ratio * ratio * 0.35, 0.0)
 			var blade: Sprite3D = _add_turned(
 				_get_texture(), _color if index % 2 == 0 else _accent, _get_size(), start, angle)
+			_electrify(blade, 0.8)
 			var full: Vector3 = blade.scale
 			blade.scale = full * 0.05
 			var tween: Tween = create_tween()
@@ -479,6 +498,9 @@ func _play_hover(points: Array[Vector3]) -> void:
 				).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 			tween.tween_callback(_add_sparks.bind(point, _accent, 8, 0.25, 2.4))
 			tween.tween_callback(_add_ring.bind(point, _color, 0.2, 0.9, 0.25))
+			if _is_electric:
+				tween.tween_callback(_add_sky_strike.bind(
+					point + Vector3(ratio * 0.25, 0.0, 0.0), 0.22))
 			tween.tween_interval(0.12)
 			tween.tween_property(blade, "modulate:a", 0.0, 0.18)
 			tween.tween_callback(blade.queue_free)
@@ -541,11 +563,12 @@ func _play_twister(from: Vector3, points: Array[Vector3]) -> void:
 	var center: Vector3 = _get_center(points)
 	var start: Vector3 = Vector3(from.x, 0.0, from.z)
 	var radius: float = _get_spread(points, center) * 0.6 + 0.55
+	var color: Color = STORM_CLOUD.lightened(0.1) if _is_electric else _color
 	var seconds: float = _get_seconds()
 	var count: int = _get_count()
 	for index: int in count:
 		var sprite: Sprite3D = _add_sprite(
-			_get_texture(), _color if index % 3 > 0 else _accent, _get_size(), start)
+			_get_texture(), color if index % 3 > 0 else _accent, _get_size(), start)
 		var ratio: float = float(index) / count
 		var tween: Tween = create_tween()
 		tween.tween_method(func(progress: float) -> void:
@@ -559,6 +582,12 @@ func _play_twister(from: Vector3, points: Array[Vector3]) -> void:
 		tween.tween_callback(sprite.queue_free)
 	for step: int in 5:
 		_add_ring(start.lerp(center, step / 4.0), _accent, 0.7, 0.2, 0.35)
+		if _is_electric:
+			for index: int in 2:
+				var foot: Vector3 = start.lerp(center, step / 4.0) + _get_scatter(radius, 0.4)
+				_add_lightning(
+					foot + Vector3(randf_range(-0.4, 0.4), _get_height() + 0.6, 0.0), foot, 0.17)
+			_add_light(start.lerp(center, step / 4.0), 5.0)
 		await _wait(seconds * 0.18)
 
 
@@ -600,6 +629,7 @@ func _play_implosion(points: Array[Vector3]) -> void:
 			_fly(mote, core, seconds * 0.55, seconds * 0.4 * index / _get_count(), Tween.EASE_IN)
 		var orb: Sprite3D = _add_sprite(ORB_TEXTURE, Color(_accent.darkened(0.75), 1.0), 0.8 * _scale, core)
 		orb.scale = Vector3.ONE * 0.05
+		_electrify(orb, seconds)
 		var tween: Tween = create_tween()
 		tween.tween_property(orb, "scale", Vector3.ONE, seconds * 0.9)
 		tween.tween_property(orb, "scale", Vector3.ONE * 0.05, seconds * 0.1)
@@ -694,6 +724,7 @@ func _play_swoop(from: Vector3, points: Array[Vector3]) -> void:
 	var bird: Sprite3D = _add_turned(
 		_get_texture(), _color, _get_size(), from, _get_screen_angle(from, top) if is_aimed else 0.0)
 	_leave_trail(bird, _accent, seconds * 1.5)
+	_electrify(bird, seconds)
 	var tween: Tween = create_tween()
 	tween.tween_property(bird, "global_position", top, seconds * 0.5).set_trans(Tween.TRANS_QUAD).set_ease(
 		Tween.EASE_OUT)
@@ -707,6 +738,8 @@ func _play_swoop(from: Vector3, points: Array[Vector3]) -> void:
 	await _wait(seconds * 0.9)
 	for point: Vector3 in points:
 		_add_crater(point, 0.5 * _get_soft_scale())
+		if _is_electric:
+			_add_sky_strike(point, 0.28)
 	for index: int in _get_count():
 		_add_ring(center, _accent, 0.3, 1.2 + index * 0.6, 0.4, index * 0.07)
 
@@ -739,6 +772,7 @@ func _play_press(points: Array[Vector3]) -> void:
 		var block: Sprite3D = _add_turned(
 			_get_texture(), _color if side < 0.0 else _accent, _get_size(),
 			center + Vector3(side * 2.4, 0.0, 0.0), 0.0)
+		_electrify(block, seconds)
 		var tween: Tween = create_tween()
 		tween.tween_method(func(progress: float) -> void:
 			block.global_position = center + Vector3(
@@ -747,6 +781,9 @@ func _play_press(points: Array[Vector3]) -> void:
 		tween.tween_interval(0.12)
 		tween.tween_property(block, "modulate:a", 0.0, 0.2)
 		tween.tween_callback(block.queue_free)
+	if _is_electric:
+		_after(seconds * 0.45, _add_lightning.bind(
+			center + Vector3.LEFT * 2.0, center + Vector3.RIGHT * 2.0, 0.16))
 	await _wait(seconds)
 	for index: int in _get_count():
 		_add_ring(center - Vector3.UP * 0.6, _accent, 0.2, 1.2 + index * 0.5, 0.35, index * 0.06)
@@ -783,8 +820,8 @@ func _play_thundercloud(points: Array[Vector3]) -> void:
 		var place: Vector3 = center + Vector3(
 			(index - 3) / 3.0 * radius, _get_height() + (index % 2) * 0.22, -0.2)
 		var cloud: Sprite3D = _add_sprite(
-			_get_texture(), _color.darkened(0.55) if index % 2 == 0 else _color.darkened(0.3),
-			_get_size(), place + Vector3.RIGHT * (0.9 if index % 2 == 0 else -0.9))
+			_get_texture(), STORM_CLOUD if index % 2 == 0 else STORM_CLOUD.lightened(0.18),
+			CLOUD_WIDTH * _get_soft_scale(), place + Vector3.RIGHT * (0.9 if index % 2 == 0 else -0.9))
 		cloud.modulate.a = 0.0
 		var tween: Tween = create_tween()
 		tween.tween_property(cloud, "modulate:a", 0.95, 0.25)

@@ -56,7 +56,8 @@ TOWNS = {
         "boundary": ("Bush", 1.3, ["Tree", "Pine"]),
         "sun": ("Color(1, 0.84, 0.64, 1)", 1.3), "ambient": "Color(0.66, 0.74, 0.66, 1)",
         "background": "Color(0.7, 0.78, 0.66, 1)", "fog": "Color(0.78, 0.84, 0.7, 1)",
-        "decor": [("AncientTree", -12, 18.6, 0, 1.0), ("AncientTree", 13, 18.4, 40, 0.9), ("ElfHouse", 1.0, 19.0, 0, 0.8),
+        # Ek raksasa hanya di utara (`ch4_looks.py`): di selatan jalan batang dan akarnya menutupi pemain.
+        "decor": [("ElfHouse", 1.0, 19.0, 0, 0.8),
                   ("Tent", 24.0, -9.0, 0, 1.0), ("RedMarker", 21.6, -7.4, 0, 1.0), ("Stump", -27.0, 17.0, 0, 1.0),
                   ("LogPile", -28.0, -9.0, 0, 1.0), ("Well", -9.0, 5.9, 0, 0.8), ("FallenLog", 24.0, 18.0, 20, 1.0)],
         # Sub-story Wren (missable, terkunci saat `ch4_ledger_found`): Wren menunggu di jalan utama, tali busur

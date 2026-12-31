@@ -122,7 +122,7 @@ func _see_off(leaver: DialogueActor, waits: bool, is_walking: bool) -> void:
 	var dialogue_id: String = _dialogue_id
 	while (
 			waits and _dialogue_id == dialogue_id and _find_twin(leaver) == null
-			and (_is_companion(leaver.npc_id) or _speaks_later(leaver.npc_id))):
+			and (_is_staying(leaver.npc_id) or _speaks_later(leaver.npc_id))):
 		if not await _tick(leaver):
 			return
 	# Dialog sambungan, flag, dan NPC barunya baru lengkap satu dua frame kemudian.
@@ -135,7 +135,7 @@ func _see_off(leaver: DialogueActor, waits: bool, is_walking: bool) -> void:
 	var twin: Node3D = _find_twin(leaver)
 	if twin != null:
 		await _hand_over(leaver, twin)
-	elif _is_companion(leaver.npc_id):
+	elif _is_companion(leaver.npc_id) or GameState.get_pending_party_choice() == leaver.npc_id:
 		await _join_party(leaver)
 	elif leaver.has_meta(GOAL_META):
 		var goal: Vector3 = leaver.get_meta(GOAL_META)
@@ -188,6 +188,12 @@ func _is_companion(npc_id: String) -> bool:
 	return not display_name.is_empty() and party.any(
 		func(member_id: String) -> bool:
 			return not member_id.is_empty() and _get_display_name(member_id) == display_name)
+
+
+## Tetap di tempat sampai dialognya selesai: rekan, juga rekrutan baru yang belum masuk barisan karena party
+## penuh atau yang bertugas di markas. Tanpa ini ia sudah pergi sebelum disambut.
+func _is_staying(npc_id: String) -> bool:
+	return _is_companion(npc_id) or GameState.is_recruited(npc_id)
 
 
 func _get_display_name(npc_id: String) -> String:

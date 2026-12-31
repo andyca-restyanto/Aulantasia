@@ -47,7 +47,8 @@ func _is_present() -> bool:
 
 func _refresh_presence() -> void:
 	visible = _is_present()
-	for shape: Node in find_children("*", "CollisionShape3D"):
+	# `owned` = false: benda yang dipasang lewat kode (StoryStageSpawner) tidak punya pemilik.
+	for shape: Node in find_children("*", "CollisionShape3D", true, false):
 		shape.set_deferred(&"disabled", not visible)
 
 

@@ -19,7 +19,13 @@ Peta, dungeon, bos, War Battle, dan jumlah story sama di kedua jalur. Di Jalur K
 
 ## 2. Rekrutan: 20 (11 petarung, 9 spesialis markas)
 
-17 dari Central, Timur, dan Selatan; 3 dari pembebasan Barat. Semuanya direkrut lewat cerita utama, jadi tidak ada yang bisa terlewat. Tidak ada nama yang sama dengan NPC, kecuali Isolde yang memang tokoh lama (Chapter 2).
+17 dari Central, Timur, dan Selatan; 3 dari pembebasan Barat. Tidak ada yang bisa terlewat.
+
+- **Lewat cerita utama (5):** Aveline, Seraphine, Leoric, Samir, dan Isolde. Di Jalur Kursi Kosong hanya Aveline dan Isolde.
+- **Dicari sendiri oleh pemain (15):** semua yang lain. Cerita utama tidak mensyaratkan dan tidak mengarahkan pemain kepada mereka. Cassian hanya berkata bahwa orang hebat mungkin juga tinggal di kota lain. Pencariannya bisa dikerjakan kapan saja, juga setelah chapter tamat.
+- **Petunjuk story wajib:** panel tujuan, Cassian, dan meja peta di Balairung selalu menyebut orang dan kota tujuan story 2, 7, 8, dan 10.
+- **Ysmay** di markas menyebut tempat rekrutan yang belum ditemukan, setelah empat story wajib Babak 1 selesai.
+ Tidak ada nama yang sama dengan NPC, kecuali Isolde yang memang tokoh lama (Chapter 2).
 
 | No. | Nama | Asal | Peran | Harus membawa |
 |---|---|---|---|---|
@@ -68,7 +74,7 @@ Terkunci pada pemiliknya, tidak dijual, dan tidak bisa dilepas.
 
 ## 3. Tiga puluh story utama
 
-**Babak 1: Panggilan (1-14).** Story 2-13 bebas urutannya. Story 14 terbuka setelah semuanya selesai.
+**Babak 1: Panggilan (1-14).** Yang wajib hanya story 2, 7, 8, dan 10, bebas urutannya; story 14 terbuka setelah keempatnya selesai. Story 3, 4, 5, 6, 9, 11, 12, dan 13 opsional dan ditemukan sendiri oleh pemain. Nama yang bertanda (o) di kolom Rekrut juga opsional: ajakannya terpisah dari ceritanya.
 
 | Story | Tempat | Isi | Rekrut |
 |---|---|---|---|
@@ -78,10 +84,10 @@ Terkunci pada pemiliknya, tidak dijual, dan tidak bisa dilepas.
 | 4 | Caelum-Spire | Sihir murid Vespera lepas kendali | Cyrille |
 | 5 | Gildencross | Lagu yang menyimpan sandi dari Barat | Melisande |
 | 6 | Howlfen | Vargha dituduh menyerang desa, padahal pelakunya mata-mata | Vargha |
-| 7 | Oakhaven Hollow, Eastwatch | Perawat yang bisa membangkitkan orang diburu Zepharion | Seraphine, Lunette |
-| 8 | Dawnspire, Sunscar | Bekas prajurit Regent ingin menebus kesalahannya | Leoric, Ysmay |
+| 7 | Oakhaven Hollow, Eastwatch | Perawat yang bisa membangkitkan orang diburu Zepharion | Seraphine, Lunette (o) |
+| 8 | Dawnspire, Sunscar | Bekas prajurit Regent ingin menebus kesalahannya | Leoric, Ysmay (o) |
 | 9 | Burrowdeep, Brineport | Ditipu Kobold, lalu diuji pelatih tua | Rikkit, Madoc |
-| 10 | Meridian Gate, Dustmarch | Memburu perwira yang membakar kafilah | Fabrizio, Samir |
+| 10 | Meridian Gate, Dustmarch | Memburu perwira yang membakar kafilah | Fabrizio (o), Samir |
 | 11 | Deepanvil, Cinderhold | Kapak leluhur diperebutkan dua klan | Thyra |
 | 12 | Palmreach, Willowmere | Tabib yang pernah meracik obat untuk Dewan Zepharion | Hollis |
 | 13 | Ravenholt, Amberfield | Tahanan yang takut pada Rune-nya sendiri; bendera pasukan dijahit | Evander, Sabela |
@@ -98,7 +104,7 @@ Terkunci pada pemiliknya, tidak dijual, dan tidak bisa dilepas.
 | 19 | Vaelen | Garrick pulang ke kota yang ketakutan | |
 | 20 | Makam Penunggang | **Dungeon dan bos 2**; pesan terakhir Roderic | |
 | 21 | Jembatan Vaelen | Menyelamatkan sandera, **didahului pilihan penentu** | |
-| 22 | Vaelen | **War Battle 2** | Brenna |
+| 22 | Vaelen | **War Battle 2** | Brenna (o) |
 | 23 | Aethelgard | Isolde dijadwalkan dihukum mati | |
 | 24 | Bengkel Dalam | **Dungeon**; suku cadang meriam dirusak | |
 | 25 | Bengkel Dalam | **Bos 3**; Isolde dibebaskan | |
@@ -106,7 +112,7 @@ Terkunci pada pemiliknya, tidak dijual, dan tidak bisa dilepas.
 | 27 | Misstown | Masuk diam-diam; Merrick menyimpan catatan pengiriman | |
 | 28 | Kanal Bawah | **Dungeon dan bos 4**; Corvin ditemukan | |
 | 29 | Pelabuhan Misstown | **War Battle 3**, lalu duel melawan Hadrik (**bos terakhir**) | |
-| 30 | Misstown | Corvin diadili warga, dan jalan ke Utara terbuka | Merrick |
+| 30 | Misstown | Corvin diadili warga, dan jalan ke Utara terbuka | Merrick (o) |
 
 ## 4. Pilihan yang menentukan hidup Garrick
 

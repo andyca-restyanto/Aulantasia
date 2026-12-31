@@ -237,6 +237,12 @@ def lance(draw):
     polygon(draw, [(4, 15), (20, 15), (20, 10), (29, 16), (20, 21), (20, 17), (4, 16)], WHITE)
 
 
+def thunder(draw):
+    """Tombak kilat bersudut tajam, ujungnya di kanan."""
+    polygon(draw, [(0, 11), (13, 7), (11, 13), (22, 10), (20, 15), (31, 19), (15, 23), (17, 18), (6, 21), (9, 14)], BODY)
+    polygon(draw, [(5, 11), (11, 9), (9, 15), (20, 12), (18, 17), (27, 19), (18, 20), (19, 16), (9, 18), (11, 12)], WHITE)
+
+
 def cloud(draw):
     for box, tone in (((1, 12, 15, 27), EDGE), ((8, 5, 25, 24), BODY), ((17, 11, 31, 26), EDGE), ((4, 13, 14, 22), BODY), ((11, 7, 21, 17), LIGHT)):
         draw.ellipse(box, fill=tone)
@@ -245,7 +251,7 @@ def cloud(draw):
 
 SHAPES = [
     flame, meteor, crystal, snow, drop, feather, petal, leaf, rock, star, moon, sun, crown, thorn, hammer,
-    gear, sword, wing, phoenix, serpent, lotus, bubble, wisp, fang, lance, cloud]
+    gear, sword, wing, phoenix, serpent, lotus, bubble, wisp, fang, lance, cloud, thunder]
 
 
 def main():

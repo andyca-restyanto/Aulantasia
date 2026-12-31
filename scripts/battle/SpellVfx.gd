@@ -56,6 +56,7 @@ func play_cast(caster_position: Vector3, style: Dictionary, seconds: float) -> v
 		_get_texture() if _has_spell_texture() else ORB_TEXTURE, _accent,
 		DataManager.read_float(style, "charge_size", 0.3) * _scale,
 		caster_position + Vector3.UP * DataManager.read_float(style, "charge_height", BODY_HEIGHT))
+	_electrify(charge, seconds)
 	charge.scale = Vector3.ONE * 0.1
 	var tween: Tween = create_tween()
 	tween.tween_property(charge, "scale", Vector3.ONE, seconds).set_trans(
@@ -111,6 +112,9 @@ func play_impact(points: Array[Vector3]) -> void:
 		var burst: BattleEffect = BattleEffect.spawn(BURST_SCENE, self, point, _color)
 		burst.scale = Vector3.ONE * _get_soft_scale()
 		_add_ring(point, _accent, 0.2, 1.5 * _get_soft_scale(), 0.4)
+		if _is_electric:
+			_add_shock(point)
+			continue
 		if _has_spell_texture():
 			_add_pieces(point + Vector3.UP * BODY_HEIGHT)
 
@@ -151,6 +155,7 @@ func _read_spell(spell: Dictionary, color: Color) -> void:
 	if anims.has(anim_id):
 		_config.merge(DataManager.read_dict(anims, anim_id), true)
 		_accent = DataManager.read_color(_config, "accent", _accent)
+	_is_electric = DataManager.read_bool(_config, "electric", false)
 
 
 # --- Serangan ---
@@ -186,6 +191,8 @@ func _play_beam(from: Vector3, points: Array[Vector3]) -> void:
 			var target: Vector3 = point + Vector3.UP * BODY_HEIGHT
 			_add_beam(from + offset, target, _get_size(), _color, seconds)
 			_add_beam(from + offset, target, _get_size() * 0.4, _accent, seconds)
+			if _is_electric:
+				_add_lightning(from + offset, target, 0.2)
 	await _wait(seconds * 0.5)
 
 
@@ -193,7 +200,7 @@ func _play_bolt(points: Array[Vector3]) -> void:
 	for index: int in _get_count():
 		for point: Vector3 in points:
 			var sky: Vector3 = point + Vector3(
-				randf_range(-0.6, 0.6), _get_height(), randf_range(-0.3, 0.3))
+				randf_range(-0.6, 0.6), _get_height(), 0.0)
 			_add_lightning(sky, point + Vector3.UP * 0.1)
 			_add_light(point, 5.0)
 		await _wait(STAGGER_SECONDS)
