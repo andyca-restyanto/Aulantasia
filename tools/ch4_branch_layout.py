@@ -5,7 +5,8 @@ Satu baris `links` = satu sambungan dua arah, jadi pintu dan titik kembalinya se
 
 Ujung sambungan: (layar, sisi). Layar berupa nomor (jalan utama) atau ID cabang. Sisi `"W"`/`"E"` adalah
 `MapExit` di tepi layar, dan angka adalah letak X terowongan terbuka di dinding utara: `MapExit` di dalam
-mulutnya, jadi pemain pindah begitu melangkah masuk, dan titik kembalinya (`door_spawns()`) cukup jauh di
+mulutnya, jadi pemain pindah begitu melangkah masuk (layar seberangnya sebaiknya dimulai dari `"S"`, jalan
+masuk di dinding selatan, supaya arahnya sama), dan titik kembalinya (`door_spawns()`) cukup jauh di
 depannya supaya tidak bolak-balik. `lock` = flag tuas yang membuka palang jalan pintas di kedua ujungnya
 sekaligus. Bentuknya: `mine` (mulut tambang) atau `stone` (lengkung batu). Pintu keluar kota (`town`) tetap
 pintu yang ditekan (`DoorPortal3D`).
@@ -241,7 +242,7 @@ def room_north(theme, room):
 
 
 def spawn_name(side, other):
-    return {"W": "from_west", "E": "from_east"}.get(side) or f"from_{other}"
+    return {"W": "from_west", "E": "from_east", "S": "from_south"}.get(side) or f"from_{other}"
 
 
 def ends(theme, room):

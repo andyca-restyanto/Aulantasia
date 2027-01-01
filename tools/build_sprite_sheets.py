@@ -70,6 +70,7 @@ WIDE_STEMS = {
     f"{name}_battle_sheet" for name in (
         "boss_ch5_brusk", "boss_ch5_drace", "boss_ch5_ember_warden", "boss_ch5_iron_reaper", "boss_ch5_morgrund",
         "boss_ch5_rotroot", "boss_ch6_canal_mother", "boss_ch6_gray_bloom", "boss_ch6_hadrik",
+        "boss_ch6_edrun", "boss_ch6_lantern_giant", "boss_ch6_moth_queen",
         "boss_ch6_nameless_rider", "boss_ch6_second_construct", "enemy_ch6_rurik", "enemy_ch6_straub", "char_ch5_hesta", "char_ch5_varek", "char_ch6_aveline",
         "char_ch6_brenna", "char_ch6_evander", "char_ch6_leoric", "char_ch6_thyra", "char_ch6_vargha",
         "mon_ch5_war_raven")}

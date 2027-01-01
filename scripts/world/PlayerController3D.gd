@@ -169,9 +169,10 @@ func run_to(destination: Vector3, speed: float) -> void:
 ## Menoleh ke orang yang diajak bicara. Benda (peti, papan) tidak membuatnya berbalik.
 func _face_target() -> void:
 	var npc: NPCInteractable = _interaction_target as NPCInteractable
-	if npc == null or npc.npc_id.is_empty():
+	var is_person: bool = npc != null and not npc.npc_id.is_empty()
+	if not is_person and not _interaction_target is WaitingActorBody:
 		return
-	var direction: Vector3 = npc.global_position - global_position
+	var direction: Vector3 = _interaction_target.global_position - global_position
 	look(CharacterSprite3D.get_facing(Vector2(direction.x, direction.z)))
 
 

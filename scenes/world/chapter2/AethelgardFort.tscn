@@ -57,7 +57,6 @@
 [ext_resource type="Material" path="res://assets/textures/mat_charred.tres" id="charred_mat"]
 [ext_resource type="Material" path="res://assets/textures/mat_charred_cold.tres" id="cold_mat"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/CellarHatch.tscn" id="cellarhatch"]
-[ext_resource type="PackedScene" path="res://scenes/world/props/WorkshopGate.tscn" id="workshopgate"]
 [ext_resource type="Material" path="res://assets/textures/mat_rock.tres" id="style_mat_rock"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Sack.tscn" id="style_sack"]
 
@@ -1072,38 +1071,12 @@ required_flag = "ch6_started"
 [node name="CellarHatch" parent="Props/TunnelHatchTown" instance=ExtResource("cellarhatch")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.4, 0, -10.4)
 
-[node name="WorkshopGateTown" type="StaticBody3D" parent="Props"]
-script = ExtResource("40_flagbarrier")
-required_flag = "ch6_started"
-
-[node name="WorkshopGate" parent="Props/WorkshopGateTown" instance=ExtResource("workshopgate")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.3, 0, -5.6)
-
-[node name="WorkshopHatchTown" type="StaticBody3D" parent="Props"]
-script = ExtResource("40_flagbarrier")
-required_flag = "ch6_started"
-
-[node name="CellarHatch" parent="Props/WorkshopHatchTown" instance=ExtResource("cellarhatch")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.0, 0, 3.6)
-
 [node name="DoorTunnel" parent="Story" instance=ExtResource("15_doorportal3d")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.4, 0, -8.95)
 target_scene_path = "res://scenes/world/chapter6/interiors/AethelgardTunnel.tscn"
 spawn_id = "from_town"
 required_flag = "ch6_s23_started"
 blocked_by_flag = "ch6_s26_free"
-
-[node name="DoorWorkshopHatch" parent="Story" instance=ExtResource("15_doorportal3d")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.0, 0, 5.05)
-target_scene_path = "res://scenes/world/chapter6/InnerWorkshopB3.tscn"
-spawn_id = "from_town"
-required_flag = "ch6_forge_exit_open"
-
-[node name="DoorWorkshop" parent="Story" instance=ExtResource("15_doorportal3d")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.3, 0, -4.6)
-target_scene_path = "res://scenes/world/chapter6/InnerWorkshop1.tscn"
-spawn_id = "from_west"
-required_flag = "ch6_s23_done"
 
 [node name="CameraRig" parent="."]
 tilt_degrees = 19.5
@@ -1170,19 +1143,28 @@ transform = Transform3D(0.1736, 0, -0.9848, 0, 1.0000, 0, 0.9848, 0, 0.1736, -17
 transform = Transform3D(0.1563, 0, -0.8863, 0, 0.9000, 0, 0.8863, 0, 0.1563, 12.210, 0.000, -8.130)
 
 [node name="Style6" parent="Props" instance=ExtResource("33_barrel")]
-transform = Transform3D(0.5785, 0, 0.6894, 0, 0.9000, 0, -0.6894, 0, 0.5785, 15.310, 0.000, 6.680)
+transform = Transform3D(-0.9000, 0, 0.0000, 0, 0.9000, 0, -0.0000, 0, -0.9000, 10.040, 0.000, 6.680)
 
 [node name="Style7" parent="Props" instance=ExtResource("34_crate")]
-transform = Transform3D(0.9000, 0, 0.0000, 0, 0.9000, 0, -0.0000, 0, 0.9000, 14.210, 0.000, 7.630)
+transform = Transform3D(0.0000, 0, 0.9000, 0, 0.9000, 0, -0.9000, 0, 0.0000, 9.920, 0.000, 5.830)
 
 [node name="Style8" parent="Props" instance=ExtResource("33_barrel")]
-transform = Transform3D(0.9000, 0, 0.0000, 0, 0.9000, 0, -0.0000, 0, 0.9000, 13.380, 0.000, -7.480)
+transform = Transform3D(0.5785, 0, 0.6894, 0, 0.9000, 0, -0.6894, 0, 0.5785, 15.310, 0.000, 6.680)
 
-[node name="Style9" parent="Props" instance=ExtResource("33_barrel")]
-transform = Transform3D(0.5785, 0, 0.6894, 0, 0.9000, 0, -0.6894, 0, 0.5785, 20.650, 0.000, -6.630)
+[node name="Style9" parent="Props" instance=ExtResource("34_crate")]
+transform = Transform3D(0.9000, 0, 0.0000, 0, 0.9000, 0, -0.0000, 0, 0.9000, 14.210, 0.000, 7.630)
 
 [node name="Style10" parent="Props" instance=ExtResource("34_crate")]
+transform = Transform3D(0.8912, 0, 0.1253, 0, 0.9000, 0, -0.1253, 0, 0.8912, 13.350, 0.000, -6.630)
+
+[node name="Style11" parent="Props" instance=ExtResource("33_barrel")]
+transform = Transform3D(0.9000, 0, 0.0000, 0, 0.9000, 0, -0.0000, 0, 0.9000, 13.080, 0.000, -7.480)
+
+[node name="Style12" parent="Props" instance=ExtResource("33_barrel")]
+transform = Transform3D(0.5785, 0, 0.6894, 0, 0.9000, 0, -0.6894, 0, 0.5785, 20.650, 0.000, -6.630)
+
+[node name="Style13" parent="Props" instance=ExtResource("34_crate")]
 transform = Transform3D(0.0000, 0, 0.9000, 0, 0.9000, 0, -0.9000, 0, 0.0000, 16.440, 0.000, 6.680)
 
-[node name="Style11" parent="Props" instance=ExtResource("34_crate")]
+[node name="Style14" parent="Props" instance=ExtResource("34_crate")]
 transform = Transform3D(0.8912, 0, 0.1253, 0, 0.9000, 0, -0.1253, 0, 0.8912, 21.710, 0.000, 6.680)

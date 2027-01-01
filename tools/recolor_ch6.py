@@ -80,6 +80,7 @@ MONSTERS = {
     "boss_ch6_canal_mother": ("mon_ch3_sluice_lamprey", 0.96, 0.75, 0.8),
     "boss_ch6_hadrik": ("boss_ch3_northwatch_warden", 0.11, 0.6, 0.72),
     "boss_ch6_gray_bloom": ("boss_ch5_rotroot", 0.78, 0.55, 1.0),
+    # Tiga bos menara suar (cerita pembagian tim).
 }
 
 

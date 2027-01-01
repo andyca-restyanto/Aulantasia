@@ -32,13 +32,13 @@ LAYOUT = {
     "level": (24, 25), "encounter": "random_ch5_driftwood_dam", "table": TABLE,
     "titles": {"a": "Gubuk Penebang", "b": "Terowongan Arus"},
     "links": [
-        ((2, -4.0), ("a1", "W"), {}),
+        ((2, -4.0), ("a1", "S"), {}),
         (("a1", "E"), ("a2", "W"), {}),
         (("a2", "E"), ("a3", "W"), {}),
-        ((3, 8.0), ("b1", "W"), {}),
+        ((3, 8.0), ("b1", "S"), {}),
         (("b1", "E"), ("b2", "W"), {}),
         (("b2", "E"), ("b3", "W"), {}),
-        (("a3", 4.0), ("b1", 3.0), {"lock": "ch5_dam_winch", "inspect": "inspect_ch5_dam_shortcut_locked"}),
+        (("a3", "E"), ("b1", "W"), {"lock": "ch5_dam_winch", "inspect": "inspect_ch5_dam_shortcut_locked"}),
     ],
     "town": {"room": "b3", "x": 3.0, "flag": "ch5_dam_exit_open", "bar": "field_ch5_dam_exit_bar",
              "scene": "MeridianGate", "map": "southern_gate", "spawn": "from_dam_hatch", "position": (0.3, 12.2)},
@@ -73,21 +73,21 @@ dungeon.LAMPS["dam"] = "Lamp.tscn"
 branch.BRANCHES["dam"] = LAYOUT
 
 GRANARY_TABLE = "ch5_sealed_granary"
-AMBERFIELD = "res://scenes/world/chapter4/Amberfield.tscn"
+SOUTH_MAP = "res://scenes/world/chapter4/SouthernMap.tscn"  # dungeon di luar kota dimasuki dari Peta Benua
 GRANARY = {
     "level": (25, 26), "encounter": "random_ch5_sealed_granary", "table": GRANARY_TABLE,
     "titles": {"a": "Gudang Upeti", "b": "Lorong Tikus"},
     "links": [
-        ((2, 6.0), ("a1", "W"), {}),
+        ((2, 6.0), ("a1", "S"), {}),
         (("a1", "E"), ("a2", "W"), {}),
         (("a2", "E"), ("a3", "W"), {}),
-        ((3, -6.0), ("b1", "W"), {}),
+        ((3, -6.0), ("b1", "S"), {}),
         (("b1", "E"), ("b2", "W"), {}),
         (("b2", "E"), ("b3", "W"), {}),
-        (("a3", 3.0), ("b1", 5.0), {"lock": "ch5_granary_winch", "inspect": "inspect_ch5_granary_shortcut_locked"}),
+        (("a3", "E"), ("b1", "W"), {"lock": "ch5_granary_winch", "inspect": "inspect_ch5_granary_shortcut_locked"}),
     ],
     "town": {"room": "b3", "x": 2.0, "flag": "ch5_granary_exit_open", "bar": "field_ch5_granary_exit_bar",
-             "scene": "Amberfield", "map": "southern_amberfield", "spawn": "from_granary_hatch", "position": (0.3, 12.2)},
+             "scene": "SouthernMap", "spawn": "southern_sealed_granary"},
     "rooms": {
         "a1": {"half": 15, "north": 6.0, "partitions": [(-3.0, -6.0, 0.6)],
                "props": [("Crate", -8.0, -4.4, 0), ("Crate", -6.8, -4.6, 20), ("Sack", 1.0, 3.2, 0), ("Barrel", 9.0, -4.4, 0)]},
@@ -125,16 +125,16 @@ ROOTS = {
     "level": (26, 27), "encounter": "random_ch5_willow_roots", "table": ROOTS_TABLE,
     "titles": {"a": "Pondok Penjaga Danau", "b": "Sumur Akar"},
     "links": [
-        ((2, -6.0), ("a1", "W"), {}),
+        ((2, -6.0), ("a1", "S"), {}),
         (("a1", "E"), ("a2", "W"), {}),
         (("a2", "E"), ("a3", "W"), {}),
-        ((3, 6.0), ("b1", "W"), {}),
+        ((3, 6.0), ("b1", "S"), {}),
         (("b1", "E"), ("b2", "W"), {}),
         (("b2", "E"), ("b3", "W"), {}),
-        (("a3", 4.0), ("b1", 1.0), {"lock": "ch5_roots_winch", "inspect": "inspect_ch5_roots_shortcut_locked"}),
+        (("a3", "E"), ("b1", "W"), {"lock": "ch5_roots_winch", "inspect": "inspect_ch5_roots_shortcut_locked"}),
     ],
     "town": {"room": "b3", "x": 2.4, "flag": "ch5_roots_exit_open", "bar": "field_ch5_roots_exit_bar",
-             "scene": "Willowmere", "map": "southern_willowmere", "spawn": "from_roots_hatch", "position": (0.3, 12.2)},
+             "scene": "SouthernMap", "spawn": "southern_willow_roots"},
     "rooms": {
         "a1": {"half": 16, "north": 6.0, "channels": [3.0],
                "props": [("FishingNet", -9.0, -4.4, 0), ("Stump", -4.0, 3.2, 0), ("Barrel", 10.0, -4.4, 0)]},
@@ -170,16 +170,16 @@ RUINS = {
     "level": (26, 27), "encounter": "random_ch5_waystone_ruins", "table": RUINS_TABLE,
     "titles": {"a": "Ruang Para Penjaga", "b": "Lorong Angin"},
     "links": [
-        ((2, 6.0), ("a1", "W"), {}),
+        ((2, 6.0), ("a1", "S"), {}),
         (("a1", "E"), ("a2", "W"), {}),
         (("a2", "E"), ("a3", "W"), {}),
-        ((3, -6.0), ("b1", "W"), {}),
+        ((3, -6.0), ("b1", "S"), {}),
         (("b1", "E"), ("b2", "W"), {}),
         (("b2", "E"), ("b3", "W"), {}),
-        (("a3", 4.0), ("b1", 1.0), {"lock": "ch5_ruins_winch", "inspect": "inspect_ch5_ruins_shortcut_locked"}),
+        (("a3", "E"), ("b1", "W"), {"lock": "ch5_ruins_winch", "inspect": "inspect_ch5_ruins_shortcut_locked"}),
     ],
     "town": {"room": "b3", "x": 2.4, "flag": "ch5_ruins_exit_open", "bar": "field_ch5_ruins_exit_bar",
-             "scene": "Dustmarch", "map": "southern_dustmarch", "spawn": "from_ruins_hatch", "position": (0.3, 12.2)},
+             "scene": "SouthernMap", "spawn": "southern_waystone_ruins"},
     "rooms": {
         "a1": {"half": 15, "north": 6.2, "partitions": [(3.0, -1.2, 4.6)],
                "props": [("Waystone", -8.0, -4.6, 0), ("Rock", -3.0, 3.2, 40), ("Waystone", 9.0, -4.6, 0)]},
@@ -215,16 +215,16 @@ FURNACE = {
     "level": (28, 29), "encounter": "random_ch5_first_furnace", "table": FURNACE_TABLE,
     "titles": {"a": "Gudang Cetakan", "b": "Lorong Pendingin"},
     "links": [
-        ((2, -5.0), ("a1", "W"), {}),
+        ((2, -5.0), ("a1", "S"), {}),
         (("a1", "E"), ("a2", "W"), {}),
         (("a2", "E"), ("a3", "W"), {}),
-        ((3, 5.0), ("b1", "W"), {}),
+        ((3, 5.0), ("b1", "S"), {}),
         (("b1", "E"), ("b2", "W"), {}),
         (("b2", "E"), ("b3", "W"), {}),
-        (("a3", 4.0), ("b1", 2.0), {"lock": "ch5_furnace_winch", "inspect": "inspect_ch5_furnace_shortcut_locked"}),
+        (("a3", "E"), ("b1", "W"), {"lock": "ch5_furnace_winch", "inspect": "inspect_ch5_furnace_shortcut_locked"}),
     ],
     "town": {"room": "b3", "x": 2.4, "flag": "ch5_furnace_exit_open", "bar": "field_ch5_furnace_exit_bar",
-             "scene": "Cinderhold", "map": "southern_cinderhold", "spawn": "from_furnace_hatch", "position": (0.3, 12.2)},
+             "scene": "SouthernMap", "spawn": "southern_first_furnace"},
     "rooms": {
         "a1": {"half": 16, "north": 6.0, "channels": [4.0],
                "props": [("OrePile", -9.0, -4.4, 0), ("Minecart", -3.4, 3.0, 90), ("Anvil", 10.0, -4.4, 0)]},
@@ -261,13 +261,13 @@ HALLS = {
     "level": (29, 30), "encounter": "random_ch5_thousand_hammers", "table": HALLS_TABLE,
     "titles": {"a": "Makam Para Penepat", "b": "Sumur Rantai"},
     "links": [
-        ((2, -5.0), ("a1", "W"), {}),
+        ((2, -5.0), ("a1", "S"), {}),
         (("a1", "E"), ("a2", "W"), {}),
         (("a2", "E"), ("a3", "W"), {}),
-        ((3, 5.0), ("b1", "W"), {}),
+        ((3, 5.0), ("b1", "S"), {}),
         (("b1", "E"), ("b2", "W"), {}),
         (("b2", "E"), ("b3", "W"), {}),
-        (("a3", 4.0), ("b1", 2.0), {"lock": "ch5_halls_winch", "inspect": "inspect_ch5_halls_shortcut_locked"}),
+        (("a3", "E"), ("b1", "W"), {"lock": "ch5_halls_winch", "inspect": "inspect_ch5_halls_shortcut_locked"}),
     ],
     "town": {"room": "b3", "x": 2.4, "flag": "ch5_halls_exit_open", "bar": "field_ch5_halls_exit_bar",
              "scene": "Deepanvil", "map": "southern_deepanvil", "spawn": "from_halls_hatch", "position": (0.3, 12.2)},
@@ -307,13 +307,13 @@ SHIPYARD = {
     "level": (30, 31), "encounter": "random_ch5_coral_shipyard", "table": SHIPYARD_TABLE,
     "titles": {"a": "Gudang Layar", "b": "Kanal Penyelundup"},
     "links": [
-        ((2, -5.0), ("a1", "W"), {}),
+        ((2, -5.0), ("a1", "S"), {}),
         (("a1", "E"), ("a2", "W"), {}),
         (("a2", "E"), ("a3", "W"), {}),
-        ((3, 5.0), ("b1", "W"), {}),
+        ((3, 5.0), ("b1", "S"), {}),
         (("b1", "E"), ("b2", "W"), {}),
         (("b2", "E"), ("b3", "W"), {}),
-        (("a3", 4.0), ("b1", 2.0), {"lock": "ch5_shipyard_winch", "inspect": "inspect_ch5_shipyard_shortcut_locked"}),
+        (("a3", "E"), ("b1", "W"), {"lock": "ch5_shipyard_winch", "inspect": "inspect_ch5_shipyard_shortcut_locked"}),
     ],
     "town": {"room": "b3", "x": 2.4, "flag": "ch5_shipyard_exit_open", "bar": "field_ch5_shipyard_exit_bar",
              "scene": "Palmreach", "map": "southern_palmreach", "spawn": "from_shipyard_hatch", "position": (0.3, 12.2)},
@@ -353,13 +353,13 @@ FORTRESS = {
     "level": (31, 32), "encounter": "random_ch5_raven_fortress", "table": FORT_TABLE,
     "titles": {"a": "Kandang Gagak", "b": "Lumbung Rampasan"},
     "links": [
-        ((2, -5.0), ("a1", "W"), {}),
+        ((2, -5.0), ("a1", "S"), {}),
         (("a1", "E"), ("a2", "W"), {}),
         (("a2", "E"), ("a3", "W"), {}),
-        ((3, 5.0), ("b1", "W"), {}),
+        ((3, 5.0), ("b1", "S"), {}),
         (("b1", "E"), ("b2", "W"), {}),
         (("b2", "E"), ("b3", "W"), {}),
-        (("a3", 4.0), ("b1", 2.0), {"lock": "ch5_fort_winch", "inspect": "inspect_ch5_fort_shortcut_locked"}),
+        (("a3", "E"), ("b1", "W"), {"lock": "ch5_fort_winch", "inspect": "inspect_ch5_fort_shortcut_locked"}),
     ],
     "town": {"room": "b3", "x": 2.4, "flag": "ch5_fort_exit_open", "bar": "field_ch5_fort_exit_bar",
              "scene": "Ravenholt", "map": "southern_ravenholt", "spawn": "from_fort_hatch", "position": (0.3, 12.2)},
@@ -439,9 +439,10 @@ def screen(n, theme="dam"):
 
 
 def path_screen(n, encounters=True, theme="dam", entrance=(TOWN, "from_dam")):
-    west = entrance if n == 1 else (screen(n - 1, theme), "from_east")
+    west = None if n == 1 else (screen(n - 1, theme), "from_east")
     east = (screen(n + 1, theme), "from_west") if n < 6 else None
-    return cliff_path(n, west, east, encounters, theme)
+    # Semua dungeon Chapter 5 dan 6 dimasuki dengan berjalan ke atas, jadi layar pertamanya dimulai dari bawah.
+    return cliff_path(n, west, east, encounters, theme, south_entry=entrance if n == 1 else None)
 
 
 def build_1():
@@ -514,7 +515,7 @@ def build_6():
 
 
 def granary_screen(n, encounters=True):
-    s = path_screen(n, encounters, "granary", (AMBERFIELD, "from_granary"))
+    s = path_screen(n, encounters, "granary", (SOUTH_MAP, "southern_sealed_granary"))
     dungeon.lamps(s, "Light", "Torch.tscn")
     return s
 
@@ -619,7 +620,7 @@ def build_granary_6():
 
 
 def roots_screen(n, encounters=True):
-    s = path_screen(n, encounters, "roots", (WILLOWMERE, "from_roots"))
+    s = path_screen(n, encounters, "roots", (SOUTH_MAP, "southern_willow_roots"))
     dungeon.lamps(s, "Light", "Lamp.tscn")
     return s
 
@@ -745,7 +746,7 @@ def build_upstream():
 
 
 def ruins_screen(n, encounters=True):
-    s = path_screen(n, encounters, "waystone", (DUSTMARCH, "from_ruins"))
+    s = path_screen(n, encounters, "waystone", (SOUTH_MAP, "southern_waystone_ruins"))
     dungeon.lamps(s, "Light", "Lamp.tscn")
     return s
 
@@ -886,7 +887,7 @@ def build_dunes():
 
 
 def furnace_screen(n, encounters=True):
-    s = path_screen(n, encounters, "furnace", (CINDERHOLD, "from_furnace"))
+    s = path_screen(n, encounters, "furnace", (SOUTH_MAP, "southern_first_furnace"))
     dungeon.lamps(s, "Light", "Torch.tscn")
     lava_glow(s, [(x, 5.6) for x in (-14.0, 0.0, 14.0)])
     return s
@@ -1419,7 +1420,7 @@ def build_raven_hill():
     """Jalan naik di balik gerbang barat, dan pintu Benteng Gagak (5.8.7)."""
     s = cliff_path(1, None, (RAVENHOLT, "from_hill"), False, "ravenhill", "RavenholtHill", "southern_ravenholt_hill", {"half": 15})
     actor_fill(s)
-    dungeon.north_door(s, "DoorFortress", -6.0, branch.DEFAULT_NORTH, "stone", "res://scenes/world/chapter4/RavenFortress1.tscn", "from_west",
+    dungeon.north_door(s, "DoorFortress", -6.0, branch.DEFAULT_NORTH, "stone", "res://scenes/world/chapter4/RavenFortress1.tscn", "from_south",
                        "ch5_s8_fort_entered", "inspect_ch5_raven_fort_door")
     prop(s, "Lamp1", P + "Torch.tscn", -8.0, -3.4)
     prop(s, "Lamp2", P + "Torch.tscn", -4.0, -3.4)
@@ -1453,7 +1454,7 @@ def build_coast():
 def build_reef():
     """Pantai Karang di balik gerbang barat: Rafe, Camar Buta, dan pintu besi Galangan Karang (5.7.7)."""
     s = cliff_path(1, None, (PALMREACH, "from_reef"), False, "reef", "PalmreachReef", "southern_palmreach_reef", {"half": 15})
-    dungeon.north_door(s, "DoorShipyard", -6.0, branch.DEFAULT_NORTH, "stone", "res://scenes/world/chapter4/CoralShipyard1.tscn", "from_west",
+    dungeon.north_door(s, "DoorShipyard", -6.0, branch.DEFAULT_NORTH, "stone", "res://scenes/world/chapter4/CoralShipyard1.tscn", "from_south",
                        "ch5_s7_gate_open", "inspect_ch5_palm_iron_door")
     decorate(s, random.Random(712), [("Coral.tscn", -12.0, -3.0, 0), ("Coral.tscn", 2.0, -3.3, 50), ("Coral.tscn", 9.6, 3.2, 90), ("Crate.tscn", -9.4, -3.3, 10)])
     s.node('[node name="Boats" type="Node3D" parent="."]')
@@ -1557,7 +1558,7 @@ def build_tunnel():
     """Lorong Kosong di balik gerbang barat Deepanvil: Hargrim (5.6.4) dan pintu Lorong Seribu Palu."""
     s = cliff_path(1, None, (DEEPANVIL, "from_tunnel"), False, "halls", "DeepanvilTunnel", "southern_deepanvil_tunnel", {"half": 17})
     dungeon.lamps(s, "Light", "Lamp.tscn", half=16.0)
-    dungeon.north_door(s, "DoorHalls", 7.0, branch.DEFAULT_NORTH, "stone", "res://scenes/world/chapter4/ThousandHammers1.tscn", "from_west",
+    dungeon.north_door(s, "DoorHalls", 7.0, branch.DEFAULT_NORTH, "stone", "res://scenes/world/chapter4/ThousandHammers1.tscn", "from_south",
                        "ch5_s6_06_done", "inspect_ch5_deep_halls_locked")
     for n, (x, z, yaw, scale) in enumerate(((-12.4, -2.0, 0, 1.6), (-12.8, 0.4, 70, 1.9), (-12.2, 2.8, 140, 1.5), (-11.2, -3.4, 200, 1.2)), start=1):
         prop(s, f"Rubble{n}", P + "Rock.tscn", x, z, yaw, scale)
@@ -1658,7 +1659,7 @@ def write_maps():
         for room, spec in data["rooms"].items():
             edge = tidy(spec["half"] - 4)
             sides = {side for side, *_ in branch.ends(theme, room)}
-            points = {name: [x, 0, ROAD_Z] for side, name, x in (("W", "from_west", -edge), ("E", "from_east", edge)) if side in sides}
+            points = {name: [x, 0, ROAD_Z] for side, name, x in (("S", "from_south", 0), ("W", "from_west", -edge), ("E", "from_east", edge)) if side in sides}
             points.update(branch.door_spawns(theme, room))
             entry = {"display_name": f"{data['titles'][room[0]]} ({room[1]}/3)", "bgm": "bgm_dungeon_tension",
                      "player_spawn": next(iter(points.values())), "spawns": points, "objectives_of": "southern_map"}

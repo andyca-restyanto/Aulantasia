@@ -80,6 +80,9 @@ func _process(delta: float) -> void:
 			GameState.get_pending_party_choice() == GameState.EMPTY_SLOT
 			and GameState.get_pending_story_swap().is_empty()):
 		return
+	# Selama tim cerita bertugas pilihannya ditunda sampai party asalnya kembali.
+	if not GameState.get_active_squad().is_empty():
+		return
 	if _is_in_dialogue or get_tree().paused or SceneFlow.is_changing_scene():
 		_idle_seconds = 0.0
 		return

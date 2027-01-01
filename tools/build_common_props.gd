@@ -28,7 +28,8 @@ func _initialize() -> void:
 			["mug_pair", _build_mug_pair], ["tableware", _build_tableware],
 			["raven_cage", _build_raven_cage], ["raven", _build_raven],
 			["coral", _build_coral], ["flag_black", _build_flag_black],
-			["flag_patchwork", _build_flag_patchwork],
+			["flag_patchwork", _build_flag_patchwork], ["flag_liberation", _build_flag_liberation],
+			["flag_stand", _build_flag_stand],
 			["palm_trunk", _build_palm_trunk], ["palm_crown", _build_palm_crown], ["cook_pot", _build_cook_pot]]:
 		entry[1].call()
 		if only.is_empty() or only.has(entry[0]):
@@ -949,15 +950,33 @@ func _add_flag_ties() -> void:
 		_ring("rope", _at(0.0, y, 0.0), 0.105, 0.014, 12)
 
 
-func _build_flag_black() -> void:
-	_tint = Color(0.13, 0.13, 0.17)
-	_add_cloth(Vector2(0.1, 2.45), Vector2(2.12, 3.75), 0.0, 32, 8)
-	_tint = Color(0.72, 0.13, 0.15)
-	_add_stripe(Vector2(0.76, 2.74), Vector2(1.48, 3.46), 0.15)
-	_add_stripe(Vector2(0.76, 3.46), Vector2(1.48, 2.74), 0.15)
-	_add_stripe(Vector2(0.12, 3.71), Vector2(2.12, 3.71), 0.06)
-	_add_stripe(Vector2(0.12, 2.49), Vector2(2.12, 2.49), 0.06)
+## Kain bergambar penuh dari `mat_prop_flag_*.tres` (tools/build_flag_textures.py).
+func _add_printed_flag(key: String) -> void:
+	_tint = Color.WHITE
+	_add_grid(_get_tool(key), 32, 10, func(u: float, v: float) -> Vector3:
+		return _flag_point(lerpf(0.06, 2.22, u), lerpf(3.77, 2.42, v)), false, true)
 	_add_flag_ties()
+
+
+## Serigala jingga Zepharion.
+func _build_flag_black() -> void:
+	_add_printed_flag("flag_zepharion")
+
+
+## Bintang pasukan pembebasan.
+func _build_flag_liberation() -> void:
+	_add_printed_flag("flag_liberation")
+
+
+## Tiang besi berujung tombak untuk bendera yang berdiri sendiri di tanah.
+func _build_flag_stand() -> void:
+	_tint = DARK * 2.0
+	_turned("iron", _at(0.0, 0.0, 0.0), [Vector2(0.24, 0.0), Vector2(0.24, 0.06), Vector2(0.1, 0.13), Vector2(0.05, 0.16)], 12)
+	_rod("iron", Vector3(0.0, 0.1, 0.0), Vector3(0.0, 3.16, 0.0), 0.05, 0.045, 10)
+	_tint = IRON
+	for y: float in [1.72, 3.08]:
+		_hoop("iron", y, 0.07, 0.05, 0.05, 0.025, 12)
+	_turned("iron", _at(0.0, 3.16, 0.0), [Vector2(0.05, 0.0), Vector2(0.1, 0.1), Vector2(0.004, 0.42)], 4)
 
 
 ## Tujuh kain: spanduk gerbang, celemek, layar, tenda, sarung tangan, lap palu, dan bendera Drusk.

@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/meshes/prop_flag_stand.res" id="prop_flag_stand"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/prop_flag_black.res" id="prop_flag_black"]
+
+[sub_resource type="CylinderShape3D" id="Collider"]
+radius = 0.16
+height = 1.2
+
+[node name="StandardZepharion" type="StaticBody3D"]
+
+[node name="Pole" type="MeshInstance3D" parent="."]
+mesh = ExtResource("prop_flag_stand")
+metadata/is_slim = true
+
+[node name="Cloth" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, -0.720, 0.000)
+mesh = ExtResource("prop_flag_black")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.600, 0.000)
+shape = SubResource("Collider")

@@ -118,6 +118,10 @@ signal monster_book_requested
 @warning_ignore("unused_signal")
 signal waystone_travel_requested
 
+## Minta SquadUI dibuka (aksi dialog `open_squads`, meja peta Balairung selama cerita pembagian tim).
+@warning_ignore("unused_signal")
+signal squads_requested
+
 ## Minta daftar lantai kastil dibuka di WaystoneUI (aksi dialog `open_castle_lift`, lift Gimble di markas).
 @warning_ignore("unused_signal")
 signal castle_lift_requested

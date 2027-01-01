@@ -153,6 +153,7 @@ MANUAL_SIDE_EYES: dict[str, list] = {
 # Baris dagu (piksel frame standar) dan warna kulit untuk yang tebakannya meleset.
 MANUAL_CHINS: dict[str, int] = {"char_ch6_hollis": 55, "char_ch6_rikkit": 89, "npc_ch5_deep_child": 88}
 MANUAL_SKINS: dict[str, str] = {
+    "npc_ch6_zeph_guard": "#17171c",  # celah helm: matanya padam sesaat saat berkedip
     "char_ch6_rikkit": "#688299",
     "npc_ch5_deep_miner": "#e0a070",
     "npc_ch5_palm_diver": "#da9e60",

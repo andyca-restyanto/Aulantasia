@@ -95,6 +95,27 @@ def map_exit(s, name, x, target, spawn, required_flag=""):
            transform=xf(0, 1, 0), shape=shape)
 
 
+def south_exit(s, target, spawn):
+    """Pintu di ujung bawah lorong masuk selatan; letaknya diisi `dungeon_bends.bend()`."""
+    shape = s.sub("BoxShape3D", "SouthExitShape", size="Vector3(3.8, 2, 1)")
+    s.node('[node name="SouthExit" type="Area3D" parent="Story"]', transform=xf(0, 0, 0), collision_layer=0, monitorable="false",
+           script=s.res("Script", "res://scripts/world/MapExit.gd"), target_scene_path=f'"{target}"', spawn_id=f'"{spawn}"')
+    s.node('[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/SouthExit"]', transform=xf(0, 1, 0), shape=shape)
+
+
+def side_bar(s, side, half, flag, locked_dialogue):
+    """Palang di celah pintu barat atau timur sampai tuasnya (`flag`) ditarik, dan bisa diperiksa."""
+    sign = 1 if side == "E" else -1
+    bars = s.sub("BoxShape3D", "SideBarShape", size="Vector3(0.4, 3, 4.2)")
+    s.node('[node name="SideBar" type="StaticBody3D" parent="Story"]', transform=xf(sign * (half - 0.1), 0, ROAD_Z),
+           script=s.res("Script", "res://scripts/world/FlagBarrier.gd"), blocked_by_flag=f'"{flag}"')
+    s.node('[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/SideBar"]', transform=xf(0, 1.5, 0), shape=bars)
+    for i, z in enumerate((-1.05, 1.05), start=1):
+        prop(s, f"Bar{i}", P + "Barricade.tscn", 0, z, 90, 0.7, parent="Story/SideBar")
+    s.node(f'[node name="SideBarLocked" parent="Story" instance={s.res("PackedScene", "res://scenes/world/Inspectable.tscn")}]',
+           transform=xf(sign * (half - 1.3), 0, ROAD_Z), dialogue_id=f'"{locked_dialogue}"', blocked_by_flag=f'"{flag}"')
+
+
 def chest(s, n, x, z, table="ch4_chain_post"):
     s.node(f'[node name="Chest" parent="Actors" instance={s.res("PackedScene", "res://scenes/world/RandomLootChest.tscn")}]',
            transform=xf(x, 0, z), chest_id=f'"{table}_{n}"', loot_table_id=f'"{table}_{n}"')
@@ -178,11 +199,13 @@ def channel(s, n, x, north):
                transform=xf(x, 1.5, round((z0 + z1) / 2, 3)), shape=shape)
 
 
-def cliff_path(n, west, east, encounters, theme="chain", name="", map_id="", spec=None):
+def cliff_path(n, west, east, encounters, theme="chain", name="", map_id="", spec=None, south_entry=None):
     """Kerangka satu layar lorong barat-timur; `west`/`east` = (scene, spawn[, required_flag]).
 
     `west` atau `east` `None` = buntu: tepinya tertutup penuh. `name`/`map_id` mengganti nama scene dan peta
-    tema. `n` boleh ID layar cabang, dengan ukuran, kanal, dan sekatnya di `spec` (`ch4_branch_layout.py`)."""
+    tema. `n` boleh ID layar cabang, dengan ukuran, kanal, dan sekatnya di `spec` (`ch4_branch_layout.py`).
+    `south_entry` = (scene, spawn) jalan masuk di dinding selatan, untuk layar yang didatangi dengan berjalan ke
+    atas; lorongnya dibentuk `dungeon_bends.bend()`, titik masuknya `from_south`."""
     t, spec = THEMES[theme], spec or {}
     half, bridge = float(spec.get("half", EAST_X)), spec.get("bridge", False)
     if name:
@@ -204,7 +227,7 @@ def cliff_path(n, west, east, encounters, theme="chain", name="", map_id="", spe
     s.frame = {
         "name": name or f"{t['scene']}{str(n).upper()}", "map": map_id or f"{t['map']}_{n}", "theme": theme, "room": n,
         "half": half, "north": north, "south": south, "bridge": bridge, "channels": sorted(spec.get("channels", [])),
-        "west": bool(west), "east": bool(east), "encounters": encounters, "rail": spec.get("rail", False), "dry": t.get("dry", False),
+        "west": bool(west), "east": bool(east), "entry": bool(south_entry), "encounters": encounters, "rail": spec.get("rail", False), "dry": t.get("dry", False),
         "doors": [(x, kind, True) for x, kind in kinds] + ([(town["x"], town.get("door", "mine"), False)] if doors else []),
         "land": t["land"], "base": t["base"], "road": t["road"], "wall": t["north"], "fence": t["south"], "fence_length": 2.0,
         "backdrop": t["trees"], "offset": t.get("rock_offset", 0.0), "thick": bool(t.get("rock_offset") or t.get("cliff_offset")),
@@ -320,6 +343,11 @@ def cliff_path(n, west, east, encounters, theme="chain", name="", map_id="", spe
         map_exit(s, "WestExit", -(half - EXIT_INSET), *west)
     if east:
         map_exit(s, "EastExit", half - EXIT_INSET, *east)
+    if south_entry:
+        south_exit(s, *south_entry)
+    for side, other, spawn, options in ([] if name else branch.ends(theme, n)):
+        if side in ("W", "E") and "lock" in options:
+            side_bar(s, side, half, options["lock"], options["inspect"])
     for side, other, spawn, options in links:
         tunnel(s, f"Tunnel{str(other).upper()}", side, north, options.get("door", "mine"), room_scene(theme, other),
                spawn, options.get("lock", ""), options.get("inspect", ""))
@@ -349,6 +377,7 @@ def bend_screen(s):
         frame["fill"] = ("Color(0.8, 0.84, 1, 1)", 0.7, 14.0)
     plan = dungeon_bends.bend(s, land, patch, water, xf)
     if plan is None:
+        assert not frame["entry"], f"{frame['name']}: jalan masuk selatan butuh layar yang bisa dibelokkan"
         print("LURUS", frame["name"])
     else:
         PLANS[frame["map"]] = (frame, plan)
@@ -361,14 +390,19 @@ def write_spawns(maps):
         theme, room, edge = frame["theme"], frame["room"], tidy(frame["half"] - 4)
         is_named = map_id == "eastern_burrowdeep_tunnel_nine"
         spawns = {name: [x, 0, ROAD_Z] for name, x, used in (("from_west", -edge, frame["west"]), ("from_east", edge, frame["east"]))
-                  if used or (isinstance(room, int) and not is_named)}
+                  if used or (isinstance(room, int) and not is_named and not (frame["entry"] and name == "from_west"))}
         if not is_named:
             spawns.update(branch.door_spawns(theme, room))
         entry = maps[map_id]
-        assert set(spawns) == set(entry["spawns"]), (map_id, set(spawns) ^ set(entry["spawns"]))
+        if frame["entry"]:
+            # Titik masuk selatan ditulis lebih dulu, menggantikan `from_west` layar ini bila dulu dimasuki dari barat.
+            entry["spawns"] = {"from_south": None, **{k: v for k, v in entry["spawns"].items() if k in spawns}}
+        assert set(spawns) | ({"from_south"} if frame["entry"] else set()) == set(entry["spawns"]), (map_id, set(spawns) ^ set(entry["spawns"]))
         first = next(iter(entry["spawns"])) if not isinstance(room, int) else (
             "from_east" if theme in ("pool", "mine", "tower") else "from_west")
         moved = dungeon_bends.map_spawns(plan, spawns)
+        if frame["entry"]:
+            moved["from_south"], first = [tidy(plan.entry[0]), 0, tidy(plan.entry[1])], "from_south"
         entry["spawns"] = {name: moved[name] for name in entry["spawns"]}
         entry["player_spawn"] = moved[first]
         if "random_encounters" in entry:
@@ -895,11 +929,11 @@ def build_branch(theme, room):
     """Satu layar cabang dari `ch4_branch_layout.py`."""
     data = branch.BRANCHES[theme]
     spec = data["rooms"][room]
-    exits = {"W": None, "E": None}
-    for side, other, spawn, _options in branch.ends(theme, room):
+    exits = {"W": None, "E": None, "S": None}
+    for side, other, spawn, options in branch.ends(theme, room):
         if side in exits:
-            exits[side] = (room_scene(theme, other), spawn)
-    s = cliff_path(room, exits["W"], exits["E"], spec.get("encounter", True), theme, spec=spec)
+            exits[side] = (room_scene(theme, other), spawn, *([options["lock"]] if "lock" in options else []))
+    s = cliff_path(room, exits["W"], exits["E"], spec.get("encounter", True), theme, spec=spec, south_entry=exits["S"])
     north = branch.room_north(theme, room)
     if theme in LAMPS and not spec.get("bridge"):
         lamps(s, "Light", LAMPS[theme], spec["half"], round(-north + 0.7, 2))

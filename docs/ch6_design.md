@@ -109,10 +109,13 @@ Terkunci pada pemiliknya, tidak dijual, dan tidak bisa dilepas.
 | 24 | Bengkel Dalam | **Dungeon**; suku cadang meriam dirusak | |
 | 25 | Bengkel Dalam | **Bos 3**; Isolde dibebaskan | |
 | 26 | Aethelgard | Warga merebut benteng | Isolde |
+| 26B | Suar Hutan, Bukit, dan Pesisir | **Tiga tim, tiga dungeon, tiga bos** (Tiga Suar) | |
 | 27 | Misstown | Masuk diam-diam; Merrick menyimpan catatan pengiriman | |
 | 28 | Kanal Bawah | **Dungeon dan bos 4**; Corvin ditemukan | |
 | 29 | Pelabuhan Misstown | **War Battle 3**, lalu duel melawan Hadrik (**bos terakhir**) | |
 | 30 | Misstown | Corvin diadili warga, dan jalan ke Utara terbuka | Merrick (o) |
+
+Keempat dungeon (story 17, 20, 24, dan 28) berada di World Map di dekat kotanya, bukan di dalam kota, dan layar pertamanya dimasuki dari bawah. Letak dan flag-nya ada di bagian "Dungeon di World Map" di `CLAUDE.md`.
 
 ## 4. Pilihan yang menentukan hidup Garrick
 
@@ -307,6 +310,9 @@ Tabel ini menggantikan angka HP, serangan, dan hasil simulasi yang ditulis lebih
 | `battle_ch6_nameless_rider` | Penunggang Tanpa Nama | 8750 | 202 | 36 / 13 | 7/10, 13-18 ronde | 0/10 |
 | `battle_ch6_second_construct` | Raksasa Aether Kedua | 9200 | 240 | 37 / 13 | 7/10, 11-20 ronde | 0/10 |
 | `battle_ch6_fort_straub` | Komandan Straub | 6950 | 208 | 37 / 13 | 8/10, 9-14 ronde | 0/10 |
+| `battle_ch6_split_forest` | Ratu Ngengat | 7600 | 200 | 37 / 13 | 7/10 dan 10/10, 7-19 ronde | 0/5 |
+| `battle_ch6_split_hill` | Kapten Edrun | 6600 | 213 | 37 / 13 | 8/10 dan 10/10, 7-30 ronde | 1/5 |
+| `battle_ch6_split_coast` | Raksasa Suar | 6100 | 196 | 37 / 13 | 10/12 dan 11/12, 15-22 ronde | 5/6 |
 | `battle_ch6_canal_mother` | Induk Lamprey | 8750 | 264 | 38 / 14 | 8/10, 12-31 ronde | 0/10 |
 | `battle_ch6_hadrik` | Gubernur Hadrik | 9900 | 218 | 39 / 14 | 9/10, 13-16 ronde | 0/10 |
 
@@ -333,3 +339,20 @@ Uji melawan Hadrik: enam anggota Lv 40, senjata Lv 13, tanpa Rune tambahan, Auto
 | Duri Balasan | 5 | 16-22 | 68-80% |
 
 Permainan aktif (sihir, Resonansi, dan Rune baru) belum disimulasikan dengan perlengkapan ini.
+
+## 17. Tiga Suar (story 26B)
+
+Story utama di antara Aethelgard (26) dan Misstown (27), sama untuk kedua jalur. Tiga menara suar Hadrik harus padam sebelum Misstown bisa didekati, jadi rombongan dibagi menjadi tiga tim yang masing-masing berisi enam orang berbeda.
+
+| Tim | Pemimpin | Tempat | Teka-teki layar 4 | Bos |
+|---|---|---|---|---|
+| `forest` | Yumi | Suar Hutan (`ForestBeacon1-5`) | Lentera menggiring ngengat | Ratu Ngengat, pulih kecuali terkena api |
+| `hill` | Isolde | Suar Bukit (`HillBeacon1-5`) | Tiga tuas jaga: gerbang, gudang, menara | Kapten Edrun, berperisai |
+| `coast` | Raiden | Suar Pesisir (`CoastBeacon1-5`) | Dua katup mengisi bak sampai garis tiga | Raksasa Suar, retak oleh dua sihir air |
+
+Urutan berangkatnya bebas. Di Jalur Mahkota Maelis ikut hadir di Balairung; empat rekrutan yang tidak ada di Jalur Kursi Kosong tidak disebut.
+
+- Kolom "Pemain aktif" di tabel kesulitan berisi hasil Jalur Mahkota lalu Jalur Kursi Kosong, dengan tim dari "Isi Otomatis", enam anggota utama Lv 37, dan yang lain enam level di bawahnya. Auto Battle menang di Suar Pesisir hanya bila timnya memuat Seraphine.
+- Pertarungan acaknya (Lv 36-37, 3-4 musuh) dimenangkan Auto Battle 36 dari 36.
+- Alur penuh diuji di kedua jalur, dengan urutan tim berbeda, pilihan "Mundur", jawaban teka-teki yang salah, dan simpan/muat di tengah tugas.
+- Simpanan yang sudah `ch6_s27_started` melewati story ini; yang belum tetap mendapatkannya.

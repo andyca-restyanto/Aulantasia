@@ -346,12 +346,15 @@ func _on_card_pressed(card: PartyMemberCard) -> void:
 func _on_send_to_reserve_button_pressed() -> void:
 	var card: PartyMemberCard = _selected
 	_select(null)
-	var is_full: bool = GameState.is_reserve_full()
-	if not is_full:
+	var is_on_duty: bool = not GameState.get_active_squad().is_empty()
+	var is_full: bool = not is_on_duty and GameState.is_reserve_full()
+	if not is_full and not is_on_duty:
 		GameState.clear_party_slot(card.slot)
 	card.grab_focus()
 	# Setelah fokus, karena kartu yang menerima fokus menimpa petunjuknya.
-	if is_full:
+	if is_on_duty:
+		_hint_label.text = _get_text("squad_locked")
+	elif is_full:
 		_hint_label.text = _get_text("reserve_full").format({
 			"max": GameState.get_reserve_limit(), "name": _get_character_name(card)})
 

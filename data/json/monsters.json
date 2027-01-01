@@ -8867,6 +8867,460 @@
         "sprite_sheet": "res://assets/sprites/boss_ch6_hadrik_sheet.png",
         "overworld_sprite": "res://assets/sprites/boss_ch6_hadrik_overworld_sheet.png"
       }
+    },
+    {
+      "id": "boss_ch6_moth_queen",
+      "name": "Ratu Ngengat",
+      "zone": "west_beacon_forest",
+      "is_boss": true,
+      "base_level": 37,
+      "level_range": {
+        "min": 37,
+        "max": 37
+      },
+      "weapon": {
+        "name": "Sayap Api",
+        "range": "L",
+        "attack_style": "wind_orb",
+        "base_attack": 200
+      },
+      "base_stats": {
+        "hp": 7600,
+        "pwr": 60,
+        "skl": 28,
+        "def": 60,
+        "spd": 26,
+        "mgc": 20,
+        "mdf": 42,
+        "lck": 12
+      },
+      "scaling_per_level": {
+        "hp": 0.05,
+        "base_attack": 0.03,
+        "pwr": 0.03,
+        "skl": 0.02,
+        "def": 0.02,
+        "spd": 0.02,
+        "mgc": 0.03,
+        "mdf": 0.03,
+        "lck": 0.01,
+        "exp": 0.05,
+        "potch": 0.05
+      },
+      "traits": {
+        "regrow": {
+          "hp_ratio": 0.006,
+          "stopped_by": "Fire"
+        }
+      },
+      "skills": [
+        {
+          "id": "queen_gust",
+          "name": "Badai Sisik",
+          "target": "row_enemies",
+          "effect_type": "physical_damage",
+          "power_multiplier": 0.95,
+          "description": "Kepakan sayapnya menyapu satu baris."
+        },
+        {
+          "id": "queen_dust",
+          "name": "Debu Pengisap",
+          "target": "single_enemy",
+          "effect_type": "physical_damage",
+          "power_multiplier": 1.05,
+          "on_hit": {
+            "type": "drain_charge",
+            "chance": 0.8
+          },
+          "description": "Debunya menghisap tenaga sihir satu orang."
+        },
+        {
+          "id": "queen_swarm",
+          "name": "Kawanan Ngengat",
+          "target": "all_enemies",
+          "effect_type": "physical_damage",
+          "power_multiplier": 0.7,
+          "description": "Ribuan ngengat menyerbu semua orang."
+        }
+      ],
+      "ai": {
+        "special_interval": 2,
+        "special_actions": [
+          {
+            "skill_id": "queen_gust"
+          },
+          {
+            "skill_id": "queen_swarm"
+          },
+          {
+            "skill_id": "queen_dust"
+          }
+        ]
+      },
+      "exp": 4300,
+      "potch": 20000,
+      "drop_table": [
+        {
+          "item_id": "bastion_elixir",
+          "chance": 1.0
+        },
+        {
+          "item_id": "mana_dew",
+          "chance": 1.0
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#e8d9b0",
+        "proportion": [
+          1.9,
+          1.9
+        ]
+      },
+      "battle_sprite": {
+        "hframes": 4,
+        "vframes": 3,
+        "stance": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "windup": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "strike": [
+          8,
+          9,
+          10
+        ],
+        "recover": 11,
+        "stance_fps": 4,
+        "drawn_direction": -1,
+        "proportion": [
+          2.0,
+          2.0
+        ]
+      },
+      "assets": {
+        "battle_sheet": "res://assets/sprites/boss_ch6_moth_queen_battle_sheet.png",
+        "sprite_sheet": "res://assets/sprites/boss_ch6_moth_queen_sheet.png"
+      }
+    },
+    {
+      "id": "boss_ch6_edrun",
+      "name": "Kapten Edrun",
+      "zone": "west_beacon_hill",
+      "is_boss": true,
+      "base_level": 37,
+      "level_range": {
+        "min": 37,
+        "max": 37
+      },
+      "weapon": {
+        "name": "Tombak Aethelgard",
+        "range": "M",
+        "attack_style": "spear",
+        "base_attack": 213
+      },
+      "base_stats": {
+        "hp": 6600,
+        "pwr": 62,
+        "skl": 28,
+        "def": 62,
+        "spd": 24,
+        "mgc": 20,
+        "mdf": 40,
+        "lck": 12
+      },
+      "scaling_per_level": {
+        "hp": 0.05,
+        "base_attack": 0.03,
+        "pwr": 0.03,
+        "skl": 0.02,
+        "def": 0.02,
+        "spd": 0.02,
+        "mgc": 0.03,
+        "mdf": 0.03,
+        "lck": 0.01,
+        "exp": 0.05,
+        "potch": 0.05
+      },
+      "traits": {
+        "last_order": {
+          "hp_ratio": 0.45,
+          "stat_bonus": {
+            "pwr": 4,
+            "def": -12,
+            "spd": 4
+          },
+          "special_interval": 2,
+          "special_actions": [
+            {
+              "skill_id": "edrun_thrust"
+            },
+            {
+              "skill_id": "edrun_wall"
+            },
+            {}
+          ]
+        }
+      },
+      "skills": [
+        {
+          "id": "edrun_guard",
+          "name": "Formasi Perisai",
+          "target": "self",
+          "effect_type": "harden",
+          "physical_damage_multiplier": 0.45,
+          "description": "Berlindung di balik perisainya. Senjata hampir tidak tembus, sihir tetap tembus."
+        },
+        {
+          "id": "edrun_wall",
+          "name": "Dorongan Barisan",
+          "target": "row_enemies",
+          "effect_type": "physical_damage",
+          "power_multiplier": 1.0,
+          "description": "Mendorong satu baris dengan perisai dan tombaknya."
+        },
+        {
+          "id": "edrun_thrust",
+          "name": "Tusukan Kapten",
+          "target": "single_enemy",
+          "effect_type": "physical_damage",
+          "power_multiplier": 1.4,
+          "critical_bonus": 0.25,
+          "description": "Menusuk satu orang sekuat tenaga."
+        }
+      ],
+      "ai": {
+        "special_interval": 2,
+        "special_actions": [
+          {
+            "skill_id": "edrun_guard"
+          },
+          {
+            "skill_id": "edrun_wall"
+          },
+          {
+            "skill_id": "edrun_thrust"
+          }
+        ]
+      },
+      "exp": 4300,
+      "potch": 20000,
+      "drop_table": [
+        {
+          "item_id": "bastion_elixir",
+          "chance": 1.0
+        },
+        {
+          "item_id": "young_root_salve",
+          "chance": 1.0
+        }
+      ],
+      "field_sprite": {
+        "proportion": [
+          1.33,
+          1.33
+        ],
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "placeholder_color": "#d8dce4"
+      },
+      "battle_sprite": {
+        "proportion": [
+          1.45,
+          1.45
+        ],
+        "hframes": 4,
+        "vframes": 3,
+        "stance": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "windup": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "strike": [
+          8,
+          9,
+          10
+        ],
+        "recover": 11,
+        "stance_fps": 4,
+        "drawn_direction": -1
+      },
+      "assets": {
+        "battle_sheet": "res://assets/sprites/boss_ch6_edrun_battle_sheet.png",
+        "sprite_sheet": "res://assets/sprites/boss_ch6_edrun_sheet.png"
+      }
+    },
+    {
+      "id": "boss_ch6_lantern_giant",
+      "name": "Raksasa Suar",
+      "zone": "west_beacon_coast",
+      "is_boss": true,
+      "base_level": 37,
+      "level_range": {
+        "min": 37,
+        "max": 37
+      },
+      "weapon": {
+        "name": "Lengan Mercusuar",
+        "range": "M",
+        "attack_style": "hammer",
+        "base_attack": 196
+      },
+      "base_stats": {
+        "hp": 6100,
+        "pwr": 62,
+        "skl": 28,
+        "def": 54,
+        "spd": 18,
+        "mgc": 20,
+        "mdf": 40,
+        "lck": 12
+      },
+      "scaling_per_level": {
+        "hp": 0.05,
+        "base_attack": 0.03,
+        "pwr": 0.03,
+        "skl": 0.02,
+        "def": 0.02,
+        "spd": 0.02,
+        "mgc": 0.03,
+        "mdf": 0.03,
+        "lck": 0.01,
+        "exp": 0.05,
+        "potch": 0.05
+      },
+      "traits": {
+        "steam_armor": {
+          "physical_damage_multiplier": 0.8,
+          "break_ratio": 0.55,
+          "cracked_by": "Water",
+          "cracks_needed": 2,
+          "def_loss": 12
+        }
+      },
+      "skills": [
+        {
+          "id": "giant_beam",
+          "name": "Sorot Suar",
+          "target": "row_enemies",
+          "effect_type": "physical_damage",
+          "power_multiplier": 1.0,
+          "description": "Cahaya panas menyapu satu baris."
+        },
+        {
+          "id": "giant_stomp",
+          "name": "Hentakan Karang",
+          "target": "all_enemies",
+          "effect_type": "physical_damage",
+          "power_multiplier": 0.75,
+          "description": "Injakannya mengguncang semua orang."
+        },
+        {
+          "id": "giant_press",
+          "name": "Hantaman Menara",
+          "target": "single_enemy",
+          "effect_type": "physical_damage",
+          "power_multiplier": 1.4,
+          "on_hit": {
+            "type": "bind",
+            "chance": 0.3
+          },
+          "description": "Lengannya menghantam satu orang."
+        }
+      ],
+      "ai": {
+        "special_interval": 2,
+        "special_actions": [
+          {
+            "skill_id": "giant_beam"
+          },
+          {
+            "skill_id": "giant_stomp"
+          },
+          {
+            "skill_id": "giant_press"
+          }
+        ]
+      },
+      "exp": 4300,
+      "potch": 20000,
+      "drop_table": [
+        {
+          "item_id": "bastion_elixir",
+          "chance": 1.0
+        },
+        {
+          "item_id": "harbor_chowder",
+          "chance": 1.0
+        }
+      ],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 4,
+        "idle_fps": 3,
+        "proportion": [
+          1.9,
+          1.9
+        ],
+        "placeholder_color": "#d0602a"
+      },
+      "battle_sprite": {
+        "hframes": 4,
+        "vframes": 3,
+        "proportion": [
+          2.0,
+          2.0
+        ],
+        "stance": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "windup": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "strike": [
+          8,
+          9,
+          10
+        ],
+        "cast": [
+          4,
+          5,
+          6,
+          7,
+          9
+        ],
+        "recover": 11,
+        "stance_fps": 3,
+        "drawn_direction": -1
+      },
+      "assets": {
+        "battle_sheet": "res://assets/sprites/boss_ch6_lantern_giant_battle_sheet.png",
+        "sprite_sheet": "res://assets/sprites/boss_ch6_lantern_giant_sheet.png"
+      }
     }
   ]
 }

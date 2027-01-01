@@ -84,7 +84,7 @@ TOWNS = {
             {"kind": "door", "name": "DoorGuardhouse", "position": (23.0, -6.9),
              "target": MAPS + "chapter4/interiors/MeridianGateGuardhouse.tscn"},
             # Gerbang utara ke bendungan; terbuka sejak Brusk kabur lewat sana.
-            {"kind": "door", "name": "DoorDam", "position": (-4.0, -10.4), "target": DAM.format(1), "spawn": "from_west",
+            {"kind": "door", "name": "DoorDam", "position": (-4.0, -10.4), "target": DAM.format(1), "spawn": "from_south",
              "required_flag": "ch5_s1_06_done"},
             flagged("inspect", "DamLocked", (-4.0, -10.4), until="ch5_s1_06_done", dialogue_id="inspect_ch5_gate_north_locked"),
             # Palka cabang dungeon, dipalang dari dalam.
@@ -137,7 +137,7 @@ TOWNS = {
         "south_tree_distance": 14.5,
         # Atap rumah selatan yang lewat tepat di samping kamera ikut memudar (`OcclusionFader`).
         "near_clearance": 3.0,
-        "decor": [("Warehouse", 14.0, -9.6, 0, 1.0), ("CellarHatch", 18.9, -8.2, 0, 1.0), ("CellarHatch", 0.3, 9.6, 0, 1.0),
+        "decor": [("Warehouse", 14.0, -9.6, 0, 1.0), 
                   ("HouseBurnt", -20.6, -9.2, 0, 1.0), ("HouseBurnt", 5.0, -9.2, 0, 1.0),
                   # Benda tinggi tidak boleh berdiri tepat di depan jalan utama: kamera rendahnya melihat dari sana.
                   ("Well", 2.0, -1.4, 0, 0.85), ("FarmCart", -6.8, 9.3, 100, 0.9), ("FarmCart", 8.7, 7.7, 75, 0.85),
@@ -166,8 +166,7 @@ TOWNS = {
         "wheat": [(24.0, -1.1, 7.4, 2.0), (-10.2, -1.3, 9.6, 1.6), (-21.0, 19.2, 14.0, 3.6), (-6.0, 19.2, 13.0, 3.6),
                   (6.6, 19.2, 8.6, 3.6), (-14.6, 6.5, 9.0, 2.2), (-27.7, 8.8, 2.8, 3.0)],
         "ash": [(9.4, -1.2, 7.6, 2.0), (12.6, 6.1, 9.0, 2.4), (18.0, 18.6, 8.0, 5.0), (-19.6, -1.2, 7.0, 2.0)],
-        "extra_spawns": {"from_barn": [14.0, 0, -6.4], "from_hall": [23.0, 0, -5.9], "from_granary": [18.9, 0, -5.7],
-                         "from_granary_hatch": [0.3, 0, 12.2], "from_stand": [-19.4, 0, 2.6]},
+        "extra_spawns": {"from_barn": [14.0, 0, -6.4], "from_hall": [23.0, 0, -5.9], "from_granary": [18.9, 0, -5.7], "from_stand": [-19.4, 0, 2.6]},
         "extra_interiors": ["barn", "hall"],
         "story": [
             # 5.2.1 kebakaran; Bu Marga (npcs.json) menunggu di seberang gerbang timur.
@@ -201,16 +200,10 @@ TOWNS = {
               for n, (position, name, dx, dz, scale) in enumerate((((-27.0, 15.4), "Crate", 0.0, -0.9, 0.8),
                                                                     ((5.4, -6.7), "Sack", 1.0, 0.0, 0.9),
                                                                     ((-9.2, -6.8), "Barrel", 0.8, -0.6, 0.6)), start=1)],
-            # 5.2.6 wisma Liga, lalu pintu lumbung bawah tanah di sampingnya.
+            # 5.2.6 wisma Liga. Lumbung Bawah Tanah ada di Peta Benua; `from_granary` tempat kembali setelah bosnya.
             {"kind": "door", "name": "DoorHall", "position": (23.0, -6.9), "required_flag": "ch5_s2_04_done",
              "target": MAPS + "chapter4/interiors/AmberfieldHall.tscn"},
             flagged("inspect", "HallLocked", (23.0, -6.9), until="ch5_s2_04_done", dialogue_id="inspect_ch5_amber_hall_locked"),
-            {"kind": "door", "name": "DoorGranary", "position": (18.9, -6.8), "required_flag": "ch5_s2_06_done",
-             "target": MAPS + "chapter4/SealedGranary1.tscn", "spawn": "from_west"},
-            flagged("inspect", "GranaryLocked", (18.9, -6.8), until="ch5_s2_06_done", dialogue_id="inspect_ch5_amber_granary_locked"),
-            {"kind": "door", "name": "DoorBranch", "position": (0.3, 11.0), "target": MAPS + "chapter4/SealedGranaryB3.tscn",
-             "spawn": "from_town", "required_flag": "ch5_granary_exit_open"},
-            flagged("inspect", "DoorBranchLocked", (0.3, 11.0), until="ch5_granary_exit_open", dialogue_id="inspect_ch5_amber_hatch_locked"),
             flagged("inspect", "LeagueList", (-15.6, -6.4), "ch5_s2_07_done", dialogue_id="inspect_ch5_amber_list",
                     prop=("RedMarker", 0.5, -0.35, 0, 0.9)),
             # 5.2.8 lima karung di depan lima rumah, sesuai urutan `homes`.
@@ -237,14 +230,13 @@ TOWNS = {
         "exit": (SOUTH_MAP, "southern_willowmere"),
         "west_exit": {"target": MAPS + "chapter4/WillowmereUpstream.tscn", "spawn": "from_east", "flag": "ch5_s3_02_done",
                       "inspect": "inspect_ch5_willow_upstream_barred", "barricade": True},
-        "decor": [("AncientTree", -24.0, -10.4, 0, 0.9), ("CellarHatch", -18.6, -8.2, 0, 1.0), ("CellarHatch", 0.3, 9.6, 0, 1.0),
+        "decor": [("AncientTree", -24.0, -10.4, 0, 0.9), 
                   ("Stall", -10.6, -0.8, 0, 1.0), ("FishingNet", 5.0, -9.4, 0, 1.0), ("Barrel", 3.2, -8.6, 0, 1.0),
                   ("Crate", 7.3, -7.5, 15, 1.0), ("LogPile", -25.6, 6.0, 90, 0.9), ("Stump", -7.6, -0.6, 0, 1.0),
                   ("FishingNet", -24.6, 16.2, 0, 1.0), ("Barrel", -17.0, 16.3, 0, 0.9), ("Crate", 25.6, 16.2, 10, 1.0),
                   ("FishingNet", 13.6, 16.3, 0, 1.0), ("Bush", 9.6, 5.4, 0, 1.0), ("Bush", -6.6, 5.4, 0, 1.0),
                   ("ElderTree", 9.2, -10.2, 0, 0.8), ("Stump", 21.0, 5.6, 0, 1.0)],
-        "extra_spawns": {"from_school": [22.2, 0, -5.6], "from_roots": [-18.6, 0, -5.7], "from_upstream": [-27.0, 0, 2.6],
-                         "from_roots_hatch": [0.3, 0, 12.2]},
+        "extra_spawns": {"from_school": [22.2, 0, -5.6], "from_roots": [-18.6, 0, -5.7], "from_upstream": [-27.0, 0, 2.6]},
         "extra_interiors": ["school"],
         "story": [
             # 5.3.1 Pak Birger dan Halvar (npcs.json) berdiri dengan obor di jalan utama.
@@ -267,13 +259,6 @@ TOWNS = {
             *[flagged("inspect", f"WaterMouth{n}", (x, 15.8), "ch5_sub_odalys_active", f"ch5_s3_05_filter_{n}",
                       dialogue_id=f"ch5_s3_05_filter_{n}", prop=("Crate", 1.0, 0.3, n * 25, 0.7))
               for n, x in enumerate((-21.0, 1.8, 20.6), start=1)],
-            # 5.3.7 pintu di akar willow, dan palka cabangnya.
-            {"kind": "door", "name": "DoorRoots", "position": (-18.6, -6.8), "required_flag": "ch5_s3_06_done",
-             "target": MAPS + "chapter4/WillowRoots1.tscn", "spawn": "from_west"},
-            flagged("inspect", "RootsLocked", (-18.6, -6.8), until="ch5_s3_06_done", dialogue_id="inspect_ch5_willow_tree_locked"),
-            {"kind": "door", "name": "DoorBranch", "position": (0.3, 11.0), "target": MAPS + "chapter4/WillowRootsB3.tscn",
-             "spawn": "from_town", "required_flag": "ch5_roots_exit_open"},
-            flagged("inspect", "DoorBranchLocked", (0.3, 11.0), until="ch5_roots_exit_open", dialogue_id="inspect_ch5_willow_hatch_locked"),
             flagged("inspect", "DeadFish", (16.6, 15.8), until="ch5_s3_07_done", dialogue_id="inspect_ch5_willow_dead_fish"),
             flagged("inspect", "ClearWater", (16.6, 15.8), "ch5_s3_07_done", dialogue_id="inspect_ch5_willow_clear"),
         ],
@@ -294,14 +279,14 @@ TOWNS = {
                       "inspect": "inspect_ch5_dust_dunes_barred", "barricade": True},
         # Batu Jalan di sekeliling Nahla; tidak boleh lebih ke utara, karena di sana tebing pintu reruntuhan.
         "stones": [(-25.3, -9.9), (-17.7, -9.9), (-25.7, -8.4), (-17.3, -8.4), (-25.2, -6.9), (-17.8, -6.9)],
-        "decor": [("MineEntrance", -21.5, -11.6, 0, 1.0), ("Well", -5.4, 8.0, 0, 0.85), ("Stall", -10.4, -1.0, 0, 1.0),
+        "decor": [("Well", -5.4, 8.0, 0, 0.85), ("Stall", -10.4, -1.0, 0, 1.0),
                   ("Stall", -14.0, -1.0, 0, 1.0), ("Sack", -12.2, -1.2, 20, 1.0), ("CellarHatch", -20.4, -1.8, 0, 1.0),
-                  ("CellarHatch", 0.3, 9.6, 0, 1.0), ("Camel", 8.4, -1.7, 0, 1.0), ("Barrel", 6.0, -2.0, 0, 1.0),
+                  ("Camel", 8.4, -1.7, 0, 1.0), ("Barrel", 6.0, -2.0, 0, 1.0),
                   ("TentRed", -24.6, 16.6, 0, 1.0), ("TentBlue", -14.6, 16.8, 0, 1.0), ("TentOchre", 2.6, 16.8, 0, 1.0),
                   ("TentRed", 15.8, 16.8, 0, 1.0), ("TentBlue", 25.6, 16.6, 0, 0.9), ("Crate", -9.8, 15.8, 15, 1.0),
                   ("Campfire", -19.8, 15.6, 0, 1.0), ("Rock", 20.6, 6.2, 0, 1.0)],
         "extra_spawns": {"from_ruins": [-21.5, 0, -8.6], "from_dunes": [-27.0, 0, 2.6], "from_tent": [23.0, 0, -4.7],
-                         "from_cellar": [-20.4, 0, 0.8], "from_ruins_hatch": [0.3, 0, 12.2]},
+                         "from_cellar": [-20.4, 0, 0.8]},
         "extra_interiors": ["tent", "cellar"],
         "story": [
             # 5.4.1 Pak Idris (npcs.json) menahan rombongan di jalan utama; 5.4.2 berbicara dengannya lagi.
@@ -311,9 +296,6 @@ TOWNS = {
             {"kind": "recruit", "name": "Nahla", "npc_id": "char_ch5_nahla", "position": (-19.8, -7.4), "blocked_by_flag": "ch5_s4_09_done",
              "dialogue_ids": ["ch5_s4_09_road_home", "ch5_s4_04_nahla_stones", "field_ch5_nahla_wait"], "facing": "left"},
             actor("IdrisStones", "npc_ch5_dust_idris", "ch5_s4_09_road_home", (-23.4, -6.8), "start", (0.0, 5.0), facing="right", leaves=False),
-            {"kind": "door", "name": "DoorRuins", "position": (-21.5, -10.0), "required_flag": "ch5_s4_06_done",
-             "target": MAPS + "chapter4/WaystoneRuins1.tscn", "spawn": "from_west"},
-            flagged("inspect", "RuinsLocked", (-21.5, -10.0), until="ch5_s4_06_done", dialogue_id="inspect_ch5_dust_ruins_locked"),
             # 5.4.5 Zahra menunggu di jalan utama; bisa terlewat.
             {"kind": "recruit", "name": "Zahra", "npc_id": "char_ch5_zahra", "position": (3.6, 0.2), "required_flag": "ch5_sub_zahra_open",
              "dialogue_ids": ["ch5_s4_05b_zahra_joins", "ch5_s4_05_zahra_duel", "field_ch5_zahra_wait"], "facing": "down"},
@@ -327,9 +309,6 @@ TOWNS = {
             {"kind": "door", "name": "DoorCellar", "position": (-20.4, -0.4), "required_flag": "ch5_s4_07_done",
              "target": MAPS + "chapter4/interiors/DustmarchCellar.tscn"},
             flagged("inspect", "CellarLocked", (-20.4, -0.4), until="ch5_s4_07_done", dialogue_id="inspect_ch5_dust_cellar_locked"),
-            {"kind": "door", "name": "DoorBranch", "position": (0.3, 11.0), "target": MAPS + "chapter4/WaystoneRuinsB3.tscn",
-             "spawn": "from_town", "required_flag": "ch5_ruins_exit_open"},
-            flagged("inspect", "DoorBranchLocked", (0.3, 11.0), until="ch5_ruins_exit_open", dialogue_id="inspect_ch5_dust_hatch_locked"),
         ],
     },
     "cinderhold": {
@@ -347,15 +326,15 @@ TOWNS = {
                       "inspect": "inspect_ch5_cinder_bridge_barred", "barricade": True},
         # Lava, bukan air: bahannya diganti di `write()`.
         "ponds": [(-13.8, -1.9, 13.6, 1.8), (8.4, -1.9, 13.0, 1.8), (-1.0, 19.6, 46.0, 4.0)],
-        "decor": [("MineEntrance", -21.5, -11.6, 0, 1.0), ("WatchTower", 23.0, -9.6, 0, 1.0), ("CellarHatch", -27.4, -1.9, 0, 1.0),
-                  ("CellarHatch", 0.3, 9.6, 0, 1.0), ("FogBell", -6.6, 7.6, 0, 1.0),
+        "decor": [("WatchTower", 23.0, -9.6, 0, 1.0), ("CellarHatch", -27.4, -1.9, 0, 1.0),
+                  ("FogBell", -6.6, 7.6, 0, 1.0),
                   ("Furnace", -27.2, 9.0, 0, 1.0), ("Anvil", -25.0, 9.6, 0, 1.0), ("OrePile", 18.4, -7.6, 0, 1.0),
                   ("Minecart", 9.8, -8.4, 0, 1.0), ("OrePile", -17.6, -8.6, 30, 1.0), ("Minecart", 23.6, 0.0, 90, 1.0),
                   ("OrePile", 25.6, -0.2, 60, 0.9), ("Crate", 8.6, 6.0, 10, 1.0), ("Barrel", 9.8, 6.2, 0, 1.0),
                   ("Anvil", -14.8, 6.2, 0, 1.0), ("Barricade", 13.2, 6.0, 0, 1.0), ("RedMarker", 11.2, 6.0, 0, 1.0),
                   ("OrePile", 17.0, 16.2, 0, 1.0), ("Crate", -9.8, 16.2, 15, 1.0), ("Barrel", -27.0, 15.4, 0, 1.0)],
         "extra_spawns": {"from_furnace": [-21.5, 0, -8.6], "from_bridge": [-27.0, 0, 2.6], "from_hall": [5.0, 0, -5.7],
-                         "from_tower": [23.0, 0, -6.6], "from_furnace_hatch": [0.3, 0, 12.2]},
+                         "from_tower": [23.0, 0, -6.6]},
         "extra_interiors": ["hall", "tower"],
         "story": [
             # 5.5.1 Brokk dan dua pemogok menahan rombongan di jalan utama.
@@ -378,19 +357,13 @@ TOWNS = {
              "target": MAPS + "chapter4/interiors/CinderholdTower.tscn"},
             flagged("inspect", "TowerLocked", (23.0, -7.8), until="ch5_s5_04_done", dialogue_id="inspect_ch5_cinder_tower_locked"),
             flagged("inspect", "SigrunGone", (23.0, -7.8), "ch5_sub_sigrun_locked", dialogue_id="inspect_ch5_cinder_sigrun_gone"),
-            # 5.5.7 pintu Tungku Purba.
-            {"kind": "door", "name": "DoorFurnace", "position": (-21.5, -10.0), "required_flag": "ch5_s5_06_done",
-             "target": MAPS + "chapter4/FirstFurnace1.tscn", "spawn": "from_west"},
-            flagged("inspect", "FurnaceLocked", (-21.5, -10.0), until="ch5_s5_06_done", dialogue_id="inspect_ch5_cinder_furnace_locked"),
+            # 5.5.7 Tungku Purba ada di Peta Benua; adegan ini diputar sekembali dari sana.
             {"kind": "trigger", "name": "MouldTrigger", "dialogue_id": "ch5_s5_07c_bridge_news", "position": (0.0, -40.0)},
             actor("BrokkNews", "npc_ch5_cinder_brokk", "ch5_s5_07c_bridge_news", (-19.6, -7.6), "start", (5.0, 1.4), leaves=False),
             # 5.5.8 lonceng kerja.
             flagged("inspect", "Bell", (-6.6, 8.5), dialogue_id="field_ch5_cinder_bell"),
             {"kind": "glow", "name": "BellGlow", "position": (-6.6, 8.4), "required_flag": "ch5_s5_08_done", "height": 1.8,
              "color": "Color(1, 0.7, 0.36, 1)", "energy": 1.8, "range": 5.0},
-            {"kind": "door", "name": "DoorBranch", "position": (0.3, 11.0), "target": MAPS + "chapter4/FirstFurnaceB3.tscn",
-             "spawn": "from_town", "required_flag": "ch5_furnace_exit_open"},
-            flagged("inspect", "DoorBranchLocked", (0.3, 11.0), until="ch5_furnace_exit_open", dialogue_id="inspect_ch5_cinder_hatch_locked"),
         ],
     },
     "deepanvil": {
@@ -1378,6 +1351,15 @@ def write_ravenholt_props():
     s = prop_scene("FlagBlack", "Node3D")
     built(s, "flag_black")
     write_prop("FlagBlack", s)
+
+    # Bendera yang berdiri sendiri di tanah; di tiang alun-alun Ravenholt kainnya dipasang di FlagPole.
+    for name, file in (("StandardZepharion", "flag_black"), ("StandardLiberation", "flag_liberation")):
+        s = prop_scene(name)
+        built(s, "flag_stand", "Pole", **{"metadata/is_slim": "true"})
+        s.node('[node name="Cloth" type="MeshInstance3D" parent="."]', transform=xf(0, -0.72, 0),
+               mesh=s.res("ArrayMesh", f"res://assets/meshes/prop_{file}.res"))
+        collider(s, "CylinderShape3D", 0.6, radius=0.16, height=1.2)
+        write_prop(name, s)
 
     s = prop_scene("FlagPatchwork", "Node3D")
     built(s, "flag_patchwork")

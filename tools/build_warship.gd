@@ -27,6 +27,9 @@ const GATE_TO: float = 0.88
 const LANDING: Vector3 = Vector3(10.9, 1.36, 2.9)
 
 
+## Setengah lebar dan setengah tinggi lambang di layar.
+const EMBLEM_SIZE: Vector2 = Vector2(1.15, 1.12)
+
 func _initialize() -> void:
 	_build_hull()
 	_build_deck()
@@ -188,7 +191,7 @@ func _build_stern_castle() -> void:
 				"iron", Vector3(x, base + 1.6, side * 1.7), Vector3(x, base + 2.3, side * 1.8), 0.1, 0.01, 6)
 
 
-## Dua tiang dengan layar hitam persegi berlambang merah, berbeda dari layar segitiga Mistral.
+## Dua tiang dengan layar hitam persegi berlambang serigala Zepharion, berbeda dari layar segitiga Mistral.
 func _build_rig() -> void:
 	for mast: Array in [
 			[MAIN_MAST_X, 9.6, 2.35, 3.7, 6.5, 1.75, 6.85, 8.7],
@@ -199,7 +202,7 @@ func _build_rig() -> void:
 		_add_square_sail(x, mast[2], mast[3], mast[4], 0.6)
 		_add_square_sail(x, mast[5], mast[6], mast[7], 0.4)
 		_add_emblem(Vector2(x, lerpf(mast[3], mast[4], 0.52)), mast[2], mast[3], mast[4], 0.6)
-		_add_box("emblem", Vector3(x - 0.62, mast[1] + 0.12, 0), Vector3(1.1, 0.34, 0.03))
+		_add_box("accent", Vector3(x - 0.62, mast[1] + 0.12, 0), Vector3(1.1, 0.34, 0.03))
 		for side: float in [1.0, -1.0]:
 			for offset: float in [-0.7, 0.0, 0.7]:
 				var t: float = inverse_lerp(STERN_X, BOW_X, x + offset)
@@ -223,15 +226,14 @@ func _add_square_sail(x: float, half_width: float, low: float, high: float, bell
 			lerpf(low + 0.22 * sin(u * PI), high, v), _get_sail_depth(u, v, belly)), false, true)
 
 
-## Belah ketupat merah dengan garis tombak, mengikuti lengkung layarnya.
+## Kepala serigala (`emblem_zepharion.png`), mengikuti lengkung layarnya.
 func _add_emblem(
 		center: Vector2, half_width: float, low: float, high: float, belly: float) -> void:
-	for size: Vector2 in [Vector2(0.62, 0.8), Vector2(0.11, 1.15), Vector2(1.2, 0.12)]:
-		_add_grid(_get_tool("emblem"), 6, 6, func(u: float, v: float) -> Vector3:
-			var point: Vector2 = center + Vector2(1.0 - u - v, v - u) * size
-			return Vector3(point.x, point.y, 0.17 + _get_sail_depth(
-				inverse_lerp(center.x + half_width, center.x - half_width, point.x),
-				inverse_lerp(low, high, point.y), belly)), false, true)
+	_add_grid(_get_tool("emblem"), 12, 12, func(u: float, v: float) -> Vector3:
+		var point: Vector2 = center + Vector2(1.0 - u * 2.0, 1.0 - v * 2.0) * EMBLEM_SIZE
+		return Vector3(point.x, point.y, 0.17 + _get_sail_depth(
+			inverse_lerp(center.x + half_width, center.x - half_width, point.x),
+			inverse_lerp(low, high, point.y), belly)), true, true)
 
 
 ## Papan pendaratan dari pintu lambung ke daratan, dengan bilah pijakan dan rantai penahan.

@@ -82,6 +82,26 @@
         -157,
         0,
         -17.4
+      ],
+      "sylvanveil_greenhouse": [
+        -122,
+        0,
+        -25.4
+      ],
+      "vaelen_tomb": [
+        -131.5,
+        0,
+        8.1
+      ],
+      "aethelgard_workshop": [
+        -111,
+        0,
+        -31.9
+      ],
+      "misstown_canal": [
+        -83,
+        0,
+        18.6
       ]
     },
     "locations": {
@@ -173,7 +193,14 @@
             "scene_path": "res://scenes/world/chapter6/interiors/MisstownCellar.tscn",
             "spawn_id": "from_outside",
             "condition": {
-              "required_flag": "ch6_isolde_joined"
+              "required_flag": "ch6_split_done"
+            }
+          },
+          {
+            "scene_path": "res://scenes/world/chapter6/interiors/MisstownCellar.tscn",
+            "spawn_id": "from_outside",
+            "condition": {
+              "required_flag": "ch6_s27_started"
             }
           },
           {
@@ -186,6 +213,12 @@
           }
         ],
         "locked_notices": [
+          {
+            "condition": {
+              "required_flag": "ch6_isolde_joined"
+            },
+            "key": "world_misstown_beacons"
+          },
           {
             "condition": {
               "required_flag": "ch6_started"
@@ -385,6 +418,58 @@
           {
             "scene_path": "res://scenes/world/chapter2/CentralVillage.tscn",
             "spawn_id": "from_world"
+          }
+        ]
+      },
+      "sylvanveil_greenhouse": {
+        "display_name": "Rumah Kaca Kelabu",
+        "locked_notice": "sylvanveil_greenhouse_locked",
+        "destinations": [
+          {
+            "scene_path": "res://scenes/world/chapter6/GrayGreenhouse1.tscn",
+            "spawn_id": "from_south",
+            "condition": {
+              "required_flag": "ch6_s16_done"
+            }
+          }
+        ]
+      },
+      "vaelen_tomb": {
+        "display_name": "Makam Penunggang",
+        "locked_notice": "vaelen_tomb_locked",
+        "destinations": [
+          {
+            "scene_path": "res://scenes/world/chapter6/RiderTomb1.tscn",
+            "spawn_id": "from_south",
+            "condition": {
+              "required_flag": "ch6_s19_done"
+            }
+          }
+        ]
+      },
+      "aethelgard_workshop": {
+        "display_name": "Bengkel Dalam",
+        "locked_notice": "aethelgard_workshop_locked",
+        "destinations": [
+          {
+            "scene_path": "res://scenes/world/chapter6/InnerWorkshop1.tscn",
+            "spawn_id": "from_south",
+            "condition": {
+              "required_flag": "ch6_s23_done"
+            }
+          }
+        ]
+      },
+      "misstown_canal": {
+        "display_name": "Kanal Bawah",
+        "locked_notice": "misstown_canal_locked",
+        "destinations": [
+          {
+            "scene_path": "res://scenes/world/chapter6/LowerCanal1.tscn",
+            "spawn_id": "from_south",
+            "condition": {
+              "required_flag": "ch6_s27_done"
+            }
           }
         ]
       }
@@ -759,6 +844,78 @@
               -19.4
             ]
           ]
+        },
+        {
+          "width": 2.2,
+          "points": [
+            [
+              -121.6,
+              -21.3
+            ],
+            [
+              -122.2,
+              -23.6
+            ],
+            [
+              -122,
+              -27
+            ]
+          ]
+        },
+        {
+          "width": 2.2,
+          "points": [
+            [
+              -125,
+              9.6
+            ],
+            [
+              -128,
+              10.6
+            ],
+            [
+              -130.8,
+              10
+            ],
+            [
+              -131.5,
+              6.5
+            ]
+          ]
+        },
+        {
+          "width": 2.2,
+          "points": [
+            [
+              -109,
+              -27
+            ],
+            [
+              -110.4,
+              -29.4
+            ],
+            [
+              -111,
+              -33.5
+            ]
+          ]
+        },
+        {
+          "width": 2.2,
+          "points": [
+            [
+              -83.4,
+              22.2
+            ],
+            [
+              -82.8,
+              20.4
+            ],
+            [
+              -83,
+              17
+            ]
+          ]
         }
       ],
       "zones": [
@@ -933,13 +1090,13 @@
         }
       },
       {
-        "text": "Masuk ke Kanal Bawah lewat palka di sebelah timur kanal Misstown.",
+        "text": "Masuk ke Kanal Bawah di World Map, di barat laut Misstown.",
         "condition": {
           "required_flag": "ch6_s27_done"
         }
       },
       {
-        "text": "Bujuk penjaga palka Kanal Bawah, di sebelah timur kanal Misstown.",
+        "text": "Bujuk penjaga palka Kanal Bawah di World Map, di barat laut Misstown.",
         "condition": {
           "required_flag": "ch6_s27_ledger"
         }
@@ -953,19 +1110,19 @@
       {
         "text": "Pergi ke Misstown lewat World Map. Ada lorong air tua di dekat tembok kota.",
         "condition": {
-          "required_flags": [
-            "ch6_s26_done",
-            "ch6_isolde_joined"
-          ]
+          "required_flag": "ch6_split_done"
         }
       },
       {
-        "text": "Aethelgard sudah bebas. Tinggal Misstown, tempat Gubernur Hadrik menunggu.",
+        "text": "Periksa meja peta di Balairung markas, lalu berangkatkan tim ke menara suar.",
         "condition": {
-          "required_flags": [
-            "ch6_s26_done",
-            "ch6_isolde_joined"
-          ]
+          "required_flag": "ch6_split_started"
+        }
+      },
+      {
+        "text": "Kembali ke Balairung markas untuk menyusun rencana ke Misstown.",
+        "condition": {
+          "required_flag": "ch6_isolde_joined"
         }
       },
       {
@@ -1019,13 +1176,13 @@
         }
       },
       {
-        "text": "Masuk ke Bengkel Dalam di halaman timur Aethelgard.",
+        "text": "Masuk ke Bengkel Dalam di World Map, di sebelah barat Aethelgard.",
         "condition": {
           "required_flag": "ch6_s23_done"
         }
       },
       {
-        "text": "Tunjukkan surat kepada penjaga pintu Bengkel Dalam, di halaman timur Aethelgard.",
+        "text": "Tunjukkan surat kepada penjaga Bengkel Dalam di World Map, di barat Aethelgard.",
         "condition": {
           "required_flags": [
             "ch6_s23_seal",
@@ -1094,13 +1251,13 @@
         }
       },
       {
-        "text": "Masuk ke Makam Penunggang di sudut barat laut Vaelen.",
+        "text": "Masuk ke Makam Penunggang di World Map, di barat laut Vaelen.",
         "condition": {
           "required_flag": "ch6_s19_done"
         }
       },
       {
-        "text": "Pasang ketiga tapal kuda di pintu Makam Penunggang, di barat laut Vaelen.",
+        "text": "Pasang tiga tapal kuda di pintu Makam Penunggang, World Map, barat laut Vaelen.",
         "condition": {
           "required_flags": [
             "ch6_shoe_hodge",
@@ -1136,14 +1293,14 @@
         }
       },
       {
-        "text": "Masuk ke Rumah Kaca Kelabu di timur laut alun-alun Sylvanveil.",
+        "text": "Masuk ke Rumah Kaca Kelabu di World Map, di sebelah timur Sylvanveil.",
         "condition": {
           "required_flag": "ch6_s16_done",
           "blocked_by_flag": "ch6_s17_inside"
         }
       },
       {
-        "text": "Temui Nessa di dekat Rumah Kaca Kelabu, di timur alun-alun.",
+        "text": "Temui Nessa, penanam bunga di timur laut alun-alun Sylvanveil.",
         "condition": {
           "required_flags": [
             "ch6_s16_plot_a",
@@ -2454,16 +2611,6 @@
         -16.5,
         0,
         -13.2
-      ],
-      "from_canal": [
-        26.2,
-        0,
-        1.2
-      ],
-      "from_canal_hatch": [
-        -23.4,
-        0,
-        8.3
       ]
     },
     "objectives": [
@@ -2516,13 +2663,13 @@
         }
       },
       {
-        "text": "Masuk ke Kanal Bawah lewat palka di sebelah timur kanal Misstown.",
+        "text": "Masuk ke Kanal Bawah di World Map, di barat laut Misstown.",
         "condition": {
           "required_flag": "ch6_s27_done"
         }
       },
       {
-        "text": "Bujuk penjaga palka Kanal Bawah, di sebelah timur kanal Misstown.",
+        "text": "Bujuk penjaga palka Kanal Bawah di World Map, di barat laut Misstown.",
         "condition": {
           "required_flag": "ch6_s27_ledger"
         }
@@ -2536,19 +2683,19 @@
       {
         "text": "Pergi ke Misstown lewat World Map. Ada lorong air tua di dekat tembok kota.",
         "condition": {
-          "required_flags": [
-            "ch6_s26_done",
-            "ch6_isolde_joined"
-          ]
+          "required_flag": "ch6_split_done"
         }
       },
       {
-        "text": "Aethelgard sudah bebas. Tinggal Misstown, tempat Gubernur Hadrik menunggu.",
+        "text": "Periksa meja peta di Balairung markas, lalu berangkatkan tim ke menara suar.",
         "condition": {
-          "required_flags": [
-            "ch6_s26_done",
-            "ch6_isolde_joined"
-          ]
+          "required_flag": "ch6_split_started"
+        }
+      },
+      {
+        "text": "Kembali ke Balairung markas untuk menyusun rencana ke Misstown.",
+        "condition": {
+          "required_flag": "ch6_isolde_joined"
         }
       },
       {
@@ -2602,13 +2749,13 @@
         }
       },
       {
-        "text": "Masuk ke Bengkel Dalam di halaman timur Aethelgard.",
+        "text": "Masuk ke Bengkel Dalam di World Map, di sebelah barat Aethelgard.",
         "condition": {
           "required_flag": "ch6_s23_done"
         }
       },
       {
-        "text": "Tunjukkan surat kepada penjaga pintu Bengkel Dalam, di halaman timur Aethelgard.",
+        "text": "Tunjukkan surat kepada penjaga Bengkel Dalam di World Map, di barat Aethelgard.",
         "condition": {
           "required_flags": [
             "ch6_s23_seal",
@@ -2677,13 +2824,13 @@
         }
       },
       {
-        "text": "Masuk ke Makam Penunggang di sudut barat laut Vaelen.",
+        "text": "Masuk ke Makam Penunggang di World Map, di barat laut Vaelen.",
         "condition": {
           "required_flag": "ch6_s19_done"
         }
       },
       {
-        "text": "Pasang ketiga tapal kuda di pintu Makam Penunggang, di barat laut Vaelen.",
+        "text": "Pasang tiga tapal kuda di pintu Makam Penunggang, World Map, barat laut Vaelen.",
         "condition": {
           "required_flags": [
             "ch6_shoe_hodge",
@@ -2719,14 +2866,14 @@
         }
       },
       {
-        "text": "Masuk ke Rumah Kaca Kelabu di timur laut alun-alun Sylvanveil.",
+        "text": "Masuk ke Rumah Kaca Kelabu di World Map, di sebelah timur Sylvanveil.",
         "condition": {
           "required_flag": "ch6_s16_done",
           "blocked_by_flag": "ch6_s17_inside"
         }
       },
       {
-        "text": "Temui Nessa di dekat Rumah Kaca Kelabu, di timur alun-alun.",
+        "text": "Temui Nessa, penanam bunga di timur laut alun-alun Sylvanveil.",
         "condition": {
           "required_flags": [
             "ch6_s16_plot_a",
@@ -2868,16 +3015,6 @@
         0,
         -0.8
       ],
-      "from_tomb": [
-        -26,
-        0,
-        -9.6
-      ],
-      "from_tomb_hatch": [
-        26.0,
-        0,
-        3.5
-      ],
       "from_hall": [
         0,
         0,
@@ -2939,13 +3076,13 @@
         }
       },
       {
-        "text": "Masuk ke Kanal Bawah lewat palka di sebelah timur kanal Misstown.",
+        "text": "Masuk ke Kanal Bawah di World Map, di barat laut Misstown.",
         "condition": {
           "required_flag": "ch6_s27_done"
         }
       },
       {
-        "text": "Bujuk penjaga palka Kanal Bawah, di sebelah timur kanal Misstown.",
+        "text": "Bujuk penjaga palka Kanal Bawah di World Map, di barat laut Misstown.",
         "condition": {
           "required_flag": "ch6_s27_ledger"
         }
@@ -2959,19 +3096,19 @@
       {
         "text": "Pergi ke Misstown lewat World Map. Ada lorong air tua di dekat tembok kota.",
         "condition": {
-          "required_flags": [
-            "ch6_s26_done",
-            "ch6_isolde_joined"
-          ]
+          "required_flag": "ch6_split_done"
         }
       },
       {
-        "text": "Aethelgard sudah bebas. Tinggal Misstown, tempat Gubernur Hadrik menunggu.",
+        "text": "Periksa meja peta di Balairung markas, lalu berangkatkan tim ke menara suar.",
         "condition": {
-          "required_flags": [
-            "ch6_s26_done",
-            "ch6_isolde_joined"
-          ]
+          "required_flag": "ch6_split_started"
+        }
+      },
+      {
+        "text": "Kembali ke Balairung markas untuk menyusun rencana ke Misstown.",
+        "condition": {
+          "required_flag": "ch6_isolde_joined"
         }
       },
       {
@@ -3025,13 +3162,13 @@
         }
       },
       {
-        "text": "Masuk ke Bengkel Dalam di halaman timur Aethelgard.",
+        "text": "Masuk ke Bengkel Dalam di World Map, di sebelah barat Aethelgard.",
         "condition": {
           "required_flag": "ch6_s23_done"
         }
       },
       {
-        "text": "Tunjukkan surat kepada penjaga pintu Bengkel Dalam, di halaman timur Aethelgard.",
+        "text": "Tunjukkan surat kepada penjaga Bengkel Dalam di World Map, di barat Aethelgard.",
         "condition": {
           "required_flags": [
             "ch6_s23_seal",
@@ -3100,13 +3237,13 @@
         }
       },
       {
-        "text": "Masuk ke Makam Penunggang di sudut barat laut Vaelen.",
+        "text": "Masuk ke Makam Penunggang di World Map, di barat laut Vaelen.",
         "condition": {
           "required_flag": "ch6_s19_done"
         }
       },
       {
-        "text": "Pasang ketiga tapal kuda di pintu Makam Penunggang, di barat laut Vaelen.",
+        "text": "Pasang tiga tapal kuda di pintu Makam Penunggang, World Map, barat laut Vaelen.",
         "condition": {
           "required_flags": [
             "ch6_shoe_hodge",
@@ -3142,14 +3279,14 @@
         }
       },
       {
-        "text": "Masuk ke Rumah Kaca Kelabu di timur laut alun-alun Sylvanveil.",
+        "text": "Masuk ke Rumah Kaca Kelabu di World Map, di sebelah timur Sylvanveil.",
         "condition": {
           "required_flag": "ch6_s16_done",
           "blocked_by_flag": "ch6_s17_inside"
         }
       },
       {
-        "text": "Temui Nessa di dekat Rumah Kaca Kelabu, di timur alun-alun.",
+        "text": "Temui Nessa, penanam bunga di timur laut alun-alun Sylvanveil.",
         "condition": {
           "required_flags": [
             "ch6_s16_plot_a",
@@ -3292,16 +3429,6 @@
         0,
         -8.0
       ],
-      "from_workshop": [
-        12.3,
-        0,
-        -3.7
-      ],
-      "from_workshop_hatch": [
-        9.0,
-        0,
-        6.0
-      ],
       "from_keep": [
         0,
         0,
@@ -3416,11 +3543,6 @@
         8.2,
         0,
         -10.2
-      ],
-      "from_glass_hatch": [
-        -17.6,
-        0,
-        1.7
       ]
     },
     "objectives": [
@@ -3473,13 +3595,13 @@
         }
       },
       {
-        "text": "Masuk ke Kanal Bawah lewat palka di sebelah timur kanal Misstown.",
+        "text": "Masuk ke Kanal Bawah di World Map, di barat laut Misstown.",
         "condition": {
           "required_flag": "ch6_s27_done"
         }
       },
       {
-        "text": "Bujuk penjaga palka Kanal Bawah, di sebelah timur kanal Misstown.",
+        "text": "Bujuk penjaga palka Kanal Bawah di World Map, di barat laut Misstown.",
         "condition": {
           "required_flag": "ch6_s27_ledger"
         }
@@ -3493,19 +3615,19 @@
       {
         "text": "Pergi ke Misstown lewat World Map. Ada lorong air tua di dekat tembok kota.",
         "condition": {
-          "required_flags": [
-            "ch6_s26_done",
-            "ch6_isolde_joined"
-          ]
+          "required_flag": "ch6_split_done"
         }
       },
       {
-        "text": "Aethelgard sudah bebas. Tinggal Misstown, tempat Gubernur Hadrik menunggu.",
+        "text": "Periksa meja peta di Balairung markas, lalu berangkatkan tim ke menara suar.",
         "condition": {
-          "required_flags": [
-            "ch6_s26_done",
-            "ch6_isolde_joined"
-          ]
+          "required_flag": "ch6_split_started"
+        }
+      },
+      {
+        "text": "Kembali ke Balairung markas untuk menyusun rencana ke Misstown.",
+        "condition": {
+          "required_flag": "ch6_isolde_joined"
         }
       },
       {
@@ -3559,13 +3681,13 @@
         }
       },
       {
-        "text": "Masuk ke Bengkel Dalam di halaman timur Aethelgard.",
+        "text": "Masuk ke Bengkel Dalam di World Map, di sebelah barat Aethelgard.",
         "condition": {
           "required_flag": "ch6_s23_done"
         }
       },
       {
-        "text": "Tunjukkan surat kepada penjaga pintu Bengkel Dalam, di halaman timur Aethelgard.",
+        "text": "Tunjukkan surat kepada penjaga Bengkel Dalam di World Map, di barat Aethelgard.",
         "condition": {
           "required_flags": [
             "ch6_s23_seal",
@@ -3634,13 +3756,13 @@
         }
       },
       {
-        "text": "Masuk ke Makam Penunggang di sudut barat laut Vaelen.",
+        "text": "Masuk ke Makam Penunggang di World Map, di barat laut Vaelen.",
         "condition": {
           "required_flag": "ch6_s19_done"
         }
       },
       {
-        "text": "Pasang ketiga tapal kuda di pintu Makam Penunggang, di barat laut Vaelen.",
+        "text": "Pasang tiga tapal kuda di pintu Makam Penunggang, World Map, barat laut Vaelen.",
         "condition": {
           "required_flags": [
             "ch6_shoe_hodge",
@@ -3676,14 +3798,14 @@
         }
       },
       {
-        "text": "Masuk ke Rumah Kaca Kelabu di timur laut alun-alun Sylvanveil.",
+        "text": "Masuk ke Rumah Kaca Kelabu di World Map, di sebelah timur Sylvanveil.",
         "condition": {
           "required_flag": "ch6_s16_done",
           "blocked_by_flag": "ch6_s17_inside"
         }
       },
       {
-        "text": "Temui Nessa di dekat Rumah Kaca Kelabu, di timur alun-alun.",
+        "text": "Temui Nessa, penanam bunga di timur laut alun-alun Sylvanveil.",
         "condition": {
           "required_flags": [
             "ch6_s16_plot_a",
@@ -3821,13 +3943,13 @@
         }
       },
       {
-        "text": "Masuk ke Kanal Bawah lewat palka di sebelah timur kanal Misstown.",
+        "text": "Masuk ke Kanal Bawah di World Map, di barat laut Misstown.",
         "condition": {
           "required_flag": "ch6_s27_done"
         }
       },
       {
-        "text": "Bujuk penjaga palka Kanal Bawah, di sebelah timur kanal Misstown.",
+        "text": "Bujuk penjaga palka Kanal Bawah di World Map, di barat laut Misstown.",
         "condition": {
           "required_flag": "ch6_s27_ledger"
         }
@@ -3841,19 +3963,19 @@
       {
         "text": "Pergi ke Misstown lewat World Map. Ada lorong air tua di dekat tembok kota.",
         "condition": {
-          "required_flags": [
-            "ch6_s26_done",
-            "ch6_isolde_joined"
-          ]
+          "required_flag": "ch6_split_done"
         }
       },
       {
-        "text": "Aethelgard sudah bebas. Tinggal Misstown, tempat Gubernur Hadrik menunggu.",
+        "text": "Periksa meja peta di Balairung markas, lalu berangkatkan tim ke menara suar.",
         "condition": {
-          "required_flags": [
-            "ch6_s26_done",
-            "ch6_isolde_joined"
-          ]
+          "required_flag": "ch6_split_started"
+        }
+      },
+      {
+        "text": "Kembali ke Balairung markas untuk menyusun rencana ke Misstown.",
+        "condition": {
+          "required_flag": "ch6_isolde_joined"
         }
       },
       {
@@ -3907,13 +4029,13 @@
         }
       },
       {
-        "text": "Masuk ke Bengkel Dalam di halaman timur Aethelgard.",
+        "text": "Masuk ke Bengkel Dalam di World Map, di sebelah barat Aethelgard.",
         "condition": {
           "required_flag": "ch6_s23_done"
         }
       },
       {
-        "text": "Tunjukkan surat kepada penjaga pintu Bengkel Dalam, di halaman timur Aethelgard.",
+        "text": "Tunjukkan surat kepada penjaga Bengkel Dalam di World Map, di barat Aethelgard.",
         "condition": {
           "required_flags": [
             "ch6_s23_seal",
@@ -3982,13 +4104,13 @@
         }
       },
       {
-        "text": "Masuk ke Makam Penunggang di sudut barat laut Vaelen.",
+        "text": "Masuk ke Makam Penunggang di World Map, di barat laut Vaelen.",
         "condition": {
           "required_flag": "ch6_s19_done"
         }
       },
       {
-        "text": "Pasang ketiga tapal kuda di pintu Makam Penunggang, di barat laut Vaelen.",
+        "text": "Pasang tiga tapal kuda di pintu Makam Penunggang, World Map, barat laut Vaelen.",
         "condition": {
           "required_flags": [
             "ch6_shoe_hodge",
@@ -4024,14 +4146,14 @@
         }
       },
       {
-        "text": "Masuk ke Rumah Kaca Kelabu di timur laut alun-alun Sylvanveil.",
+        "text": "Masuk ke Rumah Kaca Kelabu di World Map, di sebelah timur Sylvanveil.",
         "condition": {
           "required_flag": "ch6_s16_done",
           "blocked_by_flag": "ch6_s17_inside"
         }
       },
       {
-        "text": "Temui Nessa di dekat Rumah Kaca Kelabu, di timur alun-alun.",
+        "text": "Temui Nessa, penanam bunga di timur laut alun-alun Sylvanveil.",
         "condition": {
           "required_flags": [
             "ch6_s16_plot_a",
@@ -4320,13 +4442,13 @@
         }
       },
       {
-        "text": "Masuk ke Kanal Bawah lewat palka di sebelah timur kanal Misstown.",
+        "text": "Masuk ke Kanal Bawah di World Map, di barat laut Misstown.",
         "condition": {
           "required_flag": "ch6_s27_done"
         }
       },
       {
-        "text": "Bujuk penjaga palka Kanal Bawah, di sebelah timur kanal Misstown.",
+        "text": "Bujuk penjaga palka Kanal Bawah di World Map, di barat laut Misstown.",
         "condition": {
           "required_flag": "ch6_s27_ledger"
         }
@@ -4340,19 +4462,19 @@
       {
         "text": "Pergi ke Misstown lewat World Map. Ada lorong air tua di dekat tembok kota.",
         "condition": {
-          "required_flags": [
-            "ch6_s26_done",
-            "ch6_isolde_joined"
-          ]
+          "required_flag": "ch6_split_done"
         }
       },
       {
-        "text": "Aethelgard sudah bebas. Tinggal Misstown, tempat Gubernur Hadrik menunggu.",
+        "text": "Periksa meja peta di Balairung markas, lalu berangkatkan tim ke menara suar.",
         "condition": {
-          "required_flags": [
-            "ch6_s26_done",
-            "ch6_isolde_joined"
-          ]
+          "required_flag": "ch6_split_started"
+        }
+      },
+      {
+        "text": "Kembali ke Balairung markas untuk menyusun rencana ke Misstown.",
+        "condition": {
+          "required_flag": "ch6_isolde_joined"
         }
       },
       {
@@ -4406,13 +4528,13 @@
         }
       },
       {
-        "text": "Masuk ke Bengkel Dalam di halaman timur Aethelgard.",
+        "text": "Masuk ke Bengkel Dalam di World Map, di sebelah barat Aethelgard.",
         "condition": {
           "required_flag": "ch6_s23_done"
         }
       },
       {
-        "text": "Tunjukkan surat kepada penjaga pintu Bengkel Dalam, di halaman timur Aethelgard.",
+        "text": "Tunjukkan surat kepada penjaga Bengkel Dalam di World Map, di barat Aethelgard.",
         "condition": {
           "required_flags": [
             "ch6_s23_seal",
@@ -4481,13 +4603,13 @@
         }
       },
       {
-        "text": "Masuk ke Makam Penunggang di sudut barat laut Vaelen.",
+        "text": "Masuk ke Makam Penunggang di World Map, di barat laut Vaelen.",
         "condition": {
           "required_flag": "ch6_s19_done"
         }
       },
       {
-        "text": "Pasang ketiga tapal kuda di pintu Makam Penunggang, di barat laut Vaelen.",
+        "text": "Pasang tiga tapal kuda di pintu Makam Penunggang, World Map, barat laut Vaelen.",
         "condition": {
           "required_flags": [
             "ch6_shoe_hodge",
@@ -4523,14 +4645,14 @@
         }
       },
       {
-        "text": "Masuk ke Rumah Kaca Kelabu di timur laut alun-alun Sylvanveil.",
+        "text": "Masuk ke Rumah Kaca Kelabu di World Map, di sebelah timur Sylvanveil.",
         "condition": {
           "required_flag": "ch6_s16_done",
           "blocked_by_flag": "ch6_s17_inside"
         }
       },
       {
-        "text": "Temui Nessa di dekat Rumah Kaca Kelabu, di timur alun-alun.",
+        "text": "Temui Nessa, penanam bunga di timur laut alun-alun Sylvanveil.",
         "condition": {
           "required_flags": [
             "ch6_s16_plot_a",
@@ -4827,13 +4949,13 @@
         }
       },
       {
-        "text": "Masuk ke Kanal Bawah lewat palka di sebelah timur kanal Misstown.",
+        "text": "Masuk ke Kanal Bawah di World Map, di barat laut Misstown.",
         "condition": {
           "required_flag": "ch6_s27_done"
         }
       },
       {
-        "text": "Bujuk penjaga palka Kanal Bawah, di sebelah timur kanal Misstown.",
+        "text": "Bujuk penjaga palka Kanal Bawah di World Map, di barat laut Misstown.",
         "condition": {
           "required_flag": "ch6_s27_ledger"
         }
@@ -4847,19 +4969,19 @@
       {
         "text": "Pergi ke Misstown lewat World Map. Ada lorong air tua di dekat tembok kota.",
         "condition": {
-          "required_flags": [
-            "ch6_s26_done",
-            "ch6_isolde_joined"
-          ]
+          "required_flag": "ch6_split_done"
         }
       },
       {
-        "text": "Aethelgard sudah bebas. Tinggal Misstown, tempat Gubernur Hadrik menunggu.",
+        "text": "Periksa meja peta di Balairung markas, lalu berangkatkan tim ke menara suar.",
         "condition": {
-          "required_flags": [
-            "ch6_s26_done",
-            "ch6_isolde_joined"
-          ]
+          "required_flag": "ch6_split_started"
+        }
+      },
+      {
+        "text": "Kembali ke Balairung markas untuk menyusun rencana ke Misstown.",
+        "condition": {
+          "required_flag": "ch6_isolde_joined"
         }
       },
       {
@@ -4913,13 +5035,13 @@
         }
       },
       {
-        "text": "Masuk ke Bengkel Dalam di halaman timur Aethelgard.",
+        "text": "Masuk ke Bengkel Dalam di World Map, di sebelah barat Aethelgard.",
         "condition": {
           "required_flag": "ch6_s23_done"
         }
       },
       {
-        "text": "Tunjukkan surat kepada penjaga pintu Bengkel Dalam, di halaman timur Aethelgard.",
+        "text": "Tunjukkan surat kepada penjaga Bengkel Dalam di World Map, di barat Aethelgard.",
         "condition": {
           "required_flags": [
             "ch6_s23_seal",
@@ -4988,13 +5110,13 @@
         }
       },
       {
-        "text": "Masuk ke Makam Penunggang di sudut barat laut Vaelen.",
+        "text": "Masuk ke Makam Penunggang di World Map, di barat laut Vaelen.",
         "condition": {
           "required_flag": "ch6_s19_done"
         }
       },
       {
-        "text": "Pasang ketiga tapal kuda di pintu Makam Penunggang, di barat laut Vaelen.",
+        "text": "Pasang tiga tapal kuda di pintu Makam Penunggang, World Map, barat laut Vaelen.",
         "condition": {
           "required_flags": [
             "ch6_shoe_hodge",
@@ -5030,14 +5152,14 @@
         }
       },
       {
-        "text": "Masuk ke Rumah Kaca Kelabu di timur laut alun-alun Sylvanveil.",
+        "text": "Masuk ke Rumah Kaca Kelabu di World Map, di sebelah timur Sylvanveil.",
         "condition": {
           "required_flag": "ch6_s16_done",
           "blocked_by_flag": "ch6_s17_inside"
         }
       },
       {
-        "text": "Temui Nessa di dekat Rumah Kaca Kelabu, di timur alun-alun.",
+        "text": "Temui Nessa, penanam bunga di timur laut alun-alun Sylvanveil.",
         "condition": {
           "required_flags": [
             "ch6_s16_plot_a",
@@ -5563,13 +5685,13 @@
         }
       },
       {
-        "text": "Masuk ke Kanal Bawah lewat palka di sebelah timur kanal Misstown.",
+        "text": "Masuk ke Kanal Bawah di World Map, di barat laut Misstown.",
         "condition": {
           "required_flag": "ch6_s27_done"
         }
       },
       {
-        "text": "Bujuk penjaga palka Kanal Bawah, di sebelah timur kanal Misstown.",
+        "text": "Bujuk penjaga palka Kanal Bawah di World Map, di barat laut Misstown.",
         "condition": {
           "required_flag": "ch6_s27_ledger"
         }
@@ -5583,19 +5705,19 @@
       {
         "text": "Pergi ke Misstown lewat World Map. Ada lorong air tua di dekat tembok kota.",
         "condition": {
-          "required_flags": [
-            "ch6_s26_done",
-            "ch6_isolde_joined"
-          ]
+          "required_flag": "ch6_split_done"
         }
       },
       {
-        "text": "Aethelgard sudah bebas. Tinggal Misstown, tempat Gubernur Hadrik menunggu.",
+        "text": "Periksa meja peta di Balairung markas, lalu berangkatkan tim ke menara suar.",
         "condition": {
-          "required_flags": [
-            "ch6_s26_done",
-            "ch6_isolde_joined"
-          ]
+          "required_flag": "ch6_split_started"
+        }
+      },
+      {
+        "text": "Kembali ke Balairung markas untuk menyusun rencana ke Misstown.",
+        "condition": {
+          "required_flag": "ch6_isolde_joined"
         }
       },
       {
@@ -5649,13 +5771,13 @@
         }
       },
       {
-        "text": "Masuk ke Bengkel Dalam di halaman timur Aethelgard.",
+        "text": "Masuk ke Bengkel Dalam di World Map, di sebelah barat Aethelgard.",
         "condition": {
           "required_flag": "ch6_s23_done"
         }
       },
       {
-        "text": "Tunjukkan surat kepada penjaga pintu Bengkel Dalam, di halaman timur Aethelgard.",
+        "text": "Tunjukkan surat kepada penjaga Bengkel Dalam di World Map, di barat Aethelgard.",
         "condition": {
           "required_flags": [
             "ch6_s23_seal",
@@ -5724,13 +5846,13 @@
         }
       },
       {
-        "text": "Masuk ke Makam Penunggang di sudut barat laut Vaelen.",
+        "text": "Masuk ke Makam Penunggang di World Map, di barat laut Vaelen.",
         "condition": {
           "required_flag": "ch6_s19_done"
         }
       },
       {
-        "text": "Pasang ketiga tapal kuda di pintu Makam Penunggang, di barat laut Vaelen.",
+        "text": "Pasang tiga tapal kuda di pintu Makam Penunggang, World Map, barat laut Vaelen.",
         "condition": {
           "required_flags": [
             "ch6_shoe_hodge",
@@ -5766,14 +5888,14 @@
         }
       },
       {
-        "text": "Masuk ke Rumah Kaca Kelabu di timur laut alun-alun Sylvanveil.",
+        "text": "Masuk ke Rumah Kaca Kelabu di World Map, di sebelah timur Sylvanveil.",
         "condition": {
           "required_flag": "ch6_s16_done",
           "blocked_by_flag": "ch6_s17_inside"
         }
       },
       {
-        "text": "Temui Nessa di dekat Rumah Kaca Kelabu, di timur alun-alun.",
+        "text": "Temui Nessa, penanam bunga di timur laut alun-alun Sylvanveil.",
         "condition": {
           "required_flags": [
             "ch6_s16_plot_a",
@@ -6115,13 +6237,13 @@
         }
       },
       {
-        "text": "Masuk ke Kanal Bawah lewat palka di sebelah timur kanal Misstown.",
+        "text": "Masuk ke Kanal Bawah di World Map, di barat laut Misstown.",
         "condition": {
           "required_flag": "ch6_s27_done"
         }
       },
       {
-        "text": "Bujuk penjaga palka Kanal Bawah, di sebelah timur kanal Misstown.",
+        "text": "Bujuk penjaga palka Kanal Bawah di World Map, di barat laut Misstown.",
         "condition": {
           "required_flag": "ch6_s27_ledger"
         }
@@ -6135,19 +6257,19 @@
       {
         "text": "Pergi ke Misstown lewat World Map. Ada lorong air tua di dekat tembok kota.",
         "condition": {
-          "required_flags": [
-            "ch6_s26_done",
-            "ch6_isolde_joined"
-          ]
+          "required_flag": "ch6_split_done"
         }
       },
       {
-        "text": "Aethelgard sudah bebas. Tinggal Misstown, tempat Gubernur Hadrik menunggu.",
+        "text": "Periksa meja peta di Balairung markas, lalu berangkatkan tim ke menara suar.",
         "condition": {
-          "required_flags": [
-            "ch6_s26_done",
-            "ch6_isolde_joined"
-          ]
+          "required_flag": "ch6_split_started"
+        }
+      },
+      {
+        "text": "Kembali ke Balairung markas untuk menyusun rencana ke Misstown.",
+        "condition": {
+          "required_flag": "ch6_isolde_joined"
         }
       },
       {
@@ -6201,13 +6323,13 @@
         }
       },
       {
-        "text": "Masuk ke Bengkel Dalam di halaman timur Aethelgard.",
+        "text": "Masuk ke Bengkel Dalam di World Map, di sebelah barat Aethelgard.",
         "condition": {
           "required_flag": "ch6_s23_done"
         }
       },
       {
-        "text": "Tunjukkan surat kepada penjaga pintu Bengkel Dalam, di halaman timur Aethelgard.",
+        "text": "Tunjukkan surat kepada penjaga Bengkel Dalam di World Map, di barat Aethelgard.",
         "condition": {
           "required_flags": [
             "ch6_s23_seal",
@@ -6276,13 +6398,13 @@
         }
       },
       {
-        "text": "Masuk ke Makam Penunggang di sudut barat laut Vaelen.",
+        "text": "Masuk ke Makam Penunggang di World Map, di barat laut Vaelen.",
         "condition": {
           "required_flag": "ch6_s19_done"
         }
       },
       {
-        "text": "Pasang ketiga tapal kuda di pintu Makam Penunggang, di barat laut Vaelen.",
+        "text": "Pasang tiga tapal kuda di pintu Makam Penunggang, World Map, barat laut Vaelen.",
         "condition": {
           "required_flags": [
             "ch6_shoe_hodge",
@@ -6318,14 +6440,14 @@
         }
       },
       {
-        "text": "Masuk ke Rumah Kaca Kelabu di timur laut alun-alun Sylvanveil.",
+        "text": "Masuk ke Rumah Kaca Kelabu di World Map, di sebelah timur Sylvanveil.",
         "condition": {
           "required_flag": "ch6_s16_done",
           "blocked_by_flag": "ch6_s17_inside"
         }
       },
       {
-        "text": "Temui Nessa di dekat Rumah Kaca Kelabu, di timur alun-alun.",
+        "text": "Temui Nessa, penanam bunga di timur laut alun-alun Sylvanveil.",
         "condition": {
           "required_flags": [
             "ch6_s16_plot_a",
@@ -6749,13 +6871,13 @@
         }
       },
       {
-        "text": "Masuk ke Kanal Bawah lewat palka di sebelah timur kanal Misstown.",
+        "text": "Masuk ke Kanal Bawah di World Map, di barat laut Misstown.",
         "condition": {
           "required_flag": "ch6_s27_done"
         }
       },
       {
-        "text": "Bujuk penjaga palka Kanal Bawah, di sebelah timur kanal Misstown.",
+        "text": "Bujuk penjaga palka Kanal Bawah di World Map, di barat laut Misstown.",
         "condition": {
           "required_flag": "ch6_s27_ledger"
         }
@@ -6769,19 +6891,19 @@
       {
         "text": "Pergi ke Misstown lewat World Map. Ada lorong air tua di dekat tembok kota.",
         "condition": {
-          "required_flags": [
-            "ch6_s26_done",
-            "ch6_isolde_joined"
-          ]
+          "required_flag": "ch6_split_done"
         }
       },
       {
-        "text": "Aethelgard sudah bebas. Tinggal Misstown, tempat Gubernur Hadrik menunggu.",
+        "text": "Periksa meja peta di Balairung markas, lalu berangkatkan tim ke menara suar.",
         "condition": {
-          "required_flags": [
-            "ch6_s26_done",
-            "ch6_isolde_joined"
-          ]
+          "required_flag": "ch6_split_started"
+        }
+      },
+      {
+        "text": "Kembali ke Balairung markas untuk menyusun rencana ke Misstown.",
+        "condition": {
+          "required_flag": "ch6_isolde_joined"
         }
       },
       {
@@ -6835,13 +6957,13 @@
         }
       },
       {
-        "text": "Masuk ke Bengkel Dalam di halaman timur Aethelgard.",
+        "text": "Masuk ke Bengkel Dalam di World Map, di sebelah barat Aethelgard.",
         "condition": {
           "required_flag": "ch6_s23_done"
         }
       },
       {
-        "text": "Tunjukkan surat kepada penjaga pintu Bengkel Dalam, di halaman timur Aethelgard.",
+        "text": "Tunjukkan surat kepada penjaga Bengkel Dalam di World Map, di barat Aethelgard.",
         "condition": {
           "required_flags": [
             "ch6_s23_seal",
@@ -6910,13 +7032,13 @@
         }
       },
       {
-        "text": "Masuk ke Makam Penunggang di sudut barat laut Vaelen.",
+        "text": "Masuk ke Makam Penunggang di World Map, di barat laut Vaelen.",
         "condition": {
           "required_flag": "ch6_s19_done"
         }
       },
       {
-        "text": "Pasang ketiga tapal kuda di pintu Makam Penunggang, di barat laut Vaelen.",
+        "text": "Pasang tiga tapal kuda di pintu Makam Penunggang, World Map, barat laut Vaelen.",
         "condition": {
           "required_flags": [
             "ch6_shoe_hodge",
@@ -6952,14 +7074,14 @@
         }
       },
       {
-        "text": "Masuk ke Rumah Kaca Kelabu di timur laut alun-alun Sylvanveil.",
+        "text": "Masuk ke Rumah Kaca Kelabu di World Map, di sebelah timur Sylvanveil.",
         "condition": {
           "required_flag": "ch6_s16_done",
           "blocked_by_flag": "ch6_s17_inside"
         }
       },
       {
-        "text": "Temui Nessa di dekat Rumah Kaca Kelabu, di timur alun-alun.",
+        "text": "Temui Nessa, penanam bunga di timur laut alun-alun Sylvanveil.",
         "condition": {
           "required_flags": [
             "ch6_s16_plot_a",
@@ -9640,13 +9762,13 @@
         }
       },
       {
-        "text": "Masuk ke Kanal Bawah lewat palka di sebelah timur kanal Misstown.",
+        "text": "Masuk ke Kanal Bawah di World Map, di barat laut Misstown.",
         "condition": {
           "required_flag": "ch6_s27_done"
         }
       },
       {
-        "text": "Bujuk penjaga palka Kanal Bawah, di sebelah timur kanal Misstown.",
+        "text": "Bujuk penjaga palka Kanal Bawah di World Map, di barat laut Misstown.",
         "condition": {
           "required_flag": "ch6_s27_ledger"
         }
@@ -9660,19 +9782,19 @@
       {
         "text": "Pergi ke Misstown lewat World Map. Ada lorong air tua di dekat tembok kota.",
         "condition": {
-          "required_flags": [
-            "ch6_s26_done",
-            "ch6_isolde_joined"
-          ]
+          "required_flag": "ch6_split_done"
         }
       },
       {
-        "text": "Aethelgard sudah bebas. Tinggal Misstown, tempat Gubernur Hadrik menunggu.",
+        "text": "Periksa meja peta di Balairung markas, lalu berangkatkan tim ke menara suar.",
         "condition": {
-          "required_flags": [
-            "ch6_s26_done",
-            "ch6_isolde_joined"
-          ]
+          "required_flag": "ch6_split_started"
+        }
+      },
+      {
+        "text": "Kembali ke Balairung markas untuk menyusun rencana ke Misstown.",
+        "condition": {
+          "required_flag": "ch6_isolde_joined"
         }
       },
       {
@@ -9726,13 +9848,13 @@
         }
       },
       {
-        "text": "Masuk ke Bengkel Dalam di halaman timur Aethelgard.",
+        "text": "Masuk ke Bengkel Dalam di World Map, di sebelah barat Aethelgard.",
         "condition": {
           "required_flag": "ch6_s23_done"
         }
       },
       {
-        "text": "Tunjukkan surat kepada penjaga pintu Bengkel Dalam, di halaman timur Aethelgard.",
+        "text": "Tunjukkan surat kepada penjaga Bengkel Dalam di World Map, di barat Aethelgard.",
         "condition": {
           "required_flags": [
             "ch6_s23_seal",
@@ -9801,13 +9923,13 @@
         }
       },
       {
-        "text": "Masuk ke Makam Penunggang di sudut barat laut Vaelen.",
+        "text": "Masuk ke Makam Penunggang di World Map, di barat laut Vaelen.",
         "condition": {
           "required_flag": "ch6_s19_done"
         }
       },
       {
-        "text": "Pasang ketiga tapal kuda di pintu Makam Penunggang, di barat laut Vaelen.",
+        "text": "Pasang tiga tapal kuda di pintu Makam Penunggang, World Map, barat laut Vaelen.",
         "condition": {
           "required_flags": [
             "ch6_shoe_hodge",
@@ -9843,14 +9965,14 @@
         }
       },
       {
-        "text": "Masuk ke Rumah Kaca Kelabu di timur laut alun-alun Sylvanveil.",
+        "text": "Masuk ke Rumah Kaca Kelabu di World Map, di sebelah timur Sylvanveil.",
         "condition": {
           "required_flag": "ch6_s16_done",
           "blocked_by_flag": "ch6_s17_inside"
         }
       },
       {
-        "text": "Temui Nessa di dekat Rumah Kaca Kelabu, di timur alun-alun.",
+        "text": "Temui Nessa, penanam bunga di timur laut alun-alun Sylvanveil.",
         "condition": {
           "required_flags": [
             "ch6_s16_plot_a",
@@ -11106,13 +11228,13 @@
         }
       },
       {
-        "text": "Masuk ke Kanal Bawah lewat palka di sebelah timur kanal Misstown.",
+        "text": "Masuk ke Kanal Bawah di World Map, di barat laut Misstown.",
         "condition": {
           "required_flag": "ch6_s27_done"
         }
       },
       {
-        "text": "Bujuk penjaga palka Kanal Bawah, di sebelah timur kanal Misstown.",
+        "text": "Bujuk penjaga palka Kanal Bawah di World Map, di barat laut Misstown.",
         "condition": {
           "required_flag": "ch6_s27_ledger"
         }
@@ -11126,19 +11248,19 @@
       {
         "text": "Pergi ke Misstown lewat World Map. Ada lorong air tua di dekat tembok kota.",
         "condition": {
-          "required_flags": [
-            "ch6_s26_done",
-            "ch6_isolde_joined"
-          ]
+          "required_flag": "ch6_split_done"
         }
       },
       {
-        "text": "Aethelgard sudah bebas. Tinggal Misstown, tempat Gubernur Hadrik menunggu.",
+        "text": "Periksa meja peta di Balairung markas, lalu berangkatkan tim ke menara suar.",
         "condition": {
-          "required_flags": [
-            "ch6_s26_done",
-            "ch6_isolde_joined"
-          ]
+          "required_flag": "ch6_split_started"
+        }
+      },
+      {
+        "text": "Kembali ke Balairung markas untuk menyusun rencana ke Misstown.",
+        "condition": {
+          "required_flag": "ch6_isolde_joined"
         }
       },
       {
@@ -11192,13 +11314,13 @@
         }
       },
       {
-        "text": "Masuk ke Bengkel Dalam di halaman timur Aethelgard.",
+        "text": "Masuk ke Bengkel Dalam di World Map, di sebelah barat Aethelgard.",
         "condition": {
           "required_flag": "ch6_s23_done"
         }
       },
       {
-        "text": "Tunjukkan surat kepada penjaga pintu Bengkel Dalam, di halaman timur Aethelgard.",
+        "text": "Tunjukkan surat kepada penjaga Bengkel Dalam di World Map, di barat Aethelgard.",
         "condition": {
           "required_flags": [
             "ch6_s23_seal",
@@ -11267,13 +11389,13 @@
         }
       },
       {
-        "text": "Masuk ke Makam Penunggang di sudut barat laut Vaelen.",
+        "text": "Masuk ke Makam Penunggang di World Map, di barat laut Vaelen.",
         "condition": {
           "required_flag": "ch6_s19_done"
         }
       },
       {
-        "text": "Pasang ketiga tapal kuda di pintu Makam Penunggang, di barat laut Vaelen.",
+        "text": "Pasang tiga tapal kuda di pintu Makam Penunggang, World Map, barat laut Vaelen.",
         "condition": {
           "required_flags": [
             "ch6_shoe_hodge",
@@ -11309,14 +11431,14 @@
         }
       },
       {
-        "text": "Masuk ke Rumah Kaca Kelabu di timur laut alun-alun Sylvanveil.",
+        "text": "Masuk ke Rumah Kaca Kelabu di World Map, di sebelah timur Sylvanveil.",
         "condition": {
           "required_flag": "ch6_s16_done",
           "blocked_by_flag": "ch6_s17_inside"
         }
       },
       {
-        "text": "Temui Nessa di dekat Rumah Kaca Kelabu, di timur alun-alun.",
+        "text": "Temui Nessa, penanam bunga di timur laut alun-alun Sylvanveil.",
         "condition": {
           "required_flags": [
             "ch6_s16_plot_a",
@@ -14826,6 +14948,26 @@
         45.0,
         0,
         1.8
+      ],
+      "southern_sealed_granary": [
+        -47.0,
+        0,
+        -21.7
+      ],
+      "southern_willow_roots": [
+        -14.0,
+        0,
+        -19.7
+      ],
+      "southern_waystone_ruins": [
+        -55.0,
+        0,
+        -1.7
+      ],
+      "southern_first_furnace": [
+        -33.0,
+        0,
+        10.8
       ]
     },
     "locations": {
@@ -14939,6 +15081,58 @@
             "spawn_id": "from_east",
             "condition": {
               "required_flag": "ch5_palmreach_cleared"
+            }
+          }
+        ]
+      },
+      "southern_sealed_granary": {
+        "display_name": "Lumbung Bawah Tanah",
+        "locked_notice": "southern_sealed_granary_locked",
+        "destinations": [
+          {
+            "scene_path": "res://scenes/world/chapter5/SealedGranary1.tscn",
+            "spawn_id": "from_south",
+            "condition": {
+              "required_flag": "ch5_s2_06_done"
+            }
+          }
+        ]
+      },
+      "southern_willow_roots": {
+        "display_name": "Akar Willow Tua",
+        "locked_notice": "southern_willow_roots_locked",
+        "destinations": [
+          {
+            "scene_path": "res://scenes/world/chapter5/WillowRoots1.tscn",
+            "spawn_id": "from_south",
+            "condition": {
+              "required_flag": "ch5_s3_06_done"
+            }
+          }
+        ]
+      },
+      "southern_waystone_ruins": {
+        "display_name": "Reruntuhan Batu Jalan",
+        "locked_notice": "southern_waystone_ruins_locked",
+        "destinations": [
+          {
+            "scene_path": "res://scenes/world/chapter5/WaystoneRuins1.tscn",
+            "spawn_id": "from_south",
+            "condition": {
+              "required_flag": "ch5_s4_06_done"
+            }
+          }
+        ]
+      },
+      "southern_first_furnace": {
+        "display_name": "Tungku Purba",
+        "locked_notice": "southern_first_furnace_locked",
+        "destinations": [
+          {
+            "scene_path": "res://scenes/world/chapter5/FirstFurnace1.tscn",
+            "spawn_id": "from_south",
+            "condition": {
+              "required_flag": "ch5_s5_06_done"
             }
           }
         ]
@@ -15149,6 +15343,98 @@
               0
             ]
           ]
+        },
+        {
+          "width": 2.2,
+          "points": [
+            [
+              -36,
+              -23.2
+            ],
+            [
+              -40,
+              -21
+            ],
+            [
+              -44,
+              -20.6
+            ],
+            [
+              -47,
+              -21.7
+            ],
+            [
+              -47,
+              -23.5
+            ]
+          ]
+        },
+        {
+          "width": 2.2,
+          "points": [
+            [
+              -16,
+              -13.5
+            ],
+            [
+              -15.4,
+              -16.5
+            ],
+            [
+              -14,
+              -19.7
+            ],
+            [
+              -14,
+              -21.5
+            ]
+          ]
+        },
+        {
+          "width": 2.2,
+          "points": [
+            [
+              -45.2,
+              7
+            ],
+            [
+              -46.5,
+              3.4
+            ],
+            [
+              -51,
+              0.6
+            ],
+            [
+              -55,
+              -1.7
+            ],
+            [
+              -55,
+              -3.5
+            ]
+          ]
+        },
+        {
+          "width": 2.2,
+          "points": [
+            [
+              -32,
+              16.5
+            ],
+            [
+              -33.4,
+              13.4
+            ],
+            [
+              -33,
+              10.8
+            ],
+            [
+              -33,
+              9
+            ]
+          ]
         }
       ],
       "zones": [
@@ -15267,13 +15553,13 @@
         }
       },
       {
-        "text": "Masuk ke Kanal Bawah lewat palka di sebelah timur kanal Misstown.",
+        "text": "Masuk ke Kanal Bawah di World Map, di barat laut Misstown.",
         "condition": {
           "required_flag": "ch6_s27_done"
         }
       },
       {
-        "text": "Bujuk penjaga palka Kanal Bawah, di sebelah timur kanal Misstown.",
+        "text": "Bujuk penjaga palka Kanal Bawah di World Map, di barat laut Misstown.",
         "condition": {
           "required_flag": "ch6_s27_ledger"
         }
@@ -15287,19 +15573,19 @@
       {
         "text": "Pergi ke Misstown lewat World Map. Ada lorong air tua di dekat tembok kota.",
         "condition": {
-          "required_flags": [
-            "ch6_s26_done",
-            "ch6_isolde_joined"
-          ]
+          "required_flag": "ch6_split_done"
         }
       },
       {
-        "text": "Aethelgard sudah bebas. Tinggal Misstown, tempat Gubernur Hadrik menunggu.",
+        "text": "Periksa meja peta di Balairung markas, lalu berangkatkan tim ke menara suar.",
         "condition": {
-          "required_flags": [
-            "ch6_s26_done",
-            "ch6_isolde_joined"
-          ]
+          "required_flag": "ch6_split_started"
+        }
+      },
+      {
+        "text": "Kembali ke Balairung markas untuk menyusun rencana ke Misstown.",
+        "condition": {
+          "required_flag": "ch6_isolde_joined"
         }
       },
       {
@@ -15353,13 +15639,13 @@
         }
       },
       {
-        "text": "Masuk ke Bengkel Dalam di halaman timur Aethelgard.",
+        "text": "Masuk ke Bengkel Dalam di World Map, di sebelah barat Aethelgard.",
         "condition": {
           "required_flag": "ch6_s23_done"
         }
       },
       {
-        "text": "Tunjukkan surat kepada penjaga pintu Bengkel Dalam, di halaman timur Aethelgard.",
+        "text": "Tunjukkan surat kepada penjaga Bengkel Dalam di World Map, di barat Aethelgard.",
         "condition": {
           "required_flags": [
             "ch6_s23_seal",
@@ -15428,13 +15714,13 @@
         }
       },
       {
-        "text": "Masuk ke Makam Penunggang di sudut barat laut Vaelen.",
+        "text": "Masuk ke Makam Penunggang di World Map, di barat laut Vaelen.",
         "condition": {
           "required_flag": "ch6_s19_done"
         }
       },
       {
-        "text": "Pasang ketiga tapal kuda di pintu Makam Penunggang, di barat laut Vaelen.",
+        "text": "Pasang tiga tapal kuda di pintu Makam Penunggang, World Map, barat laut Vaelen.",
         "condition": {
           "required_flags": [
             "ch6_shoe_hodge",
@@ -15470,14 +15756,14 @@
         }
       },
       {
-        "text": "Masuk ke Rumah Kaca Kelabu di timur laut alun-alun Sylvanveil.",
+        "text": "Masuk ke Rumah Kaca Kelabu di World Map, di sebelah timur Sylvanveil.",
         "condition": {
           "required_flag": "ch6_s16_done",
           "blocked_by_flag": "ch6_s17_inside"
         }
       },
       {
-        "text": "Temui Nessa di dekat Rumah Kaca Kelabu, di timur alun-alun.",
+        "text": "Temui Nessa, penanam bunga di timur laut alun-alun Sylvanveil.",
         "condition": {
           "required_flags": [
             "ch6_s16_plot_a",
@@ -15888,7 +16174,7 @@
         }
       },
       {
-        "text": "Hancurkan cetakan di Tungku Purba, ujung barat jalan utara Cinderhold.",
+        "text": "Hancurkan cetakan di Tungku Purba. Keluar kota, tempatnya di barat Cinderhold.",
         "condition": {
           "required_flag": "ch5_s5_06_done",
           "blocked_by_flag": "ch5_s5_07_done"
@@ -15930,7 +16216,7 @@
         }
       },
       {
-        "text": "Susul Malakor ke reruntuhan di belakang lingkaran batu, barat laut Dustmarch.",
+        "text": "Susul Malakor ke Reruntuhan Batu Jalan. Keluar kota, di barat laut Dustmarch.",
         "condition": {
           "required_flag": "ch5_s4_06_done",
           "blocked_by_flag": "ch5_s4_07_done"
@@ -15972,7 +16258,7 @@
         }
       },
       {
-        "text": "Turun ke Akar Willow Tua, pintu di samping pohon besar, barat laut Willowmere.",
+        "text": "Masuk ke Akar Willow Tua. Keluar kota, tempatnya di barat laut Willowmere.",
         "condition": {
           "required_flag": "ch5_s3_06_done",
           "blocked_by_flag": "ch5_s3_07_done"
@@ -16014,7 +16300,7 @@
         }
       },
       {
-        "text": "Baron Crane lari ke lumbung bawah tanah, di samping wisma Liga.",
+        "text": "Baron Crane lari ke Lumbung Bawah Tanah. Keluar kota, di barat Amberfield.",
         "condition": {
           "required_flag": "ch5_s2_06_done",
           "blocked_by_flag": "ch5_s2_07_done"
@@ -16271,27 +16557,27 @@
     "display_name": "Bendungan Kayu Hanyut (1/6)",
     "bgm": "bgm_dungeon_tension",
     "player_spawn": [
-      -22,
+      -23,
       0,
-      0.5
+      4
     ],
     "spawns": {
-      "from_west": [
-        -22,
+      "from_south": [
+        -23,
         0,
-        0.5
+        4
       ],
       "from_east": [
         22,
         0,
-        12.4
+        -10.7
       ]
     },
     "objectives_of": "southern_map",
     "random_encounters": {
       "encounter_id": "random_ch5_driftwood_dam",
       "min_distance": 45,
-      "max_distance": 78,
+      "max_distance": 77,
       "level_range": {
         "min": 23,
         "max": 24
@@ -16449,26 +16735,26 @@
     "display_name": "Gubuk Penebang (1/3)",
     "bgm": "bgm_dungeon_tension",
     "player_spawn": [
-      -16,
+      -17,
       0,
-      0.5
+      4
     ],
     "spawns": {
-      "from_west": [
-        -16,
+      "from_south": [
+        -17,
         0,
-        0.5
+        4
       ],
       "from_east": [
         16,
         0,
-        -22.8
+        0.5
       ]
     },
     "objectives_of": "southern_map",
     "random_encounters": {
       "encounter_id": "random_ch5_driftwood_dam",
-      "min_distance": 51,
+      "min_distance": 52,
       "max_distance": 87,
       "level_range": {
         "min": 24,
@@ -16511,20 +16797,20 @@
     "display_name": "Gubuk Penebang (3/3)",
     "bgm": "bgm_dungeon_tension",
     "player_spawn": [
-      -11,
+      -13,
       0,
       0.5
     ],
     "spawns": {
       "from_west": [
-        -11,
+        -13,
         0,
         0.5
       ],
-      "from_b1": [
-        6,
+      "from_east": [
+        13,
         0,
-        -19
+        0
       ]
     },
     "objectives_of": "southern_map"
@@ -16533,11 +16819,16 @@
     "display_name": "Terowongan Arus (1/3)",
     "bgm": "bgm_dungeon_tension",
     "player_spawn": [
-      -16,
+      -17,
       0,
-      0.5
+      5.6
     ],
     "spawns": {
+      "from_south": [
+        -17,
+        0,
+        5.6
+      ],
       "from_west": [
         -16,
         0,
@@ -16546,19 +16837,14 @@
       "from_east": [
         16,
         0,
-        -25
-      ],
-      "from_a3": [
-        7,
-        0,
-        -28.7
+        -0.5
       ]
     },
     "objectives_of": "southern_map",
     "random_encounters": {
       "encounter_id": "random_ch5_driftwood_dam",
-      "min_distance": 53,
-      "max_distance": 90,
+      "min_distance": 55,
+      "max_distance": 94,
       "level_range": {
         "min": 24,
         "max": 25
@@ -16682,11 +16968,6 @@
         0,
         -5.7
       ],
-      "from_granary_hatch": [
-        0.3,
-        0,
-        12.2
-      ],
       "from_stand": [
         -19.4,
         0,
@@ -16780,15 +17061,15 @@
     "display_name": "Lumbung Bawah Tanah (1/6)",
     "bgm": "bgm_dungeon_tension",
     "player_spawn": [
-      -22,
+      -23,
       0,
-      0.5
+      4
     ],
     "spawns": {
-      "from_west": [
-        -22,
+      "from_south": [
+        -23,
         0,
-        0.5
+        4
       ],
       "from_east": [
         22,
@@ -16799,8 +17080,8 @@
     "objectives_of": "southern_map",
     "random_encounters": {
       "encounter_id": "random_ch5_sealed_granary",
-      "min_distance": 46,
-      "max_distance": 80,
+      "min_distance": 45,
+      "max_distance": 78,
       "level_range": {
         "min": 24,
         "max": 25
@@ -16958,27 +17239,27 @@
     "display_name": "Gudang Upeti (1/3)",
     "bgm": "bgm_dungeon_tension",
     "player_spawn": [
-      -15,
+      -16,
       0,
-      0.5
+      4
     ],
     "spawns": {
-      "from_west": [
-        -15,
+      "from_south": [
+        -16,
         0,
-        0.5
+        4
       ],
       "from_east": [
         15,
         0,
-        25.4
+        -25.6
       ]
     },
     "objectives_of": "southern_map",
     "random_encounters": {
       "encounter_id": "random_ch5_sealed_granary",
-      "min_distance": 55,
-      "max_distance": 92,
+      "min_distance": 56,
+      "max_distance": 94,
       "level_range": {
         "min": 25,
         "max": 26
@@ -17030,10 +17311,10 @@
         0,
         0.5
       ],
-      "from_b1": [
-        5,
+      "from_east": [
+        10,
         0,
-        -15.8
+        -13.1
       ]
     },
     "objectives_of": "southern_map"
@@ -17042,11 +17323,16 @@
     "display_name": "Lorong Tikus (1/3)",
     "bgm": "bgm_dungeon_tension",
     "player_spawn": [
-      -17,
+      -18,
       0,
-      0.5
+      5.6
     ],
     "spawns": {
+      "from_south": [
+        -18,
+        0,
+        5.6
+      ],
       "from_west": [
         -17,
         0,
@@ -17055,19 +17341,14 @@
       "from_east": [
         17,
         0,
-        27.1
-      ],
-      "from_a3": [
-        9,
-        0,
-        24
+        -3.5
       ]
     },
     "objectives_of": "southern_map",
     "random_encounters": {
       "encounter_id": "random_ch5_sealed_granary",
-      "min_distance": 52,
-      "max_distance": 89,
+      "min_distance": 50,
+      "max_distance": 85,
       "level_range": {
         "min": 25,
         "max": 26
@@ -17200,11 +17481,6 @@
         -27.0,
         0,
         2.6
-      ],
-      "from_roots_hatch": [
-        0.3,
-        0,
-        12.2
       ]
     },
     "objectives_of": "southern_map"
@@ -17311,27 +17587,27 @@
     "display_name": "Akar Willow Tua (1/6)",
     "bgm": "bgm_dungeon_tension",
     "player_spawn": [
-      -22,
+      -23,
       0,
-      0.5
+      4
     ],
     "spawns": {
-      "from_west": [
-        -22,
+      "from_south": [
+        -23,
         0,
-        0.5
+        4
       ],
       "from_east": [
         22,
         0,
-        -10.7
+        -9.9
       ]
     },
     "objectives_of": "southern_map",
     "random_encounters": {
       "encounter_id": "random_ch5_willow_roots",
-      "min_distance": 47,
-      "max_distance": 81,
+      "min_distance": 46,
+      "max_distance": 79,
       "level_range": {
         "min": 25,
         "max": 26
@@ -17489,27 +17765,27 @@
     "display_name": "Pondok Penjaga Danau (1/3)",
     "bgm": "bgm_dungeon_tension",
     "player_spawn": [
-      -16,
+      -17,
       0,
-      0.5
+      4
     ],
     "spawns": {
-      "from_west": [
-        -16,
+      "from_south": [
+        -17,
         0,
-        0.5
+        4
       ],
       "from_east": [
         16,
         0,
-        26.4
+        -24.4
       ]
     },
     "objectives_of": "southern_map",
     "random_encounters": {
       "encounter_id": "random_ch5_willow_roots",
-      "min_distance": 54,
-      "max_distance": 91,
+      "min_distance": 53,
+      "max_distance": 89,
       "level_range": {
         "min": 26,
         "max": 27
@@ -17551,20 +17827,20 @@
     "display_name": "Pondok Penjaga Danau (3/3)",
     "bgm": "bgm_dungeon_tension",
     "player_spawn": [
-      -11,
+      -13,
       0,
       0.5
     ],
     "spawns": {
       "from_west": [
-        -11,
+        -13,
         0,
         0.5
       ],
-      "from_b1": [
-        6,
+      "from_east": [
+        13,
         0,
-        -16.8
+        -2.1
       ]
     },
     "objectives_of": "southern_map"
@@ -17573,11 +17849,16 @@
     "display_name": "Sumur Akar (1/3)",
     "bgm": "bgm_dungeon_tension",
     "player_spawn": [
-      -17,
+      -18,
       0,
-      0.5
+      5.6
     ],
     "spawns": {
+      "from_south": [
+        -18,
+        0,
+        5.6
+      ],
       "from_west": [
         -17,
         0,
@@ -17586,19 +17867,14 @@
       "from_east": [
         17,
         0,
-        0.8
-      ],
-      "from_a3": [
-        1,
-        0,
-        -15
+        -26.9
       ]
     },
     "objectives_of": "southern_map",
     "random_encounters": {
       "encounter_id": "random_ch5_willow_roots",
-      "min_distance": 51,
-      "max_distance": 86,
+      "min_distance": 53,
+      "max_distance": 90,
       "level_range": {
         "min": 26,
         "max": 27
@@ -17736,11 +18012,6 @@
         -20.4,
         0,
         0.8
-      ],
-      "from_ruins_hatch": [
-        0.3,
-        0,
-        12.2
       ]
     },
     "objectives_of": "southern_map"
@@ -17865,27 +18136,27 @@
     "display_name": "Reruntuhan Batu Jalan (1/6)",
     "bgm": "bgm_dungeon_tension",
     "player_spawn": [
-      -22,
+      -23,
       0,
-      0.5
+      4
     ],
     "spawns": {
-      "from_west": [
-        -22,
+      "from_south": [
+        -23,
         0,
-        0.5
+        4
       ],
       "from_east": [
         22,
         0,
-        -7.9
+        15.2
       ]
     },
     "objectives_of": "southern_map",
     "random_encounters": {
       "encounter_id": "random_ch5_waystone_ruins",
-      "min_distance": 47,
-      "max_distance": 82,
+      "min_distance": 46,
+      "max_distance": 80,
       "level_range": {
         "min": 26,
         "max": 27
@@ -18043,27 +18314,27 @@
     "display_name": "Ruang Para Penjaga (1/3)",
     "bgm": "bgm_dungeon_tension",
     "player_spawn": [
-      -15,
+      -16,
       0,
-      0.5
+      4
     ],
     "spawns": {
-      "from_west": [
-        -15,
+      "from_south": [
+        -16,
         0,
-        0.5
+        4
       ],
       "from_east": [
         15,
         0,
-        -23.8
+        -24.8
       ]
     },
     "objectives_of": "southern_map",
     "random_encounters": {
       "encounter_id": "random_ch5_waystone_ruins",
-      "min_distance": 54,
-      "max_distance": 91,
+      "min_distance": 55,
+      "max_distance": 93,
       "level_range": {
         "min": 26,
         "max": 27
@@ -18115,10 +18386,10 @@
         0,
         0.5
       ],
-      "from_b1": [
-        6,
+      "from_east": [
+        10,
         0,
-        -17.8
+        11.5
       ]
     },
     "objectives_of": "southern_map"
@@ -18127,11 +18398,16 @@
     "display_name": "Lorong Angin (1/3)",
     "bgm": "bgm_dungeon_tension",
     "player_spawn": [
-      -16,
+      -17,
       0,
-      0.5
+      5.6
     ],
     "spawns": {
+      "from_south": [
+        -17,
+        0,
+        5.6
+      ],
       "from_west": [
         -16,
         0,
@@ -18140,19 +18416,14 @@
       "from_east": [
         16,
         0,
-        24.8
-      ],
-      "from_a3": [
-        1,
-        0,
-        9
+        -1.2
       ]
     },
     "objectives_of": "southern_map",
     "random_encounters": {
       "encounter_id": "random_ch5_waystone_ruins",
-      "min_distance": 52,
-      "max_distance": 88,
+      "min_distance": 53,
+      "max_distance": 89,
       "level_range": {
         "min": 26,
         "max": 27
@@ -18285,11 +18556,6 @@
         23.0,
         1.2,
         -6.6
-      ],
-      "from_furnace_hatch": [
-        0.3,
-        0,
-        12.2
       ]
     },
     "objectives_of": "southern_map"
@@ -18410,15 +18676,15 @@
     "display_name": "Tungku Purba (1/6)",
     "bgm": "bgm_dungeon_tension",
     "player_spawn": [
-      -22,
+      -23,
       0,
-      0.5
+      5.6
     ],
     "spawns": {
-      "from_west": [
-        -22,
+      "from_south": [
+        -23,
         0,
-        0.5
+        5.6
       ],
       "from_east": [
         22,
@@ -18588,27 +18854,27 @@
     "display_name": "Gudang Cetakan (1/3)",
     "bgm": "bgm_dungeon_tension",
     "player_spawn": [
-      -16,
+      -17,
       0,
-      0.5
+      4
     ],
     "spawns": {
-      "from_west": [
-        -16,
+      "from_south": [
+        -17,
         0,
-        0.5
+        4
       ],
       "from_east": [
         16,
         0,
-        -0.5
+        -25.4
       ]
     },
     "objectives_of": "southern_map",
     "random_encounters": {
       "encounter_id": "random_ch5_first_furnace",
       "min_distance": 54,
-      "max_distance": 92,
+      "max_distance": 91,
       "level_range": {
         "min": 28,
         "max": 29
@@ -18650,20 +18916,20 @@
     "display_name": "Gudang Cetakan (3/3)",
     "bgm": "bgm_dungeon_tension",
     "player_spawn": [
-      -11,
+      -13,
       0,
       0.5
     ],
     "spawns": {
       "from_west": [
-        -11,
+        -13,
         0,
         0.5
       ],
-      "from_b1": [
-        6,
+      "from_east": [
+        13,
         0,
-        8.8
+        -25.6
       ]
     },
     "objectives_of": "southern_map"
@@ -18672,32 +18938,32 @@
     "display_name": "Lorong Pendingin (1/3)",
     "bgm": "bgm_dungeon_tension",
     "player_spawn": [
-      -14,
+      -17,
       0,
-      0.5
+      5.6
     ],
     "spawns": {
+      "from_south": [
+        -17,
+        0,
+        5.6
+      ],
       "from_west": [
-        -14,
+        -16,
         0,
         0.5
       ],
       "from_east": [
-        14,
+        16,
         0,
-        -13.7
-      ],
-      "from_a3": [
-        4,
-        0,
-        -17
+        -24.9
       ]
     },
     "objectives_of": "southern_map",
     "random_encounters": {
       "encounter_id": "random_ch5_first_furnace",
-      "min_distance": 41,
-      "max_distance": 69,
+      "min_distance": 53,
+      "max_distance": 90,
       "level_range": {
         "min": 28,
         "max": 29
@@ -18986,27 +19252,27 @@
     "display_name": "Lorong Seribu Palu (1/6)",
     "bgm": "bgm_dungeon_tension",
     "player_spawn": [
-      -22,
+      -23,
       0,
-      0.5
+      4
     ],
     "spawns": {
-      "from_west": [
-        -22,
+      "from_south": [
+        -23,
         0,
-        0.5
+        4
       ],
       "from_east": [
         22,
         0,
-        -10.3
+        -11.1
       ]
     },
     "objectives_of": "southern_map",
     "random_encounters": {
       "encounter_id": "random_ch5_thousand_hammers",
-      "min_distance": 44,
-      "max_distance": 76,
+      "min_distance": 49,
+      "max_distance": 85,
       "level_range": {
         "min": 28,
         "max": 29
@@ -19155,27 +19421,27 @@
     "display_name": "Makam Para Penepat (1/3)",
     "bgm": "bgm_dungeon_tension",
     "player_spawn": [
-      -15,
+      -16,
       0,
-      0.5
+      4
     ],
     "spawns": {
-      "from_west": [
-        -15,
+      "from_south": [
+        -16,
         0,
-        0.5
+        4
       ],
       "from_east": [
         15,
         0,
-        -1.5
+        -26.8
       ]
     },
     "objectives_of": "southern_map",
     "random_encounters": {
       "encounter_id": "random_ch5_thousand_hammers",
-      "min_distance": 54,
-      "max_distance": 91,
+      "min_distance": 57,
+      "max_distance": 96,
       "level_range": {
         "min": 29,
         "max": 30
@@ -19217,20 +19483,20 @@
     "display_name": "Makam Para Penepat (3/3)",
     "bgm": "bgm_dungeon_tension",
     "player_spawn": [
-      -11,
+      -13,
       0,
       0.5
     ],
     "spawns": {
       "from_west": [
-        -11,
+        -13,
         0,
         0.5
       ],
-      "from_b1": [
-        6,
+      "from_east": [
+        13,
         0,
-        9.8
+        1.8
       ]
     },
     "objectives_of": "southern_map"
@@ -19239,11 +19505,16 @@
     "display_name": "Sumur Rantai (1/3)",
     "bgm": "bgm_dungeon_tension",
     "player_spawn": [
-      -17,
+      -18,
       0,
-      0.5
+      5.6
     ],
     "spawns": {
+      "from_south": [
+        -18,
+        0,
+        5.6
+      ],
       "from_west": [
         -17,
         0,
@@ -19252,19 +19523,14 @@
       "from_east": [
         17,
         0,
-        -0.5
-      ],
-      "from_a3": [
-        2,
-        0,
-        -17
+        -24.1
       ]
     },
     "objectives_of": "southern_map",
     "random_encounters": {
       "encounter_id": "random_ch5_thousand_hammers",
-      "min_distance": 53,
-      "max_distance": 90,
+      "min_distance": 51,
+      "max_distance": 86,
       "level_range": {
         "min": 29,
         "max": 30
@@ -19539,27 +19805,27 @@
     "display_name": "Galangan Karang (1/6)",
     "bgm": "bgm_dungeon_tension",
     "player_spawn": [
-      -22,
+      -23,
       0,
-      0.5
+      4
     ],
     "spawns": {
-      "from_west": [
-        -22,
+      "from_south": [
+        -23,
         0,
-        0.5
+        4
       ],
       "from_east": [
         22,
         0,
-        10.1
+        -13.1
       ]
     },
     "objectives_of": "southern_map",
     "random_encounters": {
       "encounter_id": "random_ch5_coral_shipyard",
       "min_distance": 46,
-      "max_distance": 80,
+      "max_distance": 79,
       "level_range": {
         "min": 29,
         "max": 30
@@ -19708,15 +19974,15 @@
     "display_name": "Gudang Layar (1/3)",
     "bgm": "bgm_dungeon_tension",
     "player_spawn": [
-      -16,
+      -17,
       0,
-      0.5
+      4
     ],
     "spawns": {
-      "from_west": [
-        -16,
+      "from_south": [
+        -17,
         0,
-        0.5
+        4
       ],
       "from_east": [
         16,
@@ -19770,20 +20036,20 @@
     "display_name": "Gudang Layar (3/3)",
     "bgm": "bgm_dungeon_tension",
     "player_spawn": [
-      -11,
+      -13,
       0,
       0.5
     ],
     "spawns": {
       "from_west": [
-        -11,
+        -13,
         0,
         0.5
       ],
-      "from_b1": [
-        6,
+      "from_east": [
+        13,
         0,
-        7.8
+        -2.1
       ]
     },
     "objectives_of": "southern_map"
@@ -19792,11 +20058,16 @@
     "display_name": "Kanal Penyelundup (1/3)",
     "bgm": "bgm_dungeon_tension",
     "player_spawn": [
-      -17,
+      -18.4,
       0,
-      0.5
+      5.6
     ],
     "spawns": {
+      "from_south": [
+        -18.4,
+        0,
+        5.6
+      ],
       "from_west": [
         -17,
         0,
@@ -19805,19 +20076,14 @@
       "from_east": [
         17,
         0,
-        -26.9
-      ],
-      "from_a3": [
-        2,
-        0,
-        -17
+        -21.3
       ]
     },
     "objectives_of": "southern_map",
     "random_encounters": {
       "encounter_id": "random_ch5_coral_shipyard",
-      "min_distance": 53,
-      "max_distance": 90,
+      "min_distance": 49,
+      "max_distance": 83,
       "level_range": {
         "min": 30,
         "max": 31
@@ -20124,27 +20390,27 @@
     "display_name": "Benteng Gagak (1/6)",
     "bgm": "bgm_dungeon_tension",
     "player_spawn": [
-      -22,
+      -23,
       0,
-      0.5
+      4
     ],
     "spawns": {
-      "from_west": [
-        -22,
+      "from_south": [
+        -23,
         0,
-        0.5
+        4
       ],
       "from_east": [
         22,
         0,
-        7.6
+        -11.8
       ]
     },
     "objectives_of": "southern_map",
     "random_encounters": {
       "encounter_id": "random_ch5_raven_fortress",
       "min_distance": 45,
-      "max_distance": 78,
+      "max_distance": 77,
       "level_range": {
         "min": 30,
         "max": 31
@@ -20293,27 +20559,27 @@
     "display_name": "Kandang Gagak (1/3)",
     "bgm": "bgm_dungeon_tension",
     "player_spawn": [
-      -16,
+      -17,
       0,
-      0.5
+      4
     ],
     "spawns": {
-      "from_west": [
-        -16,
+      "from_south": [
+        -17,
         0,
-        0.5
+        4
       ],
       "from_east": [
         16,
         0,
-        -1.5
+        -0.5
       ]
     },
     "objectives_of": "southern_map",
     "random_encounters": {
       "encounter_id": "random_ch5_raven_fortress",
-      "min_distance": 54,
-      "max_distance": 91,
+      "min_distance": 55,
+      "max_distance": 92,
       "level_range": {
         "min": 31,
         "max": 32
@@ -20355,20 +20621,20 @@
     "display_name": "Kandang Gagak (3/3)",
     "bgm": "bgm_dungeon_tension",
     "player_spawn": [
-      -11,
+      -13,
       0,
       0.5
     ],
     "spawns": {
       "from_west": [
-        -11,
+        -13,
         0,
         0.5
       ],
-      "from_b1": [
-        6,
+      "from_east": [
+        13,
         0,
-        -16.8
+        -22.6
       ]
     },
     "objectives_of": "southern_map"
@@ -20377,11 +20643,16 @@
     "display_name": "Lumbung Rampasan (1/3)",
     "bgm": "bgm_dungeon_tension",
     "player_spawn": [
-      -17,
+      -18.4,
       0,
-      0.5
+      5.6
     ],
     "spawns": {
+      "from_south": [
+        -18.4,
+        0,
+        5.6
+      ],
       "from_west": [
         -17,
         0,
@@ -20390,19 +20661,14 @@
       "from_east": [
         17,
         0,
-        -26.6
-      ],
-      "from_a3": [
-        2,
-        0,
-        -17
+        -3.7
       ]
     },
     "objectives_of": "southern_map",
     "random_encounters": {
       "encounter_id": "random_ch5_raven_fortress",
-      "min_distance": 53,
-      "max_distance": 89,
+      "min_distance": 47,
+      "max_distance": 79,
       "level_range": {
         "min": 31,
         "max": 32
@@ -20488,27 +20754,27 @@
     "display_name": "Rumah Kaca Kelabu (1/6)",
     "bgm": "bgm_dungeon_tension",
     "player_spawn": [
-      -22,
+      -23,
       0,
-      0.5
+      5.6
     ],
     "spawns": {
-      "from_west": [
-        -22,
+      "from_south": [
+        -23,
         0,
-        0.5
+        5.6
       ],
       "from_east": [
         22,
         0,
-        11.4
+        -11.9
       ]
     },
     "objectives_of": "sylvanveil_woods",
     "random_encounters": {
       "encounter_id": "random_ch6_gray_greenhouse",
-      "min_distance": 49,
-      "max_distance": 85,
+      "min_distance": 46,
+      "max_distance": 80,
       "level_range": {
         "min": 33,
         "max": 34
@@ -20657,27 +20923,27 @@
     "display_name": "Gudang Benih (1/3)",
     "bgm": "bgm_dungeon_tension",
     "player_spawn": [
-      -16,
+      -17,
       0,
-      0.5
+      4
     ],
     "spawns": {
-      "from_west": [
-        -16,
+      "from_south": [
+        -17,
         0,
-        0.5
+        4
       ],
       "from_east": [
         16,
         0,
-        -24.6
+        0.6
       ]
     },
     "objectives_of": "sylvanveil_woods",
     "random_encounters": {
       "encounter_id": "random_ch6_gray_greenhouse",
-      "min_distance": 53,
-      "max_distance": 90,
+      "min_distance": 54,
+      "max_distance": 91,
       "level_range": {
         "min": 33,
         "max": 34
@@ -20729,10 +20995,10 @@
         0,
         0.5
       ],
-      "from_b1": [
-        8,
+      "from_east": [
+        13,
         0,
-        -24.6
+        25.3
       ]
     },
     "objectives_of": "sylvanveil_woods"
@@ -20741,11 +21007,16 @@
     "display_name": "Lorong Pipa (1/3)",
     "bgm": "bgm_dungeon_tension",
     "player_spawn": [
-      -17,
+      -18.4,
       0,
-      0.5
+      5.6
     ],
     "spawns": {
+      "from_south": [
+        -18.4,
+        0,
+        5.6
+      ],
       "from_west": [
         -17,
         0,
@@ -20754,19 +21025,14 @@
       "from_east": [
         17,
         0,
-        -1.7
-      ],
-      "from_a3": [
-        2,
-        0,
-        -16.4
+        -3.7
       ]
     },
     "objectives_of": "sylvanveil_woods",
     "random_encounters": {
       "encounter_id": "random_ch6_gray_greenhouse",
-      "min_distance": 51,
-      "max_distance": 86,
+      "min_distance": 48,
+      "max_distance": 82,
       "level_range": {
         "min": 33,
         "max": 34
@@ -20874,26 +21140,26 @@
     "display_name": "Makam Penunggang (1/6)",
     "bgm": "bgm_dungeon_tension",
     "player_spawn": [
-      -22,
+      -23,
       0,
-      0.5
+      5.6
     ],
     "spawns": {
-      "from_west": [
-        -22,
+      "from_south": [
+        -23,
         0,
-        0.5
+        5.6
       ],
       "from_east": [
         22,
         0,
-        11.5
+        -12.1
       ]
     },
     "objectives_of": "vaelen_plains",
     "random_encounters": {
       "encounter_id": "random_ch6_rider_tomb",
-      "min_distance": 46,
+      "min_distance": 47,
       "max_distance": 80,
       "level_range": {
         "min": 34,
@@ -21043,27 +21309,27 @@
     "display_name": "Ruang Pelana (1/3)",
     "bgm": "bgm_dungeon_tension",
     "player_spawn": [
-      -16,
+      -17,
       0,
-      0.5
+      4
     ],
     "spawns": {
-      "from_west": [
-        -16,
+      "from_south": [
+        -17,
         0,
-        0.5
+        4
       ],
       "from_east": [
         16,
         0,
-        1.7
+        -1.5
       ]
     },
     "objectives_of": "vaelen_plains",
     "random_encounters": {
       "encounter_id": "random_ch6_rider_tomb",
-      "min_distance": 53,
-      "max_distance": 89,
+      "min_distance": 54,
+      "max_distance": 91,
       "level_range": {
         "min": 34,
         "max": 35
@@ -21105,20 +21371,20 @@
     "display_name": "Ruang Pelana (3/3)",
     "bgm": "bgm_dungeon_tension",
     "player_spawn": [
-      -11,
+      -13,
       0,
       0.5
     ],
     "spawns": {
       "from_west": [
-        -11,
+        -13,
         0,
         0.5
       ],
-      "from_b1": [
-        6,
+      "from_east": [
+        13,
         0,
-        8.6
+        2.1
       ]
     },
     "objectives_of": "vaelen_plains"
@@ -21127,11 +21393,16 @@
     "display_name": "Saluran Tua (1/3)",
     "bgm": "bgm_dungeon_tension",
     "player_spawn": [
-      -17,
+      -18.4,
       0,
-      0.5
+      5.6
     ],
     "spawns": {
+      "from_south": [
+        -18.4,
+        0,
+        5.6
+      ],
       "from_west": [
         -17,
         0,
@@ -21140,19 +21411,14 @@
       "from_east": [
         17,
         0,
-        26.9
-      ],
-      "from_a3": [
-        2,
-        0,
-        9.4
+        0.5
       ]
     },
     "objectives_of": "vaelen_plains",
     "random_encounters": {
       "encounter_id": "random_ch6_rider_tomb",
-      "min_distance": 52,
-      "max_distance": 89,
+      "min_distance": 53,
+      "max_distance": 90,
       "level_range": {
         "min": 34,
         "max": 35
@@ -21238,20 +21504,20 @@
     "display_name": "Bengkel Dalam (1/6)",
     "bgm": "bgm_dungeon_tension",
     "player_spawn": [
-      -22,
+      -23,
       0,
-      0.5
+      5.6
     ],
     "spawns": {
-      "from_west": [
-        -22,
+      "from_south": [
+        -23,
         0,
-        0.5
+        5.6
       ],
       "from_east": [
         22,
         0,
-        -13
+        7.4
       ]
     },
     "objectives_of": "aethelgard_fort",
@@ -21407,27 +21673,27 @@
     "display_name": "Gudang Suku Cadang (1/3)",
     "bgm": "bgm_dungeon_tension",
     "player_spawn": [
-      -16,
+      -17,
       0,
-      0.5
+      4
     ],
     "spawns": {
-      "from_west": [
-        -16,
+      "from_south": [
+        -17,
         0,
-        0.5
+        4
       ],
       "from_east": [
         16,
         0,
-        0.7
+        -25.2
       ]
     },
     "objectives_of": "aethelgard_fort",
     "random_encounters": {
       "encounter_id": "random_ch6_inner_workshop",
-      "min_distance": 52,
-      "max_distance": 88,
+      "min_distance": 53,
+      "max_distance": 90,
       "level_range": {
         "min": 35,
         "max": 36
@@ -21469,20 +21735,20 @@
     "display_name": "Gudang Suku Cadang (3/3)",
     "bgm": "bgm_dungeon_tension",
     "player_spawn": [
-      -11,
+      -13,
       0,
       0.5
     ],
     "spawns": {
       "from_west": [
-        -11,
+        -13,
         0,
         0.5
       ],
-      "from_b1": [
-        6,
+      "from_east": [
+        13,
         0,
-        -15.8
+        24.5
       ]
     },
     "objectives_of": "aethelgard_fort"
@@ -21491,11 +21757,16 @@
     "display_name": "Saluran Pendingin (1/3)",
     "bgm": "bgm_dungeon_tension",
     "player_spawn": [
-      -17,
+      -18.4,
       0,
-      0.5
+      5.6
     ],
     "spawns": {
+      "from_south": [
+        -18.4,
+        0,
+        5.6
+      ],
       "from_west": [
         -17,
         0,
@@ -21504,19 +21775,14 @@
       "from_east": [
         17,
         0,
-        27.9
-      ],
-      "from_a3": [
-        2,
-        0,
-        10.4
+        2.5
       ]
     },
     "objectives_of": "aethelgard_fort",
     "random_encounters": {
       "encounter_id": "random_ch6_inner_workshop",
-      "min_distance": 53,
-      "max_distance": 90,
+      "min_distance": 52,
+      "max_distance": 87,
       "level_range": {
         "min": 35,
         "max": 36
@@ -21602,20 +21868,20 @@
     "display_name": "Kanal Bawah (1/6)",
     "bgm": "bgm_dungeon_tension",
     "player_spawn": [
-      -22,
+      -23,
       0,
-      0.5
+      5.6
     ],
     "spawns": {
-      "from_west": [
-        -22,
+      "from_south": [
+        -23,
         0,
-        0.5
+        5.6
       ],
       "from_east": [
         22,
         0,
-        -7.2
+        -14
       ]
     },
     "objectives_of": "misstown_port",
@@ -21771,27 +22037,27 @@
     "display_name": "Gudang Penyelundup (1/3)",
     "bgm": "bgm_dungeon_tension",
     "player_spawn": [
-      -16,
+      -17,
       0,
-      0.5
+      4
     ],
     "spawns": {
-      "from_west": [
-        -16,
+      "from_south": [
+        -17,
         0,
-        0.5
+        4
       ],
       "from_east": [
         16,
         0,
-        23.6
+        -0.5
       ]
     },
     "objectives_of": "misstown_port",
     "random_encounters": {
       "encounter_id": "random_ch6_lower_canal",
-      "min_distance": 51,
-      "max_distance": 87,
+      "min_distance": 55,
+      "max_distance": 92,
       "level_range": {
         "min": 36,
         "max": 37
@@ -21833,20 +22099,20 @@
     "display_name": "Gudang Penyelundup (3/3)",
     "bgm": "bgm_dungeon_tension",
     "player_spawn": [
-      -11,
+      -13,
       0,
       0.5
     ],
     "spawns": {
       "from_west": [
-        -11,
+        -13,
         0,
         0.5
       ],
-      "from_b1": [
-        6,
+      "from_east": [
+        13,
         0,
-        -16.8
+        2.2
       ]
     },
     "objectives_of": "misstown_port"
@@ -21855,11 +22121,16 @@
     "display_name": "Lorong Nama (1/3)",
     "bgm": "bgm_dungeon_tension",
     "player_spawn": [
-      -17,
+      -18.4,
       0,
-      0.5
+      5.6
     ],
     "spawns": {
+      "from_south": [
+        -18.4,
+        0,
+        5.6
+      ],
       "from_west": [
         -17,
         0,
@@ -21868,19 +22139,14 @@
       "from_east": [
         17,
         0,
-        26.9
-      ],
-      "from_a3": [
-        2,
-        0,
-        11.4
+        -24.3
       ]
     },
     "objectives_of": "misstown_port",
     "random_encounters": {
       "encounter_id": "random_ch6_lower_canal",
-      "min_distance": 52,
-      "max_distance": 89,
+      "min_distance": 51,
+      "max_distance": 86,
       "level_range": {
         "min": 36,
         "max": 37
@@ -21939,5 +22205,644 @@
       ]
     },
     "objectives_of": "misstown_port"
+  },
+  "west_beacon_forest_1": {
+    "display_name": "Suar Hutan (1/5)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -23,
+      0,
+      4
+    ],
+    "spawns": {
+      "from_south": [
+        -23,
+        0,
+        4
+      ],
+      "from_east": [
+        22,
+        0,
+        -12.7
+      ]
+    },
+    "objectives": [
+      {
+        "text": "Menara ini sudah direbut. Periksa suar yang padam untuk pulang ke Balairung.",
+        "condition": {
+          "required_flag": "ch6_split_forest_boss_won"
+        }
+      },
+      {
+        "text": "Gerbang sudah bersih. Padamkan suar di ujung timur.",
+        "condition": {
+          "required_flag": "ch6_split_forest_gate_open"
+        }
+      },
+      {
+        "text": "Terus ke timur menuju menara. Ngengat di gerbangnya mengikuti lentera yang menyala.",
+        "condition": {}
+      }
+    ]
+  },
+  "west_beacon_forest_2": {
+    "display_name": "Suar Hutan (2/5)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -22,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -22,
+        0,
+        0.5
+      ],
+      "from_east": [
+        22,
+        0,
+        -10.4
+      ]
+    },
+    "objectives": [
+      {
+        "text": "Menara ini sudah direbut. Periksa suar yang padam untuk pulang ke Balairung.",
+        "condition": {
+          "required_flag": "ch6_split_forest_boss_won"
+        }
+      },
+      {
+        "text": "Gerbang sudah bersih. Padamkan suar di ujung timur.",
+        "condition": {
+          "required_flag": "ch6_split_forest_gate_open"
+        }
+      },
+      {
+        "text": "Terus ke timur menuju menara. Ngengat di gerbangnya mengikuti lentera yang menyala.",
+        "condition": {}
+      }
+    ],
+    "random_encounters": {
+      "encounter_id": "random_ch6_beacon_forest",
+      "min_distance": 44,
+      "max_distance": 76,
+      "level_range": {
+        "min": 36,
+        "max": 37
+      }
+    }
+  },
+  "west_beacon_forest_3": {
+    "display_name": "Suar Hutan (3/5)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -22,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -22,
+        0,
+        0.5
+      ],
+      "from_east": [
+        22,
+        0,
+        4.7
+      ]
+    },
+    "objectives": [
+      {
+        "text": "Menara ini sudah direbut. Periksa suar yang padam untuk pulang ke Balairung.",
+        "condition": {
+          "required_flag": "ch6_split_forest_boss_won"
+        }
+      },
+      {
+        "text": "Gerbang sudah bersih. Padamkan suar di ujung timur.",
+        "condition": {
+          "required_flag": "ch6_split_forest_gate_open"
+        }
+      },
+      {
+        "text": "Terus ke timur menuju menara. Ngengat di gerbangnya mengikuti lentera yang menyala.",
+        "condition": {}
+      }
+    ],
+    "random_encounters": {
+      "encounter_id": "random_ch6_beacon_forest",
+      "min_distance": 44,
+      "max_distance": 77,
+      "level_range": {
+        "min": 36,
+        "max": 37
+      }
+    }
+  },
+  "west_beacon_forest_4": {
+    "display_name": "Suar Hutan (4/5)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -22,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -22,
+        0,
+        0.5
+      ],
+      "from_east": [
+        22,
+        0,
+        -8.7
+      ]
+    },
+    "objectives": [
+      {
+        "text": "Menara ini sudah direbut. Periksa suar yang padam untuk pulang ke Balairung.",
+        "condition": {
+          "required_flag": "ch6_split_forest_boss_won"
+        }
+      },
+      {
+        "text": "Gerbang sudah bersih. Padamkan suar di ujung timur.",
+        "condition": {
+          "required_flag": "ch6_split_forest_gate_open"
+        }
+      },
+      {
+        "text": "Terus ke timur menuju menara. Ngengat di gerbangnya mengikuti lentera yang menyala.",
+        "condition": {}
+      }
+    ]
+  },
+  "west_beacon_forest_5": {
+    "display_name": "Suar Hutan (5/5)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -22,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -22,
+        0,
+        0.5
+      ],
+      "from_east": [
+        22,
+        0,
+        -12.7
+      ]
+    },
+    "objectives": [
+      {
+        "text": "Menara ini sudah direbut. Periksa suar yang padam untuk pulang ke Balairung.",
+        "condition": {
+          "required_flag": "ch6_split_forest_boss_won"
+        }
+      },
+      {
+        "text": "Gerbang sudah bersih. Padamkan suar di ujung timur.",
+        "condition": {
+          "required_flag": "ch6_split_forest_gate_open"
+        }
+      },
+      {
+        "text": "Terus ke timur menuju menara. Ngengat di gerbangnya mengikuti lentera yang menyala.",
+        "condition": {}
+      }
+    ]
+  },
+  "west_beacon_hill_1": {
+    "display_name": "Suar Bukit (1/5)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -23,
+      0,
+      4
+    ],
+    "spawns": {
+      "from_south": [
+        -23,
+        0,
+        4
+      ],
+      "from_east": [
+        22,
+        0,
+        11.8
+      ]
+    },
+    "objectives": [
+      {
+        "text": "Menara ini sudah direbut. Periksa suar yang padam untuk pulang ke Balairung.",
+        "condition": {
+          "required_flag": "ch6_split_hill_boss_won"
+        }
+      },
+      {
+        "text": "Gerbang sudah terbuka. Padamkan suar di ujung timur.",
+        "condition": {
+          "required_flag": "ch6_split_hill_gate_open"
+        }
+      },
+      {
+        "text": "Terus ke timur menuju menara. Urutan tuas gerbangnya tertulis di papan.",
+        "condition": {}
+      }
+    ]
+  },
+  "west_beacon_hill_2": {
+    "display_name": "Suar Bukit (2/5)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -22,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -22,
+        0,
+        0.5
+      ],
+      "from_east": [
+        22,
+        0,
+        -8.9
+      ]
+    },
+    "objectives": [
+      {
+        "text": "Menara ini sudah direbut. Periksa suar yang padam untuk pulang ke Balairung.",
+        "condition": {
+          "required_flag": "ch6_split_hill_boss_won"
+        }
+      },
+      {
+        "text": "Gerbang sudah terbuka. Padamkan suar di ujung timur.",
+        "condition": {
+          "required_flag": "ch6_split_hill_gate_open"
+        }
+      },
+      {
+        "text": "Terus ke timur menuju menara. Urutan tuas gerbangnya tertulis di papan.",
+        "condition": {}
+      }
+    ],
+    "random_encounters": {
+      "encounter_id": "random_ch6_beacon_hill",
+      "min_distance": 44,
+      "max_distance": 76,
+      "level_range": {
+        "min": 36,
+        "max": 37
+      }
+    }
+  },
+  "west_beacon_hill_3": {
+    "display_name": "Suar Bukit (3/5)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -22,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -22,
+        0,
+        0.5
+      ],
+      "from_east": [
+        22,
+        0,
+        -5.9
+      ]
+    },
+    "objectives": [
+      {
+        "text": "Menara ini sudah direbut. Periksa suar yang padam untuk pulang ke Balairung.",
+        "condition": {
+          "required_flag": "ch6_split_hill_boss_won"
+        }
+      },
+      {
+        "text": "Gerbang sudah terbuka. Padamkan suar di ujung timur.",
+        "condition": {
+          "required_flag": "ch6_split_hill_gate_open"
+        }
+      },
+      {
+        "text": "Terus ke timur menuju menara. Urutan tuas gerbangnya tertulis di papan.",
+        "condition": {}
+      }
+    ],
+    "random_encounters": {
+      "encounter_id": "random_ch6_beacon_hill",
+      "min_distance": 43,
+      "max_distance": 74,
+      "level_range": {
+        "min": 36,
+        "max": 37
+      }
+    }
+  },
+  "west_beacon_hill_4": {
+    "display_name": "Suar Bukit (4/5)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -22,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -22,
+        0,
+        0.5
+      ],
+      "from_east": [
+        22,
+        0,
+        11.9
+      ]
+    },
+    "objectives": [
+      {
+        "text": "Menara ini sudah direbut. Periksa suar yang padam untuk pulang ke Balairung.",
+        "condition": {
+          "required_flag": "ch6_split_hill_boss_won"
+        }
+      },
+      {
+        "text": "Gerbang sudah terbuka. Padamkan suar di ujung timur.",
+        "condition": {
+          "required_flag": "ch6_split_hill_gate_open"
+        }
+      },
+      {
+        "text": "Terus ke timur menuju menara. Urutan tuas gerbangnya tertulis di papan.",
+        "condition": {}
+      }
+    ]
+  },
+  "west_beacon_hill_5": {
+    "display_name": "Suar Bukit (5/5)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -22,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -22,
+        0,
+        0.5
+      ],
+      "from_east": [
+        22,
+        0,
+        11.1
+      ]
+    },
+    "objectives": [
+      {
+        "text": "Menara ini sudah direbut. Periksa suar yang padam untuk pulang ke Balairung.",
+        "condition": {
+          "required_flag": "ch6_split_hill_boss_won"
+        }
+      },
+      {
+        "text": "Gerbang sudah terbuka. Padamkan suar di ujung timur.",
+        "condition": {
+          "required_flag": "ch6_split_hill_gate_open"
+        }
+      },
+      {
+        "text": "Terus ke timur menuju menara. Urutan tuas gerbangnya tertulis di papan.",
+        "condition": {}
+      }
+    ]
+  },
+  "west_beacon_coast_1": {
+    "display_name": "Suar Pesisir (1/5)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -23,
+      0,
+      4
+    ],
+    "spawns": {
+      "from_south": [
+        -23,
+        0,
+        4
+      ],
+      "from_east": [
+        22,
+        0,
+        -8.9
+      ]
+    },
+    "objectives": [
+      {
+        "text": "Menara ini sudah direbut. Periksa suar yang padam untuk pulang ke Balairung.",
+        "condition": {
+          "required_flag": "ch6_split_coast_boss_won"
+        }
+      },
+      {
+        "text": "Gerbang sudah terbuka. Padamkan suar di ujung timur.",
+        "condition": {
+          "required_flag": "ch6_split_coast_gate_open"
+        }
+      },
+      {
+        "text": "Terus ke timur menuju menara. Gerbangnya terbuka bila air tepat di garis tiga.",
+        "condition": {}
+      }
+    ]
+  },
+  "west_beacon_coast_2": {
+    "display_name": "Suar Pesisir (2/5)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -22,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -22,
+        0,
+        0.5
+      ],
+      "from_east": [
+        22,
+        0,
+        11.8
+      ]
+    },
+    "objectives": [
+      {
+        "text": "Menara ini sudah direbut. Periksa suar yang padam untuk pulang ke Balairung.",
+        "condition": {
+          "required_flag": "ch6_split_coast_boss_won"
+        }
+      },
+      {
+        "text": "Gerbang sudah terbuka. Padamkan suar di ujung timur.",
+        "condition": {
+          "required_flag": "ch6_split_coast_gate_open"
+        }
+      },
+      {
+        "text": "Terus ke timur menuju menara. Gerbangnya terbuka bila air tepat di garis tiga.",
+        "condition": {}
+      }
+    ],
+    "random_encounters": {
+      "encounter_id": "random_ch6_beacon_coast",
+      "min_distance": 44,
+      "max_distance": 77,
+      "level_range": {
+        "min": 36,
+        "max": 37
+      }
+    }
+  },
+  "west_beacon_coast_3": {
+    "display_name": "Suar Pesisir (3/5)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -22,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -22,
+        0,
+        0.5
+      ],
+      "from_east": [
+        22,
+        0,
+        7.9
+      ]
+    },
+    "objectives": [
+      {
+        "text": "Menara ini sudah direbut. Periksa suar yang padam untuk pulang ke Balairung.",
+        "condition": {
+          "required_flag": "ch6_split_coast_boss_won"
+        }
+      },
+      {
+        "text": "Gerbang sudah terbuka. Padamkan suar di ujung timur.",
+        "condition": {
+          "required_flag": "ch6_split_coast_gate_open"
+        }
+      },
+      {
+        "text": "Terus ke timur menuju menara. Gerbangnya terbuka bila air tepat di garis tiga.",
+        "condition": {}
+      }
+    ],
+    "random_encounters": {
+      "encounter_id": "random_ch6_beacon_coast",
+      "min_distance": 45,
+      "max_distance": 77,
+      "level_range": {
+        "min": 36,
+        "max": 37
+      }
+    }
+  },
+  "west_beacon_coast_4": {
+    "display_name": "Suar Pesisir (4/5)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -22,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -22,
+        0,
+        0.5
+      ],
+      "from_east": [
+        22,
+        0,
+        7.4
+      ]
+    },
+    "objectives": [
+      {
+        "text": "Menara ini sudah direbut. Periksa suar yang padam untuk pulang ke Balairung.",
+        "condition": {
+          "required_flag": "ch6_split_coast_boss_won"
+        }
+      },
+      {
+        "text": "Gerbang sudah terbuka. Padamkan suar di ujung timur.",
+        "condition": {
+          "required_flag": "ch6_split_coast_gate_open"
+        }
+      },
+      {
+        "text": "Terus ke timur menuju menara. Gerbangnya terbuka bila air tepat di garis tiga.",
+        "condition": {}
+      }
+    ]
+  },
+  "west_beacon_coast_5": {
+    "display_name": "Suar Pesisir (5/5)",
+    "bgm": "bgm_dungeon_tension",
+    "player_spawn": [
+      -22,
+      0,
+      0.5
+    ],
+    "spawns": {
+      "from_west": [
+        -22,
+        0,
+        0.5
+      ],
+      "from_east": [
+        22,
+        0,
+        -7.9
+      ]
+    },
+    "objectives": [
+      {
+        "text": "Menara ini sudah direbut. Periksa suar yang padam untuk pulang ke Balairung.",
+        "condition": {
+          "required_flag": "ch6_split_coast_boss_won"
+        }
+      },
+      {
+        "text": "Gerbang sudah terbuka. Padamkan suar di ujung timur.",
+        "condition": {
+          "required_flag": "ch6_split_coast_gate_open"
+        }
+      },
+      {
+        "text": "Terus ke timur menuju menara. Gerbangnya terbuka bila air tepat di garis tiga.",
+        "condition": {}
+      }
+    ]
   }
 }

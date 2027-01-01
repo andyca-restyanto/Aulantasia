@@ -3,7 +3,8 @@
 - Rumah Kaca Kelabu (`GrayGreenhouse1-6.tscn`, Sylvanveil): `A1`-`A3` Gudang Benih, `B1`-`B3` Lorong Pipa.
 - Makam Penunggang (`RiderTomb1-6.tscn`, Vaelen): `A1`-`A3` Ruang Pelana, `B1`-`B3` Saluran Tua.
 - Bengkel Dalam (`InnerWorkshop1-6.tscn`, Aethelgard): `A1`-`A3` Gudang Suku Cadang, `B1`-`B3` Saluran Pendingin.
-Juga `VaelenBridge.tscn`, jembatan di luar ujung barat Vaelen.
+Juga `VaelenBridge.tscn`, jembatan di luar ujung barat Vaelen, dan tiga menara suar cerita pembagian tim (`ForestBeacon`,
+`HillBeacon`, `CoastBeacon`, masing-masing lima layar tanpa cabang), yang dimasuki dari Balairung (`squads.json`).
 
 Jalankan dari root proyek, sesudah data peta layar utamanya ada: python tools/build_ch6_dungeons.py
 Sesudahnya: godot --headless --path . -s tools/build_prop_details.gd
@@ -19,23 +20,24 @@ import prop_spacing
 from build_ch4_dungeons import P, ROAD_Z, boss_room, chest, decorate, prop, tidy, xf
 
 ROOT = dungeon.ROOT
-WOODS = "res://scenes/world/chapter4/SylvanveilWoods.tscn"  # `chapter4` diganti saat ditulis
+# Semua dungeon dimasuki dari World Map, di dekat kotanya (`WesternDungeons.tscn`). `chapter4` diganti saat ditulis.
+WORLD = "res://scenes/world/chapter4/WorldMap.tscn"
 GLASS_TABLE = "ch6_gray_greenhouse"
 
 branch.BRANCHES["greenhouse"] = {
     "level": (33, 34), "encounter": "random_ch6_gray_greenhouse", "table": GLASS_TABLE,
     "titles": {"a": "Gudang Benih", "b": "Lorong Pipa"},
     "links": [
-        ((2, -5.0), ("a1", "W"), {"door": "stone"}),
+        ((2, -5.0), ("a1", "S"), {"door": "stone"}),
         (("a1", "E"), ("a2", "W"), {}),
         (("a2", "E"), ("a3", "W"), {}),
-        ((3, 5.0), ("b1", "W"), {"door": "stone"}),
+        ((3, 5.0), ("b1", "S"), {"door": "stone"}),
         (("b1", "E"), ("b2", "W"), {}),
         (("b2", "E"), ("b3", "W"), {}),
-        (("a3", 4.0), ("b1", 2.0), {"door": "stone", "lock": "ch6_glass_vent_open", "inspect": "inspect_ch6_glass_shortcut_locked"}),
+        (("a3", "E"), ("b1", "W"), {"door": "stone", "lock": "ch6_glass_vent_open", "inspect": "inspect_ch6_glass_shortcut_locked"}),
     ],
     "town": {"room": "b3", "x": 2.4, "door": "stone", "flag": "ch6_glass_exit_open", "bar": "field_ch6_glass_exit_bar",
-             "scene": "SylvanveilWoods", "map": "sylvanveil_woods", "spawn": "from_glass_hatch", "position": (-17.6, 1.7)},
+             "scene": "WorldMap", "spawn": "sylvanveil_greenhouse"},
     "rooms": {
         "a1": {"half": 16, "north": 6.0, "partitions": [(-3.0, -6.0, 0.2)],
                "props": [("PoisonBed", -6.6, -4.6, 0), ("Sack", 7.6, -4.6, 0), ("Sack", 8.8, -4.7, 40), ("Barrel", 11.0, 3.0, 0)]},
@@ -69,7 +71,7 @@ FOG_X = 11.0
 
 
 def glass_screen(n, encounters=True):
-    s = south.path_screen(n, encounters, "greenhouse", (WOODS, "from_greenhouse"))
+    s = south.path_screen(n, encounters, "greenhouse", (WORLD, "sylvanveil_greenhouse"))
     dungeon.lamps(s, "Light", "Lamp.tscn")
     return s
 
@@ -160,16 +162,16 @@ branch.BRANCHES["tomb"] = {
     "level": (34, 35), "encounter": "random_ch6_rider_tomb", "table": TOMB_TABLE,
     "titles": {"a": "Ruang Pelana", "b": "Saluran Tua"},
     "links": [
-        ((2, -5.0), ("a1", "W"), {}),
+        ((2, -5.0), ("a1", "S"), {}),
         (("a1", "E"), ("a2", "W"), {}),
         (("a2", "E"), ("a3", "W"), {}),
-        ((3, 5.0), ("b1", "W"), {}),
+        ((3, 5.0), ("b1", "S"), {}),
         (("b1", "E"), ("b2", "W"), {}),
         (("b2", "E"), ("b3", "W"), {}),
-        (("a3", 4.0), ("b1", 2.0), {"lock": "ch6_tomb_lever_pulled", "inspect": "inspect_ch6_tomb_shortcut_locked"}),
+        (("a3", "E"), ("b1", "W"), {"lock": "ch6_tomb_lever_pulled", "inspect": "inspect_ch6_tomb_shortcut_locked"}),
     ],
     "town": {"room": "b3", "x": 2.4, "flag": "ch6_tomb_exit_open", "bar": "field_ch6_tomb_exit_bar",
-             "scene": "VaelenPlains", "map": "vaelen_plains", "spawn": "from_tomb_hatch", "position": (26.0, 3.5)},
+             "scene": "WorldMap", "spawn": "vaelen_tomb"},
     "rooms": {
         "a1": {"half": 16, "north": 6.0, "partitions": [(-3.0, -6.0, 0.2)],
                "props": [("ArmorStand", -8.6, -4.6, 0), ("ArmorStand", 7.6, -4.6, 0), ("StoneCoffin", 11.0, 2.8, 90)]},
@@ -212,7 +214,7 @@ TOMB_GATE_X = 11.0
 
 
 def tomb_screen(n, encounters=True):
-    s = south.path_screen(n, encounters, "tomb", (PLAINS, "from_tomb"))
+    s = south.path_screen(n, encounters, "tomb", (WORLD, "vaelen_tomb"))
     dungeon.lamps(s, "Light", "Torch.tscn")
     south.actor_fill(s)
     return s
@@ -311,22 +313,21 @@ def build_bridge():
     return s
 
 
-FORT = "res://scenes/world/chapter4/AethelgardFort.tscn"
 FORGE_TABLE = "ch6_inner_workshop"
 branch.BRANCHES["forge"] = {
     "level": (35, 36), "encounter": "random_ch6_inner_workshop", "table": FORGE_TABLE,
     "titles": {"a": "Gudang Suku Cadang", "b": "Saluran Pendingin"},
     "links": [
-        ((2, -5.0), ("a1", "W"), {}),
+        ((2, -5.0), ("a1", "S"), {}),
         (("a1", "E"), ("a2", "W"), {}),
         (("a2", "E"), ("a3", "W"), {}),
-        ((3, 5.0), ("b1", "W"), {}),
+        ((3, 5.0), ("b1", "S"), {}),
         (("b1", "E"), ("b2", "W"), {}),
         (("b2", "E"), ("b3", "W"), {}),
-        (("a3", 4.0), ("b1", 2.0), {"lock": "ch6_forge_lever_pulled", "inspect": "inspect_ch6_forge_shortcut_locked"}),
+        (("a3", "E"), ("b1", "W"), {"lock": "ch6_forge_lever_pulled", "inspect": "inspect_ch6_forge_shortcut_locked"}),
     ],
     "town": {"room": "b3", "x": 2.4, "flag": "ch6_forge_exit_open", "bar": "field_ch6_forge_exit_bar",
-             "scene": "AethelgardFort", "map": "aethelgard_fort", "spawn": "from_workshop_hatch", "position": (9.0, 6.0)},
+             "scene": "WorldMap", "spawn": "aethelgard_workshop"},
     "rooms": {
         "a1": {"half": 16, "north": 6.0, "partitions": [(-3.0, -6.0, 0.2)],
                "props": [("OrePile", -8.6, -4.4, 0), ("Crate", 7.6, -4.6, 0), ("Crate", 8.8, -4.7, 20), ("Anvil", 11.0, 2.8, 90)]},
@@ -360,7 +361,7 @@ FORGE_GATE_X = 11.0
 
 
 def forge_screen(n, encounters=True):
-    s = south.path_screen(n, encounters, "forge", (FORT, "from_workshop"))
+    s = south.path_screen(n, encounters, "forge", (WORLD, "aethelgard_workshop"))
     dungeon.lamps(s, "Light", "Torch.tscn")
     south.actor_fill(s)
     return s
@@ -455,22 +456,21 @@ def build_forge_6():
 
 
 # Kanal Bawah (story 28): saluran air tua di bawah Misstown. Rakit di layar 5 dinaikkan dengan dua roda.
-PORT = "res://scenes/world/chapter4/MisstownPort.tscn"
 CANAL_TABLE = "ch6_lower_canal"
 branch.BRANCHES["canal"] = {
     "level": (36, 37), "encounter": "random_ch6_lower_canal", "table": CANAL_TABLE,
     "titles": {"a": "Gudang Penyelundup", "b": "Lorong Nama"},
     "links": [
-        ((2, -5.0), ("a1", "W"), {}),
+        ((2, -5.0), ("a1", "S"), {}),
         (("a1", "E"), ("a2", "W"), {}),
         (("a2", "E"), ("a3", "W"), {}),
-        ((3, 5.0), ("b1", "W"), {}),
+        ((3, 5.0), ("b1", "S"), {}),
         (("b1", "E"), ("b2", "W"), {}),
         (("b2", "E"), ("b3", "W"), {}),
-        (("a3", 4.0), ("b1", 2.0), {"lock": "ch6_canal_lever_pulled", "inspect": "inspect_ch6_canal_shortcut_locked"}),
+        (("a3", "E"), ("b1", "W"), {"lock": "ch6_canal_lever_pulled", "inspect": "inspect_ch6_canal_shortcut_locked"}),
     ],
     "town": {"room": "b3", "x": 2.4, "flag": "ch6_canal_exit_open", "bar": "field_ch6_canal_exit_bar",
-             "scene": "MisstownPort", "map": "misstown_port", "spawn": "from_canal_hatch", "position": (-23.4, 8.3)},
+             "scene": "WorldMap", "spawn": "misstown_canal"},
     "rooms": {
         "a1": {"half": 16, "north": 6.0, "channels": [4.0],
                "props": [("Barrel", -8.6, -4.4, 0), ("Barrel", -7.6, -4.6, 0), ("Crate", 9.0, -4.6, 0), ("FishingNet", 11.0, 2.8, 0)]},
@@ -502,7 +502,7 @@ LOCK_X, LOCK_WIDTH = 3.6, 3.0
 
 
 def canal_screen(n, encounters=True):
-    s = south.path_screen(n, encounters, "canal", (PORT, "from_canal"))
+    s = south.path_screen(n, encounters, "canal", (WORLD, "misstown_canal"))
     dungeon.lamps(s, "Light", "Lamp.tscn")
     south.actor_fill(s)
     return s
@@ -611,10 +611,223 @@ def build_canal_6():
     return s
 
 
+# --- Tiga menara suar (cerita pembagian tim) ---
+HALL = "res://scenes/castle/CastleEventHall.tscn"
+BEACON_SCREENS = 5
+# Nama peta, encounter acak, dan levelnya untuk tiap tema.
+BEACONS = {
+    "beacon_forest": ("Suar Hutan", "random_ch6_beacon_forest"),
+    "beacon_hill": ("Suar Bukit", "random_ch6_beacon_hill"),
+    "beacon_coast": ("Suar Pesisir", "random_ch6_beacon_coast"),
+}
+# Hutan pinus di malam hari, benteng bukit saat senja, dan gua karang di tepi laut.
+dungeon.THEMES["beacon_forest"] = {
+    "scene": "ForestBeacon", "map": "west_beacon_forest", "dry": True, "land": "res://assets/textures/mat_grass_dark.tres",
+    "base": "res://assets/textures/mat_cliff.tres", "road": "res://assets/textures/mat_patch_dirt.tres",
+    "north": "Cliff.tscn", "south": "Fence.tscn", "trees": "Pine.tscn", "cliff_offset": dungeon.CLIFF_OFFSET,
+    "env": ("Color(0.66, 0.78, 1, 1)", 0.85, "Color(0.5, 0.6, 0.78, 1)", "Color(0.06, 0.1, 0.16, 1)", "Color(0.24, 0.34, 0.42, 1)")}
+dungeon.THEMES["beacon_hill"] = {
+    "scene": "HillBeacon", "map": "west_beacon_hill", "dry": True, "land": "res://assets/textures/mat_cobble.tres",
+    "base": "res://assets/textures/mat_cliff.tres", "road": "res://assets/textures/mat_patch_dirt.tres",
+    "north": "StoneWall.tscn", "south": "Fence.tscn", "trees": "Pine.tscn",
+    "env": ("Color(1, 0.74, 0.54, 1)", 1.2, "Color(0.66, 0.58, 0.66, 1)", "Color(0.5, 0.34, 0.34, 1)", "Color(0.7, 0.5, 0.46, 1)")}
+dungeon.THEMES["beacon_coast"] = {
+    "scene": "CoastBeacon", "map": "west_beacon_coast", "land": "res://assets/textures/mat_sand.tres",
+    "base": "res://assets/textures/mat_cave_rock.tres", "road": "res://assets/textures/mat_planks.tres",
+    "north": "CaveRock.tscn", "south": "Fence.tscn", "trees": "CaveCliff.tscn", "rock_offset": 2.0,
+    "env": ("Color(0.74, 0.92, 1, 1)", 0.8, "Color(0.46, 0.6, 0.7, 1)", "Color(0.03, 0.07, 0.11, 1)", "Color(0.14, 0.28, 0.36, 1)")}
+for beacon, lamp in (("beacon_forest", "Lamp.tscn"), ("beacon_hill", "Torch.tscn"), ("beacon_coast", "Lamp.tscn")):
+    dungeon.LAMPS[beacon] = lamp
+# X ketiga benda teka-teki di layar 4, dan gerbang yang dibukanya.
+RIDDLE_X = (-7.0, -1.0, 5.0)
+RIDDLE_GATE_X = 11.0
+
+
+def beacon_screen(n, theme, encounters=True):
+    """Layar ke-`n` dari lima. Pintu selatan layar pertama pulang ke Balairung, dan timnya bubar di sana (WorldMap)."""
+    west = None if n == 1 else (south.screen(n - 1, theme), "from_east")
+    east = (south.screen(n + 1, theme), "from_west") if n < BEACON_SCREENS else None
+    s = dungeon.cliff_path(n, west, east, encounters, theme, south_entry=(HALL, "entry") if n == 1 else None)
+    dungeon.lamps(s, "Light", dungeon.LAMPS[theme])
+    south.actor_fill(s)
+    return s
+
+
+def beacon_start(theme, key, seed, items):
+    """Layar 1: mata air (pulih, simpan, pulang) dan kalimat pembuka pemimpin tim."""
+    s = beacon_screen(1, theme, False)
+    south.story_area(s, "InsideTrigger", -9.6, f"ch6_split_{key}_a_inside")
+    s.node(f'[node name="RestorationSpring" parent="Actors" instance={s.res("PackedScene", "res://scenes/world/NPC.tscn")}]', transform=xf(3.4, 0, -2.6),
+           dialogue_ids='Array[String](["field_ch6_split_spring"])', prompt_key='"spring"')
+    s.node('[node name="CollisionShape3D" parent="Actors/RestorationSpring" index="0"]',
+           shape=s.sub("SphereShape3D", "spring_reach", radius=2.0))
+    s.node(f'[node name="Spring" parent="Actors/RestorationSpring" instance={s.res("PackedScene", P + "RestorationSpring.tscn")}]')
+    s.node(f'[node name="InnUI" parent="." instance={s.res("PackedScene", "res://scenes/ui/InnUI.tscn")}]', save_title_key='"save_point"', allows_menu_save="true")
+    decorate(s, random.Random(seed), items)
+    return s
+
+
+def beacon_path(n, theme, key, seed, items, chest_x=14.0):
+    s = beacon_screen(n, theme)
+    chest(s, n, chest_x, -3.0, f"ch6_beacon_{key}")
+    decorate(s, random.Random(seed), items)
+    return s
+
+
+def beacon_gate(s, key, body):
+    """Gerbang timur layar 4, terbuka sejak `ch6_split_{key}_gate_open`; `body` mengisi bentuknya."""
+    opened = f'"ch6_split_{key}_gate_open"'
+    s.node('[node name="RiddleGate" type="StaticBody3D" parent="Story"]', transform=xf(RIDDLE_GATE_X, 0, 0),
+           script=s.res("Script", "res://scripts/world/FlagBarrier.gd"), blocked_by_flag=opened)
+    s.node('[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/RiddleGate"]', transform=xf(0, 1.5, 0),
+           shape=s.sub("BoxShape3D", "RiddleGateShape", size="Vector3(0.8, 3, 9.2)"))
+    body()
+    inspect = s.res("PackedScene", "res://scenes/world/Inspectable.tscn")
+    s.node(f'[node name="GateInspect" parent="Story" instance={inspect}]', transform=xf(RIDDLE_GATE_X - 1.2, 0, ROAD_Z),
+           dialogue_id=f'"inspect_ch6_split_{key}_gate"', blocked_by_flag=opened)
+    prop(s, "NoteBoard", P + "RedMarker.tscn", -13.0, -3.3)
+    s.node(f'[node name="Note" parent="Story" instance={inspect}]', transform=xf(-13.0, 0, -2.4), dialogue_id=f'"field_ch6_split_{key}_note"')
+
+
+def riddle_point(s, name, x, dialogue, key):
+    s.node(f'[node name="{name}" parent="Story" instance={s.res("PackedScene", "res://scenes/world/Inspectable.tscn")}]', transform=xf(x, 0, -1.6),
+           dialogue_id=f'"{dialogue}"', blocked_by_flag=f'"ch6_split_{key}_gate_open"')
+
+
+def flag_prop(s, name, path, x, z, scale=1.0, **flags):
+    """Benda yang tampil menurut flag, beserta tabrakannya."""
+    s.node(f'[node name="{name}" type="Node3D" parent="Story"]', transform=xf(x, 0, z), script=s.res("Script", "res://scripts/world/FlagVisibility.gd"),
+           **{key: f'"{value}"' for key, value in flags.items()})
+    s.node(f'[node name="Body" parent="Story/{name}" instance={s.res("PackedScene", P + path)}]', transform=xf(0, 0, 0, 0, scale))
+
+
+def beacon_riddle_forest():
+    """Ngengat berkumpul di lentera yang menyala. Gerbangnya bersih bila hanya lentera barat yang menyala."""
+    s = beacon_screen(4, "beacon_forest", False)
+    for name, x, flag, lit in (("West", RIDDLE_X[0], "ch6_moth_west_lit", True), ("Middle", RIDDLE_X[1], "ch6_moth_middle_out", False),
+                               ("East", RIDDLE_X[2], "ch6_moth_east_out", False)):
+        on, off = ("required_flag", "blocked_by_flag") if lit else ("blocked_by_flag", "required_flag")
+        flag_prop(s, f"Lit{name}", "SignalBrazierLit.tscn", x, -2.9, **{on: flag})
+        flag_prop(s, f"Dark{name}", "SignalBrazier.tscn", x, -2.9, **{off: flag})
+        riddle_point(s, f"Use{name}", x, f"field_ch6_moth_{name.lower()}", "forest")
+    fume = s.res("PackedScene", P + "GrayFume.tscn")
+    beacon_gate(s, "forest", lambda: [s.node(f'[node name="Fume{i}" parent="Story/RiddleGate" instance={fume}]', transform=xf(0, 0, z))
+                                      for i, z in enumerate((-3.0, 0.0, 3.0), start=1)])
+    decorate(s, random.Random(954), [("Stump.tscn", 8.0, 3.4, 0)])
+    return s
+
+
+def beacon_riddle_hill():
+    """Tiga tuas gerbang yang ditarik menurut urutan jaga di papan: gerbang, gudang, menara."""
+    s = beacon_screen(4, "beacon_hill", False)
+    for name, x in zip(("Tower", "Gate", "Store"), RIDDLE_X):
+        prop(s, f"{name}Lever", P + "ChainLift.tscn", x, -3.1)
+        riddle_point(s, f"Pull{name}", x, f"field_ch6_watch_{name.lower()}", "hill")
+    beacon_gate(s, "hill", lambda: dungeon.gate_bars(s, "Story/RiddleGate"))
+    decorate(s, random.Random(964), [("ArmorStand.tscn", 8.0, -3.5, 0), ("Crate.tscn", 2.0, 3.4, 10)])
+    return s
+
+
+def beacon_riddle_coast():
+    """Bak air: roda merah menambah dua garis, roda biru membuang satu, dan pelampungnya membuka gerbang tepat di garis tiga."""
+    s = beacon_screen(4, "beacon_coast", False)
+    for name, x, tint in (("Red", RIDDLE_X[0], "Color(0.78, 0.2, 0.16, 1)"), ("Blue", RIDDLE_X[1], "Color(0.2, 0.42, 0.82, 1)")):
+        south.wheel(s, f"{name}Wheel", x, -2.8)
+        s.node(f'[node name="{name}Paint" type="MeshInstance3D" parent="Props"]', transform=xf(x, 0.82, -2.68),
+               mesh=s.sub("SphereMesh", f"{name}PaintMesh", radius=0.17, height=0.34, material=s.sub(
+                   "StandardMaterial3D", f"{name}PaintColor", albedo_color=tint, emission_enabled="true", emission=tint, emission_energy_multiplier=0.5)))
+        riddle_point(s, f"Turn{name}", x, f"field_ch6_float_{name.lower()}", "coast")
+    # Papan ukur: empat garis, yang ketiga dari bawah emas, dan kolom air setinggi garis sekarang.
+    stone = s.sub("StandardMaterial3D", "GaugeStone", albedo_color="Color(0.34, 0.4, 0.46, 1)", roughness=0.9)
+    gold = s.sub("StandardMaterial3D", "GaugeGold", albedo_color="Color(1, 0.8, 0.3, 1)", emission_enabled="true", emission="Color(1, 0.7, 0.2, 1)", emission_energy_multiplier=0.8)
+    pale = s.sub("StandardMaterial3D", "GaugePale", albedo_color="Color(0.86, 0.9, 0.92, 1)")
+    blue = s.sub("StandardMaterial3D", "GaugeWater", albedo_color="Color(0.24, 0.62, 0.92, 1)", emission_enabled="true", emission="Color(0.16, 0.5, 0.86, 1)", emission_energy_multiplier=0.9)
+    x = RIDDLE_X[2]
+    s.node('[node name="Gauge" type="StaticBody3D" parent="Props"]', transform=xf(x, 0, -3.0))
+    s.node('[node name="Back" type="MeshInstance3D" parent="Props/Gauge"]', transform=xf(0, 0.9, 0), mesh=s.sub("BoxMesh", "GaugeBack", material=stone, size="Vector3(1.1, 1.8, 0.24)"))
+    s.node('[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/Gauge"]', transform=xf(0, 0.9, 0), shape=s.sub("BoxShape3D", "GaugeShape", size="Vector3(1.1, 1.8, 0.5)"))
+    for level in range(1, 5):
+        s.node(f'[node name="Line{level}" type="MeshInstance3D" parent="Props/Gauge"]', transform=xf(0.26, tidy(0.1 + 0.4 * level), 0.15),
+               mesh=s.sub("BoxMesh", f"GaugeLine{level}", material=gold if level == 3 else pale, size="Vector3(0.44, 0.07, 0.06)"))
+        s.node(f'[node name="Water{level}" type="Node3D" parent="Story"]', transform=xf(x, 0, -3.0), script=s.res("Script", "res://scripts/world/FlagVisibility.gd"),
+               required_flag=f'"ch6_float_{level}"')
+        s.node(f'[node name="Column" type="MeshInstance3D" parent="Story/Water{level}"]', transform=xf(-0.22, tidy(0.1 + 0.2 * level), 0.16),
+               mesh=s.sub("BoxMesh", f"GaugeColumn{level}", material=blue, size=f"Vector3(0.34, {tidy(0.4 * level)}, 0.1)"))
+    riddle_point(s, "ReadGauge", x, "field_ch6_float_gauge", "coast")
+    beacon_gate(s, "coast", lambda: dungeon.gate_bars(s, "Story/RiddleGate"))
+    decorate(s, random.Random(974), [("Coral.tscn", 8.0, 3.4, 0)])
+    return s
+
+
+def beacon_top(theme, key, boss, seed, items):
+    """Layar 5: bos di depan suar besar, yang padam setelah ia kalah. Di sebelah timurnya jalan pulang ke Balairung."""
+    s = beacon_screen(5, theme, False)
+    won, scene = f"ch6_split_{key}_boss_won", f"ch6_split_{key}_b_boss"
+    boss_room(s, boss, 7.0, 2, won, scene, scene)
+    if key == "hill":
+        # Edrun menyerah: ia tetap berdiri di sana selama percakapan sesudah pertarungan, lalu pergi.
+        s.node(f'[node name="EdrunAfter" parent="Actors" instance={s.res("PackedScene", "res://scenes/world/NPC.tscn")}]', transform=xf(7.0, 0, ROAD_Z),
+               npc_id=f'"{boss}"', facing=2, required_flag=f'"{won}"', blocked_by_flag='"ch6_split_hill_done"',
+               dialogue_ids='Array[String](["ch6_split_hill_c_dark"])')
+    flag_prop(s, "BeaconLit", "SignalBrazierLit.tscn", 12.4, -2.7, 1.7, blocked_by_flag=won)
+    flag_prop(s, "BeaconDark", "SignalBrazier.tscn", 12.4, -2.7, 1.7, required_flag=won)
+    s.node(f'[node name="LeaveInspect" parent="Story" instance={s.res("PackedScene", "res://scenes/world/Inspectable.tscn")}]', transform=xf(12.4, 0, -0.9),
+           dialogue_id='"field_ch6_split_leave"', required_flag=f'"{won}"')
+    chest(s, 5, 14.6, 2.9, f"ch6_beacon_{key}")
+    decorate(s, random.Random(seed), items)
+    return s
+
+
+BEACON_BUILDERS = {
+    "beacon_forest": (
+        lambda: beacon_start("beacon_forest", "forest", 951, [("Stump.tscn", 6.0, -3.2, 0), ("LogPile.tscn", 9.0, 3.4, 0)]),
+        lambda: beacon_path(2, "beacon_forest", "forest", 952, [("FallenLog.tscn", 2.0, -3.0, 0), ("Stump.tscn", -9.0, 3.4, 40)]),
+        lambda: beacon_path(3, "beacon_forest", "forest", 953, [("Tent.tscn", 4.0, -3.2, 0), ("Barrel.tscn", 9.6, 3.2, 0)], -13.0),
+        beacon_riddle_forest,
+        lambda: beacon_top("beacon_forest", "forest", "boss_ch6_moth_queen", 955, [("Stump.tscn", -8.0, -3.2, 0), ("LogPile.tscn", -3.0, 3.4, 0)])),
+    "beacon_hill": (
+        lambda: beacon_start("beacon_hill", "hill", 961, [("Crate.tscn", 6.0, -3.4, 0), ("Barrel.tscn", 9.0, 3.2, 0)]),
+        lambda: beacon_path(2, "beacon_hill", "hill", 962, [("Barricade.tscn", 2.0, 3.4, 0), ("ArmorStand.tscn", -9.0, -3.5, 0)]),
+        lambda: beacon_path(3, "beacon_hill", "hill", 963, [("Tent.tscn", 4.0, -3.2, 0), ("Crate.tscn", 9.6, 3.2, 15)], -13.0),
+        beacon_riddle_hill,
+        lambda: beacon_top("beacon_hill", "hill", "boss_ch6_edrun", 965, [("ArmorStand.tscn", -8.0, -3.5, 0), ("ArmorStand.tscn", -5.0, -3.5, 0)])),
+    "beacon_coast": (
+        lambda: beacon_start("beacon_coast", "coast", 971, [("Coral.tscn", 6.0, -3.5, 0), ("FishingNet.tscn", 9.0, 3.0, 0)]),
+        lambda: beacon_path(2, "beacon_coast", "coast", 972, [("Crate.tscn", 2.0, -3.4, 0), ("Coral.tscn", -9.0, 3.3, 40)]),
+        lambda: beacon_path(3, "beacon_coast", "coast", 973, [("Rowboat.tscn", 4.0, -3.0, 0), ("Barrel.tscn", 9.6, 3.2, 0)], -13.0),
+        beacon_riddle_coast,
+        lambda: beacon_top("beacon_coast", "coast", "boss_ch6_lantern_giant", 975, [("Coral.tscn", -8.0, -3.5, 0), ("Crate.tscn", -3.0, 3.4, 0)])),
+}
+
+
+def write_beacon_maps(maps):
+    """Data peta kelima belas layar; titik masuknya dihitung ulang `dungeon.write_spawns()`."""
+    for theme, (title, encounter) in BEACONS.items():
+        for n in range(1, BEACON_SCREENS + 1):
+            entry = {"display_name": f"{title} ({n}/{BEACON_SCREENS})", "bgm": "bgm_dungeon_tension", "player_spawn": [0, 0, ROAD_Z],
+                     "spawns": {"from_south" if n == 1 else "from_west": [0, 0, ROAD_Z], "from_east": [0, 0, ROAD_Z]}}
+            entry["objectives"] = BEACON_OBJECTIVES[theme]
+            if n in (2, 3):
+                entry["random_encounters"] = {"encounter_id": encounter, "min_distance": 26, "max_distance": 44, "level_range": {"min": 36, "max": 37}}
+            maps[f"{dungeon.THEMES[theme]['map']}_{n}"] = entry
+
+
+def beacon_objectives(key, riddle, boss):
+    return [{"text": "Menara ini sudah direbut. Periksa suar yang padam untuk pulang ke Balairung.", "condition": {"required_flag": f"ch6_split_{key}_boss_won"}},
+            {"text": boss, "condition": {"required_flag": f"ch6_split_{key}_gate_open"}},
+            {"text": riddle, "condition": {}}]
+
+
+BEACON_OBJECTIVES = {
+    "beacon_forest": beacon_objectives("forest", "Terus ke timur menuju menara. Ngengat di gerbangnya mengikuti lentera yang menyala.", "Gerbang sudah bersih. Padamkan suar di ujung timur."),
+    "beacon_hill": beacon_objectives("hill", "Terus ke timur menuju menara. Urutan tuas gerbangnya tertulis di papan.", "Gerbang sudah terbuka. Padamkan suar di ujung timur."),
+    "beacon_coast": beacon_objectives("coast", "Terus ke timur menuju menara. Gerbangnya terbuka bila air tepat di garis tiga.", "Gerbang sudah terbuka. Padamkan suar di ujung timur."),
+}
+
+
 def write(name, scene):
     text = prop_spacing.clear(scene).text()
-    for old_map in ("SylvanveilWoods", "VaelenPlains", "AethelgardFort", "MisstownPort"):
-        text = text.replace(f"chapter4/{old_map}", f"chapter2/{old_map}")
+    text = text.replace("chapter4/WorldMap", "WorldMap").replace("chapter4/VaelenPlains", "chapter2/VaelenPlains")
     path = ROOT / f"scenes/world/chapter6/{name}.tscn"
     path.write_text(text.replace("scenes/world/chapter4/", "scenes/world/chapter6/"), encoding="utf-8", newline="\n")
     print("TULIS", path.name)
@@ -632,7 +845,7 @@ def write_maps(themes):
         for room, spec in data["rooms"].items():
             edge = tidy(spec["half"] - 4)
             sides = {side for side, *_ in branch.ends(theme, room)}
-            points = {name: [x, 0, ROAD_Z] for side, name, x in (("W", "from_west", -edge), ("E", "from_east", edge)) if side in sides}
+            points = {name: [x, 0, ROAD_Z] for side, name, x in (("S", "from_south", 0), ("W", "from_west", -edge), ("E", "from_east", edge)) if side in sides}
             points.update(branch.door_spawns(theme, room))
             entry = {"display_name": f"{data['titles'][room[0]]} ({room[1]}/3)", "bgm": "bgm_dungeon_tension",
                      "player_spawn": next(iter(points.values())), "spawns": points, "objectives_of": parent}
@@ -641,6 +854,7 @@ def write_maps(themes):
                 entry["random_encounters"] = {"encounter_id": data["encounter"], "min_distance": 26, "max_distance": 44,
                                               "level_range": {"min": low, "max": high}}
             maps[f"{prefix}_{room}"] = entry
+    write_beacon_maps(maps)
     dungeon.write_spawns(maps)
     path.write_text(json.dumps(table, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
 
@@ -656,5 +870,8 @@ if __name__ == "__main__":
             write(f"{prefix_name}{number}", dungeon.bend_screen(build()))
         for room_id in branch.BRANCHES[theme_id]["rooms"]:
             write(f"{prefix_name}{room_id.upper()}", dungeon.bend_screen(dungeon.build_branch(theme_id, room_id)))
+    for theme_id, builders in BEACON_BUILDERS.items():
+        for number, build in enumerate(builders, start=1):
+            write(f"{dungeon.THEMES[theme_id]['scene']}{number}", dungeon.bend_screen(build()))
     write("VaelenBridge", build_bridge())
     write_maps(DUNGEONS)

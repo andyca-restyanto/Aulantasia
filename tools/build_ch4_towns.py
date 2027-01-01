@@ -503,6 +503,7 @@ def story_nodes(s, entries, actors, story):
                    brake_distance=entry.get("brake_distance", 0.6), move_speed=entry.get("move_speed", 4.5),
                    facing=FACING[entry.get("facing", "down")],
                    **({"starts_on_stage": "true"} if entry.get("on_stage") else {}),
+                   **({"waiting_line": f'"{entry["waiting_line"]}"'} if entry.get("waiting_line") else {}),
                    **({"entrance_radius": entry["entrance_radius"]} if entry.get("entrance_radius") else {}))
         elif kind == "prop":
             prop(s, entry["name"], P + entry["prop"] + ".tscn", x, z, entry.get("yaw", 0.0), entry.get("scale", 1.0),
@@ -595,15 +596,23 @@ def _town_story(town):
             # Wakil tujuh kota sudah menunggu di dinding sejak semua nama terkumpul. Kapten Ilse pergi ke arah kamera
             # karena gambar menyampingnya belum ada.
         ] + [{"kind": "actor", "name": name, "npc_id": npc_id, "dialogue_id": accord, "position": position,
-              "on_stage": True, "exit_offset": exit_offset, "leaves": True, "facing": "up"}
-             for name, npc_id, position, exit_offset in (
-            ("AccordMargravine", "npc_ch4_margravine_isadora", (20.7, 17.0), (-8.0, 0.0, 0.0)),
-            ("AccordFord", "npc_ch4_eastwatch_ford_raftman", (19.4, 17.8), (-8.0, 0.0, 0.0)),
-            ("AccordHollow", "npc_ch4_hollow_elder", (20.3, 18.8), (-8.0, 0.0, 0.0)),
-            ("AccordBrineport", "npc_ch4_brineport_rune_seller", (21.7, 19.3), (0.0, 0.0, 3.0)),
-            ("AccordHowlfen", "npc_ch4_howlfen_fenris", (23.5, 19.3), (-10.0, 0.0, 0.0)),
-            ("AccordBurrowdeep", "npc_ch4_burrowdeep_skitter", (24.9, 18.8), (-11.0, 0.0, 0.0)),
-            ("AccordSunscar", "npc_ch4_sunscar_lensgrinder", (25.8, 17.8), (-12.0, 0.0, 0.0)))]
+              "on_stage": True, "exit_offset": exit_offset, "leaves": True, "facing": "up",
+              "waiting_line": line}
+             for name, npc_id, position, exit_offset, line in (
+            ("AccordMargravine", "npc_ch4_margravine_isadora", (20.7, 17.0), (-8.0, 0.0, 0.0),
+             "Semua wakil sudah datang. Periksalah dinding nama itu kalau kau sudah siap."),
+            ("AccordFord", "npc_ch4_eastwatch_ford_raftman", (19.4, 17.8), (-8.0, 0.0, 0.0),
+             "Aku membawa catatan nama dari Eastwatch. Kita mulai begitu kau memeriksa dindingnya."),
+            ("AccordHollow", "npc_ch4_hollow_elder", (20.3, 18.8), (-8.0, 0.0, 0.0),
+             "Hollow juga ingin menulis nama di sini. Silakan mulai dari dindingnya."),
+            ("AccordBrineport", "npc_ch4_brineport_rune_seller", (21.7, 19.3), (0.0, 0.0, 3.0),
+             "Serikat Nakhoda mengirimku membawa cap yang asli. Aku siap menandatangani."),
+            ("AccordHowlfen", "npc_ch4_howlfen_fenris", (23.5, 19.3), (-10.0, 0.0, 0.0),
+             "Klan kami datang untuk mengenang yang hilang. Kami menunggumu di dinding ini."),
+            ("AccordBurrowdeep", "npc_ch4_burrowdeep_skitter", (24.9, 18.8), (-11.0, 0.0, 0.0),
+             "Tujuh kota, tujuh wakil! Sudah kuhitung, semuanya lengkap!"),
+            ("AccordSunscar", "npc_ch4_sunscar_lensgrinder", (25.8, 17.8), (-12.0, 0.0, 0.0),
+             "Perjalanan dari Sunscar cukup jauh. Aku senang bisa ikut menulis nama di sini."))]
     return []
 
 

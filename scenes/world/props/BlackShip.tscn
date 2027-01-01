@@ -15,6 +15,7 @@
 [ext_resource type="ArrayMesh" path="res://assets/meshes/warship_glow.res" id="mesh_glow"]
 [ext_resource type="ArrayMesh" path="res://assets/meshes/warship_rope.res" id="mesh_rope"]
 [ext_resource type="ArrayMesh" path="res://assets/meshes/warship_sail.res" id="mesh_sail"]
+[ext_resource type="Texture2D" path="res://assets/textures/emblem_zepharion.png" id="emblem_zepharion"]
 [ext_resource type="ArrayMesh" path="res://assets/meshes/warship_emblem.res" id="mesh_emblem"]
 
 [sub_resource type="StandardMaterial3D" id="belly"]
@@ -83,7 +84,10 @@ albedo_color = Color(0.16, 0.14, 0.16, 1)
 roughness = 1.0
 
 [sub_resource type="StandardMaterial3D" id="emblem"]
-albedo_color = Color(0.72, 0.08, 0.08, 1)
+transparency = 2
+alpha_scissor_threshold = 0.5
+albedo_texture = ExtResource("emblem_zepharion")
+texture_filter = 2
 cull_mode = 2
 roughness = 0.9
 

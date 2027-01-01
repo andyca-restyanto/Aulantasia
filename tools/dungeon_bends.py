@@ -13,7 +13,11 @@ import random
 import re
 
 CORRIDOR = 4.0          # lebar lorong tegak
+ENTRY_ROAD = 14.0       # jalan dan daratan yang masih terlihat di luar pintu selatan
 POCKET = 4.6            # dalamnya ceruk buntu di atas dinding utara ruang
+ENTRY_LENGTH = 5.0      # lorong masuk selatan, dari tepi selatan ruang pertama sampai pintunya
+ENTRY_STEP = 4.0        # jarak titik masuk dari ujung lorong itu
+ENTRY_VERGE = 1.6       # daratan di kiri dan kanan lorong masuk
 BASE_DEPTH = 14.0       # daratan di belakang dinding utara
 SIDE_DEPTH = 8.0        # daratan di luar tepi barat dan timur
 WATER_Y = -0.5
@@ -42,6 +46,7 @@ WIDE_NAMES = {"Belt": 2.5, "Pool": 1.8, "Pit": 1.7, "Lift": 1.7, "Lava": 1.5, "B
 KEEP = {"SevenTowers2": (-3.2, 11.2), "SevenTowers4": (-5.2, 13.2), "SealedGranary5": (-11.4, 9.6), "DriftwoodDam5": (-9.6, 7.4),
         "WillowRoots5": (-10.9, 5.8), "CoralShipyard5": (-12.4, 10.2), "RavenFortress5": (-14.0, 9.2),
         "InnerWorkshop5": (-7.8, 4.6), "InnerWorkshop6": (3.4, 10.6),
+        "ForestBeacon4": (-8.4, 6.4), "HillBeacon4": (-8.4, 6.4), "CoastBeacon4": (-8.4, 6.4),
         "LowerCanal5": (-9.2, 6.4), "LowerCanal6": (2.0, 10.6)}
 
 
@@ -89,6 +94,7 @@ class Plan:
 
     def __init__(self, cuts, rooms):
         self.cuts, self.rooms = cuts, rooms
+        self.entry = None  # titik masuk selatan (x, z) di bentuk barunya
 
     def index(self, x):
         return sum(x > cut for cut in self.cuts)
@@ -160,9 +166,19 @@ def choose_cuts(name, half, things, rng):
     return []
 
 
-def signs(count, rng):
+def signs(count, rng, goes_up=False):
     options = {1: [(1,), (-1,)], 2: [(1, -1), (-1, 1), (1, 1), (-1, -1)], 3: [(1, -1, 1), (-1, 1, -1), (1, 1, -1), (-1, -1, 1), (1, -1, -1), (-1, 1, 1)]}
-    return rng.choice(options[count])
+    # Dengan jalan masuk selatan, ruang kedua selalu di utara supaya sisi bawahnya bebas.
+    return rng.choice([o for o in options[count] if o[0] < 0] if goes_up else options[count])
+
+
+def entry_x(name, room, things, files):
+    """X lorong masuk selatan di ruang pertama: sedekat mungkin ke 3 unit dari tepi baratnya, tanpa benda di mulutnya."""
+    wanted = room[0] + 3.0
+    options = [room[0] + 2.4 + k / 5 for k in range(int((room[1] - room[0] - 4.8) * 5) + 1)]
+    free = [x for x in options if not any(n.z > 1.4 and abs(n.x - x) < 2.0 + half_width(n, files) for n in things)]
+    assert free, f"{name}: tidak ada tempat untuk jalan masuk selatan"
+    return min(free, key=lambda x: abs(x - wanted))
 
 
 def outline(rects):
@@ -249,7 +265,7 @@ def bend(scene, land, patch, water, xf):
             bottom = min(south, max([3.0] + [n.z + 1.0 for n in own]))
             top, bottom = tidy(round(top, 1)), tidy(round(bottom, 1))
         rooms.append([x0, x1, 0.0, 0.0, top, bottom])
-    direction = signs(len(cuts), rng)
+    direction = signs(len(cuts), rng, frame.get("entry"))
     for k, sign in enumerate(direction):
         a, b = rooms[k], rooms[k + 1]
         gap = rng.choice((2.0, 3.0, 4.0))
@@ -271,8 +287,15 @@ def bend(scene, land, patch, water, xf):
             low = min(a[3] + a[4], b[3] + b[4]) - POCKET
             pockets.append((pocket_of[k], x0 + CORRIDOR / 2, low + 1.5))
         corridors.append((x0, x0 + CORRIDOR, round(low, 3), round(high, 3)))
-    walk = boxes + corridors
     caps, mouths, quiet = [], [], []
+    entries = []
+    if frame.get("entry"):
+        x = entry_x(name, rooms[0], [n for n in moved if n.name != "SouthExit" and not n.name.startswith("Pebble")
+                                     and id(n) not in pocketed and not is_lamp(n)], files) + rooms[0][2]
+        top = boxes[0][3]
+        entries.append(tuple(round(v, 3) for v in (x - 2, x + 2, top, top + ENTRY_LENGTH)))
+        caps.append((x - 2, x + 2, top + ENTRY_LENGTH, top + ENTRY_LENGTH + 1.4))
+        plan.entry = (round(x, 3), round(top + ENTRY_LENGTH - ENTRY_STEP, 3))
     for sign, used in ((-1, frame["west"]), (1, frame["east"])):
         if used:
             room = rooms[0 if sign < 0 else -1]
@@ -287,14 +310,16 @@ def bend(scene, land, patch, water, xf):
         if is_tunnel or not frame["offset"]:
             quiet.append((px - wide, px + wide, pz))
     boxes, corridors, caps = ([tuple(round(v, 3) for v in r) for r in group] for group in (boxes, corridors, caps))
-    walk = boxes + corridors
+    walk = boxes + corridors + entries
     corners = outline(walk + caps)
     # Dipakai `prop_spacing.clear()` supaya lampu yang digeser tetap di ruangnya.
     frame["areas"] = walk
 
     # Benda dan sekat.
     for n in moved:
-        if is_lamp(n):
+        if n.name == "SouthExit":
+            n.place(plan.entry[0], entries[0][3] - 0.6)
+        elif is_lamp(n):
             room = rooms[plan.index(n.x)]
             n.place(n.x + room[2], round(room[4] + room[3] + 0.7, 2))
         elif id(n) in pocketed:
@@ -322,11 +347,20 @@ def bend(scene, land, patch, water, xf):
     x_first, x_last = boxes[0][0], boxes[-1][1]
     columns = [(boxes[0][0] - SIDE_DEPTH, boxes[0][0], *boxes[0][2:])]
     for k, box in enumerate(boxes):
-        columns.append(box)
+        if k == 0 and entries:
+            # Daratannya berlanjut ke luar pintu, sampai keluar layar.
+            e0, e1, _, e3 = entries[0]
+            # Sedikit lebih lebar dari lorongnya supaya obor di kiri dan kanan pintu tidak berdiri di air.
+            water_edges = [plan.move(c, 0)[0] + side for c in frame["channels"] for side in (-1.5, 1.5)]
+            e0 = max([box[0], e0 - ENTRY_VERGE] + [v for v in water_edges if v <= e0])
+            e1 = min([box[1], e1 + ENTRY_VERGE] + [v for v in water_edges if v >= e1])
+            columns += [c for c in ((box[0], e0, *box[2:]), (e0, e1, box[2], e3 + ENTRY_ROAD), (e1, box[1], *box[2:])) if c[1] - c[0] > 0.01]
+        else:
+            columns.append(box)
         if k < len(corridors):
             columns.append(corridors[k])
     columns.append((boxes[-1][1], boxes[-1][1] + SIDE_DEPTH, *boxes[-1][2:]))
-    top_all, low_all = min(c[2] for c in columns), max(c[3] for c in columns)
+    top_all, low_all = min(c[2] for c in columns), max([r[3] + r[5] for r in rooms] + [e[3] for e in entries] + [c[3] for c in corridors])
     channels = [plan.move(x, 0)[0] for x in frame["channels"]]
     center_z, deep = (top_all + low_all) / 2, low_all - top_all + 60
     if frame["dry"]:
@@ -352,6 +386,12 @@ def bend(scene, land, patch, water, xf):
     for k, c in enumerate(corridors, start=1):
         z0, z1 = c[2] + 0.5, c[3] - 0.5
         patch(scene, f"RoadTurn{k}", frame["road"], tidy((c[0] + c[1]) / 2), tidy((z0 + z1) / 2), 3.0, tidy(z1 - z0), y=0.014)
+    for e in entries:
+        z0, z1 = rooms[0][3] + ROAD, e[3] + ENTRY_ROAD
+        patch(scene, "RoadEntry", frame["road"], tidy((e[0] + e[1]) / 2), tidy((z0 + z1) / 2), 3.0, tidy(z1 - z0), y=0.014)
+        file = scene.res("PackedScene", f"res://scenes/world/props/{lamp or 'Torch.tscn'}")
+        for side, x in (("W", e[0] - 0.9), ("E", e[1] + 0.9)):
+            scene.node(f'[node name="GateLight{side}" parent="Props" instance={file}]', transform=xf(tidy(x), 0, tidy(e[3] + 0.9)))
     if frame["rail"]:
         iron = scene.res("Material", "res://assets/textures/mat_iron.tres")
         bars = []
@@ -370,7 +410,7 @@ def bend(scene, land, patch, water, xf):
 
     enclose(scene, frame, corners, walk, caps, mouths, quiet, columns, rng)
     if frame["fill"]:
-        for k, c in enumerate(boxes + corridors, start=1):
+        for k, c in enumerate(boxes + corridors + entries, start=1):
             color, energy, reach = frame["fill"]
             scene.node(f'[node name="ActorFill{k}" type="OmniLight3D" parent="."]', transform=xf(tidy((c[0] + c[1]) / 2), 4, tidy((c[2] + c[3]) / 2 + 4)),
                        light_color=color, light_energy=energy, omni_range=reach, light_cull_mask=2)

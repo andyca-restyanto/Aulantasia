@@ -11,6 +11,8 @@ extends Interactable
 ## Dialog pertama yang kondisinya terpenuhi akan diputar.
 @export var dialogue_ids: Array[String] = []
 @export var facing: CharacterSprite3D.Facing = CharacterSprite3D.Facing.DOWN
+## Ukuran gambarnya; 0,7 di World Map, sama dengan pemainnya di sana.
+@export_range(0.2, 1.0, 0.05) var miniature_scale: float = 1.0
 
 ## Titik tujuan saat ia pergi karena cerita, relatif terhadap posisi node ini; ditempuh lurus tanpa
 ## memeriksa jalannya (mis. menaiki titian kapal). Nol = CastDepartures mencari pintu keluar terdekat.
@@ -42,6 +44,7 @@ func _ready() -> void:
 	if npc_id.is_empty():
 		_sprite.hide()
 	else:
+		_sprite.display_scale = miniature_scale
 		_sprite.setup(get_sprite_data())
 		_sprite.show_idle(facing)
 

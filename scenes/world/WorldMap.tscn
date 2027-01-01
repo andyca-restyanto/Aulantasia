@@ -44,6 +44,7 @@
 [ext_resource type="PackedScene" path="res://scenes/world/RiverValley.tscn" id="42_rivervalley"]
 [ext_resource type="PackedScene" path="res://scenes/world/BorderTowns.tscn" id="43_bordertowns"]
 [ext_resource type="Script" path="res://scripts/world/FlagTrail.gd" id="44_flagtrail"]
+[ext_resource type="PackedScene" path="res://scenes/world/WesternDungeons.tscn" id="45_westerndungeons"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_border"]
 size = Vector3(9, 2, 9)
@@ -797,3 +798,44 @@ return_offset = Vector3(0, 0, 1.6)
 script = ExtResource("44_flagtrail")
 terrain = NodePath("../../Ground/Terrain9")
 required_flag = "ch2_village_rested"
+
+[node name="WesternDungeons" parent="." instance=ExtResource("45_westerndungeons")]
+
+[node name="GreenhousePortal" parent="Story" instance=ExtResource("34_locationportal3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -122, 0, -27)
+location_id = "sylvanveil_greenhouse"
+required_flag = "ch6_started"
+return_offset = Vector3(0, 0, 1.6)
+
+[node name="TombPortal" parent="Story" instance=ExtResource("34_locationportal3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -131.5, 0, 6.5)
+location_id = "vaelen_tomb"
+required_flag = "ch6_started"
+return_offset = Vector3(0, 0, 1.6)
+
+[node name="WorkshopPortal" parent="Story" instance=ExtResource("34_locationportal3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -111, 0, -33.5)
+location_id = "aethelgard_workshop"
+required_flag = "ch6_started"
+return_offset = Vector3(0, 0, 1.6)
+
+[node name="CanalPortal" parent="Story" instance=ExtResource("34_locationportal3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -83, 0, 17)
+location_id = "misstown_canal"
+required_flag = "ch6_started"
+return_offset = Vector3(0, 0, 1.6)
+
+[node name="DungeonTrail10" type="Node" parent="Story" node_paths=PackedStringArray("terrain")]
+script = ExtResource("44_flagtrail")
+terrain = NodePath("../../Ground/Terrain10")
+required_flag = "ch6_started"
+
+[node name="DungeonTrail14" type="Node" parent="Story" node_paths=PackedStringArray("terrain")]
+script = ExtResource("44_flagtrail")
+terrain = NodePath("../../Ground/Terrain14")
+required_flag = "ch6_started"
+
+[node name="DungeonTrail15" type="Node" parent="Story" node_paths=PackedStringArray("terrain")]
+script = ExtResource("44_flagtrail")
+terrain = NodePath("../../Ground/Terrain15")
+required_flag = "ch6_started"

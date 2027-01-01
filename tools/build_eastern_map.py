@@ -275,6 +275,13 @@ MINIATURES = {
     "bay": [("Warehouse", -2.8, -1.6, 0.32, 0), ("Tavern", 2.6, -1.6, 0.3, 0), ("WatchTower", 0.0, -2.4, 0.32, 0)],
     "raven": [("FortKeep", 0.0, -2.0, 0.34, 0), ("FortTower", -2.6, -1.2, 0.34, 0), ("FortTower", 2.6, -1.2, 0.34, 0),
               ("RedMarker", -1.4, 0.4, 0.4, 0)],
+    # Dungeon Chapter 5 di luar kotanya.
+    "sealed_granary": [("StoneDoorway", 0.0, -0.9, 0.6, 0), ("Warehouse", 0.0, -2.6, 0.3, 0), ("HarvestSheaf", -1.6, -0.2, 0.5, 0),
+                       ("Sack", 1.5, -0.2, 0.55, 20)],
+    "willow_roots": [("ElderTree", 0.0, -2.5, 0.62, 0), ("StoneDoorway", 0.0, -0.9, 0.55, 0), ("Stump", -1.6, 0.0, 0.5, 0)],
+    "waystone_ruins": [("StoneDoorway", 0.0, -0.9, 0.65, 0), ("Waystone", -1.9, -0.7, 0.55, 0), ("Waystone", 1.9, -0.7, 0.55, 0),
+                       ("Rock", -1.2, -2.2, 0.8, 30)],
+    "first_furnace": [("MineEntrance", 0.0, -1.2, 0.42, 0), ("Furnace", -2.3, -0.6, 0.42, 0), ("Furnace", 2.3, -0.6, 0.42, 0)],
     "bastion": [("FortKeep", 0.0, -1.5, 0.3, 0), ("FortTower", -2.3, -1.1, 0.3, 0), ("FortTower", 2.3, -1.1, 0.3, 0)],
 }
 

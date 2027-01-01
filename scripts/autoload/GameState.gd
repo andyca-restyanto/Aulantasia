@@ -95,6 +95,9 @@ var active_party: Array[String]:
 ## (`EventBus.character_recruited`) atau perubahan formasi (`EventBus.party_changed`).
 var reserve_party: Array[String]:
 	get:
+		# Selama sebuah tim bertugas, yang lain tinggal di markas.
+		if not _active_squad.is_empty():
+			return []
 		return get_recruited_ids().filter(is_combatant).filter(
 			func(id: String) -> bool:
 				return (
@@ -125,6 +128,8 @@ var hq_specialists: Array[String]:
 ## untuk dibaca; Guest diubah lewat `recruit_character()` dan `remove_guest()`.
 var guest_party: Array[String]:
 	get:
+		if not _active_squad.is_empty():
+			return []
 		var guests: Array[String] = get_story_guests()
 		guests.append_array(
 			_guest_ids.filter(func(id: String) -> bool: return not is_absent(id)))
@@ -202,6 +207,12 @@ var _reserve_overflow: Array[String] = []
 ## Pendukung tiap War Battle (menu Atur Unit): ID pertempuran -> (kunci pasukan -> isi slot, `""` =
 ## kosong). Hanya selama permainan berjalan, supaya pertempuran yang diulang memakai susunan yang sama.
 var _war_supports: Dictionary[String, Dictionary] = {}
+## Tim cerita `squads.json`: ID tim -> anggotanya, termasuk pemimpin (lihat SquadRules).
+var _squads: Dictionary[String, Array] = {}
+## Tim yang sedang bertugas; kosong di luar itu. Selama terisi, `_party_slots` berisi anggota tim ini
+## dan susunan party yang sebenarnya disimpan di `_home_slots`.
+var _active_squad: String = ""
+var _home_slots: Array[String] = []
 var _item_counts: Dictionary[String, int] = {}
 var _potch: int = 0
 ## Rune yang dimiliki party tetapi tidak sedang dipasang: ID rune -> jumlah.
@@ -229,6 +240,9 @@ func reset_new_game() -> void:
 	_story_swaps.clear()
 	_reserve_overflow.clear()
 	_war_supports.clear()
+	_squads.clear()
+	_active_squad = ""
+	_home_slots.clear()
 	_item_counts.clear()
 	_rune_stash.clear()
 	_set_potch(0)
@@ -326,6 +340,9 @@ func save_game(slot_id: int) -> bool:
 		"flags": _flags,
 		"party_slots": _party_slots,
 		"guest_party": _guest_ids,
+		"squads": _squads,
+		"active_squad": _active_squad,
+		"home_slots": _home_slots,
 		"absent_members": _absent_members,
 		"fallen_members": _fallen_members,
 		"castle_spots": castle_spots,
@@ -418,6 +435,7 @@ func load_game(slot_id: int) -> bool:
 			if is_recruited(str(character_id)) and not is_guest(str(character_id))
 			and is_combatant(str(character_id))
 			else EMPTY_SLOT)
+	_restore_squads(data)
 	_pending_party_choices.clear()
 	_story_swaps.clear()
 	_absent_members.clear()
@@ -575,6 +593,26 @@ func _restore_roster(saved_roster: Dictionary) -> void:
 		if saved.has("awaiting_hq_bar"):
 			state.awaiting_hq_bar = DataManager.read_bool(saved, "awaiting_hq_bar", false)
 		_roster[character_id] = state
+
+
+## Simpanan dari sebelum ada tim tidak punya kunci-kuncinya.
+func _restore_squads(data: Dictionary) -> void:
+	_squads.clear()
+	_home_slots.clear()
+	_active_squad = ""
+	if not data.has("squads"):
+		return
+	var saved_squads: Dictionary = DataManager.read_dict(data, "squads")
+	for squad_id: String in SquadRules.get_squad_ids():
+		if saved_squads.has(squad_id):
+			var members: Array[String] = []
+			members.assign(DataManager.read_array(saved_squads, squad_id).map(str))
+			_squads[squad_id] = members.filter(is_recruited)
+	var squad_id: String = DataManager.read_optional_string(data, "active_squad")
+	var saved_slots: Array = DataManager.read_array(data, "home_slots")
+	if _squads.has(squad_id) and saved_slots.size() == PARTY_SIZE:
+		_active_squad = squad_id
+		_home_slots.assign(saved_slots.map(str))
 
 
 func _restore_defeated_monsters(data: Dictionary) -> void:
@@ -1358,6 +1396,13 @@ func get_protagonist_id() -> String:
 	return EMPTY_SLOT
 
 
+## Yang tampil berjalan di peta: pemimpin tim yang sedang bertugas, selain itu tokoh utama.
+func get_leader_id() -> String:
+	if _active_squad.is_empty():
+		return get_protagonist_id()
+	return SquadRules.get_leader(_active_squad)
+
+
 func is_front_row(slot: int) -> bool:
 	return slot >= 0 and slot < FRONT_ROW_SIZE
 
@@ -1396,7 +1441,7 @@ func set_party_slot(slot: int, character_id: String) -> bool:
 ## Memindahkan penghuni slot ke `reserve_party`. Anggota terakhir tidak bisa dikeluarkan, dan
 ## cadangan yang sudah penuh (`is_reserve_full()`) menolaknya.
 func clear_party_slot(slot: int) -> bool:
-	if is_reserve_full():
+	if is_reserve_full() or not _active_squad.is_empty():
 		return false
 	if not _can_clear_slot(slot):
 		return false
@@ -1418,6 +1463,9 @@ func _can_clear_slot(slot: int) -> bool:
 
 ## `true` selama karakter menunggu di bar markas karena tidak terpilih saat party penuh.
 func is_awaiting_hq_bar(character_id: String) -> bool:
+	# Yang menunggu di bar boleh ikut sebuah tim; tandanya berlaku lagi setelah tim itu pulang.
+	if not _active_squad.is_empty() and _party_slots.has(character_id):
+		return false
 	return is_recruited(character_id) and _roster[character_id].awaiting_hq_bar
 
 
@@ -1469,7 +1517,7 @@ func finish_story_swap() -> void:
 ## Tokoh utama selalu ikut karena ia yang tampil di peta, begitu juga tokoh kunci fase cerita ini.
 func can_leave_party(character_id: String) -> bool:
 	return (
-		character_id != EMPTY_SLOT and character_id != get_protagonist_id()
+		character_id != EMPTY_SLOT and character_id != get_leader_id()
 		and not is_story_member(character_id))
 
 
@@ -1500,6 +1548,10 @@ func is_story_guest(character_id: String) -> bool:
 ## dipinjam cerita, atau ikut sebagai Guest biasa dilewati.
 func _read_story_phase(key: String) -> Array[String]:
 	var found: Array[String] = []
+	if not _active_squad.is_empty():
+		if key == "members":
+			found.append(get_leader_id())
+		return found
 	for phase_id: String in DataManager.get_ids(STORY_PARTY_TABLE):
 		var phase: Dictionary = DataManager.get_entry(STORY_PARTY_TABLE, phase_id)
 		if not is_condition_met(DataManager.read_dict(phase, "condition")):
@@ -1726,6 +1778,113 @@ func return_to_party(character_id: String) -> bool:
 	return true
 
 
+# --- Tim cerita ---
+
+## Tim yang sedang bertugas (kunci `squads.json`), atau `""`.
+func get_active_squad() -> String:
+	return _active_squad
+
+
+## Anggota sebuah tim. Pemimpinnya selalu di urutan pertama.
+func get_squad(squad_id: String) -> Array[String]:
+	var members: Array[String] = []
+	var leader: String = SquadRules.get_leader(squad_id)
+	if is_recruited(leader):
+		members.append(leader)
+	for member: Variant in _squads.get(squad_id, []):
+		if is_recruited(str(member)) and not members.has(str(member)):
+			members.append(str(member))
+	return members
+
+
+## Tim tempat karakter ini ikut, atau `""`. Pemimpin selalu milik timnya sendiri.
+func get_squad_of(character_id: String) -> String:
+	for squad_id: String in SquadRules.get_squad_ids():
+		if get_squad(squad_id).has(character_id):
+			return squad_id
+	return ""
+
+
+## Mengganti isi sebuah tim. Ditolak bila timnya sudah selesai bertugas, kelebihan orang, atau ada
+## anggota yang tidak bisa bertarung atau sudah ikut tim lain.
+func set_squad(squad_id: String, members: Array[String]) -> bool:
+	if not SquadRules.get_squad_ids().has(squad_id) or SquadRules.is_done(squad_id):
+		return false
+	var fighters: Array[String] = SquadRules.get_fighters()
+	for member: String in members:
+		if not fighters.has(member) or not get_squad_of(member) in ["", squad_id]:
+			push_warning("GameState: '%s' tidak bisa masuk tim '%s'." % [member, squad_id])
+			return false
+	var accepted: Array[String] = [SquadRules.get_leader(squad_id)]
+	for member: String in members:
+		if not accepted.has(member):
+			accepted.append(member)
+	if accepted.size() > SquadRules.get_squad_size():
+		push_warning("GameState: tim '%s' kelebihan anggota." % squad_id)
+		return false
+	_squads[squad_id] = accepted
+	return true
+
+
+## `true` bila semua tim yang belum bertugas sudah penuh.
+func are_squads_ready() -> bool:
+	return SquadRules.get_squad_ids().all(
+		func(squad_id: String) -> bool:
+			return (
+				SquadRules.is_done(squad_id)
+				or get_squad(squad_id).size() == SquadRules.get_squad_size()))
+
+
+## Memberangkatkan sebuah tim: party aktif diganti anggotanya sampai `end_squad()`. Yang tertinggal
+## disusulkan ke rata-rata party asal (level dan senjata), dan slot perlengkapan yang kosong diisi
+## perlengkapan pinjaman markas. Yang memindahkan peta adalah pemanggilnya.
+func start_squad(squad_id: String) -> bool:
+	if (
+			not _active_squad.is_empty() or not SquadRules.is_open()
+			or SquadRules.is_done(squad_id) or not are_squads_ready()):
+		return false
+	var level: int = _get_average_level()
+	var weapon_total: int = 0
+	for character_id: String in active_party:
+		weapon_total += _roster[character_id].weapon_level
+	var weapon_level: int = roundi(float(weapon_total) / active_party.size())
+	var members: Array[String] = get_squad(squad_id)
+	for character_id: String in members:
+		_prepare_for_squad(_roster[character_id], level, weapon_level)
+	_home_slots = _party_slots.duplicate()
+	_party_slots = SquadRules.arrange(members)
+	_active_squad = squad_id
+	heal_all_party()
+	EventBus.party_changed.emit(get_party_slots())
+	return true
+
+
+## Memulihkan party asal. Dipanggil WorldMap begitu pemain berada di peta yang bukan milik tim itu,
+## jadi berlaku lewat jalan pulang mana pun.
+func end_squad() -> void:
+	if _active_squad.is_empty():
+		return
+	_active_squad = ""
+	for slot: int in PARTY_SIZE:
+		_party_slots[slot] = (
+			_home_slots[slot]
+			if is_recruited(_home_slots[slot]) and not is_absent(_home_slots[slot]) else EMPTY_SLOT)
+	_home_slots.clear()
+	EventBus.party_changed.emit(get_party_slots())
+	_seat_story_members()
+
+
+func _prepare_for_squad(state: CharacterState, level: int, weapon_level: int) -> void:
+	if state.level < level:
+		state.level = level
+		state.experience = 0
+	state.weapon_level = maxi(state.weapon_level, weapon_level)
+	var loaned: Dictionary = DataManager.read_dict(SquadRules.get_settings(), "loaned_gear")
+	for slot_name: String in loaned:
+		if state.equipped_gear.get(slot_name, "").is_empty():
+			state.equipped_gear[slot_name] = DataManager.read_string(loaned, slot_name, "")
+
+
 # --- Dialog ---
 
 ## Memeriksa `trigger_condition` dialog. Tanpa kondisi berarti selalu bisa dipicu.
@@ -1757,6 +1916,12 @@ func is_condition_met(condition: Dictionary) -> bool:
 		if key == "required_flags":
 			for entry: Variant in DataManager.read_array(condition, key):
 				if not get_flag(str(entry)):
+					return false
+			continue
+		# Tidak satu pun flag di daftar ini menyala.
+		if key == "blocked_by_flags":
+			for entry: Variant in DataManager.read_array(condition, key):
+				if get_flag(str(entry)):
 					return false
 			continue
 		var target: String = DataManager.read_string(condition, key, "")
@@ -1890,6 +2055,8 @@ func _apply_action(action: Dictionary) -> void:
 		"open_monster_book":
 			# Ditunda agar dialog yang memintanya sempat ditutup lebih dulu.
 			EventBus.monster_book_requested.emit.call_deferred()
+		"open_squads":
+			EventBus.squads_requested.emit.call_deferred()
 		"open_waystone_travel":
 			# Ditunda agar dialog yang memintanya sempat ditutup lebih dulu.
 			EventBus.waystone_travel_requested.emit.call_deferred()

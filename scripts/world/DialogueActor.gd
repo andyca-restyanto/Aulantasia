@@ -18,6 +18,7 @@ const LIE_SECONDS: float = 0.5
 const FADE_SECONDS: float = 0.35
 ## Jarak terdorong saat jatuh.
 const KNOCKBACK: float = 0.45
+const WAITING_BODY: PackedScene = preload("res://scenes/world/WaitingActorBody.tscn")
 
 ## ID di `characters.json`, `monsters.json`, atau `npcs.json`.
 @export var npc_id: String = ""
@@ -26,6 +27,9 @@ const KNOCKBACK: float = 0.45
 ## Sudah berdiri di tempatnya sebelum dialog dimulai, selama `trigger_condition` dialognya terpenuhi.
 ## Untuk tokoh yang menurut cerita sudah menunggu di sana dan pergi setelahnya; `enter_node_id` dikosongkan.
 @export var starts_on_stage: bool = false
+## Ucapannya bila diajak bicara selagi menunggu. Kosong = hanya padat, untuk adegan yang dimulai sendiri
+## begitu pemain mendekat.
+@export_multiline var waiting_line: String = ""
 ## Lebih dari 0 = pemeran ini dibuang bila pemain masuk peta lebih jauh dari ini. Untuk adegan yang bisa
 ## dimulai dari beberapa pintu masuk: pasang satu susunan pemeran di tiap pintu.
 @export_range(0.0, 30.0, 0.5, "suffix:m") var entrance_radius: float = 0.0
@@ -56,6 +60,8 @@ var _speed: float = 0.0
 var _move_facing: CharacterSprite3D.Facing = CharacterSprite3D.Facing.DOWN
 ## Dialognya sedang berjalan (hanya dipakai bila `starts_on_stage`).
 var _is_performing: bool = false
+## Badan padatnya selagi menunggu; `null` bila tidak memakai `starts_on_stage`.
+var _waiting_body: WaitingActorBody
 
 @onready var _stage_position: Vector3 = position
 @onready var _sprite: CharacterSprite3D = %Sprite
@@ -68,6 +74,9 @@ func _ready() -> void:
 	_sprite.display_scale = miniature_scale
 	_sprite.setup(DataManager.get_actor(npc_id) if sprite_data.is_empty() else sprite_data)
 	if starts_on_stage:
+		_waiting_body = WAITING_BODY.instantiate()
+		_waiting_body.scale = Vector3.ONE * miniature_scale
+		add_child(_waiting_body)
 		EventBus.flag_changed.connect(_on_event_bus_flag_changed)
 		_refresh_waiting()
 	if entrance_radius > 0.0:
@@ -176,6 +185,7 @@ func _refresh_waiting() -> void:
 		appear_at(get_stage_position())
 	else:
 		hide()
+	_waiting_body.set_waiting(visible)
 
 
 func _move_to(destination: Vector3, speed: float) -> void:
@@ -211,6 +221,7 @@ func _on_event_bus_dialogue_node_shown(shown_dialogue_id: String, node_id: Strin
 		return
 	if starts_on_stage and not _is_performing:
 		_is_performing = true
+		_waiting_body.set_waiting(false)
 		# Pengaman: tetap tampil walau dialog dimulai tanpa lewat pemicunya.
 		appear_at(get_stage_position())
 	if node_id == enter_node_id:
@@ -221,6 +232,9 @@ func _on_event_bus_dialogue_node_shown(shown_dialogue_id: String, node_id: Strin
 
 func _on_event_bus_dialogue_finished(finished_dialogue_id: String) -> void:
 	if finished_dialogue_id != dialogue_id:
+		# Selesai diajak bicara selagi menunggu: kembali menghadap arahnya semula.
+		if finished_dialogue_id == npc_id and starts_on_stage and visible and not is_moving():
+			_sprite.show_idle(facing)
 		return
 	_is_performing = false
 	# Yang sudah pergi di tengah dialog menyelesaikan jalannya.

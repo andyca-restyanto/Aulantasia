@@ -23,7 +23,7 @@ maps = maps_raw.get('maps', maps_raw)
 set_flags = {}      # flag -> [sumber]
 read_flags = {}     # flag -> [sumber]
 FLAG_SET_KEYS = {'victory_flag', 'defeated_flag', 'arrived_flag', 'moved_flag', 'locked_flag', 'flag'}
-FLAG_READ_KEYS = {'required_flag', 'required_flags', 'blocked_by_flag', 'locked_by_flag', 'reopen_flag'}
+FLAG_READ_KEYS = {'required_flag', 'required_flags', 'blocked_by_flag', 'blocked_by_flags', 'locked_by_flag', 'reopen_flag'}
 
 
 def add(d, flag, src):
@@ -107,7 +107,7 @@ for did, d in dialogues.items():
             if c.get('next_node') and c['next_node'] not in nodes:
                 print(f'  {did}.{n["node_id"]}: choice -> {c["next_node"]} tidak ada')
     tc = d.get('trigger_condition')
-    if did.startswith(CH + '_s') and tc is not None and not tc.get('blocked_by_flag') and not tc.get('not_recruited'):
+    if did.startswith(CH + '_s') and tc is not None and not tc.get('blocked_by_flag') and not tc.get('blocked_by_flags') and not tc.get('not_recruited'):
         print(f'  {did}: trigger_condition tanpa blocked_by_flag (bisa terulang)')
 
 # Scene chapter 4: dialogue id, tujuan pintu, spawn

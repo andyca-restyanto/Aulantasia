@@ -84,9 +84,8 @@ func _add_leaver(member: Node3D) -> DialogueActor:
 	var leaver: DialogueActor = ACTOR_SCENE.instantiate()
 	leaver.npc_id = actor.npc_id if actor != null else npc.npc_id
 	leaver.facing = source.get_shown_facing()
-	if actor != null:
-		leaver.miniature_scale = actor.miniature_scale
-	else:
+	leaver.miniature_scale = actor.miniature_scale if actor != null else npc.miniature_scale
+	if actor == null:
 		leaver.sprite_data = npc.get_sprite_data()
 		if not npc.leave_offset.is_zero_approx():
 			leaver.set_meta(GOAL_META, npc.global_position + npc.leave_offset)

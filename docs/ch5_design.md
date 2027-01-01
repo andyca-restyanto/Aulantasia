@@ -279,7 +279,9 @@ Maelis muncul di Willowmere, menengahi di Palmreach, dan mengaku di sana. Ia **b
 
 ## 7. Dungeon dan bos
 
-Tiap dungeon punya enam layar utama dan dua cabang opsional, dengan pola yang sama seperti dungeon Chapter 4: satu api unggun pemulih, satu teka-teki, satu jalan pintas ke kota.
+Tiap dungeon punya enam layar utama dan dua cabang opsional, dengan pola yang sama seperti dungeon Chapter 4: satu api unggun pemulih, satu teka-teki, satu jalan pintas ke luar. Layar pertama dan kedua cabangnya dimasuki dari bawah.
+
+Dungeon kota 2, 3, 4, dan 5 berada di luar kota, di Peta Benua Selatan: pemain harus keluar dari kota dan berjalan ke sana. Setelah bosnya kalah, cerita mengembalikan pemain ke kota.
 
 | Kota | Dungeon | Teka-teki | Bos | ID |
 |---|---|---|---|---|
