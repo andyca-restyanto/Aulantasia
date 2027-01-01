@@ -78,16 +78,15 @@ GRANARY = {
     "level": (25, 26), "encounter": "random_ch5_sealed_granary", "table": GRANARY_TABLE,
     "titles": {"a": "Gudang Upeti", "b": "Lorong Tikus"},
     "links": [
-        ((2, 6.0), ("a1", "S"), {}),
+        ((1, 7.0), (2, "S"), {}),
+        ((2, 5.6), ("a1", "S"), {}),
         (("a1", "E"), ("a2", "W"), {}),
-        (("a2", "E"), ("a3", "W"), {}),
-        ((3, -6.0), ("b1", "S"), {}),
+        (("a1", 2.6), ("a3", "S"), {}),
+        ((4, 14.0), ("b1", "S"), {}),
         (("b1", "E"), ("b2", "W"), {}),
-        (("b2", "E"), ("b3", "W"), {}),
-        (("a3", "E"), ("b1", "W"), {"lock": "ch5_granary_winch", "inspect": "inspect_ch5_granary_shortcut_locked"}),
+        (("b1", 6.0), ("b3", "S"), {}),
+        (("a3", "E"), ("b3", "W"), {"lock": "ch5_granary_winch", "inspect": "inspect_ch5_granary_shortcut_locked"}),
     ],
-    "town": {"room": "b3", "x": 2.0, "flag": "ch5_granary_exit_open", "bar": "field_ch5_granary_exit_bar",
-             "scene": "SouthernMap", "spawn": "southern_sealed_granary"},
     "rooms": {
         "a1": {"half": 15, "north": 6.0, "partitions": [(-3.0, -6.0, 0.6)],
                "props": [("Crate", -8.0, -4.4, 0), ("Crate", -6.8, -4.6, 20), ("Sack", 1.0, 3.2, 0), ("Barrel", 9.0, -4.4, 0)]},
@@ -125,16 +124,15 @@ ROOTS = {
     "level": (26, 27), "encounter": "random_ch5_willow_roots", "table": ROOTS_TABLE,
     "titles": {"a": "Pondok Penjaga Danau", "b": "Sumur Akar"},
     "links": [
-        ((2, -6.0), ("a1", "S"), {}),
+        ((1, 1.0), ("a1", "S"), {}),
         (("a1", "E"), ("a2", "W"), {}),
-        (("a2", "E"), ("a3", "W"), {}),
-        ((3, 6.0), ("b1", "S"), {}),
+        (("a2", -9.0), ("a3", "S"), {}),
+        ((2, -6.0), (3, "S"), {}),
+        ((4, 15.0), ("b1", "S"), {}),
         (("b1", "E"), ("b2", "W"), {}),
-        (("b2", "E"), ("b3", "W"), {}),
+        (("b2", 4.0), ("b3", "S"), {}),
         (("a3", "E"), ("b1", "W"), {"lock": "ch5_roots_winch", "inspect": "inspect_ch5_roots_shortcut_locked"}),
     ],
-    "town": {"room": "b3", "x": 2.4, "flag": "ch5_roots_exit_open", "bar": "field_ch5_roots_exit_bar",
-             "scene": "SouthernMap", "spawn": "southern_willow_roots"},
     "rooms": {
         "a1": {"half": 16, "north": 6.0, "channels": [3.0],
                "props": [("FishingNet", -9.0, -4.4, 0), ("Stump", -4.0, 3.2, 0), ("Barrel", 10.0, -4.4, 0)]},
@@ -170,16 +168,16 @@ RUINS = {
     "level": (26, 27), "encounter": "random_ch5_waystone_ruins", "table": RUINS_TABLE,
     "titles": {"a": "Ruang Para Penjaga", "b": "Lorong Angin"},
     "links": [
-        ((2, 6.0), ("a1", "S"), {}),
-        (("a1", "E"), ("a2", "W"), {}),
-        (("a2", "E"), ("a3", "W"), {}),
-        ((3, -6.0), ("b1", "S"), {}),
+        ((1, 7.0), (2, "S"), {}),
+        ((2, 6.0), (3, "S"), {}),
+        ((2, -4.0), ("a3", "S"), {"lock": "ch5_ruins_winch", "inspect": "inspect_ch5_ruins_shortcut_locked"}),
+        ((3, -9.0), ("a1", "S"), {}),
+        (("a1", "W"), ("a2", "E"), {}),
+        (("a2", "W"), ("a3", "E"), {}),
+        ((3, 3.0), ("b1", "S"), {}),
         (("b1", "E"), ("b2", "W"), {}),
         (("b2", "E"), ("b3", "W"), {}),
-        (("a3", "E"), ("b1", "W"), {"lock": "ch5_ruins_winch", "inspect": "inspect_ch5_ruins_shortcut_locked"}),
     ],
-    "town": {"room": "b3", "x": 2.4, "flag": "ch5_ruins_exit_open", "bar": "field_ch5_ruins_exit_bar",
-             "scene": "SouthernMap", "spawn": "southern_waystone_ruins"},
     "rooms": {
         "a1": {"half": 15, "north": 6.2, "partitions": [(3.0, -1.2, 4.6)],
                "props": [("Waystone", -8.0, -4.6, 0), ("Rock", -3.0, 3.2, 40), ("Waystone", 9.0, -4.6, 0)]},
@@ -218,13 +216,12 @@ FURNACE = {
         ((2, -5.0), ("a1", "S"), {}),
         (("a1", "E"), ("a2", "W"), {}),
         (("a2", "E"), ("a3", "W"), {}),
-        ((3, 5.0), ("b1", "S"), {}),
+        (("a3", "E"), ("b1", "W"), {}),
         (("b1", "E"), ("b2", "W"), {}),
         (("b2", "E"), ("b3", "W"), {}),
-        (("a3", "E"), ("b1", "W"), {"lock": "ch5_furnace_winch", "inspect": "inspect_ch5_furnace_shortcut_locked"}),
+        ((3, 0.6), ("b2", "S"), {"lock": "ch5_furnace_winch", "inspect": "inspect_ch5_furnace_shortcut_locked"}),
+        ((3, 10.0), (4, "S"), {}),
     ],
-    "town": {"room": "b3", "x": 2.4, "flag": "ch5_furnace_exit_open", "bar": "field_ch5_furnace_exit_bar",
-             "scene": "SouthernMap", "spawn": "southern_first_furnace"},
     "rooms": {
         "a1": {"half": 16, "north": 6.0, "channels": [4.0],
                "props": [("OrePile", -9.0, -4.4, 0), ("Minecart", -3.4, 3.0, 90), ("Anvil", 10.0, -4.4, 0)]},
@@ -261,13 +258,16 @@ HALLS = {
     "level": (29, 30), "encounter": "random_ch5_thousand_hammers", "table": HALLS_TABLE,
     "titles": {"a": "Makam Para Penepat", "b": "Sumur Rantai"},
     "links": [
-        ((2, -5.0), ("a1", "S"), {}),
-        (("a1", "E"), ("a2", "W"), {}),
-        (("a2", "E"), ("a3", "W"), {}),
-        ((3, 5.0), ("b1", "S"), {}),
-        (("b1", "E"), ("b2", "W"), {}),
-        (("b2", "E"), ("b3", "W"), {}),
-        (("a3", "E"), ("b1", "W"), {"lock": "ch5_halls_winch", "inspect": "inspect_ch5_halls_shortcut_locked"}),
+        ((1, -2.0), ("a1", "S"), {}),
+        (("a1", "W"), ("a2", "E"), {}),
+        (("a1", "E"), ("a3", "W"), {}),
+        ((1, 8.0), (2, "S"), {}),
+        ((2, "W"), (3, "E"), {}),
+        ((3, 7.0), (4, "S"), {}),
+        ((3, -4.0), ("b1", "S"), {}),
+        (("b1", "W"), ("b2", "E"), {}),
+        (("b1", "E"), ("b3", "W"), {}),
+        (("a3", "E"), ("b2", "W"), {"lock": "ch5_halls_winch", "inspect": "inspect_ch5_halls_shortcut_locked"}),
     ],
     "town": {"room": "b3", "x": 2.4, "flag": "ch5_halls_exit_open", "bar": "field_ch5_halls_exit_bar",
              "scene": "Deepanvil", "map": "southern_deepanvil", "spawn": "from_halls_hatch", "position": (0.3, 12.2)},
@@ -310,10 +310,12 @@ SHIPYARD = {
         ((2, -5.0), ("a1", "S"), {}),
         (("a1", "E"), ("a2", "W"), {}),
         (("a2", "E"), ("a3", "W"), {}),
-        ((3, 5.0), ("b1", "S"), {}),
-        (("b1", "E"), ("b2", "W"), {}),
-        (("b2", "E"), ("b3", "W"), {}),
-        (("a3", "E"), ("b1", "W"), {"lock": "ch5_shipyard_winch", "inspect": "inspect_ch5_shipyard_shortcut_locked"}),
+        ((2, 6.0), (3, "S"), {}),
+        ((3, 9.0), (4, "S"), {}),
+        ((3, 0.0), ("b1", "S"), {}),
+        (("b1", 1.6), ("b2", "S"), {}),
+        (("b2", 12.2), ("b3", "S"), {}),
+        ((4, 14.0), ("a3", "S"), {"lock": "ch5_shipyard_winch", "inspect": "inspect_ch5_shipyard_shortcut_locked"}),
     ],
     "town": {"room": "b3", "x": 2.4, "flag": "ch5_shipyard_exit_open", "bar": "field_ch5_shipyard_exit_bar",
              "scene": "Palmreach", "map": "southern_palmreach", "spawn": "from_shipyard_hatch", "position": (0.3, 12.2)},
@@ -353,13 +355,15 @@ FORTRESS = {
     "level": (31, 32), "encounter": "random_ch5_raven_fortress", "table": FORT_TABLE,
     "titles": {"a": "Kandang Gagak", "b": "Lumbung Rampasan"},
     "links": [
-        ((2, -5.0), ("a1", "S"), {}),
-        (("a1", "E"), ("a2", "W"), {}),
-        (("a2", "E"), ("a3", "W"), {}),
-        ((3, 5.0), ("b1", "S"), {}),
-        (("b1", "E"), ("b2", "W"), {}),
-        (("b2", "E"), ("b3", "W"), {}),
-        (("a3", "E"), ("b1", "W"), {"lock": "ch5_fort_winch", "inspect": "inspect_ch5_fort_shortcut_locked"}),
+        ((1, 12.0), (2, "S"), {}),
+        ((2, 6.0), (3, "S"), {}),
+        ((2, -5.0), ("b1", "S"), {}),
+        (("b1", "W"), ("b2", "E"), {}),
+        (("b2", "W"), ("b3", "E"), {}),
+        ((4, 13.6), ("a1", "S"), {}),
+        (("a1", "W"), ("a2", "E"), {}),
+        (("a2", 3.8), ("a3", "S"), {}),
+        (("b1", "E"), ("a3", "W"), {"lock": "ch5_fort_winch", "inspect": "inspect_ch5_fort_shortcut_locked"}),
     ],
     "town": {"room": "b3", "x": 2.4, "flag": "ch5_fort_exit_open", "bar": "field_ch5_fort_exit_bar",
              "scene": "Ravenholt", "map": "southern_ravenholt", "spawn": "from_fort_hatch", "position": (0.3, 12.2)},
@@ -439,10 +443,9 @@ def screen(n, theme="dam"):
 
 
 def path_screen(n, encounters=True, theme="dam", entrance=(TOWN, "from_dam")):
-    west = None if n == 1 else (screen(n - 1, theme), "from_east")
-    east = (screen(n + 1, theme), "from_west") if n < 6 else None
+    exits = {side: (screen(other, theme), spawn) for side, (other, spawn) in branch.main_exits(theme, n, 6).items()}
     # Semua dungeon Chapter 5 dan 6 dimasuki dengan berjalan ke atas, jadi layar pertamanya dimulai dari bawah.
-    return cliff_path(n, west, east, encounters, theme, south_entry=entrance if n == 1 else None)
+    return cliff_path(n, exits.get("W"), exits.get("E"), encounters, theme, south_entry=entrance if n == 1 else exits.get("S"))
 
 
 def build_1():
@@ -761,7 +764,7 @@ def waystones(s, spots):
 def build_ruins_1():
     s = ruins_screen(1)
     decorate(s, random.Random(391), [("Rock.tscn", -8.0, 3.4, 40), ("Crate.tscn", 9.0, 3.4, 0)])
-    waystones(s, [(-4.0, -3.4), (4.0, -3.4)])
+    waystones(s, [(-4.0, -3.4), (1.6, -3.4)])
     return s
 
 
@@ -775,7 +778,7 @@ def build_ruins_2():
 def build_ruins_3():
     s = ruins_screen(3)
     decorate(s, random.Random(393), [("Rock.tscn", 4.0, 3.4, 80), ("Barrel.tscn", -13.0, 3.4, 0)])
-    waystones(s, [(5.0, -3.4)])
+    waystones(s, [(7.6, -3.4)])
     chest(s, 3, 13.0, -3.0, RUINS_TABLE)
     return s
 
@@ -1654,8 +1657,6 @@ def write_maps():
     maps = table.get("maps", table)
     for theme in ("dam", "granary", "roots", "waystone", "furnace", "halls", "shipyard", "fortress"):
         data, prefix = branch.BRANCHES[theme], dungeon.THEMES[theme]["map"]
-        for room in (2, 3):
-            maps[f"{prefix}_{room}"]["spawns"].update(branch.door_spawns(theme, room))
         for room, spec in data["rooms"].items():
             edge = tidy(spec["half"] - 4)
             sides = {side for side, *_ in branch.ends(theme, room)}

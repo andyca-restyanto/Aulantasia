@@ -1,5 +1,9 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/world/EmberGlow.gd" id="emberglow"]
+[ext_resource type="Material" path="res://assets/textures/mat_ember.tres" id="ember_mat"]
+[ext_resource type="Material" path="res://assets/textures/mat_charred.tres" id="charred_mat"]
+[ext_resource type="Material" path="res://assets/textures/mat_charred_cold.tres" id="cold_mat"]
 [ext_resource type="ArrayMesh" path="res://assets/meshes/detail/boards_800_80_3400.res" id="detail_1"]
 [ext_resource type="ArrayMesh" path="res://assets/environment/mini_pine.res" id="3_mini_pine"]
 [ext_resource type="ArrayMesh" path="res://assets/environment/mini_tree.res" id="4_mini_tree"]
@@ -849,6 +853,11 @@ blocked_by_flag = "ch2_misstown_escaped"
 [node name="VaelenRuins" type="Node3D" parent="Props"]
 script = ExtResource("18_flagvisibility")
 required_flag = "ch2_misstown_escaped"
+blocked_by_flag = "ch6_s22_free"
+
+[node name="Flames" type="Node3D" parent="Props/VaelenRuins"]
+script = ExtResource("18_flagvisibility")
+blocked_by_flag = "ch3_started"
 
 [node name="VillageHall2" parent="Props" instance=ExtResource("8_villagehall")]
 transform = Transform3D(0.34, 0, 0, 0, 0.34, 0, 0, 0, 0.34, -117, 0, 7.6)
@@ -904,13 +913,13 @@ transform = Transform3D(0.34, 0, 0, 0, 0.34, 0, 0, 0, 0.34, -112.48, 0, 14.8)
 [node name="Fence6" parent="Props" instance=ExtResource("26_fence")]
 transform = Transform3D(0.34, 0, 0, 0, 0.34, 0, 0, 0, 0.34, -111.8, 0, 14.8)
 
-[node name="Smoke" parent="Props/VaelenRuins" instance=ExtResource("27_smoke")]
+[node name="Smoke" parent="Props/VaelenRuins/Flames" instance=ExtResource("27_smoke")]
 transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, -120, 1, 9)
 
-[node name="Smoke2" parent="Props/VaelenRuins" instance=ExtResource("27_smoke")]
+[node name="Smoke2" parent="Props/VaelenRuins/Flames" instance=ExtResource("27_smoke")]
 transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, -113.8, 1, 8.6)
 
-[node name="Fire" parent="Props/VaelenRuins" instance=ExtResource("28_fire")]
+[node name="Fire" parent="Props/VaelenRuins/Flames" instance=ExtResource("28_fire")]
 transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, -121, 0, 12.2)
 
 [node name="FortKeep" parent="Props" instance=ExtResource("29_fortkeep")]
@@ -937,11 +946,16 @@ transform = Transform3D(0, 0, 0.4, 0, 0.4, 0, -0.4, 0, 0, -97, 0, -37)
 [node name="AethelgardRuins" type="Node3D" parent="Props"]
 script = ExtResource("18_flagvisibility")
 required_flag = "ch2_vaelen_fallen"
+blocked_by_flag = "ch6_s26_free"
 
-[node name="Smoke" parent="Props/AethelgardRuins" instance=ExtResource("27_smoke")]
+[node name="Flames" type="Node3D" parent="Props/AethelgardRuins"]
+script = ExtResource("18_flagvisibility")
+blocked_by_flag = "ch3_started"
+
+[node name="Smoke" parent="Props/AethelgardRuins/Flames" instance=ExtResource("27_smoke")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -104, 1, -37)
 
-[node name="Fire" parent="Props/AethelgardRuins" instance=ExtResource("28_fire")]
+[node name="Fire" parent="Props/AethelgardRuins/Flames" instance=ExtResource("28_fire")]
 transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, -103.4, 0, -36)
 
 [node name="FogGate" parent="Props" instance=ExtResource("32_foggate")]
@@ -954,6 +968,11 @@ blocked_by_flag = "ch2_aethelgard_fallen"
 [node name="SylvanveilRuins" type="Node3D" parent="Props"]
 script = ExtResource("18_flagvisibility")
 required_flag = "ch2_aethelgard_fallen"
+blocked_by_flag = "ch6_s18_free"
+
+[node name="Flames" type="Node3D" parent="Props/SylvanveilRuins"]
+script = ExtResource("18_flagvisibility")
+blocked_by_flag = "ch3_started"
 
 [node name="FogWall" parent="Props/SylvanveilVeil" instance=ExtResource("33_fogwall")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -133, 0, -24)
@@ -994,20 +1013,68 @@ transform = Transform3D(0.27, 0, 0.3217, 0, 0.42, 0, -0.3217, 0, 0.27, -127.4, 0
 [node name="ElderTreeBurnt5" parent="Props/SylvanveilRuins" instance=ExtResource("35_eldertreeburnt")]
 transform = Transform3D(0.27, 0, 0.3217, 0, 0.42, 0, -0.3217, 0, 0.27, -127.4, 0, -23.4)
 
-[node name="Fire" parent="Props/SylvanveilRuins" instance=ExtResource("28_fire")]
+[node name="Fire" parent="Props/SylvanveilRuins/Flames" instance=ExtResource("28_fire")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -136, 0, -25)
 
-[node name="Smoke" parent="Props/SylvanveilRuins" instance=ExtResource("27_smoke")]
+[node name="Smoke" parent="Props/SylvanveilRuins/Flames" instance=ExtResource("27_smoke")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -136, 1, -25)
 
-[node name="Fire2" parent="Props/SylvanveilRuins" instance=ExtResource("28_fire")]
+[node name="Fire2" parent="Props/SylvanveilRuins/Flames" instance=ExtResource("28_fire")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -130.4, 0, -25.4)
 
-[node name="Smoke2" parent="Props/SylvanveilRuins" instance=ExtResource("27_smoke")]
+[node name="Smoke2" parent="Props/SylvanveilRuins/Flames" instance=ExtResource("27_smoke")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -130.4, 1, -25.4)
 
-[node name="Fire3" parent="Props/SylvanveilRuins" instance=ExtResource("28_fire")]
+[node name="Fire3" parent="Props/SylvanveilRuins/Flames" instance=ExtResource("28_fire")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -133, 0, -27.6)
 
-[node name="Smoke3" parent="Props/SylvanveilRuins" instance=ExtResource("27_smoke")]
+[node name="Smoke3" parent="Props/SylvanveilRuins/Flames" instance=ExtResource("27_smoke")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -133, 1, -27.6)
+
+[node name="VaelenFreed" type="Node3D" parent="Props"]
+script = ExtResource("18_flagvisibility")
+required_flag = "ch6_s22_free"
+
+[node name="House" parent="Props/VaelenFreed" instance=ExtResource("12_house")]
+transform = Transform3D(0.3381, 0, 0.0355, 0, 0.34, 0, -0.0355, 0, 0.3381, -120, 0, 9.2)
+
+[node name="HouseSlate" parent="Props/VaelenFreed" instance=ExtResource("9_houseslate")]
+transform = Transform3D(0.3367, 0, -0.0473, 0, 0.34, 0, 0.0473, 0, 0.3367, -113.8, 0, 8.8)
+
+[node name="Stable" parent="Props/VaelenFreed" instance=ExtResource("20_stable")]
+transform = Transform3D(0.3392, 0, 0.0237, 0, 0.34, 0, -0.0237, 0, 0.3392, -121, 0, 12.2)
+
+[node name="HorseBrown" parent="Props/VaelenFreed" instance=ExtResource("22_horsebrown")]
+transform = Transform3D(0.55, 0, 0, 0, 0.55, 0, 0, 0, 0.55, -114.4, 0, 12.4)
+
+[node name="HorseGraze" parent="Props/VaelenFreed" instance=ExtResource("23_horsegraze")]
+transform = Transform3D(0.55, 0, 0, 0, 0.55, 0, 0, 0, 0.55, -112.8, 0, 13.6)
+
+[node name="HorseWhite" parent="Props/VaelenFreed" instance=ExtResource("24_horsewhite")]
+transform = Transform3D(0.55, 0, 0, 0, 0.55, 0, 0, 0, 0.55, -121.6, 0, 15)
+
+[node name="SylvanveilFreed" type="Node3D" parent="Props"]
+script = ExtResource("18_flagvisibility")
+required_flag = "ch6_s18_free"
+
+[node name="ElderTree" parent="Props/SylvanveilFreed" instance=ExtResource("34_eldertree")]
+transform = Transform3D(0.3947, 0, 0.1436, 0, 0.42, 0, -0.1436, 0, 0.3947, -136.2, 0, -26)
+
+[node name="ElderTree2" parent="Props/SylvanveilFreed" instance=ExtResource("34_eldertree")]
+transform = Transform3D(0.1436, 0, 0.3947, 0, 0.42, 0, -0.3947, 0, 0.1436, -130, 0, -26.6)
+
+[node name="ElderTree3" parent="Props/SylvanveilFreed" instance=ExtResource("34_eldertree")]
+transform = Transform3D(-0.1436, 0, 0.3947, 0, 0.42, 0, -0.3947, 0, -0.1436, -133.4, 0, -29)
+
+[node name="ElderTree4" parent="Props/SylvanveilFreed" instance=ExtResource("34_eldertree")]
+transform = Transform3D(0.4136, 0, 0.0729, 0, 0.42, 0, -0.0729, 0, 0.4136, -139, 0, -23.6)
+
+[node name="ElderTree5" parent="Props/SylvanveilFreed" instance=ExtResource("34_eldertree")]
+transform = Transform3D(0.27, 0, 0.3217, 0, 0.42, 0, -0.3217, 0, 0.27, -127.4, 0, -23.4)
+
+[node name="EmberGlow" type="Node" parent="." node_paths=PackedStringArray("root")]
+script = ExtResource("emberglow")
+root = NodePath("../Props")
+cooled_flag = "ch3_started"
+hot_materials = Array[Material]([ExtResource("ember_mat"), ExtResource("charred_mat")])
+cooled_material = ExtResource("cold_mat")

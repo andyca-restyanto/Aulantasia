@@ -1296,7 +1296,8 @@ def build_prison():
     s = interior_scene("RavenholtPrison", "southern_ravenholt_prison", "from_prison", (3.9, 0, 1.7), "interiors/RavenholtHall")
     # Lapisan batu di atas lantai, dinding, dan jendela rumah kayunya: ruang bawah tanah tanpa cahaya luar.
     brick = s.res("Material", "res://assets/textures/mat_stone_brick.tres")
-    part(s, "StoneFloor", "BoxMesh", brick, (0, 0.005, 0), size="Vector3(8.9, 0.03, 5.9)")
+    # Permukaannya (0,006) di bawah karpet bawaan (0,016 ke atas), supaya keduanya tidak berkedip.
+    part(s, "StoneFloor", "BoxMesh", brick, (0, -0.009, 0), size="Vector3(8.9, 0.03, 5.9)")
     part(s, "StoneBack", "BoxMesh", brick, (0, 1.3, -2.9), size="Vector3(8.9, 2.6, 0.24)")
     for side, x in (("L", -4.4), ("R", 4.4)):
         part(s, f"StoneSide{side}", "BoxMesh", brick, (x, 1.3, 0), size="Vector3(0.2, 2.6, 5.9)")

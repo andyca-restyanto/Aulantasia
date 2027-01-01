@@ -140,7 +140,7 @@ Sebelum story 21. Pemain masih bisa menyimpan di persembunyian Vaelen. Sandera h
 
 ## 6. Isi lainnya
 
-- **Dungeon:** empat, masing-masing enam layar utama, dua cabang, satu teka-teki, dan jalan pintas ke kota.
+- **Dungeon:** empat, masing-masing enam layar utama, dua cabang, satu teka-teki, dan satu jalan pintas bertuas. Jalan masuknya hanya dari World Map, dan susunan layarnya berbeda di tiap dungeon.
 - **Bos:** lima, sekitar Lv 35-42, ditambah tiga monster latihan dan monster baru wilayah Barat.
 - **War Battle:** tiga (Frostgate, Vaelen, Misstown).
 - **Tempa dan toko:** senjata Lv 13-15 (`min_chapter` 6) dan barang baru di kota yang sudah bebas.

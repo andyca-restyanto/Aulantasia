@@ -95,11 +95,12 @@ def map_exit(s, name, x, target, spawn, required_flag=""):
            transform=xf(0, 1, 0), shape=shape)
 
 
-def south_exit(s, target, spawn):
-    """Pintu di ujung bawah lorong masuk selatan; letaknya diisi `dungeon_bends.bend()`."""
+def south_exit(s, target, spawn, flag=""):
+    """Pintu di ujung bawah lorong masuk selatan; letaknya diisi `dungeon_bends.bend()`. Dengan `flag` terkunci dulu."""
     shape = s.sub("BoxShape3D", "SouthExitShape", size="Vector3(3.8, 2, 1)")
     s.node('[node name="SouthExit" type="Area3D" parent="Story"]', transform=xf(0, 0, 0), collision_layer=0, monitorable="false",
-           script=s.res("Script", "res://scripts/world/MapExit.gd"), target_scene_path=f'"{target}"', spawn_id=f'"{spawn}"')
+           script=s.res("Script", "res://scripts/world/MapExit.gd"), target_scene_path=f'"{target}"', spawn_id=f'"{spawn}"',
+           **({"required_flag": f'"{flag}"'} if flag else {}))
     s.node('[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/SouthExit"]', transform=xf(0, 1, 0), shape=shape)
 
 
@@ -114,6 +115,18 @@ def side_bar(s, side, half, flag, locked_dialogue):
         prop(s, f"Bar{i}", P + "Barricade.tscn", 0, z, 90, 0.7, parent="Story/SideBar")
     s.node(f'[node name="SideBarLocked" parent="Story" instance={s.res("PackedScene", "res://scenes/world/Inspectable.tscn")}]',
            transform=xf(sign * (half - 1.3), 0, ROAD_Z), dialogue_id=f'"{locked_dialogue}"', blocked_by_flag=f'"{flag}"')
+
+
+def south_bar(s, flag, locked_dialogue):
+    """Palang di ujung lorong masuk selatan sampai `flag` menyala; letaknya diisi `dungeon_bends.bend()`."""
+    bars = s.sub("BoxShape3D", "SouthBarShape", size="Vector3(4, 3, 0.4)")
+    s.node('[node name="SouthBar" type="StaticBody3D" parent="Story"]', transform=xf(0, 0, 0),
+           script=s.res("Script", "res://scripts/world/FlagBarrier.gd"), blocked_by_flag=f'"{flag}"')
+    s.node('[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/SouthBar"]', transform=xf(0, 1.5, 0), shape=bars)
+    for i, x in enumerate((-1.0, 1.0), start=1):
+        prop(s, f"Bar{i}", P + "Barricade.tscn", x, 0, 0, 0.7, parent="Story/SouthBar")
+    s.node(f'[node name="SouthBarLocked" parent="Story" instance={s.res("PackedScene", "res://scenes/world/Inspectable.tscn")}]',
+           transform=xf(0, 0, 0), dialogue_id=f'"{locked_dialogue}"', blocked_by_flag=f'"{flag}"')
 
 
 def chest(s, n, x, z, table="ch4_chain_post"):
@@ -348,6 +361,8 @@ def cliff_path(n, west, east, encounters, theme="chain", name="", map_id="", spe
     for side, other, spawn, options in ([] if name else branch.ends(theme, n)):
         if side in ("W", "E") and "lock" in options:
             side_bar(s, side, half, options["lock"], options["inspect"])
+        elif side == "S" and "lock" in options:
+            south_bar(s, options["lock"], options["inspect"])
     for side, other, spawn, options in links:
         tunnel(s, f"Tunnel{str(other).upper()}", side, north, options.get("door", "mine"), room_scene(theme, other),
                spawn, options.get("lock", ""), options.get("inspect", ""))
@@ -368,6 +383,8 @@ def cliff_path(n, west, east, encounters, theme="chain", name="", map_id="", spe
 # Jarak langkah antarpertarungan acak di jalan utama; di layar yang berbelok diperpanjang menurut panjang jalurnya.
 MAIN_STEPS, BRANCH_STEPS = (22, 38), (26, 44)
 PLANS = {}
+# Tema dungeon Timur; layar utamanya selalu punya `from_west` dan `from_east`.
+EASTERN = ("chain", "vault", "pool", "mine", "tower")
 
 
 def bend_screen(s):
@@ -390,15 +407,15 @@ def write_spawns(maps):
         theme, room, edge = frame["theme"], frame["room"], tidy(frame["half"] - 4)
         is_named = map_id == "eastern_burrowdeep_tunnel_nine"
         spawns = {name: [x, 0, ROAD_Z] for name, x, used in (("from_west", -edge, frame["west"]), ("from_east", edge, frame["east"]))
-                  if used or (isinstance(room, int) and not is_named and not (frame["entry"] and name == "from_west"))}
+                  if used or (theme in EASTERN and isinstance(room, int) and not is_named)}
         if not is_named:
             spawns.update(branch.door_spawns(theme, room))
         entry = maps[map_id]
-        if frame["entry"]:
-            # Titik masuk selatan ditulis lebih dulu, menggantikan `from_west` layar ini bila dulu dimasuki dari barat.
-            entry["spawns"] = {"from_south": None, **{k: v for k, v in entry["spawns"].items() if k in spawns}}
+        if theme not in EASTERN:
+            # Susunan layarnya hanya di `links`, jadi titik masuk yang tidak dipakai lagi ikut hilang.
+            entry["spawns"] = dict.fromkeys((["from_south"] if frame["entry"] else []) + list(spawns))
         assert set(spawns) | ({"from_south"} if frame["entry"] else set()) == set(entry["spawns"]), (map_id, set(spawns) ^ set(entry["spawns"]))
-        first = next(iter(entry["spawns"])) if not isinstance(room, int) else (
+        first = next(iter(entry["spawns"])) if theme not in EASTERN or not isinstance(room, int) else (
             "from_east" if theme in ("pool", "mine", "tower") else "from_west")
         moved = dungeon_bends.map_spawns(plan, spawns)
         if frame["entry"]:
@@ -990,7 +1007,9 @@ def write_maps():
                                               "level_range": {"min": low, "max": high}}
             maps[f"{prefix}_{room}"] = entry
         town = data["town"]
-        maps[town["map"]]["spawns"][town["spawn"]] = [town["position"][0], 0, town["position"][1]]
+        # Tingginya milik kotanya (teras), jadi tidak diubah di sini.
+        height = maps[town["map"]]["spawns"].get(town["spawn"], [0, 0, 0])[1]
+        maps[town["map"]]["spawns"][town["spawn"]] = [town["position"][0], height, town["position"][1]]
     write_spawns(maps)
     path.write_text(json.dumps(table, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
 

@@ -1,16 +1,17 @@
 [gd_scene format=3]
 
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/masonry_1800_1200_7400.res" id="detail_1"]
 [ext_resource type="PackedScene" path="res://scenes/world/FieldBase.tscn" id="fieldbase"]
 [ext_resource type="Script" path="res://scripts/world/HD2DWorldEnvironment.gd" id="hd2dworldenvironment"]
 [ext_resource type="Material" path="res://assets/textures/mat_stone_brick.tres" id="mat_stone_brick"]
 [ext_resource type="Material" path="res://assets/textures/mat_patch_cobble.tres" id="mat_patch_cobble"]
 [ext_resource type="Material" path="res://assets/textures/mat_water.tres" id="mat_water"]
-[ext_resource type="PackedScene" path="res://scenes/world/props/FortTower.tscn" id="forttower"]
 [ext_resource type="Script" path="res://scripts/world/TownBoundary.gd" id="townboundary"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Fence.tscn" id="fence"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Rock.tscn" id="rock"]
 [ext_resource type="Script" path="res://scripts/world/MapExit.gd" id="mapexit"]
 [ext_resource type="Script" path="res://scripts/world/DialogueFacing.gd" id="dialoguefacing"]
+[ext_resource type="Material" path="res://assets/textures/mat_grass.tres" id="mat_grass"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Tree.tscn" id="tree"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Barricade.tscn" id="barricade"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Crate.tscn" id="crate"]
@@ -40,6 +41,22 @@ size = Vector3(60, 3, 8)
 
 [sub_resource type="BoxShape3D" id="EastExitShape"]
 size = Vector3(1, 2, 3.8)
+
+[sub_resource type="BoxMesh" id="Land_BankEastNorth"]
+material = ExtResource("mat_grass")
+size = Vector3(28.0, 1.2, 18)
+
+[sub_resource type="BoxMesh" id="Land_BankEastSouth"]
+material = ExtResource("mat_grass")
+size = Vector3(28.0, 1.2, 16)
+
+[sub_resource type="BoxMesh" id="Land_BankWestNorth"]
+material = ExtResource("mat_grass")
+size = Vector3(24.0, 1.2, 18)
+
+[sub_resource type="BoxMesh" id="Land_BankWestSouth"]
+material = ExtResource("mat_grass")
+size = Vector3(24.0, 1.2, 16)
 
 [node name="VaelenBridge" instance=ExtResource("fieldbase")]
 map_id = "vaelen_bridge"
@@ -179,14 +196,60 @@ shape = SubResource("EastExitShape")
 script = ExtResource("dialoguefacing")
 player = NodePath("../../Player")
 
+[node name="BankEastNorth" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 26.000, -0.600, -11.500)
+mesh = SubResource("Land_BankEastNorth")
+
+[node name="BankEastSouth" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 26.000, -0.600, 11.300)
+mesh = SubResource("Land_BankEastSouth")
+
+[node name="BankWestNorth" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -28.000, -0.600, -11.500)
+mesh = SubResource("Land_BankWestNorth")
+
+[node name="BankWestSouth" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -28.000, -0.600, 11.300)
+mesh = SubResource("Land_BankWestSouth")
+
 [node name="Bank1" parent="Props" instance=ExtResource("tree")]
-transform = Transform3D(0.8356, 0, 0.9959, 0, 1.3000, 0, -0.9959, 0, 0.8356, -15.000, 0.000, -12.000)
+transform = Transform3D(0.7713, 0, 0.9193, 0, 1.2000, 0, -0.9193, 0, 0.7713, 13.600, 0.000, -5.400)
 
 [node name="Bank2" parent="Props" instance=ExtResource("tree")]
-transform = Transform3D(-0.2257, 0, 1.2803, 0, 1.3000, 0, -1.2803, 0, -0.2257, -3.000, 0.000, -13.600)
+transform = Transform3D(-0.2084, 0, 1.1818, 0, 1.2000, 0, -1.1818, 0, -0.2084, 16.200, 0.000, -7.800)
 
 [node name="Bank3" parent="Props" instance=ExtResource("tree")]
-transform = Transform3D(-1.1258, 0, 0.6500, 0, 1.3000, 0, -0.6500, 0, -1.1258, 11.000, 0.000, -12.400)
+transform = Transform3D(-1.0392, 0, 0.6000, 0, 1.2000, 0, -0.6000, 0, -1.0392, 19.400, 0.000, -5.000)
+
+[node name="Bank4" parent="Props" instance=ExtResource("tree")]
+transform = Transform3D(-1.1276, 0, -0.4104, 0, 1.2000, 0, 0.4104, 0, -1.1276, 14.600, 0.000, -11.000)
+
+[node name="Bank5" parent="Props" instance=ExtResource("tree")]
+transform = Transform3D(-0.4104, 0, -1.1276, 0, 1.2000, 0, 1.1276, 0, -0.4104, 21.000, 0.000, -9.400)
+
+[node name="Bank6" parent="Props" instance=ExtResource("tree")]
+transform = Transform3D(0.6000, 0, -1.0392, 0, 1.2000, 0, 1.0392, 0, 0.6000, -17.600, 0.000, -5.200)
+
+[node name="Bank7" parent="Props" instance=ExtResource("tree")]
+transform = Transform3D(1.1818, 0, -0.2084, 0, 1.2000, 0, 0.2084, 0, 1.1818, -20.600, 0.000, -7.600)
+
+[node name="Bank8" parent="Props" instance=ExtResource("tree")]
+transform = Transform3D(0.9193, 0, 0.7713, 0, 1.2000, 0, -0.7713, 0, 0.9193, -18.400, 0.000, -10.600)
+
+[node name="Bank9" parent="Props" instance=ExtResource("tree")]
+transform = Transform3D(0.0000, 0, 1.2000, 0, 1.2000, 0, -1.2000, 0, 0.0000, -23.000, 0.000, -4.800)
+
+[node name="Pier1" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -9.000, -0.640, 0.400)
+mesh = ExtResource("detail_1")
+
+[node name="Pier2" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -1.000, -0.640, 0.400)
+mesh = ExtResource("detail_1")
+
+[node name="Pier3" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 7.000, -0.640, 0.400)
+mesh = ExtResource("detail_1")
 
 [node name="Barricade1" parent="Props" instance=ExtResource("barricade")]
 transform = Transform3D(0.0000, 0, 1.0000, 0, 1.0000, 0, -1.0000, 0, 0.0000, -14.600, 0.000, -1.600)

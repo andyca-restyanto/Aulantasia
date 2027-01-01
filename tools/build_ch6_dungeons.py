@@ -28,16 +28,16 @@ branch.BRANCHES["greenhouse"] = {
     "level": (33, 34), "encounter": "random_ch6_gray_greenhouse", "table": GLASS_TABLE,
     "titles": {"a": "Gudang Benih", "b": "Lorong Pipa"},
     "links": [
+        ((1, -0.6), (2, "S"), {"door": "stone"}),
         ((2, -5.0), ("a1", "S"), {"door": "stone"}),
-        (("a1", "E"), ("a2", "W"), {}),
-        (("a2", "E"), ("a3", "W"), {}),
-        ((3, 5.0), ("b1", "S"), {"door": "stone"}),
+        (("a1", 3.0), ("a2", "S"), {"door": "stone"}),
+        (("a1", "E"), ("a3", "W"), {}),
+        ((3, 5.6), (4, "S"), {"door": "stone"}),
+        ((3, -1.4), ("b1", "S"), {"door": "stone"}),
         (("b1", "E"), ("b2", "W"), {}),
         (("b2", "E"), ("b3", "W"), {}),
-        (("a3", "E"), ("b1", "W"), {"door": "stone", "lock": "ch6_glass_vent_open", "inspect": "inspect_ch6_glass_shortcut_locked"}),
+        (("a3", "E"), ("b1", "W"), {"lock": "ch6_glass_vent_open", "inspect": "inspect_ch6_glass_shortcut_locked"}),
     ],
-    "town": {"room": "b3", "x": 2.4, "door": "stone", "flag": "ch6_glass_exit_open", "bar": "field_ch6_glass_exit_bar",
-             "scene": "WorldMap", "spawn": "sylvanveil_greenhouse"},
     "rooms": {
         "a1": {"half": 16, "north": 6.0, "partitions": [(-3.0, -6.0, 0.2)],
                "props": [("PoisonBed", -6.6, -4.6, 0), ("Sack", 7.6, -4.6, 0), ("Sack", 8.8, -4.7, 40), ("Barrel", 11.0, 3.0, 0)]},
@@ -162,16 +162,17 @@ branch.BRANCHES["tomb"] = {
     "level": (34, 35), "encounter": "random_ch6_rider_tomb", "table": TOMB_TABLE,
     "titles": {"a": "Ruang Pelana", "b": "Saluran Tua"},
     "links": [
-        ((2, -5.0), ("a1", "S"), {}),
+        ((1, 2.0), ("a1", "S"), {}),
         (("a1", "E"), ("a2", "W"), {}),
         (("a2", "E"), ("a3", "W"), {}),
-        ((3, 5.0), ("b1", "S"), {}),
-        (("b1", "E"), ("b2", "W"), {}),
-        (("b2", "E"), ("b3", "W"), {}),
-        (("a3", "E"), ("b1", "W"), {"lock": "ch6_tomb_lever_pulled", "inspect": "inspect_ch6_tomb_shortcut_locked"}),
+        ((1, 11.0), (2, "S"), {}),
+        ((2, "W"), (3, "E"), {}),
+        ((3, 6.0), (4, "S"), {}),
+        ((4, 13.6), ("b1", "S"), {}),
+        (("b1", 1.6), ("b2", "S"), {}),
+        (("b1", "E"), ("b3", "W"), {}),
+        (("a3", "E"), ("b2", "W"), {"lock": "ch6_tomb_lever_pulled", "inspect": "inspect_ch6_tomb_shortcut_locked"}),
     ],
-    "town": {"room": "b3", "x": 2.4, "flag": "ch6_tomb_exit_open", "bar": "field_ch6_tomb_exit_bar",
-             "scene": "WorldMap", "spawn": "vaelen_tomb"},
     "rooms": {
         "a1": {"half": 16, "north": 6.0, "partitions": [(-3.0, -6.0, 0.2)],
                "props": [("ArmorStand", -8.6, -4.6, 0), ("ArmorStand", 7.6, -4.6, 0), ("StoneCoffin", 11.0, 2.8, 90)]},
@@ -211,6 +212,7 @@ STATUES = (("white", -7.6), ("black", -1.6), ("red", 4.4))
 # Putaran patung menurut arahnya; meshnya menghadap ke timur.
 STATUE_YAW = {"east": 0, "south": -90, "west": 180}
 TOMB_GATE_X = 11.0
+GRASS = "res://assets/textures/mat_grass.tres"
 
 
 def tomb_screen(n, encounters=True):
@@ -297,8 +299,16 @@ def build_bridge():
     """Jembatan Vaelen: buntu di barat (pos musuh). `ch6_bridge_dawn` mengubah cahayanya menjadi fajar."""
     s = dungeon.cliff_path(1, None, (PLAINS, "from_bridge"), False, "vaelenbridge", "VaelenBridge", "vaelen_bridge", {"bridge": True})
     s.nodes = [node for node in s.nodes if '[node name="FarTower' not in node]
-    for n, (x, z) in enumerate(((-15.0, -12.0), (-3.0, -13.6), (11.0, -12.4)), start=1):
-        prop(s, f"Bank{n}", P + "Tree.tscn", x, z, n * 50, 1.3)
+    # Tepi sungai: sisi kota di timur dan sisi musuh di barat, supaya jembatannya jelas menyambung dua daratan.
+    for name, x, width in (("East", 26.0, 28.0), ("West", -28.0, 24.0)):
+        dungeon.land(s, f"Bank{name}North", x, -11.5, width, 18, GRASS)
+        dungeon.land(s, f"Bank{name}South", x, 11.3, width, 16, GRASS)
+    for n, (x, z) in enumerate(((13.6, -5.4), (16.2, -7.8), (19.4, -5.0), (14.6, -11.0), (21.0, -9.4), (-17.6, -5.2), (-20.6, -7.6),
+                                (-18.4, -10.6), (-23.0, -4.8)), start=1):
+        prop(s, f"Bank{n}", P + "Tree.tscn", x, z, n * 50, 1.2)
+    for n, x in enumerate((-9.0, -1.0, 7.0), start=1):
+        mesh = s.sub("BoxMesh", "Pier", material=s.res("Material", "res://assets/textures/mat_stone_brick.tres"), size="Vector3(1.8, 1.2, 7.4)")
+        s.node(f'[node name="Pier{n}" type="MeshInstance3D" parent="Ground"]', transform=xf(x, -0.64, 0.4), mesh=mesh)
     for n, (x, z, yaw) in enumerate(((-14.6, -1.6, 90), (-14.6, 2.4, 90)), start=1):
         prop(s, f"Barricade{n}", P + "Barricade.tscn", x, z, yaw)
     prop(s, "Crates", P + "Crate.tscn", -15.6, -1.5, 15)
@@ -318,16 +328,15 @@ branch.BRANCHES["forge"] = {
     "level": (35, 36), "encounter": "random_ch6_inner_workshop", "table": FORGE_TABLE,
     "titles": {"a": "Gudang Suku Cadang", "b": "Saluran Pendingin"},
     "links": [
-        ((2, -5.0), ("a1", "S"), {}),
-        (("a1", "E"), ("a2", "W"), {}),
-        (("a2", "E"), ("a3", "W"), {}),
-        ((3, 5.0), ("b1", "S"), {}),
+        ((2, -6.0), (3, "S"), {}),
+        ((3, 5.0), ("a1", "S"), {}),
+        (("a1", "W"), ("a2", "E"), {}),
+        (("a1", 2.6), ("a3", "S"), {}),
+        (("a2", -4.2), ("b1", "S"), {}),
         (("b1", "E"), ("b2", "W"), {}),
-        (("b2", "E"), ("b3", "W"), {}),
+        (("b2", 12.2), ("b3", "S"), {}),
         (("a3", "E"), ("b1", "W"), {"lock": "ch6_forge_lever_pulled", "inspect": "inspect_ch6_forge_shortcut_locked"}),
     ],
-    "town": {"room": "b3", "x": 2.4, "flag": "ch6_forge_exit_open", "bar": "field_ch6_forge_exit_bar",
-             "scene": "WorldMap", "spawn": "aethelgard_workshop"},
     "rooms": {
         "a1": {"half": 16, "north": 6.0, "partitions": [(-3.0, -6.0, 0.2)],
                "props": [("OrePile", -8.6, -4.4, 0), ("Crate", 7.6, -4.6, 0), ("Crate", 8.8, -4.7, 20), ("Anvil", 11.0, 2.8, 90)]},
@@ -461,16 +470,17 @@ branch.BRANCHES["canal"] = {
     "level": (36, 37), "encounter": "random_ch6_lower_canal", "table": CANAL_TABLE,
     "titles": {"a": "Gudang Penyelundup", "b": "Lorong Nama"},
     "links": [
-        ((2, -5.0), ("a1", "S"), {}),
-        (("a1", "E"), ("a2", "W"), {}),
-        (("a2", "E"), ("a3", "W"), {}),
-        ((3, 5.0), ("b1", "S"), {}),
+        ((1, 12.0), (2, "S"), {}),
+        ((2, -1.0), (3, "S"), {}),
+        ((2, -10.0), ("b1", "S"), {}),
+        (("b1", 1.6), ("a1", "S"), {}),
+        (("a1", "W"), ("a2", "E"), {}),
+        (("a2", "W"), ("a3", "E"), {}),
         (("b1", "E"), ("b2", "W"), {}),
         (("b2", "E"), ("b3", "W"), {}),
-        (("a3", "E"), ("b1", "W"), {"lock": "ch6_canal_lever_pulled", "inspect": "inspect_ch6_canal_shortcut_locked"}),
+        ((3, 5.0), (4, "S"), {}),
+        ((4, 14.0), ("a3", "S"), {"lock": "ch6_canal_lever_pulled", "inspect": "inspect_ch6_canal_shortcut_locked"}),
     ],
-    "town": {"room": "b3", "x": 2.4, "flag": "ch6_canal_exit_open", "bar": "field_ch6_canal_exit_bar",
-             "scene": "WorldMap", "spawn": "misstown_canal"},
     "rooms": {
         "a1": {"half": 16, "north": 6.0, "channels": [4.0],
                "props": [("Barrel", -8.6, -4.4, 0), ("Barrel", -7.6, -4.6, 0), ("Crate", 9.0, -4.6, 0), ("FishingNet", 11.0, 2.8, 0)]},
@@ -840,8 +850,6 @@ def write_maps(themes):
     for theme in themes:
         data, prefix = branch.BRANCHES[theme], dungeon.THEMES[theme]["map"]
         parent = maps[f"{prefix}_1"]["objectives_of"]
-        for room in (2, 3):
-            maps[f"{prefix}_{room}"]["spawns"].update(branch.door_spawns(theme, room))
         for room, spec in data["rooms"].items():
             edge = tidy(spec["half"] - 4)
             sides = {side for side, *_ in branch.ends(theme, room)}

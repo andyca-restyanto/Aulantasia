@@ -1,5 +1,14 @@
 [gd_scene format=3]
 
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/masonry_1100_1200_5200.res" id="detail_1"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/masonry_700_1500_700.res" id="detail_2"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/slabs_900_160_900.res" id="detail_3"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/masonry_700_800_700.res" id="detail_4"]
+[ext_resource type="Material" path="res://assets/textures/mat_water.tres" id="west_water"]
+[ext_resource type="Material" path="res://assets/textures/mat_stone_brick.tres" id="west_brick"]
+[ext_resource type="Material" path="res://assets/textures/mat_patch_cobble.tres" id="west_cobble"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/Lamp.tscn" id="west_lamp"]
+[ext_resource type="PackedScene" path="res://scenes/world/WorldSignpost.tscn" id="west_sign"]
 [ext_resource type="Script" path="res://scripts/world/DialogueFacing.gd" id="dialoguefacing"]
 [ext_resource type="PackedScene" path="res://scenes/world/FieldBase.tscn" id="1_fieldbase"]
 [ext_resource type="Script" path="res://scripts/world/HD2DWorldEnvironment.gd" id="2_hd2dworldenvironment"]
@@ -73,7 +82,7 @@ size = Vector3(110, 1, 110)
 
 [sub_resource type="BoxMesh" id="BoxMesh_2"]
 material = ExtResource("3_mat_grass")
-size = Vector3(120, 1.2, 100)
+size = Vector3(96.4, 1.2, 100)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_3"]
 size = Vector3(32, 3, 100)
@@ -141,8 +150,40 @@ size = Vector3(4.4, 2, 1)
 [sub_resource type="BoxShape3D" id="BoxShape3D_bridgeexit"]
 size = Vector3(1, 2, 4.6)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_westwall"]
-size = Vector3(1, 3, 8)
+[sub_resource type="BoxMesh" id="WestFarLand"]
+material = ExtResource("3_mat_grass")
+size = Vector3(15.6, 1.2, 100)
+
+[sub_resource type="PlaneMesh" id="WestRiver"]
+material = ExtResource("west_water")
+size = Vector2(8, 100)
+
+[sub_resource type="PlaneMesh" id="WestRoad"]
+material = ExtResource("4_mat_patch_dirt")
+size = Vector2(13.4, 3.4)
+
+[sub_resource type="PlaneMesh" id="WestPaving"]
+material = ExtResource("west_cobble")
+size = Vector2(12, 3)
+
+[sub_resource type="BoxMesh" id="WestDeck"]
+material = ExtResource("west_brick")
+size = Vector3(10.4, 0.5, 4.8)
+
+[sub_resource type="BoxShape3D" id="WestPostShape"]
+size = Vector3(0.9, 2, 0.9)
+
+[sub_resource type="BoxShape3D" id="WestClosedShape"]
+size = Vector3(0.9, 3, 4.6)
+
+[sub_resource type="BoxShape3D" id="WestNorthShape"]
+size = Vector3(32, 3, 49)
+
+[sub_resource type="BoxShape3D" id="WestSouthShape"]
+size = Vector3(32, 3, 46.6)
+
+[sub_resource type="BoxShape3D" id="WestEndShape"]
+size = Vector3(21.6, 3, 4.4)
 
 [sub_resource type="PlaneMesh" id="BackdropSlope"]
 material = ExtResource("3_mat_grass")
@@ -184,12 +225,55 @@ shape = SubResource("BoxShape3D_1")
 [node name="Walls" type="StaticBody3D" parent="."]
 
 [node name="Land" type="MeshInstance3D" parent="Ground"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.8, -0.6, 0)
 mesh = SubResource("BoxMesh_2")
 
+[node name="WestFarLand" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -52.2, -0.6, 0)
+mesh = SubResource("WestFarLand")
+
+[node name="WestRiver" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.4, -0.55, 0)
+cast_shadow = 0
+mesh = SubResource("WestRiver")
+instance_shader_parameters/half_size = Vector2(4, 50)
+instance_shader_parameters/shore_sides = Vector4(1, 1, 0, 0)
+
+[node name="WestRoad" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.3, 0.011, 1.2)
+cast_shadow = 0
+mesh = SubResource("WestRoad")
+instance_shader_parameters/half_size = Vector2(6.7, 1.7)
+
+[node name="WestDeck" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.4, -0.22, 1.2)
+mesh = SubResource("WestDeck")
+
+[node name="WestPaving" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.4, 0.045, 1.2)
+cast_shadow = 0
+mesh = SubResource("WestPaving")
+instance_shader_parameters/half_size = Vector2(6, 1.5)
+
+[node name="WestPier1" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38.4, -0.66, 1.2)
+mesh = ExtResource("detail_1")
+
+[node name="WestPier2" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42.4, -0.66, 1.2)
+mesh = ExtResource("detail_1")
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Walls"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44, 1.5, 0)
-shape = SubResource("BoxShape3D_3")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44, 1.5, -25.5)
+shape = SubResource("WestNorthShape")
+
+[node name="WestSouth" type="CollisionShape3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44, 1.5, 26.7)
+shape = SubResource("WestSouthShape")
+
+[node name="WestEnd" type="CollisionShape3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -49.2, 1.5, 1.2)
+shape = SubResource("WestEndShape")
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="Walls"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 1.5, 0)
@@ -1079,13 +1163,47 @@ dialogue_id = "ch2_ev10_fall_of_vaelen"
 
 [node name="NorthSide" type="Node3D" parent="Boundary"]
 script = ExtResource("tb_townboundary")
-points = PackedVector2Array(-28.3, 16.3, -28.3, -15.3, 28.3, -15.3, 28.3, 16.3)
+points = PackedVector2Array(-28.3, -15.3, 28.3, -15.3, 28.3, 16.3)
 piece = ExtResource("7_fence")
 piece_length = 2
 trees = Array[PackedScene]([ExtResource("33_tree")])
 tree_rows = 3
 tree_distance = 2.4
 tree_spacing = 2.6
+
+[node name="WestNorth" type="Node3D" parent="Boundary"]
+script = ExtResource("tb_townboundary")
+points = PackedVector2Array(-28.3, -1, -28.3, -15.3)
+piece = ExtResource("7_fence")
+piece_length = 2
+trees = Array[PackedScene]([ExtResource("33_tree")])
+tree_rows = 2
+tree_distance = 2.4
+tree_spacing = 2.6
+
+[node name="WestSouth" type="Node3D" parent="Boundary"]
+script = ExtResource("tb_townboundary")
+points = PackedVector2Array(-28.3, 16.3, -28.3, 3.4)
+piece = ExtResource("7_fence")
+piece_length = 2
+trees = Array[PackedScene]([ExtResource("33_tree")])
+tree_rows = 0
+tree_spots = PackedVector2Array(-31, 13.4, -33.6, 14.8, -31.4, 16.4)
+
+[node name="WestRailNorth" type="Node3D" parent="Boundary"]
+script = ExtResource("tb_townboundary")
+points = PackedVector2Array(-46.3, -1, -28.3, -1)
+piece = ExtResource("7_fence")
+piece_length = 2
+trees = Array[PackedScene]([ExtResource("33_tree")])
+tree_rows = 0
+tree_spots = PackedVector2Array(-47.4, -3.4, -49.8, -5.2, -47, -7.2, -50, -9.6, -47.6, -12, -50.4, -14.6, -48, -17, -51, 0.6, -52, -3)
+
+[node name="WestRailSouth" type="Node3D" parent="Boundary"]
+script = ExtResource("tb_townboundary")
+points = PackedVector2Array(-28.3, 3.4, -46.3, 3.4)
+piece = ExtResource("7_fence")
+piece_length = 2
 
 [node name="SouthEast" type="Node3D" parent="Boundary"]
 script = ExtResource("tb_townboundary")
@@ -1113,15 +1231,56 @@ points = PackedVector2Array(12.4, 16.2, 12.4, 5)
 piece = ExtResource("7_fence")
 piece_length = 2
 
+[node name="WestGateNorth" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.3, 0, -1.15)
+
+[node name="Post" type="MeshInstance3D" parent="Props/WestGateNorth"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+mesh = ExtResource("detail_2")
+
+[node name="Cap" type="MeshInstance3D" parent="Props/WestGateNorth"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.56, 0)
+mesh = ExtResource("detail_3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/WestGateNorth"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("WestPostShape")
+
+[node name="WestGateSouth" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.3, 0, 3.55)
+
+[node name="Post" type="MeshInstance3D" parent="Props/WestGateSouth"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+mesh = ExtResource("detail_4")
+
+[node name="Cap" type="MeshInstance3D" parent="Props/WestGateSouth"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.86, 0)
+mesh = ExtResource("detail_3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/WestGateSouth"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("WestPostShape")
+
+[node name="WestLamp" parent="Props" instance=ExtResource("west_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35.2, 0, -0.4)
+
+[node name="WestSign" parent="Props" instance=ExtResource("west_sign")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.9, 0, -1.15)
+signpost_id = "bridge"
+
 [node name="ClosedWest" type="StaticBody3D" parent="Props"]
 script = ExtResource("21_flagbarrier")
 blocked_by_flag = "ch6_s21_plan_done"
 
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/ClosedWest"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.3, 1.5, 1.2)
+shape = SubResource("WestClosedShape")
+
 [node name="ClosedHandcart" parent="Props/ClosedWest" instance=ExtResource("tb_handcart")]
-transform = Transform3D(-0.1736, 0, 0.9848, 0, 1, 0, -0.9848, 0, -0.1736, -26.9, 0, 0.2)
+transform = Transform3D(-0.1736, 0, 0.9848, 0, 1, 0, -0.9848, 0, -0.1736, -28.3, 0, 0.1)
 
 [node name="ClosedHayBale" parent="Props/ClosedWest" instance=ExtResource("25_haybale")]
-transform = Transform3D(0.1736, 0, 0.9848, 0, 1, 0, -0.9848, 0, 0.1736, -26.8, 0, 2.4)
+transform = Transform3D(0.1736, 0, 0.9848, 0, 1, 0, -0.9848, 0, 0.1736, -28.3, 0, 2.4)
 
 [node name="DoorRiderHome" parent="Story" instance=ExtResource("12_doorportal3d")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -15.4, 0, -9.63)
@@ -1512,7 +1671,7 @@ required_flag = "ch6_s19_started"
 blocked_by_flag = "ch6_s22_free"
 
 [node name="BridgeExit" type="Area3D" parent="Story"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.8, 0, 1.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37.2, 0, 1.2)
 collision_layer = 0
 monitorable = false
 script = ExtResource("46_mapexit")
@@ -1523,10 +1682,6 @@ required_flag = "ch6_s21_plan_done"
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Story/BridgeExit"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("BoxShape3D_bridgeexit")
-
-[node name="WestWall" type="CollisionShape3D" parent="Walls"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.4, 1.5, 1)
-shape = SubResource("BoxShape3D_westwall")
 
 [node name="CameraRig" parent="."]
 tilt_degrees = 19.5
@@ -1550,31 +1705,31 @@ mesh = SubResource("BackdropSlope")
 [node name="Trees1" type="Node3D" parent="Backdrop"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.840, 0.000)
 script = ExtResource("tb_townboundary")
-tree_spots = PackedVector2Array(-79.20, -27.42, -75.60, -27.63, -72.00, -27.17, -68.40, -27.55, -64.80, -27.69, -61.20, -27.16, -57.60, -26.33, -54.00, -26.52, -50.40, -26.58, -46.80, -27.44, -43.20, -26.94, -39.60, -27.36, -36.00, -27.52, -32.40, -27.63, -28.80, -27.46, -25.20, -26.32, -14.40, -26.52, -10.80, -27.49, -7.20, -27.30, -3.60, -26.80, 0.00, -26.63, 10.80, -27.66, 14.40, -26.83, 18.00, -26.73, 28.80, -27.04, 32.40, -27.66, 36.00, -26.30, 39.60, -26.42, 43.20, -26.92, 46.80, -27.32, 50.40, -26.35, 54.00, -26.88, 57.60, -26.39, 61.20, -26.44, 64.80, -26.99, 68.40, -27.14, 72.00, -26.84, 75.60, -27.11, 79.20, -27.54)
+tree_spots = PackedVector2Array(-79.20, -27.42, -75.60, -27.63, -72.00, -27.17, -68.40, -27.55, -64.80, -27.69, -61.20, -27.16, -57.60, -26.33, -54.00, -26.52, -50.40, -26.58, -46.80, -27.44, -32.40, -27.63, -28.80, -27.46, -25.20, -26.32, -14.40, -26.52, -10.80, -27.49, -7.20, -27.30, -3.60, -26.80, 0.00, -26.63, 10.80, -27.66, 14.40, -26.83, 18.00, -26.73, 28.80, -27.04, 32.40, -27.66, 36.00, -26.30, 39.60, -26.42, 43.20, -26.92, 46.80, -27.32, 50.40, -26.35, 54.00, -26.88, 57.60, -26.39, 61.20, -26.44, 64.80, -26.99, 68.40, -27.14, 72.00, -26.84, 75.60, -27.11, 79.20, -27.54)
 trees = Array[PackedScene]([ExtResource("33_tree")])
 
 [node name="Trees2" type="Node3D" parent="Backdrop"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 1.960, 0.000)
 script = ExtResource("tb_townboundary")
-tree_spots = PackedVector2Array(-81.00, -31.31, -77.40, -30.50, -73.80, -31.73, -70.20, -31.73, -66.60, -30.80, -63.00, -31.35, -59.40, -30.94, -55.80, -31.05, -52.20, -31.25, -48.60, -30.20, -45.00, -31.49, -41.40, -31.14, -37.80, -31.48, -34.20, -30.79, -30.60, -31.36, -27.00, -31.23, -16.20, -30.91, -12.60, -30.35, -9.00, -31.64, -5.40, -31.70, -1.80, -31.43, 1.80, -30.58, 12.60, -31.27, 16.20, -31.52, 19.80, -31.07, 30.60, -30.37, 34.20, -30.27, 37.80, -30.62, 41.40, -30.26, 45.00, -31.77, 48.60, -31.34, 52.20, -30.25, 55.80, -30.56, 59.40, -31.14, 63.00, -30.29, 66.60, -30.81, 70.20, -30.49, 73.80, -31.33, 77.40, -31.49)
+tree_spots = PackedVector2Array(-81.00, -31.31, -77.40, -30.50, -73.80, -31.73, -70.20, -31.73, -66.60, -30.80, -63.00, -31.35, -59.40, -30.94, -55.80, -31.05, -52.20, -31.25, -48.60, -30.20, -34.20, -30.79, -30.60, -31.36, -27.00, -31.23, -16.20, -30.91, -12.60, -30.35, -9.00, -31.64, -5.40, -31.70, -1.80, -31.43, 1.80, -30.58, 12.60, -31.27, 16.20, -31.52, 19.80, -31.07, 30.60, -30.37, 34.20, -30.27, 37.80, -30.62, 41.40, -30.26, 45.00, -31.77, 48.60, -31.34, 52.20, -30.25, 55.80, -30.56, 59.40, -31.14, 63.00, -30.29, 66.60, -30.81, 70.20, -30.49, 73.80, -31.33, 77.40, -31.49)
 trees = Array[PackedScene]([ExtResource("33_tree")])
 
 [node name="Trees3" type="Node3D" parent="Backdrop"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 3.360, 0.000)
 script = ExtResource("tb_townboundary")
-tree_spots = PackedVector2Array(-79.20, -36.09, -75.60, -36.58, -72.00, -36.19, -68.40, -35.26, -64.80, -36.27, -61.20, -36.78, -57.60, -36.73, -54.00, -36.53, -50.40, -35.55, -46.80, -36.22, -43.20, -36.34, -39.60, -36.64, -36.00, -35.23, -32.40, -36.12, -28.80, -36.47, -25.20, -36.71, -21.60, -36.71, -18.00, -36.53, -14.40, -35.72, -10.80, -36.56, -7.20, -36.73, -3.60, -36.01, 0.00, -36.40, 3.60, -35.20, 7.20, -36.60, 10.80, -35.95, 14.40, -35.56, 18.00, -36.15, 21.60, -35.22, 25.20, -36.04, 28.80, -36.41, 32.40, -36.14, 36.00, -36.74, 39.60, -36.13, 43.20, -36.40, 46.80, -35.38, 50.40, -35.47, 54.00, -36.00, 57.60, -36.75, 61.20, -36.39, 64.80, -36.41, 68.40, -36.47, 72.00, -36.43, 75.60, -35.41, 79.20, -36.57)
+tree_spots = PackedVector2Array(-79.20, -36.09, -75.60, -36.58, -72.00, -36.19, -68.40, -35.26, -64.80, -36.27, -61.20, -36.78, -57.60, -36.73, -54.00, -36.53, -50.40, -35.55, -46.80, -36.22, -32.40, -36.12, -28.80, -36.47, -25.20, -36.71, -21.60, -36.71, -18.00, -36.53, -14.40, -35.72, -10.80, -36.56, -7.20, -36.73, -3.60, -36.01, 0.00, -36.40, 3.60, -35.20, 7.20, -36.60, 10.80, -35.95, 14.40, -35.56, 18.00, -36.15, 21.60, -35.22, 25.20, -36.04, 28.80, -36.41, 32.40, -36.14, 36.00, -36.74, 39.60, -36.13, 43.20, -36.40, 46.80, -35.38, 50.40, -35.47, 54.00, -36.00, 57.60, -36.75, 61.20, -36.39, 64.80, -36.41, 68.40, -36.47, 72.00, -36.43, 75.60, -35.41, 79.20, -36.57)
 trees = Array[PackedScene]([ExtResource("33_tree")])
 
 [node name="Trees4" type="Node3D" parent="Backdrop"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 5.040, 0.000)
 script = ExtResource("tb_townboundary")
-tree_spots = PackedVector2Array(-81.00, -42.72, -77.40, -41.32, -73.80, -41.90, -70.20, -41.22, -66.60, -42.16, -63.00, -41.36, -59.40, -41.75, -55.80, -41.53, -52.20, -41.61, -48.60, -42.01, -45.00, -42.65, -41.40, -42.46, -37.80, -41.40, -34.20, -41.36, -30.60, -41.32, -27.00, -42.26, -23.40, -41.75, -19.80, -41.52, -16.20, -41.77, -12.60, -41.50, -9.00, -41.96, -5.40, -41.75, -1.80, -41.70, 1.80, -42.37, 5.40, -41.32, 9.00, -41.27, 12.60, -42.68, 16.20, -41.25, 19.80, -41.26, 23.40, -41.73, 27.00, -42.73, 30.60, -41.36, 34.20, -42.60, 37.80, -41.25, 41.40, -41.73, 45.00, -42.70, 48.60, -42.53, 52.20, -41.78, 55.80, -41.89, 59.40, -41.61, 63.00, -41.32, 66.60, -42.45, 70.20, -42.79, 73.80, -41.32, 77.40, -42.78)
+tree_spots = PackedVector2Array(-81.00, -42.72, -77.40, -41.32, -73.80, -41.90, -70.20, -41.22, -66.60, -42.16, -63.00, -41.36, -59.40, -41.75, -55.80, -41.53, -52.20, -41.61, -48.60, -42.01, -34.20, -41.36, -30.60, -41.32, -27.00, -42.26, -23.40, -41.75, -19.80, -41.52, -16.20, -41.77, -12.60, -41.50, -9.00, -41.96, -5.40, -41.75, -1.80, -41.70, 1.80, -42.37, 5.40, -41.32, 9.00, -41.27, 12.60, -42.68, 16.20, -41.25, 19.80, -41.26, 23.40, -41.73, 27.00, -42.73, 30.60, -41.36, 34.20, -42.60, 37.80, -41.25, 41.40, -41.73, 45.00, -42.70, 48.60, -42.53, 52.20, -41.78, 55.80, -41.89, 59.40, -41.61, 63.00, -41.32, 66.60, -42.45, 70.20, -42.79, 73.80, -41.32, 77.40, -42.78)
 trees = Array[PackedScene]([ExtResource("33_tree")])
 
 [node name="TreesSide" type="Node3D" parent="Backdrop"]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 0.000, 0.000, 0.000)
 script = ExtResource("tb_townboundary")
-tree_spots = PackedVector2Array(-38.62, -22.00, -39.38, -18.40, -38.69, -14.80, -38.72, -11.20, -38.62, -7.60, -38.95, -4.00, -38.62, -0.40, -39.30, 3.20, -38.83, 6.80, -39.17, 10.40, -38.61, 14.00, -42.23, -22.00, -42.53, -18.40, -42.47, -14.80, -42.97, -11.20, -42.97, -7.60, -42.41, -4.00, -42.51, -0.40, -42.14, 3.20, -42.39, 6.80, -42.86, 10.40, -42.64, 14.00, 39.27, -22.00, 39.02, -18.40, 38.51, -14.80, 39.34, -11.20, 39.33, -7.60, 38.59, -4.00, 39.04, -0.40, 38.88, 3.20, 39.29, 6.80, 38.81, 10.40, 38.73, 14.00, 42.49, -22.00, 42.97, -18.40, 42.10, -14.80, 42.11, -11.20, 42.62, -7.60, 42.89, -4.00, 42.51, -0.40, 42.43, 3.20, 42.86, 6.80, 42.78, 10.40, 42.07, 14.00)
+tree_spots = PackedVector2Array(39.27, -22.00, 39.02, -18.40, 38.51, -14.80, 39.34, -11.20, 39.33, -7.60, 38.59, -4.00, 39.04, -0.40, 38.88, 3.20, 39.29, 6.80, 38.81, 10.40, 38.73, 14.00, 42.49, -22.00, 42.97, -18.40, 42.10, -14.80, 42.11, -11.20, 42.62, -7.60, 42.89, -4.00, 42.51, -0.40, 42.43, 3.20, 42.86, 6.80, 42.78, 10.40, 42.07, 14.00)
 trees = Array[PackedScene]([ExtResource("33_tree")])
 
 [node name="Barn1" parent="Backdrop" instance=ExtResource("18_house")]

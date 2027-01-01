@@ -1,6 +1,6 @@
 extends "res://tools/build_farm_props.gd"
 ## Membentuk mesh benda sehari-hari ke `assets/meshes/prop_*.res`: lonceng, tong, peti kayu, karung, peti harta,
-## bangku, kayu gelondongan, tunggul, paron, dudukan zirah, gelas, kurungan dan gagak, palem, karang, dan bendera.
+## patung kuda, bangku, kayu gelondongan, tunggul, paron, dudukan zirah, gelas, kurungan dan gagak, palem, karang, dan bendera.
 ##
 ##     godot --headless --path . -s tools/build_common_props.gd
 ##
@@ -30,7 +30,10 @@ func _initialize() -> void:
 			["coral", _build_coral], ["flag_black", _build_flag_black],
 			["flag_patchwork", _build_flag_patchwork], ["flag_liberation", _build_flag_liberation],
 			["flag_stand", _build_flag_stand],
-			["palm_trunk", _build_palm_trunk], ["palm_crown", _build_palm_crown], ["cook_pot", _build_cook_pot]]:
+			["palm_trunk", _build_palm_trunk], ["palm_crown", _build_palm_crown], ["cook_pot", _build_cook_pot],
+			["stone_horse_white", _build_stone_horse.bind(Color(0.86, 0.85, 0.82), Color(0.3, 0.42, 0.66))],
+			["stone_horse_black", _build_stone_horse.bind(Color(0.2, 0.2, 0.25), Color(0.72, 0.58, 0.3))],
+			["stone_horse_red", _build_stone_horse.bind(Color(0.66, 0.25, 0.19), Color(0.84, 0.78, 0.66))]]:
 		entry[1].call()
 		if only.is_empty() or only.has(entry[0]):
 			_save_prop(entry[0])
@@ -1006,3 +1009,112 @@ func _build_flag_patchwork() -> void:
 func _add_stripe_stitch(from: Vector2, to: Vector2) -> void:
 	for lift: float in [-0.022, 0.026]:
 		_rod("plain", _flag_point(from.x, from.y, lift), _flag_point(to.x, to.y, lift), 0.009, 0.009, 4)
+
+
+# --- Patung kuda makam ---
+
+## Badan hewan di bidang XY: tiap irisan di `path` berbentuk elips (`sizes`: setengah lebar ke Z, setengah tebal).
+func _limb(path: Array, sizes: Array, segments: int = 14, offset: float = 0.0) -> void:
+	# Ujungnya ditutup membulat, dan irisannya dihaluskan dengan lengkung Catmull-Rom.
+	var curve: Array[Vector2] = []
+	var widths: Array[Vector2] = []
+	var end: int = path.size() - 1
+	for index: int in end:
+		for step: int in 4:
+			var ratio: float = step * 0.25
+			curve.append((path[index] as Vector2).cubic_interpolate(path[index + 1], path[maxi(index - 1, 0)], path[mini(index + 2, end)], ratio))
+			widths.append((sizes[index] as Vector2).cubic_interpolate(sizes[index + 1], sizes[maxi(index - 1, 0)], sizes[mini(index + 2, end)], ratio))
+	curve.append(path[end])
+	widths.append(sizes[end])
+	for is_tail: bool in [false, true]:
+		var tip: int = curve.size() - 1 if is_tail else 0
+		var outward: Vector2 = (curve[tip] - curve[tip - 1 if is_tail else 1]).normalized()
+		var size: Vector2 = widths[tip]
+		for cap: Vector2 in [Vector2(0.45, 0.8), Vector2(0.7, 0.01)]:
+			var at: Vector2 = path[end if is_tail else 0] + outward * size.y * cap.x
+			if is_tail:
+				curve.append(at)
+				widths.append(size * cap.y)
+			else:
+				curve.push_front(at)
+				widths.push_front(size * cap.y)
+	var last: int = curve.size() - 1
+	_add_grid(_get_tool("plain"), last, segments, func(u: float, v: float) -> Vector3:
+		var index: int = roundi(u * last)
+		var forward: Vector2 = (curve[mini(index + 1, last)] - curve[maxi(index - 1, 0)]).normalized()
+		var across: Vector2 = Vector2(-forward.y, forward.x)
+		var point: Vector2 = curve[index] + across * cos(v * TAU) * widths[index].y
+		return Vector3(point.x, point.y, offset + sin(v * TAU) * widths[index].x), true)
+
+
+## Kuda batu menghadap +X, kaki depannya terangkat supaya arahnya terbaca dari jauh. Tapaknya di y 0,38 (atas alas).
+func _build_stone_horse(stone: Color, cloth: Color) -> void:
+	_tint = stone
+	_limb([Vector2(-0.56, 1.1), Vector2(-0.46, 1.1), Vector2(-0.32, 1.08), Vector2(-0.1, 1.05), Vector2(0.1, 1.05), Vector2(0.26, 1.08), Vector2(0.35, 1.09)],
+		[Vector2(0.09, 0.09), Vector2(0.16, 0.18), Vector2(0.19, 0.215), Vector2(0.19, 0.185), Vector2(0.19, 0.2), Vector2(0.17, 0.21), Vector2(0.12, 0.15)], 20)
+	_limb([Vector2(0.14, 1.12), Vector2(0.28, 1.27), Vector2(0.38, 1.45), Vector2(0.43, 1.62)],
+		[Vector2(0.12, 0.17), Vector2(0.095, 0.155), Vector2(0.075, 0.12), Vector2(0.06, 0.09)], 16)
+	_limb([Vector2(0.42, 1.66), Vector2(0.5, 1.62), Vector2(0.6, 1.5), Vector2(0.69, 1.37), Vector2(0.73, 1.31)],
+		[Vector2(0.055, 0.07), Vector2(0.075, 0.105), Vector2(0.058, 0.078), Vector2(0.045, 0.055), Vector2(0.046, 0.052)], 16)
+	for side: float in [-1.0, 1.0]:
+		_tint = stone
+		_limb([Vector2(0.4, 1.7), Vector2(0.395, 1.77), Vector2(0.415, 1.85)], [Vector2(0.022, 0.03), Vector2(0.022, 0.032), Vector2(0.006, 0.008)], 8, side * 0.045)
+		# Kaki belakang: paha, lutut, tumit, lalu kuku.
+		_limb([Vector2(-0.4, 1.06), Vector2(-0.34, 0.86), Vector2(-0.45, 0.68), Vector2(-0.44, 0.52), Vector2(-0.41, 0.45)],
+			[Vector2(0.075, 0.15), Vector2(0.062, 0.1), Vector2(0.036, 0.05), Vector2(0.03, 0.034), Vector2(0.036, 0.04)], 12, side * 0.11)
+		_add_hoof(Vector3(-0.4, 0.38, side * 0.11), 0.0, stone)
+		_tint = stone.darkened(0.75)
+		_ball("plain", _at(0.535, 1.625, side * 0.07, Basis.from_scale(Vector3(0.018, 0.016, 0.01))), 8, 5)
+		_ball("plain", _at(0.735, 1.335, side * 0.036, Basis.from_scale(Vector3(0.013, 0.016, 0.01))), 8, 5)
+	_tint = stone
+	_limb([Vector2(0.2, 1.06), Vector2(0.22, 0.86), Vector2(0.225, 0.7), Vector2(0.215, 0.53), Vector2(0.235, 0.45)],
+		[Vector2(0.07, 0.1), Vector2(0.048, 0.06), Vector2(0.04, 0.046), Vector2(0.029, 0.032), Vector2(0.036, 0.038)], 12, 0.1)
+	_add_hoof(Vector3(0.245, 0.38, 0.1), 0.0, stone)
+	_limb([Vector2(0.22, 1.05), Vector2(0.36, 0.94), Vector2(0.47, 0.86), Vector2(0.43, 0.71), Vector2(0.37, 0.66)],
+		[Vector2(0.07, 0.1), Vector2(0.05, 0.062), Vector2(0.042, 0.048), Vector2(0.029, 0.032), Vector2(0.034, 0.036)], 12, -0.1)
+	_add_hoof(Vector3(0.325, 0.6, -0.1), -0.9, stone)
+	# Surai, jambul, dan ekor diukir lebih gelap supaya lehernya tidak menyatu.
+	var hair: Color = stone.darkened(0.38) if stone.v > 0.4 else stone.lightened(0.16)
+	for lock: int in 9:
+		var along: float = lock / 8.0
+		var root: Vector2 = Vector2(0.37, 1.72).lerp(Vector2(0.02, 1.27), along) + Vector2(-0.03, 0.035) * sin(along * PI)
+		_tint = _shade(hair, 0.08)
+		for side: float in [-1.0, 1.0]:
+			_tube("plain", [
+				Vector3(root.x, root.y, side * 0.012), Vector3(root.x - 0.015, root.y - 0.03, side * 0.06),
+				Vector3(root.x - 0.005, root.y - 0.13, side * (0.088 + along * 0.02)), Vector3(root.x - 0.035, root.y - 0.21, side * (0.1 + along * 0.022))],
+				[0.036, 0.038, 0.028, 0.006], 7)
+	_tint = hair
+	_tube("plain", [Vector3(0.4, 1.74, 0.0), Vector3(0.48, 1.74, 0.0), Vector3(0.55, 1.66, 0.0), Vector3(0.585, 1.58, 0.0)], [0.03, 0.035, 0.025, 0.006], 8)
+	for strand: int in 3:
+		_tint = _shade(hair, 0.08)
+		var spread: float = (strand - 1) * 0.035
+		_tube("plain", [
+			Vector3(-0.57, 1.18, 0.0), Vector3(-0.66, 1.17, spread * 0.5), Vector3(-0.73, 1.0, spread), Vector3(-0.745, 0.78, spread * 1.2),
+			Vector3(-0.71, 0.58, spread * 0.8)], [0.035, 0.045, 0.05, 0.042, 0.008], 8)
+	# Kain pelana dengan tepi emas, memeluk punggung sampai setengah perut.
+	for layer: int in 2:
+		_tint = Color(0.86, 0.68, 0.3) if layer == 0 else cloth
+		var reach: float = 0.19 if layer == 0 else 0.165
+		var drop: float = 1.95 if layer == 0 else 1.83
+		for flip: float in [-1.0, 1.0]:
+			_add_grid(_get_tool("plain"), 6, 20, func(u: float, v: float) -> Vector3:
+				var angle: float = (v * 2.0 - 1.0) * drop * flip
+				var lift: float = 0.014 + layer * 0.008
+				return Vector3(-0.06 + (u * 2.0 - 1.0) * reach, 1.05 + cos(angle) * (0.196 + lift), sin(angle) * (0.19 + lift)), false)
+	# Tali kekang.
+	_tint = Color(0.86, 0.68, 0.3)
+	for ring: Array in [[Vector2(0.645, 1.435), Vector2(0.055, 0.072)], [Vector2(0.47, 1.635), Vector2(0.073, 0.098)]]:
+		var turn: Basis = Basis(Vector3.BACK, -2.2)
+		var middle: Vector2 = ring[0]
+		var size: Vector2 = ring[1]
+		_add_grid(_get_tool("plain"), 18, 6, func(u: float, v: float) -> Vector3:
+			var bulge: float = 1.0 + cos(v * TAU) * 0.1
+			return Vector3(middle.x, middle.y, 0.0) + turn * Vector3(
+				sin(v * TAU) * 0.012, cos(u * TAU) * size.y * bulge, sin(u * TAU) * size.x * bulge), false)
+
+
+func _add_hoof(place: Vector3, tilt: float, stone: Color) -> void:
+	_tint = stone.darkened(0.55)
+	_turned("plain", Transform3D(Basis(Vector3.BACK, tilt), place), [
+		Vector2(0.002, 0.0), Vector2(0.056, 0.0), Vector2(0.05, 0.045), Vector2(0.038, 0.08), Vector2(0.002, 0.082)], 12)

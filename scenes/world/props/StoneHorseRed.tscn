@@ -1,14 +1,9 @@
 [gd_scene format=3]
 
-[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/chamfer_70_560_90.res" id="detail_1"]
-[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/chamfer_50_130_40.res" id="detail_2"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/prop_stone_horse_red.res" id="horse"]
 [sub_resource type="StandardMaterial3D" id="Stone"]
 albedo_color = Color(0.55, 0.56, 0.6, 1)
 roughness = 0.9
-
-[sub_resource type="StandardMaterial3D" id="Cloth"]
-albedo_color = Color(0.66, 0.16, 0.14, 1)
-roughness = 0.8
 
 [sub_resource type="CylinderMesh" id="Plinth"]
 material = SubResource("Stone")
@@ -24,52 +19,6 @@ bottom_radius = 0.64
 height = 0.08
 radial_segments = 20
 
-[sub_resource type="CapsuleMesh" id="Body"]
-material = SubResource("Stone")
-radius = 0.21
-height = 0.92
-radial_segments = 14
-rings = 5
-
-[sub_resource type="CapsuleMesh" id="Neck"]
-material = SubResource("Stone")
-radius = 0.125
-height = 0.66
-radial_segments = 14
-rings = 5
-
-[sub_resource type="CapsuleMesh" id="Head"]
-material = SubResource("Stone")
-radius = 0.095
-height = 0.46
-radial_segments = 14
-rings = 5
-
-[sub_resource type="CapsuleMesh" id="Tail"]
-material = SubResource("Stone")
-radius = 0.05
-height = 0.5
-radial_segments = 14
-rings = 5
-
-[sub_resource type="CylinderMesh" id="Leg"]
-material = SubResource("Stone")
-top_radius = 0.075
-bottom_radius = 0.05
-height = 0.52
-radial_segments = 20
-
-[sub_resource type="CylinderMesh" id="ClothMesh"]
-material = SubResource("Cloth")
-top_radius = 0.235
-bottom_radius = 0.235
-height = 0.36
-radial_segments = 16
-
-[sub_resource type="BoxMesh" id="B_ClothSide_036034003"]
-material = SubResource("Cloth")
-size = Vector3(0.36, 0.34, 0.03)
-
 [sub_resource type="BoxShape3D" id="Shape"]
 size = Vector3(1.3, 1.6, 1.3)
 
@@ -83,64 +32,8 @@ mesh = SubResource("Plinth")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.34, 0)
 mesh = SubResource("PlinthTop")
 
-[node name="Body" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.0000, -1.0000, 0, 1.0000, 0.0000, 0, 0, 0, 1, 0, 0.98, 0)
-mesh = SubResource("Body")
-
-[node name="Neck" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.8253, 0.5646, 0, -0.5646, 0.8253, 0, 0, 0, 1, 0.46, 1.28, 0)
-mesh = SubResource("Neck")
-
-[node name="Head" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.4085, -0.9128, 0, 0.9128, 0.4085, 0, 0, 0, 1, 0.74, 1.44, 0)
-mesh = SubResource("Head")
-
-[node name="Mane" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.8253, 0.5646, 0, -0.5646, 0.8253, 0, 0, 0, 1, 0.36, 1.36, 0)
-mesh = ExtResource("detail_1")
-surface_material_override/0 = SubResource("Stone")
-
-[node name="Tail" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.9611, 0.2764, 0, -0.2764, 0.9611, 0, 0, 0, 1, -0.5, 0.86, 0)
-mesh = SubResource("Tail")
-
-[node name="Leg0" type="MeshInstance3D" parent="."]
-transform = Transform3D(1.0000, -0.0000, 0, 0.0000, 1.0000, 0, 0, 0, 1, 0.32, 0.62, 0.12)
-mesh = SubResource("Leg")
-
-[node name="Leg1" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.9394, -0.3429, 0, 0.3429, 0.9394, 0, 0, 0, 1, 0.4, 0.62, -0.12)
-mesh = SubResource("Leg")
-
-[node name="Leg2" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.9968, 0.0799, 0, -0.0799, 0.9968, 0, 0, 0, 1, -0.3, 0.62, 0.12)
-mesh = SubResource("Leg")
-
-[node name="Leg3" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.9950, -0.0998, 0, 0.0998, 0.9950, 0, 0, 0, 1, -0.36, 0.62, -0.12)
-mesh = SubResource("Leg")
-
-[node name="Ear0" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 1.6, 0.05)
-mesh = ExtResource("detail_2")
-surface_material_override/0 = SubResource("Stone")
-
-[node name="Ear1" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 1.6, -0.05)
-mesh = ExtResource("detail_2")
-surface_material_override/0 = SubResource("Stone")
-
-[node name="Cloth" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.0000, -1.0000, 0, 1.0000, 0.0000, 0, 0, 0, 1, -0.02, 0.99, 0)
-mesh = SubResource("ClothMesh")
-
-[node name="ClothSide0" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02, 0.86, 0.225)
-mesh = SubResource("B_ClothSide_036034003")
-
-[node name="ClothSide1" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02, 0.86, -0.225)
-mesh = SubResource("B_ClothSide_036034003")
+[node name="Horse" type="MeshInstance3D" parent="."]
+mesh = ExtResource("horse")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)

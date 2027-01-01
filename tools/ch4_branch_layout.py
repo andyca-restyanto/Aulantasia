@@ -255,6 +255,23 @@ def ends(theme, room):
     return result
 
 
+def main_exits(theme, room, last):
+    """Jalan utama Chapter 5 dan 6: {sisi: (layar seberang, nama spawn di seberang)} untuk layar utama `room`. Bawaannya
+    barat-timur; sambungan antara dua nomor di `links` menggantinya (terowongan utara digambar `cliff_path()` sendiri)."""
+    links = BRANCHES.get(theme, {}).get("links", [])
+    turned = {tuple(sorted((first[0], second[0]))) for first, second, _ in links if isinstance(first[0], int) and isinstance(second[0], int)}
+    exits = {}
+    if room > 1 and (room - 1, room) not in turned:
+        exits["W"] = (room - 1, "from_east")
+    if room < last and (room, room + 1) not in turned:
+        exits["E"] = (room + 1, "from_west")
+    for side, other, spawn, _ in ends(theme, room):
+        if isinstance(side, str) and isinstance(other, int):
+            assert side not in exits, (theme, room, side)
+            exits[side] = (other, spawn)
+    return exits
+
+
 def door_spawns(theme, room):
     """Titik kembali di depan tiap pintu utara `room`, termasuk pintu keluar kota (`from_town`)."""
     north, spawns = room_north(theme, room), {}

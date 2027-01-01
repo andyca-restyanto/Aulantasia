@@ -279,7 +279,7 @@ Maelis muncul di Willowmere, menengahi di Palmreach, dan mengaku di sana. Ia **b
 
 ## 7. Dungeon dan bos
 
-Tiap dungeon punya enam layar utama dan dua cabang opsional, dengan pola yang sama seperti dungeon Chapter 4: satu api unggun pemulih, satu teka-teki, satu jalan pintas ke luar. Layar pertama dan kedua cabangnya dimasuki dari bawah.
+Tiap dungeon punya enam layar utama dan dua cabang opsional, dengan pola yang sama seperti dungeon Chapter 4: satu api unggun pemulih, satu teka-teki, satu jalan pintas bertuas. Susunan layarnya berbeda di tiap dungeon (`links` di `tools/build_ch5_dungeons.py`), begitu juga bentuk tiap layarnya. Hanya dungeon yang menempel di kota (Bendungan Kayu Hanyut, Lorong Seribu Palu, Galangan Karang, Benteng Gagak) yang punya palka kedua ke kotanya; empat yang lain hanya lewat layar pertama.
 
 Dungeon kota 2, 3, 4, dan 5 berada di luar kota, di Peta Benua Selatan: pemain harus keluar dari kota dan berjalan ke sana. Setelah bosnya kalah, cerita mengembalikan pemain ke kota.
 

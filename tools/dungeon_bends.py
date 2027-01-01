@@ -1,10 +1,16 @@
-"""Membelokkan layar dungeon Chapter 4 dan 5.
+"""Membentuk jalur layar dungeon Chapter 4, 5, dan 6.
 
 `cliff_path()` menyusun tiap layar sebagai satu ruang lurus barat-timur. `bend()` memotong ruang itu di beberapa
-X yang kosong, menggeser potongannya ke utara atau selatan, lalu menyambungnya dengan lorong tegak selebar 4 unit.
+X yang kosong, meletakkan potongannya di tempat baru, lalu menyambungnya dengan lorong selebar 4 unit. Bentuk tiap
+sambungan dipilih dari `SHAPES`, dan susunannya tidak pernah sama di satu dungeon:
+- `step`: lorong tegak; ruang berikutnya di kanan atas atau kanan bawah.
+- `dogleg`: lorong tegak, mendatar, lalu tegak lagi ke arah yang sama.
+- `hump`: naik (atau turun), mendatar, lalu kembali, mengitari dinding.
+- `stack`: ruang berikutnya tepat di atas atau di bawah ruang ini, dicapai lewat lorong yang berbalik arah.
+- `ring`: lorong bercabang dua mengelilingi pulau batu, lalu menyatu lagi.
 Isi tiap potongan ikut bergeser utuh, jadi teka-teki, bos, dan pintu tetap ditulis dalam koordinat ruang lurus.
-Tanah, jalan, pagar, tebing, dan batas kamera dibuat ulang mengikuti bentuk barunya; peti dipindah ke ceruk buntu di
-ujung lorong bila tidak ada penghalang di antaranya.
+Tanah, jalan, pagar, tebing, dan batas kamera dibuat ulang mengikuti bentuk barunya; peti dipindah ke ceruk buntu
+bila tidak ada penghalang di antaranya.
 
 `spawns` di `maps.json` harus dilewatkan `map_spawns()` dengan `Plan` yang sama.
 """
@@ -21,6 +27,14 @@ ENTRY_VERGE = 1.6       # daratan di kiri dan kanan lorong masuk
 BASE_DEPTH = 14.0       # daratan di belakang dinding utara
 SIDE_DEPTH = 8.0        # daratan di luar tepi barat dan timur
 WATER_Y = -0.5
+APART = 3.0             # jarak terdekat dua bagian jalur yang tidak bersambungan
+SHAPES = ("step", "dogleg", "hump", "stack", "ring")
+MAX_WIDTH, MAX_DEPTH = 86.0, 52.0
+# Titik simpan di dalam dungeon: (letak di ruang lurus, letak di peta). Letaknya di peta tidak boleh berubah, karena
+# simpanan pemain mencatat posisinya.
+ANCHORS = {"ForestBeacon1": ((3.4, -2.6), (5.4, -24.6)), "HillBeacon1": ((3.4, -2.6), (5.4, 0.3)), "CoastBeacon1": ((3.4, -2.6), (5.4, -1.6))}
+# Bentuk yang sudah dipakai: per tema (tidak boleh terulang) dan seluruhnya (dihindari).
+USED = {}
 ROAD = 0.5
 MIN_ROOM, MIN_END = 6.5, 6.0
 
@@ -48,6 +62,10 @@ KEEP = {"SevenTowers2": (-3.2, 11.2), "SevenTowers4": (-5.2, 13.2), "SealedGrana
         "InnerWorkshop5": (-7.8, 4.6), "InnerWorkshop6": (3.4, 10.6),
         "ForestBeacon4": (-8.4, 6.4), "HillBeacon4": (-8.4, 6.4), "CoastBeacon4": (-8.4, 6.4),
         "LowerCanal5": (-9.2, 6.4), "LowerCanal6": (2.0, 10.6)}
+
+
+# Isi lorong masuk selatan: jaraknya dari ujung lorong.
+SOUTH_PARTS = {"SouthExit": 0.6, "SouthBar": 0.1, "SouthBarLocked": 1.3}
 
 
 def tidy(value):
@@ -95,6 +113,7 @@ class Plan:
     def __init__(self, cuts, rooms):
         self.cuts, self.rooms = cuts, rooms
         self.entry = None  # titik masuk selatan (x, z) di bentuk barunya
+        self.walked = 0.0  # panjang semua lorong di antara ruang
 
     def index(self, x):
         return sum(x > cut for cut in self.cuts)
@@ -105,8 +124,7 @@ class Plan:
 
     def length_ratio(self):
         before = self.rooms[-1][1] - self.rooms[0][0]
-        walked = sum(abs(b[3] - a[3]) for a, b in zip(self.rooms, self.rooms[1:]))
-        return (before + walked + CORRIDOR * len(self.cuts)) / before
+        return (before + self.walked) / before
 
 
 def map_spawns(plan, spawns):
@@ -166,23 +184,183 @@ def choose_cuts(name, half, things, rng):
     return []
 
 
-def signs(count, rng, goes_up=False):
-    options = {1: [(1,), (-1,)], 2: [(1, -1), (-1, 1), (1, 1), (-1, -1)], 3: [(1, -1, 1), (-1, 1, -1), (1, 1, -1), (-1, -1, 1), (1, -1, -1), (-1, 1, 1)]}
-    # Dengan jalan masuk selatan, ruang kedua selalu di utara supaya sisi bawahnya bebas.
-    return rng.choice([o for o in options[count] if o[0] < 0] if goes_up else options[count])
+def grown(rect, by):
+    return (rect[0] - by, rect[1] + by, rect[2] - by, rect[3] + by)
 
 
-def entry_x(name, room, things, files):
-    """X lorong masuk selatan di ruang pertama: sedekat mungkin ke 3 unit dari tepi baratnya, tanpa benda di mulutnya."""
-    wanted = room[0] + 3.0
+def strip_rect(start, end, half=CORRIDOR / 2):
+    """Persegi di sekeliling ruas tegak atau mendatar."""
+    (x0, x1), (z0, z1) = sorted((start[0], end[0])), sorted((start[1], end[1]))
+    return (x0 - half, x1 + half, z0 - half, z1 + half)
+
+
+def route(shape, sign, a, width, top, bottom, rng):
+    """Sambungan dari ruang `a` = (tepi kiri, tepi kanan, utara, selatan, z jalan) ke ruang selebar `width` yang tepinya
+    `top` dan `bottom` dari jalannya; `sign` -1 ke utara. Mengembalikan (tepi kiri ruang baru, z jalannya, garis tengah
+    lorong, perseginya, ceruk yang mungkin: (persegi, titik peti), pulau)."""
+    left, right, a_top, a_bottom, road = a
+    x, lines, islands = right + 2, [], []
+    if shape == "step":
+        gap = rng.choice((2.0, 4.0, 6.0))
+        z = road + (a_bottom - road - top + gap if sign > 0 else a_top - road - bottom - gap)
+        start = right + 4
+        lines = [[(x, road), (x, z)]]
+    elif shape in ("dogleg", "hump"):
+        first, second, run = rng.choice((6.0, 7.5, 9.0)), rng.choice((6.0, 7.5, 9.0)), rng.choice((7.5, 9.0, 11.0))
+        middle = road + sign * first
+        z = middle + sign * second * (1 if shape == "dogleg" else -1)
+        start = x + run + 2
+        lines = [[(x, road), (x, middle), (x + run, middle), (x + run, z)]]
+    elif shape == "stack":
+        middle = a_top - 3.4 - 2 if sign < 0 else a_bottom + 3.4 + 2
+        z = middle - 2 - 3.4 - bottom if sign < 0 else middle + 2 + 3.4 - top
+        shift = rng.uniform(1.0, max(1.2, (right - left) * 0.7))
+        start = left + round(shift, 1)
+        lines = [[(x, road), (x, middle), (start - 2, middle), (start - 2, z)]]
+    else:
+        run = rng.choice((9.0, 10.0, 11.0))
+        low, high = {-1: (-8.0, 0.0), 1: (0.0, 8.0), 0: (-4.0, 4.0)}[sign]
+        z = road + {-1: -8.0, 1: 8.0, 0: 0.0}[sign]
+        start = x + run + 2
+        lines = [[(x, road), (x, road + low), (x + run, road + low), (x + run, z)],
+                 [(x, road), (x, road + high), (x + run, road + high), (x + run, z)]]
+        islands = [(x + run / 2, road + (low + high) / 2, run - 4, 4.0)]
+    rects = []
+    for line in lines:
+        for p, q in zip(line, line[1:]):
+            rect = tuple(round(v, 3) for v in strip_rect(p, q))
+            if p != q and rect not in rects:
+                rects.append(rect)
+    far_x = [r for r in rects if r[1] - r[0] > CORRIDOR + 0.1]
+    # Ceruk menyambung dari ujung lorong tegaknya sendiri; `near` lorong di sisi ruang ini, `far` di sisi ruang berikutnya.
+    near, far = ([v for r in rects if r[0] <= left_x + 0.01 and r[1] >= left_x + 3.99 for v in r[2:]] for left_x in (right, start - 4))
+    north, south = min(near) - POCKET, max(near) + POCKET
+    spurs = [((right, right + 4, north, min(near) + 1), (x, north + 1.5)), ((right, right + 4, max(near) - 1, south), (x, south - 1.5)),
+             ((start - 4, start, min(far) - POCKET, min(far) + 1), (start - 2, min(far) - POCKET + 1.5)),
+             ((start - 4, start, max(far) - 1, max(far) + POCKET), (start - 2, max(far) + POCKET - 1.5))]
+    if shape == "stack":
+        lane = far_x[0]
+        spurs += [((lane[1] - 1, lane[1] + 5, lane[2], lane[3]), (lane[1] + 3.5, (lane[2] + lane[3]) / 2)),
+                  ((lane[0] - 5, lane[0] + 1, lane[2], lane[3]), (lane[0] - 3.5, (lane[2] + lane[3]) / 2))]
+    return start, z, lines, rects, spurs, islands
+
+
+def compose(frame, rooms, pocket_of, entry, gate, doors, rng):
+    """Meletakkan semua ruang dan lorongnya. Dicoba acak sampai tidak ada bagian yang bertabrakan, lalu dipilih yang
+    bentuknya paling jarang dipakai. `rooms[i]` = [x awal, x akhir, geser x, geser z, utara, selatan]; gesernya diisi di sini."""
+    theme, count = frame["theme"], len(rooms) - 1
+    own, every = USED.setdefault(theme, {}), USED.setdefault("", {})
+    # Teka-teki berwaktu membandingkan X pemain dengan X benda, jadi ruangnya tidak boleh bertumpuk.
+    shapes = ("step",) if frame["bridge"] else tuple(s for s in SHAPES if s != "stack" or frame["name"] not in KEEP)
+    best = None
+    for _ in range(600):
+        picks = [(s, rng.choice((-1, 0, 1) if s == "ring" else (-1, 1))) for s in (rng.choice(shapes) for _ in range(count))]
+        if sum(s == "stack" for s, _ in picks) > 1 or sum(s in ("dogleg", "hump") for s, _ in picks) > 2:
+            continue
+        key = tuple(picks)
+        cost = (own.get(key, 0) * 100 + every.get(key, 0) * 10 + sum(own.get(s, 0) for s, _ in picks) / count
+                + (4 if count > 1 and len(set(picks)) == 1 else 0) + rng.random())
+        if best and cost >= best[0]:
+            continue
+        first = rooms[0]
+        placed = [(first[0], first[1], first[4], first[5], ROAD)]
+        offsets, lanes, groups, spurs_of, islands = [(0.0, 0.0)], [], [[placed[0][:4]]], [], []
+        for (shape, sign), room in zip(picks, rooms[1:]):
+            start, z, lines, rects, spurs, isles = route(shape, sign, placed[-1], room[1] - room[0], room[4] - ROAD, room[5] - ROAD, rng)
+            offsets.append((round(start - room[0], 3), round(z - ROAD, 3)))
+            dx, dz = offsets[-1]
+            placed.append((start, room[1] + dx, room[4] + dz, room[5] + dz, z))
+            lanes.append((lines, rects))
+            groups += [list(rects), [placed[-1][:4]]]
+            spurs_of.append(spurs)
+            islands += isles
+        # Ruang di luar pintu: lorong masuk selatan, pintu samping, dan mulut terowongan.
+        extra = []
+        if entry is not None:
+            x, low = entry + offsets[gate][0], placed[gate][3]
+            extra.append((2 * gate, (x - 3.6, x + 3.6, low, low + ENTRY_LENGTH + 8)))
+        for index, used, sign in ((0, frame["west"], -1), (-1, frame["east"], 1)):
+            if used:
+                edge, road = placed[index][0 if sign < 0 else 1], placed[index][4]
+                extra.append((0 if sign < 0 else len(groups) - 1, (*sorted((edge, edge + sign * 7.0)), road - 2.1, road + 2.1)))
+        for k, x0, x1 in doors:
+            dx, dz = offsets[k]
+            extra.append((2 * k, (x0 + dx, x1 + dx, placed[k][2] - 4.0, placed[k][2])))
+        flat = [(k, r) for k, group in enumerate(groups) for r in group]
+        if any(j - i >= 2 and overlaps(p, q, APART) for i, p in flat for j, q in flat):
+            continue
+        if any(overlaps(p, q, 0.3) for i, p in extra for j, q in flat if i != j):
+            continue
+        if any(overlaps(p, q, 0.3) for n, (i, p) in enumerate(extra) for j, q in extra[n + 1:]):
+            continue
+        pockets, failed = {}, False
+        for k in pocket_of:
+            options = list(spurs_of[k])
+            rng.shuffle(options)
+            for rect, spot in options:
+                body = (rect[0], rect[1], rect[2] + 1.05, rect[3]) if spot[1] > (rect[2] + rect[3]) / 2 and rect[1] - rect[0] < 4.1 else (
+                    (rect[0], rect[1], rect[2], rect[3] - 1.05) if rect[1] - rect[0] < 4.1 else
+                    (rect[0] + 1.05, rect[1], rect[2], rect[3]) if spot[0] > (rect[0] + rect[1]) / 2 else (rect[0], rect[1] - 1.05, rect[2], rect[3]))
+                # Ceruk boleh menempel di lorongnya dan di sisi kedua ruangnya, tetapi tidak boleh menyentuh yang lain.
+                if any(overlaps(body, r, -0.01 if abs(j - (2 * k + 1)) == 1 else APART) for j, r in flat if j != 2 * k + 1) or any(
+                        overlaps(body, r, 0.3) for _, r in extra) or any(overlaps(grown((spot[0], spot[0], spot[1], spot[1]), 1.4), r) for j, r in flat):
+                    continue
+                if any(overlaps(body, r[0], APART) for r in pockets.values()):
+                    continue
+                pockets[k] = (rect, spot)
+                break
+        failed = len(pockets) < len(pocket_of)
+        everything = [r for _, r in flat] + [p[0] for p in pockets.values()]
+        spans = (min(r[0] for r in everything), max(r[1] for r in everything), min(r[2] for r in everything), max(r[3] for r in everything))
+        if spans[1] - spans[0] > MAX_WIDTH or spans[3] - spans[2] > MAX_DEPTH:
+            continue
+        cost += 30 * failed
+        # Ambang pintu dan mulut terowongan ikut, karena dua bagian yang hanya bersentuhan di sudut tidak punya tepi yang jelas.
+        sills = [(*sorted((placed[i][e], placed[i][e] + sign * 1.4)), placed[i][4] - 1.6, placed[i][4] + 2.6)
+                 for i, e, used, sign in ((0, 0, frame["west"], -1), (-1, 1, frame["east"], 1)) if used]
+        sills += [((r[0] + r[1]) / 2 - 1.2, (r[0] + r[1]) / 2 + 1.2, r[3] - 1.7, r[3]) for (_, r), (_, kind, is_tunnel)
+                  in zip(extra[len(extra) - len(doors):], frame["doors"]) if is_tunnel]
+        if entry is not None:
+            x, low = entry + offsets[gate][0], placed[gate][3]
+            sills.append((x - 2, x + 2, low, low + ENTRY_LENGTH))
+        try:
+            loops = outline([tuple(round(v, 3) for v in r) for r in everything + sills])
+        except AssertionError:
+            continue
+        assert len(loops) <= 1 + len(islands), f"{frame['name']}: ada bagian yang terpisah {key}"
+        if best is None or cost < best[0]:
+            best = (cost, key, offsets, lanes, pockets, islands, spans)
+    if best is None:
+        return None
+    _, key, offsets, lanes, pockets, islands, spans = best
+    own[key] = own.get(key, 0) + 1
+    every[key] = every.get(key, 0) + 1
+    for shape, _ in key:
+        own[shape] = own.get(shape, 0) + 1
+    # Ditengahkan, supaya lantai fisiknya cukup untuk bentuk apa pun.
+    mx, mz = -round((spans[0] + spans[1]) / 2, 1), -round((spans[2] + spans[3]) / 2, 1)
+    if frame["name"] in ANCHORS:
+        (x, z), (to_x, to_z) = ANCHORS[frame["name"]]
+        k = sum(x > room[1] for room in rooms)
+        mx, mz = to_x - x - offsets[k][0], to_z - z - offsets[k][1]
+    move = lambda r: (round(r[0] + mx, 3), round(r[1] + mx, 3), round(r[2] + mz, 3), round(r[3] + mz, 3))
+    for room, (dx, dz) in zip(rooms, offsets):
+        room[2], room[3] = round(dx + mx, 3), round(dz + mz, 3)
+    lanes = [([[(x + mx, z + mz) for x, z in line] for line in lines], [move(r) for r in rects]) for lines, rects in lanes]
+    pockets = {k: (move(r), (round(x + mx, 3), round(z + mz, 3))) for k, (r, (x, z)) in pockets.items()}
+    return key, lanes, pockets, [(x + mx, z + mz, w, d) for x, z, w, d in islands]
+
+
+def entry_x(room, things, files, from_east=False):
+    """X lorong masuk selatan di `room`: sedekat mungkin ke 3 unit dari tepi barat (atau timur) nya, tanpa benda di mulutnya."""
+    wanted = room[1] - 3.0 if from_east else room[0] + 3.0
     options = [room[0] + 2.4 + k / 5 for k in range(int((room[1] - room[0] - 4.8) * 5) + 1)]
     free = [x for x in options if not any(n.z > 1.4 and abs(n.x - x) < 2.0 + half_width(n, files) for n in things)]
-    assert free, f"{name}: tidak ada tempat untuk jalan masuk selatan"
-    return min(free, key=lambda x: abs(x - wanted))
+    return min(free, key=lambda x: abs(x - wanted), default=None)
 
 
 def outline(rects):
-    """Sisi luar gabungan persegi: (titik awal, titik akhir, normal ke luar), dan satu garis tertutup searah jarum jam."""
+    """Sisi luar gabungan persegi: satu garis tertutup untuk tepi luarnya, dan satu lagi untuk tiap pulau di dalamnya."""
     xs, zs = sorted({v for r in rects for v in r[:2]}), sorted({v for r in rects for v in r[2:]})
 
     def inside(i, j):
@@ -202,15 +380,16 @@ def outline(rects):
                 if not inside(ni, nj):
                     assert start not in steps, "ruang hanya bersinggungan di sudut"
                     steps[start] = end
-    first = min(steps)
-    loop, point = [first], steps[first]
-    while point != first:
-        loop.append(point)
-        point = steps[point]
-    assert len(loop) == len(steps), "ruang tidak menyambung"
-    corners = [p for k, p in enumerate(loop)
-               if not ((loop[k - 1][0] == p[0] == loop[(k + 1) % len(loop)][0]) or (loop[k - 1][1] == p[1] == loop[(k + 1) % len(loop)][1]))]
-    return corners
+    loops = []
+    while steps:
+        first = min(steps)
+        loop, point = [first], steps.pop(first)
+        while point != first:
+            loop.append(point)
+            point = steps.pop(point)
+        loops.append([p for k, p in enumerate(loop) if not (
+            (loop[k - 1][0] == p[0] == loop[(k + 1) % len(loop)][0]) or (loop[k - 1][1] == p[1] == loop[(k + 1) % len(loop)][1]))])
+    return loops
 
 
 def bend(scene, land, patch, water, xf):
@@ -265,34 +444,36 @@ def bend(scene, land, patch, water, xf):
             bottom = min(south, max([3.0] + [n.z + 1.0 for n in own]))
             top, bottom = tidy(round(top, 1)), tidy(round(bottom, 1))
         rooms.append([x0, x1, 0.0, 0.0, top, bottom])
-    direction = signs(len(cuts), rng, frame.get("entry"))
-    for k, sign in enumerate(direction):
-        a, b = rooms[k], rooms[k + 1]
-        gap = rng.choice((2.0, 3.0, 4.0))
-        b[2] = a[2] + CORRIDOR
-        b[3] = round(a[3] + (a[5] - b[4] + gap if sign > 0 else a[4] - b[5] - gap), 1)
-    middle = CORRIDOR * len(cuts) / 2
-    for room in rooms:
-        room[2] -= middle
+    others = [n for n in moved if n.name not in ("SouthExit", "SouthBar", "SouthBarLocked") and not n.name.startswith("Pebble")
+              and id(n) not in pocketed and not is_lamp(n)]
+    # Jalan masuk selatan di ruang yang berseberangan dengan pintu keluarnya, atau di tengah bila pintunya di kedua sisi.
+    gate, entry, last = 0, None, len(rooms) - 1
+    if frame.get("entry"):
+        wanted = 0 if not frame["west"] else last if not frame["east"] else last / 2
+        for gate in sorted(range(last + 1), key=lambda k: abs(k - wanted)):
+            entry = entry_x(rooms[gate], others, files, gate == last)
+            if entry is not None:
+                break
+        assert entry is not None, f"{name}: tidak ada tempat untuk jalan masuk selatan"
+    wide_doors = {"mine": 4.2, "stone": 2.0}
+    doors = [(sum(x > cut for cut in cuts), x - wide_doors[kind], x + wide_doors[kind]) for x, kind, _ in frame["doors"]]
+    composed = compose(frame, rooms, pocket_of, entry, gate, doors, rng)
+    assert composed, f"{name}: tidak ada bentuk yang muat"
+    key, lanes, pocket_at, islands = composed
+    frame["shape"] = key
     plan = Plan(cuts, [tuple(r) for r in rooms])
+    plan.walked = sum(abs(q[0] - p[0]) + abs(q[1] - p[1]) for lines, _ in lanes for p, q in zip(lines[0], lines[0][1:]))
 
     # Bentuk yang bisa diinjak.
     boxes = [(r[0] + r[2], r[1] + r[2], round(r[4] + r[3], 3), round(r[5] + r[3], 3)) for r in rooms]
-    corridors, pockets = [], []
-    for k, cut in enumerate(cuts):
-        a, b = rooms[k], rooms[k + 1]
-        x0 = cut + a[2]
-        low, high = min(a[3], b[3]) + ROAD - 2, max(a[3], b[3]) + ROAD + 2
-        if k in pocket_of:
-            low = min(a[3] + a[4], b[3] + b[4]) - POCKET
-            pockets.append((pocket_of[k], x0 + CORRIDOR / 2, low + 1.5))
-        corridors.append((x0, x0 + CORRIDOR, round(low, 3), round(high, 3)))
+    corridors = [r for _, rects in lanes for r in rects] + [rect for rect, _ in pocket_at.values()]
+    pockets = [(pocket_of[k], *spot) for k, (_, spot) in pocket_at.items()]
+    pocketed = {id(chest) for chest, _, _ in pockets}
     caps, mouths, quiet = [], [], []
     entries = []
     if frame.get("entry"):
-        x = entry_x(name, rooms[0], [n for n in moved if n.name != "SouthExit" and not n.name.startswith("Pebble")
-                                     and id(n) not in pocketed and not is_lamp(n)], files) + rooms[0][2]
-        top = boxes[0][3]
+        x = entry + rooms[gate][2]
+        top = boxes[gate][3]
         entries.append(tuple(round(v, 3) for v in (x - 2, x + 2, top, top + ENTRY_LENGTH)))
         caps.append((x - 2, x + 2, top + ENTRY_LENGTH, top + ENTRY_LENGTH + 1.4))
         plan.entry = (round(x, 3), round(top + ENTRY_LENGTH - ENTRY_STEP, 3))
@@ -303,7 +484,7 @@ def bend(scene, land, patch, water, xf):
             caps.append((*sorted((edge, edge + sign * 1.4)), room[3] - 1.6, room[3] + 2.6))
     for x, kind, is_tunnel in frame["doors"]:
         px, pz = plan.move(x, -north)
-        wide = {"mine": 4.2, "stone": 2.0}[kind]
+        wide = wide_doors[kind]
         if is_tunnel:
             caps.append((px - 1.2, px + 1.2, pz - 1.7, pz))
         mouths.append((px - wide, px + wide, pz - 3.4, pz))
@@ -311,14 +492,14 @@ def bend(scene, land, patch, water, xf):
             quiet.append((px - wide, px + wide, pz))
     boxes, corridors, caps = ([tuple(round(v, 3) for v in r) for r in group] for group in (boxes, corridors, caps))
     walk = boxes + corridors + entries
-    corners = outline(walk + caps)
+    loops = outline(walk + caps)
     # Dipakai `prop_spacing.clear()` supaya lampu yang digeser tetap di ruangnya.
     frame["areas"] = walk
 
     # Benda dan sekat.
     for n in moved:
-        if n.name == "SouthExit":
-            n.place(plan.entry[0], entries[0][3] - 0.6)
+        if n.name in SOUTH_PARTS:
+            n.place(plan.entry[0], entries[0][3] - SOUTH_PARTS[n.name])
         elif is_lamp(n):
             room = rooms[plan.index(n.x)]
             n.place(n.x + room[2], round(room[4] + room[3] + 0.7, 2))
@@ -340,55 +521,63 @@ def bend(scene, land, patch, water, xf):
     scene.nodes = []
     if lamp and not bridge:
         file = scene.res("PackedScene", f"res://scenes/world/props/{lamp}")
-        for k, c in enumerate(corridors, start=1):
+        corners = [min(rects, key=lambda r: (r[2], r[0])) for _, rects in lanes] + [rect for rect, _ in pocket_at.values()]
+        for k, c in enumerate(corners, start=1):
             scene.node(f'[node name="CornerLight{k}" parent="Props" instance={file}]', transform=xf(tidy(c[1] - 0.6), 0, tidy(c[2] + 0.7)))
 
-    # Tanah: tiap kolom punya satu bagian yang bisa diinjak, daratan di utaranya, lalu air di sekelilingnya.
-    x_first, x_last = boxes[0][0], boxes[-1][1]
-    columns = [(boxes[0][0] - SIDE_DEPTH, boxes[0][0], *boxes[0][2:])]
-    for k, box in enumerate(boxes):
-        if k == 0 and entries:
-            # Daratannya berlanjut ke luar pintu, sampai keluar layar.
-            e0, e1, _, e3 = entries[0]
-            # Sedikit lebih lebar dari lorongnya supaya obor di kiri dan kanan pintu tidak berdiri di air.
-            water_edges = [plan.move(c, 0)[0] + side for c in frame["channels"] for side in (-1.5, 1.5)]
-            e0 = max([box[0], e0 - ENTRY_VERGE] + [v for v in water_edges if v <= e0])
-            e1 = min([box[1], e1 + ENTRY_VERGE] + [v for v in water_edges if v >= e1])
-            columns += [c for c in ((box[0], e0, *box[2:]), (e0, e1, box[2], e3 + ENTRY_ROAD), (e1, box[1], *box[2:])) if c[1] - c[0] > 0.01]
-        else:
-            columns.append(box)
-        if k < len(corridors):
-            columns.append(corridors[k])
-    columns.append((boxes[-1][1], boxes[-1][1] + SIDE_DEPTH, *boxes[-1][2:]))
-    top_all, low_all = min(c[2] for c in columns), max([r[3] + r[5] for r in rooms] + [e[3] for e in entries] + [c[3] for c in corridors])
-    channels = [plan.move(x, 0)[0] for x in frame["channels"]]
-    center_z, deep = (top_all + low_all) / 2, low_all - top_all + 60
+    # Tanah. Tanpa sungai (`dry`) semuanya daratan; selain itu daratan di bawah jalur, kaki tebing di belakangnya, dan
+    # air di sisanya. Kanal memotong keduanya, dan airnya selalu terlihat dari ujung ke ujung.
+    back = 0.4 if bridge else 3.4 if frame["thick"] else 0.0
+    x_first, x_last = min(r[0] for r in walk), max(r[1] for r in walk)
+    top_all, low_all = min(r[2] for r in walk), max(r[3] for r in walk)
+    center_x, center_z, wide_x, deep = (x_first + x_last) / 2, (top_all + low_all) / 2, x_last - x_first + 60, low_all - top_all + 60
+    everywhere = (center_x - wide_x / 2, center_x + wide_x / 2, center_z - deep / 2, center_z + deep / 2)
+    channels, holes = [], []
+    for x in frame["channels"]:
+        k = plan.index(x)
+        cx = plan.move(x, 0)[0]
+        channels.append((k, cx))
+        below = [r[2] - back - 1.0 for r in walk if r[0] < cx + 1.5 and r[1] > cx - 1.5 and r[2] >= boxes[k][3]]
+        holes.append((cx - 1.5, cx + 1.5, boxes[k][2] - back, max(min(below + [everywhere[3]]), boxes[k][3] + 0.4)))
+    grounds = [(r[0] - 0.4, r[1] + 0.4, r[2] - back, r[3] + 0.4) for r in boxes + corridors]
+    for e in entries:
+        # Daratannya berlanjut ke luar pintu, sampai keluar layar.
+        grounds.append((e[0] - ENTRY_VERGE, e[1] + ENTRY_VERGE, e[2], e[3] + ENTRY_ROAD))
+    for c in caps:
+        if c[3] - c[2] > 4:
+            side = (c[0] - SIDE_DEPTH, c[1]) if c[0] < boxes[0][0] else (c[0], c[1] + SIDE_DEPTH)
+            grounds.append((*side, c[2] - 0.4, c[3] + 0.4))
+    bases = [] if bridge else [(r[0] - SIDE_DEPTH, r[1] + SIDE_DEPTH, r[2] - back - BASE_DEPTH, r[3] + 0.4) for r in boxes + corridors]
     if frame["dry"]:
-        land(scene, "LandMain", 0, tidy(center_z), tidy(x_last - x_first + 60), tidy(deep), frame["land"])
-    else:
-        water(scene, "River", 0, tidy(center_z), tidy(x_last - x_first + 60), tidy(deep), shores="Vector4(0, 0, 0, 0)")
+        grounds, bases = [everywhere], []
+    if holes or not frame["dry"]:
+        water(scene, "River", tidy(center_x), tidy(center_z), tidy(wide_x), tidy(deep), shores="Vector4(0, 0, 0, 0)")
         scene.nodes[-1] = scene.nodes[-1].replace("-0.428", str(WATER_Y))
-        for k, (x0, x1, z0, z1) in enumerate(columns, start=1):
-            cut_here = [c for c in channels if x0 < c < x1]
-            borders = [x0] + [v for c in cut_here for v in (c - 1.5, c + 1.5)] + [x1]
-            back = z0 - (0.4 if bridge else 0.0 if not frame["thick"] else 3.4)
-            for part, (p0, p1) in enumerate(zip(borders[::2], borders[1::2])):
-                land(scene, f"LandMain{k}{'abcd'[part]}", tidy((p0 + p1) / 2), tidy((back + z1 + 0.4) / 2), tidy(p1 - p0), tidy(z1 + 0.4 - back), frame["land"])
-            if not bridge:
-                land(scene, f"CliffBase{k}", tidy((x0 + x1) / 2), tidy(back - BASE_DEPTH / 2), tidy(x1 - x0), BASE_DEPTH, frame["base"])
+    for kind, tiles in tile(holes, grounds, bases).items():
+        for k, (x0, x1, z0, z1) in enumerate(tiles, start=1):
+            land(scene, f"{kind}{k}", tidy((x0 + x1) / 2), tidy((z0 + z1) / 2), tidy(x1 - x0), tidy(z1 - z0), frame["land" if kind == "LandMain" else "base"])
     for k, room in enumerate(rooms):
-        x0 = room[0] + room[2] - (1.0 if k == 0 else CORRIDOR / 2 + 1.5)
-        x1 = room[1] + room[2] + (1.0 if k == len(rooms) - 1 else CORRIDOR / 2 + 1.5)
-        own = sorted(c for c in channels if x0 < c < x1)
+        x0 = room[0] + room[2] - (1.0 if k == 0 else 0.5)
+        x1 = room[1] + room[2] + (1.0 if k == len(rooms) - 1 else 0.5)
+        own = sorted(c for index, c in channels if index == k)
         borders = [x0] + [v for c in own for v in (c - 1.5, c + 1.5)] + [x1]
         for part, (p0, p1) in enumerate(zip(borders[::2], borders[1::2])):
             patch(scene, f"Road{k + 1}{'abcd'[part]}", frame["road"], tidy((p0 + p1) / 2), tidy(room[3] + ROAD), tidy(p1 - p0), 3.0)
-    for k, c in enumerate(corridors, start=1):
-        z0, z1 = c[2] + 0.5, c[3] - 0.5
-        patch(scene, f"RoadTurn{k}", frame["road"], tidy((c[0] + c[1]) / 2), tidy((z0 + z1) / 2), 3.0, tidy(z1 - z0), y=0.014)
+    # Tiap ruas lorong punya tingginya sendiri, karena ujungnya saling menumpuk.
+    turns = []
+    for lines, _ in lanes:
+        for line in lines:
+            turns += [strip_rect(p, q, 1.5) for p, q in zip(line, line[1:]) if p != q]
+    for k, r in enumerate(dict.fromkeys(turns), start=1):
+        patch(scene, f"RoadTurn{k}", frame["road"], tidy((r[0] + r[1]) / 2), tidy((r[2] + r[3]) / 2), tidy(r[1] - r[0]), tidy(r[3] - r[2]), y=round(0.012 + 0.002 * (k % 7), 3))
+    rock = scene.res("PackedScene", "res://scenes/world/props/Rock.tscn")
+    for k, (x, z, w, d) in enumerate(islands, start=1):
+        for part, dx in enumerate((-w / 4, w / 4)):
+            scene.node(f'[node name="Island{k}{"ab"[part]}" parent="Props" instance={rock}]',
+                       transform=xf(tidy(round(x + dx, 2)), 0, tidy(round(z + rng.uniform(-0.3, 0.3), 2)), rng.uniform(0, 360), round(rng.uniform(1.0, 1.3), 2)))
     for e in entries:
-        z0, z1 = rooms[0][3] + ROAD, e[3] + ENTRY_ROAD
-        patch(scene, "RoadEntry", frame["road"], tidy((e[0] + e[1]) / 2), tidy((z0 + z1) / 2), 3.0, tidy(z1 - z0), y=0.014)
+        z0, z1 = rooms[gate][3] + ROAD, e[3] + ENTRY_ROAD
+        patch(scene, "RoadEntry", frame["road"], tidy((e[0] + e[1]) / 2), tidy((z0 + z1) / 2), 3.0, tidy(z1 - z0), y=0.028)
         file = scene.res("PackedScene", f"res://scenes/world/props/{lamp or 'Torch.tscn'}")
         for side, x in (("W", e[0] - 0.9), ("E", e[1] + 0.9)):
             scene.node(f'[node name="GateLight{side}" parent="Props" instance={file}]', transform=xf(tidy(x), 0, tidy(e[3] + 0.9)))
@@ -399,18 +588,20 @@ def bend(scene, land, patch, water, xf):
             for side in (-0.55, 0.55):
                 bars.append((room[0] + room[2] - (0 if k == 0 else CORRIDOR / 2), room[1] + room[2] + (0 if k == len(rooms) - 1 else CORRIDOR / 2),
                              room[3] + ROAD + side - 0.05, room[3] + ROAD + side + 0.05, 0.035))
-        for k, c in enumerate(corridors):
-            z0, z1 = sorted((rooms[k][3] + ROAD, rooms[k + 1][3] + ROAD))
-            for side in (-0.55, 0.55):
-                x = (c[0] + c[1]) / 2 + side
-                bars.append((x - 0.05, x + 0.05, z0 - 0.6, z1 + 0.6, 0.036))
+        for lines, _ in lanes:
+            for p, q in zip(lines[0], lines[0][1:]):
+                across = 0 if p[1] == q[1] else 1
+                for side in (-0.55, 0.55):
+                    x0, x1, z0, z1 = strip_rect(p, q, 0.6)
+                    bars.append((x0, x1, p[1] + side - 0.05, p[1] + side + 0.05, 0.037) if not across
+                                else (p[0] + side - 0.05, p[0] + side + 0.05, z0, z1, 0.036))
         for k, (x0, x1, z0, z1, y) in enumerate(bars, start=1):
             mesh = scene.sub("BoxMesh", f"Rail{k}Mesh", material=iron, size=f"Vector3({tidy(x1 - x0)}, 0.06, {tidy(z1 - z0)})")
             scene.node(f'[node name="Rail{k}" type="MeshInstance3D" parent="Ground"]', transform=xf(tidy((x0 + x1) / 2), y, tidy((z0 + z1) / 2)), mesh=mesh)
 
-    enclose(scene, frame, corners, walk, caps, mouths, quiet, columns, rng)
+    enclose(scene, frame, loops, walk, caps, mouths, quiet, rng)
     if frame["fill"]:
-        for k, c in enumerate(boxes + corridors + entries, start=1):
+        for k, c in enumerate(boxes + [rects[0] for _, rects in lanes] + entries, start=1):
             color, energy, reach = frame["fill"]
             scene.node(f'[node name="ActorFill{k}" type="OmniLight3D" parent="."]', transform=xf(tidy((c[0] + c[1]) / 2), 4, tidy((c[2] + c[3]) / 2 + 4)),
                        light_color=color, light_energy=energy, omni_range=reach, light_cull_mask=2)
@@ -456,14 +647,45 @@ def runs(values, step):
     return groups
 
 
-def enclose(scene, frame, corners, walk, caps, mouths, quiet, columns, rng):
-    """Tabrakan satu garis mengelilingi ruang, dinding tinggi di sisi yang tidak menutupi pemain, dan pagar di sisanya."""
+def tile(holes, grounds, bases):
+    """Membagi bidang menjadi persegi yang tidak saling menumpuk: lubang didahulukan, lalu daratan, lalu kaki tebing."""
+    everything = holes + grounds + bases
+    xs, zs = sorted({round(v, 3) for r in everything for v in r[:2]}), sorted({round(v, 3) for r in everything for v in r[2:]})
+
+    def kind(x, z):
+        for name, rects in ((None, holes), ("LandMain", grounds), ("CliffBase", bases)):
+            if any(r[0] < x < r[1] and r[2] < z < r[3] for r in rects):
+                return name
+        return None
+
+    rows = []
+    for z0, z1 in zip(zs, zs[1:]):
+        row = []
+        for x0, x1 in zip(xs, xs[1:]):
+            name = kind((x0 + x1) / 2, (z0 + z1) / 2)
+            if name and row and row[-1][0] == name and row[-1][2] == x0:
+                row[-1][2] = x1
+            elif name:
+                row.append([name, x0, x1])
+        rows.append((z0, z1, [tuple(r) for r in row]))
+    result, open_tiles = {"LandMain": [], "CliffBase": []}, {}
+    for z0, z1, row in rows:
+        open_tiles = {span: start if span in open_tiles else z0 for span in row for start in (open_tiles.get(span),)}
+        for span in row:
+            result[span[0]] = [t for t in result[span[0]] if t != (span[1], span[2], open_tiles[span], z0)]
+            result[span[0]].append((span[1], span[2], open_tiles[span], z1))
+    return result
+
+
+def enclose(scene, frame, loops, walk, caps, mouths, quiet, rng):
+    """Tabrakan satu garis mengelilingi ruang (dan tiap pulau di dalamnya), dinding tinggi di sisi yang tidak menutupi pemain, dan pagar di sisanya."""
     script = scene.res("Script", "res://scripts/world/TownBoundary.gd")
     props = "res://scenes/world/props/"
     wall = frame["wall"] if frame["wall"] in PIECES else "Fence.tscn"
     fence = scene.res("PackedScene", props + frame["fence"])
-    points = ", ".join(f"{tidy(x)}, {tidy(z)}" for x, z in [*corners, corners[0]])
-    scene.node('[node name="Outline" type="Node3D" parent="Boundary"]', script=script, points=f"PackedVector2Array({points})")
+    for k, loop in enumerate(loops):
+        points = ", ".join(f"{tidy(x)}, {tidy(z)}" for x, z in [*loop, loop[0]])
+        scene.node(f'[node name="Outline{k or ""}" type="Node3D" parent="Boundary"]', script=script, points=f"PackedVector2Array({points})")
     solid = walk + caps
     count = 0
 
@@ -476,7 +698,7 @@ def enclose(scene, frame, corners, walk, caps, mouths, quiet, columns, rng):
         scene.node(f'[node name="{kind}{count}" type="Node3D" parent="Boundary"]', script=script,
                    points=f"PackedVector2Array({', '.join(str(tidy(v)) for v in ends)})", piece=piece, piece_length=tidy(length), **extra)
 
-    for start, end in zip(corners, [*corners[1:], corners[0]]):
+    for start, end in [edge for loop in loops for edge in zip(loop, [*loop[1:], loop[0]])]:
         length = math.hypot(end[0] - start[0], end[1] - start[1])
         direction = ((end[0] - start[0]) / length, (end[1] - start[1]) / length)
         outward = (direction[1], -direction[0])
@@ -522,7 +744,7 @@ def enclose(scene, frame, corners, walk, caps, mouths, quiet, columns, rng):
     reach, height, clear, spacing = kind
     clear = max(clear, 4.4 if frame["wall"] == "Cliff.tscn" else 0)
     spots = []
-    for x0, x1, z0, _ in columns:
+    for x0, x1, z0 in sorted({(r[0] - SIDE_DEPTH, r[1] + SIDE_DEPTH, r[2]) for r in walk}):
         steps = max(1, round((x1 - x0) / spacing))
         for i in range(steps):
             z = z0 - clear
