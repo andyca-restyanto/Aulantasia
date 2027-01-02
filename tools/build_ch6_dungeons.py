@@ -10,8 +10,11 @@ Jalankan dari root proyek, sesudah data peta layar utamanya ada: python tools/bu
 Sesudahnya: godot --headless --path . -s tools/build_prop_details.gd
 `spawns` dan data peta cabangnya ikut ditulis ke maps.json. Koordinat di sini koordinat ruang lurus (lihat `dungeon_bends.py`).
 """
+import heapq
 import json
+import math
 import random
+import re
 
 import build_ch4_dungeons as dungeon
 import build_ch5_dungeons as south
@@ -502,7 +505,7 @@ branch.BRANCHES["canal"] = {
         "b1": {"half": 17, "north": 5.6, "channels": [-6.0, 9.0],
                "props": [("Barrel", -11.4, 3.0, 40), ("Barrel", 0.0, 3.2, 0), ("Crate", 1.4, 3.2, 15)]},
         "b2": {"half": 16, "north": 6.4, "channels": [3.0], "partitions": [(-6.0, -6.4, -0.2)], "chest": (11.6, 2.6),
-               "note": (-1.6, -4.6, "inspect_ch6_canal_names", "RedMarker"),
+               "note": (-1.6, -4.6, "inspect_ch6_canal_names", "NameWall"),
                "props": [("Barrel", 8.0, -4.6, 0), ("FishingNet", -11.0, 3.0, 0)]},
         "b3": {"half": 11, "north": 5.4, "east": None, "encounter": False, "chest": (7.4, 2.4),
                "props": [("Crate", -4.6, -3.8, 0), ("Barrel", 7.6, -3.6, 0)]},
@@ -627,6 +630,118 @@ def build_canal_6():
     prop(s, "HideBarrel", P + "Barrel.tscn", 6.2, -3.4)
     south.wheel(s, "ChainWheel", 7.6, -3.2)
     chest(s, 6, -11.0, 2.9, CANAL_TABLE)
+    return s
+
+
+# Coretan tinta ungu Corvin di dinding utara: jaraknya sepanjang jalan, tingginya, dan jarak terjauh dindingnya dari jalan.
+INK_EVERY, INK_Y, INK_REACH = 11.0, 1.25, 7.0
+# Muka tembok batu menjorok sejauh ini ke dalam garis `Boundary`.
+INK_FACE = 0.12
+
+
+def back_walls(s):
+    """Dinding utara setelah layarnya dibelokkan: `(x awal, x akhir, z)`."""
+    walls = []
+    for text in s.nodes:
+        found = re.search(r"points = PackedVector2Array\(([^)]*)\)", text)
+        if found and 'parent="Boundary"' in text and "stonewall" in text and "Partition" not in text:
+            v = [float(n) for n in found[1].split(",")]
+            spots = list(zip(v[::2], v[1::2]))
+            walls += [(a[0], b[0], a[1]) for a, b in zip(spots, spots[1:]) if a[1] == b[1] and b[0] > a[0]]
+    return walls
+
+
+def placed_things(s):
+    """Titik semua benda di `Props` dan `Actors`, supaya coretannya tidak tertutup."""
+    spots = []
+    for text in s.nodes:
+        found = re.search(r"^transform = Transform3D\(([^)]*)\)$", text, re.M)
+        if found and re.search(r'parent="(Props|Actors)"', text) and "Pebble" not in text:
+            v = [float(n) for n in found[1].split(",")]
+            spots.append((v[9], v[11], 2.9 if "tunnelmouth" in text else 0.95))
+    return spots
+
+
+def ink_spots(s, size):
+    """Tempat kosong selebar `size` di dinding utara yang menghadap jalur yang bisa diinjak."""
+    things = placed_things(s)
+    spots = []
+    for x0, x1, z in back_walls(s):
+        x = x0 + size / 2 + 0.3
+        while x <= x1 - size / 2 - 0.3:
+            is_reachable = all(any(a[0] < side < a[1] and a[2] - 0.1 <= z + 0.6 < a[3] for a in s.frame["areas"])
+                               for side in (x - size / 2 - 0.1, x, x + size / 2 + 0.1))
+            if is_reachable and not any(abs(px - x) < wide + size / 2 - 0.5 and -1.0 < pz - z < 2.6 for px, pz, wide in things):
+                spots.append((round(x, 2), z))
+            x += 0.5
+    return spots
+
+
+def paint_arrow(s, name, x, z, turn):
+    """Satu panah di dinding utara; `turn` derajat berlawanan jarum jam dari arah kanan."""
+    if "InkMesh" not in "".join(s.subs):
+        ink = s.sub("StandardMaterial3D", "Ink", transparency=2, alpha_scissor_threshold=0.5, texture_filter=0, emission_enabled="true",
+                    albedo_texture=s.res("Texture2D", "res://assets/textures/ink_arrow.png"), emission="Color(0.42, 0.18, 0.85, 1)",
+                    emission_energy_multiplier=0.35)
+        s.sub("QuadMesh", "InkMesh", material=ink, size="Vector2(1.1, 1.1)")
+    c, k = round(math.cos(math.radians(turn))), round(math.sin(math.radians(turn)))
+    s.node(f'[node name="{name}" type="MeshInstance3D" parent="Props"]', cast_shadow=0, mesh='SubResource("InkMesh")',
+           transform=f"Transform3D({c}, {-k}, 0, {k}, {c}, 0, 0, 0, 1, {tidy(x)}, {INK_Y}, {tidy(round(z + INK_FACE, 3))})")
+
+
+def walk_line(s, start, goal):
+    """Jalur terpendek dari `start` ke `goal` di atas petak 0,5 unit, lewat tengah jalan bila bisa."""
+    cell, areas = 0.5, s.frame["areas"]
+
+    def room(i, j):
+        x, z = i * cell, j * cell
+        return max((min(x - a[0], a[1] - x, z - a[2], a[3] - z) for a in areas), default=-1)
+
+    first, last = (tuple(round(v / cell) for v in p) for p in (start, goal))
+    best, came, queue = {first: 0.0}, {}, [(0.0, first)]
+    while queue:
+        cost, here = heapq.heappop(queue)
+        if here == last:
+            break
+        for di, dj in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            there = (here[0] + di, here[1] + dj)
+            space = room(*there)
+            if space < 0 or cost + 1 + max(0, 1.6 - space) >= best.get(there, math.inf):
+                continue
+            best[there], came[there] = cost + 1 + max(0, 1.6 - space), here
+            heapq.heappush(queue, (best[there], there))
+    assert last in came, f"{s.frame['name']}: tidak ada jalan ke {goal}"
+    line = [last]
+    while line[-1] != first:
+        line.append(came[line[-1]])
+    return [(i * cell, j * cell) for i, j in reversed(line)]
+
+
+def canal_arrows(s, n):
+    """Panah Corvin dari pintu masuk sampai jalan keluar layar utama. Dipanggil setelah layarnya dibelokkan."""
+    plan, half = dungeon.PLANS[s.frame["map"]][1], s.frame["half"]
+    doors = branch.door_spawns("canal", n)
+    start = plan.entry or plan.move(-half + 4, ROAD_Z)
+    goal = plan.move(5.0, -1.5) if n == 6 else plan.move(half - 4, ROAD_Z) if n >= 4 else plan.move(doors[f"from_{n + 1}"][0], doors[f"from_{n + 1}"][2])
+    line, spots = walk_line(s, start, goal), ink_spots(s, 1.3)
+    wanted, count = 0.0, 0
+    # Layar pertama: panah pertamanya tepat di tempat rombongan membicarakannya.
+    talk = plan.move(-11.4, ROAD_Z) if n == 1 else None
+    while spots and wanted < len(line) * 0.5 - 3:
+        here = talk or line[int(wanted / 0.5)]
+        x, z = min(spots, key=lambda p: math.dist(p, here))
+        near = min(range(len(line)), key=lambda k: math.dist(line[k], (x, z + 1.6)))
+        if math.dist(line[near], (x, z)) <= INK_REACH + (2 if talk else 0) and (talk or near * 0.5 >= wanted - 4):
+            ahead = line[min(near + 9, len(line) - 1)]
+            dx, dz = ahead[0] - line[near][0], ahead[1] - line[near][1]
+            turn = (0 if dx > 0 else 180) if abs(dx) >= abs(dz) else (90 if dz < 0 else 270)
+            count += 1
+            paint_arrow(s, f"InkArrow{count}", x, z, turn)
+            spots = [p for p in spots if math.dist(p, (x, z)) > INK_EVERY * 0.6]
+        wanted = near * 0.5 + INK_EVERY if talk else wanted + INK_EVERY * 0.5 if math.dist(line[near], (x, z)) > INK_REACH else max(wanted, near * 0.5) + INK_EVERY
+        talk = None
+    assert count, f"{s.frame['name']}: tidak ada dinding untuk panahnya"
+    print("PANAH", s.frame["name"], count)
     return s
 
 
@@ -839,7 +954,7 @@ def beacon_objectives(key, riddle, boss):
 
 BEACON_OBJECTIVES = {
     "beacon_forest": beacon_objectives("forest", "Terus ke timur menuju menara. Ngengat di gerbangnya mengikuti lentera yang menyala.", "Gerbang sudah bersih. Padamkan suar di ujung timur."),
-    "beacon_hill": beacon_objectives("hill", "Terus ke timur menuju menara. Urutan tuas gerbangnya tertulis di papan.", "Gerbang sudah terbuka. Padamkan suar di ujung timur."),
+    "beacon_hill": beacon_objectives("hill", "Terus ke timur menuju menara. Petunjuk tuas gerbangnya tertulis di papan.", "Gerbang sudah terbuka. Padamkan suar di ujung timur."),
     "beacon_coast": beacon_objectives("coast", "Terus ke timur menuju menara. Gerbangnya terbuka bila air tepat di garis tiga.", "Gerbang sudah terbuka. Padamkan suar di ujung timur."),
 }
 
@@ -884,7 +999,8 @@ if __name__ == "__main__":
     for theme_id, builders in DUNGEONS.items():
         prefix_name = dungeon.THEMES[theme_id]["scene"]
         for number, build in enumerate(builders, start=1):
-            write(f"{prefix_name}{number}", dungeon.bend_screen(build()))
+            bent = dungeon.bend_screen(build())
+            write(f"{prefix_name}{number}", canal_arrows(bent, number) if theme_id == "canal" else bent)
         for room_id in branch.BRANCHES[theme_id]["rooms"]:
             write(f"{prefix_name}{room_id.upper()}", dungeon.bend_screen(dungeon.build_branch(theme_id, room_id)))
     for theme_id, builders in BEACON_BUILDERS.items():

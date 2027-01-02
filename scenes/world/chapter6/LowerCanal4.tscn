@@ -23,6 +23,7 @@
 [ext_resource type="PackedScene" path="res://scenes/world/props/Rock.tscn" id="rock"]
 [ext_resource type="PackedScene" path="res://scenes/world/NPC.tscn" id="npc"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Campfire.tscn" id="campfire"]
+[ext_resource type="Texture2D" path="res://assets/textures/ink_arrow.png" id="ink_arrow"]
 
 [sub_resource type="BoxShape3D" id="FloorShape"]
 size = Vector3(180, 1, 180)
@@ -294,6 +295,19 @@ size = Vector2(13.0, 3)
 [sub_resource type="PlaneMesh" id="Patch_RoadEntry"]
 material = ExtResource("mat_patch_cobble")
 size = Vector2(3.0, 21.5)
+
+[sub_resource type="StandardMaterial3D" id="Ink"]
+transparency = 2
+alpha_scissor_threshold = 0.5
+texture_filter = 0
+emission_enabled = true
+albedo_texture = ExtResource("ink_arrow")
+emission = Color(0.42, 0.18, 0.85, 1)
+emission_energy_multiplier = 0.35
+
+[sub_resource type="QuadMesh" id="InkMesh"]
+material = SubResource("Ink")
+size = Vector2(1.1, 1.1)
 
 [node name="LowerCanal4" instance=ExtResource("fieldbase")]
 map_id = "misstown_canal_4"
@@ -1132,3 +1146,23 @@ light_color = Color(0.8, 0.84, 1, 1)
 light_energy = 0.7
 omni_range = 14.0
 light_cull_mask = 2
+
+[node name="InkArrow1" type="MeshInstance3D" parent="Props"]
+cast_shadow = 0
+mesh = SubResource("InkMesh")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.1, 1.25, -4.78)
+
+[node name="InkArrow2" type="MeshInstance3D" parent="Props"]
+cast_shadow = 0
+mesh = SubResource("InkMesh")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.17, 1.25, -7.58)
+
+[node name="InkArrow3" type="MeshInstance3D" parent="Props"]
+cast_shadow = 0
+mesh = SubResource("InkMesh")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.11, 1.25, -12.78)
+
+[node name="InkArrow4" type="MeshInstance3D" parent="Props"]
+cast_shadow = 0
+mesh = SubResource("InkMesh")
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 9.86, 1.25, -12.78)

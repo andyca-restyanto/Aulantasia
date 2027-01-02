@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/masonry_2800_1700_400.res" id="detail_1"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/detail/masonry_3000_160_560.res" id="detail_2"]
+[ext_resource type="Texture2D" path="res://assets/textures/ink_names.png" id="names"]
+
+[sub_resource type="StandardMaterial3D" id="Ink"]
+transparency = 2
+alpha_scissor_threshold = 0.5
+albedo_texture = ExtResource("names")
+texture_filter = 0
+emission_enabled = true
+emission = Color(0.42, 0.18, 0.85, 1)
+emission_energy_multiplier = 0.35
+
+[sub_resource type="QuadMesh" id="InkMesh"]
+material = SubResource("Ink")
+size = Vector2(2.5, 1.25)
+
+[sub_resource type="BoxShape3D" id="Shape"]
+size = Vector3(3, 2, 0.56)
+
+[node name="NameWall" type="StaticBody3D"]
+
+[node name="Walls" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+mesh = ExtResource("detail_1")
+
+[node name="Cap" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.78, 0)
+mesh = ExtResource("detail_2")
+
+[node name="Names" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.92, 0.25)
+cast_shadow = 0
+mesh = SubResource("InkMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("Shape")
