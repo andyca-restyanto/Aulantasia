@@ -2,6 +2,8 @@
 
 > **Pergeseran chapter (29 Desember 2026):** Chapter 6 sekarang berisi pembebasan Barat (`docs/ch6_design.md`). Peta dan alurnya sama untuk kedua jalur, tetapi di Jalur Kursi Kosong Seraphine, Leoric, Samir, dan Evander tidak bisa direkrut, dan Garrick selalu selamat (bagian 15 dokumen itu). Karena itu cerita Zepharion di dokumen ini menjadi Chapter 7 dan penutupnya Chapter 8. Maelis direkrut di Chapter 7, hanya di Jalur Mahkota. Bila Garrick gugur di Chapter 6, Gema paling banyak 98 dan ending baik tertutup juga di Jalur Mahkota.
 
+> **Rancangan Chapter 7 (2 Januari 2027)** ada di `docs/ch7_design.md`. Isi Chapter 7 di bagian 3 dan 4 dokumen ini sudah digantikan, dan penyusupan istana pindah ke Chapter 8.
+
 Status: **rancangan** (23 Desember 2026). Cerita bercabang lewat **satu pilihan dialog pemain** di akhir Chapter 5 (story 5.8.9). Isi Chapter 5 ada di `docs/ch5_design.md` dan sama untuk semua pemain sampai pilihan itu.
 
 ## 1. Bagan
