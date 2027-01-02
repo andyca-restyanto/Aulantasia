@@ -377,7 +377,7 @@ Satu tahap = satu kota lengkap (peta, 9 story, dungeon, bos, rekrutan), diuji du
 
 - Morgrund (`battle_ch5_thousand_hammers`): dengan HP 6200, pemain aktif 5/5 di Lv 31 dengan senjata Lv 11 (10-22 ronde), dan 3/4 di Lv 30 dengan senjata Lv 10. Dengan Rune air 3/3; baju uapnya pecah di ronde ketiga. Pada HP awal 6900 juga menang 10/10, tetapi laganya sampai 28 ronde. Auto Battle belum selesai dalam batas simulasi (sekitar 40 ronde, HP party masih sekitar 80%), jadi hasil akhirnya belum diketahui.
 - Pertarungan acak (Lv 28-29, party Lv 28): Auto Battle 9/10. Pertarungan Lorong Kosong: pemain aktif 6/6 dalam 1-2 ronde.
-- Teka-teki beban dimainkan dengan berjalan sungguhan: tanpa besi dan dengan sembilan besi terhalang, dengan delapan sampai ke ujung, dan setelah dikunci bisa kembali tanpa besi.
+- Teka-teki beban dimainkan dengan berjalan sungguhan: tanpa besi dan dengan sembilan besi terhalang, dengan delapan sampai ke ujung, dan setelah dikunci bisa kembali tanpa besi. Sejak badan pemain ikut dihitung, jawabannya tujuh besi; 0 sampai 9 besi sudah dicoba lewat skrip dan hanya tujuh yang lolos.
 - Semua layar, titik masuk, dan pintunya terjangkau. Kesembilan story dan lift markas sudah dijalankan lewat skrip; pertarungan bosnya diuji terpisah dari adegannya.
 
 ### Hasil uji tahap 7
@@ -385,7 +385,7 @@ Satu tahap = satu kota lengkap (peta, 9 story, dungeon, bos, rekrutan), diuji du
 - Laksamana Drusk (`battle_ch5_coral_shipyard`, HP 6500): pemain aktif 11/11 di Lv 31 dengan senjata Lv 11 (12-30 ronde). Sebelum serangannya diturunkan (`base_attack` 98 ke 94, salvo 0,8 ke 0,75) hasilnya 7/8, dan 3/4 di Lv 30 dengan senjata Lv 10. HP awal 7300 diturunkan karena laganya sampai 30 ronde. Auto Battle belum selesai dalam batas simulasi (sekitar 40 ronde), jadi hasil akhirnya belum diketahui.
 - Pertarungan acak (Lv 29-30, party Lv 30): Auto Battle 13/13. Dengan dua `mon_ch3_sluice_lamprey` atau tiga `mon_ch3_prism_jelly` sekaligus Auto Battle kalah, jadi bobot keduanya sengaja kecil. Penjaga dermaga: pemain aktif 5/5 dalam 2-4 ronde.
 - War Battle `war_ch5_palmreach_bay`: menjaga dermaga menang 5/5 (3 di antaranya dengan rekrutan sedikit), menyerang 3/3, dan tanpa bergerak kalah 3/3.
-- Teka-teki pasang surut dimainkan dengan berjalan sungguhan: 24 detik sampai ke tuas. Pemain yang terjebak air terdorong ke tepi asalnya.
+- Teka-teki pasang surut dimainkan dengan berjalan sungguhan: 24 detik sampai ke tuas (saat periodenya 16 detik; sekarang 9 detik dan belum dimainkan ulang dengan berjalan). Pemain yang terjebak air terdorong ke tepi asalnya.
 - Semua layar, titik masuk, dan pintunya terjangkau. Kesembilan story sudah dijalankan lewat skrip; pertarungan bos dan War Battle-nya diuji terpisah dari adegannya.
 
 ### Aset yang perlu dibuat
@@ -401,7 +401,7 @@ Satu tahap = satu kota lengkap (peta, 9 story, dungeon, bos, rekrutan), diuji du
 - Marsekal Oriane Drace (`battle_ch5_raven_fortress`, HP 6600, didampingi dua Penjaga Benteng): pemain aktif 6/6 di Lv 33 dengan senjata Lv 12 (10-23 ronde). HP rancangan 8000 diturunkan karena dua pengawalnya ikut memperpanjang laga. Auto Battle kalah sekali dan belum selesai dalam batas simulasi pada laga lainnya. Fase kedua (`last_order`) menyala saat HP-nya di bawah setengah.
 - Penjaga penjara dan patroli: Auto Battle masing-masing 3/3 di Lv 32 (patroli memakan 16-17 ronde). Pertarungan acak (Lv 31-32): Auto Battle 4/4.
 - War Battle `war_ch5_ravenholt`: menutup tiga celah tembok menang 14/15 (5 di antaranya dengan rekrutan sedikit), menyerbu keluar kalah 5/5, dan tanpa bergerak menang 1/3. Versi pertamanya (10 giliran, dengan kavaleri) hampir selalu kalah.
-- Teka-teki lonceng dimainkan dengan berjalan sungguhan: lonceng kecil dan sedang membuat pemain tertangkap dan kembali ke pintu barat, lonceng besar meloloskannya dalam 5 detik.
+- Teka-teki lonceng dimainkan dengan berjalan sungguhan: lonceng kecil dan sedang membuat pemain tertangkap dan kembali ke pintu barat, lonceng besar meloloskannya dalam 5 detik. Sekarang lonceng besar harus dipukul tiga kali.
 - Kedua jalur, menunda jawaban, dan mengubahnya sebelum yakin sudah dimainkan sampai layar akhir chapter dan kembali ke Ravenholt. Semua layar terjangkau kecuali yang memang ditahan pos jaga dan bos. Pertarungan bos dan War Battle diuji terpisah dari adegannya.
 
 ## 10. Keputusan (23 Desember 2026)

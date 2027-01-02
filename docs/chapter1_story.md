@@ -278,7 +278,20 @@ Raiden memulai game **tanpa Rune**. Adegan sebelum Gua Pesisir tidak boleh menam
 - **Adegan:** hari pertama, mereka bersembunyi dari dua kapal hitam. Malam ketiga, mereka sepakat beristirahat di Misstown lalu mencari sekutu. Raiden sulit tidur karena suara-suara itu, dan Yumi yang berjaga.
 - **Selesai:** Chapter 2 dimulai (`ch2_started`), tiba di dermaga Misstown.
 
-## 4. Pilihan pemain
+## 4. Cerita sampingan
+
+Empat cerita opsional. Semuanya dimulai dengan berbicara kepada warga atau memeriksa benda, tidak menahan cerita utama, dan tidak mengubah alurnya. Petunjuk tujuan di layar tetap milik cerita utama; langkah berikutnya disebut ucapan warganya.
+
+| Cerita | Tempat dan masa | Langkah | Hadiah | Selesai |
+|---|---|---|---|---|
+| **Lampion Pesta Panen** (`ch1_side_lantern_*`) | Anak Desa di alun-alun Ishwara, sejak `ch01_morning_started` sampai pesta dimulai | Cari tiga ikat lampion yang terbawa angin (ladang barat laut, sudut tenggara, belakang rumah utara), bebas urutannya. Lampionnya lalu tergantung di alun-alun. Setelah penyerangan, lampion bergambar Raiden, Yumi, dan Soren ditemukan hangus di `IshwaraGate.tscn` | 2 Dupa Penyembuh | `ch1_side_lantern_done` |
+| **Prajurit yang Tertinggal** (`ch1_side_lorin_*`) | Lorin di `NorthForestArea3.tscn`, sejak `kael_joined` sampai Chapter 1 selesai | Lorin, bekas anak buah Kael, ikut menolak perintah di jembatan dan kini diburu. Rawat lukanya, kalahkan pengejarnya (`battle_ch1_side_lorin`), lalu ia pulang ke ibunya | Traveler Boots, Mana Dew | `ch1_side_lorin_done` |
+| **Jaring Nelayan Tua** (`ch1_side_net_*`) | Nelayan Tua di gubuknya, sejak `tavern_intel_heard` | Ambil jaringnya dari barang sitaan di sisi timur kota saat penjaga berganti, tanpa bertarung, lalu kembalikan | 3 Healing Herb, Mana Dew | `ch1_side_net_done` |
+| **Tiga Kalung Nama** (`ch1_side_tags_*`) | Gua Pesisir Area 2, 3, dan 4, sejak `brindle_path_cleared` | Temukan kalung nama Milo, Selma, dan Jorik, lalu bawa ke Mandor Tambang di rumahnya setelah `darian_joined`. Ucapannya berbeda setelah cetak biru Soul Cannon ditemukan | Iron Miner Helm, 2 Mega Medicine | `ch1_side_tags_done` |
+
+Nasib Milo, Selma, dan Jorik sengaja belum diceritakan; mereka termasuk pengungsi dan pekerja yang hilang di Chapter 3.
+
+## 5. Pilihan pemain
 
 Hanya tiga hal yang mengubah isi permainan. Pilihan lain hanya mengganti satu atau dua baris jawaban, dan ketujuh anggota selalu bergabung.
 
@@ -290,7 +303,7 @@ Hanya tiga hal yang mengubah isi permainan. Pilihan lain hanya mengganti satu at
 
 Gulungan dan liontin adalah Key Item kenangan; saat ini belum dipakai di chapter mana pun.
 
-## 5. Pertarungan cerita
+## 6. Pertarungan cerita
 
 | Adegan | Encounter | Lawan | Catatan |
 |---|---|---|---|
@@ -298,12 +311,13 @@ Gulungan dan liontin adalah Key Item kenangan; saat ini belum dipakai di chapter
 | 2.1 | `battle_ishwara_tutorial` | 1 prajurit, 1 pemanah | |
 | 2.2 | `battle_ishwara_house_rescue` | 2 prajurit | Opsional; hadiah dalam 3 ronde |
 | 3.2 | `battle_bridge_ambush` | 2 anjing pelacak, 2 pemanah | |
+| Sampingan | `battle_ch1_side_lorin` | 2 anjing pelacak, 1 prajurit, 1 pemanah | Opsional |
 | 4.5 | `battle_oakhaven_ambush` | 3 prajurit, 3 pemanah | Hanya bila ketahuan |
 | 5.1 | `boss_malakor_cavern` | **Malakor**, 2 prajurit | Bos |
 | 6.1 | `battle_brindle_barricade` | 3 prajurit, 2 pemanah | Musuh terkejut 1 ronde |
 | 6.2 | `boss_brindle_captain` | **Kapten Garrison**, 2 prajurit, 2 pemanah | Bos |
 
-## 6. Benang cerita ke chapter berikutnya
+## 7. Benang cerita ke chapter berikutnya
 
 | Yang ditanam di Chapter 1 | Lanjutannya |
 |---|---|

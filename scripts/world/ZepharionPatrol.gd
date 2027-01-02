@@ -2,7 +2,8 @@ class_name ZepharionPatrol
 extends Node3D
 ## Prajurit patroli: berjalan bolak-balik atau berjaga sambil menoleh. Bila pemain masuk jarak
 ## pandangnya (`%SightArea`) tanpa terhalang bangunan, muncul "!" di atas kepalanya, ia berlari
-## mengejar, lalu pertarungan dimulai.
+## mengejar, lalu pertarungan dimulai. Jalannya dicari PatrolPath, jadi ia memutari benda, bukan menembusnya; pemain
+## yang tidak bisa dicapai (mis. di seberang pagar) tidak dikejar.
 ##
 ## Dibuat PatrolSpawner dari `patrols.json`. Yang sudah dikalahkan tidak muncul lagi
 ## (`defeated_flag`). Setelah kabur atau kalah, patroli tidak melihat pemain selama
@@ -17,6 +18,9 @@ const SIGHT_HEIGHT: float = 1.6
 const EYE_HEIGHT: float = 0.6
 const BODY_HALF_WIDTH: float = 0.35
 const ICON_POP_SECONDS: float = 0.14
+## Jalan memutar terpanjang saat mengejar, dan jeda sebelum melirik lagi pemain yang tidak bisa dicapai.
+const LONGEST_CHASE: float = 12.0
+const UNREACHABLE_SECONDS: float = 0.5
 
 var _data: Dictionary = {}
 var _settings: Dictionary = {}
@@ -25,12 +29,15 @@ var _state: State = State.PATROL
 var _is_in_dialogue: bool = false
 ## Sisa waktu patroli tidak bisa melihat pemain.
 var _blind_left: float = 0.0
+var _player: PlayerController3D
 var _target: PlayerController3D
 
 ## Jalur bolak-balik. Kurang dari dua titik = berjaga di tempat.
 var _waypoints: Array[Vector3] = []
 var _waypoint_index: int = 1
 var _waypoint_step: int = 1
+## Titik yang masih harus dilewati menuju tujuan sekarang.
+var _route: Array[Vector3] = []
 var _facings: Array[CharacterSprite3D.Facing] = []
 var _facing_index: int = 0
 var _pause_left: float = 0.0
@@ -59,7 +66,9 @@ func _ready() -> void:
 
 
 ## Panggil sebelum node masuk scene tree. `condition` = syarat kemunculan seluruh patroli kota.
-func setup(data: Dictionary, settings: Dictionary, condition: Dictionary) -> void:
+func setup(
+		data: Dictionary, settings: Dictionary, condition: Dictionary, player: PlayerController3D) -> void:
+	_player = player
 	_data = data
 	_settings = settings
 	_condition = condition
@@ -96,16 +105,35 @@ func _patrol(delta: float) -> void:
 			_facing_index = (_facing_index + 1) % _facings.size()
 			_turn_to(_facings[_facing_index])
 		return
-	var goal: Vector3 = _waypoints[_waypoint_index]
-	if not _walk_towards(goal, _get_setting("walk_speed"), delta):
+	if _route.is_empty():
+		_route = _find_route(_waypoints[_waypoint_index])
+	# Tanpa jalan ke titik berikutnya ia menunggu, lalu berbalik.
+	if not _route.is_empty() and not _follow_route(_get_setting("walk_speed"), delta):
 		return
 	_sprite.show_idle(_facing)
 	_pause_left = _get_setting("pause_seconds")
+	_choose_next_waypoint()
+
+
+func _choose_next_waypoint() -> void:
 	if _waypoint_index == 0:
 		_waypoint_step = 1
 	elif _waypoint_index == _waypoints.size() - 1:
 		_waypoint_step = -1
 	_waypoint_index += _waypoint_step
+
+
+func _find_route(goal: Vector3, longest: float = INF) -> Array[Vector3]:
+	return PatrolPath.new(
+		get_world_3d().direct_space_state, [_body.get_rid(), _player.get_rid()]).find(
+		global_position, goal, longest)
+
+
+## `true` setelah titik terakhirnya tercapai.
+func _follow_route(speed: float, delta: float, is_running: bool = false) -> bool:
+	if _walk_towards(_route[0], speed, delta, is_running):
+		_route.pop_front()
+	return _route.is_empty()
 
 
 ## `true` setelah sampai.
@@ -160,9 +188,15 @@ func _look_for_player(delta: float) -> void:
 	for body: Node3D in _sight_area.get_overlapping_bodies():
 		var player: PlayerController3D = body as PlayerController3D
 		# Pemain yang terkunci sedang dikejar patroli lain atau dipakai adegan.
-		if player != null and player.is_controllable and _has_clear_view(player):
-			_raise_alarm(player)
+		if player == null or not player.is_controllable or not _has_clear_view(player):
+			continue
+		var route: Array[Vector3] = _find_route(player.global_position, LONGEST_CHASE)
+		if route.is_empty():
+			_blind_left = UNREACHABLE_SECONDS
 			return
+		_route = route
+		_raise_alarm(player)
+		return
 
 
 ## Cukup salah satu sisi badan pemain terlihat, supaya tiang lampu tidak menyembunyikannya.
@@ -194,11 +228,11 @@ func _raise_alarm(player: PlayerController3D) -> void:
 
 
 func _chase(delta: float) -> void:
-	var goal: Vector3 = _target.global_position
-	goal.y = global_position.y
-	if global_position.distance_to(goal) > _get_setting("catch_distance"):
-		_walk_towards(goal, _get_setting("chase_speed"), delta, true)
-		return
+	# Dekat saja belum cukup: di balik sudut ia harus memutar dulu.
+	var is_near: bool = global_position.distance_to(_target.global_position) <= _get_setting("catch_distance")
+	if not _route.is_empty() and not (is_near and _route.size() == 1):
+		if not _follow_route(_get_setting("chase_speed"), delta, true):
+			return
 	_state = State.CAUGHT
 	_sprite.show_idle(_facing)
 	var request: BattleRequest = BattleRequest.new()

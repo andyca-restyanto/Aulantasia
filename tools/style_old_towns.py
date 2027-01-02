@@ -34,7 +34,7 @@ MINE = [("OrePile", 0.7), ("Barrel", 0.9), ("Crate", 0.9), ("Rock", 0.45)]
 RUNE = [("Crate", 0.9), ("Barrel", 0.9), ("Crystal", 0.4)]
 
 
-def look(north, west, east, south, material, trees, barns=(), clutter=TOWN, *, gap=6.0, side_gap=6.0, height=7.0, rows=(9.0, 13.0, 18.0, 24.0), **extra):
+def look(north, west, east, south, material, trees, barns=(), clutter=TOWN, *, gap=6.0, side_gap=6.0, height=7.0, rows=(9.0, 13.0, 18.0, 24.0), near_clearance=None, **extra):
     """Latar menurut pagar kotanya; `barns` berisi (prop, x, putaran) di baris pertama."""
     near = north - gap
     first = rows[0] + gap - 6.0
@@ -42,7 +42,7 @@ def look(north, west, east, south, material, trees, barns=(), clutter=TOWN, *, g
         "slope": (near, near - 25.0, height), "width": 170.0, "rows": tuple(north - gap + 6.0 - row for row in rows), "spacing": 3.6,
         "sides": (west - side_gap, west - side_gap - 3.5, east + side_gap, east + side_gap + 3.5), "side_depth": (north - 5.0, south), "road": (0.0, 0.0),
         "west_road": True, "center": round((west + east) / 2, 1), "material": material, "trees": list(trees),
-        "barns": [(name, x, north - first - 1.8, yaw) for name, x, yaw in barns], **extra}}
+        "barns": [(name, x, north - first - 1.8, yaw) for name, x, yaw in barns], **extra}, **({"near_clearance": near_clearance} if near_clearance else {})}
 
 
 TOWNS = {
@@ -55,7 +55,7 @@ TOWNS = {
                                   avoid=[(-13, -7, -40, -10)]),
     "chapter2/VaelenPlains": look(-17, -33, 33, 14, "mat_grass", ["Tree"], [("House", -20, 8), ("Windmill", 6, 0), ("House", 24, -8)], FARM, gap=7.0,
                                 avoid=[(-46, -35, -60, 60)]),
-    "chapter2/AethelgardFort": look(-15, -25, 25, 14, "mat_rock", ["Pine", "Rock"], [], TOWN, height=9.0),
+    "chapter2/AethelgardFort": look(-15, -25, 25, 14, "mat_rock", ["Pine", "Rock"], [], TOWN, height=9.0, near_clearance=5.5),
     "chapter2/SylvanveilWoods": look(-24, -28, 28, 16, "mat_grass_dark", ["Tree", "Pine"], [], WOOD),
     "chapter2/CentralVillage": look(-13, -28, 28, 9, "mat_grass", ["Tree"], [("House", -12, 10), ("HouseSlate", 10, -8)], FARM, road=(-2.5, 3.8)),
     "chapter2/FrostgatePass": look(-12, -26, 26, 8, "mat_snow", ["Pine"], [], WOOD, road=(-3.5, 3.5), height=10.0),
@@ -305,7 +305,7 @@ def style(text, name, town):
     # Pagar rendah dari pemakaian sebelumnya: `ext_resource`-nya ikut dibuang bersama hiasan lama, jadi didaftarkan lagi.
     if any('ExtResource("style_balustrade")' in node.text for node in nodes):
         extra.res("PackedScene", P + "Balustrade.tscn")
-    terrain.add_camera(extra, {**terrain.TOWN_CAMERA, **town.get("camera", {})}, terrain.NEAR_CLEARANCE)
+    terrain.add_camera(extra, {**terrain.TOWN_CAMERA, **town.get("camera", {})}, town.get("near_clearance", terrain.NEAR_CLEARANCE))
     terrain.backdrop(extra, town)
     things = clutter(town, name.rsplit("/", 1)[-1], map_id, nodes, head)
     for n, (thing, x, z, yaw, scale) in enumerate(things, start=1):

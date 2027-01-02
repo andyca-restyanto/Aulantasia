@@ -6,6 +6,8 @@ extends Node3D
 
 const PATROL_SCENE: PackedScene = preload("res://scenes/world/ZepharionPatrol.tscn")
 
+@export var player: PlayerController3D
+
 
 func _ready() -> void:
 	var map: WorldMap = owner as WorldMap
@@ -19,5 +21,5 @@ func _ready() -> void:
 			continue
 		for data: Dictionary in DataManager.read_array(town, "patrols"):
 			var patrol: ZepharionPatrol = PATROL_SCENE.instantiate()
-			patrol.setup(data, settings, DataManager.read_dict(town, "condition"))
+			patrol.setup(data, settings, DataManager.read_dict(town, "condition"), player)
 			add_child(patrol, true)

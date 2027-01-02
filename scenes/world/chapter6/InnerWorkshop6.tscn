@@ -17,6 +17,8 @@
 [ext_resource type="PackedScene" path="res://scenes/world/props/Barricade.tscn" id="barricade"]
 [ext_resource type="Script" path="res://scripts/world/StoryTrigger.gd" id="storytrigger"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/PrisonCell.tscn" id="prisoncell"]
+[ext_resource type="PackedScene" path="res://scenes/world/DialogueActor.tscn" id="dialogueactor"]
+[ext_resource type="Script" path="res://scripts/world/CellReleaseCutscene.gd" id="cellreleasecutscene"]
 [ext_resource type="PackedScene" path="res://scenes/world/Inspectable.tscn" id="inspectable"]
 [ext_resource type="PackedScene" path="res://scenes/world/RandomLootChest.tscn" id="randomlootchest"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/Rock.tscn" id="rock"]
@@ -202,7 +204,23 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 18.4, 0, -3)
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 18.4, 0, -3)
 npc_id = "char_ch6_isolde"
 facing = 0
-blocked_by_flag = "ch6_s25_done"
+blocked_by_flag = "ch6_s25_boss_won"
+
+[node name="IsoldeFreed" parent="Actors" instance=ExtResource("dialogueactor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 18.4, 0, -3)
+npc_id = "char_ch6_isolde"
+dialogue_id = "ch6_s25_b_cell"
+starts_on_stage = true
+
+[node name="CellRelease" type="Node3D" parent="Story" node_paths=PackedStringArray("actor", "left_door", "right_door")]
+script = ExtResource("cellreleasecutscene")
+cutscene_id = "isolde_cell_release"
+actor = NodePath("../../Actors/IsoldeFreed")
+left_door = NodePath("../../Props/PrisonCell/DoorLeft")
+right_door = NodePath("../../Props/PrisonCell/DoorRight")
+opened_flag = "ch6_s25_done"
+sound_id = "sfx_chain_lift"
+spots = Array[Vector3]([Vector3(0, 0, 1.5), Vector3(0.9, 0, 1.3), Vector3(-0.9, 0, 1.3)])
 
 [node name="Falk" parent="Actors" instance=ExtResource("npc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 20.6, 0, -1.4)

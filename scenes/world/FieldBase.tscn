@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/FirmamentTabletUI.tscn" id="8_firmamenttabletui"]
 [ext_resource type="PackedScene" path="res://scenes/ui/MonsterBookUI.tscn" id="20_monsterbookui"]
 [ext_resource type="PackedScene" path="res://scenes/ui/WaystoneUI.tscn" id="21_waystoneui"]
+[ext_resource type="PackedScene" path="res://scenes/ui/BarterUI.tscn" id="barter_ui"]
 [ext_resource type="PackedScene" path="res://scenes/ui/BlacksmithUI.tscn" id="9_blacksmithui"]
 [ext_resource type="PackedScene" path="res://scenes/ui/ShopUI.tscn" id="10_shopui"]
 [ext_resource type="Script" path="res://scripts/world/NPCSpawner.gd" id="11_npcspawner"]
@@ -82,6 +83,8 @@ camera_rig = NodePath("../CameraRig")
 
 [node name="WaystoneUI" parent="." instance=ExtResource("21_waystoneui")]
 
+[node name="BarterUI" parent="." instance=ExtResource("barter_ui")]
+
 [node name="BlacksmithUI" parent="." instance=ExtResource("9_blacksmithui")]
 
 [node name="ShopUI" parent="." instance=ExtResource("10_shopui")]
@@ -94,8 +97,9 @@ script = ExtResource("11_npcspawner")
 [node name="CitizenSpawner" type="Node3D" parent="."]
 script = ExtResource("13_ambientcitizenspawner")
 
-[node name="PatrolSpawner" type="Node3D" parent="."]
+[node name="PatrolSpawner" type="Node3D" parent="." node_paths=PackedStringArray("player")]
 script = ExtResource("17_patrolspawner")
+player = NodePath("../Player")
 
 [node name="StoryStageSpawner" type="Node3D" parent="."]
 script = ExtResource("25_storystagespawner")

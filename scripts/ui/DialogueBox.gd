@@ -221,7 +221,7 @@ func _has_choices() -> bool:
 	return not _get_available_choices().is_empty()
 
 
-## Pilihan node saat ini tanpa yang `required_item`-nya belum dimiliki pemain.
+## Pilihan node saat ini, tanpa yang `condition`-nya belum terpenuhi atau `required_item`-nya belum dimiliki.
 func _get_available_choices() -> Array[Dictionary]:
 	var available: Array[Dictionary] = []
 	if not _node.has("choices"):
@@ -229,6 +229,9 @@ func _get_available_choices() -> Array[Dictionary]:
 	for choice: Variant in DataManager.read_array(_node, "choices"):
 		if not choice is Dictionary:
 			push_warning("DialogueBox: pilihan di dialog '%s' harus berupa object." % _dialogue_id)
+			continue
+		if (choice as Dictionary).has("condition") and not GameState.is_condition_met(
+				DataManager.read_dict(choice, "condition")):
 			continue
 		var required_item: String = DataManager.read_optional_string(choice, "required_item")
 		if required_item.is_empty() or GameState.get_item_count(required_item) > 0:

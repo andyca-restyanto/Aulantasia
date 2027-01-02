@@ -433,8 +433,8 @@ instance_shader_parameters/half_size = Vector2(2.3, 7.3)
 [node name="Warehouse" parent="Props" instance=ExtResource("8_warehouse")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.5, 0, -8)
 
-[node name="RedDoor" type="MeshInstance3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.5, 1.04, -5.85)
+[node name="RedDoor" type="MeshInstance3D" parent="Props/Warehouse"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.04, 2.15)
 mesh = SubResource("BoxMesh_27")
 
 [node name="Door" parent="Story" instance=ExtResource("10_doorportal3d")]
@@ -1239,6 +1239,12 @@ blocked_by_flag = "ch2_misstown_ambushed"
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 25.6, 0, -6.6)
 target_scene_path = "res://scenes/world/chapter2/interiors/MisstownClerkHome.tscn"
 blocked_by_flag = "ch2_misstown_ambushed"
+
+[node name="DoorClerkHomeOccupied" parent="Story" instance=ExtResource("10_doorportal3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 25.6, 0, -6.6)
+target_scene_path = "res://scenes/world/chapter2/interiors/MisstownClerkHome.tscn"
+required_flag = "ch6_s27_started"
+blocked_by_flag = "ch6_s29_free"
 
 [node name="DoorFreed" parent="Story" instance=ExtResource("10_doorportal3d")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.5, 0, -5.94)

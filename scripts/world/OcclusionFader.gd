@@ -9,6 +9,8 @@ extends Node
 ## tetap padat, supaya terlihat di mana badan bangunan yang masih menghalangi jalan. Benda tanpa pondasi
 ## (tenda, batu besar) tetap terlihat separuh di bagian yang menapak tanah.
 ##
+## Bangunan tidak pernah memudar selama pemain berdiri di depan dindingnya, walau ia menempel di pintu atau tiangnya.
+##
 ## `GeometryInstance3D.transparency` hanya berlaku di Forward+. Di renderer Compatibility (Web)
 ## materialnya diganti sementara dengan salinan yang tembus pandang (`AlphaMesh`).
 
@@ -34,6 +36,8 @@ const BASE_COVERAGE: float = 0.4
 ## Bangunan tanpa pondasi dibuatkan alas setinggi ini dari bagian dindingnya.
 const WALLS_NODE: NodePath = ^"Walls"
 const PLINTH_HEIGHT: float = 0.35
+## Nama mesh badan bangunan; sisi depannya menentukan apakah pemain berdiri di depan bangunan itu.
+const FACADE_NAMES: Array[StringName] = [&"Walls", &"Body"]
 ## Benda tanpa dinding (pohon, menara kayu) menyisakan batang dan kaki yang menapak tanah dan seramping ini.
 const POST_WIDTH: float = 0.85
 ## Batas pudar bagian yang menapak tanah pada benda yang tidak punya sisa padat.
@@ -79,6 +83,8 @@ func _physics_process(delta: float) -> void:
 
 
 func _hides_target(prop: FadingProp, eye: Vector3) -> bool:
+	if target.global_position.z >= prop.front_z:
+		return false
 	var hidden_points: int = 0
 	for height: float in BODY_HEIGHTS:
 		if prop.blocks(eye, target.global_position + Vector3.UP * height):
@@ -98,6 +104,8 @@ class FadingProp:
 	var bounds: AABB = AABB()
 	var transparency: float = 0.0
 	var fade_limit: float = 1.0
+	## Sisi depan (arah kamera) dinding bangunan; tak terhingga bila benda ini bukan bangunan.
+	var front_z: float = INF
 	## `true` bila ada bagian yang tetap padat saat sisanya hilang.
 	var has_footing: bool = false
 	## Batas pudar bagian di `_grounded`.
@@ -119,6 +127,8 @@ class FadingProp:
 		for mesh: MeshInstance3D in _solids:
 			var box: AABB = mesh.global_transform * mesh.get_aabb()
 			bounds = box if bounds.size == Vector3.ZERO else bounds.merge(box)
+			if mesh.name in FACADE_NAMES:
+				front_z = box.end.z if front_z == INF else maxf(front_z, box.end.z)
 		if fade_limit >= 1.0 and not _solids.is_empty():
 			_keep_footing(root)
 

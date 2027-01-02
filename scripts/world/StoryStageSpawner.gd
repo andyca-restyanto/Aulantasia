@@ -1,7 +1,7 @@
 class_name StoryStageSpawner
 extends Node3D
 ## Memasang adegan cerita di peta yang sudah ada tanpa mengubah scene-nya: pemicu, tokoh, pemeran, dan
-## benda dari `stages` di `story_stages.json`, dengan kunci `map_id`. Dipakai cerita Chapter 6, yang
+## benda dari `stages` di `story_stages.json`, dengan kunci `map_id`. Dipakai cerita sampingan Chapter 1 dan cerita Chapter 6, yang
 ## berlangsung di kota-kota chapter sebelumnya.
 ##
 ## `kind` tiap entri: `npc` (NPC.tscn, `recruitable` untuk calon rekrutan), `actor` (DialogueActor),

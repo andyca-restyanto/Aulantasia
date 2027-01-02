@@ -126,7 +126,7 @@ signal squads_requested
 @warning_ignore("unused_signal")
 signal castle_lift_requested
 
-## Minta daftar tukar perlengkapan set dibuka di WaystoneUI (aksi dialog `open_barter`, Rikkit di markas).
+## Minta daftar tukar perlengkapan set dibuka di BarterUI (aksi dialog `open_barter`, Rikkit di markas).
 @warning_ignore("unused_signal")
 signal barter_requested
 

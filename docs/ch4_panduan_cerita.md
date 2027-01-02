@@ -90,7 +90,7 @@ Sejak `ch4_mine_sealed`, Brineport dan Sunscar punya dermaga yang saling menyebe
 | 4.5.5 Tujuh Menara | Dungeon `SevenTowers1-6` lewat gerbang barat Dawnspire | Teka-teki cermin (lihat catatan di bawah), kapel istirahat di layar 5, bos Regent Thorne di layar 6; Margravine Isadora ditemukan | `ch4_regent_fallen` |
 | 4.5.6 Fajar di Timur | Otomatis setelah turun ke halaman Bastion | Pilihan "Mulai sekarang" / "Siapkan dulu", War Battle Dawnspire, lalu epilog | `ch4_completed` |
 
-- **Teka-teki cermin:** urutannya tertulis di prasasti. Layar 2: fajar, siang, senja. Layar 4: fajar, siang, senja, malam. Memutar cermin di luar urutan mengembalikan semua cermin di ruangan itu; cermin terakhir membuka pintu cahaya.
+- **Teka-teki cermin:** prasasti hanya memberi aturannya. Jawaban layar 2: fajar, senja, siang, fajar. Jawaban layar 4: fajar, malam, siang, malam, senja. Salah atau benar baru ketahuan setelah cermin terakhir, lalu semuanya kembali ke awal bila salah. Teka-teki ini dan yang lain dibuat `tools/build_puzzles.py`.
 - **Penutup:** setelah epilog tampil layar "Chapter 4 Tamat". "Lanjut Menjelajah" mengembalikan pemain ke Dawnspire dengan tujuan "Vane lari ke selatan. Sungai Selatan masih tertutup kayu hanyut." Chapter 5 belum dibuat.
 
 ### Tokoh yang wajib ikut per fase

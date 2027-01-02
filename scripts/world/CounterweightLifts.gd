@@ -3,11 +3,13 @@ extends Node3D
 ## Teka-teki lift rantai di Lorong Seribu Palu. Tiap anak node ini adalah satu lift dengan `Platform`, `Gate`
 ## (tabrakan yang menutup jurangnya), dan `Count` (Label3D di atas keranjang).
 ##
-## Sebuah lift rata, dan bisa dilewati, hanya bila keranjangnya berisi pemberat sebanyak yang dibawa pemain.
+## Sebuah lift rata, dan bisa dilewati, hanya bila keranjangnya seberat pemain beserta bawaannya. Badan
+## rombongan dihitung seberat `BODY_WEIGHT` besi, jadi dari sembilan besi di rak hanya membawa tujuh yang pas.
 ## Pemberat diambil dari rak dan dipindahkan aksi dialog `move_weights`. Jumlahnya tidak disimpan: masuk ke
 ## peta lagi mengulangnya, kecuali `solved_flag` sudah menyala, yang mengunci semua lift rata selamanya.
 
 const RACK: String = "rack"
+const BODY_WEIGHT: int = 1
 const HIGH_Y: float = 1.5
 const LOW_Y: float = -1.7
 const MOVE_SECONDS: float = 0.7
@@ -30,7 +32,7 @@ func _ready() -> void:
 
 
 func is_level(lift_name: String) -> bool:
-	return GameState.get_flag(solved_flag) or (_carried > 0 and _baskets[lift_name] == _carried)
+	return GameState.get_flag(solved_flag) or _baskets[lift_name] == _carried + BODY_WEIGHT
 
 
 func _refresh(is_instant: bool = false) -> void:
@@ -41,7 +43,7 @@ func _refresh(is_instant: bool = false) -> void:
 		(lift.get_node("Count") as Label3D).text = str(_baskets[lift_name])
 		var height: float = 0.0
 		if not is_open:
-			height = HIGH_Y if _baskets[lift_name] > _carried else LOW_Y
+			height = HIGH_Y if _baskets[lift_name] > _carried + BODY_WEIGHT else LOW_Y
 		var platform: Node3D = lift.get_node("Platform")
 		if is_instant:
 			platform.position.y = height
@@ -73,7 +75,7 @@ func _on_event_bus_dialogue_finished(_dialogue_id: String) -> void:
 	if _notice_place != RACK:
 		stored = _baskets[_notice_place]
 		key = "weights_level" if is_level(_notice_place) else (
-			"weights_high" if stored > _carried else "weights_low")
+			"weights_high" if stored > _carried + BODY_WEIGHT else "weights_low")
 	EventBus.field_notice_requested.emit(key, {"carried": _carried, "stored": stored})
 	_notice_place = ""
 

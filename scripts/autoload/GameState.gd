@@ -919,27 +919,36 @@ func _add_experience(state: CharacterState, amount: int) -> void:
 	EventBus.character_leveled_up.emit(state.character_id, state.level)
 
 
+## Semua bagian set di tas, juga yang hanya satu dan belum bisa diberikan kepada Rikkit.
+func get_barter_inventory() -> Array[String]:
+	return _get_set_pieces().filter(
+		func(item_id: String) -> bool: return get_item_count(item_id) > 0)
+
+
 ## Bagian set yang bisa diberikan kepada Rikkit: ada di tas, dan masih punya kembarannya di tas atau
 ## sedang dipakai seseorang.
 func get_barter_offers() -> Array[String]:
 	return _get_set_pieces().filter(func(item_id: String) -> bool:
-		return get_item_count(item_id) > 0 and get_item_count(item_id) + _count_worn(item_id) > 1)
+		return get_item_count(item_id) > 0 and get_owned_piece_count(item_id) > 1)
 
 
-## Bagian set yang belum dimiliki sama sekali. Set ber-`condition` baru ditawarkan setelah syaratnya
-## terpenuhi, supaya set Chapter 6 tidak didapat sebelum tempatnya terbuka.
-func get_barter_wishes() -> Array[String]:
+## Bagian set yang bisa diminta sebagai ganti `given_id`: semua selain bagian itu sendiri, juga yang sudah
+## dimiliki, karena beberapa anggota bisa memakai set yang sama. Set ber-`condition` baru ditawarkan
+## setelah syaratnya terpenuhi, supaya set Chapter 6 tidak didapat sebelum tempatnya terbuka.
+func get_barter_wishes(given_id: String) -> Array[String]:
 	return _get_set_pieces().filter(func(item_id: String) -> bool:
+		if item_id == given_id:
+			return false
 		var gear_set: Dictionary = DataManager.get_entry("gear_sets", GearRules.get_set_id(item_id))
 		if gear_set.has("condition") and not is_condition_met(
 				DataManager.read_dict(gear_set, "condition")):
 			return false
-		return get_item_count(item_id) + _count_worn(item_id) == 0)
+		return true)
 
 
-## Menukar satu bagian set yang dobel dengan yang belum dimiliki. `false` tanpa perubahan bila tidak bisa.
+## Menukar satu bagian set yang dobel dengan bagian set lain. `false` tanpa perubahan bila tidak bisa.
 func barter_gear(given_id: String, wanted_id: String) -> bool:
-	if not get_barter_offers().has(given_id) or not get_barter_wishes().has(wanted_id):
+	if not get_barter_offers().has(given_id) or not get_barter_wishes(given_id).has(wanted_id):
 		return false
 	remove_item(given_id)
 	return add_item(wanted_id)
@@ -948,6 +957,11 @@ func barter_gear(given_id: String, wanted_id: String) -> bool:
 func _get_set_pieces() -> Array[String]:
 	return DataManager.get_ids(DataManager.ITEM_TABLE).filter(
 		func(item_id: String) -> bool: return not GearRules.get_set_id(item_id).is_empty())
+
+
+## Jumlah bagian set itu di tas dan yang sedang dipakai.
+func get_owned_piece_count(item_id: String) -> int:
+	return get_item_count(item_id) + _count_worn(item_id)
 
 
 func _count_worn(item_id: String) -> int:
@@ -1835,24 +1849,16 @@ func are_squads_ready() -> bool:
 				or get_squad(squad_id).size() == SquadRules.get_squad_size()))
 
 
-## Memberangkatkan sebuah tim: party aktif diganti anggotanya sampai `end_squad()`. Yang tertinggal
-## disusulkan ke rata-rata party asal (level dan senjata), dan slot perlengkapan yang kosong diisi
-## perlengkapan pinjaman markas. Yang memindahkan peta adalah pemanggilnya.
+## Memberangkatkan sebuah tim: party aktif diganti anggotanya sampai `end_squad()`. Level, EXP,
+## level senjata, dan perlengkapan mereka tetap seperti aslinya, jadi pemain sendiri yang menyiapkannya.
+## Yang memindahkan peta adalah pemanggilnya.
 func start_squad(squad_id: String) -> bool:
 	if (
 			not _active_squad.is_empty() or not SquadRules.is_open()
 			or SquadRules.is_done(squad_id) or not are_squads_ready()):
 		return false
-	var level: int = _get_average_level()
-	var weapon_total: int = 0
-	for character_id: String in active_party:
-		weapon_total += _roster[character_id].weapon_level
-	var weapon_level: int = roundi(float(weapon_total) / active_party.size())
-	var members: Array[String] = get_squad(squad_id)
-	for character_id: String in members:
-		_prepare_for_squad(_roster[character_id], level, weapon_level)
 	_home_slots = _party_slots.duplicate()
-	_party_slots = SquadRules.arrange(members)
+	_party_slots = SquadRules.arrange(get_squad(squad_id))
 	_active_squad = squad_id
 	heal_all_party()
 	EventBus.party_changed.emit(get_party_slots())
@@ -1872,17 +1878,6 @@ func end_squad() -> void:
 	_home_slots.clear()
 	EventBus.party_changed.emit(get_party_slots())
 	_seat_story_members()
-
-
-func _prepare_for_squad(state: CharacterState, level: int, weapon_level: int) -> void:
-	if state.level < level:
-		state.level = level
-		state.experience = 0
-	state.weapon_level = maxi(state.weapon_level, weapon_level)
-	var loaned: Dictionary = DataManager.read_dict(SquadRules.get_settings(), "loaned_gear")
-	for slot_name: String in loaned:
-		if state.equipped_gear.get(slot_name, "").is_empty():
-			state.equipped_gear[slot_name] = DataManager.read_string(loaned, slot_name, "")
 
 
 # --- Dialog ---

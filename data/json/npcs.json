@@ -370,6 +370,42 @@
       "dialogues": [
         {
           "condition": {
+            "required_flags": [
+              "ch1_side_lantern_started",
+              "ch1_side_lantern_field",
+              "ch1_side_lantern_gate",
+              "ch1_side_lantern_north"
+            ],
+            "blocked_by_flag": "ch1_side_lantern_done"
+          },
+          "dialogue_id": "ch1_side_lantern_done"
+        },
+        {
+          "condition": {
+            "required_flag": "ch1_side_lantern_started",
+            "blocked_by_flag": "ch1_side_lantern_done"
+          },
+          "text": "Lampionnya ada di ladang barat laut, sudut tenggara desa, dan belakang rumah-rumah utara, Kak!"
+        },
+        {
+          "condition": {
+            "required_flag": "ch01_morning_started",
+            "blocked_by_flags": [
+              "ch1_side_lantern_started",
+              "harvest_banquet_started"
+            ]
+          },
+          "dialogue_id": "ch1_side_lantern_start"
+        },
+        {
+          "condition": {
+            "required_flag": "ch1_side_lantern_done",
+            "blocked_by_flag": "harvest_banquet_started"
+          },
+          "text": "Lampionnya bagus sekali, kan? Aku tidak sabar menunggu malam!"
+        },
+        {
+          "condition": {
             "required_flag": "oakhaven_first_visit_done"
           },
           "text": "Kak, aku sudah makan tiga mangkuk! Perutku penuh sekali."
@@ -487,6 +523,37 @@
         }
       ],
       "dialogues": [
+        {
+          "condition": {
+            "required_flag": "ch1_side_net_taken",
+            "blocked_by_flag": "ch1_side_net_done"
+          },
+          "dialogue_id": "ch1_side_net_done"
+        },
+        {
+          "condition": {
+            "required_flag": "ch1_side_net_started",
+            "blocked_by_flag": "ch1_side_net_taken"
+          },
+          "text": "Jaringku ada di tumpukan peti sitaan, di sisi timur kota, dekat dermaga. Hati-hati dengan penjaganya."
+        },
+        {
+          "condition": {
+            "required_flag": "tavern_intel_heard",
+            "blocked_by_flags": [
+              "ch1_side_net_started",
+              "ch01_completed"
+            ]
+          },
+          "dialogue_id": "ch1_side_net_start"
+        },
+        {
+          "condition": {
+            "required_flag": "ch1_side_net_done",
+            "blocked_by_flag": "vesper_joined"
+          },
+          "text": "Pagi tadi aku melaut lagi. Cucuku makan ikan bakar sampai kenyang!"
+        },
         {
           "condition": {
             "blocked_by_flag": "ishwara_prologue_done"
@@ -732,6 +799,37 @@
         }
       ],
       "dialogues": [
+        {
+          "condition": {
+            "required_flags": [
+              "ch1_side_tags_done",
+              "soul_cannon_blueprint_found"
+            ]
+          },
+          "text": "Pergilah. Kami akan meruntuhkan terowongan supaya musuh tidak bisa mengejar. Tiga kalung itu akan kami bawa."
+        },
+        {
+          "condition": {
+            "required_flags": [
+              "darian_joined",
+              "ch1_side_tags_milo",
+              "ch1_side_tags_selma",
+              "ch1_side_tags_jorik"
+            ],
+            "blocked_by_flag": "ch1_side_tags_done"
+          },
+          "dialogue_id": "ch1_side_tags_done"
+        },
+        {
+          "condition": {
+            "required_flags": [
+              "ch1_side_tags_started",
+              "darian_joined"
+            ],
+            "blocked_by_flag": "ch1_side_tags_done"
+          },
+          "text": "Kalung nama penambang? Anak buahku ada tiga yang hilang. Tolong cari semuanya di gua pesisir."
+        },
         {
           "condition": {
             "required_flag": "soul_cannon_blueprint_found"
@@ -1617,6 +1715,52 @@
       "sprite_id": "npc_zepharion_scout",
       "placements": [],
       "dialogues": [],
+      "field_sprite": {
+        "frame_size": 128,
+        "walk_frames": 4,
+        "anim_fps": 8,
+        "hframes": 4,
+        "vframes": 15,
+        "animations": {
+          "idle": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "walk": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "run": [
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "placeholder_color": "#5a4a3a"
+      },
+      "assets": {
+        "overworld_sprite": "res://assets/sprites/npc_zepharion_scout_overworld_sheet.png",
+        "sprite_sheet": "res://assets/sprites/npc_zepharion_scout_sheet.png"
+      }
+    },
+    {
+      "id": "npc_ch1_lorin",
+      "name": "Lorin",
+      "role": "Prajurit Zepharion yang menolak perintah",
+      "town": "Jalur Hutan Utara",
+      "sprite_id": "npc_zepharion_scout",
+      "placements": [],
+      "dialogues": [
+        {
+          "condition": {},
+          "text": "Terima kasih sudah menolongku. Aku tidak akan melupakan kebaikan kalian."
+        }
+      ],
       "field_sprite": {
         "frame_size": 128,
         "walk_frames": 4,

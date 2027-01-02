@@ -1,4 +1,5 @@
-"""Membuat gambar Chapter 6 lewat OpenRouter, langsung dari empat berkas docs/chapter6_*_prompts.md.
+"""Membuat gambar Chapter 6 lewat OpenRouter, langsung dari empat berkas docs/chapter6_*_prompts.md. Grup `ch1` berisi
+NPC cerita sampingan Chapter 1 (docs/chapter1_npcs_prompts.md).
 
 Tiap gambar memotong saldo OpenRouter (sekitar $0,042), jadi skrip ini menanyakan dulu sebelum mulai. Yang sudah
 ada dilewati, jadi perintah yang sama aman diulang. Tujuan dan lampiran tiap gambar dibaca dari baris "Simpan" dan
@@ -19,6 +20,7 @@ import nano_banana as core
 import openrouter_nanobanana3 as openrouter
 
 GROUPS = {
+    "ch1": "docs/chapter1_npcs_prompts.md",
     "npcs": "docs/chapter6_npcs_prompts.md",
     "recruits": "docs/chapter6_characters_prompts.md",
     "monsters": "docs/chapter6_monsters_prompts.md",

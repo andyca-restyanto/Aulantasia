@@ -353,6 +353,7 @@ Story utama di antara Aethelgard (26) dan Misstown (27), sama untuk kedua jalur.
 Urutan berangkatnya bebas. Di Jalur Mahkota Maelis ikut hadir di Balairung; empat rekrutan yang tidak ada di Jalur Kursi Kosong tidak disebut.
 
 - Kolom "Pemain aktif" di tabel kesulitan berisi hasil Jalur Mahkota lalu Jalur Kursi Kosong, dengan tim dari "Isi Otomatis", enam anggota utama Lv 37, dan yang lain enam level di bawahnya. Auto Battle menang di Suar Pesisir hanya bila timnya memuat Seraphine.
+- Level senjata dan perlengkapan anggota tim tidak disesuaikan: game memakai apa yang dimiliki pemain. Angka di tabel mengandaikan senjata Lv 13 dan perlengkapan lengkap, jadi tim yang tidak disiapkan jauh lebih sulit menang.
 - Pertarungan acaknya (Lv 36-37, 3-4 musuh) dimenangkan Auto Battle 36 dari 36.
 - Alur penuh diuji di kedua jalur, dengan urutan tim berbeda, pilihan "Mundur", jawaban teka-teki yang salah, dan simpan/muat di tengah tugas.
 - Simpanan yang sudah `ch6_s27_started` melewati story ini; yang belum tetap mendapatkannya.

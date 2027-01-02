@@ -956,7 +956,7 @@ CHANNELS = ((1, -7.0, {"blocked_by_flag": '"ch5_furnace_1_cold"'}), (2, 1.5, {"r
 
 def build_furnace_5():
     """Lava selalu mengisi satu dari tiga saluran yang memotong jalan. Roda di ruang pertama dan kedua memindahkannya,
-    roda di ruang ketiga macet: pemain harus mengirim lavanya kembali ke saluran pertama, di belakangnya."""
+    aturan rodanya ada di `furnace()` pada `tools/build_puzzles.py`."""
     s = furnace_screen(5)
     inspect = s.res("PackedScene", "res://scenes/world/Inspectable.tscn")
     bed = s.sub("StandardMaterial3D", "BedStone", albedo_color="Color(0.13, 0.1, 0.1, 1)", roughness=0.95)

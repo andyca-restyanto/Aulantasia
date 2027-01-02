@@ -18,7 +18,7 @@ const WASH_REACH: float = 1.5
 const WASH_SECONDS: float = 0.35
 
 @export var solved_flag: String = ""
-@export_range(4.0, 60.0, 0.5, "suffix:s") var period: float = 16.0
+@export_range(4.0, 60.0, 0.5, "suffix:s") var period: float = 9.0
 @export var player: PlayerController3D
 ## Bandul di tiang ukur; naik turun mengikuti laut.
 @export var gauge: Node3D

@@ -455,7 +455,16 @@ def build_forge_6():
     npc = s.res("PackedScene", "res://scenes/world/NPC.tscn")
     prop(s, "PrisonCell", P + "PrisonCell.tscn", 5.4, -3.2)
     s.node(f'[node name="Isolde" parent="Actors" instance={npc}]', transform=xf(5.4, 0, -3.2), npc_id='"char_ch6_isolde"', facing=0,
-           blocked_by_flag='"ch6_s25_done"')
+           blocked_by_flag='"ch6_s25_boss_won"')
+    # Sejak bosnya kalah ia pemeran dialog, supaya bisa melangkah keluar saat pintu selnya dibuka.
+    actor = s.res("PackedScene", "res://scenes/world/DialogueActor.tscn")
+    s.node(f'[node name="IsoldeFreed" parent="Actors" instance={actor}]', transform=xf(5.4, 0, -3.2), npc_id='"char_ch6_isolde"',
+           dialogue_id='"ch6_s25_b_cell"', starts_on_stage="true")
+    s.node('[node name="CellRelease" type="Node3D" parent="Story" node_paths=PackedStringArray("actor", "left_door", "right_door")]',
+           script=s.res("Script", "res://scripts/world/CellReleaseCutscene.gd"), cutscene_id='"isolde_cell_release"',
+           actor='NodePath("../../Actors/IsoldeFreed")', left_door='NodePath("../../Props/PrisonCell/DoorLeft")',
+           right_door='NodePath("../../Props/PrisonCell/DoorRight")', opened_flag='"ch6_s25_done"', sound_id='"sfx_chain_lift"',
+           spots="Array[Vector3]([Vector3(0, 0, 1.5), Vector3(0.9, 0, 1.3), Vector3(-0.9, 0, 1.3)])")
     s.node(f'[node name="Falk" parent="Actors" instance={npc}]', transform=xf(7.6, 0, -1.6), npc_id='"npc_ch6_falk"', facing=0,
            blocked_by_flag='"ch6_s25_done"')
     s.node(f'[node name="CellInspect" parent="Story" instance={s.res("PackedScene", "res://scenes/world/Inspectable.tscn")}]',

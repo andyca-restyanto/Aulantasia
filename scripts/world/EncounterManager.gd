@@ -13,16 +13,26 @@ extends Node
 ##
 ## `level_range` (`min`, `max`) mengganti rentang level monsternya di wilayah itu, mis. agar hutan
 ## makin berbahaya dari area ke area.
+##
+## Di layar biasa (hutan, gua, dungeon; bukan peta ber-`zones`) jaraknya dikalikan `screen_distance_scale`
+## dan pertarungannya dibatasi `maximum_per_screen` (`random_encounters` di `battle_rules.json`).
 
 const ROW_SIZE: int = GameState.FRONT_ROW_SIZE
 ## Urutan mengisi satu baris: tengah dulu, lalu sisi-sisinya.
 const ROW_FILL_ORDER: Array[int] = [1, 0, 2]
+
+## Layar yang sedang dihitung dan jumlah pertarungan acaknya. Statis karena scene peta dimuat ulang sesudah
+## tiap pertarungan; mulai dari nol lagi begitu pemain masuk layar lain.
+static var _screen_id: String = ""
+static var _screen_battles: int = 0
 
 ## Wilayah monster di map sekarang; kosong = tidak ada pertarungan acak.
 var _zones: Array[Dictionary] = []
 ## Wilayah tempat `_distance_left` dihitung; -1 = belum masuk wilayah mana pun.
 var _zone_index: int = -1
 var _safe_paths: Array[SafePath] = []
+## `true` untuk layar biasa, `false` untuk peta luas ber-`zones`.
+var _is_screen: bool = false
 var _distance_left: float = 0.0
 var _last_position: Vector3 = Vector3.INF
 
@@ -163,8 +173,27 @@ func _is_active_at(zone: Dictionary, world_position: Vector3) -> bool:
 
 func _reset_distance() -> void:
 	_distance_left = randf_range(
-		DataManager.read_float(_zones[_zone_index], "min_distance", 0.0),
-		DataManager.read_float(_zones[_zone_index], "max_distance", 0.0))
+		_scale_distance(DataManager.read_float(_zones[_zone_index], "min_distance", 0.0)),
+		_scale_distance(DataManager.read_float(_zones[_zone_index], "max_distance", 0.0)))
+
+
+## Memendekkan jarak di layar biasa, tetapi tidak di bawah `screen_minimum_distance`. Jarak yang dari awal
+## sudah lebih pendek tidak berubah.
+func _scale_distance(distance: float) -> float:
+	if not _is_screen:
+		return distance
+	var rules: Dictionary = _get_rules()
+	return maxf(
+		distance * DataManager.read_float(rules, "screen_distance_scale", 1.0),
+		minf(distance, DataManager.read_float(rules, "screen_minimum_distance", 0.0)))
+
+
+static func _get_rules() -> Dictionary:
+	return DataManager.get_entry("battle_rules", "random_encounters")
+
+
+static func _has_reached_screen_limit() -> bool:
+	return _screen_battles >= DataManager.read_int(_get_rules(), "maximum_per_screen", 15)
 
 
 func _on_event_bus_map_entered(map_id: String, _display_name: String) -> void:
@@ -172,10 +201,14 @@ func _on_event_bus_map_entered(map_id: String, _display_name: String) -> void:
 	_zones.clear()
 	_safe_paths.clear()
 	_zone_index = -1
+	if map_id != _screen_id:
+		_screen_id = map_id
+		_screen_battles = 0
 	if not map_data.has("random_encounters"):
 		return
 	var settings: Dictionary = DataManager.read_dict(map_data, "random_encounters")
-	if settings.has("zones"):
+	_is_screen = not settings.has("zones")
+	if not _is_screen:
 		_zones.assign(DataManager.read_array(settings, "zones"))
 	else:
 		_zones.append(settings)
@@ -186,7 +219,7 @@ func _on_event_bus_map_entered(map_id: String, _display_name: String) -> void:
 
 ## Hanya langkah di dalam wilayah monster yang dihitung.
 func _on_event_bus_player_moved(world_position: Vector3) -> void:
-	if _zones.is_empty():
+	if _zones.is_empty() or (_is_screen and _has_reached_screen_limit()):
 		return
 	var step: float = (
 		world_position.distance_to(_last_position) if _last_position.is_finite() else 0.0)
@@ -201,6 +234,7 @@ func _on_event_bus_player_moved(world_position: Vector3) -> void:
 	if _distance_left > 0.0:
 		return
 	_reset_distance()
+	_screen_battles += 1
 	var request: BattleRequest = BattleRequest.new()
 	request.encounter_id = DataManager.read_string(_zones[_zone_index], "encounter_id", "")
 	request.can_escape = true
